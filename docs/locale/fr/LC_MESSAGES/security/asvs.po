@@ -54,14 +54,14 @@ msgstr "Exigences"
 msgid "met"
 msgstr "atteinte"
 
-msgid "142"
-msgstr "142"
+msgid "140"
+msgstr "140"
 
 msgid "partial"
 msgstr "partielle"
 
-msgid "68"
-msgstr "68"
+msgid "70"
+msgstr "70"
 
 msgid "not met"
 msgstr "non atteinte"
@@ -261,11 +261,11 @@ msgstr "JNDI est une fonction de Java ; l'application est écrite en Python."
 msgid "V1.3.9"
 msgstr "V1.3.9"
 
-msgid "`src/housecairn/settings.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
-msgstr "`src/housecairn/settings.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
+msgid "`src/housecairn/settings.py`, `src/housecairn/calendar/ics.py`, `src/housecairn/core/middleware.py`, `src/housecairn/notifications/services.py`, `src/housecairn/notifications/devices.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/calendar/ics.py`, `src/housecairn/core/middleware.py`, `src/housecairn/notifications/services.py`, `src/housecairn/notifications/devices.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
 
-msgid "The cache holds rate limit counters only, under keys built by the framework."
-msgstr "Le cache ne contient que les compteurs des limites de débit, sous des clés construites par le framework."
+msgid "The cache holds the rate limit counters, the calendar feed renders, the used form tokens, the counters of notification tests and the used TOTP codes. Every key is a constant prefix set in the code followed by a SHA-256 digest, a user id, an IP address or a time slot, except two that hold a client value: the form token, cut to 64 characters, and the TOTP code, without punctuation or spaces. With memcached, Django refuses a key that holds a space or a control character, so no value can add a command."
+msgstr "Le cache contient les compteurs des limites de débit, les rendus des flux de calendrier, les jetons de formulaire utilisés, les compteurs des essais de notification et les codes TOTP utilisés. Chaque clé est un préfixe constant fixé dans le code suivi d'une empreinte SHA-256, d'un identifiant d'utilisateur, d'une adresse IP ou d'une tranche de temps, sauf deux qui contiennent une valeur du client : le jeton de formulaire, coupé à 64 caractères, et le code TOTP, sans ponctuation ni espace. Avec memcached, Django refuse une clé qui contient une espace ou un caractère de contrôle, si bien qu'aucune valeur ne peut ajouter de commande."
 
 msgid "V1.3.10"
 msgstr "V1.3.10"
@@ -858,8 +858,8 @@ msgstr "Les comptes n'ont ni indice de mot de passe ni question secrète."
 msgid "V6.4.3"
 msgstr "V6.4.3"
 
-msgid "`src/housecairn/settings.py`, `tests/test_sessions.py`"
-msgstr "`src/housecairn/settings.py`, `tests/test_sessions.py`"
+msgid "`src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` (`test_resetting_the_password_ends_the_other_sessions`)"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` (`test_resetting_the_password_ends_the_other_sessions`)"
 
 msgid "Reset does not sign in, so the second factor is still asked, and it ends the other sessions."
 msgstr "La réinitialisation ne connecte pas, donc le second facteur reste demandé, et elle termine les autres sessions."
@@ -873,11 +873,11 @@ msgstr "Les codes de récupération couvrent un facteur perdu ; aucune procédur
 msgid "V6.5.1"
 msgstr "V6.5.1"
 
-msgid "`src/housecairn/settings.py`, `tests/test_setup_screen.py`"
-msgstr "`src/housecairn/settings.py`, `tests/test_setup_screen.py`"
+msgid "`src/housecairn/settings.py`, `src/housecairn/entrypoint.py`, `tests/test_setup_screen.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/entrypoint.py`, `tests/test_setup_screen.py`"
 
-msgid "django-allauth marks used TOTP and recovery codes; the setup code works once."
-msgstr "django-allauth marque les codes TOTP et de récupération utilisés ; le code d'installation ne sert qu'une fois."
+msgid "Recovery codes and the setup code are single-use, recorded in the database. django-allauth records a used TOTP code in the cache for its 30 second period: with the default in-memory cache and the two web processes started by default, the other process can accept it again within that period. A TOTP code is single-use only with a shared cache (`HOUSECAIRN_CACHE_URL`)."
+msgstr "Les codes de récupération et le code d'installation sont à usage unique, enregistrés en base de données. django-allauth enregistre un code TOTP utilisé dans le cache pendant sa période de 30 secondes : avec le cache en mémoire par défaut et les deux processus web lancés par défaut, l'autre processus peut l'accepter à nouveau pendant cette période. Un code TOTP n'est à usage unique qu'avec un cache partagé (`HOUSECAIRN_CACHE_URL`)."
 
 msgid "V6.5.2"
 msgstr "V6.5.2"
@@ -902,6 +902,9 @@ msgstr "Les codes de récupération ont 8 chiffres et le code d'installation est
 
 msgid "V6.5.5"
 msgstr "V6.5.5"
+
+msgid "`src/housecairn/settings.py`, `tests/test_setup_screen.py`"
+msgstr "`src/housecairn/settings.py`, `tests/test_setup_screen.py`"
 
 msgid "TOTP uses a 30 second period and the setup code expires after an hour."
 msgstr "Le TOTP a une période de 30 secondes et le code d'installation expire après une heure."
@@ -1002,8 +1005,8 @@ msgstr "Les clés de session de Django font 32 caractères aléatoires issus d'u
 msgid "V7.2.4"
 msgstr "V7.2.4"
 
-msgid "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`"
-msgstr "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`"
+msgid "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` (`test_signing_in_issues_a_new_session_key`)"
+msgstr "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` (`test_signing_in_issues_a_new_session_key`)"
 
 msgid "Django issues a new session key at each sign-in."
 msgstr "Django émet une nouvelle clé de session à chaque connexion."
@@ -1022,6 +1025,9 @@ msgstr "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`, [ADR 00
 
 msgid "V7.4.1"
 msgstr "V7.4.1"
+
+msgid "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`"
+msgstr "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`"
 
 msgid "Sign-out and expiry remove the session on the server."
 msgstr "La déconnexion et l'expiration suppriment la session sur le serveur."
@@ -1452,8 +1458,8 @@ msgstr "V11.1.1"
 msgid "[cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
 msgstr "[cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
 
-msgid "The key management policy, with rotation through SECRET_KEY_FALLBACKS, is documented."
-msgstr "La politique de gestion des clés, avec la rotation par SECRET_KEY_FALLBACKS, est documentée."
+msgid "Rotation through SECRET_KEY_FALLBACKS is documented, but one SECRET_KEY serves signing, sessions and, through HKDF with a fixed context, the encryption of stored secrets: there is no distinct key per use, nor a lifecycle documented for each."
+msgstr "La rotation par SECRET_KEY_FALLBACKS est documentée, mais une seule SECRET_KEY sert à la signature, aux sessions et, par HKDF à contexte fixe, au chiffrement des secrets enregistrés : il n'y a ni clé distincte par usage, ni cycle de vie documenté pour chacune."
 
 msgid "V11.1.2"
 msgstr "V11.1.2"
@@ -2061,11 +2067,11 @@ msgstr "Les journaux vont sur la sortie standard pour que l'opérateur les colle
 msgid "V16.5.1"
 msgstr "V16.5.1"
 
-msgid "`src/housecairn/templates/500.html`, `src/housecairn/homes/scoping.py`, `tests/test_security.py`"
-msgstr "`src/housecairn/templates/500.html`, `src/housecairn/homes/scoping.py`, `tests/test_security.py`"
+msgid "`src/housecairn/templates/500.html`, `src/housecairn/homes/scoping.py`, `tests/test_security.py`, `tests/test_interface.py`, `tests/test_signup.py`, `tests/test_mail_failure.py`"
+msgstr "`src/housecairn/templates/500.html`, `src/housecairn/homes/scoping.py`, `tests/test_security.py`, `tests/test_interface.py`, `tests/test_signup.py`, `tests/test_mail_failure.py`"
 
-msgid "DEBUG is off and errors show generic pages or API messages without internals."
-msgstr "DEBUG est désactivé et les erreurs affichent des pages génériques ou des messages d'API sans détail interne."
+msgid "DEBUG is off by default; the error page stands alone and shows no internals; a mail that cannot be sent gives a message, not an error page."
+msgstr "DEBUG est désactivé par défaut ; la page d'erreur est autonome et ne montre aucun détail interne ; un courriel qui ne peut pas partir donne un message, pas une page d'erreur."
 
 msgid "V16.5.2"
 msgstr "V16.5.2"
@@ -2111,4 +2117,3 @@ msgstr "V17.3.1"
 
 msgid "V17.3.2"
 msgstr "V17.3.2"
-

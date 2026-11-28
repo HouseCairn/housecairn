@@ -15,8 +15,8 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 
 | Status | Requirements |
 | --- | --- |
-| met | 142 |
-| partial | 68 |
+| met | 140 |
+| partial | 70 |
 | not met | 9 |
 | not applicable | 34 |
 | Total | 253 |
@@ -44,7 +44,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V1.3.6 | 2 | met | `src/housecairn/core/netguard.py`, `tests/test_netguard.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md) | Outgoing calls allow only http and https, web ports and public addresses, checked again at each redirect. |
 | V1.3.7 | 2 | met | `src/housecairn/settings.py`, `src/housecairn/notifications/outbound.py`, [ADR 0064](../adr/0064-every-apprise-service-with-a-fixed-format.md) | Templates come from the code base only; notification formats are fixed. |
 | V1.3.8 | 2 | not applicable |  | JNDI is a Java feature; the application is written in Python. |
-| V1.3.9 | 2 | met | `src/housecairn/settings.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md) | The cache holds rate limit counters only, under keys built by the framework. |
+| V1.3.9 | 2 | met | `src/housecairn/settings.py`, `src/housecairn/calendar/ics.py`, `src/housecairn/core/middleware.py`, `src/housecairn/notifications/services.py`, `src/housecairn/notifications/devices.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md) | The cache holds the rate limit counters, the calendar feed renders, the used form tokens, the counters of notification tests and the used TOTP codes. Every key is a constant prefix set in the code followed by a SHA-256 digest, a user id, an IP address or a time slot, except two that hold a client value: the form token, cut to 64 characters, and the TOTP code, without punctuation or spaces. With memcached, Django refuses a key that holds a space or a control character, so no value can add a command. |
 | V1.3.10 | 2 | met | `src/housecairn/homes/exports.py` | Format strings are constants of the code; user values are only passed as arguments. |
 | V1.3.11 | 2 | met | `src/housecairn/instance/mail.py` | Mail is sent through Django, which refuses line breaks in headers. |
 | V1.4.1 | 2 | not applicable |  | The application is written in Python, a memory-safe language. |
@@ -147,9 +147,9 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V6.3.4 | 2 | partial | `tests/test_admin_login.py`, `tests/test_credential_boundary.py`, `tests/test_token_sso.py`, [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md) | Controls are enforced across pathways, but the pathways are not inventoried in one document. |
 | V6.4.1 | 1 | met | `src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, `tests/test_invitations.py` | The setup code and invitation links are random, single-use and expire. |
 | V6.4.2 | 1 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/forms.py` | Accounts have no password hint or secret question. |
-| V6.4.3 | 2 | met | `src/housecairn/settings.py`, `tests/test_sessions.py` | Reset does not sign in, so the second factor is still asked, and it ends the other sessions. |
+| V6.4.3 | 2 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` (`test_resetting_the_password_ends_the_other_sessions`) | Reset does not sign in, so the second factor is still asked, and it ends the other sessions. |
 | V6.4.4 | 2 | partial | `src/housecairn/settings.py` | Recovery codes cover a lost factor; no identity proofing process is defined otherwise. |
-| V6.5.1 | 2 | met | `src/housecairn/settings.py`, `tests/test_setup_screen.py` | django-allauth marks used TOTP and recovery codes; the setup code works once. |
+| V6.5.1 | 2 | partial | `src/housecairn/settings.py`, `src/housecairn/entrypoint.py`, `tests/test_setup_screen.py` | Recovery codes and the setup code are single-use, recorded in the database. django-allauth records a used TOTP code in the cache for its 30 second period: with the default in-memory cache and the two web processes started by default, the other process can accept it again within that period. A TOTP code is single-use only with a shared cache (`HOUSECAIRN_CACHE_URL`). |
 | V6.5.2 | 2 | not met | `src/housecairn/settings.py` | Recovery codes are derived from a seed stored without hashing or encryption by django-allauth's default adapter. |
 | V6.5.3 | 2 | met | `src/housecairn/accounts/setup.py`, `src/housecairn/settings.py` | django-allauth and the setup code use Python's secrets module. |
 | V6.5.4 | 2 | met | `src/housecairn/settings.py` | Recovery codes have 8 digits and the setup code is long and random. |
@@ -172,7 +172,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V7.2.1 | 1 | met | `src/housecairn/apitokens/authentication.py`, `src/housecairn/settings.py` | Sessions are stored and checked on the server; API tokens are checked against stored hashes. |
 | V7.2.2 | 1 | met | `src/housecairn/settings.py` | Sessions use dynamically generated Django session keys. |
 | V7.2.3 | 1 | met | `src/housecairn/settings.py` | Django session keys are 32 random characters from a CSPRNG. |
-| V7.2.4 | 1 | met | `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` | Django issues a new session key at each sign-in. |
+| V7.2.4 | 1 | met | `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` (`test_signing_in_issues_a_new_session_key`) | Django issues a new session key at each sign-in. |
 | V7.3.1 | 2 | met | `src/housecairn/accounts/sessions.py`, `src/housecairn/accounts/session_limits.py`, `tests/test_sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) |  |
 | V7.3.2 | 2 | met | `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) |  |
 | V7.4.1 | 1 | met | `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` | Sign-out and expiry remove the session on the server. |
@@ -247,7 +247,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 
 | Requirement | Level | Status | Evidence | Remark |
 | --- | --- | --- | --- | --- |
-| V11.1.1 | 2 | met | [cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md) | The key management policy, with rotation through SECRET_KEY_FALLBACKS, is documented. |
+| V11.1.1 | 2 | partial | [cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md) | Rotation through SECRET_KEY_FALLBACKS is documented, but one SECRET_KEY serves signing, sessions and, through HKDF with a fixed context, the encryption of stored secrets: there is no distinct key per use, nor a lifecycle documented for each. |
 | V11.1.2 | 2 | met | [cryptography](cryptography.md) | The inventory of algorithms and keys, where each is used, and their rotation is documented. |
 | V11.2.1 | 2 | met | `src/housecairn/instance/crypto.py`, `src/housecairn/notifications/webpush.py`, `uv.lock` | Cryptography uses the cryptography package, Django and Python's secrets module, with no own primitive. |
 | V11.2.2 | 2 | partial | `src/housecairn/instance/crypto.py`, `src/housecairn/settings.py` | Stored secrets carry a version prefix and MultiFernet allows key rotation, but the cipher itself is fixed. |
@@ -343,7 +343,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V16.4.1 | 2 | partial | `tests/test_control_characters.py`, `src/housecairn/core/text.py` | Control characters are removed from names in the audit log, but process log messages are not encoded. |
 | V16.4.2 | 2 | partial | `src/housecairn/audit/services.py`, `docs/administration/instance.md` | The audit log is read only through role checks, but nothing prevents changes in the database or console logs. |
 | V16.4.3 | 2 | partial | `src/housecairn/settings.py` | Logs go to standard output for the operator to collect; the application sends them to no separate system. |
-| V16.5.1 | 2 | met | `src/housecairn/templates/500.html`, `src/housecairn/homes/scoping.py`, `tests/test_security.py` | DEBUG is off and errors show generic pages or API messages without internals. |
+| V16.5.1 | 2 | met | `src/housecairn/templates/500.html`, `src/housecairn/homes/scoping.py`, `tests/test_security.py`, `tests/test_interface.py`, `tests/test_signup.py`, `tests/test_mail_failure.py` | DEBUG is off by default; the error page stands alone and shows no internals; a mail that cannot be sent gives a message, not an error page. |
 | V16.5.2 | 2 | met | `src/housecairn/core/netguard.py`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md), `tests/test_notifications_in_background.py` | External calls have deadlines and run in the background, and a failure leaves the page working. |
 | V16.5.3 | 2 | partial | `src/housecairn/apitokens/oauth.py`, `tests/test_restore_security.py` | Token issuance and restores roll back on error, but fail-closed handling was not verified on every path. |
 
