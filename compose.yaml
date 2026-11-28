@@ -14,7 +14,7 @@ services:
     # Use a released version (X.Y.Z), ideally pinned by digest:
     #   ghcr.io/housecairn/housecairn:X.Y.Z@sha256:<digest>
     # `edge` follows the main branch and is for testing only.
-    image: ghcr.io/housecairn/housecairn:0.5.2@sha256:db7d377a4eaff737244f5cb62d2c8147a909e542662ee0dcc5d49c23e34583fe
+    image: ghcr.io/housecairn/housecairn:0.6.0@sha256:b52ba8a91444a2cc82447f0bcce2359153c071d9376c5fbe1c7b6e3d95ed8e31
     restart: unless-stopped
     env_file: deploy/production.env
     ports:
