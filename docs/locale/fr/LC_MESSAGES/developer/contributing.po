@@ -57,6 +57,12 @@ msgstr "Les chaînes de l'application elle-même sont dans un catalogue par app,
 msgid "`makemessages` writes the catalog without source locations, line wrapping or creation date, so that two branches which add strings do not conflict. If a `.po` conflict remains, keep both sides."
 msgstr "`makemessages` écrit le catalogue sans emplacements de source, sans retour à la ligne automatique ni date de création, pour que deux branches qui ajoutent des chaînes n'entrent pas en conflit. Si un conflit sur un `.po` subsiste, gardez les deux côtés."
 
+msgid "API contract"
+msgstr "Contrat de l'API"
+
+msgid "`Django and repository checks` compares the OpenAPI schema of a pull request with the schema of the last release, `docs/_static/schemas/openapi-v1.json`, with [oasdiff](https://github.com/oasdiff/oasdiff) (`scripts/check_api_contract.py`). Additions pass and are listed in the log. A break fails with the list of breaks: change the code so the schema keeps what it published, add the new behaviour beside the old one and deprecate the old one, or ask the maintainer for an exception, a line of `scripts/api_contract/exceptions.txt` with its reason. The rules are in [Stability of the API](../api/index.md#stability-of-the-api)."
+msgstr "`Django and repository checks` compare le schéma OpenAPI d'une pull request au schéma de la dernière version publiée, `docs/_static/schemas/openapi-v1.json`, avec [oasdiff](https://github.com/oasdiff/oasdiff) (`scripts/check_api_contract.py`). Les ajouts passent et sont listés dans le journal. Une rupture échoue avec la liste des ruptures : modifier le code pour que le schéma garde ce qu'il a publié, ajouter le nouveau comportement à côté de l'ancien et déprécier l'ancien, ou demander au mainteneur une exception, une ligne de `scripts/api_contract/exceptions.txt` avec sa raison. Les règles sont dans [Stabilité de l'API](../api/index.md#stability-of-the-api)."
+
 msgid "Release notes"
 msgstr "Notes de version"
 
@@ -65,6 +71,12 @@ msgstr "Chaque pull request ajoute sa propre entrée aux notes de version, un fr
 
 msgid "Then translate the heading of the version in `release-notes.po`."
 msgstr "Traduisez ensuite le titre de la version dans `release-notes.po`."
+
+msgid "Write the reference schema of the API again, from the code of the version, in the same pull request, and empty the exceptions:"
+msgstr "Réécrire le schéma de référence de l'API, depuis le code de la version, dans la même pull request, et vider les exceptions :"
+
+msgid "`docs/_static/schemas/openapi-v1.json` is the schema every later pull request is compared with ([Stability of the API](../api/index.md#stability-of-the-api), [ADR 0096](../adr/0096-contract-of-the-api-v1-checked-against-the-last-release.md)): it changes at each release and only then. Remove the lines of `scripts/api_contract/exceptions.txt` (the comment at its top stays): the reference now holds the changes they allowed. Run the command twice: the second run changes nothing."
+msgstr "`docs/_static/schemas/openapi-v1.json` est le schéma auquel chaque pull request suivante est comparée ([Stabilité de l'API](../api/index.md#stability-of-the-api), [ADR 0096](../adr/0096-contract-of-the-api-v1-checked-against-the-last-release.md)) : il change à chaque version, et seulement alors. Retirer les lignes de `scripts/api_contract/exceptions.txt` (le commentaire en tête reste) : la référence contient désormais les changements qu'elles autorisaient. Lancer la commande deux fois : la seconde ne change rien."
 
 msgid "Pin the new version and its digest in `compose.yaml` and in `deploy/coolify/docker-compose.yaml` in the same pull request: `tests/test_coolify_compose.py` fails while the two files differ."
 msgstr "Épinglez la nouvelle version et son condensat dans `compose.yaml` et dans `deploy/coolify/docker-compose.yaml` dans la même pull request : `tests/test_coolify_compose.py` échoue tant que les deux fichiers diffèrent."

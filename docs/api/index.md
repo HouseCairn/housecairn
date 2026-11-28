@@ -9,8 +9,8 @@ web interface: every request only sees the homes of its user
   of a task, which is `multipart/form-data` (`POST /api/v1/homes/<home id>/photos/`
   and `.../attachments/`), and the image, thumbnail or file themselves, which are
   served as they are.
-- **Versioned**: version 1 only gets additive changes; a breaking change will
-  go to `/api/v2/`, served alongside version 1 for a deprecation period.
+- **Versioned and stable**: version 1 only gets additions, checked against the schema of
+  the last release; see [Stability of the API](#stability-of-the-api).
 - **Cursor pagination**, up to 200 items per page.
 - **Updates** with `PATCH`; `PUT` is not offered.
 - **Authentication** by API token, `Authorization: Bearer hc_...`, with the
@@ -229,6 +229,30 @@ web interface: every request only sees the homes of its user
   [feeds](../guides/calendar.md); the secret `url` is in the answer that creates or regenerates a
   feed and nowhere else. These endpoints are for a person signed in: **an API token of any
   scope is refused**, since an address read with a token would outlive it.
+
+## Stability of the API
+
+Version 1 keeps what it published ([ADR 0004](../adr/0004-versioned-rest-api.md),
+[ADR 0096](../adr/0096-contract-of-the-api-v1-checked-against-the-last-release.md)).
+
+- **What a release may add**: a route, an operation, an optional parameter or request field,
+  a response field, a value of a list of choices, a success status. A client ignores a
+  response field it does not know and accepts a value of a list it does not know.
+- **What it does not do** without the steps below: remove or rename a route, an operation or
+  a response field; change the type of a field or a parameter; make a request field or a
+  parameter required; remove a value from a list of choices; change the status of a success
+  (a `201` that becomes a `200`).
+- **Every pull request is checked**: the schema of its code is compared with the schema of
+  the last release, {download}`openapi-v1.json </_static/schemas/openapi-v1.json>`, written
+  again at each release. A break fails the check.
+- **Deprecation**: what is to go is first
+  marked `deprecated` in the schema and announced in the release notes; a route also gets a
+  sunset date (`x-sunset` in the schema, and the `Deprecation` and `Sunset` headers on its
+  answers). It then stays **at least two minor releases and six months**, whichever is
+  later. A change that cannot keep the old behaviour goes to `/api/v2/`, and `/api/v1/`
+  stays served for the same period after it. No route nor field is deprecated today.
+
+## Reference
 
 The [reference](reference.md) lists every operation. It is generated from the
 OpenAPI 3.1 schema of the code at each build of this site:
