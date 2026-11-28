@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Account activity"
+msgstr "Activité du compte"
+
+msgid "The log of your own account, at `/me/activity/`, from **Account activity** on [Security and sign-in](security-and-sign-in.md). Only you see it: neither the other members of your homes nor the administrator of the instance can read it. Each line gives what happened and when, the most recent first:"
+msgstr "Le journal de votre propre compte, à `/me/activity/`, depuis **Activité du compte** dans [Sécurité et connexion](security-and-sign-in.md). Vous seul le voyez : ni les autres membres de vos logements ni l'administrateur de l'instance ne peuvent le lire. Chaque ligne donne ce qui s'est passé et quand, la plus récente en premier :"
+
+msgid "each sign-in, and how: with the password, with a passkey, or through a sign-in provider (named); with the second factor used after the password, if any (the authenticator app, a recovery code or a passkey);"
+msgstr "chaque connexion, et comment : avec le mot de passe, avec une clé d'accès, ou par un fournisseur de connexion (nommé) ; avec le second facteur utilisé après le mot de passe, s'il y en a un (l'application d'authentification, un code de récupération ou une clé d'accès) ;"
+
+msgid "each sign-out;"
+msgstr "chaque déconnexion ;"
+
+msgid "the sign-ins refused because of a wrong password, or a wrong code of the second factor, counted by the hour: one line gives their number (\"12 failed sign-ins: wrong password\"), at the time of the first;"
+msgstr "les connexions refusées pour un mot de passe erroné, ou un code du second facteur erroné, comptées par heure : une ligne en donne le nombre (« 12 connexions refusées : mot de passe erroné »), à l'heure de la première ;"
+
+msgid "the authenticator app added or removed, recovery codes created, replaced by new ones or removed, a passkey added or removed;"
+msgstr "l'application d'authentification ajoutée ou retirée, des codes de récupération créés, remplacés par de nouveaux ou retirés, une clé d'accès ajoutée ou retirée ;"
+
+msgid "the password changed, set (on an account that had none) or reset from the email link."
+msgstr "le mot de passe modifié, défini (sur un compte qui n'en avait pas) ou réinitialisé depuis le lien de l'e-mail."
+
+msgid "A line never holds what was typed: no password, no code, no address. It does not hold the network address or the browser either: the email that announces a sign-in from a new browser gives them (see [Email](../administration/email.md))."
+msgstr "Une ligne ne contient jamais ce qui a été saisi : ni mot de passe, ni code, ni adresse. Elle ne contient pas non plus l'adresse réseau ni le navigateur : l'e-mail qui annonce une connexion depuis un nouveau navigateur les donne (voir [E-mail](../administration/email.md))."
+
+msgid "The refused sign-ins of an hour make one line, whatever their number: whoever knows your address and tries passwords cannot push your own sign-ins out of the list. After a few wrong passwords the sign-in page refuses to check more for a while, and those refused attempts are not counted. A sign-in refused for an address that has no account cannot be in any account's log: the [log of the instance](instance.md) counts them by the hour, without the addresses."
+msgstr "Les connexions refusées d'une heure forment une seule ligne, quel que soit leur nombre : quelqu'un qui connaît votre adresse et essaie des mots de passe ne peut pas faire sortir vos propres connexions de la liste. Après quelques mots de passe erronés, la page de connexion refuse d'en vérifier d'autres pendant un moment, et ces tentatives refusées ne sont pas comptées. Une connexion refusée pour une adresse qui n'a pas de compte ne peut figurer dans le journal d'aucun compte : le [journal de l'instance](instance.md) les compte par heure, sans les adresses."
+
+msgid "The log is deleted with your account. It starts with the version that brought it, with nothing from before; while it is empty, the page says what will appear."
+msgstr "Le journal est supprimé avec votre compte. Il commence avec la version qui l'a apporté, sans rien d'antérieur ; tant qu'il est vide, la page dit ce qui y apparaîtra."
+

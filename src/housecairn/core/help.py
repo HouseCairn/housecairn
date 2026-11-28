@@ -169,6 +169,7 @@ HELP_PAGES: dict[str, str] = {
     "more": "screens/more/",
     "more-security": "screens/security-and-sign-in/",
     "usersessions_list": "screens/sessions/",
+    "account_activity": "screens/account-activity/",
     "api-tokens:list": "screens/api-tokens/",
     "api-tokens:new": "screens/api-tokens/",
     "api-tokens:revoke": "screens/api-tokens/",

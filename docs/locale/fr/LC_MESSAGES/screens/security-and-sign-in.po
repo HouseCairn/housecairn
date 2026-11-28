@@ -33,6 +33,9 @@ msgstr "**Mot de passe** : le changer, ou en définir un si vous vous connectez 
 msgid "**Sessions**: the browsers where you are signed in; sign out one of them, or all the others ([Sessions](sessions.md))."
 msgstr "**Sessions** : les navigateurs où vous êtes connecté ; déconnectez l'un d'eux, ou tous les autres ([Sessions](sessions.md))."
 
+msgid "**Account activity**: your sign-ins, refused sign-ins, and the changes to your password, second factor and passkeys (see [Account activity](account-activity.md))."
+msgstr "**Activité du compte** : vos connexions, les connexions refusées, et les changements de votre mot de passe, de votre second facteur et de vos clés d'accès (voir [Activité du compte](account-activity.md))."
+
 msgid "**Email addresses**, when the instance sends email: add or verify the addresses of your account."
 msgstr "**Adresses e-mail**, quand l'instance envoie des e-mails : ajouter ou vérifier les adresses de votre compte."
 
@@ -41,3 +44,4 @@ msgstr "Les téléphones que vous avez connectés avec l'application mobile Hous
 
 msgid "**Delete my account** is at the bottom of the page. It opens a confirmation page, described under [Delete my account](account.md#delete-my-account)."
 msgstr "**Supprimer mon compte** est en bas de la page. Il ouvre une page de confirmation, décrite sous [Supprimer mon compte](account.md#delete-my-account)."
+

@@ -582,6 +582,12 @@ msgstr "Sessions"
 msgid "Where you are signed in, and signing out the others"
 msgstr "Où vous êtes connecté, et déconnecter les autres"
 
+msgid "Account activity"
+msgstr "Activité du compte"
+
+msgid "Sign-ins and changes to how you sign in"
+msgstr "Connexions et changements de votre façon de vous connecter"
+
 msgid "Email addresses"
 msgstr "Adresses e-mail"
 

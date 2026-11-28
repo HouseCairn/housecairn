@@ -231,6 +231,9 @@ EXEMPT: dict[str, str] = {
     "more": "navigation page that links to other screens",
     "homes:current": "choice of the home a section opens on, kept in the web session only",
     "more-security": "navigation page that links to the account security screens",
+    # docs/adr/0097: like the security screens of allauth it sits with, which the API leaves
+    # to sign-in; an endpoint can come later on `audit.services.account_log`.
+    "account_activity": "log of the person's sign-ins, beside the account security screens",
     "about": "static information page",
     "setup": "first-account screen opened by a code of the server log, before any API token exists",
     "calendar:feed": "iCalendar document read by a calendar application, at a secret address",

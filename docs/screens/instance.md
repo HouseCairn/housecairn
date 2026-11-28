@@ -34,4 +34,7 @@ providers** and the **Instance audit log**, and are the same on each of those pa
   quotas, by identifier only (see [Files of the homes](instance-usage.md)).
 - **Instance audit log**: administration actions, invitations to the instance, accounts
   created or erased, homes unlocked, homes deleted (without the name), each
-  with who did it and when. It holds nothing about the inside of a home.
+  with who did it and when, and the number of sign-ins refused each hour for addresses
+  without an account (never the addresses). It holds nothing about the inside of a
+  home, nor the sign-ins of an account, which are in that person's
+  [Account activity](account-activity.md).
