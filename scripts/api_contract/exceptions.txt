@@ -1,0 +1,6 @@
+# Breaks of the contract of /api/v1 that the maintainer accepted (docs/adr/0096).
+# One line per change, as scripts/check_api_contract.py prints it without the rule in
+# brackets: <METHOD> <path> <text of the change>, the whole text. For example:
+#   GET /api/v1/homes/{home_id}/rooms/ removed the optional property `notes` from the response with the `200` status
+# Above each line, a comment says why and gives the pull request. The lines are removed
+# at the next release, when the reference is written again.
