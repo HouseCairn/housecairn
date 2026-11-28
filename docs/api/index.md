@@ -245,7 +245,7 @@ Version 1 keeps what it published ([ADR 0004](../adr/0004-versioned-rest-api.md)
 - **Every pull request is checked**: the schema of its code is compared with the schema of
   the last release, {download}`openapi-v1.json </_static/schemas/openapi-v1.json>`, written
   again at each release. A break fails the check.
-- **Deprecation** (proposed, to be confirmed by the maintainer): what is to go is first
+- **Deprecation**: what is to go is first
   marked `deprecated` in the schema and announced in the release notes; a route also gets a
   sunset date (`x-sunset` in the schema, and the `Deprecation` and `Sunset` headers on its
   answers). It then stays **at least two minor releases and six months**, whichever is

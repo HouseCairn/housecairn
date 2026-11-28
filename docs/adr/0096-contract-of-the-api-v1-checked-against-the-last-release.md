@@ -1,8 +1,7 @@
 # 0096. The contract of /api/v1 is checked against the schema of the last release
 
-- Status: accepted for the check (reference, oasdiff, CI step, exceptions); **proposed** for the
-  deprecation period (two minor releases and six months), which is a decision of the
-  maintainer, taken with the pull request of this record.
+- Status: accepted (the check, its exceptions, and the deprecation period of two minor releases
+  and six months, whichever is later).
 - Date: 2026-11-28
 - Amends: [0004](0004-versioned-rest-api.md) ("v1 only gets additive changes", "a
   deprecation period" without a figure)
@@ -50,7 +49,7 @@ would stay.
   staying as it is; otherwise the maintainer accepts it with one line per change in
   `scripts/api_contract/exceptions.txt`, with its reason, in the same pull request. The
   lines go at the next release, when the reference is written again.
-- **Deprecation (proposed).** A route, a field or a parameter of v1 that is to go is first
+- **Deprecation.** A route, a field or a parameter of v1 that is to go is first
   deprecated: `deprecated: true` in the schema, an entry in the release notes, and on a
   route a sunset date (`x-sunset`, `YYYY-MM-DD`) with the `Deprecation` (RFC 9745) and
   `Sunset` (RFC 8594) headers on its answers. It stays **at least two minor releases and
