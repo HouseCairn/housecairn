@@ -79,10 +79,19 @@ uv run mypy src scripts
 uv run pytest -n auto --cov=housecairn --cov-fail-under=85
 uv run python manage.py makemigrations --check --dry-run
 uv run python manage.py spectacular --validate --fail-on-warn --file /dev/null
+uv run python scripts/check_api_contract.py   # needs oasdiff, see below
 uv run python manage.py build_design_tokens --check
 uv run python manage.py check_translations --sources
 uv run python scripts/check_external_urls.py
 ```
+
+`check_api_contract.py` compares the OpenAPI schema of your code with the one of the
+last release and fails on a change that would break a client of `/api/v1`
+([API stability](docs/api/index.md#stability-of-the-api),
+[ADR 0096](docs/adr/0096-contract-of-the-api-v1-checked-against-the-last-release.md)). It
+needs [oasdiff](https://github.com/oasdiff/oasdiff), of the version and checksum pinned in
+`.github/actions/install-oasdiff/action.yml`, on the `PATH` or in `OASDIFF`; without it, the
+script says so and `tests/test_api_contract.py` is skipped.
 
 The property-based tests ([ADR 0019](docs/adr/0019-property-based-tests.md))
 try 300 generated examples each by default; `HYPOTHESIS_PROFILE=ci` runs the
@@ -153,7 +162,7 @@ maintainer merges it ([ADR 0014](docs/adr/0014-continuous-integration-and-supply
 | --- | --- |
 | `Lint and types` | `uv sync --locked`, ruff lint and format, mypy. |
 | `Tests (SQLite)`, `Tests (PostgreSQL)` | The test suite and at least 85 % coverage, on both databases. |
-| `Django and repository checks` | Migrations, OpenAPI schema, production `check --deploy`, design tokens, translations, no external URL in templates and static files, tests of the CLA script. |
+| `Django and repository checks` | Migrations, OpenAPI schema and the contract of `/api/v1` against the last release, production `check --deploy`, design tokens, translations, no external URL in templates and static files, tests of the CLA script. |
 | `zizmor` | Security of the GitHub Actions workflows. |
 | `Dependency review` | New dependencies: no known vulnerability of moderate severity or more, a license compatible with AGPL-3.0-only. |
 | `Conventional Commits title` | The pull request title. |
