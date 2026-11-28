@@ -8,6 +8,7 @@ from django.views.i18n import set_language
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerSplitView
 
 from housecairn.accounts import views as account_views
+from housecairn.audit import views as audit_views
 from housecairn.budget import views as budget_views
 from housecairn.core import views as core_views
 from housecairn.homes import views as home_views
@@ -60,6 +61,8 @@ urlpatterns = [
         name="display-preferences",
     ),
     path("me/profile/", account_views.ProfileView.as_view(), name="profile"),
+    # The log of the person's own account: sign-ins, second factor, password (docs/adr/0097).
+    path("me/activity/", audit_views.AccountLogView.as_view(), name="account_activity"),
     # Notification channels and reminders of the person (docs/adr/0043).
     path("me/notifications/", include("housecairn.notifications.urls")),
     # API tokens of the person: list, creation (secret shown once), revocation.

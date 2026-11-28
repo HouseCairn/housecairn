@@ -25,7 +25,7 @@ from rest_framework.test import APIClient
 
 from housecairn.accounts.models import User
 from housecairn.apitokens import services as token_services
-from housecairn.audit.models import AuditEvent
+from housecairn.audit.models import AuditEvent, Scope
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
 from housecairn.instance import config, crypto, mail, registry
@@ -705,7 +705,8 @@ class TestWebScreen:
             assert "HOUSECAIRN_INVITATION_LIFETIME_DAYS: change it there." in page
             assert "Default restored." not in page
         assert not SettingValue.objects.exists()
-        assert not AuditEvent.objects.exists()
+        # The sign-in of the test client is in the log of its account (docs/adr/0097).
+        assert not AuditEvent.objects.exclude(scope=Scope.ACCOUNT).exists()
 
     def test_an_invalid_value_is_refused_with_a_message(self, admin_client: Client) -> None:
         response = post(admin_client, "email", email_port="70000", email_timeout="15")

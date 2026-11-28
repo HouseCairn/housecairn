@@ -338,7 +338,7 @@ its files, and with the account of the person who made it, which it never keeps 
 
 **Delete my account** (see [Account pages](../screens/account.md)) erases the
 account, its sign-in methods, devices, API tokens and calendar feeds, the homes where it is
-the only member (an example home is not counted: it goes with the account), and the invitations to its address. It is refused for the only
+the only member (an example home is not counted: it goes with the account), the invitations to its address, and the log of its [account activity](../screens/account-activity.md). It is refused for the only
 administrator and for the only owner of a home with other members: hand
 ownership over, or delete the home, first. The audit log keeps that it happened
 and no longer says who.

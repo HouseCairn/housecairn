@@ -7,6 +7,8 @@ the **Me** group of [More](more.md):
 - **Password**: change it, or set one if you sign in another way.
 - **Sessions**: the browsers where you are signed in; sign out one of them, or all the
   others ([Sessions](sessions.md)).
+- **Account activity**: your sign-ins, refused sign-ins, and the changes to your
+  password, second factor and passkeys (see [Account activity](account-activity.md)).
 - **Email addresses**, when the instance sends email: add or verify the
   addresses of your account.
 
