@@ -14,6 +14,9 @@ from django.utils.translation import gettext_lazy as _
 class Scope(models.TextChoices):
     HOME = "home", _("Home")
     INSTANCE = "instance", _("Instance")
+    # Sign-ins, second factors, passkeys and password of one account, read by that account
+    # only (docs/adr/0096): `target_user` is the account.
+    ACCOUNT = "account", _("Account")
 
 
 class AuditEvent(models.Model):
@@ -43,6 +46,7 @@ class AuditEvent(models.Model):
                 condition=(
                     models.Q(scope="home", home_id__isnull=False)
                     | models.Q(scope="instance", home_id__isnull=True)
+                    | models.Q(scope="account", home_id__isnull=True)
                 ),
                 name="audit_scope_matches_home",
             )

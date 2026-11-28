@@ -5,6 +5,8 @@ the **Me** group of [More](more.md):
 
 - **Account security**: passkeys, the authenticator app and recovery codes.
 - **Password**: change it, or set one if you sign in another way.
+- **Account activity**: your sign-ins, refused sign-ins, and the changes to your
+  password, second factor and passkeys (see [Account activity](account-activity.md)).
 - **Email addresses**, when the instance sends email: add or verify the
   addresses of your account.
 

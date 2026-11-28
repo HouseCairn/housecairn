@@ -19,6 +19,13 @@
       </span>
       {% include "components/icon.html" with name="chevron" class="chevron" %}
     </a>
+    <a class="row" href="{% url 'account_activity' %}">
+      <span class="row-body">
+        <span class="row-title">{% translate "Account activity" %}</span>
+        <span class="row-text">{% translate "Sign-ins and changes to how you sign in" %}</span>
+      </span>
+      {% include "components/icon.html" with name="chevron" class="chevron" %}
+    </a>
     {% if email_configured %}
     <a class="row" href="{% url 'account_email' %}">
       <span class="row-body">

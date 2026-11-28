@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**Account activity.** Security and sign-in leads to the log of your own account: each sign-in and how (password, passkey, sign-in provider, second factor), sign-outs, sign-ins refused for a wrong password or code, and the changes to your password, authenticator app, recovery codes and passkeys. Only you see it; it holds no password, code or address, and goes with your account. The log of the instance counts, by the hour, the sign-ins refused for addresses without an account, without the addresses. See [Account activity](../../../screens/account-activity.md)."
+msgstr "**Activité du compte.** Sécurité et connexion mène au journal de votre propre compte : chaque connexion et comment (mot de passe, clé d'accès, fournisseur de connexion, second facteur), les déconnexions, les connexions refusées pour un mot de passe ou un code erroné, et les changements de votre mot de passe, de votre application d'authentification, de vos codes de récupération et de vos clés d'accès. Vous seul le voyez ; il ne contient ni mot de passe, ni code, ni adresse, et part avec votre compte. Le journal de l'instance compte, par heure, les connexions refusées pour des adresses sans compte, sans les adresses. Voir [Activité du compte](../../../screens/account-activity.md)."
+

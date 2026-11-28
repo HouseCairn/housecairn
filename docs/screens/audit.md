@@ -21,4 +21,6 @@ changed, never their values. The log holds no note, cost, procedure or file, nor
 the name of a file. Until something is done in the home, the page says what will
 appear. It is deleted with the home.
 The administrator of the instance does not see it: the log of the instance is
-another one, about accounts and invitations to the instance.
+another one, about accounts and invitations to the instance. The sign-ins of each
+person and the changes to how they sign in are in their own
+[Account activity](account-activity.md).

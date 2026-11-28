@@ -104,6 +104,37 @@ LABELS: dict[str, Promise] = {
     "provider.deleted": _("Sign-in provider %(provider)s deleted"),
     "admin.user_changed": _("Account changed in the administration site"),
     "admin.user_deleted": _("Account deleted in the administration site"),
+    "signin.failed_unknown": _(
+        "Sign-ins refused in an hour for addresses without an account: %(count)s"
+    ),
+    # Account scope (docs/adr/0096).
+    "signin.password": _("Signed in with the password"),
+    "signin.password+mfa": _("Signed in with the password and %(kind)s"),
+    "signin.passkey": _("Signed in with a passkey"),
+    "signin.sso": _("Signed in through %(provider)s"),
+    "signin.sso+mfa": _("Signed in through %(provider)s and %(kind)s"),
+    "signin.other": _("Signed in"),
+    "signin.other+mfa": _("Signed in with %(kind)s"),
+    "signin.failed": _("Sign-in refused: wrong password"),
+    "signin.code_failed": _("Sign-in refused: wrong second-factor code"),
+    "signout": _("Signed out"),
+    "mfa.totp_added": _("Authenticator app added"),
+    "mfa.totp_removed": _("Authenticator app removed"),
+    "mfa.recovery_codes_created": _("Recovery codes created"),
+    "mfa.recovery_codes_regenerated": _("Recovery codes replaced by new ones"),
+    "mfa.recovery_codes_removed": _("Recovery codes removed"),
+    "passkey.added": _("Passkey added"),
+    "passkey.removed": _("Passkey removed"),
+    "password.changed": _("Password changed"),
+    "password.set": _("Password set"),
+    "password.reset": _("Password reset from the email link"),
+}
+
+# The second factor of a sign-in (`kind`), as the sentences above say it.
+FACTORS: dict[str, Promise] = {
+    "totp": _("the authenticator app"),
+    "recovery_codes": _("a recovery code"),
+    "webauthn": _("a passkey"),
 }
 
 
@@ -111,10 +142,14 @@ def label(action: str, detail: dict[str, Any]) -> str:
     """The sentence for an entry; an unknown action is shown as its code."""
     from housecairn.homes.models import Role
 
+    values = dict(detail)
+    if values.get("kind") in FACTORS:
+        # A sign-in with a second factor has its own sentence; a refused code names it.
+        values["kind"] = str(FACTORS[values["kind"]])
+        action = f"{action}+mfa" if f"{action}+mfa" in LABELS else action
     template = LABELS.get(action)
     if template is None:
         return action
-    values = dict(detail)
     for key in ("role", "previous_role"):
         if key in values and values[key] in Role.values:
             values[key] = Role(values[key]).label

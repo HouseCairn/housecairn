@@ -576,6 +576,12 @@ msgstr "Mot de passe"
 msgid "Change the password you sign in with"
 msgstr "Modifier le mot de passe avec lequel vous vous connectez"
 
+msgid "Account activity"
+msgstr "Activité du compte"
+
+msgid "Sign-ins and changes to how you sign in"
+msgstr "Connexions et changements de votre façon de vous connecter"
+
 msgid "Email addresses"
 msgstr "Adresses e-mail"
 

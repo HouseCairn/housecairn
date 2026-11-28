@@ -327,8 +327,9 @@ class TestEveryRoute:
     ) -> None:
         name, route, method = entry
         path = concrete(route, ids)
-        before = snapshot()
+        # Signed in first: a sign-in is written to the log of the account (docs/adr/0096).
         client = client_for(alice, route)
+        before = snapshot()
         if route.startswith("api/"):
             answer = getattr(client, method)(path, {}, format="json")
         else:

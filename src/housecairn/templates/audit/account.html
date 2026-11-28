@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n dates navigation %}
+{% block head_title %}{% translate "Account activity" %}{% endblock head_title %}
+{% block content %}
+  {% url 'more-security' as parent %}{% translate "Security and sign-in" as label %}{% back_link parent label %}
+  <h1>{% translate "Account activity" %}</h1>
+  <p class="small">{% translate "Sign-ins to your account, refused sign-ins, and changes to its password, second factor and passkeys, with their date. Only you see it. It holds no password, code or address, and is deleted with your account." %}</p>
+  {% if page %}
+    <ul class="card-list">
+      {% for entry in page %}
+        <li class="row">
+          <span class="row-body">
+            <span class="row-title">{{ entry.label }}</span>
+            <span class="row-text">{{ entry.created_at|moment }}</span>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">{% translate "Nothing recorded yet. Each sign-in and each change to your password, second factor or passkeys appears here with its date." %}</p>
+  {% endif %}
+  {% include "audit/_pager.html" %}
+{% endblock content %}

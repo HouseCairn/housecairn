@@ -355,11 +355,91 @@ msgstr "Compte modifié dans le site d'administration"
 msgid "Account deleted in the administration site"
 msgstr "Compte supprimé dans le site d'administration"
 
+#, python-format
+msgid "Sign-ins refused in an hour for addresses without an account: %(count)s"
+msgstr "Connexions refusées en une heure pour des adresses sans compte : %(count)s"
+
+msgid "Signed in with the password"
+msgstr "Connexion avec le mot de passe"
+
+#, python-format
+msgid "Signed in with the password and %(kind)s"
+msgstr "Connexion avec le mot de passe et %(kind)s"
+
+msgid "Signed in with a passkey"
+msgstr "Connexion avec une clé d'accès"
+
+#, python-format
+msgid "Signed in through %(provider)s"
+msgstr "Connexion par %(provider)s"
+
+#, python-format
+msgid "Signed in through %(provider)s and %(kind)s"
+msgstr "Connexion par %(provider)s et %(kind)s"
+
+msgid "Signed in"
+msgstr "Connexion"
+
+#, python-format
+msgid "Signed in with %(kind)s"
+msgstr "Connexion avec %(kind)s"
+
+msgid "Sign-in refused: wrong password"
+msgstr "Connexion refusée : mot de passe erroné"
+
+msgid "Sign-in refused: wrong second-factor code"
+msgstr "Connexion refusée : code du second facteur erroné"
+
+msgid "Signed out"
+msgstr "Déconnexion"
+
+msgid "Authenticator app added"
+msgstr "Application d'authentification ajoutée"
+
+msgid "Authenticator app removed"
+msgstr "Application d'authentification retirée"
+
+msgid "Recovery codes created"
+msgstr "Codes de récupération créés"
+
+msgid "Recovery codes replaced by new ones"
+msgstr "Codes de récupération remplacés par de nouveaux"
+
+msgid "Recovery codes removed"
+msgstr "Codes de récupération retirés"
+
+msgid "Passkey added"
+msgstr "Clé d'accès ajoutée"
+
+msgid "Passkey removed"
+msgstr "Clé d'accès retirée"
+
+msgid "Password changed"
+msgstr "Mot de passe modifié"
+
+msgid "Password set"
+msgstr "Mot de passe défini"
+
+msgid "Password reset from the email link"
+msgstr "Mot de passe réinitialisé depuis le lien de l'e-mail"
+
+msgid "the authenticator app"
+msgstr "l'application d'authentification"
+
+msgid "a recovery code"
+msgstr "un code de récupération"
+
+msgid "a passkey"
+msgstr "une clé d'accès"
+
 msgid "Home"
 msgstr "Logement"
 
 msgid "Instance"
 msgstr "Instance"
+
+msgid "Account"
+msgstr "Compte"
 
 msgid "date"
 msgstr "date"
@@ -387,3 +467,15 @@ msgstr "Plus récentes"
 
 msgid "Older"
 msgstr "Plus anciennes"
+
+msgid "Account activity"
+msgstr "Activité du compte"
+
+msgid "Security and sign-in"
+msgstr "Sécurité et connexion"
+
+msgid "Sign-ins to your account, refused sign-ins, and changes to its password, second factor and passkeys, with their date. Only you see it. It holds no password, code or address, and is deleted with your account."
+msgstr "Les connexions à votre compte, les connexions refusées et les changements de son mot de passe, de son second facteur et de ses clés d'accès, avec leur date. Vous seul le voyez. Il ne contient ni mot de passe, ni code, ni adresse, et il est supprimé avec votre compte."
+
+msgid "Nothing recorded yet. Each sign-in and each change to your password, second factor or passkeys appears here with its date."
+msgstr "Rien d'enregistré pour l'instant. Chaque connexion et chaque changement de votre mot de passe, de votre second facteur ou de vos clés d'accès apparaît ici avec sa date."
