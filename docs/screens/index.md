@@ -70,6 +70,7 @@ budget-projects
 budget-tasks
 more
 security-and-sign-in
+sessions
 account-activity
 guide
 guide-scenario

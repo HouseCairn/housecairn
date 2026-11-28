@@ -520,6 +520,48 @@ msgstr "Seul un nom d'hôte refusé change la page : toute autre 400 garde la pa
 msgid "The single sign-on provider of the `OIDC_*` variables stays a variable; others are declared in the interface (see [Single sign-on](oidc.md))."
 msgstr "Le fournisseur d'authentification unique des variables `OIDC_*` reste une variable ; les autres se déclarent dans l'interface (voir [Authentification unique](oidc.md))."
 
+msgid "Sessions"
+msgstr "Sessions"
+
+msgid "A browser stays signed in until one of two limits, set in the environment only:"
+msgstr "Un navigateur reste connecté jusqu'à l'une de deux limites, réglées dans l'environnement seulement :"
+
+msgid "What it limits"
+msgstr "Ce qu'elle limite"
+
+msgid "`HOUSECAIRN_SESSION_IDLE_DAYS`"
+msgstr "`HOUSECAIRN_SESSION_IDLE_DAYS`"
+
+msgid "Days without a request after which a session ends."
+msgstr "Jours sans requête au bout desquels une session se termine."
+
+msgid "`HOUSECAIRN_SESSION_MAX_DAYS`"
+msgstr "`HOUSECAIRN_SESSION_MAX_DAYS`"
+
+msgid "Days after its sign-in at which a session ends, however much it is used."
+msgstr "Jours après sa connexion au bout desquels une session se termine, quel que soit son usage."
+
+msgid "Each is a whole number of days from 1 to 365. An empty or invalid value keeps the default and writes a warning to the log at start-up; the instance still starts. The idle limit is never above the absolute one."
+msgstr "Chacune est un nombre entier de jours, de 1 à 365. Une valeur vide ou invalide garde la valeur par défaut et écrit un avertissement dans le journal au démarrage ; l'instance démarre quand même. La limite d'inactivité ne dépasse jamais la limite absolue."
+
+msgid "Both apply whether the person ticked **Remember me** or not. Ticked, the cookie outlives the browser within the limits; unticked, it ends with the browser."
+msgstr "Les deux s'appliquent que la personne ait coché **Se souvenir de moi** ou non. Coché, le cookie survit à la fermeture du navigateur, dans ces limites ; décoché, il se termine avec le navigateur."
+
+msgid "The idle limit is exact to the hour: a session in use is refreshed at most once an hour."
+msgstr "La limite d'inactivité est exacte à l'heure près : une session utilisée est rafraîchie au plus une fois par heure."
+
+msgid "A change takes effect at the restart. The idle limit of a session already open follows at its next refresh; the absolute one counts from its sign-in."
+msgstr "Un changement prend effet au redémarrage. La limite d'inactivité d'une session déjà ouverte suit à son prochain rafraîchissement ; la limite absolue compte depuis sa connexion."
+
+msgid "Changing or resetting the password, and adding or removing a second factor, end every other session of the person. Each person sees and ends their own sessions in [Sessions](../screens/sessions.md)."
+msgstr "Changer ou réinitialiser le mot de passe, et ajouter ou retirer un second facteur, ferment toutes les autres sessions de la personne. Chacun voit et ferme ses propres sessions dans [Sessions](../screens/sessions.md)."
+
+msgid "**API tokens and phones are not sessions**: these limits do not apply to them. An API token ends at its expiry (`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`, 90 days by default) or when it is revoked; a phone of the mobile app when it is revoked, after 90 days without use, or when its account is switched off or deleted ([API tokens](../screens/api-tokens.md))."
+msgstr "**Les jetons d'API et les téléphones ne sont pas des sessions** : ces limites ne s'y appliquent pas. Un jeton d'API se termine à son expiration (`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`, 90 jours par défaut) ou quand il est révoqué ; un téléphone de l'application mobile quand il est révoqué, après 90 jours sans usage, ou quand son compte est désactivé ou supprimé ([Jetons d'API](../screens/api-tokens.md))."
+
+msgid "See [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) for the reason of the defaults."
+msgstr "Voir l'[ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) pour la raison des valeurs par défaut."
+
 msgid "Rate limits, quotas, language, time zone and name"
 msgstr "Limites de débit, quotas, langue, fuseau horaire et nom"
 
@@ -543,4 +585,3 @@ msgstr "**Application mobile** (`HOUSECAIRN_MOBILE_APP_ENABLED`, activé par dé
 
 #~ msgid "`manage.py check --deploy` reads the variables and the defaults, not the database: a setting chosen in the interface is checked when it is saved, not at start-up."
 #~ msgstr "`manage.py check --deploy` lit les variables et les défauts, pas la base de données : un réglage choisi dans l'interface est contrôlé à l'enregistrement, pas au démarrage."
-

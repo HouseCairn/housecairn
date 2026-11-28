@@ -30,6 +30,9 @@ msgstr "**Sécurité du compte** : clés d'accès, application d'authentificatio
 msgid "**Password**: change it, or set one if you sign in another way."
 msgstr "**Mot de passe** : le changer, ou en définir un si vous vous connectez autrement."
 
+msgid "**Sessions**: the browsers where you are signed in; sign out one of them, or all the others ([Sessions](sessions.md))."
+msgstr "**Sessions** : les navigateurs où vous êtes connecté ; déconnectez l'un d'eux, ou tous les autres ([Sessions](sessions.md))."
+
 msgid "**Account activity**: your sign-ins, refused sign-ins, and the changes to your password, second factor and passkeys (see [Account activity](account-activity.md))."
 msgstr "**Activité du compte** : vos connexions, les connexions refusées, et les changements de votre mot de passe, de votre second facteur et de vos clés d'accès (voir [Activité du compte](account-activity.md))."
 

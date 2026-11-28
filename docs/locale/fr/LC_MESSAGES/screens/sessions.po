@@ -1,0 +1,46 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Sessions"
+msgstr "Sessions"
+
+msgid "The browsers where you are signed in, at `/accounts/sessions/`, from [Security and sign-in](security-and-sign-in.md)."
+msgstr "Les navigateurs où vous êtes connecté, à `/accounts/sessions/`, depuis [Sécurité et connexion](security-and-sign-in.md)."
+
+msgid "Each row is a session: the browser and the system it runs on, when it signed in and its last activity. The session you are using is marked **This device**, and comes first. The address of a browser is not kept, so it is not shown."
+msgstr "Chaque ligne est une session : le navigateur et le système sur lequel il tourne, sa connexion et sa dernière activité. La session que vous utilisez est marquée **Cet appareil**, et vient en premier. L'adresse d'un navigateur n'est pas conservée, elle n'est donc pas affichée."
+
+msgid "**Sign out** on a row ends that session: the browser is signed out at its next request."
+msgstr "**Se déconnecter** sur une ligne ferme cette session : le navigateur est déconnecté à sa prochaine requête."
+
+msgid "**Sign out all other sessions** ends every session but the one you are using."
+msgstr "**Déconnecter toutes les autres sessions** ferme toutes les sessions sauf celle que vous utilisez."
+
+msgid "You only ever see, and end, your own sessions. To end the one you are using, sign out."
+msgstr "Vous ne voyez et ne fermez jamais que vos propres sessions. Pour fermer celle que vous utilisez, déconnectez-vous."
+
+msgid "**When a session ends by itself.** After 7 days without use, and 30 days after its sign-in in any case, whether you ticked **Remember me** or not; the administrator of the instance may set other limits ([Sessions](../administration/settings.md#sessions)). Changing or resetting your password, and adding or removing a passkey, an authenticator app or recovery codes, end all your other sessions."
+msgstr "**Quand une session se termine d'elle-même.** Après 7 jours sans usage, et dans tous les cas 30 jours après sa connexion, que vous ayez coché **Se souvenir de moi** ou non ; l'administrateur de l'instance peut régler d'autres limites ([Sessions](../administration/settings.md#sessions)). Changer ou réinitialiser votre mot de passe, et ajouter ou retirer une clé d'accès, une application d'authentification ou des codes de récupération, ferment toutes vos autres sessions."
+
+msgid "**Not sessions.** The phones of the HouseCairn mobile app and the API tokens are under [API tokens and connected apps](api-tokens.md): ending your sessions does not disconnect them. Revoke a phone or a token there."
+msgstr "**Ce qui n'est pas une session.** Les téléphones de l'application mobile HouseCairn et les jetons d'API sont sous [Jetons d'API et applications connectées](api-tokens.md) : fermer vos sessions ne les déconnecte pas. Révoquez-y un téléphone ou un jeton."
+
+msgid "On a demonstration instance, the public accounts are shared: the list shows your own session only, and the other visitors' cannot be ended."
+msgstr "Sur une instance de démonstration, les comptes publics sont partagés : la liste ne montre que votre propre session, et celles des autres visiteurs ne peuvent pas être fermées."

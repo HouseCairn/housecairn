@@ -184,6 +184,34 @@ HOUSECAIRN_DISALLOWED_HOST_HINT="Add this name to the allowed_hosts option, then
 The single sign-on provider of the `OIDC_*` variables stays a variable; others are declared in
 the interface (see [Single sign-on](oidc.md)).
 
+## Sessions
+
+A browser stays signed in until one of two limits, set in the environment only:
+
+| Variable | Default | What it limits |
+| --- | --- | --- |
+| `HOUSECAIRN_SESSION_IDLE_DAYS` | `7` | Days without a request after which a session ends. |
+| `HOUSECAIRN_SESSION_MAX_DAYS` | `30` | Days after its sign-in at which a session ends, however much it is used. |
+
+- Each is a whole number of days from 1 to 365. An empty or invalid value keeps the default
+  and writes a warning to the log at start-up; the instance still starts. The idle limit is
+  never above the absolute one.
+- Both apply whether the person ticked **Remember me** or not. Ticked, the cookie outlives the
+  browser within the limits; unticked, it ends with the browser.
+- The idle limit is exact to the hour: a session in use is refreshed at most once an hour.
+- A change takes effect at the restart. The idle limit of a session already open follows at its
+  next refresh; the absolute one counts from its sign-in.
+- Changing or resetting the password, and adding or removing a second factor, end every other
+  session of the person. Each person sees and ends their own sessions in
+  [Sessions](../screens/sessions.md).
+- **API tokens and phones are not sessions**: these limits do not apply to them. An API token
+  ends at its expiry (`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`, 90 days by default) or when
+  it is revoked; a phone of the mobile app when it is revoked, after 90 days without use, or
+  when its account is switched off or deleted ([API tokens](../screens/api-tokens.md)).
+
+See [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) for the reason of the
+defaults.
+
 ## Rate limits, quotas, language, time zone and name
 
 - **Rate limits**: see [Rate limits](rate-limits.md). Each is a whole number within bounds:

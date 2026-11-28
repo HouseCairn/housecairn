@@ -576,6 +576,12 @@ msgstr "Mot de passe"
 msgid "Change the password you sign in with"
 msgstr "Modifier le mot de passe avec lequel vous vous connectez"
 
+msgid "Sessions"
+msgstr "Sessions"
+
+msgid "Where you are signed in, and signing out the others"
+msgstr "Où vous êtes connecté, et déconnecter les autres"
+
 msgid "Account activity"
 msgstr "Activité du compte"
 
@@ -618,3 +624,41 @@ msgstr "Hors ligne : données du %(when)s"
 
 msgid "Changes are off until the connection is back."
 msgstr "Les modifications sont désactivées jusqu'au retour de la connexion."
+
+msgid "The browsers where you are signed in. End a session you do not know, or one on a device you no longer use. The phones of the mobile app are under Connected apps."
+msgstr "Les navigateurs où vous êtes connecté. Fermez une session que vous ne reconnaissez pas, ou celle d'un appareil que vous n'utilisez plus. Les téléphones de l'application mobile sont sous Applications connectées."
+
+msgid "This is a demonstration account: only your own session is shown."
+msgstr "Ceci est un compte de démonstration : seule votre propre session est affichée."
+
+#, python-format
+msgid "%(browser)s on %(system)s"
+msgstr "%(browser)s sur %(system)s"
+
+msgid "Unknown browser"
+msgstr "Navigateur inconnu"
+
+msgid "This device"
+msgstr "Cet appareil"
+
+#, python-format
+msgid "Signed in: %(start)s. Last activity: %(last)s."
+msgstr "Connexion : %(start)s. Dernière activité : %(last)s."
+
+msgid "this session"
+msgstr "cette session"
+
+msgid "Sign out all other sessions"
+msgstr "Déconnecter toutes les autres sessions"
+
+#, python-format
+msgid "A session ends after %(days)s day without use."
+msgid_plural "A session ends after %(days)s days without use."
+msgstr[0] "Une session se termine après %(days)s jour sans utilisation."
+msgstr[1] "Une session se termine après %(days)s jours sans utilisation."
+
+#, python-format
+msgid "It ends %(days)s day after its sign-in in any case."
+msgid_plural "It ends %(days)s days after its sign-in in any case."
+msgstr[0] "Elle se termine dans tous les cas %(days)s jour après sa connexion."
+msgstr[1] "Elle se termine dans tous les cas %(days)s jours après sa connexion."

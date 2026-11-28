@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% comment %}
+  Replaces django-allauth's usersessions/usersession_list.html (MIT licence): one row for
+  each session, with its own end, and the end of all the others (docs/adr/0095).
+{% endcomment %}
+{% load i18n navigation dates %}
+{% block head_title %}{% translate "Sessions" %}{% endblock head_title %}
+{% block content %}
+  {% url 'more-security' as parent %}{% translate "Security and sign-in" as label %}{% back_link parent label %}
+  <h1>{% translate "Sessions" %}</h1>
+  <p class="small">{% translate "The browsers where you are signed in. End a session you do not know, or one on a device you no longer use. The phones of the mobile app are under Connected apps." %}</p>
+  {% if shared %}
+    <p class="small">{% translate "This is a demonstration account: only your own session is shown." %}</p>
+  {% endif %}
+  <ul class="list" id="sessions">
+    {% for row in rows %}
+      <li class="row">
+        <span class="row-body">
+          <span class="row-title">
+            {% if row.browser and row.system %}{% blocktranslate with browser=row.browser system=row.system %}{{ browser }} on {{ system }}{% endblocktranslate %}{% elif row.browser or row.system %}{{ row.browser|default:row.system }}{% else %}{% translate "Unknown browser" %}{% endif %}
+            {% if row.current %}<span class="badge">{% translate "This device" %}</span>{% endif %}
+          </span>
+          <span class="row-text">{% blocktranslate with start=row.session.created_at|moment last=row.session.last_seen_at|moment %}Signed in: {{ start }}. Last activity: {{ last }}.{% endblocktranslate %}</span>
+        </span>
+        {% if not row.current and not shared %}
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="session" value="{{ row.session.pk }}">
+            <button type="submit" class="button-secondary button-small">{% translate "Sign out" %}<span class="visually-hidden"> ({% translate "this session" %})</span></button>
+          </form>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% if others and not shared %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="button-secondary button-block">{% translate "Sign out all other sessions" %}</button>
+    </form>
+  {% endif %}
+  <p class="small">{% blocktranslate count days=idle_days %}A session ends after {{ days }} day without use.{% plural %}A session ends after {{ days }} days without use.{% endblocktranslate %} {% blocktranslate count days=max_days %}It ends {{ days }} day after its sign-in in any case.{% plural %}It ends {{ days }} days after its sign-in in any case.{% endblocktranslate %}</p>
+{% endblock content %}
