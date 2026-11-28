@@ -61,7 +61,7 @@ urlpatterns = [
         name="display-preferences",
     ),
     path("me/profile/", account_views.ProfileView.as_view(), name="profile"),
-    # The log of the person's own account: sign-ins, second factor, password (docs/adr/0096).
+    # The log of the person's own account: sign-ins, second factor, password (docs/adr/0097).
     path("me/activity/", audit_views.AccountLogView.as_view(), name="account_activity"),
     # Notification channels and reminders of the person (docs/adr/0043).
     path("me/notifications/", include("housecairn.notifications.urls")),

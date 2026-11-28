@@ -1,4 +1,4 @@
-"""The log of the signed-in person's own account (docs/adr/0096)."""
+"""The log of the signed-in person's own account (docs/adr/0097)."""
 
 from typing import Any
 

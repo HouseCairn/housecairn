@@ -1,4 +1,4 @@
-"""Sign-ins, second factors, passkeys and passwords in the log of the account (docs/adr/0096).
+"""Sign-ins, second factors, passkeys and passwords in the log of the account (docs/adr/0097).
 
 The entries come from the signals of Django and of django-allauth, so that every way in
 (the sign-in page, a passkey, a provider, the setup and invitation screens, the
@@ -83,7 +83,8 @@ def signed_out(sender: Any, request: HttpRequest | None, user: User | None, **kw
 def sign_in_refused(
     sender: Any, credentials: dict[str, Any], request: HttpRequest | None = None, **kwargs: Any
 ) -> None:
-    """A wrong password: in the log of the account it names, else a count without address.
+    """A wrong password: counted by the hour in the log of the account it names, else in a
+    count without address.
 
     Attempts refused by the rate limit never reach the check of the password, so they
     send no signal and write nothing (allauth's `login_failed` limit, docs/adr/0025).
@@ -91,17 +92,15 @@ def sign_in_refused(
     typed = credentials.get("email") or credentials.get(User.USERNAME_FIELD) or ""
     users = filter_users_by_email(str(typed), prefer_verified=True) if typed else []
     if len(users) == 1:
-        services.record_account("signin.failed", users[0], by_holder=False)
+        services.count_account_failure("signin.failed", users[0])
     else:
         services.count_unknown_failure()
 
 
 @receiver(mfa_signals.authentication_failed, dispatch_uid="housecairn.audit.code_refused")
 def code_refused(sender: Any, user: User, authenticator: Any, **kwargs: Any) -> None:
-    """A wrong code of the second factor, or a wrong recovery code."""
-    services.record_account(
-        "signin.code_failed", user, by_holder=False, kind=str(authenticator.type)
-    )
+    """A wrong code of the second factor, or a wrong recovery code, counted by the hour."""
+    services.count_account_failure("signin.code_failed", user, kind=str(authenticator.type))
 
 
 @receiver(mfa_signals.authenticator_added, dispatch_uid="housecairn.audit.factor_added")

@@ -1,9 +1,11 @@
 """What each audit action says, in the language of the person reading the log."""
 
+from collections.abc import Callable
 from typing import Any
 
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 
 LABELS: dict[str, Promise] = {
     # Home scope.
@@ -107,7 +109,7 @@ LABELS: dict[str, Promise] = {
     "signin.failed_unknown": _(
         "Sign-ins refused in an hour for addresses without an account: %(count)s"
     ),
-    # Account scope (docs/adr/0096).
+    # Account scope (docs/adr/0097).
     "signin.password": _("Signed in with the password"),
     "signin.password+mfa": _("Signed in with the password and %(kind)s"),
     "signin.passkey": _("Signed in with a passkey"),
@@ -115,8 +117,6 @@ LABELS: dict[str, Promise] = {
     "signin.sso+mfa": _("Signed in through %(provider)s and %(kind)s"),
     "signin.other": _("Signed in"),
     "signin.other+mfa": _("Signed in with %(kind)s"),
-    "signin.failed": _("Sign-in refused: wrong password"),
-    "signin.code_failed": _("Sign-in refused: wrong second-factor code"),
     "signout": _("Signed out"),
     "mfa.totp_added": _("Authenticator app added"),
     "mfa.totp_removed": _("Authenticator app removed"),
@@ -128,6 +128,20 @@ LABELS: dict[str, Promise] = {
     "password.changed": _("Password changed"),
     "password.set": _("Password set"),
     "password.reset": _("Password reset from the email link"),
+}
+
+# Entries that count what happened in an hour (docs/adr/0097): a sentence per number.
+COUNTED: dict[str, Callable[[int], str]] = {
+    "signin.failed": lambda n: ngettext(
+        "%(count)s failed sign-in: wrong password",
+        "%(count)s failed sign-ins: wrong password",
+        n,
+    ),
+    "signin.code_failed": lambda n: ngettext(
+        "%(count)s failed sign-in: wrong second-factor code",
+        "%(count)s failed sign-ins: wrong second-factor code",
+        n,
+    ),
 }
 
 # The second factor of a sign-in (`kind`), as the sentences above say it.
@@ -143,6 +157,9 @@ def label(action: str, detail: dict[str, Any]) -> str:
     from housecairn.homes.models import Role
 
     values = dict(detail)
+    if action in COUNTED:
+        count = int(values.get("count", 1))
+        return COUNTED[action](count) % {"count": count}
     if values.get("kind") in FACTORS:
         # A sign-in with a second factor has its own sentence; a refused code names it.
         values["kind"] = str(FACTORS[values["kind"]])

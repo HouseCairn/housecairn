@@ -384,12 +384,6 @@ msgstr "Connexion"
 msgid "Signed in with %(kind)s"
 msgstr "Connexion avec %(kind)s"
 
-msgid "Sign-in refused: wrong password"
-msgstr "Connexion refusée : mot de passe erroné"
-
-msgid "Sign-in refused: wrong second-factor code"
-msgstr "Connexion refusée : code du second facteur erroné"
-
 msgid "Signed out"
 msgstr "Déconnexion"
 
@@ -422,6 +416,18 @@ msgstr "Mot de passe défini"
 
 msgid "Password reset from the email link"
 msgstr "Mot de passe réinitialisé depuis le lien de l'e-mail"
+
+#, python-format
+msgid "%(count)s failed sign-in: wrong password"
+msgid_plural "%(count)s failed sign-ins: wrong password"
+msgstr[0] "%(count)s connexion refusée : mot de passe erroné"
+msgstr[1] "%(count)s connexions refusées : mot de passe erroné"
+
+#, python-format
+msgid "%(count)s failed sign-in: wrong second-factor code"
+msgid_plural "%(count)s failed sign-ins: wrong second-factor code"
+msgstr[0] "%(count)s connexion refusée : code du second facteur erroné"
+msgstr[1] "%(count)s connexions refusées : code du second facteur erroné"
 
 msgid "the authenticator app"
 msgstr "l'application d'authentification"

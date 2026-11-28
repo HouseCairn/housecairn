@@ -705,7 +705,7 @@ class TestWebScreen:
             assert "HOUSECAIRN_INVITATION_LIFETIME_DAYS: change it there." in page
             assert "Default restored." not in page
         assert not SettingValue.objects.exists()
-        # The sign-in of the test client is in the log of its account (docs/adr/0096).
+        # The sign-in of the test client is in the log of its account (docs/adr/0097).
         assert not AuditEvent.objects.exclude(scope=Scope.ACCOUNT).exists()
 
     def test_an_invalid_value_is_refused_with_a_message(self, admin_client: Client) -> None:

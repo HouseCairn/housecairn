@@ -8,5 +8,5 @@ class AuditConfig(AppConfig):
     verbose_name = _("Audit log")
 
     def ready(self) -> None:
-        # Sign-ins, second factors and passwords in the log of the account (docs/adr/0096).
+        # Sign-ins, second factors and passwords in the log of the account (docs/adr/0097).
         from housecairn.audit import signals  # noqa: F401

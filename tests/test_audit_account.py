@@ -1,13 +1,15 @@
-"""The log of an account: sign-ins, second factor, passkeys, password (docs/adr/0096).
+"""The log of an account: sign-ins, second factor, passkeys, password (docs/adr/0097).
 
 Each event runs through the screen or the flow of allauth that a person uses, so that the
 entry is written by the signal the real code sends. A passkey cannot be made without a
 browser: its sign-in, addition and removal are driven through allauth's flows instead.
 """
 
+import datetime
 import json
 from collections.abc import Callable, Iterator
 from typing import Any
+from unittest import mock
 
 import pytest
 from allauth.account.forms import default_token_generator
@@ -23,7 +25,7 @@ from allauth.mfa.totp.internal.auth import (
     hotp_value,
     yield_hotp_counters_from_time,
 )
-from django.contrib.auth import login
+from django.contrib.auth import authenticate, login
 from django.contrib.sessions.backends.db import SessionStore
 from django.core.cache import cache
 from django.test import Client, RequestFactory
@@ -144,9 +146,10 @@ class TestRefusedSignIn:
         self, client: Client, alice: User
     ) -> None:
         assert sign_in(client, alice, "wrong-password-123").status_code == 200
-        assert log(alice) == [("signin.failed", {})]
+        assert log(alice) == [("signin.failed", {"count": 1})]
         entry = AuditEvent.objects.get(scope=Scope.ACCOUNT)
         assert entry.actor is None
+        assert entry.label == "1 failed sign-in: wrong password"
         assert "wrong-password-123" not in everything_stored()
 
     def test_an_unknown_address_is_a_count_without_the_address(
@@ -172,9 +175,9 @@ class TestRefusedSignIn:
         limit = int(ratelimits.rates()["login_failed"].split(",")[1].split("/")[0])
         pages = [sign_in(client, alice, f"wrong-{n}").text for n in range(limit + 7)]
         assert all("Too many failed login attempts" in page for page in pages[limit:])
-        # One entry per password checked; the attempts the limit stops before the check
-        # write nothing.
-        assert log(alice) == [("signin.failed", {})] * limit
+        # One entry for the hour, counting the passwords checked; the attempts the limit
+        # stops before the check are not counted.
+        assert log(alice) == [("signin.failed", {"count": limit})]
 
     def test_a_wrong_code_of_the_second_factor_is_recorded(
         self, client: Client, alice: User
@@ -182,8 +185,84 @@ class TestRefusedSignIn:
         with_totp(alice)
         sign_in(client, alice)
         client.post(reverse("mfa_authenticate"), {"code": "000000"})
-        assert log(alice) == [("signin.code_failed", {"kind": "totp"})]
+        assert log(alice) == [("signin.code_failed", {"kind": "totp", "count": 1})]
         assert "000000" not in everything_stored()
+
+
+class TestRefusedSignInsByTheHour:
+    """Whoever knows an address can make its sign-ins fail: one row per hour, a count."""
+
+    HOUR = datetime.datetime(2026, 11, 28, 14, 0, tzinfo=datetime.UTC)
+
+    def fail(self, user: User, times: int, at: datetime.datetime) -> None:
+        # Through Django's own check of the password, as the sign-in page does it; the
+        # page itself stops after a few (see TestRefusedSignIn), not the count.
+        with mock.patch("django.utils.timezone.now", return_value=at):
+            for n in range(times):
+                assert authenticate(email=user.email, password=f"wrong-{n}") is None
+
+    def wrong_code(self, user: User, kind: str, at: datetime.datetime) -> None:
+        factor = Authenticator(user=user, type=kind)
+        with mock.patch("django.utils.timezone.now", return_value=at):
+            mfa_signals.authentication_failed.send(
+                sender=Authenticator,
+                request=None,
+                user=user,
+                authenticator=factor,
+                reauthentication=False,
+            )
+
+    def test_300_failures_in_an_hour_are_one_entry(self, alice: User, bob: User) -> None:
+        self.fail(alice, 300, self.HOUR + datetime.timedelta(minutes=5))
+        self.fail(alice, 1, self.HOUR + datetime.timedelta(minutes=59, seconds=59))
+        [entry] = AuditEvent.objects.filter(scope=Scope.ACCOUNT, target_user=alice)
+        assert (entry.action, entry.detail, entry.actor) == ("signin.failed", {"count": 301}, None)
+        assert entry.created_at == self.HOUR + datetime.timedelta(minutes=5)
+        assert entry.label == "301 failed sign-ins: wrong password"
+        with translation.override("fr"):
+            assert entry.label == "301 connexions refusées : mot de passe erroné"
+        assert log(bob) == []
+        assert not AuditEvent.objects.exclude(scope=Scope.ACCOUNT).exists()
+        stored = everything_stored()
+        assert "wrong-0" not in stored
+        assert alice.email not in stored
+
+    def test_two_hours_are_two_entries(self, alice: User) -> None:
+        self.fail(alice, 3, self.HOUR + datetime.timedelta(minutes=10))
+        self.fail(alice, 2, self.HOUR + datetime.timedelta(hours=1, minutes=1))
+        assert log(alice) == [("signin.failed", {"count": 3}), ("signin.failed", {"count": 2})]
+
+    def test_each_account_has_its_own_count(self, alice: User, bob: User) -> None:
+        self.fail(alice, 4, self.HOUR)
+        self.fail(bob, 1, self.HOUR)
+        assert log(alice) == [("signin.failed", {"count": 4})]
+        assert log(bob) == [("signin.failed", {"count": 1})]
+
+    def test_wrong_codes_are_counted_by_kind(self, alice: User) -> None:
+        for minute in range(3):
+            self.wrong_code(alice, "totp", self.HOUR + datetime.timedelta(minutes=minute))
+        self.wrong_code(alice, "recovery_codes", self.HOUR + datetime.timedelta(minutes=30))
+        self.wrong_code(alice, "totp", self.HOUR + datetime.timedelta(hours=1))
+        assert log(alice) == [
+            ("signin.code_failed", {"kind": "totp", "count": 3}),
+            ("signin.code_failed", {"kind": "recovery_codes", "count": 1}),
+            ("signin.code_failed", {"kind": "totp", "count": 1}),
+        ]
+        entry = AuditEvent.objects.filter(target_user=alice).order_by("created_at", "id")[0]
+        assert entry.label == "3 failed sign-ins: wrong second-factor code"
+        with translation.override("fr"):
+            assert entry.label == "3 connexions refusées : code du second facteur erroné"
+
+    def test_a_password_and_a_code_are_two_entries_of_the_hour(self, alice: User) -> None:
+        self.fail(alice, 2, self.HOUR)
+        self.wrong_code(alice, "totp", self.HOUR)
+        assert sorted(actions(alice)) == ["signin.code_failed", "signin.failed"]
+
+    def test_the_screen_shows_the_number(self, client: Client, alice: User) -> None:
+        self.fail(alice, 12, self.HOUR)
+        client.force_login(alice)
+        page = client.get(reverse("account_activity"))
+        assert "12 failed sign-ins: wrong password" in page.text
 
 
 class TestSecondFactorAndPasskeys:

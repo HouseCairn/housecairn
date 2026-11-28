@@ -30,8 +30,8 @@ msgstr "chaque connexion, et comment : avec le mot de passe, avec une clé d'acc
 msgid "each sign-out;"
 msgstr "chaque déconnexion ;"
 
-msgid "a sign-in refused because of a wrong password, or a wrong code of the second factor;"
-msgstr "une connexion refusée pour un mot de passe erroné, ou un code du second facteur erroné ;"
+msgid "the sign-ins refused because of a wrong password, or a wrong code of the second factor, counted by the hour: one line gives their number (\"12 failed sign-ins: wrong password\"), at the time of the first;"
+msgstr "les connexions refusées pour un mot de passe erroné, ou un code du second facteur erroné, comptées par heure : une ligne en donne le nombre (« 12 connexions refusées : mot de passe erroné »), à l'heure de la première ;"
 
 msgid "the authenticator app added or removed, recovery codes created, replaced by new ones or removed, a passkey added or removed;"
 msgstr "l'application d'authentification ajoutée ou retirée, des codes de récupération créés, remplacés par de nouveaux ou retirés, une clé d'accès ajoutée ou retirée ;"
@@ -42,8 +42,8 @@ msgstr "le mot de passe modifié, défini (sur un compte qui n'en avait pas) ou 
 msgid "A line never holds what was typed: no password, no code, no address. It does not hold the network address or the browser either: the email that announces a sign-in from a new browser gives them (see [Email](../administration/email.md))."
 msgstr "Une ligne ne contient jamais ce qui a été saisi : ni mot de passe, ni code, ni adresse. Elle ne contient pas non plus l'adresse réseau ni le navigateur : l'e-mail qui annonce une connexion depuis un nouveau navigateur les donne (voir [E-mail](../administration/email.md))."
 
-msgid "A refused sign-in is noted once per password checked. After a few wrong passwords the sign-in page refuses to check more for a while, and those refused attempts write nothing. A sign-in refused for an address that has no account cannot be in any account's log: the [log of the instance](instance.md) counts them by the hour, without the addresses."
-msgstr "Une connexion refusée est notée une fois par mot de passe vérifié. Après quelques mots de passe erronés, la page de connexion refuse d'en vérifier d'autres pendant un moment, et ces tentatives refusées n'écrivent rien. Une connexion refusée pour une adresse qui n'a pas de compte ne peut figurer dans le journal d'aucun compte : le [journal de l'instance](instance.md) les compte par heure, sans les adresses."
+msgid "The refused sign-ins of an hour make one line, whatever their number: whoever knows your address and tries passwords cannot push your own sign-ins out of the list. After a few wrong passwords the sign-in page refuses to check more for a while, and those refused attempts are not counted. A sign-in refused for an address that has no account cannot be in any account's log: the [log of the instance](instance.md) counts them by the hour, without the addresses."
+msgstr "Les connexions refusées d'une heure forment une seule ligne, quel que soit leur nombre : quelqu'un qui connaît votre adresse et essaie des mots de passe ne peut pas faire sortir vos propres connexions de la liste. Après quelques mots de passe erronés, la page de connexion refuse d'en vérifier d'autres pendant un moment, et ces tentatives refusées ne sont pas comptées. Une connexion refusée pour une adresse qui n'a pas de compte ne peut figurer dans le journal d'aucun compte : le [journal de l'instance](instance.md) les compte par heure, sans les adresses."
 
 msgid "The log is deleted with your account. It starts with the version that brought it, with nothing from before; while it is empty, the page says what will appear."
 msgstr "Le journal est supprimé avec votre compte. Il commence avec la version qui l'a apporté, sans rien d'antérieur ; tant qu'il est vide, la page dit ce qui y apparaîtra."

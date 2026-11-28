@@ -1,4 +1,4 @@
-# 0096. Account scope of the audit log
+# 0097. Account scope of the audit log
 
 - Status: accepted
 - Date: 2026-11-28
@@ -45,7 +45,8 @@ passkey, a provider, the setup and invitation screens, the administration site.
 - A sign-out (`user_logged_out`): `signout`.
 - A wrong password (`user_login_failed`): `signin.failed`, on the account the typed
   address belongs to, without an actor. A wrong code of the second factor
-  (`authentication_failed` of allauth.mfa): `signin.code_failed`, with its type.
+  (`authentication_failed` of allauth.mfa): `signin.code_failed`, with its type. Both
+  are counted by the hour (below).
 - The authenticator app, recovery codes and passkeys added, removed or regenerated
   (`authenticator_added`, `authenticator_removed`, `authenticator_reset`), and the
   password changed, set or reset (`password_changed`, `password_set`,
@@ -62,10 +63,19 @@ not tell which addresses exist. It goes to the instance log as one entry per hou
 `signin.failed_unknown`, whose `count` grows with each failure (its identifier is derived
 from the hour, so that two processes add to the same row). The address is never stored.
 
-**The rate limit bounds the log.** allauth refuses an attempt beyond its `login_failed`
-limit (ADR 0025) before it checks the password: no signal is sent, nothing is written.
-An account therefore gets at most one entry per password checked within that limit, and
-the addresses without an account add to a count, not to rows.
+**A refused sign-in of an account is counted by the hour.** Whoever knows an address can
+make its sign-ins fail; one row per failure would let them write about 1,440 rows a day
+in the log of that account within the rate limit, and push the person's own sign-ins
+out of sight. So an account has one `signin.failed` entry per hour, and one
+`signin.code_failed` entry per hour and type of second factor, whose `count` grows with
+each failure. Their identifier is derived from the action, the account, the type and the
+hour, as for the unknown addresses; the entry keeps the time of the first failure of
+the hour. Account activity shows the number ("12 failed sign-ins: wrong password").
+
+**The rate limit bounds the counts.** allauth refuses an attempt beyond its
+`login_failed` limit (ADR 0025) before it checks the password: no signal is sent,
+nothing is counted. A count is therefore the number of passwords checked within that
+limit, and the addresses without an account add to a count, not to rows.
 
 ## Consequences
 
@@ -76,6 +86,6 @@ the addresses without an account add to a count, not to rows.
 - The entries have no API endpoint yet: the log is read on its screen, which is exempted
   from web/API parity (ADR 0003) as the security screens of allauth it sits with are. An
   endpoint can use `audit.services.account_log` without changing the model.
-- The number of unknown-address failures is per hour, not per attempt: the time of each
-  attempt is not kept. PostgreSQL locks the row of the hour while it adds one; SQLite,
+- The number of refused sign-ins, of an account or of the unknown addresses, is per
+  hour, not per attempt: the time of each attempt is not kept. PostgreSQL locks the row of the hour while it adds one; SQLite,
   which has no row lock, may count two failures of the same instant as one.

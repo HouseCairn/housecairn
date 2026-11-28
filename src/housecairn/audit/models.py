@@ -15,7 +15,7 @@ class Scope(models.TextChoices):
     HOME = "home", _("Home")
     INSTANCE = "instance", _("Instance")
     # Sign-ins, second factors, passkeys and password of one account, read by that account
-    # only (docs/adr/0096): `target_user` is the account.
+    # only (docs/adr/0097): `target_user` is the account.
     ACCOUNT = "account", _("Account")
 
 
