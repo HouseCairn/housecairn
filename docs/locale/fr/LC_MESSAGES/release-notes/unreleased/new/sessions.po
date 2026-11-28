@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**Sessions.** **Security and sign-in, Sessions** lists the browsers where you are signed in, with their last activity, and signs out one of them or all the others. A session now ends after 7 days without use and 30 days after its sign-in in any case, **Remember me** or not; the administrator sets other limits with `HOUSECAIRN_SESSION_IDLE_DAYS` and `HOUSECAIRN_SESSION_MAX_DAYS`. Changing your password, or adding or removing a second factor, signs out your other sessions. See [Sessions](../../../screens/sessions.md)."
+msgstr "**Sessions.** **Sécurité et connexion, Sessions** liste les navigateurs où vous êtes connecté, avec leur dernière activité, et déconnecte l'un d'eux ou tous les autres. Une session se termine désormais après 7 jours sans usage, et dans tous les cas 30 jours après sa connexion, **Se souvenir de moi** ou non ; l'administrateur règle d'autres limites avec `HOUSECAIRN_SESSION_IDLE_DAYS` et `HOUSECAIRN_SESSION_MAX_DAYS`. Changer votre mot de passe, ou ajouter ou retirer un second facteur, déconnecte vos autres sessions. Voir [Sessions](../../../screens/sessions.md)."

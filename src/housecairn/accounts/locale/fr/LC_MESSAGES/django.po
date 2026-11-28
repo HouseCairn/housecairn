@@ -175,6 +175,21 @@ msgstr "Ce code n'est pas valable : il est faux, expiré ou déjà utilisé. Red
 msgid "Welcome to HouseCairn. Your administrator account is ready."
 msgstr "Bienvenue dans HouseCairn. Votre compte administrateur est prêt."
 
+msgid "This is a demonstration account: its other sessions are other visitors."
+msgstr "Ceci est un compte de démonstration : ses autres sessions sont celles d'autres visiteurs."
+
+msgid "That session is signed out."
+msgstr "Cette session est déconnectée."
+
+msgid "That session is already signed out."
+msgstr "Cette session est déjà déconnectée."
+
+msgid "Your other sessions are signed out."
+msgstr "Vos autres sessions sont déconnectées."
+
+msgid "You have no other session."
+msgstr "Vous n'avez aucune autre session."
+
 msgid "Delete my account"
 msgstr "Supprimer mon compte"
 

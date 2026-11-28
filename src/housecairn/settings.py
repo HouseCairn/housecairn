@@ -16,6 +16,7 @@ import environ
 from csp.constants import NONE, SELF
 from django.core.exceptions import ImproperlyConfigured
 
+from housecairn.accounts import session_limits
 from housecairn.core import hosthint
 from housecairn.core import prefix as url_prefix
 from housecairn.core.proxy import TrustedProxies
@@ -83,6 +84,8 @@ INSTALLED_APPS = [
     "allauth",
     "allauth.account",
     "allauth.mfa",
+    # The list of a person's sessions, to end one or all the others (docs/adr/0095).
+    "allauth.usersessions",
     "allauth.socialaccount",
     "allauth.socialaccount.providers.openid_connect",
     "rest_framework",
@@ -136,6 +139,8 @@ MIDDLEWARE = [
     "housecairn.core.middleware.RequestTooLargeMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Right after: a session past its idle or absolute limit is signed out (docs/adr/0095).
+    "housecairn.accounts.sessions.SessionLimitsMiddleware",
     # Sees every response after the views and the middleware below: what the service worker
     # may keep for reading offline, and when it must forget it (docs/adr/0065).
     "housecairn.core.offline.OfflinePagesMiddleware",
@@ -305,6 +310,23 @@ SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 SESSION_COOKIE_SECURE: bool = env.bool("SESSION_COOKIE_SECURE", default=not DEBUG)
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
+# How long a session lasts (docs/adr/0095): it ends after this many days without a request,
+# and in any case this many days after its sign-in. An empty or invalid value keeps the
+# default; the idle limit is never above the absolute one.
+HOUSECAIRN_SESSION_IDLE_DAYS: int = session_limits.days_variable(
+    "HOUSECAIRN_SESSION_IDLE_DAYS", session_limits.IDLE_DAYS_DEFAULT
+)
+HOUSECAIRN_SESSION_MAX_DAYS: int = session_limits.days_variable(
+    "HOUSECAIRN_SESSION_MAX_DAYS", session_limits.MAX_DAYS_DEFAULT
+)
+# The cookie and the stored session expire after the idle limit, pushed back as the session is
+# used; with "Remember me" the cookie outlives the browser, for as long.
+SESSION_COOKIE_AGE = session_limits.cookie_age(
+    HOUSECAIRN_SESSION_IDLE_DAYS, HOUSECAIRN_SESSION_MAX_DAYS
+)
+# The last activity of a session is written at most once an hour by the middleware above,
+# not at every request by allauth's.
+USERSESSIONS_TRACK_ACTIVITY = False
 CSRF_COOKIE_SECURE: bool = env.bool("CSRF_COOKIE_SECURE", default=not DEBUG)
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
