@@ -270,3 +270,65 @@ class SetupView(View):
         django_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         messages.success(request, _("Welcome to HouseCairn. Your administrator account is ready."))
         return redirect(reverse("instance:overview"))
+
+
+class SessionsView(LoginRequiredMixin, View):
+    """The person's sessions: where they are signed in, and a way to end one or all the
+    others (docs/adr/0095). allauth's page, at its address, with an end for each row."""
+
+    template_name = "usersessions/usersession_list.html"
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        from housecairn.accounts import sessions
+        from housecairn.demo import mode
+
+        user: User = request.user  # type: ignore[assignment]
+        # A public account of a demonstration instance is shared by every visitor: each one
+        # sees their own session, never the others' browsers.
+        shared = mode.is_on() and mode.is_demo_address(user.email)
+        current = request.session.session_key
+        rows = [
+            {
+                "session": s,
+                "current": s.session_key == current,
+                "browser": sessions.device(s.user_agent)[0],
+                "system": sessions.device(s.user_agent)[1],
+            }
+            for s in sessions.list_sessions(request, user)
+            if not shared or s.session_key == current
+        ]
+        return TemplateResponse(
+            request,
+            self.template_name,
+            {
+                "rows": rows,
+                "others": sum(1 for r in rows if not r["current"]),
+                "shared": shared,
+                "idle_days": min(
+                    settings.HOUSECAIRN_SESSION_IDLE_DAYS, settings.HOUSECAIRN_SESSION_MAX_DAYS
+                ),
+                "max_days": settings.HOUSECAIRN_SESSION_MAX_DAYS,
+            },
+        )
+
+    def post(self, request: HttpRequest) -> HttpResponse:
+        from housecairn.accounts import sessions
+        from housecairn.demo import mode
+
+        user: User = request.user  # type: ignore[assignment]
+        if mode.is_on() and mode.is_demo_address(user.email):
+            raise mode.DemoRefusedError(
+                _("This is a demonstration account: its other sessions are other visitors.")
+            )
+        if "session" in request.POST:
+            if sessions.end_session(request, user, request.POST["session"]):
+                messages.success(request, _("That session is signed out."))
+            else:
+                messages.error(request, _("That session is already signed out."))
+        else:
+            count = sessions.end_other_sessions(request, user)
+            if count:
+                messages.success(request, _("Your other sessions are signed out."))
+            else:
+                messages.info(request, _("You have no other session."))
+        return redirect(reverse("usersessions_list"))

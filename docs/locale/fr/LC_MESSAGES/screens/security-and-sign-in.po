@@ -30,6 +30,9 @@ msgstr "**Sécurité du compte** : clés d'accès, application d'authentificatio
 msgid "**Password**: change it, or set one if you sign in another way."
 msgstr "**Mot de passe** : le changer, ou en définir un si vous vous connectez autrement."
 
+msgid "**Sessions**: the browsers where you are signed in; sign out one of them, or all the others ([Sessions](sessions.md))."
+msgstr "**Sessions** : les navigateurs où vous êtes connecté ; déconnectez l'un d'eux, ou tous les autres ([Sessions](sessions.md))."
+
 msgid "**Email addresses**, when the instance sends email: add or verify the addresses of your account."
 msgstr "**Adresses e-mail**, quand l'instance envoie des e-mails : ajouter ou vérifier les adresses de votre compte."
 

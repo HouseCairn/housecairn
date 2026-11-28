@@ -138,7 +138,7 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
             _("Security and sign-in"),
             reverse("more-security"),
             _("Passkeys, password, email addresses, deleting your account"),
-            ("more-security", "mfa_*", "account_*"),
+            ("more-security", "mfa_*", "account_*", "usersessions_*"),
             icon="shield",
         ),
     ]

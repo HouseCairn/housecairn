@@ -108,6 +108,8 @@ urlpatterns = [
     path("accounts/email/", account_views.email_addresses),
     path("accounts/password/reset/", account_views.password_reset),
     path("accounts/password/reset/done/", account_views.password_reset_done),
+    # The person's sessions, with an end for each one (docs/adr/0095); allauth's name.
+    path("accounts/sessions/", account_views.SessionsView.as_view()),
     path("accounts/", include("allauth.urls")),
     path("admin/", admin.site.urls),
     path("api/v1/", include("housecairn.api_urls")),

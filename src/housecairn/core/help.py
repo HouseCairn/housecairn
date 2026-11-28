@@ -168,6 +168,7 @@ HELP_PAGES: dict[str, str] = {
     "reports:reopen": "screens/report/",
     "more": "screens/more/",
     "more-security": "screens/security-and-sign-in/",
+    "usersessions_list": "screens/sessions/",
     "api-tokens:list": "screens/api-tokens/",
     "api-tokens:new": "screens/api-tokens/",
     "api-tokens:revoke": "screens/api-tokens/",
