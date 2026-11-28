@@ -8,4 +8,6 @@ class AccountsConfig(AppConfig):
     verbose_name = _("Accounts")
 
     def ready(self) -> None:
-        from housecairn.accounts import signals  # noqa: F401
+        from housecairn.accounts import sessions, signals  # noqa: F401
+
+        sessions.connect()
