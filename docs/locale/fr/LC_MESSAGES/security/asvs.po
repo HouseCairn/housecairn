@@ -1,0 +1,2114 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "ASVS checklist"
+msgstr "Liste de contrôle ASVS"
+
+msgid "The [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) (ASVS) 5.0.0, Levels 1 and 2, is the security checklist of HouseCairn 1.0. This page gives the state of each of its requirements in this version, with the evidence in the code, a test or an architecture decision record, and what is missing when a requirement is not met."
+msgstr "L'[OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) (ASVS) 5.0.0, niveaux 1 et 2, est la liste de contrôle de sécurité de HouseCairn 1.0. Cette page donne l'état de chacune de ses exigences dans cette version, avec la preuve dans le code, un test ou un enregistrement de décision d'architecture, et ce qui manque quand une exigence n'est pas atteinte."
+
+msgid "The requirements are those of the official release of the standard (tag `v5.0.0_release` of the [OWASP/ASVS](https://github.com/OWASP/ASVS) repository); their text is there. A status is one of:"
+msgstr "Les exigences sont celles de la version officielle du standard (étiquette `v5.0.0_release` du dépôt [OWASP/ASVS](https://github.com/OWASP/ASVS)) ; leur texte s'y trouve. Un état est l'un de :"
+
+msgid "**met**: verified in the code or by a test;"
+msgstr "**atteinte** : vérifiée dans le code ou par un test ;"
+
+msgid "**partial**: part of the requirement holds, the remark says what is missing;"
+msgstr "**partielle** : une partie de l'exigence tient, la remarque dit ce qui manque ;"
+
+msgid "**not met**: the requirement does not hold yet;"
+msgstr "**non atteinte** : l'exigence ne tient pas encore ;"
+
+msgid "**not applicable**: the application has no such feature."
+msgstr "**sans objet** : l'application n'a pas cette fonction."
+
+msgid "The threats behind these requirements are in the [threat model](threat-model.md)."
+msgstr "Les menaces qui justifient ces exigences sont dans le [modèle de menace](threat-model.md)."
+
+msgid "Summary"
+msgstr "Résumé"
+
+msgid "Status"
+msgstr "État"
+
+msgid "Requirements"
+msgstr "Exigences"
+
+msgid "met"
+msgstr "atteinte"
+
+msgid "142"
+msgstr "142"
+
+msgid "partial"
+msgstr "partielle"
+
+msgid "68"
+msgstr "68"
+
+msgid "not met"
+msgstr "non atteinte"
+
+msgid "9"
+msgstr "9"
+
+msgid "not applicable"
+msgstr "sans objet"
+
+msgid "34"
+msgstr "34"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "253"
+msgstr "253"
+
+msgid "V1 Encoding and Sanitization"
+msgstr "V1 Encodage et assainissement"
+
+msgid "Requirement"
+msgstr "Exigence"
+
+msgid "Level"
+msgstr "Niveau"
+
+msgid "Evidence"
+msgstr "Preuve"
+
+msgid "Remark"
+msgstr "Remarque"
+
+msgid "V1.1.1"
+msgstr "V1.1.1"
+
+msgid "2"
+msgstr "2"
+
+msgid "`src/housecairn/settings.py`"
+msgstr "`src/housecairn/settings.py`"
+
+msgid "Decoding is left to Django and DRF, which decode each request once; no dedicated review of double decoding was found."
+msgstr "Le décodage est laissé à Django et DRF, qui décodent chaque requête une fois ; aucune revue dédiée du double décodage n'a été trouvée."
+
+msgid "V1.1.2"
+msgstr "V1.1.2"
+
+msgid "`src/housecairn/tasks/markup.py`, `tests/test_tasks_markup.py`, `tests/test_tasks_files.py`"
+msgstr "`src/housecairn/tasks/markup.py`, `tests/test_tasks_markup.py`, `tests/test_tasks_files.py`"
+
+msgid "Django templates escape at render time and the API renders JSON only."
+msgstr "Les gabarits Django échappent au rendu et l'API ne renvoie que du JSON."
+
+msgid "V1.2.1"
+msgstr "V1.2.1"
+
+msgid "1"
+msgstr "1"
+
+msgid "`src/housecairn/tasks/markup.py`, `src/housecairn/guide/terms.py`, `tests/test_tasks_markup.py`"
+msgstr "`src/housecairn/tasks/markup.py`, `src/housecairn/guide/terms.py`, `tests/test_tasks_markup.py`"
+
+msgid "Autoescaping templates, format_html for built markup, and fixed file names in headers."
+msgstr "Gabarits à échappement automatique, format_html pour le balisage construit et noms de fichiers fixes dans les en-têtes."
+
+msgid "V1.2.2"
+msgstr "V1.2.2"
+
+msgid "`src/housecairn/tasks/markup.py`, `src/housecairn/projects/links.py`, `src/housecairn/core/redirects.py`, `tests/test_redirects.py`, `tests/test_tasks_markup.py`"
+msgstr "`src/housecairn/tasks/markup.py`, `src/housecairn/projects/links.py`, `src/housecairn/core/redirects.py`, `tests/test_redirects.py`, `tests/test_tasks_markup.py`"
+
+msgid "URLs are built with reverse and urlencode; user links keep http and https only."
+msgstr "Les adresses sont construites avec reverse et urlencode ; les liens saisis ne gardent que http et https."
+
+msgid "V1.2.3"
+msgstr "V1.2.3"
+
+msgid "`src/housecairn/settings.py`, `tests/test_security.py`"
+msgstr "`src/housecairn/settings.py`, `tests/test_security.py`"
+
+msgid "No inline script is allowed by the CSP and JSON is produced by DRF's renderer."
+msgstr "La CSP n'autorise aucun script en ligne et le JSON est produit par le moteur de rendu de DRF."
+
+msgid "V1.2.4"
+msgstr "V1.2.4"
+
+msgid "`src/housecairn/core/services.py`, `src/housecairn/instance/management/commands/backup_instance.py`"
+msgstr "`src/housecairn/core/services.py`, `src/housecairn/instance/management/commands/backup_instance.py`"
+
+msgid "Queries go through the Django ORM; raw SQL uses fixed statements and a quoted database name."
+msgstr "Les requêtes passent par l'ORM de Django ; le SQL brut utilise des instructions fixes et un nom de base cité."
+
+msgid "V1.2.5"
+msgstr "V1.2.5"
+
+msgid "`src/housecairn/entrypoint.py`, `src/housecairn/instance/management/commands/backup_instance.py`, `src/housecairn/instance/management/commands/restore_instance.py`"
+msgstr "`src/housecairn/entrypoint.py`, `src/housecairn/instance/management/commands/backup_instance.py`, `src/housecairn/instance/management/commands/restore_instance.py`"
+
+msgid "Processes are started with fixed argument lists, never through a shell."
+msgstr "Les processus sont lancés avec des listes d'arguments fixes, jamais par un shell."
+
+msgid "V1.2.6"
+msgstr "V1.2.6"
+
+msgid "The application has no LDAP integration."
+msgstr "L'application n'a aucune intégration LDAP."
+
+msgid "V1.2.7"
+msgstr "V1.2.7"
+
+msgid "The application runs no XPath queries."
+msgstr "L'application n'exécute aucune requête XPath."
+
+msgid "V1.2.8"
+msgstr "V1.2.8"
+
+msgid "The application uses no LaTeX processor."
+msgstr "L'application n'utilise aucun processeur LaTeX."
+
+msgid "V1.2.9"
+msgstr "V1.2.9"
+
+msgid "`src/housecairn/homes/restore.py`"
+msgstr "`src/housecairn/homes/restore.py`"
+
+msgid "No regular expression is built from user input; the one built from names uses re.escape."
+msgstr "Aucune expression régulière n'est construite à partir d'une saisie ; celle construite à partir de noms utilise re.escape."
+
+msgid "V1.3.1"
+msgstr "V1.3.1"
+
+msgid "`src/housecairn/tasks/markup.py`"
+msgstr "`src/housecairn/tasks/markup.py`"
+
+msgid "There is no WYSIWYG or HTML input; procedures are Markdown with raw HTML disabled."
+msgstr "Il n'y a aucune saisie WYSIWYG ou HTML ; les procédures sont en Markdown sans HTML brut."
+
+msgid "V1.3.2"
+msgstr "V1.3.2"
+
+msgid "No eval of user input; the CSP forbids unsafe-eval and inline scripts."
+msgstr "Aucun eval de saisie ; la CSP interdit unsafe-eval et les scripts en ligne."
+
+msgid "V1.3.3"
+msgstr "V1.3.3"
+
+msgid "`src/housecairn/tasks/files.py`, `tests/test_control_characters.py`"
+msgstr "`src/housecairn/tasks/files.py`, `tests/test_control_characters.py`"
+
+msgid "Control and format characters are removed and lengths are bounded before names reach logs, disk or headers."
+msgstr "Les caractères de contrôle et de format sont retirés et les longueurs bornées avant que les noms n'atteignent les journaux, le disque ou les en-têtes."
+
+msgid "V1.3.4"
+msgstr "V1.3.4"
+
+msgid "`tests/test_photos.py`, `src/housecairn/labels/qr.py`"
+msgstr "`tests/test_photos.py`, `src/housecairn/labels/qr.py`"
+
+msgid "Uploaded SVG is refused; the only SVG served is built by the application from integers."
+msgstr "Les SVG envoyés sont refusés ; le seul SVG servi est construit par l'application à partir d'entiers."
+
+msgid "V1.3.5"
+msgstr "V1.3.5"
+
+msgid "`src/housecairn/tasks/markup.py`, `tests/test_tasks_markup.py`, [ADR 0031](../adr/0031-tasks-occurrences-and-recurrence.md)"
+msgstr "`src/housecairn/tasks/markup.py`, `tests/test_tasks_markup.py`, [ADR 0031](../adr/0031-tasks-occurrences-and-recurrence.md)"
+
+msgid "Markdown is rendered with raw HTML and images disabled and only http or https links."
+msgstr "Le Markdown est rendu sans HTML brut ni images et avec des liens http ou https seulement."
+
+msgid "V1.3.6"
+msgstr "V1.3.6"
+
+msgid "`src/housecairn/core/netguard.py`, `tests/test_netguard.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md)"
+msgstr "`src/housecairn/core/netguard.py`, `tests/test_netguard.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md)"
+
+msgid "Outgoing calls allow only http and https, web ports and public addresses, checked again at each redirect."
+msgstr "Les appels sortants n'autorisent que http et https, les ports web et les adresses publiques, vérifiés à chaque redirection."
+
+msgid "V1.3.7"
+msgstr "V1.3.7"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/notifications/outbound.py`, [ADR 0064](../adr/0064-every-apprise-service-with-a-fixed-format.md)"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/notifications/outbound.py`, [ADR 0064](../adr/0064-every-apprise-service-with-a-fixed-format.md)"
+
+msgid "Templates come from the code base only; notification formats are fixed."
+msgstr "Les gabarits viennent du code seulement ; les formats des notifications sont fixes."
+
+msgid "V1.3.8"
+msgstr "V1.3.8"
+
+msgid "JNDI is a Java feature; the application is written in Python."
+msgstr "JNDI est une fonction de Java ; l'application est écrite en Python."
+
+msgid "V1.3.9"
+msgstr "V1.3.9"
+
+msgid "`src/housecairn/settings.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
+msgstr "`src/housecairn/settings.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
+
+msgid "The cache holds rate limit counters only, under keys built by the framework."
+msgstr "Le cache ne contient que les compteurs des limites de débit, sous des clés construites par le framework."
+
+msgid "V1.3.10"
+msgstr "V1.3.10"
+
+msgid "`src/housecairn/homes/exports.py`"
+msgstr "`src/housecairn/homes/exports.py`"
+
+msgid "Format strings are constants of the code; user values are only passed as arguments."
+msgstr "Les chaînes de format sont des constantes du code ; les valeurs saisies ne sont passées qu'en arguments."
+
+msgid "V1.3.11"
+msgstr "V1.3.11"
+
+msgid "`src/housecairn/instance/mail.py`"
+msgstr "`src/housecairn/instance/mail.py`"
+
+msgid "Mail is sent through Django, which refuses line breaks in headers."
+msgstr "Les mails partent par Django, qui refuse les retours à la ligne dans les en-têtes."
+
+msgid "V1.4.1"
+msgstr "V1.4.1"
+
+msgid "The application is written in Python, a memory-safe language."
+msgstr "L'application est écrite en Python, un langage sûr pour la mémoire."
+
+msgid "V1.4.2"
+msgstr "V1.4.2"
+
+msgid "`tests/test_decimal_fields.py`"
+msgstr "`tests/test_decimal_fields.py`"
+
+msgid "Python integers do not overflow and model fields bound values, but no systematic range review was found."
+msgstr "Les entiers de Python ne débordent pas et les champs des modèles bornent les valeurs, mais aucune revue systématique des bornes n'a été trouvée."
+
+msgid "V1.4.3"
+msgstr "V1.4.3"
+
+msgid "Memory is managed by the Python runtime."
+msgstr "La mémoire est gérée par l'environnement d'exécution de Python."
+
+msgid "V1.5.1"
+msgstr "V1.5.1"
+
+msgid "`src/housecairn/tasks/files.py`"
+msgstr "`src/housecairn/tasks/files.py`"
+
+msgid "No XML is parsed; office files are recognized by the names of their zip entries only."
+msgstr "Aucun XML n'est analysé ; les fichiers bureautiques sont reconnus par les seuls noms de leurs entrées zip."
+
+msgid "V1.5.2"
+msgstr "V1.5.2"
+
+msgid "`src/housecairn/homes/restore.py`, `tests/test_restore_security.py`"
+msgstr "`src/housecairn/homes/restore.py`, `tests/test_restore_security.py`"
+
+msgid "Untrusted data is read as JSON only and restored values are checked field by field."
+msgstr "Les données non fiables sont lues en JSON seulement et les valeurs restaurées sont vérifiées champ par champ."
+
+msgid "V2 Validation and Business Logic"
+msgstr "V2 Validation et logique métier"
+
+msgid "V2.1.1"
+msgstr "V2.1.1"
+
+msgid "[ADR 0030](../adr/0030-photo-storage-and-processing.md), [ADR 0034](../adr/0034-task-attachments.md), [ADR 0048](../adr/0048-export-format-and-restore.md)"
+msgstr "[ADR 0030](../adr/0030-photo-storage-and-processing.md), [ADR 0034](../adr/0034-task-attachments.md), [ADR 0048](../adr/0048-export-format-and-restore.md)"
+
+msgid "Validation rules are documented per feature in ADRs, not in one document of input rules."
+msgstr "Les règles de validation sont documentées fonction par fonction dans les ADR, pas dans un document unique."
+
+msgid "V2.1.2"
+msgstr "V2.1.2"
+
+msgid "[ADR 0006](../adr/0006-home-scoping.md), [ADR 0069](../adr/0069-restore-as-a-copy-with-new-identifiers.md)"
+msgstr "[ADR 0006](../adr/0006-home-scoping.md), [ADR 0069](../adr/0069-restore-as-a-copy-with-new-identifiers.md)"
+
+msgid "Consistency rules such as same-home references are documented in ADRs, without a complete list."
+msgstr "Les règles de cohérence, comme les références au même logement, sont documentées dans les ADR, sans liste complète."
+
+msgid "V2.1.3"
+msgstr "V2.1.3"
+
+msgid "[ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md), [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md), [ADR 0030](../adr/0030-photo-storage-and-processing.md)"
+msgstr "[ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md), [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md), [ADR 0030](../adr/0030-photo-storage-and-processing.md)"
+
+msgid "Rate limits per address and per person and quotas per home are documented with their defaults."
+msgstr "Les limites de débit par adresse et par personne et les quotas par logement sont documentés avec leurs valeurs par défaut."
+
+msgid "V2.2.1"
+msgstr "V2.2.1"
+
+msgid "`src/housecairn/tasks/files.py`, `src/housecairn/projects/links.py`, `tests/test_instance_limits.py`, `tests/test_decimal_fields.py`"
+msgstr "`src/housecairn/tasks/files.py`, `src/housecairn/projects/links.py`, `tests/test_instance_limits.py`, `tests/test_decimal_fields.py`"
+
+msgid "Forms and serializers validate against allow lists, ranges and formats on the server."
+msgstr "Les formulaires et sérialiseurs valident sur le serveur par listes autorisées, bornes et formats."
+
+msgid "V2.2.2"
+msgstr "V2.2.2"
+
+msgid "[ADR 0002](../adr/0002-single-service-layer.md), [ADR 0003](../adr/0003-web-api-parity.md), `src/housecairn/homes/services.py`"
+msgstr "[ADR 0002](../adr/0002-single-service-layer.md), [ADR 0003](../adr/0003-web-api-parity.md), `src/housecairn/homes/services.py`"
+
+msgid "Validation lives in a single service layer shared by the web and the API."
+msgstr "La validation vit dans une seule couche de services partagée par le web et l'API."
+
+msgid "V2.2.3"
+msgstr "V2.2.3"
+
+msgid "`tests/test_restore_security.py`, `tests/test_tasks_files.py`"
+msgstr "`tests/test_restore_security.py`, `tests/test_tasks_files.py`"
+
+msgid "References across homes or to another task's occurrence are refused."
+msgstr "Les références vers un autre logement ou vers l'occurrence d'une autre tâche sont refusées."
+
+msgid "V2.3.1"
+msgstr "V2.3.1"
+
+msgid "`tests/test_admin_login.py`, `tests/test_signup.py`, `tests/test_setup_screen.py`"
+msgstr "`tests/test_admin_login.py`, `tests/test_signup.py`, `tests/test_setup_screen.py`"
+
+msgid "Sign-in stages, sign-up challenges and the setup code must be completed in order and once."
+msgstr "Les étapes de connexion, les défis d'inscription et le code d'installation doivent être franchis dans l'ordre et une seule fois."
+
+msgid "V2.3.2"
+msgstr "V2.3.2"
+
+msgid "`src/housecairn/homes/quotas.py`, `src/housecairn/instance/ratelimits.py`, `tests/test_instance_limits.py`"
+msgstr "`src/housecairn/homes/quotas.py`, `src/housecairn/instance/ratelimits.py`, `tests/test_instance_limits.py`"
+
+msgid "V2.3.3"
+msgstr "V2.3.3"
+
+msgid "`src/housecairn/accounts/services.py`, `tests/test_tasks_files.py`"
+msgstr "`src/housecairn/accounts/services.py`, `tests/test_tasks_files.py`"
+
+msgid "Business operations run in database transactions and files are erased only after commit."
+msgstr "Les opérations métier s'exécutent dans des transactions et les fichiers ne sont effacés qu'après validation."
+
+msgid "V2.3.4"
+msgstr "V2.3.4"
+
+msgid "`src/housecairn/stock/services.py`, `src/housecairn/accounts/services.py`, `tests/test_oidc_signup.py`, `tests/test_setup_screen.py`"
+msgstr "`src/housecairn/stock/services.py`, `src/housecairn/accounts/services.py`, `tests/test_oidc_signup.py`, `tests/test_setup_screen.py`"
+
+msgid "Rows are locked with select_for_update and races are covered by tests."
+msgstr "Les lignes sont verrouillées avec select_for_update et les courses sont couvertes par des tests."
+
+msgid "V2.4.1"
+msgstr "V2.4.1"
+
+msgid "`src/housecairn/instance/ratelimits.py`, `src/housecairn/accounts/antibot.py`, `src/housecairn/homes/quotas.py`, [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md)"
+msgstr "`src/housecairn/instance/ratelimits.py`, `src/housecairn/accounts/antibot.py`, `src/housecairn/homes/quotas.py`, [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md)"
+
+msgid "Sign-in, sign-up, invitations and some endpoints are rate limited and files have quotas; the API has no general throttle."
+msgstr "La connexion, l'inscription, les invitations et certains points d'accès sont limités et les fichiers ont des quotas ; l'API n'a pas de limite générale."
+
+msgid "V3 Web Frontend Security"
+msgstr "V3 Sécurité de l'interface web"
+
+msgid "V3.2.1"
+msgstr "V3.2.1"
+
+msgid "`src/housecairn/tasks/files.py`, `tests/test_tasks_files.py`, `tests/test_photos.py`"
+msgstr "`src/housecairn/tasks/files.py`, `tests/test_tasks_files.py`, `tests/test_photos.py`"
+
+msgid "Files are served with a fixed type, Content-Disposition and nosniff; text is never served as a page."
+msgstr "Les fichiers sont servis avec un type fixe, Content-Disposition et nosniff ; le texte n'est jamais servi comme une page."
+
+msgid "V3.2.2"
+msgstr "V3.2.2"
+
+msgid "`src/housecairn/static/js/copy-secret.js`, `tests/test_security.py`"
+msgstr "`src/housecairn/static/js/copy-secret.js`, `tests/test_security.py`"
+
+msgid "Scripts write text with textContent; HTML fragments come escaped from the server."
+msgstr "Les scripts écrivent le texte avec textContent ; les fragments HTML arrivent échappés du serveur."
+
+msgid "V3.3.1"
+msgstr "V3.3.1"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py`"
+
+msgid "Session, CSRF and device cookies are Secure, but no cookie uses a __Host- or __Secure- prefix and the language cookie is not Secure."
+msgstr "Les cookies de session, CSRF et d'appareil sont Secure, mais aucun n'a de préfixe __Host- ou __Secure- et le cookie de langue n'est pas Secure."
+
+msgid "V3.3.2"
+msgstr "V3.3.2"
+
+msgid "Session, CSRF and device cookies are SameSite=Lax; the language cookie carries no secret."
+msgstr "Les cookies de session, CSRF et d'appareil sont SameSite=Lax ; le cookie de langue ne porte aucun secret."
+
+msgid "V3.3.3"
+msgstr "V3.3.3"
+
+msgid "Cookies keep their default names, without the __Host- prefix."
+msgstr "Les cookies gardent leurs noms par défaut, sans le préfixe __Host-."
+
+msgid "V3.3.4"
+msgstr "V3.3.4"
+
+msgid "Session, CSRF and device cookies are HttpOnly."
+msgstr "Les cookies de session, CSRF et d'appareil sont HttpOnly."
+
+msgid "V3.4.1"
+msgstr "V3.4.1"
+
+msgid "`src/housecairn/settings.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+msgstr "`src/housecairn/settings.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+
+msgid "HSTS lasts one year by default, but includeSubDomains is opt-in."
+msgstr "HSTS dure un an par défaut, mais includeSubDomains est optionnel."
+
+msgid "V3.4.2"
+msgstr "V3.4.2"
+
+msgid "The application sends no CORS header, so browsers keep refusing cross-origin reads."
+msgstr "L'application n'envoie aucun en-tête CORS, donc les navigateurs refusent les lectures d'une autre origine."
+
+msgid "V3.4.3"
+msgstr "V3.4.3"
+
+msgid "`src/housecairn/settings.py`, `tests/test_security.py`, [ADR 0011](../adr/0011-no-external-resources-and-csp.md)"
+msgstr "`src/housecairn/settings.py`, `tests/test_security.py`, [ADR 0011](../adr/0011-no-external-resources-and-csp.md)"
+
+msgid "V3.4.4"
+msgstr "V3.4.4"
+
+msgid "V3.4.5"
+msgstr "V3.4.5"
+
+msgid "`src/housecairn/settings.py`, `tests/test_referrer_policy.py`, [ADR 0076](../adr/0076-referrer-policy-in-the-page.md)"
+msgstr "`src/housecairn/settings.py`, `tests/test_referrer_policy.py`, [ADR 0076](../adr/0076-referrer-policy-in-the-page.md)"
+
+msgid "V3.4.6"
+msgstr "V3.4.6"
+
+msgid "`src/housecairn/settings.py`, `tests/test_ingress_app.py`, [ADR 0055](../adr/0055-serving-under-a-path-prefix.md)"
+msgstr "`src/housecairn/settings.py`, `tests/test_ingress_app.py`, [ADR 0055](../adr/0055-serving-under-a-path-prefix.md)"
+
+msgid "frame-ancestors is none by default, or self when same-origin framing is enabled."
+msgstr "frame-ancestors vaut none par défaut, ou self quand l'intégration de même origine est activée."
+
+msgid "V3.5.1"
+msgstr "V3.5.1"
+
+msgid "Django's CSRF check applies to forms and session API calls; tokens are sent in a header, not a cookie."
+msgstr "La vérification CSRF de Django s'applique aux formulaires et aux appels d'API par session ; les jetons passent par un en-tête, pas un cookie."
+
+msgid "V3.5.2"
+msgstr "V3.5.2"
+
+msgid "Protection relies on CSRF tokens and bearer headers, not on CORS preflight."
+msgstr "La protection repose sur les jetons CSRF et les en-têtes bearer, pas sur le contrôle préalable CORS."
+
+msgid "V3.5.3"
+msgstr "V3.5.3"
+
+msgid "`tests/test_household.py`, `tests/test_sessions.py`"
+msgstr "`tests/test_household.py`, `tests/test_sessions.py`"
+
+msgid "Changes use POST forms or unsafe API methods; sign-out by GET shows a confirmation form."
+msgstr "Les modifications passent par des formulaires POST ou des méthodes d'API non sûres ; la déconnexion par GET affiche un formulaire de confirmation."
+
+msgid "V3.5.4"
+msgstr "V3.5.4"
+
+msgid "[ADR 0055](../adr/0055-serving-under-a-path-prefix.md)"
+msgstr "[ADR 0055](../adr/0055-serving-under-a-path-prefix.md)"
+
+msgid "One application per origin by default, but serving under a path prefix can share an origin with another application."
+msgstr "Une application par origine par défaut, mais le service sous un préfixe de chemin peut partager l'origine d'une autre application."
+
+msgid "V3.5.5"
+msgstr "V3.5.5"
+
+msgid "`src/housecairn/templates/core/service-worker.js`"
+msgstr "`src/housecairn/templates/core/service-worker.js`"
+
+msgid "The service worker ignores messages of another origin and unknown message types."
+msgstr "Le service worker ignore les messages d'une autre origine et les types de message inconnus."
+
+msgid "V3.7.1"
+msgstr "V3.7.1"
+
+msgid "`tests/test_security.py`"
+msgstr "`tests/test_security.py`"
+
+msgid "Only HTML, CSS and vendored JavaScript with a recorded hash are used, no plugins."
+msgstr "Seuls HTML, CSS et du JavaScript intégré à empreinte enregistrée sont utilisés, sans greffon."
+
+msgid "V3.7.2"
+msgstr "V3.7.2"
+
+msgid "`src/housecairn/core/redirects.py`, `tests/test_redirects.py`, `tests/test_account_screens.py`"
+msgstr "`src/housecairn/core/redirects.py`, `tests/test_redirects.py`, `tests/test_account_screens.py`"
+
+msgid "Redirect targets must be paths of the site; another host is refused."
+msgstr "Les cibles de redirection doivent être des chemins du site ; un autre hôte est refusé."
+
+msgid "V4 API and Web Service"
+msgstr "V4 API et services web"
+
+msgid "V4.1.1"
+msgstr "V4.1.1"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/tasks/files.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/tasks/files.py`"
+
+msgid "Pages are text/html with UTF-8, the API is JSON and files have a fixed type."
+msgstr "Les pages sont en text/html UTF-8, l'API en JSON et les fichiers ont un type fixe."
+
+msgid "V4.1.2"
+msgstr "V4.1.2"
+
+msgid "The HTTPS redirect applies to every path but the health check, API included."
+msgstr "La redirection vers HTTPS s'applique à tous les chemins sauf le contrôle de santé, API comprise."
+
+msgid "V4.1.3"
+msgstr "V4.1.3"
+
+msgid "`src/housecairn/core/proxy.py`, `tests/test_proxy.py`"
+msgstr "`src/housecairn/core/proxy.py`, `tests/test_proxy.py`"
+
+msgid "Forwarding headers are dropped unless they come from a trusted proxy."
+msgstr "Les en-têtes de transfert sont retirés s'ils ne viennent pas d'un proxy de confiance."
+
+msgid "V4.2.1"
+msgstr "V4.2.1"
+
+msgid "`src/housecairn/core/gunicorn_logging.py`"
+msgstr "`src/housecairn/core/gunicorn_logging.py`"
+
+msgid "Message boundaries are left to Gunicorn and the reverse proxy; nothing in the code checks request smuggling."
+msgstr "Les limites des messages sont laissées à Gunicorn et au proxy inverse ; rien dans le code ne vérifie la contrebande de requêtes."
+
+msgid "V4.3.1"
+msgstr "V4.3.1"
+
+msgid "The application has no GraphQL API."
+msgstr "L'application n'a pas d'API GraphQL."
+
+msgid "V4.3.2"
+msgstr "V4.3.2"
+
+msgid "V4.4.1"
+msgstr "V4.4.1"
+
+msgid "`src/housecairn/asgi.py`"
+msgstr "`src/housecairn/asgi.py`"
+
+msgid "The application uses no WebSocket."
+msgstr "L'application n'utilise aucun WebSocket."
+
+msgid "V4.4.2"
+msgstr "V4.4.2"
+
+msgid "V4.4.3"
+msgstr "V4.4.3"
+
+msgid "V4.4.4"
+msgstr "V4.4.4"
+
+msgid "V5 File Handling"
+msgstr "V5 Gestion des fichiers"
+
+msgid "V5.1.1"
+msgstr "V5.1.1"
+
+msgid "[ADR 0030](../adr/0030-photo-storage-and-processing.md), [ADR 0034](../adr/0034-task-attachments.md), [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md), [ADR 0048](../adr/0048-export-format-and-restore.md)"
+msgstr "[ADR 0030](../adr/0030-photo-storage-and-processing.md), [ADR 0034](../adr/0034-task-attachments.md), [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md), [ADR 0048](../adr/0048-export-format-and-restore.md)"
+
+msgid "Accepted types, size limits, unpacked limits and download handling are documented per upload feature."
+msgstr "Les types acceptés, les tailles maximales, les limites décompressées et la remise en téléchargement sont documentés pour chaque envoi."
+
+msgid "V5.2.1"
+msgstr "V5.2.1"
+
+msgid "`src/housecairn/core/middleware.py`, `tests/test_photos.py`, `tests/test_tasks_files.py`"
+msgstr "`src/housecairn/core/middleware.py`, `tests/test_photos.py`, `tests/test_tasks_files.py`"
+
+msgid "Files above the configured limit are refused before being read."
+msgstr "Les fichiers au-delà de la limite configurée sont refusés avant d'être lus."
+
+msgid "V5.2.2"
+msgstr "V5.2.2"
+
+msgid "`src/housecairn/tasks/files.py`, `tests/test_photos.py`, `tests/test_tasks_files.py`"
+msgstr "`src/housecairn/tasks/files.py`, `tests/test_photos.py`, `tests/test_tasks_files.py`"
+
+msgid "The type is decided from the content and the extension is set from that type."
+msgstr "Le type est déterminé par le contenu et l'extension découle de ce type."
+
+msgid "V5.2.3"
+msgstr "V5.2.3"
+
+msgid "`src/housecairn/tasks/files.py`, `src/housecairn/homes/restore.py`, `tests/test_restore_security.py`, `tests/test_tasks_files.py`"
+msgstr "`src/housecairn/tasks/files.py`, `src/housecairn/homes/restore.py`, `tests/test_restore_security.py`, `tests/test_tasks_files.py`"
+
+msgid "Entry count and unpacked size are checked before unpacking."
+msgstr "Le nombre d'entrées et la taille décompressée sont vérifiés avant décompression."
+
+msgid "V5.3.1"
+msgstr "V5.3.1"
+
+msgid "`tests/test_tasks_files.py`"
+msgstr "`tests/test_tasks_files.py`"
+
+msgid "Uploaded files are outside every public address and served only by views."
+msgstr "Les fichiers envoyés sont hors de toute adresse publique et servis seulement par des vues."
+
+msgid "V5.3.2"
+msgstr "V5.3.2"
+
+msgid "`tests/test_photos.py`, `tests/test_tasks_files.py`, `tests/test_restore_security.py`"
+msgstr "`tests/test_photos.py`, `tests/test_tasks_files.py`, `tests/test_restore_security.py`"
+
+msgid "Stored names come from identifiers, never from the sender."
+msgstr "Les noms stockés viennent d'identifiants, jamais de l'expéditeur."
+
+msgid "V5.4.1"
+msgstr "V5.4.1"
+
+msgid "`src/housecairn/tasks/files.py`, `src/housecairn/rooms/files.py`"
+msgstr "`src/housecairn/tasks/files.py`, `src/housecairn/rooms/files.py`"
+
+msgid "Content-Disposition names files after their identifier."
+msgstr "Content-Disposition nomme les fichiers d'après leur identifiant."
+
+msgid "V5.4.2"
+msgstr "V5.4.2"
+
+msgid "`src/housecairn/tasks/vcard.py`, `src/housecairn/homes/csv_export.py`, `tests/test_tasks_files.py`"
+msgstr "`src/housecairn/tasks/vcard.py`, `src/housecairn/homes/csv_export.py`, `tests/test_tasks_files.py`"
+
+msgid "Served names are identifiers or slugs, or encoded with Django's RFC 6266 helper."
+msgstr "Les noms servis sont des identifiants ou des slugs, ou encodés avec l'outil RFC 6266 de Django."
+
+msgid "V5.4.3"
+msgstr "V5.4.3"
+
+msgid "Uploaded files are not scanned by an antivirus."
+msgstr "Les fichiers envoyés ne sont analysés par aucun antivirus."
+
+msgid "V6 Authentication"
+msgstr "V6 Authentification"
+
+msgid "V6.1.1"
+msgstr "V6.1.1"
+
+msgid "[ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md), [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md), [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md)"
+msgstr "[ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md), [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md), [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md)"
+
+msgid "Rate limits, the sign-up proof of work and the counters are documented."
+msgstr "Les limites de débit, la preuve de travail de l'inscription et les compteurs sont documentés."
+
+msgid "V6.1.2"
+msgstr "V6.1.2"
+
+msgid "No list of context-specific words is documented."
+msgstr "Aucune liste de mots propres au contexte n'est documentée."
+
+msgid "V6.1.3"
+msgstr "V6.1.3"
+
+msgid "[ADR 0007](../adr/0007-authentication-and-api-tokens.md), [ADR 0018](../adr/0018-sign-in-page-and-passkeys.md), [ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+msgstr "[ADR 0007](../adr/0007-authentication-and-api-tokens.md), [ADR 0018](../adr/0018-sign-in-page-and-passkeys.md), [ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+
+msgid "Each sign-in pathway is documented in its own ADR, not together with a comparison of strengths."
+msgstr "Chaque voie de connexion est documentée dans son ADR, pas ensemble avec une comparaison des niveaux de sécurité."
+
+msgid "V6.2.1"
+msgstr "V6.2.1"
+
+msgid "Passwords need at least 12 characters."
+msgstr "Les mots de passe demandent au moins 12 caractères."
+
+msgid "V6.2.2"
+msgstr "V6.2.2"
+
+msgid "`src/housecairn/accounts/forms.py`"
+msgstr "`src/housecairn/accounts/forms.py`"
+
+msgid "V6.2.3"
+msgstr "V6.2.3"
+
+msgid "The change form, based on django-allauth's, asks for the current password."
+msgstr "Le formulaire de changement, basé sur celui de django-allauth, demande le mot de passe actuel."
+
+msgid "V6.2.4"
+msgstr "V6.2.4"
+
+msgid "Django's common password validator checks a list of 20,000 common passwords."
+msgstr "Le validateur de Django vérifie une liste de 20 000 mots de passe courants."
+
+msgid "V6.2.5"
+msgstr "V6.2.5"
+
+msgid "No composition rule, but Django's numeric validator refuses passwords made only of digits."
+msgstr "Aucune règle de composition, mais le validateur numérique de Django refuse les mots de passe faits uniquement de chiffres."
+
+msgid "V6.2.6"
+msgstr "V6.2.6"
+
+msgid "V6.2.7"
+msgstr "V6.2.7"
+
+msgid "Password fields carry autocomplete hints and nothing blocks pasting."
+msgstr "Les champs de mot de passe portent des indications autocomplete et rien n'empêche le collage."
+
+msgid "V6.2.8"
+msgstr "V6.2.8"
+
+msgid "Password fields are not stripped or truncated."
+msgstr "Les champs de mot de passe ne sont ni rognés ni tronqués."
+
+msgid "V6.2.9"
+msgstr "V6.2.9"
+
+msgid "No maximum length is set on passwords."
+msgstr "Aucune longueur maximale n'est imposée aux mots de passe."
+
+msgid "V6.2.10"
+msgstr "V6.2.10"
+
+msgid "No password expiry or periodic rotation is configured."
+msgstr "Aucune expiration ni rotation périodique des mots de passe n'est configurée."
+
+msgid "V6.2.11"
+msgstr "V6.2.11"
+
+msgid "Only similarity to the account's own attributes is checked, not a list of context words."
+msgstr "Seule la ressemblance avec les attributs du compte est vérifiée, pas une liste de mots du contexte."
+
+msgid "V6.2.12"
+msgstr "V6.2.12"
+
+msgid "Only Django's common password list is checked, not a breached password corpus."
+msgstr "Seule la liste de mots de passe courants de Django est vérifiée, pas un corpus de mots de passe divulgués."
+
+msgid "V6.3.1"
+msgstr "V6.3.1"
+
+msgid "`src/housecairn/instance/ratelimits.py`, `tests/test_proxy.py`, `tests/test_admin_login.py`, [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md)"
+msgstr "`src/housecairn/instance/ratelimits.py`, `tests/test_proxy.py`, `tests/test_admin_login.py`, [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md)"
+
+msgid "V6.3.2"
+msgstr "V6.3.2"
+
+msgid "`src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)"
+msgstr "`src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)"
+
+msgid "No account ships with the application; the first administrator needs a one-time code."
+msgstr "Aucun compte n'est livré avec l'application ; le premier administrateur demande un code à usage unique."
+
+msgid "V6.3.3"
+msgstr "V6.3.3"
+
+msgid "In progress."
+msgstr "En cours."
+
+msgid "V6.3.4"
+msgstr "V6.3.4"
+
+msgid "`tests/test_admin_login.py`, `tests/test_credential_boundary.py`, `tests/test_token_sso.py`, [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md)"
+msgstr "`tests/test_admin_login.py`, `tests/test_credential_boundary.py`, `tests/test_token_sso.py`, [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md)"
+
+msgid "Controls are enforced across pathways, but the pathways are not inventoried in one document."
+msgstr "Les contrôles s'appliquent à toutes les voies, mais elles ne sont pas inventoriées dans un même document."
+
+msgid "V6.4.1"
+msgstr "V6.4.1"
+
+msgid "`src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, `tests/test_invitations.py`"
+msgstr "`src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, `tests/test_invitations.py`"
+
+msgid "The setup code and invitation links are random, single-use and expire."
+msgstr "Le code d'installation et les liens d'invitation sont aléatoires, à usage unique et expirent."
+
+msgid "V6.4.2"
+msgstr "V6.4.2"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/accounts/forms.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/accounts/forms.py`"
+
+msgid "Accounts have no password hint or secret question."
+msgstr "Les comptes n'ont ni indice de mot de passe ni question secrète."
+
+msgid "V6.4.3"
+msgstr "V6.4.3"
+
+msgid "`src/housecairn/settings.py`, `tests/test_sessions.py`"
+msgstr "`src/housecairn/settings.py`, `tests/test_sessions.py`"
+
+msgid "Reset does not sign in, so the second factor is still asked, and it ends the other sessions."
+msgstr "La réinitialisation ne connecte pas, donc le second facteur reste demandé, et elle termine les autres sessions."
+
+msgid "V6.4.4"
+msgstr "V6.4.4"
+
+msgid "Recovery codes cover a lost factor; no identity proofing process is defined otherwise."
+msgstr "Les codes de récupération couvrent un facteur perdu ; aucune procédure de vérification d'identité n'est définie sinon."
+
+msgid "V6.5.1"
+msgstr "V6.5.1"
+
+msgid "`src/housecairn/settings.py`, `tests/test_setup_screen.py`"
+msgstr "`src/housecairn/settings.py`, `tests/test_setup_screen.py`"
+
+msgid "django-allauth marks used TOTP and recovery codes; the setup code works once."
+msgstr "django-allauth marque les codes TOTP et de récupération utilisés ; le code d'installation ne sert qu'une fois."
+
+msgid "V6.5.2"
+msgstr "V6.5.2"
+
+msgid "Recovery codes are derived from a seed stored without hashing or encryption by django-allauth's default adapter."
+msgstr "Les codes de récupération dérivent d'une graine stockée sans hachage ni chiffrement par l'adaptateur par défaut de django-allauth."
+
+msgid "V6.5.3"
+msgstr "V6.5.3"
+
+msgid "`src/housecairn/accounts/setup.py`, `src/housecairn/settings.py`"
+msgstr "`src/housecairn/accounts/setup.py`, `src/housecairn/settings.py`"
+
+msgid "django-allauth and the setup code use Python's secrets module."
+msgstr "django-allauth et le code d'installation utilisent le module secrets de Python."
+
+msgid "V6.5.4"
+msgstr "V6.5.4"
+
+msgid "Recovery codes have 8 digits and the setup code is long and random."
+msgstr "Les codes de récupération ont 8 chiffres et le code d'installation est long et aléatoire."
+
+msgid "V6.5.5"
+msgstr "V6.5.5"
+
+msgid "TOTP uses a 30 second period and the setup code expires after an hour."
+msgstr "Le TOTP a une période de 30 secondes et le code d'installation expire après une heure."
+
+msgid "V6.6.1"
+msgstr "V6.6.1"
+
+msgid "No out-of-band or phone authentication is offered."
+msgstr "Aucune authentification hors bande ni par téléphone n'est proposée."
+
+msgid "V6.6.2"
+msgstr "V6.6.2"
+
+msgid "V6.6.3"
+msgstr "V6.6.3"
+
+msgid "V6.8.1"
+msgstr "V6.8.1"
+
+msgid "`src/housecairn/settings.py`, `tests/test_oidc_signup.py`, `tests/test_home_sso.py`"
+msgstr "`src/housecairn/settings.py`, `tests/test_oidc_signup.py`, `tests/test_home_sso.py`"
+
+msgid "Identities are keyed by provider and subject; a matching address never takes over an account."
+msgstr "Les identités sont indexées par fournisseur et sujet ; une adresse identique ne prend jamais un compte."
+
+msgid "V6.8.2"
+msgstr "V6.8.2"
+
+msgid "django-allauth checks the ID token signature, except when the token comes directly from the token endpoint over TLS."
+msgstr "django-allauth vérifie la signature du jeton d'identité, sauf quand il vient directement du point de jeton en TLS."
+
+msgid "V6.8.3"
+msgstr "V6.8.3"
+
+msgid "The application does not use SAML."
+msgstr "L'application n'utilise pas SAML."
+
+msgid "V6.8.4"
+msgstr "V6.8.4"
+
+msgid "`src/housecairn/homes/sso.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md)"
+msgstr "`src/housecairn/homes/sso.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md)"
+
+msgid "A home can require a given provider, but acr or amr claims are not checked."
+msgstr "Un logement peut exiger un fournisseur donné, mais les revendications acr ou amr ne sont pas vérifiées."
+
+msgid "V7 Session Management"
+msgstr "V7 Gestion des sessions"
+
+msgid "V7.1.1"
+msgstr "V7.1.1"
+
+msgid "[ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md), `src/housecairn/accounts/session_limits.py`"
+msgstr "[ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md), `src/housecairn/accounts/session_limits.py`"
+
+msgid "Idle and absolute limits are documented with their justification."
+msgstr "Les limites d'inactivité et absolue sont documentées avec leur justification."
+
+msgid "V7.1.2"
+msgstr "V7.1.2"
+
+msgid "[ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+msgstr "[ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+
+msgid "Sessions are listed and can be ended, but the allowed number of concurrent sessions is not stated."
+msgstr "Les sessions sont listées et peuvent être terminées, mais le nombre de sessions simultanées autorisé n'est pas indiqué."
+
+msgid "V7.1.3"
+msgstr "V7.1.3"
+
+msgid "[ADR 0021](../adr/0021-per-home-single-sign-on.md), `src/housecairn/instance/reauth.py`"
+msgstr "[ADR 0021](../adr/0021-per-home-single-sign-on.md), `src/housecairn/instance/reauth.py`"
+
+msgid "Per-home sign-in providers are documented, but session coordination with them is not."
+msgstr "Les fournisseurs de connexion par logement sont documentés, mais pas la coordination des sessions avec eux."
+
+msgid "V7.2.1"
+msgstr "V7.2.1"
+
+msgid "`src/housecairn/apitokens/authentication.py`, `src/housecairn/settings.py`"
+msgstr "`src/housecairn/apitokens/authentication.py`, `src/housecairn/settings.py`"
+
+msgid "Sessions are stored and checked on the server; API tokens are checked against stored hashes."
+msgstr "Les sessions sont stockées et vérifiées sur le serveur ; les jetons d'API sont vérifiés contre leurs empreintes stockées."
+
+msgid "V7.2.2"
+msgstr "V7.2.2"
+
+msgid "Sessions use dynamically generated Django session keys."
+msgstr "Les sessions utilisent des clés de session Django générées dynamiquement."
+
+msgid "V7.2.3"
+msgstr "V7.2.3"
+
+msgid "Django session keys are 32 random characters from a CSPRNG."
+msgstr "Les clés de session de Django font 32 caractères aléatoires issus d'un générateur sûr."
+
+msgid "V7.2.4"
+msgstr "V7.2.4"
+
+msgid "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`"
+msgstr "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`"
+
+msgid "Django issues a new session key at each sign-in."
+msgstr "Django émet une nouvelle clé de session à chaque connexion."
+
+msgid "V7.3.1"
+msgstr "V7.3.1"
+
+msgid "`src/housecairn/accounts/sessions.py`, `src/housecairn/accounts/session_limits.py`, `tests/test_sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+msgstr "`src/housecairn/accounts/sessions.py`, `src/housecairn/accounts/session_limits.py`, `tests/test_sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+
+msgid "V7.3.2"
+msgstr "V7.3.2"
+
+msgid "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+msgstr "`src/housecairn/accounts/sessions.py`, `tests/test_sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+
+msgid "V7.4.1"
+msgstr "V7.4.1"
+
+msgid "Sign-out and expiry remove the session on the server."
+msgstr "La déconnexion et l'expiration suppriment la session sur le serveur."
+
+msgid "V7.4.2"
+msgstr "V7.4.2"
+
+msgid "`src/housecairn/accounts/services.py`, `src/housecairn/accounts/admin.py`, `tests/test_apitokens.py`"
+msgstr "`src/housecairn/accounts/services.py`, `src/housecairn/accounts/admin.py`, `tests/test_apitokens.py`"
+
+msgid "A deleted or switched-off account is no longer resolved from its sessions or tokens."
+msgstr "Un compte supprimé ou désactivé n'est plus retrouvé depuis ses sessions ni ses jetons."
+
+msgid "V7.4.3"
+msgstr "V7.4.3"
+
+msgid "Changing the password or a second factor ends every other session."
+msgstr "Changer le mot de passe ou un second facteur termine toutes les autres sessions."
+
+msgid "V7.4.4"
+msgstr "V7.4.4"
+
+msgid "`src/housecairn/templates/shell/navigation.html`, `src/housecairn/templates/core/more.html`"
+msgstr "`src/housecairn/templates/shell/navigation.html`, `src/housecairn/templates/core/more.html`"
+
+msgid "V7.4.5"
+msgstr "V7.4.5"
+
+msgid "`src/housecairn/accounts/admin.py`"
+msgstr "`src/housecairn/accounts/admin.py`"
+
+msgid "An administrator can switch off or delete an account, but has no action to end sessions."
+msgstr "Un administrateur peut désactiver ou supprimer un compte, mais n'a aucune action pour terminer des sessions."
+
+msgid "V7.5.1"
+msgstr "V7.5.1"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/instance/reauth.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/instance/reauth.py`"
+
+msgid "Second factor changes require re-authentication, but changing the email address does not."
+msgstr "Les changements de second facteur demandent une réauthentification, mais pas le changement d'adresse mail."
+
+msgid "V7.5.2"
+msgstr "V7.5.2"
+
+msgid "`src/housecairn/accounts/sessions.py`, `src/housecairn/accounts/views.py`, `tests/test_sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+msgstr "`src/housecairn/accounts/sessions.py`, `src/housecairn/accounts/views.py`, `tests/test_sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+
+msgid "Users can view and end their sessions, but ending them does not ask to authenticate again."
+msgstr "Chacun voit et termine ses sessions, mais les terminer ne demande pas de s'authentifier à nouveau."
+
+msgid "V7.6.1"
+msgstr "V7.6.1"
+
+msgid "`src/housecairn/instance/reauth.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md)"
+msgstr "`src/housecairn/instance/reauth.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md)"
+
+msgid "Session lifetime is local; the identity provider's session is not coordinated."
+msgstr "La durée de session est locale ; la session du fournisseur d'identité n'est pas coordonnée."
+
+msgid "V7.6.2"
+msgstr "V7.6.2"
+
+msgid "`src/housecairn/settings.py`, `tests/test_oauth.py`"
+msgstr "`src/housecairn/settings.py`, `tests/test_oauth.py`"
+
+msgid "Sessions start only from an explicit sign-in; OAuth always asks for approval."
+msgstr "Les sessions ne démarrent que sur une connexion explicite ; OAuth demande toujours l'approbation."
+
+msgid "V8 Authorization"
+msgstr "V8 Autorisation"
+
+msgid "V8.1.1"
+msgstr "V8.1.1"
+
+msgid "[ADR 0006](../adr/0006-home-scoping.md), [ADR 0020](../adr/0020-household-roles-and-invitations.md), [ADR 0022](../adr/0022-instance-administrator-without-content.md)"
+msgstr "[ADR 0006](../adr/0006-home-scoping.md), [ADR 0020](../adr/0020-household-roles-and-invitations.md), [ADR 0022](../adr/0022-instance-administrator-without-content.md)"
+
+msgid "V8.1.2"
+msgstr "V8.1.2"
+
+msgid "[ADR 0020](../adr/0020-household-roles-and-invitations.md), [ADR 0086](../adr/0086-a-read-only-member-syncs-their-own-reports.md)"
+msgstr "[ADR 0020](../adr/0020-household-roles-and-invitations.md), [ADR 0086](../adr/0086-a-read-only-member-syncs-their-own-reports.md)"
+
+msgid "Role rules are documented per action, not as field-level read and write rules."
+msgstr "Les règles des rôles sont documentées par action, pas en règles de lecture et d'écriture par champ."
+
+msgid "V8.2.1"
+msgstr "V8.2.1"
+
+msgid "`src/housecairn/homes/scoping.py`, `src/housecairn/apitokens/permissions.py`, `tests/test_household.py`, `tests/test_apitokens.py`"
+msgstr "`src/housecairn/homes/scoping.py`, `src/housecairn/apitokens/permissions.py`, `tests/test_household.py`, `tests/test_apitokens.py`"
+
+msgid "V8.2.2"
+msgstr "V8.2.2"
+
+msgid "`src/housecairn/homes/scoping.py`, `tests/test_photos.py`, `tests/test_apitokens.py`, [ADR 0006](../adr/0006-home-scoping.md)"
+msgstr "`src/housecairn/homes/scoping.py`, `tests/test_photos.py`, `tests/test_apitokens.py`, [ADR 0006](../adr/0006-home-scoping.md)"
+
+msgid "Objects are reached through the home of the member; another home answers 404."
+msgstr "Les objets sont atteints par le logement du membre ; un autre logement répond 404."
+
+msgid "V8.2.3"
+msgstr "V8.2.3"
+
+msgid "`src/housecairn/accounts/admin.py`, `src/housecairn/demo/guards.py`"
+msgstr "`src/housecairn/accounts/admin.py`, `src/housecairn/demo/guards.py`"
+
+msgid "Serializers and forms list their fields explicitly, but there are no per-role field permissions."
+msgstr "Les sérialiseurs et formulaires listent leurs champs explicitement, mais il n'y a pas de droits par champ selon le rôle."
+
+msgid "V8.3.1"
+msgstr "V8.3.1"
+
+msgid "`src/housecairn/homes/scoping.py`, `src/housecairn/apitokens/permissions.py`, [ADR 0002](../adr/0002-single-service-layer.md)"
+msgstr "`src/housecairn/homes/scoping.py`, `src/housecairn/apitokens/permissions.py`, [ADR 0002](../adr/0002-single-service-layer.md)"
+
+msgid "Authorization is checked on the server in views, permissions and services."
+msgstr "Les autorisations sont vérifiées sur le serveur dans les vues, les permissions et les services."
+
+msgid "V8.4.1"
+msgstr "V8.4.1"
+
+msgid "`src/housecairn/homes/scoping.py`, `tests/test_apitokens.py`, `tests/test_restore_security.py`, [ADR 0006](../adr/0006-home-scoping.md)"
+msgstr "`src/housecairn/homes/scoping.py`, `tests/test_apitokens.py`, `tests/test_restore_security.py`, [ADR 0006](../adr/0006-home-scoping.md)"
+
+msgid "Each home is a tenant and cross-home access or references are refused."
+msgstr "Chaque logement est un locataire et les accès ou références entre logements sont refusés."
+
+msgid "V9 Self-contained Tokens"
+msgstr "V9 Jetons autoportés"
+
+msgid "V9.1.1"
+msgstr "V9.1.1"
+
+msgid "`src/housecairn/homes/csv_import.py`, `src/housecairn/settings.py`"
+msgstr "`src/housecairn/homes/csv_import.py`, `src/housecairn/settings.py`"
+
+msgid "Signed values are read with Django signing (HMAC) and ID tokens are verified by django-allauth before use."
+msgstr "Les valeurs signées sont lues par la signature Django (HMAC) et les jetons d'identité sont vérifiés par django-allauth avant usage."
+
+msgid "V9.1.2"
+msgstr "V9.1.2"
+
+msgid "Django signing uses a fixed HMAC algorithm, but allauth takes the ID token algorithm from its header without an explicit allowlist."
+msgstr "La signature Django utilise un algorithme HMAC fixe, mais allauth prend l'algorithme du jeton d'identité dans son en-tête, sans liste autorisée explicite."
+
+msgid "V9.1.3"
+msgstr "V9.1.3"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/instance/providers.py`, [ADR 0041](../adr/0041-sign-in-providers-in-the-interface.md)"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/instance/providers.py`, [ADR 0041](../adr/0041-sign-in-providers-in-the-interface.md)"
+
+msgid "Signing keys come from SECRET_KEY or from the jwks_uri of the issuer configured by the administrator."
+msgstr "Les clés de signature viennent de SECRET_KEY ou du jwks_uri de l'émetteur configuré par l'administrateur."
+
+msgid "V9.2.1"
+msgstr "V9.2.1"
+
+msgid "`src/housecairn/homes/csv_import.py`"
+msgstr "`src/housecairn/homes/csv_import.py`"
+
+msgid "Signed previews carry a max_age and ID tokens are checked for exp."
+msgstr "Les aperçus signés ont une durée maximale et l'expiration des jetons d'identité est vérifiée."
+
+msgid "V9.2.2"
+msgstr "V9.2.2"
+
+msgid "`src/housecairn/homes/csv_import.py`, `src/housecairn/apitokens/authentication.py`"
+msgstr "`src/housecairn/homes/csv_import.py`, `src/housecairn/apitokens/authentication.py`"
+
+msgid "Each signed value has its own salt and token prefixes separate access tokens, refresh tokens and API tokens."
+msgstr "Chaque valeur signée a son propre sel, et les préfixes séparent jetons d'accès, jetons de rafraîchissement et jetons d'API."
+
+msgid "V9.2.3"
+msgstr "V9.2.3"
+
+msgid "ID tokens are accepted only with the client identifier as audience; other tokens are opaque and checked in the database."
+msgstr "Les jetons d'identité ne sont acceptés qu'avec l'identifiant client comme audience ; les autres jetons sont opaques et vérifiés en base."
+
+msgid "V9.2.4"
+msgstr "V9.2.4"
+
+msgid "`src/housecairn/notifications/webpush.py`, [ADR 0066](../adr/0066-notifications-on-the-device-by-web-push.md)"
+msgstr "`src/housecairn/notifications/webpush.py`, [ADR 0066](../adr/0066-notifications-on-the-device-by-web-push.md)"
+
+msgid "The only issued JWT, the VAPID header, names the origin of the push service as its audience."
+msgstr "Le seul JWT émis, l'en-tête VAPID, porte l'origine du service de notification comme audience."
+
+msgid "V10 OAuth and OIDC"
+msgstr "V10 OAuth et OIDC"
+
+msgid "V10.1.1"
+msgstr "V10.1.1"
+
+msgid "[ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md), `src/housecairn/apitokens/authentication.py`"
+msgstr "[ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md), `src/housecairn/apitokens/authentication.py`"
+
+msgid "OAuth tokens go only to the native mobile app; browser pages use the session cookie."
+msgstr "Les jetons OAuth ne vont qu'à l'application mobile native ; les pages du navigateur utilisent le cookie de session."
+
+msgid "V10.1.2"
+msgstr "V10.1.2"
+
+msgid "`src/housecairn/settings.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md)"
+msgstr "`src/housecairn/settings.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md)"
+
+msgid "As OIDC client, django-allauth binds the flow to the session with state and PKCE."
+msgstr "Comme client OIDC, django-allauth lie le flux à la session par state et PKCE."
+
+msgid "V10.2.1"
+msgstr "V10.2.1"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/instance/models.py`, `docs/administration/oidc.md`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/instance/models.py`, `docs/administration/oidc.md`"
+
+msgid "PKCE is on by default for every provider and allauth always checks state."
+msgstr "PKCE est activé par défaut pour chaque fournisseur et allauth vérifie toujours state."
+
+msgid "V10.2.2"
+msgstr "V10.2.2"
+
+msgid "[ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0041](../adr/0041-sign-in-providers-in-the-interface.md)"
+msgstr "[ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0041](../adr/0041-sign-in-providers-in-the-interface.md)"
+
+msgid "Each provider has its own callback address, but the iss parameter of the authorization response is not checked."
+msgstr "Chaque fournisseur a sa propre adresse de retour, mais le paramètre iss de la réponse d'autorisation n'est pas vérifié."
+
+msgid "V10.3.1"
+msgstr "V10.3.1"
+
+msgid "`src/housecairn/apitokens/authentication.py`, `src/housecairn/apitokens/oauth.py`"
+msgstr "`src/housecairn/apitokens/authentication.py`, `src/housecairn/apitokens/oauth.py`"
+
+msgid "Access tokens are opaque, issued by this server and looked up in its own database."
+msgstr "Les jetons d'accès sont opaques, émis par ce serveur et recherchés dans sa propre base."
+
+msgid "V10.3.2"
+msgstr "V10.3.2"
+
+msgid "`src/housecairn/apitokens/permissions.py`, `tests/test_oauth.py`"
+msgstr "`src/housecairn/apitokens/permissions.py`, `tests/test_oauth.py`"
+
+msgid "The scope of the token and the homes of its connection limit what it opens."
+msgstr "La portée du jeton et les logements de sa connexion limitent ce qu'il ouvre."
+
+msgid "V10.3.3"
+msgstr "V10.3.3"
+
+msgid "`src/housecairn/apitokens/authentication.py`"
+msgstr "`src/housecairn/apitokens/authentication.py`"
+
+msgid "The user comes from the database record of the token, never from a reassignable claim."
+msgstr "L'utilisateur vient de l'enregistrement du jeton en base, jamais d'une donnée réattribuable."
+
+msgid "V10.3.4"
+msgstr "V10.3.4"
+
+msgid "`src/housecairn/apitokens/connections.py`, [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md)"
+msgstr "`src/housecairn/apitokens/connections.py`, [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md)"
+
+msgid "A connection keeps the provider used at sign-in, required by homes that demand single sign-on."
+msgstr "Une connexion garde le fournisseur utilisé à la connexion, exigé par les logements qui imposent l'authentification unique."
+
+msgid "V10.4.1"
+msgstr "V10.4.1"
+
+msgid "Only the registered redirect URI is accepted, matched exactly."
+msgstr "Seule l'URI de redirection enregistrée est acceptée, comparée exactement."
+
+msgid "V10.4.2"
+msgstr "V10.4.2"
+
+msgid "`tests/test_oauth.py`"
+msgstr "`tests/test_oauth.py`"
+
+msgid "A code works once, but tokens already issued from it are not revoked when it is replayed."
+msgstr "Un code ne sert qu'une fois, mais les jetons déjà émis ne sont pas révoqués quand il est rejoué."
+
+msgid "V10.4.3"
+msgstr "V10.4.3"
+
+msgid "`src/housecairn/settings.py`, [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+msgstr "`src/housecairn/settings.py`, [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+
+msgid "Authorization codes expire after 60 seconds."
+msgstr "Les codes d'autorisation expirent après 60 secondes."
+
+msgid "V10.4.4"
+msgstr "V10.4.4"
+
+msgid "The mobile client has only the authorization code and refresh token grants; implicit and password are refused."
+msgstr "Le client mobile n'a que les octrois code d'autorisation et rafraîchissement ; implicite et mot de passe sont refusés."
+
+msgid "V10.4.5"
+msgstr "V10.4.5"
+
+msgid "`src/housecairn/apitokens/oauth.py`, `tests/test_oauth.py`"
+msgstr "`src/housecairn/apitokens/oauth.py`, `tests/test_oauth.py`"
+
+msgid "Refresh tokens rotate at each use and a reused one revokes the whole connection."
+msgstr "Les jetons de rafraîchissement changent à chaque usage et un jeton réutilisé révoque toute la connexion."
+
+msgid "V10.4.6"
+msgstr "V10.4.6"
+
+msgid "PKCE is required with S256 only; plain and missing challenges are refused."
+msgstr "PKCE est obligatoire en S256 seulement ; les défis plain ou absents sont refusés."
+
+msgid "V10.4.7"
+msgstr "V10.4.7"
+
+msgid "[ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+msgstr "[ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+
+msgid "Dynamic client registration is not offered."
+msgstr "L'enregistrement dynamique de clients n'est pas proposé."
+
+msgid "V10.4.8"
+msgstr "V10.4.8"
+
+msgid "Refresh tokens expire only after 90 days idle; a phone in use stays connected with no absolute limit."
+msgstr "Les jetons de rafraîchissement n'expirent qu'après 90 jours d'inactivité ; un téléphone utilisé reste connecté sans limite absolue."
+
+msgid "V10.4.9"
+msgstr "V10.4.9"
+
+msgid "`src/housecairn/apitokens/connections.py`, `tests/test_connected_apps.py`"
+msgstr "`src/housecairn/apitokens/connections.py`, `tests/test_connected_apps.py`"
+
+msgid "A person revokes each connected phone from the web interface."
+msgstr "Une personne révoque chaque téléphone connecté depuis l'interface web."
+
+msgid "V10.4.10"
+msgstr "V10.4.10"
+
+msgid "The only OAuth client is public; there is no confidential client."
+msgstr "Le seul client OAuth est public ; il n'y a pas de client confidentiel."
+
+msgid "V10.4.11"
+msgstr "V10.4.11"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/apitokens/oauth_views.py`, `tests/test_oauth.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/apitokens/oauth_views.py`, `tests/test_oauth.py`"
+
+msgid "The client has the scopes sync and homes.create only, the latter only when ticked at consent."
+msgstr "Le client n'a que les portées sync et homes.create, la seconde seulement si elle est cochée au consentement."
+
+msgid "V10.5.1"
+msgstr "V10.5.1"
+
+msgid "State and PKCE bind the flow, but django-allauth sends and checks no nonce."
+msgstr "State et PKCE lient le flux, mais django-allauth n'envoie ni ne vérifie de nonce."
+
+msgid "V10.5.2"
+msgstr "V10.5.2"
+
+msgid "`src/housecairn/accounts/adapters.py`, [ADR 0007](../adr/0007-authentication-and-api-tokens.md)"
+msgstr "`src/housecairn/accounts/adapters.py`, [ADR 0007](../adr/0007-authentication-and-api-tokens.md)"
+
+msgid "Identities are keyed by provider and sub; an email claim never links an existing account."
+msgstr "Les identités sont indexées par fournisseur et sub ; une adresse email ne rattache jamais un compte existant."
+
+msgid "V10.5.3"
+msgstr "V10.5.3"
+
+msgid "`src/housecairn/instance/providers.py`"
+msgstr "`src/housecairn/instance/providers.py`"
+
+msgid "The ID token issuer is checked against the metadata, but the metadata issuer is not compared with the configured address."
+msgstr "L'émetteur du jeton d'identité est comparé aux métadonnées, mais l'émetteur des métadonnées n'est pas comparé à l'adresse configurée."
+
+msgid "V10.5.4"
+msgstr "V10.5.4"
+
+msgid "django-allauth checks that the aud claim equals the client identifier."
+msgstr "django-allauth vérifie que la donnée aud est égale à l'identifiant client."
+
+msgid "V10.5.5"
+msgstr "V10.5.5"
+
+msgid "OIDC back-channel logout is not supported."
+msgstr "La déconnexion OIDC par canal arrière n'est pas prise en charge."
+
+msgid "V10.6.1"
+msgstr "V10.6.1"
+
+msgid "The application is not an OpenID Provider; OIDC_ENABLED is off."
+msgstr "L'application n'est pas un fournisseur OpenID ; OIDC_ENABLED est désactivé."
+
+msgid "V10.6.2"
+msgstr "V10.6.2"
+
+msgid "The application is not an OpenID Provider and offers no RP-initiated logout."
+msgstr "L'application n'est pas un fournisseur OpenID et n'offre pas de déconnexion initiée par le client."
+
+msgid "V10.7.1"
+msgstr "V10.7.1"
+
+msgid "The consent page is always shown, even when the client asks to skip it."
+msgstr "La page de consentement est toujours affichée, même si le client demande de la passer."
+
+msgid "V10.7.2"
+msgstr "V10.7.2"
+
+msgid "`src/housecairn/apitokens/oauth_views.py`, `tests/test_oauth.py`"
+msgstr "`src/housecairn/apitokens/oauth_views.py`, `tests/test_oauth.py`"
+
+msgid "The consent page shows the server, the homes, the right to create homes and the phone name as a label."
+msgstr "La page de consentement montre le serveur, les logements, le droit de créer des logements et le nom du téléphone."
+
+msgid "V10.7.3"
+msgstr "V10.7.3"
+
+msgid "`tests/test_connected_apps.py`, `src/housecairn/apitokens/connections.py`"
+msgstr "`tests/test_connected_apps.py`, `src/housecairn/apitokens/connections.py`"
+
+msgid "Connected phones are listed, their homes changed and each revoked."
+msgstr "Les téléphones connectés sont listés, leurs logements modifiables et chacun révocable."
+
+msgid "V11 Cryptography"
+msgstr "V11 Cryptographie"
+
+msgid "V11.1.1"
+msgstr "V11.1.1"
+
+msgid "[cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
+msgstr "[cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
+
+msgid "The key management policy, with rotation through SECRET_KEY_FALLBACKS, is documented."
+msgstr "La politique de gestion des clés, avec la rotation par SECRET_KEY_FALLBACKS, est documentée."
+
+msgid "V11.1.2"
+msgstr "V11.1.2"
+
+msgid "[cryptography](cryptography.md)"
+msgstr "[cryptography](cryptography.md)"
+
+msgid "The inventory of algorithms and keys, where each is used, and their rotation is documented."
+msgstr "L'inventaire des algorithmes et des clés, de leurs usages et de leur rotation est documenté."
+
+msgid "V11.2.1"
+msgstr "V11.2.1"
+
+msgid "`src/housecairn/instance/crypto.py`, `src/housecairn/notifications/webpush.py`, `uv.lock`"
+msgstr "`src/housecairn/instance/crypto.py`, `src/housecairn/notifications/webpush.py`, `uv.lock`"
+
+msgid "Cryptography uses the cryptography package, Django and Python's secrets module, with no own primitive."
+msgstr "La cryptographie repose sur le paquet cryptography, Django et le module secrets de Python, sans primitive maison."
+
+msgid "V11.2.2"
+msgstr "V11.2.2"
+
+msgid "`src/housecairn/instance/crypto.py`, `src/housecairn/settings.py`"
+msgstr "`src/housecairn/instance/crypto.py`, `src/housecairn/settings.py`"
+
+msgid "Stored secrets carry a version prefix and MultiFernet allows key rotation, but the cipher itself is fixed."
+msgstr "Les secrets stockés portent un préfixe de version et MultiFernet permet la rotation des clés, mais l'algorithme est figé."
+
+msgid "V11.2.3"
+msgstr "V11.2.3"
+
+msgid "`src/housecairn/instance/crypto.py`, `src/housecairn/notifications/webpush.py`, `src/housecairn/apitokens/services.py`"
+msgstr "`src/housecairn/instance/crypto.py`, `src/housecairn/notifications/webpush.py`, `src/housecairn/apitokens/services.py`"
+
+msgid "AES-128, HMAC-SHA256, P-256 and 256-bit random secrets give at least 128 bits of security."
+msgstr "AES-128, HMAC-SHA256, P-256 et des secrets aléatoires de 256 bits donnent au moins 128 bits de sécurité."
+
+msgid "V11.3.1"
+msgstr "V11.3.1"
+
+msgid "`src/housecairn/instance/crypto.py`, `src/housecairn/notifications/webpush.py`"
+msgstr "`src/housecairn/instance/crypto.py`, `src/housecairn/notifications/webpush.py`"
+
+msgid "No ECB mode nor RSA PKCS#1 v1.5 encryption is used by the application."
+msgstr "L'application n'utilise ni le mode ECB ni le chiffrement RSA PKCS#1 v1.5."
+
+msgid "V11.3.2"
+msgstr "V11.3.2"
+
+msgid "Web Push uses AES-GCM, but secrets at rest use Fernet, which is AES-128-CBC with HMAC-SHA256."
+msgstr "Web Push utilise AES-GCM, mais les secrets stockés utilisent Fernet, soit AES-128-CBC avec HMAC-SHA256."
+
+msgid "V11.3.3"
+msgstr "V11.3.3"
+
+msgid "Fernet authenticates with HMAC-SHA256 and Web Push uses AES-GCM."
+msgstr "Fernet authentifie par HMAC-SHA256 et Web Push utilise AES-GCM."
+
+msgid "V11.4.1"
+msgstr "V11.4.1"
+
+msgid "`src/housecairn/apitokens/services.py`, `src/housecairn/homes/exports.py`"
+msgstr "`src/housecairn/apitokens/services.py`, `src/housecairn/homes/exports.py`"
+
+msgid "SHA-256 is used everywhere; no MD5 or SHA-1 appears in the application code."
+msgstr "SHA-256 est utilisé partout ; ni MD5 ni SHA-1 n'apparaît dans le code de l'application."
+
+msgid "V11.4.2"
+msgstr "V11.4.2"
+
+msgid "Passwords use Django's default PBKDF2-SHA256 hasher with its current iteration count."
+msgstr "Les mots de passe utilisent le hachage PBKDF2-SHA256 par défaut de Django, avec son nombre d'itérations actuel."
+
+msgid "V11.4.3"
+msgstr "V11.4.3"
+
+msgid "`src/housecairn/homes/exports.py`, `src/housecairn/homes/restore.py`"
+msgstr "`src/housecairn/homes/exports.py`, `src/housecairn/homes/restore.py`"
+
+msgid "Integrity checks of archives and files use SHA-256."
+msgstr "Les contrôles d'intégrité des archives et des fichiers utilisent SHA-256."
+
+msgid "V11.4.4"
+msgstr "V11.4.4"
+
+msgid "`src/housecairn/instance/crypto.py`"
+msgstr "`src/housecairn/instance/crypto.py`"
+
+msgid "No key is derived from a password; the encryption key comes from SECRET_KEY through HKDF."
+msgstr "Aucune clé n'est dérivée d'un mot de passe ; la clé de chiffrement vient de SECRET_KEY par HKDF."
+
+msgid "V11.5.1"
+msgstr "V11.5.1"
+
+msgid "`src/housecairn/apitokens/services.py`, `src/housecairn/calendar/feeds.py`, `src/housecairn/labels/models.py`, `src/housecairn/entrypoint.py`"
+msgstr "`src/housecairn/apitokens/services.py`, `src/housecairn/calendar/feeds.py`, `src/housecairn/labels/models.py`, `src/housecairn/entrypoint.py`"
+
+msgid "Secrets come from Python's secrets module with 128 bits or more."
+msgstr "Les secrets viennent du module secrets de Python, avec 128 bits ou plus."
+
+msgid "V11.6.1"
+msgstr "V11.6.1"
+
+msgid "`src/housecairn/notifications/webpush.py`"
+msgstr "`src/housecairn/notifications/webpush.py`"
+
+msgid "VAPID keys are P-256 keys from the cryptography package, signing with ES256."
+msgstr "Les clés VAPID sont des clés P-256 du paquet cryptography, signées en ES256."
+
+msgid "V12 Secure Communication"
+msgstr "V12 Communications sécurisées"
+
+msgid "V12.1.1"
+msgstr "V12.1.1"
+
+msgid "`docs/administration/reverse-proxy.md`, `src/housecairn/core/netguard.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+msgstr "`docs/administration/reverse-proxy.md`, `src/housecairn/core/netguard.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+
+msgid "TLS is terminated by the reverse proxy, whose versions the application does not control; outgoing calls require TLS 1.2 or later."
+msgstr "TLS est terminé par le proxy inverse, dont l'application ne contrôle pas les versions ; les appels sortants exigent TLS 1.2 ou plus."
+
+msgid "V12.1.2"
+msgstr "V12.1.2"
+
+msgid "`docs/administration/reverse-proxy.md`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+msgstr "`docs/administration/reverse-proxy.md`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+
+msgid "Cipher suites are those of the reverse proxy; the documentation does not set them."
+msgstr "Les suites de chiffrement sont celles du proxy inverse ; la documentation ne les fixe pas."
+
+msgid "V12.1.3"
+msgstr "V12.1.3"
+
+msgid "mTLS client certificates are not used."
+msgstr "Les certificats clients mTLS ne sont pas utilisés."
+
+msgid "V12.2.1"
+msgstr "V12.2.1"
+
+msgid "`src/housecairn/settings.py`, `tests/test_security.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+msgstr "`src/housecairn/settings.py`, `tests/test_security.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+
+msgid "HTTPS redirect, HSTS and secure cookies are on by default; plain HTTP is only for the mobile app on a local address."
+msgstr "Redirection HTTPS, HSTS et cookies sécurisés sont actifs par défaut ; HTTP simple ne sert qu'à l'application mobile en adresse locale."
+
+msgid "V12.2.2"
+msgstr "V12.2.2"
+
+msgid "`docs/administration/reverse-proxy.md`"
+msgstr "`docs/administration/reverse-proxy.md`"
+
+msgid "The proxy examples obtain Let's Encrypt certificates, but the certificate is the operator's choice."
+msgstr "Les exemples de proxy obtiennent des certificats Let's Encrypt, mais le certificat reste le choix de l'opérateur."
+
+msgid "V12.3.1"
+msgstr "V12.3.1"
+
+msgid "`docs/administration/email.md`, `compose.yaml`"
+msgstr "`docs/administration/email.md`, `compose.yaml`"
+
+msgid "SMTP uses TLS by default, but the proxy to application link and PostgreSQL are not encrypted by default."
+msgstr "SMTP utilise TLS par défaut, mais le lien du proxy vers l'application et PostgreSQL ne sont pas chiffrés par défaut."
+
+msgid "V12.3.2"
+msgstr "V12.3.2"
+
+msgid "`src/housecairn/core/netguard.py`, `src/housecairn/instance/providers.py`, `tests/test_netguard.py`"
+msgstr "`src/housecairn/core/netguard.py`, `src/housecairn/instance/providers.py`, `tests/test_netguard.py`"
+
+msgid "Outgoing TLS uses Python's default context, which validates certificates and host names."
+msgstr "Le TLS sortant utilise le contexte par défaut de Python, qui valide les certificats et les noms d'hôte."
+
+msgid "V12.3.3"
+msgstr "V12.3.3"
+
+msgid "`docs/administration/reverse-proxy.md`, `src/housecairn/apitokens/transport.py`"
+msgstr "`docs/administration/reverse-proxy.md`, `src/housecairn/apitokens/transport.py`"
+
+msgid "The reverse proxy reaches the application over plain HTTP, expected on a local or loopback link."
+msgstr "Le proxy inverse joint l'application en HTTP simple, prévu sur un lien local ou de bouclage."
+
+msgid "V12.3.4"
+msgstr "V12.3.4"
+
+msgid "No internal TLS between components is set up, so no internal certificate trust is configured."
+msgstr "Aucun TLS interne entre composants n'est mis en place, donc aucune confiance de certificat interne n'est configurée."
+
+msgid "V13 Configuration"
+msgstr "V13 Configuration"
+
+msgid "V13.1.1"
+msgstr "V13.1.1"
+
+msgid "`docs/administration/hardening.md`, [index](index.md), [ADR 0059](../adr/0059-notifications-refuse-private-networks.md)"
+msgstr "`docs/administration/hardening.md`, [index](index.md), [ADR 0059](../adr/0059-notifications-refuse-private-networks.md)"
+
+msgid "Outgoing connections are described feature by feature, but no single document lists every communication need."
+msgstr "Les connexions sortantes sont décrites fonction par fonction, mais aucun document unique ne liste tous les besoins de communication."
+
+msgid "V13.2.1"
+msgstr "V13.2.1"
+
+msgid "`src/housecairn/settings.py`, `compose.yaml`"
+msgstr "`src/housecairn/settings.py`, `compose.yaml`"
+
+msgid "The database and mail server use static passwords from the environment, not short-lived credentials."
+msgstr "La base de données et le serveur de mail utilisent des mots de passe fixes de l'environnement, pas des identifiants temporaires."
+
+msgid "V13.2.2"
+msgstr "V13.2.2"
+
+msgid "`Dockerfile`, `docs/administration/hardening.md`"
+msgstr "`Dockerfile`, `docs/administration/hardening.md`"
+
+msgid "The container runs unprivileged with no capability, but database account privileges are not documented."
+msgstr "Le conteneur tourne sans privilège ni capacité, mais les droits du compte de base de données ne sont pas documentés."
+
+msgid "V13.2.3"
+msgstr "V13.2.3"
+
+msgid "`compose.yaml`, `deploy/postgres.env.example`, `src/housecairn/entrypoint.py`, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)"
+msgstr "`compose.yaml`, `deploy/postgres.env.example`, `src/housecairn/entrypoint.py`, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)"
+
+msgid "No default credential ships: the database password must be generated and the secret key is random."
+msgstr "Aucun identifiant par défaut n'est livré : le mot de passe de la base doit être généré et la clé secrète est aléatoire."
+
+msgid "V13.2.4"
+msgstr "V13.2.4"
+
+msgid "`src/housecairn/core/netguard.py`, `src/housecairn/notifications/devices.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md)"
+msgstr "`src/housecairn/core/netguard.py`, `src/housecairn/notifications/devices.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md)"
+
+msgid "Web Push is limited to four push services, but other outgoing calls use a denylist of private addresses, not an allowlist."
+msgstr "Web Push est limité à quatre services, mais les autres appels sortants utilisent une liste d'adresses privées refusées, pas une liste autorisée."
+
+msgid "V13.2.5"
+msgstr "V13.2.5"
+
+msgid "`src/housecairn/core/netguard.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md)"
+msgstr "`src/housecairn/core/netguard.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md)"
+
+msgid "The server refuses private and metadata addresses but has no allowlist of hosts it may call."
+msgstr "Le serveur refuse les adresses privées et de métadonnées, mais n'a pas de liste d'hôtes autorisés."
+
+msgid "V13.3.1"
+msgstr "V13.3.1"
+
+msgid "`src/housecairn/entrypoint.py`, `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
+msgstr "`src/housecairn/entrypoint.py`, `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
+
+msgid "Secrets live in environment variables, a key file and encrypted database fields, not in a key vault."
+msgstr "Les secrets sont dans des variables d'environnement, un fichier de clé et des champs chiffrés en base, pas dans un coffre de clés."
+
+msgid "V13.3.2"
+msgstr "V13.3.2"
+
+msgid "`src/housecairn/entrypoint.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md), `Dockerfile`"
+msgstr "`src/housecairn/entrypoint.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md), `Dockerfile`"
+
+msgid "The key file is mode 600 for the application user and kept out of backups."
+msgstr "Le fichier de clé est en mode 600 pour l'utilisateur de l'application et exclu des sauvegardes."
+
+msgid "V13.4.1"
+msgstr "V13.4.1"
+
+msgid "`.dockerignore`, `Dockerfile`"
+msgstr "`.dockerignore`, `Dockerfile`"
+
+msgid "The image build context excludes .git and everything not copied explicitly."
+msgstr "Le contexte de construction de l'image exclut .git et tout ce qui n'est pas copié explicitement."
+
+msgid "V13.4.2"
+msgstr "V13.4.2"
+
+msgid "DEBUG is off by default and a test checks it."
+msgstr "DEBUG est désactivé par défaut et un test le vérifie."
+
+msgid "V13.4.3"
+msgstr "V13.4.3"
+
+msgid "`src/housecairn/settings.py`, [ADR 0015](../adr/0015-container-image-and-publication.md)"
+msgstr "`src/housecairn/settings.py`, [ADR 0015](../adr/0015-container-image-and-publication.md)"
+
+msgid "Static files are served by WhiteNoise, which lists no directory; uploaded files go through authorized views."
+msgstr "Les fichiers statiques sont servis par WhiteNoise, qui ne liste aucun répertoire ; les fichiers envoyés passent par des vues autorisées."
+
+msgid "V13.4.4"
+msgstr "V13.4.4"
+
+msgid "`src/housecairn/urls.py`"
+msgstr "`src/housecairn/urls.py`"
+
+msgid "No view echoes a TRACE request, but TRACE is not refused explicitly for function views."
+msgstr "Aucune vue ne renvoie une requête TRACE, mais TRACE n'est pas refusée explicitement pour les vues fonctions."
+
+msgid "V13.4.5"
+msgstr "V13.4.5"
+
+msgid "`tests/test_api_schema.py`, `src/housecairn/core/views.py`, `docs/administration/hardening.md`"
+msgstr "`tests/test_api_schema.py`, `src/housecairn/core/views.py`, `docs/administration/hardening.md`"
+
+msgid "The API schema and docs need authentication and /healthz says only ok."
+msgstr "Le schéma et la documentation de l'API exigent une authentification et /healthz ne dit que ok."
+
+msgid "V14 Data Protection"
+msgstr "V14 Protection des données"
+
+msgid "V14.1.1"
+msgstr "V14.1.1"
+
+msgid "[data](data.md)"
+msgstr "[data](data.md)"
+
+msgid "Sensitive data is classified into protection levels."
+msgstr "Les données sensibles sont classées en niveaux de protection."
+
+msgid "V14.1.2"
+msgstr "V14.1.2"
+
+msgid "Protection levels are documented, but not a full set of requirements for each level."
+msgstr "Les niveaux de protection sont documentés, mais pas un ensemble complet d'exigences pour chaque niveau."
+
+msgid "V14.2.1"
+msgstr "V14.2.1"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/core/log_redaction.py`, `src/housecairn/calendar/feeds.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/core/log_redaction.py`, `src/housecairn/calendar/feeds.py`"
+
+msgid "Access tokens in query strings are refused, but calendar feed and invitation links carry their secret in the URL by design."
+msgstr "Les jetons d'accès dans l'URL sont refusés, mais les liens de flux de calendrier et d'invitation portent leur secret dans l'URL, par conception."
+
+msgid "V14.2.2"
+msgstr "V14.2.2"
+
+msgid "`src/housecairn/core/offline.py`, `src/housecairn/calendar/views.py`"
+msgstr "`src/housecairn/core/offline.py`, `src/housecairn/calendar/views.py`"
+
+msgid "Sensitive answers such as feeds and tokens are no-store, but ordinary pages are not marked against shared caches."
+msgstr "Les réponses sensibles comme les flux et les jetons sont en no-store, mais les pages ordinaires ne sont pas protégées des caches partagés."
+
+msgid "V14.2.3"
+msgstr "V14.2.3"
+
+msgid "`tests/test_security.py`, [ADR 0011](../adr/0011-no-external-resources-and-csp.md), [index](index.md)"
+msgstr "`tests/test_security.py`, [ADR 0011](../adr/0011-no-external-resources-and-csp.md), [index](index.md)"
+
+msgid "No telemetry and no third-party resource; a test refuses external URLs in templates and static files."
+msgstr "Aucune télémétrie ni ressource tierce ; un test refuse les URL externes dans les gabarits et fichiers statiques."
+
+msgid "V14.2.4"
+msgstr "V14.2.4"
+
+msgid "`src/housecairn/instance/crypto.py`, `src/housecairn/core/log_redaction.py`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md)"
+msgstr "`src/housecairn/instance/crypto.py`, `src/housecairn/core/log_redaction.py`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md)"
+
+msgid "Encryption of secrets, log redaction and export erasure exist, but not tied to a documented set of requirements per level."
+msgstr "Le chiffrement des secrets, le masquage des journaux et l'effacement des exports existent, sans être liés à des exigences par niveau."
+
+msgid "V14.3.1"
+msgstr "V14.3.1"
+
+msgid "`src/housecairn/core/offline.py`, `tests/test_pwa.py`, [ADR 0065](../adr/0065-installable-application-and-offline-reading.md)"
+msgstr "`src/housecairn/core/offline.py`, `tests/test_pwa.py`, [ADR 0065](../adr/0065-installable-application-and-offline-reading.md)"
+
+msgid "Pages kept offline are purged by the service worker on sign-out, 401 and 403."
+msgstr "Les pages gardées hors ligne sont purgées par le service worker à la déconnexion et sur 401 et 403."
+
+msgid "V14.3.2"
+msgstr "V14.3.2"
+
+msgid "`src/housecairn/core/middleware.py`, `src/housecairn/core/offline.py`"
+msgstr "`src/housecairn/core/middleware.py`, `src/housecairn/core/offline.py`"
+
+msgid "Creation forms and secret pages send no-store, but most authenticated pages only send private."
+msgstr "Les formulaires de création et les pages de secrets envoient no-store, mais la plupart des pages authentifiées n'envoient que private."
+
+msgid "V14.3.3"
+msgstr "V14.3.3"
+
+msgid "`src/housecairn/static/js/webpush.js`, `src/housecairn/core/offline.py`, [ADR 0065](../adr/0065-installable-application-and-offline-reading.md)"
+msgstr "`src/housecairn/static/js/webpush.js`, `src/housecairn/core/offline.py`, [ADR 0065](../adr/0065-installable-application-and-offline-reading.md)"
+
+msgid "localStorage holds only the state of the push offer, but the service worker cache keeps Today and task pages."
+msgstr "localStorage ne garde que l'état de l'offre de notification, mais le cache du service worker garde les pages Aujourd'hui et Tâches."
+
+msgid "V15 Secure Coding and Architecture"
+msgstr "V15 Codage et architecture sécurisés"
+
+msgid "V15.1.1"
+msgstr "V15.1.1"
+
+msgid "`SECURITY.md`, [ADR 0014](../adr/0014-continuous-integration-and-supply-chain.md), [ADR 0015](../adr/0015-container-image-and-publication.md), `.github/dependabot.yml`"
+msgstr "`SECURITY.md`, [ADR 0014](../adr/0014-continuous-integration-and-supply-chain.md), [ADR 0015](../adr/0015-container-image-and-publication.md), `.github/dependabot.yml`"
+
+msgid "Updates are weekly and fixable high vulnerabilities block the build, but no remediation time frames are documented."
+msgstr "Les mises à jour sont hebdomadaires et les vulnérabilités hautes corrigeables bloquent la construction, mais aucun délai de correction n'est documenté."
+
+msgid "V15.1.2"
+msgstr "V15.1.2"
+
+msgid "`uv.lock`, `.github/workflows/image.yml`, `.github/workflows/dependency-review.yml`, [ADR 0015](../adr/0015-container-image-and-publication.md)"
+msgstr "`uv.lock`, `.github/workflows/image.yml`, `.github/workflows/dependency-review.yml`, [ADR 0015](../adr/0015-container-image-and-publication.md)"
+
+msgid "Dependencies are locked with hashes and each published image has an attested SBOM."
+msgstr "Les dépendances sont verrouillées avec empreintes et chaque image publiée a un SBOM attesté."
+
+msgid "V15.1.3"
+msgstr "V15.1.3"
+
+msgid "`docs/administration/rate-limits.md`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md), [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md)"
+msgstr "`docs/administration/rate-limits.md`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md), [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md)"
+
+msgid "Rate limits, quotas and background network calls are documented, but no single list of resource-heavy functions exists."
+msgstr "Limites de débit, quotas et appels réseau en arrière-plan sont documentés, sans liste unique des fonctions coûteuses."
+
+msgid "V15.2.1"
+msgstr "V15.2.1"
+
+msgid "`.github/workflows/image-scan.yml`, [ADR 0015](../adr/0015-container-image-and-publication.md)"
+msgstr "`.github/workflows/image-scan.yml`, [ADR 0015](../adr/0015-container-image-and-publication.md)"
+
+msgid "A daily scan fails on fixable high or critical flaws, but without documented time frames compliance cannot be judged."
+msgstr "Un scan quotidien échoue sur les failles hautes ou critiques corrigeables, mais sans délais documentés la conformité ne peut être jugée."
+
+msgid "V15.2.2"
+msgstr "V15.2.2"
+
+msgid "`src/housecairn/core/netguard.py`, `src/housecairn/instance/ratelimits.py`, `docs/administration/rate-limits.md`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md)"
+msgstr "`src/housecairn/core/netguard.py`, `src/housecairn/instance/ratelimits.py`, `docs/administration/rate-limits.md`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md)"
+
+msgid "Rate limits, file quotas, size and time limits on fetches and background jobs protect availability."
+msgstr "Limites de débit, quotas de fichiers, limites de taille et de durée des appels et tâches en arrière-plan protègent la disponibilité."
+
+msgid "V15.2.3"
+msgstr "V15.2.3"
+
+msgid "`Dockerfile`, `.dockerignore`"
+msgstr "`Dockerfile`, `.dockerignore`"
+
+msgid "The image leaves out tests, manage.py, Redoc and the browsable API assets."
+msgstr "L'image exclut les tests, manage.py, Redoc et les ressources de l'API navigable."
+
+msgid "V15.3.1"
+msgstr "V15.3.1"
+
+msgid "`src/housecairn/api_urls.py`, [ADR 0004](../adr/0004-versioned-rest-api.md)"
+msgstr "`src/housecairn/api_urls.py`, [ADR 0004](../adr/0004-versioned-rest-api.md)"
+
+msgid "API serializers list their fields explicitly; none uses __all__."
+msgstr "Les sérialiseurs de l'API listent leurs champs explicitement ; aucun n'utilise __all__."
+
+msgid "V15.3.2"
+msgstr "V15.3.2"
+
+msgid "`src/housecairn/core/netguard.py`, `src/housecairn/notifications/outbound.py`, `tests/test_netguard.py`"
+msgstr "`src/housecairn/core/netguard.py`, `src/housecairn/notifications/outbound.py`, `tests/test_netguard.py`"
+
+msgid "Notifications follow no redirect and link previews check each hop, but allauth's OIDC requests follow redirects."
+msgstr "Les notifications ne suivent aucune redirection et les aperçus vérifient chaque saut, mais les requêtes OIDC d'allauth suivent les redirections."
+
+msgid "V15.3.3"
+msgstr "V15.3.3"
+
+msgid "`src/housecairn/api_urls.py`, [ADR 0002](../adr/0002-single-service-layer.md)"
+msgstr "`src/housecairn/api_urls.py`, [ADR 0002](../adr/0002-single-service-layer.md)"
+
+msgid "Serializers and forms declare their writable fields explicitly, with read-only fields marked."
+msgstr "Les sérialiseurs et formulaires déclarent explicitement leurs champs modifiables, les champs en lecture seule étant marqués."
+
+msgid "V15.3.4"
+msgstr "V15.3.4"
+
+msgid "`src/housecairn/core/proxy.py`, `tests/test_proxy.py`, `docs/administration/reverse-proxy.md`"
+msgstr "`src/housecairn/core/proxy.py`, `tests/test_proxy.py`, `docs/administration/reverse-proxy.md`"
+
+msgid "Forwarding headers count only from trusted proxies and the client address is resolved once."
+msgstr "Les en-têtes de transfert ne comptent que venant de proxys de confiance et l'adresse client est résolue une fois."
+
+msgid "V15.3.5"
+msgstr "V15.3.5"
+
+msgid "`pyproject.toml`, `src/housecairn/accounts/setup.py`"
+msgstr "`pyproject.toml`, `src/housecairn/accounts/setup.py`"
+
+msgid "Python with strict mypy, typed serializers and constant-time comparisons; no loose comparison exists."
+msgstr "Python avec mypy strict, sérialiseurs typés et comparaisons à temps constant ; aucune comparaison laxiste n'existe."
+
+msgid "V15.3.6"
+msgstr "V15.3.6"
+
+msgid "`src/housecairn/static/js`"
+msgstr "`src/housecairn/static/js`"
+
+msgid "The JavaScript does not merge untrusted objects, but no rule or test guards against prototype pollution."
+msgstr "Le JavaScript ne fusionne pas d'objets non fiables, mais aucune règle ni aucun test ne protège de la pollution de prototype."
+
+msgid "V15.3.7"
+msgstr "V15.3.7"
+
+msgid "Django keeps query string and body apart, and the API parses JSON bodies only."
+msgstr "Django sépare la chaîne de requête du corps, et l'API ne lit que des corps JSON."
+
+msgid "V16 Security Logging and Error Handling"
+msgstr "V16 Journalisation de sécurité et gestion des erreurs"
+
+msgid "V16.1.1"
+msgstr "V16.1.1"
+
+msgid "No document lists the logs, their format, storage and access."
+msgstr "Aucun document ne liste les journaux, leur format, leur stockage et leur accès."
+
+msgid "V16.2.1"
+msgstr "V16.2.1"
+
+msgid "`src/housecairn/audit/models.py`, `src/housecairn/settings.py`"
+msgstr "`src/housecairn/audit/models.py`, `src/housecairn/settings.py`"
+
+msgid "Audit entries record when, who, what and the home, but process log lines have no formatter adding time or source."
+msgstr "Les entrées d'audit indiquent quand, qui, quoi et le logement, mais les lignes du journal du processus n'ont pas de format ajoutant heure ou source."
+
+msgid "V16.2.2"
+msgstr "V16.2.2"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/audit/models.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/audit/models.py`"
+
+msgid "Audit times are stored as UTC, but process log lines rely on the container runtime for timestamps."
+msgstr "Les heures d'audit sont stockées en UTC, mais les lignes du journal du processus dépendent du moteur de conteneurs pour l'horodatage."
+
+msgid "V16.2.3"
+msgstr "V16.2.3"
+
+msgid "Logs go only to the console and the audit table, but there is no log inventory to compare against."
+msgstr "Les journaux ne vont qu'à la console et à la table d'audit, mais il n'y a pas d'inventaire de journaux pour comparer."
+
+msgid "V16.2.4"
+msgstr "V16.2.4"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/core/gunicorn_logging.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/core/gunicorn_logging.py`"
+
+msgid "Logs use the standard Python and gunicorn formats, not a structured common format."
+msgstr "Les journaux utilisent les formats standard de Python et de gunicorn, pas un format structuré commun."
+
+msgid "V16.2.5"
+msgstr "V16.2.5"
+
+msgid "`src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `src/housecairn/notifications/outbound.py`"
+msgstr "`src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `src/housecairn/notifications/outbound.py`"
+
+msgid "Feed secrets and notification URLs are kept out of logs, but logging is not tied to each protection level."
+msgstr "Les secrets des flux et les URL de notification sont exclus des journaux, mais la journalisation n'est pas liée à chaque niveau de protection."
+
+msgid "V16.3.1"
+msgstr "V16.3.1"
+
+msgid "V16.3.2"
+msgstr "V16.3.2"
+
+msgid "Django logs 403 answers as warnings, but failed authorization is not recorded as a security event."
+msgstr "Django journalise les réponses 403 en avertissement, mais les refus d'autorisation ne sont pas enregistrés comme événements de sécurité."
+
+msgid "V16.3.3"
+msgstr "V16.3.3"
+
+msgid "`src/housecairn/audit/models.py`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md), [ADR 0045](../adr/0045-generic-lists-with-other-tabs-and-audit-of-content.md)"
+msgstr "`src/housecairn/audit/models.py`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md), [ADR 0045](../adr/0045-generic-lists-with-other-tabs-and-audit-of-content.md)"
+
+msgid "Sensitive operations are audited, but attempts to bypass input validation or anti-automation are not logged."
+msgstr "Les opérations sensibles sont auditées, mais les tentatives de contournement de la validation ou de l'anti-robot ne sont pas journalisées."
+
+msgid "V16.3.4"
+msgstr "V16.3.4"
+
+msgid "`src/housecairn/instance/mail.py`, `src/housecairn/core/netguard.py`"
+msgstr "`src/housecairn/instance/mail.py`, `src/housecairn/core/netguard.py`"
+
+msgid "Unexpected errors are logged by Django, but backend TLS failures are not always logged."
+msgstr "Les erreurs inattendues sont journalisées par Django, mais les échecs TLS vers les services ne le sont pas toujours."
+
+msgid "V16.4.1"
+msgstr "V16.4.1"
+
+msgid "`tests/test_control_characters.py`, `src/housecairn/core/text.py`"
+msgstr "`tests/test_control_characters.py`, `src/housecairn/core/text.py`"
+
+msgid "Control characters are removed from names in the audit log, but process log messages are not encoded."
+msgstr "Les caractères de contrôle sont retirés des noms dans l'audit, mais les messages du journal du processus ne sont pas encodés."
+
+msgid "V16.4.2"
+msgstr "V16.4.2"
+
+msgid "`src/housecairn/audit/services.py`, `docs/administration/instance.md`"
+msgstr "`src/housecairn/audit/services.py`, `docs/administration/instance.md`"
+
+msgid "The audit log is read only through role checks, but nothing prevents changes in the database or console logs."
+msgstr "Le journal d'audit n'est lu qu'après contrôle des rôles, mais rien n'empêche une modification en base ou des journaux console."
+
+msgid "V16.4.3"
+msgstr "V16.4.3"
+
+msgid "Logs go to standard output for the operator to collect; the application sends them to no separate system."
+msgstr "Les journaux vont sur la sortie standard pour que l'opérateur les collecte ; l'application ne les envoie à aucun système séparé."
+
+msgid "V16.5.1"
+msgstr "V16.5.1"
+
+msgid "`src/housecairn/templates/500.html`, `src/housecairn/homes/scoping.py`, `tests/test_security.py`"
+msgstr "`src/housecairn/templates/500.html`, `src/housecairn/homes/scoping.py`, `tests/test_security.py`"
+
+msgid "DEBUG is off and errors show generic pages or API messages without internals."
+msgstr "DEBUG est désactivé et les erreurs affichent des pages génériques ou des messages d'API sans détail interne."
+
+msgid "V16.5.2"
+msgstr "V16.5.2"
+
+msgid "`src/housecairn/core/netguard.py`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md), `tests/test_notifications_in_background.py`"
+msgstr "`src/housecairn/core/netguard.py`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md), `tests/test_notifications_in_background.py`"
+
+msgid "External calls have deadlines and run in the background, and a failure leaves the page working."
+msgstr "Les appels externes ont des délais, tournent en arrière-plan, et un échec laisse la page fonctionner."
+
+msgid "V16.5.3"
+msgstr "V16.5.3"
+
+msgid "`src/housecairn/apitokens/oauth.py`, `tests/test_restore_security.py`"
+msgstr "`src/housecairn/apitokens/oauth.py`, `tests/test_restore_security.py`"
+
+msgid "Token issuance and restores roll back on error, but fail-closed handling was not verified on every path."
+msgstr "L'émission de jetons et les restaurations s'annulent en cas d'erreur, mais l'échec sécurisé n'a pas été vérifié partout."
+
+msgid "V17 WebRTC"
+msgstr "V17 WebRTC"
+
+msgid "V17.1.1"
+msgstr "V17.1.1"
+
+msgid "The application has no WebRTC, TURN, media or signaling server."
+msgstr "L'application n'a ni WebRTC, ni TURN, ni serveur de médias ou de signalisation."
+
+msgid "V17.2.1"
+msgstr "V17.2.1"
+
+msgid "V17.2.2"
+msgstr "V17.2.2"
+
+msgid "V17.2.3"
+msgstr "V17.2.3"
+
+msgid "V17.2.4"
+msgstr "V17.2.4"
+
+msgid "V17.3.1"
+msgstr "V17.3.1"
+
+msgid "V17.3.2"
+msgstr "V17.3.2"
+

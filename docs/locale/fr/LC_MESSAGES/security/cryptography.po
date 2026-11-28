@@ -1,0 +1,323 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Cryptography"
+msgstr "Cryptographie"
+
+msgid "Every use of cryptography in HouseCairn, with its algorithm, its key, where it lives in the code and how the key is rotated. HouseCairn writes no cipher of its own: it uses Django, [cryptography](https://cryptography.io/), django-allauth and django-oauth-toolkit. TLS is left to the reverse proxy."
+msgstr "Chaque usage de la cryptographie dans HouseCairn, avec son algorithme, sa clé, son emplacement dans le code et la façon de changer la clé. HouseCairn n'écrit aucun chiffrement à lui : il utilise Django, [cryptography](https://cryptography.io/), django-allauth et django-oauth-toolkit. TLS est laissé au reverse proxy."
+
+msgid "Inventory"
+msgstr "Inventaire"
+
+msgid "Use"
+msgstr "Usage"
+
+msgid "Algorithm and parameters"
+msgstr "Algorithme et paramètres"
+
+msgid "Key or secret"
+msgstr "Clé ou secret"
+
+msgid "Where"
+msgstr "Emplacement"
+
+msgid "Passwords"
+msgstr "Mots de passe"
+
+msgid "PBKDF2-HMAC-SHA256, 1,000,000 iterations, random salt (Django 5.2 default); a stored digest with fewer iterations is upgraded at the next sign-in."
+msgstr "PBKDF2-HMAC-SHA256, 1 000 000 d'itérations, sel aléatoire (valeur par défaut de Django 5.2) ; une empreinte stockée avec moins d'itérations est mise à niveau à la connexion suivante."
+
+msgid "None: one salt per password."
+msgstr "Aucune : un sel par mot de passe."
+
+msgid "Django's `PBKDF2PasswordHasher`; rules in `src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`)"
+msgstr "`PBKDF2PasswordHasher` de Django ; règles dans `src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`)"
+
+msgid "Sessions, password reset links, signed values"
+msgstr "Sessions, liens de réinitialisation du mot de passe, valeurs signées"
+
+msgid "HMAC-SHA256 (Django signing)."
+msgstr "HMAC-SHA256 (signature de Django)."
+
+msgid "`SECRET_KEY`, then `SECRET_KEY_FALLBACKS`."
+msgstr "`SECRET_KEY`, puis `SECRET_KEY_FALLBACKS`."
+
+msgid "Django; `src/housecairn/settings.py`"
+msgstr "Django ; `src/housecairn/settings.py`"
+
+msgid "Secrets at rest: SMTP password, client secrets of sign-in providers, notification channel addresses, Web Push private key and browser endpoints"
+msgstr "Secrets au repos : mot de passe SMTP, secrets client des fournisseurs de connexion, adresses des canaux de notification, clé privée Web Push et adresses push des navigateurs"
+
+msgid "Fernet (AES-128-CBC with HMAC-SHA256), behind a `v1:` prefix; key derived by HKDF-SHA256 with a fixed context string."
+msgstr "Fernet (AES-128-CBC avec HMAC-SHA256), derrière un préfixe `v1:` ; clé dérivée par HKDF-SHA256 avec une chaîne de contexte fixe."
+
+msgid "Derived from `SECRET_KEY` and each of `SECRET_KEY_FALLBACKS`, never stored."
+msgstr "Dérivée de `SECRET_KEY` et de chacune des `SECRET_KEY_FALLBACKS`, jamais stockée."
+
+msgid "`src/housecairn/instance/crypto.py`; callers in `src/housecairn/instance/settings_services.py`, `src/housecairn/instance/providers.py`, `src/housecairn/notifications/outbound.py`, `src/housecairn/notifications/devices.py`"
+msgstr "`src/housecairn/instance/crypto.py` ; appelants dans `src/housecairn/instance/settings_services.py`, `src/housecairn/instance/providers.py`, `src/housecairn/notifications/outbound.py`, `src/housecairn/notifications/devices.py`"
+
+msgid "API tokens (`hc_`)"
+msgstr "Jetons d'API (`hc_`)"
+
+msgid "256 random bits (`secrets.token_urlsafe(32)`); only the SHA-256 digest is stored."
+msgstr "256 bits aléatoires (`secrets.token_urlsafe(32)`) ; seule l'empreinte SHA-256 est stockée."
+
+msgid "The token itself, shown once."
+msgstr "Le jeton lui-même, affiché une fois."
+
+msgid "`src/housecairn/apitokens/services.py`"
+msgstr "`src/housecairn/apitokens/services.py`"
+
+msgid "OAuth access (`hca_`) and refresh (`hcr_`) tokens of the mobile app"
+msgstr "Jetons OAuth d'accès (`hca_`) et de rafraîchissement (`hcr_`) de l'application mobile"
+
+msgid "256 random bits each; stored as SHA-256 digests."
+msgstr "256 bits aléatoires chacun ; stockés sous forme d'empreintes SHA-256."
+
+msgid "The tokens, held by the app."
+msgstr "Les jetons, détenus par l'application."
+
+msgid "`src/housecairn/apitokens/oauth.py`"
+msgstr "`src/housecairn/apitokens/oauth.py`"
+
+msgid "Calendar feed addresses, invitation links"
+msgstr "Adresses des flux de calendrier, liens d'invitation"
+
+msgid "256 random bits; only the SHA-256 digest is stored."
+msgstr "256 bits aléatoires ; seule l'empreinte SHA-256 est stockée."
+
+msgid "The address or the link."
+msgstr "L'adresse ou le lien."
+
+msgid "`src/housecairn/calendar/feeds.py`, `src/housecairn/homes/models.py`"
+msgstr "`src/housecairn/calendar/feeds.py`, `src/housecairn/homes/models.py`"
+
+msgid "OAuth authorization of the mobile app"
+msgstr "Autorisation OAuth de l'application mobile"
+
+msgid "Authorization code with PKCE, S256 only, valid 60 seconds."
+msgstr "Code d'autorisation avec PKCE, S256 seulement, valable 60 secondes."
+
+msgid "Code verifier of the app."
+msgstr "Vérificateur de code de l'application."
+
+msgid "`src/housecairn/settings.py` (`OAUTH2_PROVIDER`), [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+msgstr "`src/housecairn/settings.py` (`OAUTH2_PROVIDER`), [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+
+msgid "Sign-in with an OpenID Connect provider"
+msgstr "Connexion par un fournisseur OpenID Connect"
+
+msgid "Authorization code with PKCE; ID token checked by django-allauth against the provider's keys."
+msgstr "Code d'autorisation avec PKCE ; jeton d'identité vérifié par django-allauth avec les clés du fournisseur."
+
+msgid "Client secret of the provider (encrypted at rest when entered in the interface)."
+msgstr "Secret client du fournisseur (chiffré au repos quand il est saisi dans l'interface)."
+
+msgid "`src/housecairn/settings.py` (`SOCIALACCOUNT_PROVIDERS`), `src/housecairn/instance/providers.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0041](../adr/0041-sign-in-providers-in-the-interface.md)"
+msgstr "`src/housecairn/settings.py` (`SOCIALACCOUNT_PROVIDERS`), `src/housecairn/instance/providers.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0041](../adr/0041-sign-in-providers-in-the-interface.md)"
+
+msgid "Authenticator app codes"
+msgstr "Codes d'application d'authentification"
+
+msgid "TOTP (RFC 6238), HMAC-SHA1, 6 digits, 30 seconds (django-allauth defaults)."
+msgstr "TOTP (RFC 6238), HMAC-SHA1, 6 chiffres, 30 secondes (valeurs par défaut de django-allauth)."
+
+msgid "A secret per person."
+msgstr "Un secret par personne."
+
+msgid "`allauth.mfa`; `src/housecairn/settings.py` (`MFA_*`)"
+msgstr "`allauth.mfa`; `src/housecairn/settings.py` (`MFA_*`)"
+
+msgid "Recovery codes"
+msgstr "Codes de récupération"
+
+msgid "10 codes derived by django-allauth from a secret per person."
+msgstr "10 codes dérivés par django-allauth d'un secret par personne."
+
+msgid "That secret."
+msgstr "Ce secret."
+
+msgid "`allauth.mfa`"
+msgstr "`allauth.mfa`"
+
+msgid "Passkeys and security keys"
+msgstr "Clés d'accès et clés de sécurité"
+
+msgid "WebAuthn: public key signatures checked by django-allauth (fido2); the private key never leaves the device."
+msgstr "WebAuthn : signatures à clé publique vérifiées par django-allauth (fido2) ; la clé privée ne quitte jamais l'appareil."
+
+msgid "The public key of each credential."
+msgstr "La clé publique de chaque identifiant."
+
+msgid "`allauth.mfa`; [ADR 0018](../adr/0018-sign-in-page-and-passkeys.md)"
+msgstr "`allauth.mfa`; [ADR 0018](../adr/0018-sign-in-page-and-passkeys.md)"
+
+msgid "Notifications on the device"
+msgstr "Notifications sur l'appareil"
+
+msgid "Web Push: message encryption `aes128gcm` (RFC 8291, ECDH P-256, HKDF-SHA256, AES-128-GCM) and VAPID (RFC 8292, ES256)."
+msgstr "Web Push : chiffrement des messages `aes128gcm` (RFC 8291, ECDH P-256, HKDF-SHA256, AES-128-GCM) et VAPID (RFC 8292, ES256)."
+
+msgid "The instance's VAPID key pair (private key encrypted at rest), the keys of each browser."
+msgstr "La paire de clés VAPID de l'instance (clé privée chiffrée au repos), les clés de chaque navigateur."
+
+msgid "`src/housecairn/notifications/webpush.py`, `src/housecairn/notifications/models.py`, [ADR 0066](../adr/0066-notifications-on-the-device-by-web-push.md)"
+msgstr "`src/housecairn/notifications/webpush.py`, `src/housecairn/notifications/models.py`, [ADR 0066](../adr/0066-notifications-on-the-device-by-web-push.md)"
+
+msgid "Generated secret key"
+msgstr "Clé secrète générée"
+
+msgid "50 random bytes (`secrets.token_urlsafe(50)`) in `/data/secret_key`, mode 600, when `SECRET_KEY` is not set."
+msgstr "50 octets aléatoires (`secrets.token_urlsafe(50)`) dans `/data/secret_key`, mode 600, quand `SECRET_KEY` n'est pas définie."
+
+msgid "`SECRET_KEY`."
+msgstr "`SECRET_KEY`."
+
+msgid "`src/housecairn/entrypoint.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
+msgstr "`src/housecairn/entrypoint.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
+
+msgid "Integrity of archives and files"
+msgstr "Intégrité des archives et des fichiers"
+
+msgid "SHA-256 digests of the parts of an export, of a backup and of the files of the sync API."
+msgstr "Empreintes SHA-256 des parties d'un export, d'une sauvegarde et des fichiers de l'API de synchronisation."
+
+msgid "None."
+msgstr "Aucune."
+
+msgid "`src/housecairn/instance/management/commands/backup_instance.py`, `src/housecairn/sync/files.py`, [ADR 0048](../adr/0048-export-format-and-restore.md)"
+msgstr "`src/housecairn/instance/management/commands/backup_instance.py`, `src/housecairn/sync/files.py`, [ADR 0048](../adr/0048-export-format-and-restore.md)"
+
+msgid "Outgoing TLS"
+msgstr "TLS sortant"
+
+msgid "The default context of Python, certificates checked; the guarded fetch of link previews and Web Push also refuses anything below TLS 1.2."
+msgstr "Le contexte par défaut de Python, certificats vérifiés ; la récupération gardée des aperçus de liens et de Web Push refuse en plus tout ce qui est en dessous de TLS 1.2."
+
+msgid "Trust store of the image."
+msgstr "Magasin de certificats de l'image."
+
+msgid "`src/housecairn/core/netguard.py`, `src/housecairn/settings.py` (`EMAIL_USE_TLS`, `EMAIL_USE_SSL`)"
+msgstr "`src/housecairn/core/netguard.py`, `src/housecairn/settings.py` (`EMAIL_USE_TLS`, `EMAIL_USE_SSL`)"
+
+msgid "Incoming TLS"
+msgstr "TLS entrant"
+
+msgid "Terminated by the reverse proxy; HouseCairn sets HSTS and secure cookies."
+msgstr "Terminé par le reverse proxy ; HouseCairn pose HSTS et des cookies sécurisés."
+
+msgid "The proxy's certificate."
+msgstr "Le certificat du proxy."
+
+msgid "[Reverse proxy](../administration/reverse-proxy.md), [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+msgstr "[Reverse proxy](../administration/reverse-proxy.md), [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+
+msgid "Image signature"
+msgstr "Signature de l'image"
+
+msgid "Sigstore keyless signature of the build provenance and of the SBOM, by GitHub's attestations."
+msgstr "Signature Sigstore sans clé de la provenance de construction et du SBOM, par les attestations de GitHub."
+
+msgid "A short-lived certificate of the workflow's identity."
+msgstr "Un certificat de courte durée de l'identité du workflow."
+
+msgid "`.github/workflows/image.yml`, [Verify the image](verify-image.md), [ADR 0015](../adr/0015-container-image-and-publication.md)"
+msgstr "`.github/workflows/image.yml`, [Vérifier l'image](verify-image.md), [ADR 0015](../adr/0015-container-image-and-publication.md)"
+
+msgid "Random values come from `secrets`, the operating system's generator."
+msgstr "Les valeurs aléatoires viennent de `secrets`, le générateur du système d'exploitation."
+
+msgid "Rotation"
+msgstr "Rotation"
+
+msgid "How to rotate"
+msgstr "Comment la changer"
+
+msgid "What it changes"
+msgstr "Ce que cela change"
+
+msgid "`SECRET_KEY`"
+msgstr "`SECRET_KEY`"
+
+msgid "Set a new `SECRET_KEY` and put the old one in `SECRET_KEY_FALLBACKS`, then restart ([Rotate the key](../administration/settings.md#rotate-the-key))."
+msgstr "Définissez une nouvelle `SECRET_KEY` et mettez l'ancienne dans `SECRET_KEY_FALLBACKS`, puis redémarrez ([Changer la clé](../administration/settings.md#rotate-the-key))."
+
+msgid "Signing and encryption use the new key; what the old key made stays readable while it is in `SECRET_KEY_FALLBACKS`. A secret saved again is encrypted with the new key. Removing the old key makes the secrets saved before unreadable: they are entered again, and everyone signs in again."
+msgstr "La signature et le chiffrement utilisent la nouvelle clé ; ce que l'ancienne a produit reste lisible tant qu'elle est dans `SECRET_KEY_FALLBACKS`. Un secret enregistré à nouveau est chiffré avec la nouvelle clé. Retirer l'ancienne clé rend illisibles les secrets enregistrés avant : ils sont saisis à nouveau, et tout le monde se reconnecte."
+
+msgid "SMTP password, client secret of a provider, notification channel"
+msgstr "Mot de passe SMTP, secret client d'un fournisseur, canal de notification"
+
+msgid "Enter it again in the interface, or change its variable."
+msgstr "Saisissez-le à nouveau dans l'interface, ou changez sa variable."
+
+msgid "The new value replaces the old one."
+msgstr "La nouvelle valeur remplace l'ancienne."
+
+msgid "API token"
+msgstr "Jeton d'API"
+
+msgid "Make a new token, then revoke the old one."
+msgstr "Créez un nouveau jeton, puis révoquez l'ancien."
+
+msgid "A revoked token answers 401 at once."
+msgstr "Un jeton révoqué répond 401 aussitôt."
+
+msgid "Tokens of the mobile app"
+msgstr "Jetons de l'application mobile"
+
+msgid "Refresh tokens rotate at each use; end the connection from the account to revoke them all."
+msgstr "Les jetons de rafraîchissement changent à chaque usage ; fermez la connexion depuis le compte pour les révoquer tous."
+
+msgid "The app signs in again."
+msgstr "L'application se reconnecte."
+
+msgid "Calendar feed, invitation"
+msgstr "Flux de calendrier, invitation"
+
+msgid "Delete the feed or the invitation and make a new one."
+msgstr "Supprimez le flux ou l'invitation et créez-en un nouveau."
+
+msgid "The old address or link stops working."
+msgstr "L'ancienne adresse ou l'ancien lien cesse de fonctionner."
+
+msgid "Password, TOTP, recovery codes, passkeys"
+msgstr "Mot de passe, TOTP, codes de récupération, clés d'accès"
+
+msgid "From the account pages, after re-authentication."
+msgstr "Depuis les pages du compte, après une nouvelle authentification."
+
+msgid "The old factor stops working."
+msgstr "L'ancien facteur cesse de fonctionner."
+
+msgid "VAPID key pair"
+msgstr "Paire de clés VAPID"
+
+msgid "Not rotated by the interface. A new key pair makes every subscribed device unreachable; they are deleted with it."
+msgstr "Pas de rotation par l'interface. Une nouvelle paire de clés rend injoignable chaque appareil abonné ; ils sont supprimés avec elle."
+
+msgid "Devices subscribe again."
+msgstr "Les appareils s'abonnent à nouveau."
+
+msgid "Nothing to rotate: each build gets its own short-lived certificate."
+msgstr "Rien à changer : chaque construction reçoit son propre certificat de courte durée."
+

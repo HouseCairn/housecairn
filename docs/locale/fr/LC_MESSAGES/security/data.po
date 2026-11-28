@@ -1,0 +1,248 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Data"
+msgstr "Données"
+
+msgid "The kinds of data HouseCairn keeps, how sensitive each is, where it lives, who reaches it, how long it stays and how it is erased or taken out. The operations themselves are described in [Export and deletion](../administration/data.md) and [Data and backups](../administration/backup.md)."
+msgstr "Les types de données que HouseCairn garde, la sensibilité de chacun, où ils se trouvent, qui les atteint, combien de temps ils restent et comment ils s'effacent ou s'exportent. Les opérations elles-mêmes sont décrites dans [Export et suppression](../administration/data.md) et [Données et sauvegardes](../administration/backup.md)."
+
+msgid "Classification"
+msgstr "Classification"
+
+msgid "Class"
+msgstr "Classe"
+
+msgid "Protection"
+msgstr "Protection"
+
+msgid "Secret"
+msgstr "Secret"
+
+msgid "`SECRET_KEY`; the SMTP password, the client secrets of sign-in providers, the addresses of notification channels, the Web Push private key and the endpoints of browsers; passwords, TOTP secrets, recovery codes; API and mobile app tokens, calendar feed addresses, invitation links."
+msgstr "`SECRET_KEY` ; le mot de passe SMTP, les secrets client des fournisseurs de connexion, les adresses des canaux de notification, la clé privée Web Push et les adresses push des navigateurs ; mots de passe, secrets TOTP, codes de récupération ; jetons d'API et de l'application mobile, adresses des flux de calendrier, liens d'invitation."
+
+msgid "Never shown again once entered, never in an export, the audit log or the logs. Kept encrypted (instance secrets), hashed (passwords, tokens, feeds, invitations), or by django-allauth (second factors). See [Cryptography](cryptography.md)."
+msgstr "Jamais réaffichés une fois saisis, jamais dans un export, le journal d'audit ou les journaux. Gardés chiffrés (secrets de l'instance), hachés (mots de passe, jetons, flux, invitations), ou par django-allauth (seconds facteurs). Voir [Cryptographie](cryptography.md)."
+
+msgid "Personal"
+msgstr "Personnelles"
+
+msgid "Email address and display name of each person, language and display preferences, sessions (address and browser), known browsers, the account entries of the audit log."
+msgstr "Adresse e-mail et nom affiché de chaque personne, préférences de langue et d'affichage, sessions (adresse et navigateur), navigateurs connus, entrées de compte du journal d'audit."
+
+msgid "Visible to the person, and to the members of a home for the name; the instance administrator sees accounts but no content of the homes ([ADR 0022](../adr/0022-instance-administrator-without-content.md))."
+msgstr "Visibles de la personne, et des membres d'un logement pour le nom ; l'administrateur de l'instance voit les comptes mais aucun contenu des logements ([ADR 0022](../adr/0022-instance-administrator-without-content.md))."
+
+msgid "Data of a home"
+msgstr "Données d'un logement"
+
+msgid "Rooms, items, tasks and their history, stock, projects, quotes, budget, events received, reports, photos and attached files, the audit log of the home."
+msgstr "Pièces, éléments, tâches et leur historique, stock, projets, devis, budget, événements reçus, signalements, photos et fichiers joints, le journal d'audit du logement."
+
+msgid "Reached only through the homes of a member, by role ([ADR 0006](../adr/0006-home-scoping.md), [ADR 0020](../adr/0020-household-roles-and-invitations.md)); photos stripped of their metadata at upload."
+msgstr "Atteintes seulement par les logements d'un membre, selon son rôle ([ADR 0006](../adr/0006-home-scoping.md), [ADR 0020](../adr/0020-household-roles-and-invitations.md)) ; photos débarrassées de leurs métadonnées à l'envoi."
+
+msgid "Logs"
+msgstr "Journaux"
+
+msgid "Process logs (requests, errors, the worker); the audit log of the instance."
+msgstr "Journaux du processus (requêtes, erreurs, le worker) ; le journal d'audit de l'instance."
+
+msgid "Standard output of the container, kept by the container runtime; secrets and calendar feed addresses removed (`src/housecairn/core/log_redaction.py`)."
+msgstr "Sortie standard du conteneur, gardée par le moteur de conteneurs ; secrets et adresses des flux de calendrier retirés (`src/housecairn/core/log_redaction.py`)."
+
+msgid "Where it lives"
+msgstr "Où elles se trouvent"
+
+msgid "Place"
+msgstr "Lieu"
+
+msgid "Holds"
+msgstr "Contient"
+
+msgid "Database (SQLite in `/data/db.sqlite3`, or PostgreSQL)"
+msgstr "Base de données (SQLite dans `/data/db.sqlite3`, ou PostgreSQL)"
+
+msgid "Everything above except the files, the key and the process logs."
+msgstr "Tout ce qui précède sauf les fichiers, la clé et les journaux du processus."
+
+msgid "`/data/media/`"
+msgstr "`/data/media/`"
+
+msgid "Photos, attached files, labels, quote files, reports, export archives made in the background."
+msgstr "Photos, fichiers joints, étiquettes, fichiers de devis, signalements, archives d'export faites en arrière-plan."
+
+msgid "`/data/secret_key` or the `SECRET_KEY` variable"
+msgstr "`/data/secret_key` ou la variable `SECRET_KEY`"
+
+msgid "The key; leave it out of the volume by setting the variable ([ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md))."
+msgstr "La clé ; tenez-la hors du volume en définissant la variable ([ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md))."
+
+msgid "Environment variables"
+msgstr "Variables d'environnement"
+
+msgid "Settings fixed by the administrator, possibly the SMTP password and the client secret of a provider."
+msgstr "Réglages fixés par l'administrateur, éventuellement le mot de passe SMTP et le secret client d'un fournisseur."
+
+msgid "Standard output"
+msgstr "Sortie standard"
+
+msgid "Process logs."
+msgstr "Journaux du processus."
+
+msgid "Browser"
+msgstr "Navigateur"
+
+msgid "The session cookie, and the pages the service worker keeps for reading offline, forgotten at sign-out ([ADR 0065](../adr/0065-installable-application-and-offline-reading.md))."
+msgstr "Le cookie de session, et les pages que le service worker garde pour la lecture hors ligne, oubliées à la déconnexion ([ADR 0065](../adr/0065-installable-application-and-offline-reading.md))."
+
+msgid "Mobile app"
+msgstr "Application mobile"
+
+msgid "A copy of the homes it syncs and its tokens ([ADR 0077](../adr/0077-sync-api-for-the-mobile-app.md))."
+msgstr "Une copie des logements qu'elle synchronise et ses jetons ([ADR 0077](../adr/0077-sync-api-for-the-mobile-app.md))."
+
+msgid "Who reaches it"
+msgstr "Qui les atteint"
+
+msgid "Who"
+msgstr "Qui"
+
+msgid "Reaches"
+msgstr "Atteint"
+
+msgid "The person"
+msgstr "La personne"
+
+msgid "Their account, their sessions, tokens, feeds and devices, the account entries of the audit log."
+msgstr "Son compte, ses sessions, jetons, flux et appareils, les entrées de compte du journal d'audit."
+
+msgid "Members of a home"
+msgstr "Membres d'un logement"
+
+msgid "Its data, by role: read only, member, owner. Only owners export, restore and delete."
+msgstr "Ses données, selon le rôle : lecture seule, membre, propriétaire. Seuls les propriétaires exportent, restaurent et suppriment."
+
+msgid "Instance administrator"
+msgstr "Administrateur de l'instance"
+
+msgid "Instance settings and accounts; no data of a home they do not belong to, no password or address to change in the Django admin."
+msgstr "Les réglages de l'instance et les comptes ; aucune donnée d'un logement dont il n'est pas membre, aucun mot de passe ni adresse à modifier dans l'admin Django."
+
+msgid "Third-party tools"
+msgstr "Outils tiers"
+
+msgid "What their token's scopes and homes allow."
+msgstr "Ce que permettent les portées et les logements de leur jeton."
+
+msgid "Operator of the server"
+msgstr "Exploitant du serveur"
+
+msgid "Everything: the database, the volume, the logs and the key."
+msgstr "Tout : la base de données, le volume, les journaux et la clé."
+
+msgid "Retention and erasure"
+msgstr "Conservation et effacement"
+
+msgid "Kept"
+msgstr "Conservé"
+
+msgid "Erased"
+msgstr "Effacé"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Until the person deletes it."
+msgstr "Jusqu'à ce que la personne le supprime."
+
+msgid "**Delete my account** erases the account, its sign-in methods, devices, tokens, feeds, invitations and the homes where it is the only member; the audit log keeps the entry without saying who."
+msgstr "**Supprimer mon compte** efface le compte, ses moyens de connexion, appareils, jetons, flux, invitations et les logements dont il est le seul membre ; le journal d'audit garde l'entrée sans dire qui."
+
+msgid "Home"
+msgstr "Logement"
+
+msgid "Until an owner deletes it."
+msgstr "Jusqu'à ce qu'un propriétaire le supprime."
+
+msgid "Deleting a home erases its data, its audit log and its files at once, for all its members, with no grace period."
+msgstr "Supprimer un logement efface aussitôt ses données, son journal d'audit et ses fichiers, pour tous ses membres, sans délai de grâce."
+
+msgid "Sessions"
+msgstr "Sessions"
+
+msgid "Until sign-out, the idle limit (7 days by default) or the absolute limit (30 days by default) ([ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md))."
+msgstr "Jusqu'à la déconnexion, la limite d'inactivité (7 jours par défaut) ou la limite absolue (30 jours par défaut) ([ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md))."
+
+msgid "Ended from the list of sessions; changing the password ends the other sessions."
+msgstr "Fermées depuis la liste des sessions ; changer le mot de passe ferme les autres sessions."
+
+msgid "API tokens"
+msgstr "Jetons d'API"
+
+msgid "Until they expire (90 days by default) or are revoked."
+msgstr "Jusqu'à leur expiration (90 jours par défaut) ou leur révocation."
+
+msgid "Revoked from the account."
+msgstr "Révoqués depuis le compte."
+
+msgid "Export archives made in the background"
+msgstr "Archives d'export faites en arrière-plan"
+
+msgid "At most 24 hours and 3 downloads."
+msgstr "Au plus 24 heures et 3 téléchargements."
+
+msgid "Removed by the worker within the hour after."
+msgstr "Retirées par le worker dans l'heure qui suit."
+
+msgid "Audit logs"
+msgstr "Journaux d'audit"
+
+msgid "As long as their home, or the instance."
+msgstr "Aussi longtemps que leur logement, ou l'instance."
+
+msgid "With the home; there is no automatic expiry."
+msgstr "Avec le logement ; il n'y a pas d'expiration automatique."
+
+msgid "Process logs"
+msgstr "Journaux du processus"
+
+msgid "As the container runtime keeps them."
+msgstr "Selon ce que garde le moteur de conteneurs."
+
+msgid "By the operator."
+msgstr "Par l'exploitant."
+
+msgid "Backups"
+msgstr "Sauvegardes"
+
+msgid "As the operator keeps them."
+msgstr "Selon ce que garde l'exploitant."
+
+msgid "When they expire: deleted data stays in them until then."
+msgstr "À leur expiration : les données supprimées y restent jusque-là."
+
+msgid "Export"
+msgstr "Export"
+
+msgid "An owner exports all the data of a home as a zip with a JSON Schema ([Export of a home](../administration/data.md#export-of-a-home), [ADR 0048](../adr/0048-export-format-and-restore.md)). The archive never holds a secret: no token or its digest, no feed address, no invitation link, no notification address, no password, no setting of the instance. The export is written to the audit log of the home."
+msgstr "Un propriétaire exporte toutes les données d'un logement en un zip décrit par un JSON Schema ([Export d'un logement](../administration/data.md#export-of-a-home), [ADR 0048](../adr/0048-export-format-and-restore.md)). L'archive ne contient jamais de secret : aucun jeton ni son empreinte, aucune adresse de flux, aucun lien d'invitation, aucune adresse de notification, aucun mot de passe, aucun réglage de l'instance. L'export est inscrit au journal d'audit du logement."
+
