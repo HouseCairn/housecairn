@@ -92,3 +92,4 @@ later record supersedes it.
 | [0092](0092-the-phone-reads-the-real-cost-the-server-keeps.md) | The phone reads the real cost the server keeps | 2026-11-21 |
 | [0093](0093-an-archive-of-before-takes-the-values-of-the-migrations.md) | An archive of before takes the values of the migrations | 2026-11-28 |
 | [0095](0095-session-lifetime-and-list-of-sessions.md) | Sessions end after a week unused and a month in any case, and each person lists theirs | 2026-11-28 |
+| [0096](0096-contract-of-the-api-v1-checked-against-the-last-release.md) | The contract of /api/v1 is checked against the schema of the last release | 2026-11-28 |

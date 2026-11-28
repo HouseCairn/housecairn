@@ -65,6 +65,17 @@ uv run python manage.py compilemessages --ignore=.venv --ignore=docs
 creation date, so that two branches which add strings do not conflict. If a
 `.po` conflict remains, keep both sides.
 
+## API contract
+
+`Django and repository checks` compares the OpenAPI schema of a pull request with the
+schema of the last release, `docs/_static/schemas/openapi-v1.json`, with
+[oasdiff](https://github.com/oasdiff/oasdiff) (`scripts/check_api_contract.py`). Additions
+pass and are listed in the log. A break fails with the list of breaks: change the code so
+the schema keeps what it published, add the new behaviour beside the old one and deprecate
+the old one, or ask the maintainer for an exception, a line of
+`scripts/api_contract/exceptions.txt` with its reason. The rules are in
+[Stability of the API](../api/index.md#stability-of-the-api).
+
 ## Release notes
 
 Each pull request adds its own release notes entry, one fragment per
@@ -82,6 +93,20 @@ uv run python scripts/build_docs.py --update-catalogs
 ```
 
 Then translate the heading of the version in `release-notes.po`.
+
+Write the reference schema of the API again, from the code of the version, in the same
+pull request, and empty the exceptions:
+
+```sh
+uv run python scripts/check_api_contract.py --update
+```
+
+`docs/_static/schemas/openapi-v1.json` is the schema every later pull request is compared
+with ([Stability of the API](../api/index.md#stability-of-the-api),
+[ADR 0096](../adr/0096-contract-of-the-api-v1-checked-against-the-last-release.md)): it
+changes at each release and only then. Remove the lines of
+`scripts/api_contract/exceptions.txt` (the comment at its top stays): the reference now holds
+the changes they allowed. Run the command twice: the second run changes nothing.
 
 Pin the new version and its digest in `compose.yaml` and in
 `deploy/coolify/docker-compose.yaml` in the same pull request:

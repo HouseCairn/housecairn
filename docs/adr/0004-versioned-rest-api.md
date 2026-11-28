@@ -2,6 +2,9 @@
 
 - Status: accepted
 - Date: 2026-11-07
+- Amended by: [0096](0096-contract-of-the-api-v1-checked-against-the-last-release.md) (the
+  schema of each release is the reference a pull request is checked against; the deprecation
+  period gets a figure)
 
 ## Context
 
