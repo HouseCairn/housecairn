@@ -42,6 +42,21 @@ NOT_IN_COOLIFY = {
     "SECRET_KEY_FALLBACKS",  # a secret
     "DATABASE_URL",  # holds a password: set with the PostgreSQL service of the documentation
     "HOUSECAIRN_PORT",  # Coolify routes the domain to port 8000
+    # Documented by the hardening PR, not yet in the Coolify file: the version PR adds them
+    # there, and then removes them from this list (the test below fails until it does).
+    "SECURE_SSL_REDIRECT",
+    "SESSION_COOKIE_SECURE",
+    "CSRF_COOKIE_SECURE",
+    "SECURE_HSTS_SECONDS",
+    "SECURE_HSTS_INCLUDE_SUBDOMAINS",
+    "SECURE_HSTS_PRELOAD",
+    "MEDIA_ROOT",
+    "HOUSECAIRN_SESSION_IDLE_DAYS",
+    "HOUSECAIRN_SESSION_MAX_DAYS",
+    "HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS",
+    "HOUSECAIRN_TASKS_SYNC",
+    "OIDC_PROVIDER_ID",
+    "OIDC_PROVIDER_NAME",
 }
 # Keys of a Coolify service template header (templates/compose/*.yaml in Coolify).
 HEADER_KEYS = ("documentation", "slogan", "category", "tags", "port")

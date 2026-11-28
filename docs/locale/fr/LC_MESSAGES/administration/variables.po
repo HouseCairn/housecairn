@@ -69,6 +69,54 @@ msgstr "`127.0.0.1,::1`"
 msgid "Addresses or networks of that proxy, comma-separated: only their forwarding headers count (see [Reverse proxy](reverse-proxy.md))."
 msgstr "Adresses ou réseaux de ce proxy, séparés par des virgules : seuls leurs en-têtes de transfert comptent (voir [Reverse proxy](reverse-proxy.md))."
 
+msgid "`DEBUG`"
+msgstr "`DEBUG`"
+
+msgid "Debug mode, for development only: detailed errors, and the development secret key when `SECRET_KEY` is empty. Empty reads as `false`, and so does any value other than `true`, `1`, `yes`, `on`, `ok` or `y`, without an error. Never on an instance with real data."
+msgstr "Mode débogage, réservé au développement : erreurs détaillées, et clé de développement quand `SECRET_KEY` est vide. Vide se lit comme `false`, et il en est de même de toute valeur autre que `true`, `1`, `yes`, `on`, `ok` ou `y`, sans erreur. Jamais sur une instance avec de vraies données."
+
+msgid "`SECURE_SSL_REDIRECT`"
+msgstr "`SECURE_SSL_REDIRECT`"
+
+msgid "`true` when `DEBUG` is `false`, else `false`"
+msgstr "`true` si `DEBUG` vaut `false`, sinon `false`"
+
+msgid "Redirects plain-HTTP requests to HTTPS; `/healthz` stays reachable over HTTP. Only an unset variable takes the default: an empty one reads as `false`, and so does any value other than a true string (see `DEBUG`)."
+msgstr "Redirige les requêtes HTTP en clair vers HTTPS ; `/healthz` reste accessible en HTTP. Seule une variable non posée prend la valeur par défaut : une variable vide se lit comme `false`, et il en est de même de toute valeur qui n'est pas une chaîne vraie (voir `DEBUG`)."
+
+msgid "`SESSION_COOKIE_SECURE`"
+msgstr "`SESSION_COOKIE_SECURE`"
+
+msgid "Session cookie sent over HTTPS only. Same reading as `SECURE_SSL_REDIRECT`: an empty value turns it off."
+msgstr "Cookie de session envoyé en HTTPS seulement. Même lecture que `SECURE_SSL_REDIRECT` : une valeur vide le désactive."
+
+msgid "`CSRF_COOKIE_SECURE`"
+msgstr "`CSRF_COOKIE_SECURE`"
+
+msgid "CSRF cookie sent over HTTPS only. Same reading as `SECURE_SSL_REDIRECT`."
+msgstr "Cookie CSRF envoyé en HTTPS seulement. Même lecture que `SECURE_SSL_REDIRECT`."
+
+msgid "`SECURE_HSTS_SECONDS`"
+msgstr "`SECURE_HSTS_SECONDS`"
+
+msgid "`31536000` (one year), `0` when `DEBUG` is `true`"
+msgstr "`31536000` (un an), `0` quand `DEBUG` vaut `true`"
+
+msgid "`max-age` of the HSTS header, in seconds; `0` turns HSTS off. Empty or not a whole number stops the start-up; a negative number is passed on as it is."
+msgstr "`max-age` de l'en-tête HSTS, en secondes ; `0` désactive HSTS. Vide ou non entier arrête le démarrage ; un nombre négatif est transmis tel quel."
+
+msgid "`SECURE_HSTS_INCLUDE_SUBDOMAINS`"
+msgstr "`SECURE_HSTS_INCLUDE_SUBDOMAINS`"
+
+msgid "Adds `includeSubDomains` to the HSTS header: every subdomain must then serve HTTPS. Empty or invalid reads as `false`."
+msgstr "Ajoute `includeSubDomains` à l'en-tête HSTS : chaque sous-domaine doit alors servir HTTPS. Vide ou invalide se lit comme `false`."
+
+msgid "`SECURE_HSTS_PRELOAD`"
+msgstr "`SECURE_HSTS_PRELOAD`"
+
+msgid "Adds `preload` to the HSTS header. It commits the whole domain, so only its owner should enable it, together with `SECURE_HSTS_INCLUDE_SUBDOMAINS`. Empty or invalid reads as `false`."
+msgstr "Ajoute `preload` à l'en-tête HSTS. Cela engage tout le domaine : seul son propriétaire devrait l'activer, avec `SECURE_HSTS_INCLUDE_SUBDOMAINS`. Vide ou invalide se lit comme `false`."
+
 msgid "`HOUSECAIRN_URL_PREFIX`"
 msgstr "`HOUSECAIRN_URL_PREFIX`"
 
@@ -168,6 +216,15 @@ msgstr "`5120`, `5000`"
 msgid "Space (MB) and number of files each home may hold. Also in the interface."
 msgstr "Espace (Mo) et nombre de fichiers que chaque logement peut contenir. Aussi dans l'interface."
 
+msgid "`MEDIA_ROOT`"
+msgstr "`MEDIA_ROOT`"
+
+msgid "`media` in `HOUSECAIRN_DATA_DIR` (`/data/media` in the image)"
+msgstr "`media` dans `HOUSECAIRN_DATA_DIR` (`/data/media` dans l'image)"
+
+msgid "Folder of the uploaded photos and attachments. An empty value is not the default: it points to the current folder (`.`). Do not set it empty."
+msgstr "Dossier des photos et pièces jointes envoyées. Une valeur vide n'est pas la valeur par défaut : elle désigne le dossier courant (`.`). Ne pas la laisser vide."
+
 msgid "`HOUSECAIRN_RATELIMIT_*`"
 msgstr "`HOUSECAIRN_RATELIMIT_*`"
 
@@ -230,6 +287,24 @@ msgstr "`closed`, (aucun)"
 
 msgid "Who may get an account through single sign-on."
 msgstr "Qui peut obtenir un compte par l'authentification unique."
+
+msgid "`OIDC_PROVIDER_ID`"
+msgstr "`OIDC_PROVIDER_ID`"
+
+msgid "`oidc`"
+msgstr "`oidc`"
+
+msgid "Identifier of the provider in the callback address, `https://<instance>/accounts/oidc/<OIDC_PROVIDER_ID>/login/callback/`. An empty value is not the default: the identifier is then empty."
+msgstr "Identifiant du fournisseur dans l'adresse de retour, `https://<instance>/accounts/oidc/<OIDC_PROVIDER_ID>/login/callback/`. Une valeur vide n'est pas la valeur par défaut : l'identifiant est alors vide."
+
+msgid "`OIDC_PROVIDER_NAME`"
+msgstr "`OIDC_PROVIDER_NAME`"
+
+msgid "`Single sign-on`"
+msgstr "`Single sign-on`"
+
+msgid "Name of the provider in the interface. An empty value is not the default: the name is then empty."
+msgstr "Nom du fournisseur dans l'interface. Une valeur vide n'est pas la valeur par défaut : le nom est alors vide."
 
 msgid "`HOUSECAIRN_SETUP_SCREEN`"
 msgstr "`HOUSECAIRN_SETUP_SCREEN`"
@@ -330,6 +405,30 @@ msgstr "`HOUSECAIRN_MOBILE_APP_ENABLED`"
 msgid "Let people connect the HouseCairn mobile app to their account. Off, no phone can connect or sync. Also in the interface. See [Mobile app](settings.md#mobile-app)."
 msgstr "Permettre de relier l'application mobile HouseCairn à son compte. Désactivé, aucun téléphone ne peut se connecter ni se synchroniser. Aussi dans l'interface. Voir [Application mobile](settings.md#mobile-app)."
 
+msgid "`HOUSECAIRN_SESSION_IDLE_DAYS`"
+msgstr "`HOUSECAIRN_SESSION_IDLE_DAYS`"
+
+msgid "Days without a request after which a session ends. Whole number from 1 to 365. An empty value keeps 7 without a message; a value out of range, or not a number, keeps 7 and writes a warning to the log at start-up. The cookie lives as long as the shorter of this and `HOUSECAIRN_SESSION_MAX_DAYS`."
+msgstr "Nombre de jours sans requête au bout duquel une session prend fin. Entier de 1 à 365. Une valeur vide garde 7 sans message ; une valeur hors plage, ou qui n'est pas un nombre, garde 7 et écrit un avertissement dans le journal au démarrage. Le cookie vit aussi longtemps que le plus court de cette valeur et de `HOUSECAIRN_SESSION_MAX_DAYS`."
+
+msgid "`HOUSECAIRN_SESSION_MAX_DAYS`"
+msgstr "`HOUSECAIRN_SESSION_MAX_DAYS`"
+
+msgid "`30`"
+msgstr "`30`"
+
+msgid "Days after the sign-in after which a session ends, whatever its activity. Same reading as `HOUSECAIRN_SESSION_IDLE_DAYS`."
+msgstr "Nombre de jours après la connexion au bout duquel une session prend fin, quelle que soit son activité. Même lecture que `HOUSECAIRN_SESSION_IDLE_DAYS`."
+
+msgid "`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`"
+msgstr "`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`"
+
+msgid "`90`"
+msgstr "`90`"
+
+msgid "Lifetime offered first for a new API token, in days, when this value is 30, 90 or 365; any other value offers 90. The refresh token of the mobile app takes the value as it is, without a check: 0 or less is not a usable lifetime. An empty or non-numeric value stops the start-up."
+msgstr "Durée proposée en premier pour un nouveau jeton d'API, en jours, quand cette valeur est 30, 90 ou 365 ; toute autre valeur propose 90. Le jeton de rafraîchissement de l'application mobile prend la valeur telle quelle, sans contrôle : 0 ou moins n'est pas une durée utilisable. Vide ou non numérique arrête le démarrage."
+
 msgid "`HOUSECAIRN_DOCS_URL`"
 msgstr "`HOUSECAIRN_DOCS_URL`"
 
@@ -353,6 +452,12 @@ msgstr "`HOUSECAIRN_TASK_WORKERS`"
 
 msgid "Task worker processes."
 msgstr "Processus du worker de tâches."
+
+msgid "`HOUSECAIRN_TASKS_SYNC`"
+msgstr "`HOUSECAIRN_TASKS_SYNC`"
+
+msgid "Runs the background tasks at once, in the process that creates them, without the workers: the tests set it to `true`. Keep it `false`, so that the task workers run them. Empty or invalid reads as `false`."
+msgstr "Exécute les tâches de fond aussitôt, dans le processus qui les crée, sans les workers : les tests le posent à `true`. Le garder à `false`, pour que les workers de tâches les exécutent. Vide ou invalide se lit comme `false`."
 
 msgid "`HOUSECAIRN_STOP_TIMEOUT`"
 msgstr "`HOUSECAIRN_STOP_TIMEOUT`"
