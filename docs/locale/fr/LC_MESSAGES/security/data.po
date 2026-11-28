@@ -174,8 +174,8 @@ msgstr "Compte"
 msgid "Until the person deletes it."
 msgstr "Jusqu'à ce que la personne le supprime."
 
-msgid "**Delete my account** erases the account, its sign-in methods, devices, tokens, feeds, invitations and the homes where it is the only member; the audit log keeps the entry without saying who."
-msgstr "**Supprimer mon compte** efface le compte, ses moyens de connexion, appareils, jetons, flux, invitations et les logements dont il est le seul membre ; le journal d'audit garde l'entrée sans dire qui."
+msgid "**Delete my account** erases the account, its sign-in methods, devices, tokens, feeds, invitations and the homes where it is the only member; the audit log of the account goes with it, and the logs of homes and of the instance keep their entries without saying who."
+msgstr "**Supprimer mon compte** efface le compte, ses moyens de connexion, appareils, jetons, flux, invitations et les logements dont il est le seul membre ; le journal d'audit du compte part avec lui, et les journaux des logements et de l'instance gardent leurs entrées sans dire qui."
 
 msgid "Home"
 msgstr "Logement"
@@ -216,11 +216,11 @@ msgstr "Retirées par le worker dans l'heure qui suit."
 msgid "Audit logs"
 msgstr "Journaux d'audit"
 
-msgid "As long as their home, or the instance."
-msgstr "Aussi longtemps que leur logement, ou l'instance."
+msgid "As long as their home, the instance, or the account."
+msgstr "Aussi longtemps que leur logement, l'instance ou le compte."
 
-msgid "With the home; there is no automatic expiry."
-msgstr "Avec le logement ; il n'y a pas d'expiration automatique."
+msgid "With the home or the account; there is no automatic expiry."
+msgstr "Avec le logement ou le compte ; il n'y a pas d'expiration automatique."
 
 msgid "Process logs"
 msgstr "Journaux du processus"
@@ -245,4 +245,3 @@ msgstr "Export"
 
 msgid "An owner exports all the data of a home as a zip with a JSON Schema ([Export of a home](../administration/data.md#export-of-a-home), [ADR 0048](../adr/0048-export-format-and-restore.md)). The archive never holds a secret: no token or its digest, no feed address, no invitation link, no notification address, no password, no setting of the instance. The export is written to the audit log of the home."
 msgstr "Un propriétaire exporte toutes les données d'un logement en un zip décrit par un JSON Schema ([Export d'un logement](../administration/data.md#export-of-a-home), [ADR 0048](../adr/0048-export-format-and-restore.md)). L'archive ne contient jamais de secret : aucun jeton ni son empreinte, aucune adresse de flux, aucun lien d'invitation, aucune adresse de notification, aucun mot de passe, aucun réglage de l'instance. L'export est inscrit au journal d'audit du logement."
-

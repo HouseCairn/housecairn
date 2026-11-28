@@ -40,12 +40,12 @@ themselves are described in [Export and deletion](../administration/data.md) and
 
 | Data | Kept | Erased |
 | --- | --- | --- |
-| Account | Until the person deletes it. | **Delete my account** erases the account, its sign-in methods, devices, tokens, feeds, invitations and the homes where it is the only member; the audit log keeps the entry without saying who. |
+| Account | Until the person deletes it. | **Delete my account** erases the account, its sign-in methods, devices, tokens, feeds, invitations and the homes where it is the only member; the audit log of the account goes with it, and the logs of homes and of the instance keep their entries without saying who. |
 | Home | Until an owner deletes it. | Deleting a home erases its data, its audit log and its files at once, for all its members, with no grace period. |
 | Sessions | Until sign-out, the idle limit (7 days by default) or the absolute limit (30 days by default) ([ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)). | Ended from the list of sessions; changing the password ends the other sessions. |
 | API tokens | Until they expire (90 days by default) or are revoked. | Revoked from the account. |
 | Export archives made in the background | At most 24 hours and 3 downloads. | Removed by the worker within the hour after. |
-| Audit logs | As long as their home, or the instance. | With the home; there is no automatic expiry. |
+| Audit logs | As long as their home, the instance, or the account. | With the home or the account; there is no automatic expiry. |
 | Process logs | As the container runtime keeps them. | By the operator. |
 | Backups | As the operator keeps them. | When they expire: deleted data stays in them until then. |
 

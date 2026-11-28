@@ -54,8 +54,8 @@ msgstr "Exigences"
 msgid "met"
 msgstr "atteinte"
 
-msgid "140"
-msgstr "140"
+msgid "141"
+msgstr "141"
 
 msgid "partial"
 msgstr "partielle"
@@ -66,8 +66,8 @@ msgstr "70"
 msgid "not met"
 msgstr "non atteinte"
 
-msgid "9"
-msgstr "9"
+msgid "8"
+msgstr "8"
 
 msgid "not applicable"
 msgstr "sans objet"
@@ -2015,6 +2015,12 @@ msgstr "Les secrets des flux et les URL de notification sont exclus des journaux
 
 msgid "V16.3.1"
 msgstr "V16.3.1"
+
+msgid "`src/housecairn/audit/signals.py`, `tests/test_audit_account.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md)"
+msgstr "`src/housecairn/audit/signals.py`, `tests/test_audit_account.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md)"
+
+msgid "Sign-ins by password, passkey or provider, sign-outs, wrong passwords and wrong second factor codes (counted by the hour), and changes of the second factors, passkeys and password go to the audit log of the account, with the method and the type of second factor; nothing typed is kept."
+msgstr "Les connexions par mot de passe, clé d'accès ou fournisseur, les déconnexions, les mots de passe et les codes de second facteur erronés (comptés par heure) et les changements de seconds facteurs, de clés d'accès et de mot de passe vont au journal d'audit du compte, avec la méthode et le type de second facteur ; rien de ce qui est saisi n'est gardé."
 
 msgid "V16.3.2"
 msgstr "V16.3.2"

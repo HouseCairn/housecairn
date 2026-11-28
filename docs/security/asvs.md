@@ -15,9 +15,9 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 
 | Status | Requirements |
 | --- | --- |
-| met | 140 |
+| met | 141 |
 | partial | 70 |
-| not met | 9 |
+| not met | 8 |
 | not applicable | 34 |
 | Total | 253 |
 
@@ -336,7 +336,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V16.2.3 | 2 | partial | `src/housecairn/settings.py` | Logs go only to the console and the audit table, but there is no log inventory to compare against. |
 | V16.2.4 | 2 | partial | `src/housecairn/settings.py`, `src/housecairn/core/gunicorn_logging.py` | Logs use the standard Python and gunicorn formats, not a structured common format. |
 | V16.2.5 | 2 | partial | `src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `src/housecairn/notifications/outbound.py` | Feed secrets and notification URLs are kept out of logs, but logging is not tied to each protection level. |
-| V16.3.1 | 2 | not met |  | In progress. |
+| V16.3.1 | 2 | met | `src/housecairn/audit/signals.py`, `tests/test_audit_account.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md) | Sign-ins by password, passkey or provider, sign-outs, wrong passwords and wrong second factor codes (counted by the hour), and changes of the second factors, passkeys and password go to the audit log of the account, with the method and the type of second factor; nothing typed is kept. |
 | V16.3.2 | 2 | partial | `src/housecairn/settings.py` | Django logs 403 answers as warnings, but failed authorization is not recorded as a security event. |
 | V16.3.3 | 2 | partial | `src/housecairn/audit/models.py`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md), [ADR 0045](../adr/0045-generic-lists-with-other-tabs-and-audit-of-content.md) | Sensitive operations are audited, but attempts to bypass input validation or anti-automation are not logged. |
 | V16.3.4 | 2 | partial | `src/housecairn/instance/mail.py`, `src/housecairn/core/netguard.py` | Unexpected errors are logged by Django, but backend TLS failures are not always logged. |
