@@ -96,7 +96,7 @@ class TestDjangoRequestLog:
 
     def test_the_filter_leaves_other_records_alone(self) -> None:
         record = logging.LogRecord("x", logging.WARNING, "f", 1, "Not Found: %s", ("/a/b",), None)
-        assert log_redaction.RedactFeedAddresses().filter(record)
+        assert log_redaction.RedactSecrets().filter(record)
         assert record.getMessage() == "Not Found: /a/b"
         assert record.args == ("/a/b",)
 

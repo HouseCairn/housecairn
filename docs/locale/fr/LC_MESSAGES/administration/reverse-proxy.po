@@ -126,14 +126,62 @@ msgstr "`$proxy_add_x_forwarded_for` garde ce que le client a envoyé et ajoute 
 msgid "HouseCairn sets its own security headers (Content Security Policy, HSTS, `X-Frame-Options`, and a `Permissions-Policy` that switches off microphone, location, payment and USB, and allows the camera to the pages of the instance only, for the Scan button of a barcode field); the proxy does not need to add them."
 msgstr "HouseCairn pose ses propres en-têtes de sécurité (Content Security Policy, HSTS, `X-Frame-Options`, et une `Permissions-Policy` qui désactive le microphone, la localisation, le paiement et l'USB, et n'autorise la caméra qu'aux pages de l'instance, pour le bouton Scanner d'un champ de code-barres) ; le proxy n'a pas besoin de les ajouter."
 
-msgid "Logs and the calendar feed address"
-msgstr "Journaux et adresse du flux de calendrier"
+msgid "Logs and the addresses that carry a secret"
+msgstr "Journaux et adresses qui portent un secret"
 
-msgid "The address of a [calendar feed](../guides/calendar.md), `/calendar/feed/<secret>.ics`, is a secret that opens the feed. HouseCairn writes it as `/calendar/feed/***.ics` in its own access log and warnings, but the proxy sees the whole path and writes it in its access log unless told otherwise. With nginx, switch the access log off for that path:"
-msgstr "L'adresse d'un [flux de calendrier](../guides/calendar.md), `/calendar/feed/<secret>.ics`, est un secret qui ouvre le flux. HouseCairn l'écrit `/calendar/feed/***.ics` dans son propre journal d'accès et ses avertissements, mais le proxy voit le chemin entier et l'écrit dans son journal d'accès sauf consigne contraire. Avec nginx, coupez le journal d'accès pour ce chemin :"
+msgid "Some addresses carry a secret that opens something to whoever holds them:"
+msgstr "Certaines adresses portent un secret qui ouvre quelque chose à qui les détient :"
 
-msgid "Caddy (the `log` directive and its `filter` encoder) and Traefik (`accessLog.fields.names`, `RequestPath` and `RequestLine`) can drop or rewrite the same fields; check their documentation for your version, the project has not tried them. A log that has already kept an address is a leak: regenerate the address."
-msgstr "Caddy (la directive `log` et son encodeur `filter`) et Traefik (`accessLog.fields.names`, `RequestPath` et `RequestLine`) peuvent supprimer ou réécrire les mêmes champs ; consultez leur documentation pour votre version, le projet ne les a pas essayés. Un journal qui a déjà gardé une adresse est une fuite : renouvelez l'adresse."
+msgid "Address"
+msgstr "Adresse"
+
+msgid "What the secret opens"
+msgstr "Ce que le secret ouvre"
+
+msgid "`/calendar/feed/<secret>.ics`"
+msgstr "`/calendar/feed/<secret>.ics`"
+
+msgid "A [calendar feed](../guides/calendar.md)."
+msgstr "Un [flux de calendrier](../guides/calendar.md)."
+
+msgid "`/invitations/<secret>/`"
+msgstr "`/invitations/<secret>/`"
+
+msgid "An invitation to a home, and the account of the invited address."
+msgstr "Une invitation à un logement, et le compte de l'adresse invitée."
+
+msgid "`/join/<secret>/`"
+msgstr "`/join/<secret>/`"
+
+msgid "An invitation to the instance, and the account of the invited address."
+msgstr "Une invitation à l'instance, et le compte de l'adresse invitée."
+
+msgid "`/accounts/confirm-email/<key>/`"
+msgstr "`/accounts/confirm-email/<key>/`"
+
+msgid "The confirmation of an email address."
+msgstr "La confirmation d'une adresse e-mail."
+
+msgid "`/accounts/password/reset/key/<key>/`"
+msgstr "`/accounts/password/reset/key/<key>/`"
+
+msgid "A new password for the account."
+msgstr "Un nouveau mot de passe pour le compte."
+
+msgid "`/accounts/oidc/<provider>/login/callback/?code=…&state=…`"
+msgstr "`/accounts/oidc/<provider>/login/callback/?code=…&state=…`"
+
+msgid "The sign-in with a provider, once."
+msgstr "La connexion par un fournisseur, une fois."
+
+msgid "HouseCairn masks them in its own logs: the access log writes `/join/***/`, the query string of the sign-in callback `code=***&state=***`, and so on, in the request line and in the Referer ([Logging](../security/logging.md)). The proxy sees the whole address and writes it in its access log unless told otherwise. With nginx, switch the access log off for those paths:"
+msgstr "HouseCairn les masque dans ses propres journaux : le journal d'accès écrit `/join/***/`, la chaîne de requête du retour de connexion `code=***&state=***`, et ainsi de suite, dans la ligne de requête et dans le Referer ([Journaux](../security/logging.md)). Le proxy voit l'adresse entière et l'écrit dans son journal d'accès sauf consigne contraire. Avec nginx, désactivez le journal d'accès pour ces chemins :"
+
+msgid "The page that follows one of these addresses can send it as its Referer: a proxy that writes the Referer (nginx's `combined` format does) writes the secret there too. Leave the Referer out of the proxy's log format, or mask it."
+msgstr "La page qui suit l'une de ces adresses peut l'envoyer comme Referer : un proxy qui écrit le Referer (c'est le cas du format `combined` de nginx) y écrit aussi le secret. Retirez le Referer du format de journal du proxy, ou masquez-le."
+
+msgid "Caddy (the `log` directive and its `filter` encoder) and Traefik (`accessLog.fields.names`, `RequestPath` and `RequestLine`) can drop or rewrite the same fields; check their documentation for your version, the project has not tried them. A log that has already kept an address is a leak: regenerate the feed address, revoke the invitation and send a new one."
+msgstr "Caddy (la directive `log` et son encodeur `filter`) et Traefik (`accessLog.fields.names`, `RequestPath` et `RequestLine`) peuvent supprimer ou réécrire les mêmes champs ; consultez leur documentation pour votre version, le projet ne les a pas essayés. Un journal qui a déjà gardé une adresse est une fuite : renouvelez l'adresse du flux, révoquez l'invitation et envoyez-en une nouvelle."
 
 msgid "Behind an authentication proxy"
 msgstr "Derrière un proxy d'authentification"
@@ -143,3 +191,10 @@ msgstr "Quand un proxy demande une connexion avant HouseCairn (authentification 
 
 msgid "The service worker keeps Today and the task list of the person for reading offline ([Install on a phone](../getting-started/phone.md)). Whatever the proxy, it never keeps a page whose answer is `Cache-Control: no-store`: a proxy that adds that header to every page turns offline reading off."
 msgstr "Le service worker garde Aujourd'hui et la liste des tâches de la personne pour une lecture hors ligne ([Installer sur un téléphone](../getting-started/phone.md)). Quel que soit le proxy, il ne garde jamais une page dont la réponse porte `Cache-Control: no-store` : un proxy qui ajoute cet en-tête à chaque page désactive la lecture hors ligne."
+
+#~ msgid "Logs and the calendar feed address"
+#~ msgstr "Journaux et adresse du flux de calendrier"
+
+#~ msgid "The address of a [calendar feed](../guides/calendar.md), `/calendar/feed/<secret>.ics`, is a secret that opens the feed. HouseCairn writes it as `/calendar/feed/***.ics` in its own access log and warnings, but the proxy sees the whole path and writes it in its access log unless told otherwise. With nginx, switch the access log off for that path:"
+#~ msgstr "L'adresse d'un [flux de calendrier](../guides/calendar.md), `/calendar/feed/<secret>.ics`, est un secret qui ouvre le flux. HouseCairn l'écrit `/calendar/feed/***.ics` dans son propre journal d'accès et ses avertissements, mais le proxy voit le chemin entier et l'écrit dans son journal d'accès sauf consigne contraire. Avec nginx, coupez le journal d'accès pour ce chemin :"
+

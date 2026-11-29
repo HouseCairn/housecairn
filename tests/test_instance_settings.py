@@ -467,7 +467,10 @@ class TestWriting:
         svc.update(admin_user, {"email_port": 2525})
         svc.update(admin_user, {"email_port": 465})
         svc.reset(admin_user, "email_port")
-        entries = list(AuditEvent.objects.order_by("created_at", "id"))
+        # The accounts of the fixtures write `account.created`: not what this test is about.
+        entries = list(
+            AuditEvent.objects.exclude(action="account.created").order_by("created_at", "id")
+        )
         assert [e.action for e in entries] == [
             "settings.changed",
             "settings.changed",
@@ -500,7 +503,9 @@ class TestSecrets:
         svc.update(admin_user, {"email_host_password": SECRET + "2"})
         svc.reset(admin_user, "email_host_password")
         actions = list(
-            AuditEvent.objects.order_by("created_at", "id").values_list("action", "detail")
+            AuditEvent.objects.exclude(action="account.created")
+            .order_by("created_at", "id")
+            .values_list("action", "detail")
         )
         assert actions == [
             ("settings.secret_changed", {"setting": "email_host_password"}),
@@ -707,7 +712,11 @@ class TestWebScreen:
             assert "Default restored." not in page
         assert not SettingValue.objects.exists()
         # The sign-in of the test client is in the log of its account (docs/adr/0097).
-        assert not AuditEvent.objects.exclude(scope=Scope.ACCOUNT).exists()
+        assert not (
+            AuditEvent.objects.exclude(scope=Scope.ACCOUNT)
+            .exclude(action="account.created")
+            .exists()
+        )
 
     def test_an_invalid_value_is_refused_with_a_message(self, admin_client: Client) -> None:
         response = post(admin_client, "email", email_port="70000", email_timeout="15")

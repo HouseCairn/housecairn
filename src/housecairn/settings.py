@@ -666,11 +666,35 @@ if urlsplit(HOUSECAIRN_DOCS_URL).scheme not in {"http", "https"}:
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    # The address of a calendar feed is a secret: django.request writes the path of a 4xx.
-    "filters": {"feed_secrets": {"()": "housecairn.core.log_redaction.RedactFeedAddresses"}},
-    "handlers": {"console": {"class": "logging.StreamHandler", "filters": ["feed_secrets"]}},
+    # Some addresses are a secret (a calendar feed, an invitation, a password reset):
+    # django.request writes the path of a 4xx, a traceback can quote it. Every handler of the
+    # process masks them (core/log_redaction.py, docs/security/logging.md).
+    "filters": {"url_secrets": {"()": "housecairn.core.log_redaction.RedactSecrets"}},
+    "formatters": {
+        "django.server": {
+            "()": "django.utils.log.ServerFormatter",
+            "format": "[{server_time}] {message}",
+            "style": "{",
+        }
+    },
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "filters": ["url_secrets"]},
+        # The request lines of `runserver`, in development only.
+        "django.server": {
+            "class": "logging.StreamHandler",
+            "formatter": "django.server",
+            "filters": ["url_secrets"],
+        },
+    },
     "root": {"handlers": ["console"], "level": env.str("LOG_LEVEL", default="INFO")},
-    # oauthlib writes each access token it issues at DEBUG: never below INFO, whatever
-    # LOG_LEVEL says (docs/adr/0100).
-    "loggers": {"oauthlib": {"level": "INFO"}},
+    "loggers": {
+        # Django's own defaults give `django` a second console handler with DEBUG on, and a
+        # mail handler, both without the mask: `django` writes through the root handler only,
+        # at the level Django gives it.
+        "django": {"handlers": [], "level": "INFO", "propagate": True},
+        "django.server": {"handlers": ["django.server"], "level": "INFO", "propagate": False},
+        # oauthlib writes each access token it issues at DEBUG: never below INFO, whatever
+        # LOG_LEVEL says (docs/adr/0100).
+        "oauthlib": {"level": "INFO"},
+    },
 }

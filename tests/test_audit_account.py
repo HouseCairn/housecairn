@@ -158,7 +158,7 @@ class TestRefusedSignIn:
         for _ in range(3):
             client.post(LOGIN, {"login": TYPED, "password": "anything-at-all"})
         assert AuditEvent.objects.filter(scope=Scope.ACCOUNT).count() == 0
-        [entry] = AuditEvent.objects.filter(scope=Scope.INSTANCE)
+        [entry] = AuditEvent.objects.filter(scope=Scope.INSTANCE).exclude(action="account.created")
         assert (entry.action, entry.detail, entry.actor, entry.target_user) == (
             "signin.failed_unknown",
             {"count": 3},
@@ -222,7 +222,11 @@ class TestRefusedSignInsByTheHour:
         with translation.override("fr"):
             assert entry.label == "301 connexions refusées : mot de passe erroné"
         assert log(bob) == []
-        assert not AuditEvent.objects.exclude(scope=Scope.ACCOUNT).exists()
+        assert not (
+            AuditEvent.objects.exclude(scope=Scope.ACCOUNT)
+            .exclude(action="account.created")
+            .exists()
+        )
         stored = everything_stored()
         assert "wrong-0" not in stored
         assert alice.email not in stored

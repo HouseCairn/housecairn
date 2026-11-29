@@ -297,9 +297,13 @@ class TestApi:
         sent(admin_user)
         api_client.force_authenticate(admin_user)
         body = api_client.get(reverse("api-v1:instance-audit-list")).json()
-        assert [e["action"] for e in body["results"]] == ["instance_invitation.sent"]
+        # The administrator's own account, created by the fixture, is in the log too.
+        assert [e["action"] for e in body["results"]] == [
+            "instance_invitation.sent",
+            "account.created",
+        ]
         assert body["results"][0]["actor_email"] == "admin@example.com"
-        assert AuditEvent.objects.count() == 1
+        assert AuditEvent.objects.count() == 2
 
 
 class TestOidcInvitedAddress:

@@ -188,15 +188,26 @@ HouseCairn sets its own security headers (Content Security Policy, HSTS,
 payment and USB, and allows the camera to the pages of the instance only, for the Scan button of
 a barcode field); the proxy does not need to add them.
 
-## Logs and the calendar feed address
+## Logs and the addresses that carry a secret
 
-The address of a [calendar feed](../guides/calendar.md), `/calendar/feed/<secret>.ics`, is a
-secret that opens the feed. HouseCairn writes it as `/calendar/feed/***.ics` in its own access
-log and warnings, but the proxy sees the whole path and writes it in its access log unless told
-otherwise. With nginx, switch the access log off for that path:
+Some addresses carry a secret that opens something to whoever holds them:
+
+| Address | What the secret opens |
+|---|---|
+| `/calendar/feed/<secret>.ics` | A [calendar feed](../guides/calendar.md). |
+| `/invitations/<secret>/` | An invitation to a home, and the account of the invited address. |
+| `/join/<secret>/` | An invitation to the instance, and the account of the invited address. |
+| `/accounts/confirm-email/<key>/` | The confirmation of an email address. |
+| `/accounts/password/reset/key/<key>/` | A new password for the account. |
+| `/accounts/oidc/<provider>/login/callback/?code=…&state=…` | The sign-in with a provider, once. |
+
+HouseCairn masks them in its own logs: the access log writes `/join/***/`, the query string of
+the sign-in callback `code=***&state=***`, and so on, in the request line and in the Referer
+([Logging](../security/logging.md)). The proxy sees the whole address and writes it in its
+access log unless told otherwise. With nginx, switch the access log off for those paths:
 
 ```nginx
-    location /calendar/feed/ {
+    location ~ ^/(calendar/feed|invitations|join|accounts/confirm-email|accounts/password/reset/key|accounts/oidc/[^/]+/login/callback)/ {
         access_log off;
         proxy_pass http://127.0.0.1:8000;
         proxy_set_header Host $host;
@@ -205,10 +216,14 @@ otherwise. With nginx, switch the access log off for that path:
     }
 ```
 
+The page that follows one of these addresses can send it as its Referer: a proxy that writes
+the Referer (nginx's `combined` format does) writes the secret there too. Leave the Referer out
+of the proxy's log format, or mask it.
+
 Caddy (the `log` directive and its `filter` encoder) and Traefik (`accessLog.fields.names`,
 `RequestPath` and `RequestLine`) can drop or rewrite the same fields; check their documentation
 for your version, the project has not tried them. A log that has already kept an address is a
-leak: regenerate the address.
+leak: regenerate the feed address, revoke the invitation and send a new one.
 
 ## Behind an authentication proxy
 

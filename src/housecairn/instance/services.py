@@ -14,6 +14,7 @@ from django.db import IntegrityError, models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from housecairn.accounts import creation
 from housecairn.accounts.models import User
 from housecairn.accounts.services import is_instance_admin
 from housecairn.audit import services as audit
@@ -181,11 +182,10 @@ def create_account(raw: str, *, password: str) -> User:
     try:
         # A savepoint: two submissions of the same link can both pass the check above,
         # and the second one then meets the unique address.
-        with transaction.atomic():
+        with transaction.atomic(), creation.creating(creation.INSTANCE_INVITATION):
             user = User.objects.create_user(email=invitation.email, password=password)
     except IntegrityError as exc:
         raise ValidationError(_("An account already uses this address: sign in.")) from exc
-    audit.record("account.created", actor=user, by="instance_invitation")
     accept(user, raw)
     return user
 
