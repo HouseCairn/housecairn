@@ -44,9 +44,9 @@ message if it cannot ([ADR 0084](../adr/0084-interactive-guide-and-example-home.
 
 The stored secrets (the SMTP password, the secrets of the sign-in providers added in the
 interface, the addresses of the notification channels, the addresses and keys of the
-devices that receive notifications, the private push key of the instance) are encrypted in
-the database with
-a key derived from the secret key. An archive that held the key as well would give them
+devices that receive notifications, the private push key of the instance, the secrets of the
+authenticator apps and of the recovery codes of every account) are encrypted in the database
+with keys derived from the secret key. An archive that held the key as well would give them
 all to whoever got a copy of it, so `backup_instance` leaves it out
 ([ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)). Keep the key apart:
 
@@ -137,7 +137,9 @@ backup was made: in `SECRET_KEY`, or by putting its `secret_key` file back in
 `/data`. With another key the homes, their files and the accounts are all there,
 but everyone signs in again and the stored secrets cannot be read: the screens
 say so, the SMTP password and the secrets of the sign-in providers are entered
-again, and the notification channels are added again.
+again, and the notification channels are added again. The authenticator apps and the
+recovery codes stop working too: see [Rotate the key](settings.md#rotate-the-key) for a
+person who has no other way to finish signing in.
 
 On a new data directory without `SECRET_KEY`, `manage` generates a key in
 `/data/secret_key` before the restore runs. The command then says that this key
