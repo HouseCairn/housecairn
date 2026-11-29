@@ -1,4 +1,4 @@
-"""Encrypt the TOTP secrets and the recovery code seeds already stored (docs/adr/0100).
+"""Encrypt the TOTP secrets and the recovery code seeds already stored (docs/adr/0101).
 
 Forward, every value in the clear is sealed; a value that already carries the prefix of
 `instance.crypto.AUTHENTICATORS` is left as it is, so running it again changes nothing.

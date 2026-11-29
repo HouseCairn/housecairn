@@ -5,7 +5,7 @@
   django-allauth marks used codes in is the memory of one process by default.
 - The last second factor of an account stays while a home of the account requires one.
 - The TOTP secret and the seed of the recovery codes are encrypted in the database, with a
-  key of their own derived from `SECRET_KEY` (docs/adr/0100). django-allauth passes them
+  key of their own derived from `SECRET_KEY` (docs/adr/0101). django-allauth passes them
   through `encrypt` and `decrypt` of this adapter, and nothing else.
 """
 

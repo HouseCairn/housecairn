@@ -141,8 +141,8 @@ msgstr "Secrets des seconds facteurs : secret TOTP, graine des codes de récupé
 msgid "Fernet, behind an `mfa1:` prefix; key derived by HKDF-SHA256 with its own context string, `housecairn mfa authenticator secrets v1`, so that it is not the key of the other stored secrets."
 msgstr "Fernet, derrière un préfixe `mfa1:` ; clé dérivée par HKDF-SHA256 avec sa propre chaîne de contexte, `housecairn mfa authenticator secrets v1`, pour qu'elle ne soit pas la clé des autres secrets enregistrés."
 
-msgid "`src/housecairn/instance/crypto.py` (`AUTHENTICATORS`), `src/housecairn/accounts/mfa.py` (`MFAAdapter.encrypt`, `decrypt`), migration `accounts.0008`, [ADR 0100](../adr/0100-authenticator-secrets-encrypted-at-rest.md)"
-msgstr "`src/housecairn/instance/crypto.py` (`AUTHENTICATORS`), `src/housecairn/accounts/mfa.py` (`MFAAdapter.encrypt`, `decrypt`), migration `accounts.0008`, [ADR 0100](../adr/0100-authenticator-secrets-encrypted-at-rest.md)"
+msgid "`src/housecairn/instance/crypto.py` (`AUTHENTICATORS`), `src/housecairn/accounts/mfa.py` (`MFAAdapter.encrypt`, `decrypt`), migration `accounts.0008`, [ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md)"
+msgstr "`src/housecairn/instance/crypto.py` (`AUTHENTICATORS`), `src/housecairn/accounts/mfa.py` (`MFAAdapter.encrypt`, `decrypt`), migration `accounts.0008`, [ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md)"
 
 msgid "Authenticator app codes"
 msgstr "Codes d'application d'authentification"

@@ -1,4 +1,4 @@
-# 0100. The secrets of the authenticator app and of the recovery codes are encrypted at rest
+# 0101. The secrets of the authenticator app and of the recovery codes are encrypted at rest
 
 - Status: accepted
 - Date: 2026-11-29

@@ -1,4 +1,4 @@
-"""The TOTP secrets and the recovery code seeds are encrypted at rest (docs/adr/0100).
+"""The TOTP secrets and the recovery code seeds are encrypted at rest (docs/adr/0101).
 
 ASVS 5.0 V6.5.2: the secret a recovery code or an authenticator code is checked against is
 kept encrypted in the database, with a key of its own derived from `SECRET_KEY`. These
@@ -11,7 +11,7 @@ import io
 import logging
 import time
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from typing import Any
 
 import pytest
@@ -121,6 +121,20 @@ class TestStoredEncrypted:
         """Never read as it is: the adapter does not check a code against a stored guess."""
         with pytest.raises(crypto.SecretUnreadableError):
             crypto.AUTHENTICATORS.decrypt(generate_totp_secret())
+
+    @pytest.mark.parametrize(
+        ("decrypt", "prefix"),
+        [
+            pytest.param(crypto.AUTHENTICATORS.decrypt, crypto.AUTHENTICATORS.prefix, id="mfa"),
+            pytest.param(crypto.decrypt, crypto.PREFIX, id="settings"),
+        ],
+    )
+    def test_a_token_that_is_not_ascii_is_unreadable(
+        self, decrypt: Callable[[str], str], prefix: str
+    ) -> None:
+        """A damaged value fails as unreadable, not with an encoding error."""
+        with pytest.raises(crypto.SecretUnreadableError):
+            decrypt(prefix + "\u00e9")
 
 
 class TestRecoveryCodes:

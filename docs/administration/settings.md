@@ -96,7 +96,7 @@ interface, the addresses of the [notification channels](../guides/notifications.
 private key the instance signs [notifications on the device](../guides/notifications.md#on-this-device)
 with. The secrets of the authenticator apps and of the recovery codes of every account are
 encrypted with another key derived from it
-([ADR 0100](../adr/0100-authenticator-secrets-encrypted-at-rest.md)).
+([ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md)).
 Keep it apart from the data: set `SECRET_KEY` in the environment (`deploy/production.env`)
 rather than leave it generated in `/data/secret_key`, and keep a copy of it somewhere else
 than your backups. [Backups](backup.md) leave it out.

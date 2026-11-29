@@ -1,4 +1,4 @@
-"""Encryption at rest of the secrets kept in the database (docs/adr/0035, docs/adr/0100).
+"""Encryption at rest of the secrets kept in the database (docs/adr/0035, docs/adr/0101).
 
 The key is derived from the instance's `SECRET_KEY`, never stored. If the key changes the
 stored secrets can no longer be read: they are then treated as not set, and the
@@ -55,8 +55,8 @@ class Purpose:
     def decrypt(self, stored: str) -> str:
         if not self.is_sealed(stored):
             raise SecretUnreadableError
-        token = stored[len(self.prefix) :].encode("ascii")
         try:
+            token = stored[len(self.prefix) :].encode("ascii")
             return _cipher(_keys(), self.info).decrypt(token).decode()
         except (InvalidToken, UnicodeError) as exc:
             raise SecretUnreadableError from exc
