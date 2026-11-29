@@ -53,6 +53,7 @@
           <th scope="col">{% translate "May create homes" %}</th>
           <th scope="col">{% translate "Connected" %}</th>
           <th scope="col">{% translate "Last used" %}</th>
+          <th scope="col">{% translate "Expires" %}</th>
           <th scope="col"><span class="visually-hidden">{% translate "Actions" %}</span></th>
         </tr>
       </thead>
@@ -64,8 +65,9 @@
             <td data-label="{% translate 'May create homes' %}">{% if row.connection.may_create_homes %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</td>
             <td data-label="{% translate 'Connected' %}">{{ row.connection.created_at|day }}</td>
             <td data-label="{% translate 'Last used' %}">{% if row.connection.last_used_at %}{{ row.connection.last_used_at|day }}{% else %}{% translate "Never" %}{% endif %}</td>
+            <td data-label="{% translate 'Expires' %}">{% if row.expired %}{% blocktranslate with day=row.connection.expires_at|day %}Expired on {{ day }}{% endblocktranslate %}{% else %}{{ row.connection.expires_at|day }}{% endif %}</td>
             <td data-label="{% translate 'Actions' %}">
-              <a class="button button-secondary button-small" href="{% url_with_next 'api-tokens:connection-edit' connection_id=row.connection.id %}">{% translate "Edit" %}<span class="visually-hidden"> ({{ row.connection.name }})</span></a>
+              {% if not row.expired %}<a class="button button-secondary button-small" href="{% url_with_next 'api-tokens:connection-edit' connection_id=row.connection.id %}">{% translate "Edit" %}<span class="visually-hidden"> ({{ row.connection.name }})</span></a>{% endif %}
               <a class="button button-secondary button-small" href="{% url_with_next 'api-tokens:connection-revoke' connection_id=row.connection.id %}">{% translate "Revoke" %}<span class="visually-hidden"> ({{ row.connection.name }})</span></a>
             </td>
           </tr>

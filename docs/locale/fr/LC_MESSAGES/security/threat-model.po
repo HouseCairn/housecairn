@@ -378,8 +378,8 @@ msgstr "`src/housecairn/settings.py` (`OAUTH2_PROVIDER`), [ADR 0078](../adr/0078
 msgid "A stolen refresh token"
 msgstr "Un jeton de rafraîchissement volé"
 
-msgid "Refresh tokens rotate at each use; reuse of an old one revokes the family; tokens stored as digests."
-msgstr "Les jetons de rafraîchissement changent à chaque usage ; la réutilisation d'un ancien révoque toute la famille ; jetons stockés sous forme d'empreintes."
+msgid "Refresh tokens rotate at each use; reuse of an old one revokes the family; tokens stored as digests; the sign-in ends 90 days after the consent, whatever the rotations (ADR 0100)."
+msgstr "Les jetons de rafraîchissement changent à chaque usage ; la réutilisation d'un ancien révoque toute la famille ; jetons stockés sous forme d'empreintes ; la connexion prend fin 90 jours après le consentement, quelles que soient les rotations (ADR 0100)."
 
 msgid "`src/housecairn/apitokens/oauth.py`, `src/housecairn/settings.py`"
 msgstr "`src/housecairn/apitokens/oauth.py`, `src/housecairn/settings.py`"

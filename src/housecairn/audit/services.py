@@ -37,6 +37,8 @@ TITLE_MAX_LENGTH = 120
 UNKNOWN_FAILURES = UUID("6f1d3c2a-8b4e-5f70-9a1c-2d3e4f5a6b7c")
 # Namespace of the hourly entries that count the refused sign-ins of one account.
 ACCOUNT_FAILURES = UUID("3b8e5d71-2c4a-5e96-8f0b-7a1d9c6e4f25")
+# Namespace of the account entries written once for their cause (a phone's sign-in expired).
+ACCOUNT_ONCE = UUID("9c2f4e86-71d3-5a0b-8e65-4b1d7f3a2c90")
 
 
 def record(
@@ -82,6 +84,27 @@ def record_account(action: str, account: User, *, by_holder: bool = True, **deta
         actor=account if by_holder else None,
         target_user=account,
         detail=detail,
+    )
+
+
+def record_account_once(action: str, account: User, *, about: object, **detail: Any) -> None:
+    """Add an entry to the log of `account` the first time only, without an actor.
+
+    `about` names what the entry is about (a connection): its identifier is derived from the
+    action, the account and `about`, so that the same cause seen again, by any process, adds
+    no row.
+    """
+    unknown = set(detail) - ALLOWED_DETAIL
+    if unknown:
+        raise ValueError(f"Audit detail may not carry: {', '.join(sorted(unknown))}")
+    AuditEvent.objects.get_or_create(
+        id=uuid5(ACCOUNT_ONCE, f"{action}:{account.pk}:{about}"),
+        defaults={
+            "scope": Scope.ACCOUNT,
+            "action": action,
+            "target_user": account,
+            "detail": detail,
+        },
     )
 
 

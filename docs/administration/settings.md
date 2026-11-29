@@ -206,7 +206,8 @@ A browser stays signed in until one of two limits, set in the environment only:
   [Sessions](../screens/sessions.md).
 - **API tokens and phones are not sessions**: these limits do not apply to them. An API token
   ends at its expiry (`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`, 90 days by default) or when
-  it is revoked; a phone of the mobile app when it is revoked, after 90 days without use, or
+  it is revoked; a phone of the mobile app when it is revoked, after 90 days without use,
+  `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS` days after its sign-in ([Mobile app](#mobile-app)), or
   when its account is switched off or deleted ([API tokens](../screens/api-tokens.md)).
 
 See [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) for the reason of the
@@ -244,3 +245,14 @@ refused (`mobile_app_disabled`). The connected phones stay listed and are not re
 again when the setting is turned back on. The phone reaches the server over HTTPS, or over plain
 HTTP only between local addresses ([reverse proxy](reverse-proxy.md#the-mobile-app)). See
 [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md).
+
+A phone signs in again in the browser **90 days after its sign-in**, however often it was used:
+renewing its access every hour does not push this limit back. `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`
+(environment only) sets another number of days, a whole number from 1 to 365; an empty or invalid
+value keeps 90 and writes a warning to the log at start-up, as for the
+[sessions](#sessions). A change takes effect at the restart and counts from the sign-in of each
+phone, those already connected included. At the limit, the phone's next renewal is refused
+(`invalid_grant`), the phone shows **Sign in again** and keeps its homes and the changes it has
+not sent; the connection is listed as expired on
+[Connected apps](../screens/api-tokens.md#connected-apps) and the account's activity notes it once.
+See [ADR 0100](../adr/0100-absolute-lifetime-of-the-sign-in-of-a-phone.md).

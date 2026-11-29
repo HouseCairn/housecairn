@@ -424,6 +424,10 @@ msgid "Password reset from the email link"
 msgstr "Mot de passe réinitialisé depuis le lien de l'e-mail"
 
 #, python-format
+msgid "Connected phone signed out %(count)s days after its sign-in: %(title)s"
+msgstr "Téléphone déconnecté %(count)s jours après sa connexion : %(title)s"
+
+#, python-format
 msgid "%(count)s failed sign-in: wrong password"
 msgid_plural "%(count)s failed sign-ins: wrong password"
 msgstr[0] "%(count)s connexion refusée : mot de passe erroné"

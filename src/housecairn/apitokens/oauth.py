@@ -84,6 +84,7 @@ def _usable(connection: AppConnection | None) -> bool:
     return (
         connection is not None
         and connection.is_active
+        and not connection.is_expired
         and connection.user.is_active
         and connections.mobile_app_enabled()
     )
@@ -142,6 +143,18 @@ class ConnectionValidator(OAuth2Validator):  # type: ignore[misc]
             .order_by("-refresh_token__revoked")
             .first()
         )
+        if (
+            link is not None
+            and link.refresh_token.revoked is None
+            and link.connection.is_active
+            and link.connection.is_expired
+        ):
+            # The absolute limit (docs/adr/0100): the toolkit's own expiry counts from the last
+            # rotation, this one from the sign-in. `invalid_grant`, and the phone signs in again.
+            from housecairn.apitokens import connections
+
+            connections.note_expired(link.connection)
+            return False
         if not valid:
             if link is not None and link.refresh_token.revoked is not None:
                 # A refresh token used again after its rotation, or after a revocation: one of

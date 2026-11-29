@@ -14,7 +14,9 @@ what happened and when, the most recent first:
   password"), at the time of the first;
 - the authenticator app added or removed, recovery codes created, replaced by new ones
   or removed, a passkey added or removed;
-- the password changed, set (on an account that had none) or reset from the email link.
+- the password changed, set (on an account that had none) or reset from the email link;
+- a phone of the mobile app signed out because its sign-in reached its limit, 90 days by
+  default, once per phone ([Connected apps](api-tokens.md#connected-apps)).
 
 A line never holds what was typed: no password, no code, no address. It does not hold
 the network address or the browser either: the email that announces a sign-in from a
