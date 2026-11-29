@@ -23,7 +23,7 @@ from housecairn.apitokens.models import Scope
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home, Membership, Role
 from housecairn.rooms import services as room_services
-from housecairn.sync import changes, clock, reading
+from housecairn.sync import changes, clock, pushing, reading
 from housecairn.sync.models import Change, HomeHead, RowClocks
 from tests.oauth_support import Connected, connect
 
@@ -625,3 +625,24 @@ class TestSnapshot:
         from tests.test_sync_guard import home_models
 
         assert sorted(reading.ENTITIES) == sorted(m._meta.label_lower for m in home_models())
+
+
+class TestInfoAnnouncesTheProtocol:
+    """`GET /sync/info` gives the entity types and `min_sv` the server holds (docs/adr/0077)."""
+
+    def test_the_entity_types_are_those_of_the_registry(self, phone: Connected) -> None:
+        body = get(phone.access, "/api/v1/sync/info").json()
+        assert body["entity_types"] == list(reading.ENTITIES)
+        assert "rooms.room" in body["entity_types"]
+
+    def test_min_sv_follows_the_constant_of_the_server(
+        self, phone: Connected, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        assert get(phone.access, "/api/v1/sync/info").json()["min_sv"] == pushing.MIN_SV
+        monkeypatch.setattr(pushing, "MIN_SV", pushing.MIN_SV + 6)
+        assert get(phone.access, "/api/v1/sync/info").json()["min_sv"] == pushing.MIN_SV
+
+    def test_without_a_token_nothing_more_is_given(self) -> None:
+        body = get(None, "/api/v1/sync/info").json()
+        assert "entity_types" not in body
+        assert "min_sv" not in body
