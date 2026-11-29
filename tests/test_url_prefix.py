@@ -46,6 +46,14 @@ pytestmark = pytest.mark.django_db
 PREFIX = "/api/hassio_ingress/0123abcdEF-_x"
 SRC = Path(__file__).resolve().parents[1] / "src" / "housecairn"
 
+# The names of the cookies: plain under a prefix, `__Host-` at the root (docs/adr/0099).
+COOKIE_NAMES = (
+    "SESSION_COOKIE_NAME",
+    "CSRF_COOKIE_NAME",
+    "LANGUAGE_COOKIE_NAME",
+    "HOUSECAIRN_DEVICE_COOKIE_NAME",
+    "HOUSECAIRN_MESSAGES_COOKIE_NAME",
+)
 # The settings that follow the prefix, as settings.py computes them.
 FOLLOWING = (
     "HOUSECAIRN_URL_PREFIX",
@@ -54,6 +62,7 @@ FOLLOWING = (
     "CSRF_COOKIE_PATH",
     "LANGUAGE_COOKIE_PATH",
     "SECURE_REDIRECT_EXEMPT",
+    *COOKIE_NAMES,
 )
 
 TASK_FORM = {
@@ -92,7 +101,10 @@ def prefixed(settings: SettingsWrapper, prefixed_values: dict[str, Any]) -> Iter
 @pytest.fixture
 def header_mode(settings: SettingsWrapper) -> Iterator[None]:
     """No prefix of its own; a trusted proxy gives it in X-Ingress-Path."""
-    settings.HOUSECAIRN_URL_PREFIX_HEADER = "X-Ingress-Path"
+    found = computed_settings(HOUSECAIRN_URL_PREFIX_HEADER="X-Ingress-Path")
+    settings.HOUSECAIRN_URL_PREFIX_HEADER = found["HOUSECAIRN_URL_PREFIX_HEADER"]
+    for name in COOKIE_NAMES:
+        setattr(settings, name, found[name])
     yield
     set_script_prefix("/")
 
@@ -139,6 +151,11 @@ def outside(html: str) -> list[str]:
 class TestVariables:
     def test_settings_follow_the_prefix(self, prefixed_values: dict[str, Any]) -> None:
         assert set(prefixed_values) == set(FOLLOWING)
+        assert prefixed_values["SESSION_COOKIE_NAME"] == "sessionid"
+        assert prefixed_values["CSRF_COOKIE_NAME"] == "csrftoken"
+        assert prefixed_values["LANGUAGE_COOKIE_NAME"] == "django_language"
+        assert prefixed_values["HOUSECAIRN_DEVICE_COOKIE_NAME"] == "housecairn_device"
+        assert prefixed_values["HOUSECAIRN_MESSAGES_COOKIE_NAME"] == "messages"
         assert prefixed_values["HOUSECAIRN_URL_PREFIX"] == PREFIX
         assert prefixed_values["FORCE_SCRIPT_NAME"] == PREFIX
         assert prefixed_values["SESSION_COOKIE_PATH"] == PREFIX
@@ -154,6 +171,8 @@ class TestVariables:
         assert found["SESSION_COOKIE_PATH"] == found["CSRF_COOKIE_PATH"] == "/"
         assert found["SECURE_REDIRECT_EXEMPT"] == [r"^healthz$"]
         assert found["HOUSECAIRN_URL_PREFIX_HEADER"] == ""
+        assert found["SESSION_COOKIE_NAME"] == "__Host-sessionid"
+        assert found["CSRF_COOKIE_NAME"] == "__Host-csrftoken"
 
     @pytest.mark.parametrize("value", ["housecairn", "/a//b", "/a/../b", "/a b", "/a?b", "//x"])
     def test_a_prefix_that_is_not_a_plain_path_is_refused(self, value: str) -> None:
@@ -190,6 +209,7 @@ class TestSignIn:
         )
         assert response.status_code == 302
         assert response["Location"] == reverse("index") == PREFIX + "/"
+        # Under a prefix the names stay plain: a `__Host-` cookie needs `Path=/`.
         assert response.cookies["sessionid"]["path"] == PREFIX
 
     def test_a_next_under_the_prefix_is_followed(

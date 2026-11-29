@@ -7,6 +7,7 @@ import re
 from decimal import Decimal
 
 import pytest
+from django.conf import settings
 from django.test import Client
 from django.urls import reverse
 from rest_framework.test import APIClient
@@ -338,7 +339,7 @@ class TestApiTokens:
         assert [row["id"] for row in rows] == [str(flat.id)]
         rooms = api_client.get(reverse("api-v1:home-room-list", kwargs={"home_id": alice_home.id}))
         assert rooms.status_code == 404
-        assert "sessionid" not in response.cookies
+        assert settings.SESSION_COOKIE_NAME not in response.cookies
 
 
 class TestReviewRemarks:

@@ -66,6 +66,60 @@ msgstr "Une valeur qui n'est pas un simple chemin est ignorée. Une valeur valid
 msgid "The pages, forms and static files follow the prefix of the header, since the browser is behind that proxy. The cookies are limited to it."
 msgstr "Les pages, les formulaires et les fichiers statiques suivent le préfixe de l'en-tête, puisque le navigateur est derrière ce proxy. Les cookies y sont limités."
 
+msgid "Cookie names"
+msgstr "Noms des cookies"
+
+msgid "At the root of a host name over HTTPS, the cookies of HouseCairn are named with the `__Host-` prefix: `__Host-sessionid`, `__Host-csrftoken`, `__Host-django_language`, `__Host-housecairn_device` and `__Host-messages`. A browser keeps such a cookie only when it is `Secure`, has `Path=/` and no `Domain`, so no other host of the domain and no page over plain HTTP can set or replace it ([ADR 0099](../adr/0099-host-prefix-of-the-cookies.md))."
+msgstr "À la racine d'un nom d'hôte en HTTPS, les cookies de HouseCairn portent le préfixe `__Host-` : `__Host-sessionid`, `__Host-csrftoken`, `__Host-django_language`, `__Host-housecairn_device` et `__Host-messages`. Un navigateur ne garde un tel cookie que s'il est `Secure`, avec `Path=/` et sans `Domain` : aucun autre hôte du domaine ni aucune page en HTTP simple ne peut le poser ni le remplacer ([ADR 0099](../adr/0099-host-prefix-of-the-cookies.md))."
+
+msgid "The rule, fixed at start-up for each cookie:"
+msgstr "La règle, fixée au démarrage pour chaque cookie :"
+
+msgid "`HOUSECAIRN_URL_PREFIX`"
+msgstr "`HOUSECAIRN_URL_PREFIX`"
+
+msgid "`HOUSECAIRN_URL_PREFIX_HEADER`"
+msgstr "`HOUSECAIRN_URL_PREFIX_HEADER`"
+
+msgid "Cookie `Secure`"
+msgstr "Cookie `Secure`"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "empty"
+msgstr "vide"
+
+msgid "yes"
+msgstr "oui"
+
+msgid "`__Host-sessionid`, ..."
+msgstr "`__Host-sessionid`, ..."
+
+msgid "no"
+msgstr "non"
+
+msgid "`sessionid`, ..."
+msgstr "`sessionid`, ..."
+
+msgid "set"
+msgstr "définie"
+
+msgid "any"
+msgstr "quelconque"
+
+msgid "Under a prefix, fixed or given by a header, the cookies keep their plain names: their path is the prefix, and a browser drops a `__Host-` cookie whose path is not `/`."
+msgstr "Sous un préfixe, fixe ou donné par un en-tête, les cookies gardent leur nom simple : leur chemin est le préfixe, et un navigateur rejette un cookie `__Host-` dont le chemin n'est pas `/`."
+
+msgid "A cookie is `Secure` unless `DEBUG` is on or its variable turns it off: `SESSION_COOKIE_SECURE` for the session cookie, `CSRF_COOKIE_SECURE` for the CSRF cookie; the language, known device and messages cookies follow `SESSION_COOKIE_SECURE`. Over plain HTTP, without `Secure`, the names stay plain too, so that the browser keeps them."
+msgstr "Un cookie est `Secure` sauf si `DEBUG` est activé ou si sa variable le désactive : `SESSION_COOKIE_SECURE` pour le cookie de session, `CSRF_COOKIE_SECURE` pour le cookie CSRF ; les cookies de langue, d'appareil connu et de messages suivent `SESSION_COOKIE_SECURE`. En HTTP simple, sans `Secure`, les noms restent simples eux aussi, pour que le navigateur les garde."
+
+msgid "HouseCairn never sets a `Domain` on its cookies."
+msgstr "HouseCairn ne pose jamais de `Domain` sur ses cookies."
+
+msgid "Moving an instance from the root to a prefix, or the other way, changes the names: everyone signs in again once."
+msgstr "Passer une instance de la racine à un préfixe, ou l'inverse, change les noms : chacun se reconnecte une fois."
+
 msgid "Links sent away"
 msgstr "Liens envoyés au-dehors"
 

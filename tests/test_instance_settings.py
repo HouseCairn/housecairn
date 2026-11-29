@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 from allauth.account.internal.userkit import user_id_to_str
+from django.conf import settings
 from django.core import mail as django_mail
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ValidationError
 from django.core.management import call_command
@@ -843,7 +844,7 @@ class TestForgedRequests:
         assert config.get_setting("invitation_lifetime_days") == 7
         # The same browser, with the token the page gives, is let through.
         browser.get(sub("invitations"))
-        token = browser.cookies["csrftoken"].value
+        token = browser.cookies[settings.CSRF_COOKIE_NAME].value
         response = browser.post(
             sub("invitations"),
             {"section": "invitations", "invitation_lifetime_days": "30"},

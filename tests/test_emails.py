@@ -148,12 +148,12 @@ class TestSecurityAlerts:
         self.sign_in(client, alice)
         assert mail.outbox == []
         assert KnownDevice.objects.filter(user=alice).count() == 1
-        cookie = client.cookies[services.DEVICE_COOKIE]
+        cookie = client.cookies[services.device_cookie_name()]
         assert cookie["httponly"]
         assert cookie["samesite"] == "Lax"
         # Same browser, signed in again (a real browser keeps its cookie): nothing.
         client.logout()
-        client.cookies[services.DEVICE_COOKIE] = cookie.value
+        client.cookies[services.device_cookie_name()] = cookie.value
         self.sign_in(client, alice)
         assert mail.outbox == []
         assert KnownDevice.objects.filter(user=alice).count() == 1
@@ -170,7 +170,7 @@ class TestSecurityAlerts:
 
     def test_only_a_digest_of_the_device_secret_is_kept(self, client: Client, alice: User) -> None:
         self.sign_in(client, alice)
-        secret = client.cookies[services.DEVICE_COOKIE].value
+        secret = client.cookies[services.device_cookie_name()].value
         device = KnownDevice.objects.get()
         assert secret not in device.digest
         assert device.digest == services._digest(secret)
@@ -179,7 +179,7 @@ class TestSecurityAlerts:
         self.sign_in(client, alice)
         mail.outbox.clear()
         thief = Client()
-        thief.cookies[services.DEVICE_COOKIE] = "guessed-secret"
+        thief.cookies[services.device_cookie_name()] = "guessed-secret"
         self.sign_in(thief, alice)
         assert len(mail.outbox) == 1
 
@@ -187,9 +187,9 @@ class TestSecurityAlerts:
         self, client: Client, alice: User, bob: User
     ) -> None:
         self.sign_in(client, alice)
-        alices_cookie = client.cookies[services.DEVICE_COOKIE].value
+        alices_cookie = client.cookies[services.device_cookie_name()].value
         client.logout()
-        client.cookies[services.DEVICE_COOKIE] = alices_cookie
+        client.cookies[services.device_cookie_name()] = alices_cookie
         self.sign_in(client, bob)  # bob's first device: no alert, alice's cookie is no help
         assert mail.outbox == []
         assert KnownDevice.objects.filter(user=bob).count() == 1
@@ -215,7 +215,7 @@ class TestSecurityAlerts:
         self.sign_in(Client(), alice)
         assert not KnownDevice.objects.exists()
         assert mail.outbox == []
-        assert services.DEVICE_COOKIE not in client.cookies
+        assert services.device_cookie_name() not in client.cookies
 
     def test_old_devices_are_forgotten(self, client: Client, alice: User) -> None:
         for _i in range(services.MAX_KNOWN_DEVICES + 5):
