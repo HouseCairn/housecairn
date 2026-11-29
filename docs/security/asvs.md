@@ -15,9 +15,9 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 
 | Status | Requirements |
 | --- | --- |
-| met | 141 |
-| partial | 70 |
-| not met | 8 |
+| met | 143 |
+| partial | 69 |
+| not met | 7 |
 | not applicable | 34 |
 | Total | 253 |
 
@@ -143,13 +143,13 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V6.2.12 | 2 | partial | `src/housecairn/settings.py` | Only Django's common password list is checked, not a breached password corpus. |
 | V6.3.1 | 1 | met | `src/housecairn/instance/ratelimits.py`, `tests/test_proxy.py`, `tests/test_admin_login.py`, [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md) |  |
 | V6.3.2 | 1 | met | `src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md) | No account ships with the application; the first administrator needs a one-time code. |
-| V6.3.3 | 2 | not met |  | In progress. |
+| V6.3.3 | 2 | met | `src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md) | An owner can require a second factor, an authenticator app or a passkey, of the members of a home; the web screens, the API and its tokens, the phone connection, the calendar feed and the export enforce it. Recovery codes alone do not count. |
 | V6.3.4 | 2 | partial | `tests/test_admin_login.py`, `tests/test_credential_boundary.py`, `tests/test_token_sso.py`, [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md) | Controls are enforced across pathways, but the pathways are not inventoried in one document. |
 | V6.4.1 | 1 | met | `src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, `tests/test_invitations.py` | The setup code and invitation links are random, single-use and expire. |
 | V6.4.2 | 1 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/forms.py` | Accounts have no password hint or secret question. |
 | V6.4.3 | 2 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` (`test_resetting_the_password_ends_the_other_sessions`) | Reset does not sign in, so the second factor is still asked, and it ends the other sessions. |
 | V6.4.4 | 2 | partial | `src/housecairn/settings.py` | Recovery codes cover a lost factor; no identity proofing process is defined otherwise. |
-| V6.5.1 | 2 | partial | `src/housecairn/settings.py`, `src/housecairn/entrypoint.py`, `tests/test_setup_screen.py` | Recovery codes and the setup code are single-use, recorded in the database. django-allauth records a used TOTP code in the cache for its 30 second period: with the default in-memory cache and the two web processes started by default, the other process can accept it again within that period. A TOTP code is single-use only with a shared cache (`HOUSECAIRN_CACHE_URL`). |
+| V6.5.1 | 2 | met | `src/housecairn/accounts/mfa.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_totp_used_once.py`, `tests/test_setup_screen.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md) | Recovery codes and the setup code are single-use, recorded in the database. The last accepted time step of the authenticator app is recorded in the database too, and a step at or before it is refused, whatever the web process and the cache. |
 | V6.5.2 | 2 | not met | `src/housecairn/settings.py` | Recovery codes are derived from a seed stored without hashing or encryption by django-allauth's default adapter. |
 | V6.5.3 | 2 | met | `src/housecairn/accounts/setup.py`, `src/housecairn/settings.py` | django-allauth and the setup code use Python's secrets module. |
 | V6.5.4 | 2 | met | `src/housecairn/settings.py` | Recovery codes have 8 digits and the setup code is long and random. |

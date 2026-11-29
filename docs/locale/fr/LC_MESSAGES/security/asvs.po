@@ -54,20 +54,20 @@ msgstr "Exigences"
 msgid "met"
 msgstr "atteinte"
 
-msgid "141"
-msgstr "141"
+msgid "143"
+msgstr "143"
 
 msgid "partial"
 msgstr "partielle"
 
-msgid "70"
-msgstr "70"
+msgid "69"
+msgstr "69"
 
 msgid "not met"
 msgstr "non atteinte"
 
-msgid "8"
-msgstr "8"
+msgid "7"
+msgstr "7"
 
 msgid "not applicable"
 msgstr "sans objet"
@@ -825,8 +825,11 @@ msgstr "Aucun compte n'est livré avec l'application ; le premier administrateur
 msgid "V6.3.3"
 msgstr "V6.3.3"
 
-msgid "In progress."
-msgstr "En cours."
+msgid "`src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md)"
+msgstr "`src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md)"
+
+msgid "An owner can require a second factor, an authenticator app or a passkey, of the members of a home; the web screens, the API and its tokens, the phone connection, the calendar feed and the export enforce it. Recovery codes alone do not count."
+msgstr "Un propriétaire peut exiger un second facteur, une application d'authentification ou une clé d'accès, des membres d'un logement ; les écrans web, l'API et ses jetons, la connexion du téléphone, le flux de calendrier et l'export le font respecter. Les codes de récupération seuls ne comptent pas."
 
 msgid "V6.3.4"
 msgstr "V6.3.4"
@@ -873,11 +876,11 @@ msgstr "Les codes de récupération couvrent un facteur perdu ; aucune procédur
 msgid "V6.5.1"
 msgstr "V6.5.1"
 
-msgid "`src/housecairn/settings.py`, `src/housecairn/entrypoint.py`, `tests/test_setup_screen.py`"
-msgstr "`src/housecairn/settings.py`, `src/housecairn/entrypoint.py`, `tests/test_setup_screen.py`"
+msgid "`src/housecairn/accounts/mfa.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_totp_used_once.py`, `tests/test_setup_screen.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md)"
+msgstr "`src/housecairn/accounts/mfa.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_totp_used_once.py`, `tests/test_setup_screen.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md)"
 
-msgid "Recovery codes and the setup code are single-use, recorded in the database. django-allauth records a used TOTP code in the cache for its 30 second period: with the default in-memory cache and the two web processes started by default, the other process can accept it again within that period. A TOTP code is single-use only with a shared cache (`HOUSECAIRN_CACHE_URL`)."
-msgstr "Les codes de récupération et le code d'installation sont à usage unique, enregistrés en base de données. django-allauth enregistre un code TOTP utilisé dans le cache pendant sa période de 30 secondes : avec le cache en mémoire par défaut et les deux processus web lancés par défaut, l'autre processus peut l'accepter à nouveau pendant cette période. Un code TOTP n'est à usage unique qu'avec un cache partagé (`HOUSECAIRN_CACHE_URL`)."
+msgid "Recovery codes and the setup code are single-use, recorded in the database. The last accepted time step of the authenticator app is recorded in the database too, and a step at or before it is refused, whatever the web process and the cache."
+msgstr "Les codes de récupération et le code d'installation sont à usage unique, enregistrés en base de données. Le dernier pas de temps accepté de l'application d'authentification est lui aussi enregistré en base, et un pas antérieur ou égal est refusé, quels que soient le processus web et le cache."
 
 msgid "V6.5.2"
 msgstr "V6.5.2"
@@ -2123,3 +2126,19 @@ msgstr "V17.3.1"
 
 msgid "V17.3.2"
 msgstr "V17.3.2"
+
+#~ msgid "141"
+#~ msgstr "141"
+
+#~ msgid "8"
+#~ msgstr "8"
+
+#~ msgid "In progress."
+#~ msgstr "En cours."
+
+#~ msgid "`src/housecairn/settings.py`, `src/housecairn/entrypoint.py`, `tests/test_setup_screen.py`"
+#~ msgstr "`src/housecairn/settings.py`, `src/housecairn/entrypoint.py`, `tests/test_setup_screen.py`"
+
+#~ msgid "Recovery codes and the setup code are single-use, recorded in the database. django-allauth records a used TOTP code in the cache for its 30 second period: with the default in-memory cache and the two web processes started by default, the other process can accept it again within that period. A TOTP code is single-use only with a shared cache (`HOUSECAIRN_CACHE_URL`)."
+#~ msgstr "Les codes de récupération et le code d'installation sont à usage unique, enregistrés en base de données. django-allauth enregistre un code TOTP utilisé dans le cache pendant sa période de 30 secondes : avec le cache en mémoire par défaut et les deux processus web lancés par défaut, l'autre processus peut l'accepter à nouveau pendant cette période. Un code TOTP n'est à usage unique qu'avec un cache partagé (`HOUSECAIRN_CACHE_URL`)."
+

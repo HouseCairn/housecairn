@@ -141,9 +141,7 @@ These risks are known and accepted in this version. Each says why.
 - **Rate limits can be per process.** With the default in-memory cache, each web
   process counts alone, so a limit is up to that many times looser
   ([ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)); a shared cache
-  makes it exact. The same holds for the used TOTP codes: django-allauth records
-  them in the cache, so with that default another web process can accept a code
-  again within its 30 second period.
+  makes it exact.
 - **Uploaded files are not scanned for malware.** They are stored under an
   identifier, outside any public address, and served only to the members of
   their home.
