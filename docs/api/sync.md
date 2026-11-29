@@ -17,6 +17,15 @@ gets `403` with `"code": "sync_needs_connection"`. The routes answer over HTTPS,
 HTTP only between local addresses (`403` with `"code": "insecure_transport"` otherwise). Every
 answer carries the header `HC-Sync: 1`.
 
+The access token lives an hour; the app renews it at `POST /o/token/` with
+`grant_type=refresh_token`, and gets a new refresh token each time (the one it sent is spent).
+The sign-in itself has an absolute limit, 90 days by default
+(`HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`, [Mobile app](../administration/settings.md#mobile-app)),
+counted from the consent in the browser: the rotations do not push it back. At the limit the
+access token answers `401` and the renewal `400` with `{"error": "invalid_grant"}`, as for a
+revoked connection (RFC 6749 section 5.2): the app signs in again in the browser
+([ADR 0100](../adr/0100-absolute-lifetime-of-the-sign-in-of-a-phone.md)).
+
 A connection reads the homes chosen when it was made, as long as its account is a member of
 them, with the account's role. A home it was not given, a home its account left, and a home
 that does not exist all answer `404`, never `403`. A home that requires a sign-in provider is

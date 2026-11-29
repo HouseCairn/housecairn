@@ -109,6 +109,7 @@ def test_the_reads_are_found() -> None:
     assert {
         "SECURE_SSL_REDIRECT",  # env.bool
         "HOUSECAIRN_SESSION_IDLE_DAYS",  # days_variable
+        "HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS",  # days_variable, outside the sessions
         "HOUSECAIRN_PORT",  # env_int in the entrypoint
         "HOUSECAIRN_SITE_URL",  # Setting declaration
         "HOUSECAIRN_RATELIMIT_LOGIN",  # _rate declaration

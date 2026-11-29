@@ -49,9 +49,10 @@ the name of the token and who did it, never its value.
 ## Connected apps
 
 The same page lists, under **Connected apps**, each phone you connected with the HouseCairn
-mobile app: its name, its homes, whether it may create homes, when it was connected and when it
-was last used. A phone is not an API token: it signs in in the phone's browser, on this
-server's own page, and it opens only the sync API of the app, never the rest of the API.
+mobile app: its name, its homes, whether it may create homes, when it was connected, when it
+was last used and when it expires. A phone is not an API token: it signs in in the phone's
+browser, on this server's own page, and it opens only the sync API of the app, never the rest of
+the API.
 
 **Connecting a phone.** In the app, you type this server's address; the app opens the
 **Connect the HouseCairn mobile app** page in the phone's browser, where you sign in as usual
@@ -72,6 +73,13 @@ your account") and is noted in the audit log.
 homes stay on it, marked as disconnected. Revoking cannot be undone: you connect the phone
 again. The app's own **Disconnect** revokes it too. A phone not used for 90 days is
 disconnected; deleting your account deletes its connections.
+
+**Expiry.** A phone signs in again 90 days after it was connected, however often you used it
+(the administrator may set another number of days). The list then says **Expired on** that
+day, without **Edit**; the phone shows **Sign in again** and keeps its homes and what it has
+not sent yet. Signing in again makes a new connection, and the app revokes the expired one;
+**Revoke** removes it from the list yourself. Your
+[account activity](account-activity.md) notes the expiry once.
 
 **When a phone is disconnected by itself.** The app renews its access every hour with a key that
 changes at each use. If the same key comes back twice, one of the two is not your phone: the

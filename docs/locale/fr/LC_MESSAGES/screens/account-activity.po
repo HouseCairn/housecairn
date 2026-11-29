@@ -36,8 +36,11 @@ msgstr "les connexions refusées pour un mot de passe erroné, ou un code du sec
 msgid "the authenticator app added or removed, recovery codes created, replaced by new ones or removed, a passkey added or removed;"
 msgstr "l'application d'authentification ajoutée ou retirée, des codes de récupération créés, remplacés par de nouveaux ou retirés, une clé d'accès ajoutée ou retirée ;"
 
-msgid "the password changed, set (on an account that had none) or reset from the email link."
-msgstr "le mot de passe modifié, défini (sur un compte qui n'en avait pas) ou réinitialisé depuis le lien de l'e-mail."
+msgid "the password changed, set (on an account that had none) or reset from the email link;"
+msgstr "le mot de passe modifié, défini (sur un compte qui n'en avait pas) ou réinitialisé depuis le lien de l'e-mail ;"
+
+msgid "a phone of the mobile app signed out because its sign-in reached its limit, 90 days by default, once per phone ([Connected apps](api-tokens.md#connected-apps))."
+msgstr "un téléphone de l'application mobile déconnecté parce que sa connexion a atteint sa limite, 90 jours par défaut, une fois par téléphone ([Applications connectées](api-tokens.md#connected-apps))."
 
 msgid "A line never holds what was typed: no password, no code, no address. It does not hold the network address or the browser either: the email that announces a sign-in from a new browser gives them (see [Email](../administration/email.md))."
 msgstr "Une ligne ne contient jamais ce qui a été saisi : ni mot de passe, ni code, ni adresse. Elle ne contient pas non plus l'adresse réseau ni le navigateur : l'e-mail qui annonce une connexion depuis un nouveau navigateur les donne (voir [E-mail](../administration/email.md))."
