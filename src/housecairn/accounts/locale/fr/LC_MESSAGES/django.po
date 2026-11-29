@@ -75,6 +75,9 @@ msgstr "Les deux mots de passe diffèrent."
 msgid "A home you belong to requires a second factor. Add another one, an authenticator app or a passkey, before you remove this one; or ask an owner of the home to lift the rule."
 msgstr "Un logement dont vous êtes membre exige un second facteur. Ajoutez-en un autre, une application d'authentification ou une clé d'accès, avant de retirer celui-ci ; ou demandez à un propriétaire du logement de lever la règle."
 
+msgid "Your recovery codes were made with a key this instance no longer has. Generate new ones."
+msgstr "Vos codes de récupération ont été générés avec une clé que cette instance n'a plus. Générez-en de nouveaux."
+
 msgid "The email could not be sent. Try again later, or ask the administrator to check the outgoing mail settings."
 msgstr "L'e-mail n'a pas pu être envoyé. Réessayez plus tard, ou demandez à l'administrateur de vérifier les réglages du courrier sortant."
 
