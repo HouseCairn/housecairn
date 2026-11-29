@@ -42,6 +42,10 @@ beyond that the answer is `429`. An upload of a file counts as a push, a downloa
 `GET /api/v1/sync/info`, with the access token of a connection, gives these limits in `limits`:
 `reads_per_minute`, `snapshots_per_minute`, `pushes_per_minute`, `ops_per_push`, `push_bytes`
 and `file_max_bytes`, the largest file the instance accepts (its setting of the largest file).
+It also gives `entity_types`, the entity types the server carries (the ones a push may name; a type
+it does not list is `rejected` with `unknown_type`, so a phone does not send it), and `min_sv`, the
+lowest schema version `sv` that may write: a phone below it reads but does not write. Both are
+read from the server's code, not copied.
 
 ## Values
 
