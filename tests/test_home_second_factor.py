@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 from allauth.mfa.models import Authenticator
 from allauth.mfa.totp.internal.auth import TOTP, generate_totp_secret
+from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.test import Client
@@ -99,7 +100,7 @@ class TestOpening:
 
     def test_the_reason_is_in_french_too(self, bob_member: User, guarded_home: Home) -> None:
         client = signed_in(bob_member)
-        client.cookies["django_language"] = "fr"
+        client.cookies[settings.LANGUAGE_COOKIE_NAME] = "fr"
         page = client.get(
             reverse("homes:detail", kwargs={"home_id": guarded_home.id}),
             HTTP_ACCEPT_LANGUAGE="fr",

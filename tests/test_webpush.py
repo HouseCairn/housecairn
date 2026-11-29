@@ -19,6 +19,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.test import Client
 from django.test.utils import override_settings
@@ -693,7 +694,11 @@ class TestEndToEnd:
         client = APIClient(enforce_csrf_checks=True)
         client.force_login(alice)
         page = client.get(reverse("notifications:index"))
-        token = page.cookies["csrftoken"].value if "csrftoken" in page.cookies else ""
+        token = (
+            page.cookies[settings.CSRF_COOKIE_NAME].value
+            if settings.CSRF_COOKIE_NAME in page.cookies
+            else ""
+        )
         refused = client.post(reverse(LIST), browser.subscription(), format="json")
         assert refused.status_code == 403  # no form token, no device
         answer = client.post(

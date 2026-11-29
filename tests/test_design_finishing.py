@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 import pytest
+from django.conf import settings
 from django.test import Client
 from django.urls import reverse
 
@@ -227,4 +228,4 @@ class TestLanguageOfTheSignInPage:
 
     def test_a_tap_sets_the_cookie(self, client: Client) -> None:
         response = client.post(reverse("set_language"), {"language": "en"})
-        assert response.cookies["django_language"].value == "en"
+        assert response.cookies[settings.LANGUAGE_COOKIE_NAME].value == "en"

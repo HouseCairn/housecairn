@@ -12,6 +12,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 import pytest
+from django.conf import settings
 from django.db import connection
 from django.test import Client
 from django.urls import reverse
@@ -253,7 +254,7 @@ class TestCsrf:
     def strict(self, alice: User) -> Client:
         client = Client(enforce_csrf_checks=True)
         client.force_login(alice)
-        client.cookies["csrftoken"] = CSRF
+        client.cookies[settings.CSRF_COOKIE_NAME] = CSRF
         return client
 
     def test_writes_need_the_csrf_token(self, strict: Client, alice_home: Home) -> None:

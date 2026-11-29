@@ -17,7 +17,7 @@ from csp.constants import NONE, SELF
 from django.core.exceptions import ImproperlyConfigured
 
 from housecairn.accounts import session_limits
-from housecairn.core import hosthint
+from housecairn.core import cookies, hosthint
 from housecairn.core import prefix as url_prefix
 from housecairn.core.proxy import TrustedProxies
 from housecairn.instance import registry
@@ -333,6 +333,22 @@ CSRF_COOKIE_SAMESITE = "Lax"
 # Under a prefix, the cookies of the application are sent to its addresses only. A prefix that
 # comes from a header is applied to each response by core.prefix.UrlPrefixMiddleware.
 SESSION_COOKIE_PATH = CSRF_COOKIE_PATH = LANGUAGE_COOKIE_PATH = HOUSECAIRN_URL_PREFIX or "/"
+# The language cookie is as secure as the session's (it is still read before a sign-in).
+LANGUAGE_COOKIE_SECURE = SESSION_COOKIE_SECURE
+# Cookie names (docs/adr/0099): `__Host-` when the cookie is Secure and served at the root, with
+# no prefix of HOUSECAIRN_URL_PREFIX nor of HOUSECAIRN_URL_PREFIX_HEADER; else the plain name,
+# since a browser drops a `__Host-` cookie that is not Secure or whose path is not `/`.
+_names = {"url_prefix": HOUSECAIRN_URL_PREFIX, "prefix_header": HOUSECAIRN_URL_PREFIX_HEADER}
+SESSION_COOKIE_NAME = cookies.name(cookies.SESSION, secure=SESSION_COOKIE_SECURE, **_names)
+CSRF_COOKIE_NAME = cookies.name(cookies.CSRF, secure=CSRF_COOKIE_SECURE, **_names)
+LANGUAGE_COOKIE_NAME = cookies.name(cookies.LANGUAGE, secure=LANGUAGE_COOKIE_SECURE, **_names)
+# The cookie of a known device (accounts.services) and the messages that wait for the next page
+# (core.messages_storage, Django's cookie storage under this name).
+HOUSECAIRN_DEVICE_COOKIE_NAME = cookies.name(cookies.DEVICE, secure=SESSION_COOKIE_SECURE, **_names)
+HOUSECAIRN_MESSAGES_COOKIE_NAME = cookies.name(
+    cookies.MESSAGES, secure=SESSION_COOKIE_SECURE, **_names
+)
+MESSAGE_STORAGE = "housecairn.core.messages_storage.FallbackStorage"
 # Framing (docs/adr/0055): refused to every page by default. `true` lets a page of the same
 # origin show HouseCairn in a frame, as Home Assistant's Ingress panel does; never another origin.
 HOUSECAIRN_ALLOW_SAME_ORIGIN_FRAMING: bool = registry.boolean_variable(
