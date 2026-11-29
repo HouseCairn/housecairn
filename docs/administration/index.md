@@ -15,6 +15,7 @@ rate-limits
 oidc
 instance
 sign-up
+passwords
 email
 data
 backup
