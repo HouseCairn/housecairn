@@ -62,6 +62,10 @@ class SyncInfoView(SyncAPIView):
                 "oauth": serializers.DictField(allow_null=True),
                 "server": serializers.CharField(required=False),
                 "features": serializers.ListField(required=False),
+                "entity_types": serializers.ListField(
+                    child=serializers.CharField(), required=False
+                ),
+                "min_sv": serializers.IntegerField(required=False),
                 "limits": serializers.DictField(required=False),
                 "connection": serializers.DictField(required=False),
             },
@@ -69,7 +73,9 @@ class SyncInfoView(SyncAPIView):
         description=(
             "The versions of the sync protocol this server speaks and where the mobile app "
             "signs in; `oauth` is null when the instance turned the mobile app off. With an "
-            "access token of a connected app, also the server's version, the limits it keeps "
+            "access token of a connected app, also the server's version, the entity types it "
+            "carries (`entity_types`), the lowest schema version that may write (`min_sv`), the "
+            "limits it keeps "
             "to (`limits`: reads, snapshots and pushes per minute per connection, operations "
             "and bytes per push) and the connection."
         ),
@@ -83,7 +89,9 @@ class SyncInfoView(SyncAPIView):
                 "revoke": request.build_absolute_uri(reverse("oauth2_provider:revoke-token")),
                 "client_id": CLIENT_ID,
             }
-        from housecairn.sync import limits as sync_limits  # the sync app reads this module
+        # The sync app reads this module: the values are read when asked, from where they live.
+        from housecairn.sync import limits as sync_limits
+        from housecairn.sync import pushing, reading
 
         body: dict[str, Any] = {"sync": SYNC_VERSIONS, "oauth": oauth}
         connection = connection_of(request)
@@ -91,6 +99,8 @@ class SyncInfoView(SyncAPIView):
             body.update(
                 server=_server_version(),
                 features=[],
+                entity_types=list(reading.ENTITIES),
+                min_sv=pushing.MIN_SV,
                 limits=sync_limits.announced(),
                 connection={
                     "id": str(connection.id),
