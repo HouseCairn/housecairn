@@ -8,6 +8,7 @@ from collections.abc import Callable, Iterator
 from typing import Any
 
 import pytest
+from django.conf import settings
 from django.test import Client
 from django.urls import reverse
 from django.utils import translation
@@ -113,9 +114,9 @@ class TestTheChangeAppliesAtOnce:
     def test_a_choice_sets_the_cookie_and_automatic_removes_it(self, signed_in: Client) -> None:
         url = reverse("display-preferences")
         chosen = signed_in.post(url, {**SAVE, "language": "fr"})
-        assert chosen.cookies["django_language"].value == "fr"
+        assert chosen.cookies[settings.LANGUAGE_COOKIE_NAME].value == "fr"
         automatic = signed_in.post(url, {**SAVE, "language": ""}, HTTP_ACCEPT_LANGUAGE="en")
-        assert automatic.cookies["django_language"].value == ""
+        assert automatic.cookies[settings.LANGUAGE_COOKIE_NAME].value == ""
         page = signed_in.get(reverse("more"), HTTP_ACCEPT_LANGUAGE="en").content.decode()
         assert 'lang="en"' in page
 
@@ -207,7 +208,7 @@ class TestSignedOut:
             reverse("set_language"), {"language": "fr", "next": login}, HTTP_ACCEPT_LANGUAGE="en"
         )
         assert response.status_code == 302
-        assert response.cookies["django_language"].value == "fr"
+        assert response.cookies[settings.LANGUAGE_COOKIE_NAME].value == "fr"
         assert 'lang="fr"' in client.get(login, HTTP_ACCEPT_LANGUAGE="en").content.decode()
 
     def test_signed_in_pages_do_not_show_it(self, signed_in: Client) -> None:

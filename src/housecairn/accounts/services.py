@@ -26,6 +26,7 @@ from django.utils.translation import gettext as _
 
 from housecairn.accounts import names
 from housecairn.accounts.models import DisplayNameSource, InstanceSetup, SetupMethod, User
+from housecairn.core import cookies
 from housecairn.core.text import without_control_characters
 from housecairn.instance.config import get_setting
 
@@ -294,10 +295,19 @@ def delete_account(user: User, *, by_admin: User | None = None) -> None:
 
 # ---------- security alerts ----------
 
-DEVICE_COOKIE = "housecairn_device"
+# The cookie of a known device: `settings.HOUSECAIRN_DEVICE_COOKIE_NAME`, `__Host-housecairn_device`
+# at the root over HTTPS (docs/adr/0099). A browser known under the name of before is still
+# recognised, once, and its cookie moves to the new name: the update sends no false alert.
+LEGACY_DEVICE_COOKIE = cookies.DEVICE
 DEVICE_COOKIE_MAX_AGE = 400 * 24 * 3600
 # Devices kept per account: the oldest are forgotten beyond this.
 MAX_KNOWN_DEVICES = 20
+
+
+def device_cookie_name() -> str:
+    """The name of the cookie of a known device, from the settings (docs/adr/0099)."""
+    name: str = settings.HOUSECAIRN_DEVICE_COOKIE_NAME
+    return name
 
 
 def _digest(secret: str) -> str:
@@ -309,9 +319,10 @@ def _digest(secret: str) -> str:
 def note_sign_in(request: Any, user: User) -> str | None:
     """Record a sign-in; email an alert if the browser is new to an account that had others.
 
-    Returns the secret to set in the browser's cookie when the device is new,
-    else None. The first device of an account raises no alert: a new account is
-    not worth one. Without outgoing email nothing is recorded.
+    Returns the secret to set in the browser's cookie when the device is new, or when it
+    is known under the cookie name of before; else None. The first device of an account
+    raises no alert: a new account is not worth one. Without outgoing email nothing is
+    recorded.
     """
     import logging
     import secrets
@@ -323,12 +334,18 @@ def note_sign_in(request: Any, user: User) -> str | None:
 
     if not email_is_configured():
         return None
-    cookie = request.COOKIES.get(DEVICE_COOKIE, "")
-    if cookie:
+    current = device_cookie_name()
+    candidates = [(request.COOKIES.get(current, ""), False)]
+    if current != LEGACY_DEVICE_COOKIE:
+        candidates.append((request.COOKIES.get(LEGACY_DEVICE_COOKIE, ""), True))
+    for cookie, legacy in candidates:
+        if not cookie:
+            continue
         known = KnownDevice.objects.filter(user=user, digest=_digest(cookie)).first()
         if known is not None:
             KnownDevice.objects.filter(pk=known.pk).update(last_seen_at=timezone.now())
-            return None
+            # Under the name of before, the same secret is set again under the new name.
+            return str(cookie) if legacy else None
     had_devices = KnownDevice.objects.filter(user=user).exists()
     secret = secrets.token_urlsafe(32)
     KnownDevice.objects.create(user=user, digest=_digest(secret))
