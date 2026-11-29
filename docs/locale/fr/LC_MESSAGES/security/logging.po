@@ -933,3 +933,9 @@ msgstr "`password.reset`"
 msgid "The password was reset from the email link."
 msgstr "Le mot de passe a été réinitialisé depuis le lien reçu par e-mail."
 
+msgid "`appconnection.expired`"
+msgstr "`appconnection.expired`"
+
+msgid "A connected phone was signed out because its sign-in reached the absolute limit (90 days by default, `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`): its name and the number of days. Written once per expired connection, with no actor."
+msgstr "Un téléphone connecté a été déconnecté parce que sa connexion a atteint la limite absolue (90 jours par défaut, `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`) : son nom et le nombre de jours. Écrite une seule fois par connexion expirée, sans acteur."
+

@@ -177,3 +177,4 @@ The sentence shown for an entry is the one of `labels.py`. A sign-in with a seco
 | `password.changed` | account | The password was changed. |
 | `password.set` | account | A password was set on an account that had none. |
 | `password.reset` | account | The password was reset from the email link. |
+| `appconnection.expired` | account | A connected phone was signed out because its sign-in reached the absolute limit (90 days by default, `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`): its name and the number of days. Written once per expired connection, with no actor. |
