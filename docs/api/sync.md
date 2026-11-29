@@ -359,7 +359,7 @@ The codes of a rejected operation:
 
 | Code | When |
 | --- | --- |
-| `forbidden` | The account is a read-only member of the home; or the operation sets `archived_at` on the home and the account is not an owner (the whole operation is rejected, its other fields too); or it writes a field the server keeps for itself (`required_provider`, `visible_from`, a thumbnail, the `unit_price` of a draw, the `planned_labour` and `planned_material` of an occurrence); or it deletes or restores the home itself, which is erased on the web only. |
+| `forbidden` | The account is a read-only member of the home; or the operation sets `archived_at` on the home and the account is not an owner (the whole operation is rejected, its other fields too); or it writes a field the server keeps for itself (`required_provider`, `requires_second_factor`, `visible_from`, a thumbnail, the `unit_price` of a draw, the `planned_labour` and `planned_material` of an occurrence); or it deletes or restores the home itself, which is erased on the web only. |
 | `unknown_type` | The entity type is not one the server keeps (`family.member` and `family.settings` included). |
 | `invalid_reference` | A reference names a row that is not in this home, or a person who is not a member; or the id of a link row does not name its two rows. |
 | `wrong_home` | The operation names another home than the one of the route. |

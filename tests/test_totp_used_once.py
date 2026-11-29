@@ -105,6 +105,32 @@ class TestSignIn:
         new_process(monkeypatch)
         assert not sign_in(alice, earlier)
 
+    def test_a_replayed_code_does_not_clear_the_failed_tries(
+        self,
+        alice: User,
+        secret: str,
+        clock: Any,
+        monkeypatch: pytest.MonkeyPatch,
+        settings: Any,
+    ) -> None:
+        """Two tries allowed: a wrong code and a replayed one use both, the next is refused.
+
+        Had the replay cleared the count, the fresh code of the next step would open a session.
+        """
+        settings.ACCOUNT_RATE_LIMITS = {"login_failed": "2/300s/key"}
+        used = code_at(secret, clock.value)
+        assert sign_in(alice, used)
+        client = Client()
+        client.post(ACCOUNT_LOGIN, {"login": alice.email, "password": PASSWORD})
+        wrong = f"{(int(used) + 1) % 1_000_000:06d}"
+        client.post(reverse("mfa_authenticate"), {"code": wrong})
+        new_process(monkeypatch)
+        client.post(reverse("mfa_authenticate"), {"code": used})
+        clock.value += PERIOD
+        new_process(monkeypatch)
+        client.post(reverse("mfa_authenticate"), {"code": code_at(secret, clock.value)})
+        assert "_auth_user_id" not in client.session
+
     def test_the_code_itself_is_never_stored(self, alice: User, secret: str, clock: Any) -> None:
         code = code_at(secret, clock.value)
         assert sign_in(alice, code)

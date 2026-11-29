@@ -292,8 +292,8 @@ msgstr "Quand"
 msgid "`forbidden`"
 msgstr "`forbidden`"
 
-msgid "The account is a read-only member of the home; or the operation sets `archived_at` on the home and the account is not an owner (the whole operation is rejected, its other fields too); or it writes a field the server keeps for itself (`required_provider`, `visible_from`, a thumbnail, the `unit_price` of a draw, the `planned_labour` and `planned_material` of an occurrence); or it deletes or restores the home itself, which is erased on the web only."
-msgstr "Le compte est membre en lecture seule du logement ; ou l'opération pose `archived_at` sur le logement et le compte n'en est pas propriétaire (toute l'opération est rejetée, ses autres champs aussi) ; ou elle écrit un champ que le serveur garde pour lui (`required_provider`, `visible_from`, une miniature, le `unit_price` d'un tirage, les `planned_labour` et `planned_material` d'une occurrence) ; ou elle supprime ou restaure le logement lui-même, qui ne s'efface que sur le web."
+msgid "The account is a read-only member of the home; or the operation sets `archived_at` on the home and the account is not an owner (the whole operation is rejected, its other fields too); or it writes a field the server keeps for itself (`required_provider`, `requires_second_factor`, `visible_from`, a thumbnail, the `unit_price` of a draw, the `planned_labour` and `planned_material` of an occurrence); or it deletes or restores the home itself, which is erased on the web only."
+msgstr "Le compte est membre en lecture seule du logement ; ou l'opération pose `archived_at` sur le logement et le compte n'en est pas propriétaire (toute l'opération est rejetée, ses autres champs aussi) ; ou elle écrit un champ que le serveur garde pour lui (`required_provider`, `requires_second_factor`, `visible_from`, une miniature, le `unit_price` d'un tirage, les `planned_labour` et `planned_material` d'une occurrence) ; ou elle supprime ou restaure le logement lui-même, qui ne s'efface que sur le web."
 
 msgid "`unknown_type`"
 msgstr "`unknown_type`"

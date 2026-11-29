@@ -61,9 +61,14 @@ audit log of the home when it is set (`second_factor.required`) and lifted
   tell. **To review**: counting the `amr` claim of the provider (RFC 8176), when it says
   `mfa`, would let a home require a provider and a second factor without a factor kept
   here.
-- **Not in the archive of a home.** The export format is unchanged: a home restored from
-  an archive starts without the rule, as a copy owned by whoever restores it, who sets it
-  again. Nor in the sync protocol: like the provider, a phone neither reads nor writes it.
+- **In the archive of a home, next to the provider.** `requires_second_factor` is a field
+  of `home` in `data/homes.json`. It is added to format 4 without a new version, by the
+  rule of ADR 0048 and 0093 for a field added later: optional at restore and in the JSON
+  Schema, and an archive made before it, which lacks it, restores a home that requires
+  none, as the migration left every home. A home restored, or copied, requires a second
+  factor again, as it requires its provider; whoever restores it without a factor adds one
+  from **Account security** to open it. Not in the sync protocol: like the provider, a
+  phone neither reads nor writes it.
 
 **One use per authenticator code, in the database.** `accounts.TotpStep` keeps, for each
 account, the last 30-second step of an accepted code; never the code. The forms of
@@ -71,9 +76,17 @@ django-allauth that check a code (`MFA_FORMS`: sign-in, reauthentication) accept
 found valid only if its step is later than the one kept, by one conditional `UPDATE`, or
 the `INSERT` of the first step under the primary key: two processes cannot both accept the
 same code. The code that turns the app on is recorded as used too. django-allauth's own
-cache mark stays, as a first refusal on the same process. Its internal functions
-(`yield_hotp_counters_from_time`, `hotp_value`) are pinned by the lock file and covered by
-`tests/test_totp_used_once.py`; the installed package is not modified.
+cache mark stays, as a first refusal on the same process.
+
+The step is recorded before the count of failed tries is cleared. The forms take over the
+check of django-allauth (`BaseAuthenticateForm.clean_code`, a loop over the authenticators
+of the account) rather than calling it: called first, it cleared that count as soon as it
+found the code valid, so that a code used already but still valid, refused afterwards,
+gave fresh tries against the limit of `login_failed`. A code refused as used is a failed
+try, counted and signalled as any wrong code. The internal functions of django-allauth
+this relies on (`check_rate_limit`, `yield_hotp_counters_from_time`, `hotp_value`) are
+pinned by the lock file and covered by `tests/test_totp_used_once.py`; the installed
+package is not modified.
 
 ## Consequences
 

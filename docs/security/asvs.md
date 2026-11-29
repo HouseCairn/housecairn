@@ -15,8 +15,8 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 
 | Status | Requirements |
 | --- | --- |
-| met | 143 |
-| partial | 69 |
+| met | 142 |
+| partial | 70 |
 | not met | 7 |
 | not applicable | 34 |
 | Total | 253 |
@@ -143,7 +143,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V6.2.12 | 2 | partial | `src/housecairn/settings.py` | Only Django's common password list is checked, not a breached password corpus. |
 | V6.3.1 | 1 | met | `src/housecairn/instance/ratelimits.py`, `tests/test_proxy.py`, `tests/test_admin_login.py`, [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md) |  |
 | V6.3.2 | 1 | met | `src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md) | No account ships with the application; the first administrator needs a one-time code. |
-| V6.3.3 | 2 | met | `src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md) | An owner can require a second factor, an authenticator app or a passkey, of the members of a home; the web screens, the API and its tokens, the phone connection, the calendar feed and the export enforce it. Recovery codes alone do not count. |
+| V6.3.3 | 2 | partial | `src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md) | Multi-factor authentication is required per home, on the decision of its owner, and is not on by default. Where a home requires it, the web screens, the API and its tokens, the phone connection, the calendar feed and the export enforce it; recovery codes alone do not count. |
 | V6.3.4 | 2 | partial | `tests/test_admin_login.py`, `tests/test_credential_boundary.py`, `tests/test_token_sso.py`, [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md) | Controls are enforced across pathways, but the pathways are not inventoried in one document. |
 | V6.4.1 | 1 | met | `src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, `tests/test_invitations.py` | The setup code and invitation links are random, single-use and expire. |
 | V6.4.2 | 1 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/forms.py` | Accounts have no password hint or secret question. |

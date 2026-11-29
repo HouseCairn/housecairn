@@ -10,6 +10,7 @@ from typing import Any
 
 from allauth.mfa.adapter import DefaultMFAAdapter, get_adapter
 from allauth.mfa.base import forms as mfa_forms
+from allauth.mfa.base.internal.flows import check_rate_limit
 from allauth.mfa.models import Authenticator
 from allauth.mfa.totp.forms import ActivateTOTPForm
 from allauth.mfa.webauthn import views as webauthn_views
@@ -36,19 +37,40 @@ class MFAAdapter(DefaultMFAAdapter):  # type: ignore[misc]
 
 
 class _UsedOnce:
-    """For the forms that check a code: a valid code of the app is refused the second time."""
+    """For the forms that check a code: a valid code of the app is refused the second time.
+
+    The check of django-allauth (`BaseAuthenticateForm.clean_code`), with one change: the
+    step of a code of the app is recorded before the count of failed tries is cleared. Asked
+    after, a code used already but still valid cleared that count, so replaying it gave
+    an attacker fresh tries against the limit.
+    """
 
     authenticator: Authenticator
     user: Any
+    cleaned_data: dict[str, Any]
 
     def clean_code(self) -> str:
-        code: str = super().clean_code()  # type: ignore[misc]
-        if self.authenticator.type == Authenticator.Type.TOTP and not second_factor.use_code(
-            self.authenticator, code
+        clear_failures = check_rate_limit(self.user)
+        code: str = self.cleaned_data["code"]
+        main: Authenticator | None = None
+        for authenticator in Authenticator.objects.filter(user=self.user).exclude(
+            type=Authenticator.Type.WEBAUTHN  # a passkey checks no typed code
         ):
-            self._emit_authentication_failed(self.authenticator)  # type: ignore[attr-defined]
-            raise get_adapter().validation_error("incorrect_code")
-        return code
+            if main is None or authenticator.type == Authenticator.Type.TOTP:
+                main = authenticator  # the failure is told to one authenticator, the app
+            if not authenticator.wrap().validate_code(code):
+                continue
+            if authenticator.type == Authenticator.Type.TOTP and not second_factor.use_code(
+                authenticator, code
+            ):
+                break  # used already: a failed try, still counted
+            authenticator.user = self.user
+            self.authenticator = authenticator
+            clear_failures()
+            return code
+        if main is not None:
+            self._emit_authentication_failed(main)  # type: ignore[attr-defined]
+        raise get_adapter().validation_error("incorrect_code")
 
 
 class AuthenticateForm(_UsedOnce, mfa_forms.AuthenticateForm):  # type: ignore[misc]

@@ -97,8 +97,8 @@ msgstr "Sections"
 msgid "`homes`"
 msgstr "`homes`"
 
-msgid "`home` (id, name, currency, hemisphere, sign-in requirement, `archived_at`, dates), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link)."
-msgstr "`home` (identifiant, nom, devise, hémisphère, exigence de connexion, `archived_at`, dates), `people`, `members` (personne et rôle) et `pending_invitations` (adresse, rôle, dates ; jamais le lien)."
+msgid "`home` (id, name, currency, hemisphere, sign-in requirement, second factor requirement, `archived_at`, dates), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link)."
+msgstr "`home` (identifiant, nom, devise, hémisphère, exigence de connexion, exigence de second facteur, `archived_at`, dates), `people`, `members` (personne et rôle) et `pending_invitations` (adresse, rôle, dates ; jamais le lien)."
 
 msgid "`events`"
 msgstr "`events`"
@@ -213,6 +213,18 @@ msgstr "Absent de"
 
 msgid "Value when missing"
 msgstr "Valeur s'il manque"
+
+msgid "`home`"
+msgstr "`home`"
+
+msgid "`requires_second_factor`"
+msgstr "`requires_second_factor`"
+
+msgid "every version, made by 0.6.0 or earlier"
+msgstr "toutes les versions, faites par la 0.6.0 ou avant"
+
+msgid "`false`"
+msgstr "`false`"
 
 msgid "`stock_items`"
 msgstr "`stock_items`"
@@ -419,6 +431,9 @@ msgstr "Tant que le logement de l'archive est sur cette instance, seul l'un de s
 
 msgid "A home that required a sign-in provider still requires it once restored. On an instance that does not declare that provider, it stays locked, for its owner too, until the rule is lifted: the owner opens the locked page and chooses **Remove the sign-in requirement**, or the administrator uses **Remove these requirements** on the instance page ([Requiring single sign-on for a home](oidc.md#requiring-single-sign-on-for-a-home))."
 msgstr "Un logement qui exigeait un fournisseur de connexion l'exige encore une fois restauré. Sur une instance qui ne déclare pas ce fournisseur, il reste verrouillé, pour son propriétaire aussi, jusqu'à la levée de la règle : le propriétaire ouvre la page verrouillée et choisit **Retirer l'exigence de connexion**, ou l'administrateur utilise **Retirer ces exigences** sur la page de l'instance ([Exiger l'authentification unique pour un logement](oidc.md#requiring-single-sign-on-for-a-home))."
+
+msgid "A home that required a second factor of its members still requires one once restored, or copied. Whoever restores it, or is matched, without an authenticator app or a passkey on their account adds one from **Account security** to open it ([Household](../screens/household.md#second-factor))."
+msgstr "Un logement qui exigeait un second facteur de ses membres en exige encore un une fois restauré, ou copié. Qui le restaure, ou y est rattaché, sans application d'authentification ni clé d'accès sur son compte ajoute un second facteur depuis **Sécurité du compte** pour l'ouvrir ([Foyer](../screens/household.md#second-factor))."
 
 msgid "Deletion of a home"
 msgstr "Suppression d'un logement"

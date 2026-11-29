@@ -184,7 +184,13 @@
             "additionalProperties": false
           },
           "home": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "requires_second_factor": {
+                "type": "boolean",
+                "description": "Members open the home only with a second factor; false when absent."
+              }
+            }
           },
           "people": {
             "type": "array",

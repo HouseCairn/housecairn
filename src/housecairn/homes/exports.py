@@ -299,6 +299,7 @@ def _home(home: Home) -> dict[str, Any]:
         "currency": home.currency,
         "hemisphere": home.hemisphere,
         "required_provider": home.required_provider,
+        "requires_second_factor": home.requires_second_factor,
         "archived_at": home.archived_at.isoformat() if home.archived_at else None,
         "created_at": home.created_at.isoformat(),
         "updated_at": home.updated_at.isoformat(),

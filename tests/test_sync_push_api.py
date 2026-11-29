@@ -1094,14 +1094,23 @@ class TestCodes:
         assert Home.objects.get(pk=alice_home.pk).name == "Main house"
 
     @pytest.mark.parametrize(
-        "field", ["required_provider", "visible_from", "id", "home_id", "updated_at", "thumbnail"]
+        "field",
+        [
+            "required_provider",
+            "requires_second_factor",
+            "visible_from",
+            "id",
+            "home_id",
+            "updated_at",
+            "thumbnail",
+        ],
     )
     def test_forbidden_for_a_field_of_the_server(
         self, phone: Connected, alice_home: Home, field: str
     ) -> None:
         entity = (
             "homes.home"
-            if field in ("required_provider", "id", "updated_at")
+            if field in ("required_provider", "requires_second_factor", "id", "updated_at")
             else "tasks.occurrence"
         )
         entity = "reports.report" if field == "thumbnail" else entity
@@ -1113,7 +1122,9 @@ class TestCodes:
             [op(alice_home.pk, entity, row_id, {field: "x"}, c=stamp(60_000))],
         )
         assert result_of(answer)["code"] == "forbidden"
-        assert Home.objects.get(pk=alice_home.pk).required_provider == ""
+        home = Home.objects.get(pk=alice_home.pk)
+        assert home.required_provider == ""
+        assert home.requires_second_factor is False
 
     def test_forbidden_to_delete_a_home(self, phone: Connected, alice_home: Home) -> None:
         answer = send(
