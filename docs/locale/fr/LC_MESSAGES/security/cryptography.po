@@ -66,8 +66,8 @@ msgstr "Django ; `src/housecairn/settings.py`"
 msgid "Secrets at rest: SMTP password, client secrets of sign-in providers, notification channel addresses, Web Push private key and browser endpoints"
 msgstr "Secrets au repos : mot de passe SMTP, secrets client des fournisseurs de connexion, adresses des canaux de notification, clé privée Web Push et adresses push des navigateurs"
 
-msgid "Fernet (AES-128-CBC with HMAC-SHA256), behind a `v1:` prefix; key derived by HKDF-SHA256 with a fixed context string."
-msgstr "Fernet (AES-128-CBC avec HMAC-SHA256), derrière un préfixe `v1:` ; clé dérivée par HKDF-SHA256 avec une chaîne de contexte fixe."
+msgid "Fernet (AES-128-CBC with HMAC-SHA256), behind a `v1:` prefix; key derived by HKDF-SHA256 with the context string `housecairn instance settings secrets v1`."
+msgstr "Fernet (AES-128-CBC avec HMAC-SHA256), derrière un préfixe `v1:` ; clé dérivée par HKDF-SHA256 avec la chaîne de contexte `housecairn instance settings secrets v1`."
 
 msgid "Derived from `SECRET_KEY` and each of `SECRET_KEY_FALLBACKS`, never stored."
 msgstr "Dérivée de `SECRET_KEY` et de chacune des `SECRET_KEY_FALLBACKS`, jamais stockée."
@@ -135,14 +135,23 @@ msgstr "Secret client du fournisseur (chiffré au repos quand il est saisi dans 
 msgid "`src/housecairn/settings.py` (`SOCIALACCOUNT_PROVIDERS`), `src/housecairn/instance/providers.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0041](../adr/0041-sign-in-providers-in-the-interface.md)"
 msgstr "`src/housecairn/settings.py` (`SOCIALACCOUNT_PROVIDERS`), `src/housecairn/instance/providers.py`, [ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0041](../adr/0041-sign-in-providers-in-the-interface.md)"
 
+msgid "Secrets of the second factors: TOTP secret, seed of the recovery codes"
+msgstr "Secrets des seconds facteurs : secret TOTP, graine des codes de récupération"
+
+msgid "Fernet, behind an `mfa1:` prefix; key derived by HKDF-SHA256 with its own context string, `housecairn mfa authenticator secrets v1`, so that it is not the key of the other stored secrets."
+msgstr "Fernet, derrière un préfixe `mfa1:` ; clé dérivée par HKDF-SHA256 avec sa propre chaîne de contexte, `housecairn mfa authenticator secrets v1`, pour qu'elle ne soit pas la clé des autres secrets enregistrés."
+
+msgid "`src/housecairn/instance/crypto.py` (`AUTHENTICATORS`), `src/housecairn/accounts/mfa.py` (`MFAAdapter.encrypt`, `decrypt`), migration `accounts.0008`, [ADR 0100](../adr/0100-authenticator-secrets-encrypted-at-rest.md)"
+msgstr "`src/housecairn/instance/crypto.py` (`AUTHENTICATORS`), `src/housecairn/accounts/mfa.py` (`MFAAdapter.encrypt`, `decrypt`), migration `accounts.0008`, [ADR 0100](../adr/0100-authenticator-secrets-encrypted-at-rest.md)"
+
 msgid "Authenticator app codes"
 msgstr "Codes d'application d'authentification"
 
 msgid "TOTP (RFC 6238), HMAC-SHA1, 6 digits, 30 seconds (django-allauth defaults)."
 msgstr "TOTP (RFC 6238), HMAC-SHA1, 6 chiffres, 30 secondes (valeurs par défaut de django-allauth)."
 
-msgid "A secret per person."
-msgstr "Un secret par personne."
+msgid "A secret per person, encrypted at rest."
+msgstr "Un secret par personne, chiffré au repos."
 
 msgid "`allauth.mfa`; `src/housecairn/settings.py` (`MFA_*`)"
 msgstr "`allauth.mfa`; `src/housecairn/settings.py` (`MFA_*`)"
@@ -150,11 +159,11 @@ msgstr "`allauth.mfa`; `src/housecairn/settings.py` (`MFA_*`)"
 msgid "Recovery codes"
 msgstr "Codes de récupération"
 
-msgid "10 codes derived by django-allauth from a secret per person."
-msgstr "10 codes dérivés par django-allauth d'un secret par personne."
+msgid "10 codes derived by django-allauth from a secret per person (HMAC-SHA1 of a seed of 40 random bytes)."
+msgstr "10 codes dérivés par django-allauth d'un secret par personne (HMAC-SHA1 d'une graine de 40 octets aléatoires)."
 
-msgid "That secret."
-msgstr "Ce secret."
+msgid "That seed, encrypted at rest."
+msgstr "Cette graine, chiffrée au repos."
 
 msgid "`allauth.mfa`"
 msgstr "`allauth.mfa`"
@@ -246,6 +255,9 @@ msgstr "`.github/workflows/image.yml`, [Vérifier l'image](verify-image.md), [AD
 msgid "Random values come from `secrets`, the operating system's generator."
 msgstr "Les valeurs aléatoires viennent de `secrets`, le générateur du système d'exploitation."
 
+msgid "Each use of the encryption at rest has its own key: HKDF derives it from `SECRET_KEY` with the context string of that use, and the stored value starts with the prefix of that use. A value sealed for one use is never opened as another."
+msgstr "Chaque usage du chiffrement au repos a sa propre clé : HKDF la dérive de `SECRET_KEY` avec la chaîne de contexte de cet usage, et la valeur enregistrée commence par le préfixe de cet usage. Une valeur chiffrée pour un usage n'est jamais ouverte par un autre."
+
 msgid "Rotation"
 msgstr "Rotation"
 
@@ -261,8 +273,8 @@ msgstr "`SECRET_KEY`"
 msgid "Set a new `SECRET_KEY` and put the old one in `SECRET_KEY_FALLBACKS`, then restart ([Rotate the key](../administration/settings.md#rotate-the-key))."
 msgstr "Définissez une nouvelle `SECRET_KEY` et mettez l'ancienne dans `SECRET_KEY_FALLBACKS`, puis redémarrez ([Changer la clé](../administration/settings.md#rotate-the-key))."
 
-msgid "Signing and encryption use the new key; what the old key made stays readable while it is in `SECRET_KEY_FALLBACKS`. A secret saved again is encrypted with the new key. Removing the old key makes the secrets saved before unreadable: they are entered again, and everyone signs in again."
-msgstr "La signature et le chiffrement utilisent la nouvelle clé ; ce que l'ancienne a produit reste lisible tant qu'elle est dans `SECRET_KEY_FALLBACKS`. Un secret enregistré à nouveau est chiffré avec la nouvelle clé. Retirer l'ancienne clé rend illisibles les secrets enregistrés avant : ils sont saisis à nouveau, et tout le monde se reconnecte."
+msgid "Signing and encryption use the new key; what the old key made stays readable while it is in `SECRET_KEY_FALLBACKS`. A secret saved again is encrypted with the new key; the secrets of the second factors take it when the person sets the app or makes new recovery codes. Removing the old key makes the secrets saved before unreadable: they are entered again, everyone signs in again, and the authenticator apps and recovery codes set before stop working."
+msgstr "La signature et le chiffrement utilisent la nouvelle clé ; ce que l'ancienne a produit reste lisible tant qu'elle est dans `SECRET_KEY_FALLBACKS`. Un secret enregistré à nouveau est chiffré avec la nouvelle clé ; les secrets des seconds facteurs la prennent quand la personne configure l'application ou génère de nouveaux codes de récupération. Retirer l'ancienne clé rend illisibles les secrets enregistrés avant : ils sont saisis à nouveau, tout le monde se reconnecte, et les applications d'authentification et codes de récupération configurés avant cessent de fonctionner."
 
 msgid "SMTP password, client secret of a provider, notification channel"
 msgstr "Mot de passe SMTP, secret client d'un fournisseur, canal de notification"
@@ -320,4 +332,7 @@ msgstr "Les appareils s'abonnent à nouveau."
 
 msgid "Nothing to rotate: each build gets its own short-lived certificate."
 msgstr "Rien à changer : chaque construction reçoit son propre certificat de courte durée."
+
+#~ msgid "That secret."
+#~ msgstr "Ce secret."
 

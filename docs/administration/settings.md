@@ -94,7 +94,9 @@ treats it as not set, the screen says so, and you enter it again. A password set
 The same key encrypts the secrets of the [sign-in providers](oidc.md) added in the
 interface, the addresses of the [notification channels](../guides/notifications.md) and the
 private key the instance signs [notifications on the device](../guides/notifications.md#on-this-device)
-with.
+with. The secrets of the authenticator apps and of the recovery codes of every account are
+encrypted with another key derived from it
+([ADR 0100](../adr/0100-authenticator-secrets-encrypted-at-rest.md)).
 Keep it apart from the data: set `SECRET_KEY` in the environment (`deploy/production.env`)
 rather than leave it generated in `/data/secret_key`, and keep a copy of it somewhere else
 than your backups. [Backups](backup.md) leave it out.
@@ -117,8 +119,23 @@ is encrypted with the new key. Keep the old key in `SECRET_KEY_FALLBACKS` for as
 you want the secrets saved before the rotation to stay readable: once it is removed, they
 can no longer be read, the screens say so, the SMTP password and the secrets of the
 sign-in providers are entered again and the notification channels are added again, and
-everyone signs in again. If the old key leaked, remove it as soon as those secrets are
-entered again: until then, whoever has it can read them in a copy of the database.
+everyone signs in again.
+
+The authenticator apps and the recovery codes are not saved again by anyone: they take the
+new key only when a person sets their app again or makes new recovery codes. Once the old
+key is removed, those set before stop working: their codes are refused, while passkeys and
+security keys keep working. A person with no other way to finish signing in is locked out
+until the operator of the machine removes their app and codes:
+
+```sh
+docker compose exec housecairn python -m housecairn.entrypoint manage shell -c \
+  "from allauth.mfa.models import Authenticator; Authenticator.objects.filter(user__email='person@example.com', type__in=['totp', 'recovery_codes']).delete()"
+```
+
+They then set them again from **Account security**. Keep the old key in
+`SECRET_KEY_FALLBACKS` until everyone who uses them has set them again. If the old key
+leaked, remove it as soon as those secrets are entered again: until then, whoever has it can
+read them in a copy of the database.
 
 ## What changing a setting asks for
 
