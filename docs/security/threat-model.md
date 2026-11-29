@@ -50,7 +50,7 @@ algorithms in [Cryptography](cryptography.md), the kinds of data in
 
 | Threat | STRIDE | Countermeasure | Where |
 | --- | --- | --- | --- |
-| Password guessing, credential stuffing | S | Rate limits of sign-in, sign-up and password reset; minimum length 12 and common password list; second factors and passkeys. | `src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`, `MFA_*`), `src/housecairn/instance/ratelimits.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md) |
+| Password guessing, credential stuffing | S | Rate limits of sign-in, sign-up and password reset; minimum length 12, common password list and words tied to the instance or the account refused ([Password policy](../administration/passwords.md)); second factors and passkeys. | `src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`, `MFA_*`), `src/housecairn/instance/ratelimits.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md) |
 | Bots on open sign-up | S, D | Proof of work on the sign-up page, allowed and blocked domains, mandatory email verification. | `src/housecairn/accounts/services.py`, [ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md) |
 | Stolen session cookie | S, I | `Secure`, `HttpOnly`, `SameSite=Lax` cookies, HSTS, idle and absolute session limits, list and end of sessions. | `src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) |
 | Cross-site request forgery | T | Django's CSRF middleware on every form and on the API used with a session. | `src/housecairn/settings.py` (`MIDDLEWARE`) |

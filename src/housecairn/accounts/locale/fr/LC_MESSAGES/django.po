@@ -153,6 +153,12 @@ msgstr "dernier pas de code d'authentification"
 msgid "last authenticator code steps"
 msgstr "derniers pas de code d'authentification"
 
+msgid "This password contains a word tied to this instance or to your account, such as the name of the application, your name or email address, or the name of a home. Choose a password that does not."
+msgstr "Ce mot de passe contient un mot lié à cette instance ou à votre compte, comme le nom de l'application, votre nom ou votre adresse e-mail, ou le nom d'un logement. Choisissez un mot de passe qui n'en contient pas."
+
+msgid "Your password can't contain the name of the application or of the instance, your name or email address, or the name of one of your homes."
+msgstr "Votre mot de passe ne peut pas contenir le nom de l'application ou de l'instance, votre nom ou votre adresse e-mail, ni le nom d'un de vos logements."
+
 msgid "This is the only administrator of the instance."
 msgstr "C'est le seul administrateur de l'instance."
 

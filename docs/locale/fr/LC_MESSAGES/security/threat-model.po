@@ -195,8 +195,8 @@ msgstr "Devinette de mot de passe, bourrage d'identifiants"
 msgid "S"
 msgstr "S"
 
-msgid "Rate limits of sign-in, sign-up and password reset; minimum length 12 and common password list; second factors and passkeys."
-msgstr "Limites de débit de la connexion, de l'inscription et de la réinitialisation du mot de passe ; longueur minimale de 12 et liste des mots de passe courants ; seconds facteurs et clés d'accès."
+msgid "Rate limits of sign-in, sign-up and password reset; minimum length 12, common password list and words tied to the instance or the account refused ([Password policy](../administration/passwords.md)); second factors and passkeys."
+msgstr "Limites de débit de la connexion, de l'inscription et de la réinitialisation du mot de passe ; longueur minimale de 12, liste des mots de passe courants et mots liés à l'instance ou au compte refusés ([Politique des mots de passe](../administration/passwords.md)) ; seconds facteurs et clés d'accès."
 
 msgid "`src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`, `MFA_*`), `src/housecairn/instance/ratelimits.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
 msgstr "`src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`, `MFA_*`), `src/housecairn/instance/ratelimits.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"

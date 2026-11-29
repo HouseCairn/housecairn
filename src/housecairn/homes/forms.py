@@ -95,7 +95,11 @@ class InvitationSignupForm(LabelAboveMixin, forms.Form):
         if first and second and first != second:
             raise forms.ValidationError(_("The two passwords differ."))
         if first:
-            password_validation.validate_password(first)
+            # The account does not exist yet: the invited address is all there is to compare.
+            from housecairn.accounts.models import User
+
+            candidate = User(email=self.fields["email"].initial or "")
+            password_validation.validate_password(first, user=candidate)
         return data
 
 
