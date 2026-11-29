@@ -1,0 +1,932 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Logs"
+msgstr "Journaux"
+
+msgid "HouseCairn keeps two families of logs. The **process log** is what the container writes on its standard output and standard error: start-up, requests, warnings, errors. The **audit log** is a table of the database that says who did what to a home, to the instance or to an account, and is read on screens. This page lists both, so that an operator knows what is written, where, in which format, what is kept out, and for how long. The kinds of data and their retention are in [Data](data.md)."
+msgstr "HouseCairn tient deux familles de journaux. Le **journal des processus** est ce que le conteneur écrit sur sa sortie standard et sa sortie d'erreur : démarrage, requêtes, avertissements, erreurs. Le **journal d'audit** est une table de la base de données qui dit qui a fait quoi dans un logement, dans l'instance ou sur un compte, et qui se lit sur des écrans. Cette page liste les deux, pour qu'un exploitant sache ce qui est écrit, où, dans quel format, ce qui en est exclu et combien de temps cela se conserve. Les types de données et leur conservation sont dans [Données](data.md)."
+
+msgid "Process log"
+msgstr "Journal des processus"
+
+msgid "The container runs two processes under the entry point: the web server (gunicorn) and the task worker (django-q2, `manage.py qcluster`). HouseCairn writes no log file: everything goes to the standard streams, and the container runtime collects it."
+msgstr "Le conteneur lance deux processus sous le point d'entrée : le serveur web (gunicorn) et le worker de tâches (django-q2, `manage.py qcluster`). HouseCairn n'écrit aucun fichier de journal : tout part sur les flux standards, et le runtime du conteneur les collecte."
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Written to"
+msgstr "Écrit vers"
+
+msgid "Level"
+msgstr "Niveau"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Application and Django (every `housecairn.*` logger, `django.*`, and the task worker)"
+msgstr "Application et Django (chaque logger `housecairn.*`, `django.*`, et le worker de tâches)"
+
+msgid "Standard error, through the one handler of the root logger (`LOGGING` in `src/housecairn/settings.py`)"
+msgstr "Sortie d'erreur, par l'unique gestionnaire du logger racine (`LOGGING` dans `src/housecairn/settings.py`)"
+
+msgid "`LOG_LEVEL`, `INFO` by default"
+msgstr "`LOG_LEVEL`, `INFO` par défaut"
+
+msgid "The message alone: no time, no level, no logger name, no process number."
+msgstr "Le message seul : ni heure, ni niveau, ni nom de logger, ni numéro de processus."
+
+msgid "gunicorn error log (`--error-logfile=-`)"
+msgstr "Journal d'erreurs de gunicorn (`--error-logfile=-`)"
+
+msgid "Standard error"
+msgstr "Sortie d'erreur"
+
+msgid "gunicorn's own `info`, not changed by `LOG_LEVEL`"
+msgstr "Le niveau `info` propre à gunicorn, que `LOG_LEVEL` ne change pas"
+
+msgid "`[2026-01-31 08:00:00 +0000] [7] [INFO] message` (time, process number, level, message)."
+msgstr "`[2026-01-31 08:00:00 +0000] [7] [INFO] message` (heure, numéro de processus, niveau, message)."
+
+msgid "gunicorn access log (`--access-logfile=-`)"
+msgstr "Journal d'accès de gunicorn (`--access-logfile=-`)"
+
+msgid "Standard output"
+msgstr "Sortie standard"
+
+msgid "The same `info`"
+msgstr "Le même `info`"
+
+msgid "gunicorn's default access format: client address, time, request line, status, size, referer, browser."
+msgstr "Format d'accès par défaut de gunicorn : adresse du client, heure, ligne de requête, statut, taille, référent, navigateur."
+
+msgid "Entry point (`src/housecairn/entrypoint.py`)"
+msgstr "Point d'entrée (`src/housecairn/entrypoint.py`)"
+
+msgid "Not leveled"
+msgstr "Sans niveau"
+
+msgid "`housecairn: message`, with no time. Start-up steps, a generated secret key file, a child process that exited, the stop, a failed health check."
+msgstr "`housecairn: message`, sans heure. Étapes de démarrage, fichier de clé secrète généré, processus fils sorti, arrêt, bilan de santé en échec."
+
+msgid "Things to know when reading or shipping these logs:"
+msgstr "À savoir pour lire ou expédier ces journaux :"
+
+msgid "**`LOG_LEVEL`** is read by the root logger only (`DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`). It sets the level of the application, of Django and of the task worker; the django-q2 logger has no handler of its own here and follows the root logger. It does not change the two gunicorn logs. See [Variables](../administration/variables.md)."
+msgstr "**`LOG_LEVEL`** n'est lu que par le logger racine (`DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`). Il règle le niveau de l'application, de Django et du worker de tâches ; le logger de django-q2 n'a ici aucun gestionnaire propre et suit le logger racine. Il ne change pas les deux journaux de gunicorn. Voir [Variables](../administration/variables.md)."
+
+msgid "**The lines of the application carry no time and no level.** The container runtime adds the time of arrival when it is told to (`docker logs --timestamps`), and a log collector adds its own. Do not rely on the text of a line to date it."
+msgstr "**Les lignes de l'application ne portent ni heure ni niveau.** Le runtime du conteneur ajoute l'heure d'arrivée quand on le lui demande (`docker logs --timestamps`), et un collecteur de journaux ajoute la sienne. Ne vous fiez pas au texte d'une ligne pour la dater."
+
+msgid "**Loggers the code writes to**: `housecairn.security` (the creation of the first administrator), `housecairn.mail` (a mail not delivered, with the class of the error only), `housecairn.notifications` (a notification or a push not sent, with the class of the error or the status), `housecairn.settings` (a stored setting or a provider secret that cannot be read), `housecairn.accounts` (an invalid session limit), `housecairn.files` (a file or an archive that could not be removed), `housecairn.barcodes`, `housecairn.projects` (a lookup or a link preview that failed), `housecairn.demo`, and the modules of the stock, task and project services under their own names. Django adds its own, among them `django.request`, which warns of an answer with a 4xx or 5xx code and names the path."
+msgstr "**Loggers où le code écrit** : `housecairn.security` (la création du premier administrateur), `housecairn.mail` (un e-mail non remis, avec la seule classe de l'erreur), `housecairn.notifications` (une notification ou un push non envoyé, avec la classe de l'erreur ou le statut), `housecairn.settings` (un réglage stocké ou un secret de fournisseur illisible), `housecairn.accounts` (une limite de session invalide), `housecairn.files` (un fichier ou une archive qui n'a pas pu être supprimé), `housecairn.barcodes`, `housecairn.projects` (une recherche ou un aperçu de lien qui a échoué), `housecairn.demo`, et les modules des services de stock, de tâches et de projets sous leur propre nom. Django ajoute les siens, dont `django.request`, qui signale une réponse de code 4xx ou 5xx et nomme le chemin."
+
+msgid "**A traceback is written by four calls** (`logger.exception`): a failed barcode lookup, a link preview, the archive of a background export, a test message of a notification channel. The text of the exception is the one the failing library produced; it is not filtered."
+msgstr "**Une trace d'appels est écrite par quatre appels** (`logger.exception`) : une recherche de code-barres en échec, un aperçu de lien, l'archive d'un export en arrière-plan, un message de test d'un canal de notification. Le texte de l'exception est celui que la bibliothèque en échec a produit ; il n'est pas filtré."
+
+msgid "**The libraries `apprise` and `urllib3` are silenced** (`src/housecairn/notifications/outbound.py`): their loggers are set above `CRITICAL` and do not propagate, because a notification address is a secret and a plugin may print it."
+msgstr "**Les bibliothèques `apprise` et `urllib3` sont réduites au silence** (`src/housecairn/notifications/outbound.py`) : leurs loggers sont placés au-dessus de `CRITICAL` et ne propagent pas, car l'adresse d'une notification est un secret et un plugin peut l'écrire."
+
+msgid "What is kept out of the process log"
+msgstr "Ce qui est exclu du journal des processus"
+
+msgid "What"
+msgstr "Quoi"
+
+msgid "How"
+msgstr "Comment"
+
+msgid "Where to read it"
+msgstr "Où le lire"
+
+msgid "The address of a calendar feed, `/calendar/feed/<secret>.ics`"
+msgstr "L'adresse d'un flux de calendrier, `/calendar/feed/<secret>.ics`"
+
+msgid "Replaced by `/calendar/feed/***.ics`: a filter on the handler (`RedactFeedAddresses`) for what the application and Django write, and a gunicorn logger class (`housecairn.core.gunicorn_logging.Logger`) for every text field of the access line. Percent-encoded forms and any case are covered."
+msgstr "Remplacée par `/calendar/feed/***.ics` : un filtre sur le gestionnaire (`RedactFeedAddresses`) pour ce qu'écrivent l'application et Django, et une classe de logger de gunicorn (`housecairn.core.gunicorn_logging.Logger`) pour chaque champ texte de la ligne d'accès. Les formes encodées en pourcentage et toute casse sont couvertes."
+
+msgid "`src/housecairn/core/log_redaction.py`, `src/housecairn/core/gunicorn_logging.py`, `tests/test_log_redaction.py`, [ADR 0052](../adr/0052-calendar-and-secret-ics-feeds.md)"
+msgstr "`src/housecairn/core/log_redaction.py`, `src/housecairn/core/gunicorn_logging.py`, `tests/test_log_redaction.py`, [ADR 0052](../adr/0052-calendar-and-secret-ics-feeds.md)"
+
+msgid "Passwords, one-time codes, API and app tokens, the client secret of a sign-in provider, the SMTP password, notification addresses"
+msgstr "Mots de passe, codes à usage unique, jetons d'API et d'application, secret client d'un fournisseur de connexion, mot de passe SMTP, adresses de notification"
+
+msgid "Not by a filter: no logging call is given them. A failed delivery logs the class of the error (`type(exc).__name__`), a provider whose secret cannot be read logs its identifier, and the audit log never holds them (see below)."
+msgstr "Pas par un filtre : aucun appel de journalisation ne les reçoit. Une remise en échec journalise la classe de l'erreur (`type(exc).__name__`), un fournisseur dont le secret est illisible journalise son identifiant, et le journal d'audit ne les contient jamais (voir plus bas)."
+
+msgid "The logging calls of `src/housecairn/`"
+msgstr "Les appels de journalisation de `src/housecairn/`"
+
+msgid "What is **not** removed:"
+msgstr "Ce qui n'est **pas** retiré :"
+
+msgid "**The first-account code.** While the instance has no administrator, the entry point writes a one-time code in the log, on purpose: reading the log is the proof that you operate the server ([ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)). The code is random, stored as a digest, works once and expires; a new one is written at each start."
+msgstr "**Le code du premier compte.** Tant que l'instance n'a pas d'administrateur, le point d'entrée écrit dans le journal un code à usage unique, volontairement : lire le journal prouve que vous exploitez le serveur ([ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)). Le code est aléatoire, stocké sous forme d'empreinte, ne sert qu'une fois et expire ; un nouveau est écrit à chaque démarrage."
+
+msgid "**The client address and the browser** of every request, in the gunicorn access line. The address is that of the peer that connected, which behind a reverse proxy is the proxy."
+msgstr "**L'adresse du client et le navigateur** de chaque requête, dans la ligne d'accès de gunicorn. L'adresse est celle du pair qui s'est connecté, soit, derrière un reverse proxy, le proxy."
+
+msgid "**Invitation links** (`/invitations/<secret>/` and `/join/<secret>/`) in the access line and in the `django.request` warning of a refused one. They are not masked."
+msgstr "**Les liens d'invitation** (`/invitations/<secret>/` et `/join/<secret>/`) dans la ligne d'accès et dans l'avertissement `django.request` d'une réponse 4xx. Ils ne sont pas masqués."
+
+msgid "**What the reverse proxy writes.** It sees the whole path, including the secret of a feed ([Reverse proxy](../administration/reverse-proxy.md#logs-and-the-calendar-feed-address))."
+msgstr "**Ce qu'écrit le reverse proxy.** Il voit le chemin entier, y compris le secret d'un flux ([Reverse proxy](../administration/reverse-proxy.md#logs-and-the-calendar-feed-address))."
+
+msgid "Retention of the process log"
+msgstr "Conservation du journal des processus"
+
+msgid "HouseCairn does not rotate, expire or ship its process log, and `compose.yaml` sets no logging driver or limit. How long a line is kept, who reads it and how it is erased depend on the container runtime and on the log collector the operator uses. Set a size or time limit on the runtime, and treat the log as a place where the first-account code, client addresses and the paths of requests can be found."
+msgstr "HouseCairn ne fait ni rotation, ni expiration, ni expédition de son journal des processus, et `compose.yaml` ne fixe ni pilote de journalisation ni limite. La durée de conservation d'une ligne, qui la lit et comment elle s'efface dépendent du runtime du conteneur et du collecteur de journaux de l'exploitant. Fixez une limite de taille ou de durée sur le runtime, et traitez le journal comme un endroit où l'on peut trouver le code du premier compte, des adresses de clients et les chemins des requêtes."
+
+msgid "Audit log"
+msgstr "Journal d'audit"
+
+msgid "Each entry has a date, a scope, an action code, the person who acted, the person concerned, and a small `detail`. The `detail` may only hold the keys `role`, `previous_role`, `provider`, `count`, `by`, `fields`, `format`, `setting`, `old`, `new`, `title`, `kind` and `domain`: a role, a provider identifier, a number, the **names** of the fields that changed, the version of an archive, or the title a person gave to a room, a task or a project (cut at 120 characters). Writing any other key raises an error (`src/housecairn/audit/services.py`). An entry never carries a note, a cost, a file, a file name, a password, a code, a token or an email address; an entry that records a change lists the fields that changed, never their values."
+msgstr "Chaque entrée a une date, une portée, un code d'action, la personne qui a agi, la personne concernée et un petit `detail`. Le `detail` ne peut contenir que les clés `role`, `previous_role`, `provider`, `count`, `by`, `fields`, `format`, `setting`, `old`, `new`, `title`, `kind` et `domain` : un rôle, un identifiant de fournisseur, un nombre, les **noms** des champs modifiés, la version d'une archive, ou le titre qu'une personne a donné à une pièce, une tâche ou un projet (coupé à 120 caractères). Écrire une autre clé lève une erreur (`src/housecairn/audit/services.py`). Une entrée ne porte jamais de note, de coût, de fichier, de nom de fichier, de mot de passe, de code, de jeton ni d'adresse e-mail ; une entrée qui consigne une modification liste les champs modifiés, jamais leurs valeurs."
+
+msgid "One exception is intended: the entries of the **instance** scope that record a change of a setting or of a sign-in provider (`settings.changed`, `provider.changed`) keep the old and the new value, cut at 200 characters, because the administrator needs to see what was changed. A secret setting is recorded as changed, without value (`settings.secret_changed`, `provider.secret_changed`)."
+msgstr "Une exception est voulue : les entrées de portée **instance** qui consignent la modification d'un réglage ou d'un fournisseur de connexion (`settings.changed`, `provider.changed`) gardent l'ancienne et la nouvelle valeur, coupées à 200 caractères, car l'administrateur doit voir ce qui a été changé. Un réglage secret est consigné comme modifié, sans valeur (`settings.secret_changed`, `provider.secret_changed`)."
+
+msgid "Home"
+msgstr "Logement"
+
+msgid "Instance"
+msgstr "Instance"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Read by"
+msgstr "Lu par"
+
+msgid "The owners of the home, on the **Home audit log** tab (`/h/<home id>/audit/`) and through `GET /api/v1/homes/<id>/audit/` (signed in, not with an API token)."
+msgstr "Les propriétaires du logement, sur l'onglet **Journal d'audit du logement** (`/h/<home id>/audit/`) et par `GET /api/v1/homes/<id>/audit/` (connecté, pas avec un jeton d'API)."
+
+msgid "The administrators of the instance, on **Instance audit log** and through `GET /api/v1/instance/audit/`."
+msgstr "Les administrateurs de l'instance, sur **Journal d'audit de l'instance** et par `GET /api/v1/instance/audit/`."
+
+msgid "The person alone, on **Account activity** (`/me/activity/`). No other member of a home and no administrator can read it. It has no API route."
+msgstr "La personne seule, sur **Activité du compte** (`/me/activity/`). Aucun autre membre d'un logement et aucun administrateur ne peut le lire. Il n'a pas de route d'API."
+
+msgid "About"
+msgstr "Concerne"
+
+msgid "The content and the household of one home."
+msgstr "Le contenu et le foyer d'un logement."
+
+msgid "Accounts, invitations to the instance, sign-in providers, settings, tokens. Never the content of a home."
+msgstr "Les comptes, les invitations à l'instance, les fournisseurs de connexion, les réglages, les jetons. Jamais le contenu d'un logement."
+
+msgid "Sign-ins, second factors, passkeys and password of one account."
+msgstr "Les connexions, seconds facteurs, clés d'accès et mot de passe d'un compte."
+
+msgid "Retention"
+msgstr "Conservation"
+
+msgid "As long as the home: deleting the home deletes its entries at once. No expiry."
+msgstr "Autant que le logement : supprimer le logement supprime aussitôt ses entrées. Aucune expiration."
+
+msgid "As long as the instance. No expiry. An entry loses the reference to a deleted person and keeps the rest."
+msgstr "Autant que l'instance. Aucune expiration. Une entrée perd la référence à une personne supprimée et garde le reste."
+
+msgid "As long as the account: deleting the account deletes its entries. No expiry."
+msgstr "Autant que le compte : supprimer le compte supprime ses entrées. Aucune expiration."
+
+msgid "Failed sign-ins"
+msgstr "Échecs de connexion"
+
+msgid "Not recorded."
+msgstr "Non consignés."
+
+msgid "The refused sign-ins for an address without an account are one entry per hour with a count; the address is not kept."
+msgstr "Les connexions refusées pour une adresse sans compte forment une entrée par heure avec un décompte ; l'adresse n'est pas conservée."
+
+msgid "A wrong password and a wrong second-factor code are one entry per hour (and per type of factor) with a count, at the time of the first. Attempts refused by the rate limit are not counted."
+msgstr "Un mauvais mot de passe et un mauvais code de second facteur forment une entrée par heure (et par type de facteur) avec un décompte, à l'heure du premier. Les tentatives refusées par la limite de débit ne sont pas comptées."
+
+msgid "The log has **no purge**: no setting, command or task removes entries by age ([ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md), [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md)). Entries leave the database only with their home or their account, or with the database itself. A backup of the database holds the whole table, so deleted homes stay in it until the backup expires ([Data and backups](../administration/backup.md))."
+msgstr "Le journal n'a **aucune purge** : aucun réglage, aucune commande ni aucune tâche ne supprime des entrées selon leur âge ([ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md), [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md)). Les entrées ne quittent la base qu'avec leur logement ou leur compte, ou avec la base elle-même. Une sauvegarde de la base contient toute la table : les logements supprimés y restent jusqu'à l'expiration de la sauvegarde ([Données et sauvegardes](../administration/backup.md))."
+
+msgid "**Export.** The archive that an owner exports (and the CSV files) does not contain the entries of the audit log: it holds the data of the home, not its log. Making the export is itself an entry, `home.exported`, and a restore writes `home.restored` or `home.copied` into the home it creates; the entries of the source are not carried over."
+msgstr "**Export.** L'archive qu'un propriétaire exporte (et les fichiers CSV) ne contient pas les entrées du journal d'audit : elle contient les données du logement, pas son journal. Faire l'export est lui-même une entrée, `home.exported`, et une restauration écrit `home.restored` ou `home.copied` dans le logement qu'elle crée ; les entrées de la source ne sont pas reprises."
+
+msgid "Audit actions"
+msgstr "Actions d'audit"
+
+msgid "Every action code the application can write is listed here. A test (`tests/test_audit_log_inventory.py`) compares this table with the registry in `src/housecairn/audit/labels.py`: an action in the code and not here, or here and not in the code, fails the build."
+msgstr "Chaque code d'action que l'application peut écrire est listé ici. Un test (`tests/test_audit_log_inventory.py`) compare ce tableau au registre de `src/housecairn/audit/labels.py` : une action dans le code et pas ici, ou ici et pas dans le code, fait échouer la construction."
+
+msgid "The sentence shown for an entry is the one of `labels.py`. A sign-in with a second factor shows a longer sentence (`signin.password`, `signin.sso` and `signin.other` with a `kind`); that is one action, not another code."
+msgstr "La phrase affichée pour une entrée est celle de `labels.py`. Une connexion avec un second facteur affiche une phrase plus longue (`signin.password`, `signin.sso` et `signin.other` avec un `kind`) ; c'est une seule action, pas un autre code."
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Scope"
+msgstr "Portée"
+
+msgid "What it records"
+msgstr "Ce qu'elle consigne"
+
+msgid "`home.created`"
+msgstr "`home.created`"
+
+msgid "home"
+msgstr "logement"
+
+msgid "The home was created, and by whom."
+msgstr "Le logement a été créé, et par qui."
+
+msgid "`member.role_changed`"
+msgstr "`member.role_changed`"
+
+msgid "A member's role changed: the person, the previous role and the new one."
+msgstr "Le rôle d'un membre a changé : la personne, le rôle précédent et le nouveau."
+
+msgid "`member.removed`"
+msgstr "`member.removed`"
+
+msgid "A member was removed: the person."
+msgstr "Un membre a été retiré : la personne."
+
+msgid "`member.left`"
+msgstr "`member.left`"
+
+msgid "A member left the home: the person."
+msgstr "Un membre a quitté le logement : la personne."
+
+msgid "`ownership.transferred`"
+msgstr "`ownership.transferred`"
+
+msgid "Ownership was handed to another member: the new owner."
+msgstr "La propriété a été transmise à un autre membre : le nouveau propriétaire."
+
+msgid "`invitation.sent`"
+msgstr "`invitation.sent`"
+
+msgid "An invitation was sent: the role. The invited address is not kept."
+msgstr "Une invitation a été envoyée : le rôle. L'adresse invitée n'est pas conservée."
+
+msgid "`invitation.resent`"
+msgstr "`invitation.resent`"
+
+msgid "An invitation was sent again."
+msgstr "Une invitation a été renvoyée."
+
+msgid "`invitation.revoked`"
+msgstr "`invitation.revoked`"
+
+msgid "An invitation was revoked."
+msgstr "Une invitation a été révoquée."
+
+msgid "`invitation.accepted`"
+msgstr "`invitation.accepted`"
+
+msgid "An invitation was accepted: the role."
+msgstr "Une invitation a été acceptée : le rôle."
+
+msgid "`sso.required`"
+msgstr "`sso.required`"
+
+msgid "Sign-in through a provider was required: the provider identifier."
+msgstr "La connexion par un fournisseur a été exigée : l'identifiant du fournisseur."
+
+msgid "`sso.lifted`"
+msgstr "`sso.lifted`"
+
+msgid "The sign-in requirement was removed."
+msgstr "L'exigence de connexion a été retirée."
+
+msgid "`second_factor.required`"
+msgstr "`second_factor.required`"
+
+msgid "A second factor was required of the members."
+msgstr "Un second facteur a été exigé des membres."
+
+msgid "`second_factor.lifted`"
+msgstr "`second_factor.lifted`"
+
+msgid "The second-factor requirement was removed."
+msgstr "L'exigence de second facteur a été retirée."
+
+msgid "`home.exported`"
+msgstr "`home.exported`"
+
+msgid "The home was exported: the version of the archive, and whether the worker made it in the background."
+msgstr "Le logement a été exporté : la version de l'archive, et si le worker l'a faite en arrière-plan."
+
+msgid "`home.archived`"
+msgstr "`home.archived`"
+
+msgid "The home was archived."
+msgstr "Le logement a été archivé."
+
+msgid "`home.unarchived`"
+msgstr "`home.unarchived`"
+
+msgid "The home was brought back from the archive."
+msgstr "Le logement a été sorti de l'archive."
+
+msgid "`home.restored`"
+msgstr "`home.restored`"
+
+msgid "The home was restored from an archive: the version of the archive."
+msgstr "Le logement a été restauré depuis une archive : la version de l'archive."
+
+msgid "`home.copied`"
+msgstr "`home.copied`"
+
+msgid "The home was restored as a copy of an archive: the version of the archive."
+msgstr "Le logement a été restauré comme copie d'une archive : la version de l'archive."
+
+msgid "`home.imported`"
+msgstr "`home.imported`"
+
+msgid "Tables were imported from CSV files: the number of rows and the names of the tables."
+msgstr "Des tableaux ont été importés depuis des fichiers CSV : le nombre de lignes et les noms des tableaux."
+
+msgid "`room.created`"
+msgstr "`room.created`"
+
+msgid "A room was added: its title."
+msgstr "Une pièce a été ajoutée : son titre."
+
+msgid "`room.updated`"
+msgstr "`room.updated`"
+
+msgid "A room changed: its title and the names of the changed fields."
+msgstr "Une pièce a changé : son titre et les noms des champs modifiés."
+
+msgid "`room.deleted`"
+msgstr "`room.deleted`"
+
+msgid "A room was deleted: its title."
+msgstr "Une pièce a été supprimée : son titre."
+
+msgid "`item.created`"
+msgstr "`item.created`"
+
+msgid "An item was added: its title."
+msgstr "Un élément a été ajouté : son titre."
+
+msgid "`item.updated`"
+msgstr "`item.updated`"
+
+msgid "An item changed: its title and the names of the changed fields."
+msgstr "Un élément a changé : son titre et les noms des champs modifiés."
+
+msgid "`item.deleted`"
+msgstr "`item.deleted`"
+
+msgid "An item was deleted: its title."
+msgstr "Un élément a été supprimé : son titre."
+
+msgid "`contractor.created`"
+msgstr "`contractor.created`"
+
+msgid "A contractor was added: its title."
+msgstr "Un intervenant a été ajouté : son titre."
+
+msgid "`contractor.updated`"
+msgstr "`contractor.updated`"
+
+msgid "A contractor changed: its title and the names of the changed fields."
+msgstr "Un intervenant a changé : son titre et les noms des champs modifiés."
+
+msgid "`contractor.deleted`"
+msgstr "`contractor.deleted`"
+
+msgid "A contractor was deleted: its title."
+msgstr "Un intervenant a été supprimé : son titre."
+
+msgid "`task.created`"
+msgstr "`task.created`"
+
+msgid "A task was added: its title."
+msgstr "Une tâche a été ajoutée : son titre."
+
+msgid "`task.updated`"
+msgstr "`task.updated`"
+
+msgid "A task changed: its title and the names of the changed fields."
+msgstr "Une tâche a changé : son titre et les noms des champs modifiés."
+
+msgid "`task.deleted`"
+msgstr "`task.deleted`"
+
+msgid "A task was deleted: its title."
+msgstr "Une tâche a été supprimée : son titre."
+
+msgid "`occurrence.done`"
+msgstr "`occurrence.done`"
+
+msgid "A task was marked done from the mobile app: its title."
+msgstr "Une tâche a été marquée faite depuis l'application mobile : son titre."
+
+msgid "`occurrence.skipped`"
+msgstr "`occurrence.skipped`"
+
+msgid "A task was skipped from the mobile app: its title."
+msgstr "Une tâche a été ignorée depuis l'application mobile : son titre."
+
+msgid "`photo.added`"
+msgstr "`photo.added`"
+
+msgid "A photo was added to a room or an item: the title of the room or item and which of the two."
+msgstr "Une photo a été ajoutée à une pièce ou à un élément : le titre de la pièce ou de l'élément et lequel des deux."
+
+msgid "`photo.deleted`"
+msgstr "`photo.deleted`"
+
+msgid "A photo was deleted from a room or an item: the same."
+msgstr "Une photo a été supprimée d'une pièce ou d'un élément : la même chose."
+
+msgid "`attachment.added`"
+msgstr "`attachment.added`"
+
+msgid "A file was added to a task: the title of the task, not the name of the file."
+msgstr "Un fichier a été ajouté à une tâche : le titre de la tâche, pas le nom du fichier."
+
+msgid "`attachment.deleted`"
+msgstr "`attachment.deleted`"
+
+msgid "A file was deleted from a task: the title of the task."
+msgstr "Un fichier a été supprimé d'une tâche : le titre de la tâche."
+
+msgid "`calendar.feed_created`"
+msgstr "`calendar.feed_created`"
+
+msgid "home or instance"
+msgstr "logement ou instance"
+
+msgid "A calendar feed was created: whether it covers one home or all of them. Home scope for a feed of one home, instance scope for the combined feed. The address is not kept."
+msgstr "Un flux de calendrier a été créé : s'il couvre un logement ou tous. Portée logement pour le flux d'un logement, portée instance pour le flux combiné. L'adresse n'est pas conservée."
+
+msgid "`calendar.feed_regenerated`"
+msgstr "`calendar.feed_regenerated`"
+
+msgid "A calendar feed was given a new address: the same."
+msgstr "Un flux de calendrier a reçu une nouvelle adresse : la même chose."
+
+msgid "`calendar.feed_revoked`"
+msgstr "`calendar.feed_revoked`"
+
+msgid "A calendar feed was revoked: the same."
+msgstr "Un flux de calendrier a été révoqué : la même chose."
+
+msgid "`label.revoked`"
+msgstr "`label.revoked`"
+
+msgid "A QR label was revoked: the name of the label."
+msgstr "Une étiquette QR a été révoquée : le nom de l'étiquette."
+
+msgid "`label.regenerated`"
+msgstr "`label.regenerated`"
+
+msgid "A QR label was replaced by a new one: the name of the label."
+msgstr "Une étiquette QR a été remplacée par une nouvelle : le nom de l'étiquette."
+
+msgid "`report.created`"
+msgstr "`report.created`"
+
+msgid "A problem was reported: its title."
+msgstr "Un problème a été signalé : son titre."
+
+msgid "`report.converted`"
+msgstr "`report.converted`"
+
+msgid "A report was made into a task: its title."
+msgstr "Un signalement a été transformé en tâche : son titre."
+
+msgid "`report.closed`"
+msgstr "`report.closed`"
+
+msgid "A report was closed: its title and how it was resolved."
+msgstr "Un signalement a été clos : son titre et comment il a été résolu."
+
+msgid "`project.created`"
+msgstr "`project.created`"
+
+msgid "A project was added: its title."
+msgstr "Un projet a été ajouté : son titre."
+
+msgid "`project.updated`"
+msgstr "`project.updated`"
+
+msgid "A project changed: its title and the names of the changed fields."
+msgstr "Un projet a changé : son titre et les noms des champs modifiés."
+
+msgid "`project.deleted`"
+msgstr "`project.deleted`"
+
+msgid "A project was deleted: its title."
+msgstr "Un projet a été supprimé : son titre."
+
+msgid "`project.task_added`"
+msgstr "`project.task_added`"
+
+msgid "A task was put in a project: the title of the project."
+msgstr "Une tâche a été mise dans un projet : le titre du projet."
+
+msgid "`project.task_removed`"
+msgstr "`project.task_removed`"
+
+msgid "A task was taken out of a project: the title of the project."
+msgstr "Une tâche a été retirée d'un projet : le titre du projet."
+
+msgid "`budget_line.created`"
+msgstr "`budget_line.created`"
+
+msgid "A budget line was added to a project: the title of the project, not the amount."
+msgstr "Une ligne de budget a été ajoutée à un projet : le titre du projet, pas le montant."
+
+msgid "`budget_line.updated`"
+msgstr "`budget_line.updated`"
+
+msgid "A budget line changed: the title of the project and the names of the changed fields."
+msgstr "Une ligne de budget a changé : le titre du projet et les noms des champs modifiés."
+
+msgid "`budget_line.deleted`"
+msgstr "`budget_line.deleted`"
+
+msgid "A budget line was deleted: the title of the project."
+msgstr "Une ligne de budget a été supprimée : le titre du projet."
+
+msgid "`quote.created`"
+msgstr "`quote.created`"
+
+msgid "A quote was added to a project: the title of the project."
+msgstr "Un devis a été ajouté à un projet : le titre du projet."
+
+msgid "`quote.updated`"
+msgstr "`quote.updated`"
+
+msgid "A quote changed: the title of the project and the names of the changed fields."
+msgstr "Un devis a changé : le titre du projet et les noms des champs modifiés."
+
+msgid "`quote.accepted`"
+msgstr "`quote.accepted`"
+
+msgid "A quote was accepted: the title of the project."
+msgstr "Un devis a été accepté : le titre du projet."
+
+msgid "`quote.deleted`"
+msgstr "`quote.deleted`"
+
+msgid "A quote was deleted: the title of the project."
+msgstr "Un devis a été supprimé : le titre du projet."
+
+msgid "`project_file.added`"
+msgstr "`project_file.added`"
+
+msgid "A file was added to a project: the title of the project, not the name of the file."
+msgstr "Un fichier a été ajouté à un projet : le titre du projet, pas le nom du fichier."
+
+msgid "`project_file.deleted`"
+msgstr "`project_file.deleted`"
+
+msgid "A file was deleted from a project: the title of the project."
+msgstr "Un fichier a été supprimé d'un projet : le titre du projet."
+
+msgid "`project_link.added`"
+msgstr "`project_link.added`"
+
+msgid "A link was added to a project: the title of the project and the domain of the link, not the address."
+msgstr "Un lien a été ajouté à un projet : le titre du projet et le domaine du lien, pas l'adresse."
+
+msgid "`project_link.deleted`"
+msgstr "`project_link.deleted`"
+
+msgid "A link was deleted from a project: the same."
+msgstr "Un lien a été supprimé d'un projet : la même chose."
+
+msgid "`article.created`"
+msgstr "`article.created`"
+
+msgid "A stock article was added: its title."
+msgstr "Un article de stock a été ajouté : son titre."
+
+msgid "`article.updated`"
+msgstr "`article.updated`"
+
+msgid "A stock article changed: its title and the names of the changed fields."
+msgstr "Un article de stock a changé : son titre et les noms des champs modifiés."
+
+msgid "`article.deleted`"
+msgstr "`article.deleted`"
+
+msgid "A stock article was deleted: its title."
+msgstr "Un article de stock a été supprimé : son titre."
+
+msgid "`supplier.created`"
+msgstr "`supplier.created`"
+
+msgid "A supplier was added: its title."
+msgstr "Un fournisseur a été ajouté : son titre."
+
+msgid "`supplier.updated`"
+msgstr "`supplier.updated`"
+
+msgid "A supplier changed: its title and the names of the changed fields."
+msgstr "Un fournisseur a changé : son titre et les noms des champs modifiés."
+
+msgid "`supplier.deleted`"
+msgstr "`supplier.deleted`"
+
+msgid "A supplier was deleted: its title."
+msgstr "Un fournisseur a été supprimé : son titre."
+
+msgid "`envelope.set`"
+msgstr "`envelope.set`"
+
+msgid "The annual envelope of a year was set: the year, not the amount."
+msgstr "L'enveloppe annuelle d'une année a été fixée : l'année, pas le montant."
+
+msgid "`instance_invitation.sent`"
+msgstr "`instance_invitation.sent`"
+
+msgid "instance"
+msgstr "instance"
+
+msgid "An invitation to the instance was sent, and by whom. The address is not kept."
+msgstr "Une invitation à l'instance a été envoyée, et par qui. L'adresse n'est pas conservée."
+
+msgid "`instance_invitation.resent`"
+msgstr "`instance_invitation.resent`"
+
+msgid "An invitation to the instance was sent again."
+msgstr "Une invitation à l'instance a été renvoyée."
+
+msgid "`instance_invitation.revoked`"
+msgstr "`instance_invitation.revoked`"
+
+msgid "An invitation to the instance was revoked."
+msgstr "Une invitation à l'instance a été révoquée."
+
+msgid "`instance_invitation.accepted`"
+msgstr "`instance_invitation.accepted`"
+
+msgid "An invitation to the instance was accepted, and by whom."
+msgstr "Une invitation à l'instance a été acceptée, et par qui."
+
+msgid "`apitoken.created`"
+msgstr "`apitoken.created`"
+
+msgid "An API token was created: the name the person gave it, never the token."
+msgstr "Un jeton d'API a été créé : le nom que la personne lui a donné, jamais le jeton."
+
+msgid "`apitoken.revoked`"
+msgstr "`apitoken.revoked`"
+
+msgid "An API token was revoked: its name, and the owner when someone else revoked it."
+msgstr "Un jeton d'API a été révoqué : son nom, et son propriétaire quand quelqu'un d'autre l'a révoqué."
+
+msgid "`appconnection.created`"
+msgstr "`appconnection.created`"
+
+msgid "A phone was connected to an account: the name of the connection."
+msgstr "Un téléphone a été connecté à un compte : le nom de la connexion."
+
+msgid "`appconnection.changed`"
+msgstr "`appconnection.changed`"
+
+msgid "A connected phone changed: its name."
+msgstr "Un téléphone connecté a changé : son nom."
+
+msgid "`appconnection.revoked`"
+msgstr "`appconnection.revoked`"
+
+msgid "A connected phone was revoked: its name."
+msgstr "Un téléphone connecté a été révoqué : son nom."
+
+msgid "`account.created`"
+msgstr "`account.created`"
+
+msgid "An account was created from an invitation to the instance: how (`by`)."
+msgstr "Un compte a été créé depuis une invitation à l'instance : comment (`by`)."
+
+msgid "`account.email_verified`"
+msgstr "`account.email_verified`"
+
+msgid "An address was marked verified from the server (`manage.py verify_email`): the account."
+msgstr "Une adresse a été marquée vérifiée depuis le serveur (`manage.py verify_email`) : le compte."
+
+msgid "`account.email_primary`"
+msgstr "`account.email_primary`"
+
+msgid "An address was made the primary one from the server: the account."
+msgstr "Une adresse est devenue l'adresse principale depuis le serveur : le compte."
+
+msgid "`account.deleted`"
+msgstr "`account.deleted`"
+
+msgid "An account was deleted by its holder (`by`)."
+msgstr "Un compte a été supprimé par son titulaire (`by`)."
+
+msgid "`instance.first_admin_created`"
+msgstr "`instance.first_admin_created`"
+
+msgid "The first administrator was created on the setup screen."
+msgstr "Le premier administrateur a été créé sur l'écran d'installation."
+
+msgid "`home.deleted`"
+msgstr "`home.deleted`"
+
+msgid "A home was deleted, without its name or identifier, and by whom."
+msgstr "Un logement a été supprimé, sans son nom ni son identifiant, et par qui."
+
+msgid "`homes.unlocked`"
+msgstr "`homes.unlocked`"
+
+msgid "The administrator removed the sign-in requirement from homes whose provider is gone: how many."
+msgstr "L'administrateur a retiré l'exigence de connexion de logements dont le fournisseur a disparu : combien."
+
+msgid "`settings.changed`"
+msgstr "`settings.changed`"
+
+msgid "A setting changed: its key, the old value and the new one, cut at 200 characters."
+msgstr "Un réglage a changé : sa clé, l'ancienne valeur et la nouvelle, coupées à 200 caractères."
+
+msgid "`settings.secret_changed`"
+msgstr "`settings.secret_changed`"
+
+msgid "A secret setting changed: its key, never the value."
+msgstr "Un réglage secret a changé : sa clé, jamais la valeur."
+
+msgid "`settings.reset`"
+msgstr "`settings.reset`"
+
+msgid "A setting went back to its default: its key."
+msgstr "Un réglage est revenu à sa valeur par défaut : sa clé."
+
+msgid "`provider.created`"
+msgstr "`provider.created`"
+
+msgid "A sign-in provider was added: its identifier."
+msgstr "Un fournisseur de connexion a été ajouté : son identifiant."
+
+msgid "`provider.changed`"
+msgstr "`provider.changed`"
+
+msgid "A field of a provider changed: its identifier, the field, the old and the new value."
+msgstr "Un champ d'un fournisseur a changé : son identifiant, le champ, l'ancienne et la nouvelle valeur."
+
+msgid "`provider.secret_changed`"
+msgstr "`provider.secret_changed`"
+
+msgid "The client secret of a provider changed: its identifier, never the secret."
+msgstr "Le secret client d'un fournisseur a changé : son identifiant, jamais le secret."
+
+msgid "`provider.secret_cleared`"
+msgstr "`provider.secret_cleared`"
+
+msgid "The client secret of a provider was cleared because its issuer changed: its identifier."
+msgstr "Le secret client d'un fournisseur a été effacé parce que son émetteur a changé : son identifiant."
+
+msgid "`provider.deleted`"
+msgstr "`provider.deleted`"
+
+msgid "A provider was deleted: its identifier."
+msgstr "Un fournisseur a été supprimé : son identifiant."
+
+msgid "`admin.user_changed`"
+msgstr "`admin.user_changed`"
+
+msgid "An account was changed in the administration site: the names of the changed fields, never their values."
+msgstr "Un compte a été modifié dans le site d'administration : les noms des champs modifiés, jamais leurs valeurs."
+
+msgid "`admin.user_deleted`"
+msgstr "`admin.user_deleted`"
+
+msgid "An account was deleted in the administration site (`by`)."
+msgstr "Un compte a été supprimé dans le site d'administration (`by`)."
+
+msgid "`signin.failed_unknown`"
+msgstr "`signin.failed_unknown`"
+
+msgid "Sign-ins refused in an hour for addresses without an account: a count, no address."
+msgstr "Connexions refusées en une heure pour des adresses sans compte : un décompte, aucune adresse."
+
+msgid "`signin.password`"
+msgstr "`signin.password`"
+
+msgid "account"
+msgstr "compte"
+
+msgid "A sign-in with the password."
+msgstr "Une connexion avec le mot de passe."
+
+msgid "`signin.passkey`"
+msgstr "`signin.passkey`"
+
+msgid "A sign-in with a passkey."
+msgstr "Une connexion avec une clé d'accès."
+
+msgid "`signin.sso`"
+msgstr "`signin.sso`"
+
+msgid "A sign-in through a provider: its identifier."
+msgstr "Une connexion par un fournisseur : son identifiant."
+
+msgid "`signin.other`"
+msgstr "`signin.other`"
+
+msgid "A sign-in by another way, or by a new account signed in at once."
+msgstr "Une connexion par un autre moyen, ou d'un nouveau compte connecté aussitôt."
+
+msgid "`signin.failed`"
+msgstr "`signin.failed`"
+
+msgid "Sign-ins refused for a wrong password, counted by the hour."
+msgstr "Connexions refusées pour un mauvais mot de passe, comptées par heure."
+
+msgid "`signin.code_failed`"
+msgstr "`signin.code_failed`"
+
+msgid "Sign-ins refused for a wrong second-factor code, counted by the hour, per type of factor."
+msgstr "Connexions refusées pour un mauvais code de second facteur, comptées par heure, par type de facteur."
+
+msgid "`signout`"
+msgstr "`signout`"
+
+msgid "A sign-out."
+msgstr "Une déconnexion."
+
+msgid "`mfa.totp_added`"
+msgstr "`mfa.totp_added`"
+
+msgid "An authenticator app was added."
+msgstr "Une application d'authentification a été ajoutée."
+
+msgid "`mfa.totp_removed`"
+msgstr "`mfa.totp_removed`"
+
+msgid "An authenticator app was removed."
+msgstr "Une application d'authentification a été retirée."
+
+msgid "`mfa.recovery_codes_created`"
+msgstr "`mfa.recovery_codes_created`"
+
+msgid "Recovery codes were created."
+msgstr "Des codes de récupération ont été créés."
+
+msgid "`mfa.recovery_codes_regenerated`"
+msgstr "`mfa.recovery_codes_regenerated`"
+
+msgid "Recovery codes were replaced by new ones."
+msgstr "Des codes de récupération ont été remplacés par de nouveaux."
+
+msgid "`mfa.recovery_codes_removed`"
+msgstr "`mfa.recovery_codes_removed`"
+
+msgid "Recovery codes were removed."
+msgstr "Des codes de récupération ont été retirés."
+
+msgid "`passkey.added`"
+msgstr "`passkey.added`"
+
+msgid "A passkey was added."
+msgstr "Une clé d'accès a été ajoutée."
+
+msgid "`passkey.removed`"
+msgstr "`passkey.removed`"
+
+msgid "A passkey was removed."
+msgstr "Une clé d'accès a été retirée."
+
+msgid "`password.changed`"
+msgstr "`password.changed`"
+
+msgid "The password was changed."
+msgstr "Le mot de passe a été changé."
+
+msgid "`password.set`"
+msgstr "`password.set`"
+
+msgid "A password was set on an account that had none."
+msgstr "Un mot de passe a été défini sur un compte qui n'en avait pas."
+
+msgid "`password.reset`"
+msgstr "`password.reset`"
+
+msgid "The password was reset from the email link."
+msgstr "Le mot de passe a été réinitialisé depuis le lien reçu par e-mail."
+
