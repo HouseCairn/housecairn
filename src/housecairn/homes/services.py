@@ -18,6 +18,7 @@ from django.db import IntegrityError, models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from housecairn.accounts import creation
 from housecairn.accounts.models import User
 from housecairn.audit import models as audit_models
 from housecairn.audit import services as audit
@@ -828,6 +829,7 @@ def create_account_for_invitation(raw: str, *, password: str) -> User:
         raise PermissionDenied(_("This link was not sent by email: it cannot create an account."))
     if User.objects.filter(email__iexact=invitation.email).exists():
         raise ValidationError(_("An account already uses this address: sign in to accept."))
-    user = User.objects.create_user(email=invitation.email, password=password)
+    with creation.creating(creation.HOME_INVITATION):
+        user = User.objects.create_user(email=invitation.email, password=password)
     accept_invitation(user, raw)
     return user
