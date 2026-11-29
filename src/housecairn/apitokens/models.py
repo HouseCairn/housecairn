@@ -1,5 +1,7 @@
 """API tokens: scoped, bound to homes, expiring, revocable, stored hashed (docs/adr/0007)."""
 
+from datetime import datetime, timedelta
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -94,6 +96,20 @@ class AppConnection(BaseModel):
     @property
     def is_active(self) -> bool:
         return self.revoked_at is None and self.deleted_at is None
+
+    @property
+    def expires_at(self) -> datetime:
+        """When the phone must sign in again, however often it renewed (docs/adr/0100).
+
+        The connection is made by the consent of the sign-in, the code is exchanged within a
+        minute: its creation is the sign-in, kept by every rotation of the refresh token.
+        """
+        days = int(settings.HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS)
+        return self.created_at + timedelta(days=days)
+
+    @property
+    def is_expired(self) -> bool:
+        return timezone.now() >= self.expires_at
 
 
 class ConnectionGrant(models.Model):

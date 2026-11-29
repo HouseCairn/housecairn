@@ -76,8 +76,15 @@ class ConnectionAuthentication(OAuth2Authentication):  # type: ignore[misc]
             .first()
         )
         # No token resolves to no connection: an access token made outside a consent is
-        # unknown here.
-        if link is None or not link.connection.is_active or user is None or not user.is_active:
+        # unknown here. A connection past its absolute limit (docs/adr/0100) opens nothing more:
+        # the 401 makes the phone refresh, and the refresh is refused.
+        if (
+            link is None
+            or not link.connection.is_active
+            or link.connection.is_expired
+            or user is None
+            or not user.is_active
+        ):
             raise exceptions.AuthenticationFailed(_("Invalid, expired or revoked token."))
         if not connections.mobile_app_enabled():
             raise CodedPermissionDenied(

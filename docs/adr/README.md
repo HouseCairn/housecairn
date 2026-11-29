@@ -96,3 +96,4 @@ later record supersedes it.
 | [0097](0097-account-scope-of-the-audit-log.md) | Account scope of the audit log: sign-ins and second factors | 2026-11-28 |
 | [0098](0098-second-factor-required-per-home.md) | A second factor required per home, and one use per authenticator code | 2026-11-29 |
 | [0099](0099-host-prefix-of-the-cookies.md) | The cookies take the `__Host-` prefix when served at the root over HTTPS | 2026-11-29 |
+| [0100](0100-absolute-lifetime-of-the-sign-in-of-a-phone.md) | A phone signs in again 90 days after its sign-in, however often it renewed | 2026-11-29 |

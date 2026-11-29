@@ -130,6 +130,9 @@ LABELS: dict[str, Promise] = {
     "password.changed": _("Password changed"),
     "password.set": _("Password set"),
     "password.reset": _("Password reset from the email link"),
+    "appconnection.expired": _(
+        "Connected phone signed out %(count)s days after its sign-in: %(title)s"
+    ),
 }
 
 # Entries that count what happened in an hour (docs/adr/0097): a sentence per number.

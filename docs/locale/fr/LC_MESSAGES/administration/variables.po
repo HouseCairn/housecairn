@@ -420,11 +420,17 @@ msgstr "`30`"
 msgid "Days after the sign-in after which a session ends, whatever its activity. Same reading as `HOUSECAIRN_SESSION_IDLE_DAYS`."
 msgstr "Nombre de jours après la connexion au bout duquel une session prend fin, quelle que soit son activité. Même lecture que `HOUSECAIRN_SESSION_IDLE_DAYS`."
 
-msgid "`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`"
-msgstr "`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`"
+msgid "`HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`"
+msgstr "`HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`"
 
 msgid "`90`"
 msgstr "`90`"
+
+msgid "Days after its sign-in after which a phone of the mobile app must sign in again, however often it renewed its access. Same reading as `HOUSECAIRN_SESSION_IDLE_DAYS`. See [Mobile app](settings.md#mobile-app)."
+msgstr "Nombre de jours après sa connexion au bout duquel un téléphone de l'application mobile doit se reconnecter, aussi souvent qu'il ait renouvelé son accès. Même lecture que `HOUSECAIRN_SESSION_IDLE_DAYS`. Voir [Application mobile](settings.md#mobile-app)."
+
+msgid "`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`"
+msgstr "`HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS`"
 
 msgid "Lifetime offered first for a new API token, in days, when this value is 30, 90 or 365; any other value offers 90. The refresh token of the mobile app takes the value as it is, without a check: 0 or less is not a usable lifetime. An empty or non-numeric value stops the start-up."
 msgstr "Durée proposée en premier pour un nouveau jeton d'API, en jours, quand cette valeur est 30, 90 ou 365 ; toute autre valeur propose 90. Le jeton de rafraîchissement de l'application mobile prend la valeur telle quelle, sans contrôle : 0 ou moins n'est pas une durée utilisable. Vide ou non numérique arrête le démarrage."

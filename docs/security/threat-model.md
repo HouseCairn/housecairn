@@ -77,7 +77,7 @@ algorithms in [Cryptography](cryptography.md), the kinds of data in
 | Threat | STRIDE | Countermeasure | Where |
 | --- | --- | --- | --- |
 | Interception of the authorization code | S | PKCE required with S256, a code valid 60 seconds and once, redirect URI matched exactly on the app scheme. | `src/housecairn/settings.py` (`OAUTH2_PROVIDER`), [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md) |
-| A stolen refresh token | S | Refresh tokens rotate at each use; reuse of an old one revokes the family; tokens stored as digests. | `src/housecairn/apitokens/oauth.py`, `src/housecairn/settings.py` |
+| A stolen refresh token | S | Refresh tokens rotate at each use; reuse of an old one revokes the family; tokens stored as digests; the sign-in ends 90 days after the consent, whatever the rotations (ADR 0100). | `src/housecairn/apitokens/oauth.py`, `src/housecairn/settings.py` |
 | A connection used outside the sync API | E | A connection opens the sync API of its homes only. | `src/housecairn/apitokens/permissions.py` (`CredentialFitsView`) |
 | A lost phone | S, I | The person sees and ends the connected apps of their account. | `src/housecairn/apitokens/connections.py`, `tests/test_connected_apps.py` |
 
