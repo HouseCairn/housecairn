@@ -2,6 +2,7 @@
 (docs/adr/0095)."""
 
 import datetime
+import re
 import time
 from collections.abc import Callable, Iterator
 from types import SimpleNamespace
@@ -13,6 +14,7 @@ from allauth.mfa.totp.internal import auth as totp_auth
 from allauth.usersessions.models import UserSession
 from django.conf import settings
 from django.contrib.sessions.models import Session
+from django.core import mail
 from django.core.cache import cache
 from django.test import Client, override_settings
 from django.urls import reverse
@@ -254,7 +256,47 @@ class TestList:
         assert reverse("usersessions_list") in client.get(reverse("more-security")).text
 
 
+class TestSignIn:
+    def test_signing_in_issues_a_new_session_key(self, alice: User) -> None:
+        client = Client(HTTP_USER_AGENT=FIREFOX_ANDROID)
+        anonymous = client.session
+        anonymous["seen"] = True
+        anonymous.save()
+        before = session_key(client)
+        response = client.post(
+            reverse("account_login"), {"login": alice.email, "password": PASSWORD}
+        )
+        assert response.status_code == 302, response.content
+        after = session_key(client)
+        assert after != before
+        assert not Session.objects.filter(session_key=before).exists()
+        assert signed_in(client)
+
+
 class TestSecurityChanges:
+    def test_resetting_the_password_ends_the_other_sessions(self, alice: User) -> None:
+        other = sign_in(alice)
+        new = "another-long-passphrase-42"
+        email = {
+            "EMAIL_HOST": "smtp.example.com",
+            "EMAIL_BACKEND": "django.core.mail.backends.locmem.EmailBackend",
+        }
+        with override_settings(**email):
+            client = Client(HTTP_USER_AGENT=SAFARI_IPHONE)
+            client.post(reverse("account_reset_password"), {"email": alice.email})
+            [message] = mail.outbox
+            [url] = re.findall(r"https?://\S+/accounts/password/reset/key/\S+", str(message.body))
+            response = client.get(url)
+            assert response.status_code == 302, response.content
+            response = client.post(response["Location"], {"password1": new, "password2": new})
+            assert response.status_code == 302, response.content
+        alice.refresh_from_db()
+        assert alice.check_password(new)
+        assert not signed_in(other)
+        # The reset does not sign in, so a second factor would still be asked.
+        assert not signed_in(client)
+        assert not UserSession.objects.filter(user=alice).exists()
+
     def test_changing_the_password_ends_the_other_sessions(self, alice: User) -> None:
         phone = sign_in(alice)
         other = sign_in(alice, user_agent=SAFARI_IPHONE)

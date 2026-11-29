@@ -1,0 +1,593 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Threat model"
+msgstr "Modèle de menace"
+
+msgid "This page lists what HouseCairn protects, from whom, at which boundaries, and the countermeasure that exists in the code for each threat, with where it lives. A threat without a countermeasure is written as an accepted risk, at the end. The threats are grouped by boundary and tagged with the STRIDE category they belong to: **S**poofing, **T**ampering, **R**epudiation, **I**nformation disclosure, **D**enial of service, **E**levation of privilege."
+msgstr "Cette page recense ce que HouseCairn protège, contre qui, à quelles frontières, et la parade qui existe dans le code pour chaque menace, avec son emplacement. Une menace sans parade est écrite comme un risque accepté, à la fin. Les menaces sont regroupées par frontière et marquées de leur catégorie STRIDE : usurpation (**S**poofing), altération (**T**ampering), répudiation (**R**epudiation), divulgation d'informations (**I**nformation disclosure), déni de service (**D**enial of service), élévation de privilèges (**E**levation of privilege)."
+
+msgid "It describes the application as it is in this version. The state of each requirement of the OWASP ASVS is in the [ASVS checklist](asvs.md), the keys and algorithms in [Cryptography](cryptography.md), the kinds of data in [Data](data.md)."
+msgstr "Elle décrit l'application telle qu'elle est dans cette version. L'état de chaque exigence de l'OWASP ASVS est dans la [liste de contrôle ASVS](asvs.md), les clés et les algorithmes dans [Cryptographie](cryptography.md), les types de données dans [Données](data.md)."
+
+msgid "Assets"
+msgstr "Actifs"
+
+msgid "Asset"
+msgstr "Actif"
+
+msgid "What it is"
+msgstr "Ce que c'est"
+
+msgid "Accounts"
+msgstr "Comptes"
+
+msgid "Email address, display name, password digest, second factors (TOTP, recovery codes, passkeys), links to sign-in providers, sessions."
+msgstr "Adresse e-mail, nom affiché, empreinte du mot de passe, seconds facteurs (TOTP, codes de récupération, clés d'accès), liens vers les fournisseurs de connexion, sessions."
+
+msgid "Data of a home"
+msgstr "Données d'un logement"
+
+msgid "Rooms, items, tasks and their history, stock, projects, quotes, budget, reports, photos and attached files."
+msgstr "Pièces, éléments, tâches et leur historique, stock, projets, devis, budget, signalements, photos et fichiers joints."
+
+msgid "Secrets of the instance"
+msgstr "Secrets de l'instance"
+
+msgid "`SECRET_KEY`, the SMTP password, the client secrets of sign-in providers, the addresses of notification channels, the Web Push private key."
+msgstr "`SECRET_KEY`, le mot de passe SMTP, les secrets client des fournisseurs de connexion, les adresses des canaux de notification, la clé privée Web Push."
+
+msgid "Credentials of people"
+msgstr "Identifiants des personnes"
+
+msgid "API tokens, OAuth access and refresh tokens of the mobile app, calendar feed addresses, invitation links, QR label codes."
+msgstr "Jetons d'API, jetons d'accès et de rafraîchissement OAuth de l'application mobile, adresses des flux de calendrier, liens d'invitation, codes des étiquettes QR."
+
+msgid "Archives"
+msgstr "Archives"
+
+msgid "Exports of a home and backups of the instance."
+msgstr "Exports d'un logement et sauvegardes de l'instance."
+
+msgid "Actors"
+msgstr "Acteurs"
+
+msgid "Actor"
+msgstr "Acteur"
+
+msgid "Can"
+msgstr "Peut"
+
+msgid "Trust"
+msgstr "Confiance"
+
+msgid "Visitor"
+msgstr "Visiteur"
+
+msgid "Reach the sign-in, sign-up (if open), invitation and public pages."
+msgstr "Atteindre les pages de connexion, d'inscription (si elle est ouverte), d'invitation et les pages publiques."
+
+msgid "None."
+msgstr "Aucune."
+
+msgid "Read-only member"
+msgstr "Membre en lecture seule"
+
+msgid "Read the data of the homes they belong to."
+msgstr "Lire les données des logements dont il est membre."
+
+msgid "Their homes, read only."
+msgstr "Ses logements, en lecture seule."
+
+msgid "Member"
+msgstr "Membre"
+
+msgid "Read and change the data of their homes."
+msgstr "Lire et modifier les données de ses logements."
+
+msgid "Their homes."
+msgstr "Ses logements."
+
+msgid "Owner"
+msgstr "Propriétaire"
+
+msgid "Manage members, invitations, export, restore, delete a home."
+msgstr "Gérer les membres et les invitations, exporter, restaurer, supprimer un logement."
+
+msgid "Member of another home"
+msgstr "Membre d'un autre logement"
+
+msgid "Everything above, in another home of the same instance."
+msgstr "Tout ce qui précède, dans un autre logement de la même instance."
+
+msgid "None on this home."
+msgstr "Aucune sur ce logement."
+
+msgid "Instance administrator"
+msgstr "Administrateur de l'instance"
+
+msgid "Instance settings, sign-in providers, accounts (switch off, delete); no content of the homes in the interface ([ADR 0022](../adr/0022-instance-administrator-without-content.md))."
+msgstr "Réglages de l'instance, fournisseurs de connexion, comptes (désactiver, supprimer) ; aucun contenu des logements dans l'interface ([ADR 0022](../adr/0022-instance-administrator-without-content.md))."
+
+msgid "The instance, not the homes."
+msgstr "L'instance, pas les logements."
+
+msgid "Third-party tool that pushes"
+msgstr "Outil tiers qui pousse"
+
+msgid "Post events with an `events` token, read or write with a scoped token (Home Assistant integration)."
+msgstr "Envoyer des événements avec un jeton `events`, lire ou écrire avec un jeton limité à des portées (intégration Home Assistant)."
+
+msgid "The scopes and homes of its token."
+msgstr "Les portées et les logements de son jeton."
+
+msgid "Network neighbour"
+msgstr "Voisin réseau"
+
+msgid "Watch or change traffic on the local network, reach the container port."
+msgstr "Observer ou modifier le trafic du réseau local, atteindre le port du conteneur."
+
+msgid "Supply-chain attacker"
+msgstr "Attaquant de la chaîne logicielle"
+
+msgid "Tamper with a dependency, an action of CI or the published image."
+msgstr "Altérer une dépendance, une action de la CI ou l'image publiée."
+
+msgid "Trust boundaries"
+msgstr "Frontières de confiance"
+
+msgid "The browser and the web application."
+msgstr "Le navigateur et l'application web."
+
+msgid "The API and its tokens."
+msgstr "L'API et ses jetons."
+
+msgid "The mobile app and OAuth."
+msgstr "L'application mobile et OAuth."
+
+msgid "Incoming events (the push of other tools)."
+msgstr "Les événements entrants (ce que poussent les autres outils)."
+
+msgid "Outgoing calls of the server."
+msgstr "Les appels sortants du serveur."
+
+msgid "Home Assistant."
+msgstr "Home Assistant."
+
+msgid "The container image and CI."
+msgstr "L'image de conteneur et la CI."
+
+msgid "1. Browser"
+msgstr "1. Navigateur"
+
+msgid "Threat"
+msgstr "Menace"
+
+msgid "STRIDE"
+msgstr "STRIDE"
+
+msgid "Countermeasure"
+msgstr "Parade"
+
+msgid "Where"
+msgstr "Emplacement"
+
+msgid "Password guessing, credential stuffing"
+msgstr "Devinette de mot de passe, bourrage d'identifiants"
+
+msgid "S"
+msgstr "S"
+
+msgid "Rate limits of sign-in, sign-up and password reset; minimum length 12 and common password list; second factors and passkeys."
+msgstr "Limites de débit de la connexion, de l'inscription et de la réinitialisation du mot de passe ; longueur minimale de 12 et liste des mots de passe courants ; seconds facteurs et clés d'accès."
+
+msgid "`src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`, `MFA_*`), `src/housecairn/instance/ratelimits.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
+msgstr "`src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`, `MFA_*`), `src/housecairn/instance/ratelimits.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)"
+
+msgid "Bots on open sign-up"
+msgstr "Robots sur l'inscription ouverte"
+
+msgid "S, D"
+msgstr "S, D"
+
+msgid "Proof of work on the sign-up page, allowed and blocked domains, mandatory email verification."
+msgstr "Preuve de travail sur la page d'inscription, domaines autorisés et bloqués, vérification obligatoire de l'adresse e-mail."
+
+msgid "`src/housecairn/accounts/services.py`, [ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md)"
+msgstr "`src/housecairn/accounts/services.py`, [ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md)"
+
+msgid "Stolen session cookie"
+msgstr "Cookie de session volé"
+
+msgid "S, I"
+msgstr "S, I"
+
+msgid "`Secure`, `HttpOnly`, `SameSite=Lax` cookies, HSTS, idle and absolute session limits, list and end of sessions."
+msgstr "Cookies `Secure`, `HttpOnly`, `SameSite=Lax`, HSTS, limites d'inactivité et absolue des sessions, liste et fermeture des sessions."
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md)"
+
+msgid "Cross-site request forgery"
+msgstr "Falsification de requête intersite"
+
+msgid "T"
+msgstr "T"
+
+msgid "Django's CSRF middleware on every form and on the API used with a session."
+msgstr "Le middleware CSRF de Django sur chaque formulaire et sur l'API utilisée avec une session."
+
+msgid "`src/housecairn/settings.py` (`MIDDLEWARE`)"
+msgstr "`src/housecairn/settings.py` (`MIDDLEWARE`)"
+
+msgid "Script injection"
+msgstr "Injection de script"
+
+msgid "T, E"
+msgstr "T, E"
+
+msgid "Templates escape by default; a Content Security Policy without inline script or style and without other origins."
+msgstr "Les gabarits échappent par défaut ; une Content Security Policy sans script ni style en ligne et sans autre origine."
+
+msgid "[ADR 0011](../adr/0011-no-external-resources-and-csp.md), `src/housecairn/settings.py` (`CONTENT_SECURITY_POLICY`)"
+msgstr "[ADR 0011](../adr/0011-no-external-resources-and-csp.md), `src/housecairn/settings.py` (`CONTENT_SECURITY_POLICY`)"
+
+msgid "Clickjacking"
+msgstr "Détournement de clic"
+
+msgid "`X-Frame-Options: DENY` and `frame-ancestors 'none'`, same origin only if the administrator allows it."
+msgstr "`X-Frame-Options: DENY` et `frame-ancestors 'none'`, même origine seulement si l'administrateur l'autorise."
+
+msgid "`src/housecairn/settings.py` (`X_FRAME_OPTIONS`), [ADR 0055](../adr/0055-serving-under-a-path-prefix.md)"
+msgstr "`src/housecairn/settings.py` (`X_FRAME_OPTIONS`), [ADR 0055](../adr/0055-serving-under-a-path-prefix.md)"
+
+msgid "Reading another home"
+msgstr "Lecture d'un autre logement"
+
+msgid "I, E"
+msgstr "I, E"
+
+msgid "Every query goes through the homes of the person; another home answers 404, never 403."
+msgstr "Chaque requête passe par les logements de la personne ; un autre logement répond 404, jamais 403."
+
+msgid "`src/housecairn/homes/scoping.py`, [ADR 0006](../adr/0006-home-scoping.md)"
+msgstr "`src/housecairn/homes/scoping.py`, [ADR 0006](../adr/0006-home-scoping.md)"
+
+msgid "A read-only member writes"
+msgstr "Un membre en lecture seule écrit"
+
+msgid "E"
+msgstr "E"
+
+msgid "Write views and services check the role."
+msgstr "Les vues et les services d'écriture vérifient le rôle."
+
+msgid "`src/housecairn/homes/services.py` (`can_write`), [ADR 0020](../adr/0020-household-roles-and-invitations.md)"
+msgstr "`src/housecairn/homes/services.py` (`can_write`), [ADR 0020](../adr/0020-household-roles-and-invitations.md)"
+
+msgid "A malicious file"
+msgstr "Un fichier malveillant"
+
+msgid "Size limit, type read from the content, name from an identifier, metadata removed from photos, archives checked before they are unpacked."
+msgstr "Taille limitée, type lu dans le contenu, nom tiré d'un identifiant, métadonnées retirées des photos, archives vérifiées avant décompression."
+
+msgid "`src/housecairn/core/middleware.py`, `src/housecairn/tasks/files.py`, `src/housecairn/rooms/files.py`, [ADR 0030](../adr/0030-photo-storage-and-processing.md)"
+msgstr "`src/housecairn/core/middleware.py`, `src/housecairn/tasks/files.py`, `src/housecairn/rooms/files.py`, [ADR 0030](../adr/0030-photo-storage-and-processing.md)"
+
+msgid "Forged forwarding headers"
+msgstr "En-têtes de transfert falsifiés"
+
+msgid "`X-Forwarded-*` are read only from the addresses in `HOUSECAIRN_FORWARDED_ALLOW_IPS`, removed otherwise; `Host` is checked against `ALLOWED_HOSTS`."
+msgstr "Les `X-Forwarded-*` ne sont lus que depuis les adresses de `HOUSECAIRN_FORWARDED_ALLOW_IPS`, retirés sinon ; `Host` est vérifié par `ALLOWED_HOSTS`."
+
+msgid "`src/housecairn/core/proxy.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+msgstr "`src/housecairn/core/proxy.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md)"
+
+msgid "Denying a change"
+msgstr "Nier une modification"
+
+msgid "R"
+msgstr "R"
+
+msgid "Audit log of each home and of the instance."
+msgstr "Journal d'audit de chaque logement et de l'instance."
+
+msgid "`src/housecairn/audit/`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md), [ADR 0045](../adr/0045-generic-lists-with-other-tabs-and-audit-of-content.md)"
+msgstr "`src/housecairn/audit/`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md), [ADR 0045](../adr/0045-generic-lists-with-other-tabs-and-audit-of-content.md)"
+
+msgid "2. API and tokens"
+msgstr "2. API et jetons"
+
+msgid "A stolen token"
+msgstr "Un jeton volé"
+
+msgid "Tokens are stored as SHA-256 digests, expire, are bound to scopes and homes, and can be revoked."
+msgstr "Les jetons sont stockés sous forme d'empreintes SHA-256, expirent, sont liés à des portées et à des logements, et se révoquent."
+
+msgid "`src/housecairn/apitokens/services.py`, `src/housecairn/apitokens/models.py`, [ADR 0007](../adr/0007-authentication-and-api-tokens.md)"
+msgstr "`src/housecairn/apitokens/services.py`, `src/housecairn/apitokens/models.py`, [ADR 0007](../adr/0007-authentication-and-api-tokens.md)"
+
+msgid "A token used beyond its scope"
+msgstr "Un jeton utilisé hors de sa portée"
+
+msgid "Every view declares the scope it needs; a missing scope answers 403."
+msgstr "Chaque vue déclare la portée qu'il lui faut ; une portée manquante répond 403."
+
+msgid "`src/housecairn/apitokens/permissions.py`"
+msgstr "`src/housecairn/apitokens/permissions.py`"
+
+msgid "A token used where a home requires a provider"
+msgstr "Un jeton utilisé là où un logement exige un fournisseur"
+
+msgid "A token of a home that requires a sign-in provider follows that rule."
+msgstr "Un jeton d'un logement qui exige un fournisseur de connexion suit cette règle."
+
+msgid "[ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md)"
+msgstr "[ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md)"
+
+msgid "Mass assignment"
+msgstr "Affectation de masse"
+
+msgid "Serializers list their fields; identifiers and owners are set by the server."
+msgstr "Les sérialiseurs énumèrent leurs champs ; les identifiants et les propriétaires sont posés par le serveur."
+
+msgid "`src/housecairn/*/api.py`, [ADR 0003](../adr/0003-web-api-parity.md)"
+msgstr "`src/housecairn/*/api.py`, [ADR 0003](../adr/0003-web-api-parity.md)"
+
+msgid "Flooding"
+msgstr "Inondation"
+
+msgid "D"
+msgstr "D"
+
+msgid "Pagination of at most 200 objects a page, request size limits."
+msgstr "Pagination d'au plus 200 objets par page, taille des requêtes limitée."
+
+msgid "`src/housecairn/core/pagination.py`, `src/housecairn/core/middleware.py`"
+msgstr "`src/housecairn/core/pagination.py`, `src/housecairn/core/middleware.py`"
+
+msgid "3. Mobile app and OAuth"
+msgstr "3. Application mobile et OAuth"
+
+msgid "Interception of the authorization code"
+msgstr "Interception du code d'autorisation"
+
+msgid "PKCE required with S256, a code valid 60 seconds and once, redirect URI matched exactly on the app scheme."
+msgstr "PKCE exigé avec S256, un code valable 60 secondes et une seule fois, URI de redirection comparée exactement, sur le schéma de l'application."
+
+msgid "`src/housecairn/settings.py` (`OAUTH2_PROVIDER`), [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+msgstr "`src/housecairn/settings.py` (`OAUTH2_PROVIDER`), [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md)"
+
+msgid "A stolen refresh token"
+msgstr "Un jeton de rafraîchissement volé"
+
+msgid "Refresh tokens rotate at each use; reuse of an old one revokes the family; tokens stored as digests."
+msgstr "Les jetons de rafraîchissement changent à chaque usage ; la réutilisation d'un ancien révoque toute la famille ; jetons stockés sous forme d'empreintes."
+
+msgid "`src/housecairn/apitokens/oauth.py`, `src/housecairn/settings.py`"
+msgstr "`src/housecairn/apitokens/oauth.py`, `src/housecairn/settings.py`"
+
+msgid "A connection used outside the sync API"
+msgstr "Une connexion utilisée hors de l'API de synchronisation"
+
+msgid "A connection opens the sync API of its homes only."
+msgstr "Une connexion n'ouvre que l'API de synchronisation de ses logements."
+
+msgid "`src/housecairn/apitokens/permissions.py` (`CredentialFitsView`)"
+msgstr "`src/housecairn/apitokens/permissions.py` (`CredentialFitsView`)"
+
+msgid "A lost phone"
+msgstr "Un téléphone perdu"
+
+msgid "The person sees and ends the connected apps of their account."
+msgstr "La personne voit et ferme les applications connectées de son compte."
+
+msgid "`src/housecairn/apitokens/connections.py`, `tests/test_connected_apps.py`"
+msgstr "`src/housecairn/apitokens/connections.py`, `tests/test_connected_apps.py`"
+
+msgid "4. Incoming events"
+msgstr "4. Événements entrants"
+
+msgid "Forged events"
+msgstr "Événements falsifiés"
+
+msgid "An event comes with an `events` token of the home, which can post events and read nothing."
+msgstr "Un événement arrive avec un jeton `events` du logement, qui peut envoyer des événements et ne lit rien."
+
+msgid "`src/housecairn/events/api.py`, `src/housecairn/apitokens/permissions.py`"
+msgstr "`src/housecairn/events/api.py`, `src/housecairn/apitokens/permissions.py`"
+
+msgid "Oversized or flooding payloads"
+msgstr "Charges trop grosses ou en rafale"
+
+msgid "A payload is at most 16 KB."
+msgstr "Une charge fait au plus 16 Ko."
+
+msgid "`src/housecairn/settings.py` (`HOUSECAIRN_EVENT_PAYLOAD_MAX_BYTES`), `src/housecairn/events/`"
+msgstr "`src/housecairn/settings.py` (`HOUSECAIRN_EVENT_PAYLOAD_MAX_BYTES`), `src/housecairn/events/`"
+
+msgid "A token leaked through an export"
+msgstr "Un jeton divulgué par un export"
+
+msgid "I"
+msgstr "I"
+
+msgid "The export keeps the events without the token they came with."
+msgstr "L'export garde les événements sans le jeton avec lequel ils sont arrivés."
+
+msgid "`src/housecairn/events/services.py`"
+msgstr "`src/housecairn/events/services.py`"
+
+msgid "5. Outgoing calls"
+msgstr "5. Appels sortants"
+
+msgid "The server calls out only for what an administrator or a person configured: notifications, Web Push, sign-in providers, link previews and the barcode lookup."
+msgstr "Le serveur n'appelle l'extérieur que pour ce qu'un administrateur ou une personne a configuré : notifications, Web Push, fournisseurs de connexion, aperçus de liens et recherche de codes-barres."
+
+msgid "Server-side request forgery to the local network or a cloud metadata service"
+msgstr "Falsification de requête côté serveur vers le réseau local ou un service de métadonnées de cloud"
+
+msgid "Loopback, link-local, reserved and metadata addresses refused; private networks refused for notifications unless allowed, always for link previews; the name is resolved once and the connection goes to the checked address."
+msgstr "Adresses de bouclage, lien-local, réservées et de métadonnées refusées ; réseaux privés refusés pour les notifications sauf autorisation, toujours pour les aperçus de liens ; le nom est résolu une fois et la connexion va à l'adresse vérifiée."
+
+msgid "`src/housecairn/core/netguard.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md), [ADR 0050](../adr/0050-projects-quotes-and-budget-lines.md)"
+msgstr "`src/housecairn/core/netguard.py`, [ADR 0059](../adr/0059-notifications-refuse-private-networks.md), [ADR 0050](../adr/0050-projects-quotes-and-budget-lines.md)"
+
+msgid "Redirects to forbidden hosts or ports"
+msgstr "Redirections vers des hôtes ou des ports interdits"
+
+msgid "Each hop is checked again, ports 80 and 443 only, a maximum number of redirects."
+msgstr "Chaque saut est vérifié à nouveau, ports 80 et 443 seulement, un nombre maximal de redirections."
+
+msgid "`src/housecairn/core/netguard.py`"
+msgstr "`src/housecairn/core/netguard.py`"
+
+msgid "A slow or huge answer"
+msgstr "Une réponse lente ou énorme"
+
+msgid "A deadline for the whole call, a body read up to a maximum, no decompression; slow calls run in the worker."
+msgstr "Un délai pour tout l'appel, un corps lu jusqu'à un maximum, aucune décompression ; les appels lents tournent dans le worker."
+
+msgid "`src/housecairn/core/netguard.py`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md)"
+msgstr "`src/housecairn/core/netguard.py`, [ADR 0070](../adr/0070-slow-network-calls-in-the-background.md)"
+
+msgid "A notification address leaked"
+msgstr "Une adresse de notification divulguée"
+
+msgid "Channel addresses are encrypted at rest and never shown or logged."
+msgstr "Les adresses des canaux sont chiffrées au repos et jamais affichées ni journalisées."
+
+msgid "`src/housecairn/notifications/outbound.py`, `src/housecairn/instance/crypto.py`"
+msgstr "`src/housecairn/notifications/outbound.py`, `src/housecairn/instance/crypto.py`"
+
+msgid "Data sent to a third party unasked"
+msgstr "Des données envoyées à un tiers sans demande"
+
+msgid "No telemetry; every outgoing feature is off until configured."
+msgstr "Aucune télémétrie ; chaque fonction sortante est désactivée tant qu'elle n'est pas configurée."
+
+msgid "[ADR 0011](../adr/0011-no-external-resources-and-csp.md), [ADR 0083](../adr/0083-barcode-lookup.md)"
+msgstr "[ADR 0011](../adr/0011-no-external-resources-and-csp.md), [ADR 0083](../adr/0083-barcode-lookup.md)"
+
+msgid "6. Home Assistant"
+msgstr "6. Home Assistant"
+
+msgid "HouseCairn holding a Home Assistant token, which carries every right of its user"
+msgstr "HouseCairn détenant un jeton Home Assistant, qui porte tous les droits de son utilisateur"
+
+msgid "HouseCairn holds no Home Assistant token: Home Assistant calls HouseCairn with a HouseCairn token of the scopes it needs."
+msgstr "HouseCairn ne détient aucun jeton Home Assistant : Home Assistant appelle HouseCairn avec un jeton HouseCairn des portées dont il a besoin."
+
+msgid "[Integrations](../integrations/index.md)"
+msgstr "[Intégrations](../integrations/index.md)"
+
+msgid "A forged prefix header from Ingress"
+msgstr "Un en-tête de préfixe falsifié depuis Ingress"
+
+msgid "S, T"
+msgstr "S, T"
+
+msgid "The prefix header is off unless named, and read only from the trusted proxies."
+msgstr "L'en-tête de préfixe est désactivé tant qu'il n'est pas nommé, et lu seulement depuis les proxys de confiance."
+
+msgid "`src/housecairn/core/prefix.py`, `src/housecairn/core/proxy.py`, [ADR 0055](../adr/0055-serving-under-a-path-prefix.md)"
+msgstr "`src/housecairn/core/prefix.py`, `src/housecairn/core/proxy.py`, [ADR 0055](../adr/0055-serving-under-a-path-prefix.md)"
+
+msgid "Framing by another origin"
+msgstr "Affichage dans un cadre par une autre origine"
+
+msgid "Framing is allowed for the same origin only, and only when the administrator turns it on."
+msgstr "L'affichage dans un cadre n'est permis qu'à la même origine, et seulement quand l'administrateur l'active."
+
+msgid "`src/housecairn/settings.py` (`HOUSECAIRN_ALLOW_SAME_ORIGIN_FRAMING`)"
+msgstr "`src/housecairn/settings.py` (`HOUSECAIRN_ALLOW_SAME_ORIGIN_FRAMING`)"
+
+msgid "7. Image and CI"
+msgstr "7. Image et CI"
+
+msgid "A tampered dependency"
+msgstr "Une dépendance altérée"
+
+msgid "Locked dependencies with hashes (`uv.lock`), dependency review on pull requests, updates proposed after a 7-day cooldown."
+msgstr "Dépendances verrouillées avec leurs empreintes (`uv.lock`), revue des dépendances sur les pull requests, mises à jour proposées après un délai de 7 jours."
+
+msgid "[ADR 0014](../adr/0014-continuous-integration-and-supply-chain.md), `.github/workflows/dependency-review.yml`, `.github/dependabot.yml`"
+msgstr "[ADR 0014](../adr/0014-continuous-integration-and-supply-chain.md), `.github/workflows/dependency-review.yml`, `.github/dependabot.yml`"
+
+msgid "A tampered workflow"
+msgstr "Un workflow altéré"
+
+msgid "Actions pinned by full commit SHA, read-only `GITHUB_TOKEN` by default, workflows checked by zizmor."
+msgstr "Actions épinglées par SHA complet de commit, `GITHUB_TOKEN` en lecture seule par défaut, workflows vérifiés par zizmor."
+
+msgid "`.github/workflows/zizmor.yml`, [ADR 0014](../adr/0014-continuous-integration-and-supply-chain.md)"
+msgstr "`.github/workflows/zizmor.yml`, [ADR 0014](../adr/0014-continuous-integration-and-supply-chain.md)"
+
+msgid "A tampered image"
+msgstr "Une image altérée"
+
+msgid "Base images pinned by digest; the published image carries signed provenance and an SBOM, which you can check."
+msgstr "Images de base épinglées par empreinte ; l'image publiée porte une provenance signée et un SBOM, que vous pouvez vérifier."
+
+msgid "`Dockerfile`, `.github/workflows/image.yml`, [ADR 0015](../adr/0015-container-image-and-publication.md), [Verify the image](verify-image.md)"
+msgstr "`Dockerfile`, `.github/workflows/image.yml`, [ADR 0015](../adr/0015-container-image-and-publication.md), [Vérifier l'image](verify-image.md)"
+
+msgid "A known vulnerability in the image"
+msgstr "Une vulnérabilité connue dans l'image"
+
+msgid "The image is scanned; fixable high and critical flaws fail the build."
+msgstr "L'image est analysée ; les failles hautes et critiques corrigeables font échouer la construction."
+
+msgid "`.github/workflows/image-scan.yml`, `.github/workflows/image.yml`"
+msgstr "`.github/workflows/image-scan.yml`, `.github/workflows/image.yml`"
+
+msgid "A compromised container"
+msgstr "Un conteneur compromis"
+
+msgid "Unprivileged user, read-only file system, no Linux capability."
+msgstr "Utilisateur non privilégié, système de fichiers en lecture seule, aucune capacité Linux."
+
+msgid "`Dockerfile`, `compose.yaml`"
+msgstr "`Dockerfile`, `compose.yaml`"
+
+msgid "Accepted risks"
+msgstr "Risques acceptés"
+
+msgid "These risks are known and accepted in this version. Each says why."
+msgstr "Ces risques sont connus et acceptés dans cette version. Chacun dit pourquoi."
+
+msgid "**The operator of the server reads everything.** Whoever has the database, the volume or the `SECRET_KEY` reads every home. The instance administrator has no content in the interface ([ADR 0022](../adr/0022-instance-administrator-without-content.md)), but HouseCairn is self-hosted: the person who runs the server is trusted."
+msgstr "**L'exploitant du serveur lit tout.** Qui détient la base de données, le volume ou la `SECRET_KEY` lit chaque logement. L'administrateur de l'instance n'a aucun contenu dans l'interface ([ADR 0022](../adr/0022-instance-administrator-without-content.md)), mais HouseCairn est auto-hébergé : la personne qui fait tourner le serveur est de confiance."
+
+msgid "**Some secrets are in addresses.** A calendar feed address and an invitation link carry their secret, because a calendar application or an email can carry nothing else ([ADR 0052](../adr/0052-calendar-and-secret-ics-feeds.md), [ADR 0020](../adr/0020-household-roles-and-invitations.md)). They are long and random, stored as SHA-256 digests, revocable, and kept out of the logs (`src/housecairn/core/log_redaction.py`)."
+msgstr "**Certains secrets sont dans des adresses.** L'adresse d'un flux de calendrier et un lien d'invitation portent leur secret, car une application de calendrier ou un e-mail ne peut rien porter d'autre ([ADR 0052](../adr/0052-calendar-and-secret-ics-feeds.md), [ADR 0020](../adr/0020-household-roles-and-invitations.md)). Ils sont longs et aléatoires, stockés sous forme d'empreintes SHA-256, révocables, et tenus hors des journaux (`src/housecairn/core/log_redaction.py`)."
+
+msgid "**TLS is the reverse proxy's.** HouseCairn speaks plain HTTP to its reverse proxy, which terminates TLS ([Reverse proxy](../administration/reverse-proxy.md)). The link between them must stay on the same host or a trusted network."
+msgstr "**TLS est l'affaire du reverse proxy.** HouseCairn parle en HTTP simple à son reverse proxy, qui termine TLS ([Reverse proxy](../administration/reverse-proxy.md)). Le lien entre eux doit rester sur le même hôte ou sur un réseau de confiance."
+
+msgid "**Rate limits can be per process.** With the default in-memory cache, each web process counts alone, so a limit is up to that many times looser ([ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)); a shared cache makes it exact. The same holds for the used TOTP codes: django-allauth records them in the cache, so with that default another web process can accept a code again within its 30 second period."
+msgstr "**Les limites de débit peuvent être par processus.** Avec le cache en mémoire par défaut, chaque processus web compte seul, si bien qu'une limite est jusqu'à autant de fois plus lâche ([ADR 0025](../adr/0025-rate-limit-counters-and-workers.md)) ; un cache partagé la rend exacte. Il en va de même des codes TOTP utilisés : django-allauth les enregistre dans le cache, si bien qu'avec ce réglage par défaut un autre processus web peut accepter à nouveau un code pendant sa période de 30 secondes."
+
+msgid "**Uploaded files are not scanned for malware.** They are stored under an identifier, outside any public address, and served only to the members of their home."
+msgstr "**Les fichiers envoyés ne sont pas analysés contre les logiciels malveillants.** Ils sont stockés sous un identifiant, hors de toute adresse publique, et servis seulement aux membres de leur logement."
+
+msgid "**A generated secret key lives in the data volume.** Without `SECRET_KEY` in the environment, the key is written to `/data/secret_key` (mode 600). Backups leave it out ([ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)), but whoever copies the volume has it: set `SECRET_KEY` in the environment."
+msgstr "**Une clé secrète générée vit dans le volume de données.** Sans `SECRET_KEY` dans l'environnement, la clé est écrite dans `/data/secret_key` (mode 600). Les sauvegardes la laissent de côté ([ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)), mais qui copie le volume l'a : définissez `SECRET_KEY` dans l'environnement."
+
