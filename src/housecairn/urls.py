@@ -116,6 +116,10 @@ urlpatterns = [
     path("accounts/sessions/", account_views.SessionsView.as_view()),
     # Removing a passkey keeps the last second factor a home requires (docs/adr/0098).
     path("accounts/2fa/webauthn/keys/<int:pk>/remove/", account_mfa.remove_webauthn),
+    # Recovery codes sealed with a key the instance lost lead to new ones (docs/adr/0100).
+    path("accounts/2fa/recovery-codes/", account_mfa.view_recovery_codes),
+    path("accounts/2fa/recovery-codes/generate/", account_mfa.generate_recovery_codes),
+    path("accounts/2fa/recovery-codes/download/", account_mfa.download_recovery_codes),
     path("accounts/", include("allauth.urls")),
     path("admin/", admin.site.urls),
     path("api/v1/", include("housecairn.api_urls")),

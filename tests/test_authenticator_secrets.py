@@ -15,6 +15,7 @@ from collections.abc import Iterator
 from typing import Any
 
 import pytest
+from allauth.account.internal.userkit import user_id_to_str
 from allauth.mfa.models import Authenticator
 from allauth.mfa.recovery_codes.internal.auth import RecoveryCodes
 from allauth.mfa.totp.internal.auth import (
@@ -158,6 +159,43 @@ class TestTotp:
         _, secret = totp
         with override_settings(SECRET_KEY=NEW_KEY, SECRET_KEY_FALLBACKS=[]):
             assert sign_in(alice, code_at(secret, time.time())) is None
+
+
+class TestUnreadableRecoveryCodes:
+    """Codes sealed with a key the instance lost: the screens lead to new ones, no error."""
+
+    @pytest.fixture
+    def browser(self, alice: User, totp: tuple[Authenticator, str]) -> Client:
+        with override_settings(SECRET_KEY=OLD_KEY, SECRET_KEY_FALLBACKS=[]):
+            RecoveryCodes.activate(alice)
+        browser = Client()
+        browser.force_login(alice)
+        session = browser.session  # confirmed just now, as allauth's reauthentication records it
+        session["account_authentication_methods"] = [
+            {"method": "password", "at": time.time(), "reauthenticated": True}
+        ]
+        session["account_authentication_methods_user"] = user_id_to_str(alice)
+        session.save()
+        return browser
+
+    def test_the_page_of_the_second_factors_opens(self, browser: Client) -> None:
+        response = browser.get(reverse("mfa_index"))
+        assert response.status_code == 200
+        assert reverse("mfa_generate_recovery_codes") in response.content.decode()
+
+    @pytest.mark.parametrize("name", ["mfa_view_recovery_codes", "mfa_download_recovery_codes"])
+    def test_the_codes_lead_to_new_ones(self, browser: Client, name: str) -> None:
+        response = browser.get(reverse(name), follow=True)
+        assert response.redirect_chain == [(reverse("mfa_generate_recovery_codes"), 302)]
+        assert "no longer has" in response.content.decode()
+
+    def test_new_codes_replace_them(self, browser: Client, alice: User) -> None:
+        assert browser.get(reverse("mfa_generate_recovery_codes")).status_code == 200
+        response = browser.post(reverse("mfa_generate_recovery_codes"))
+        assert response.status_code == 302
+        codes = Authenticator.objects.get(user=alice, type="recovery_codes").wrap()
+        assert len(codes.get_unused_codes()) == 10
+        assert browser.get(reverse("mfa_view_recovery_codes")).status_code == 200
 
 
 class TestRotation:

@@ -124,7 +124,9 @@ everyone signs in again.
 The authenticator apps and the recovery codes are not saved again by anyone: they take the
 new key only when a person sets their app again or makes new recovery codes. Once the old
 key is removed, those set before stop working: their codes are refused, while passkeys and
-security keys keep working. A person with no other way to finish signing in is locked out
+security keys keep working. A person who still signs in, with a passkey for instance, finds
+no recovery code on **Account security** and generates new ones there. A person with no
+other way to finish signing in is locked out
 until the operator of the machine removes their app and codes:
 
 ```sh

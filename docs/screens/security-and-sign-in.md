@@ -7,6 +7,9 @@ the **Me** group of [More](more.md):
   authenticator app opens one sign-in only: typed again, even within its 30 seconds, it is
   refused. While one of your homes requires a second factor
   ([Household](household.md#second-factor)), your last app or passkey cannot be removed.
+  The secret of the app and the recovery codes are kept encrypted. If the instance lost
+  the key they were made with, the page counts no recovery code and offers to generate new
+  ones; the page of the codes leads there too, with the reason.
 - **Password**: change it, or set one if you sign in another way.
 - **Sessions**: the browsers where you are signed in; sign out one of them, or all the
   others ([Sessions](sessions.md)).

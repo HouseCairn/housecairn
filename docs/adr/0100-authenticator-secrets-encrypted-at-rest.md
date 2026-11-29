@@ -50,7 +50,12 @@ encryption of the instance secrets and a key of its own. The decision is the mai
   against a known value (an empty or a guessed secret makes codes anyone can compute).
 - **A secret that no key opens refuses the code, without an error.** The forms that check a
   code (`_UsedOnce`, ADR 0098) treat it as a wrong code: counted against the limit of
-  failed tries, and the sign-in goes on with the other factors of the account.
+  failed tries, and the sign-in goes on with the other factors of the account. The screens
+  of the recovery codes do not fail either: the adapter raises `UnreadableFactorError`,
+  which a template renders empty (`silent_variable_failure`), so **Account security**
+  counts no code and offers new ones; the pages that show, download or generate the codes
+  are ours at the addresses of django-allauth (`accounts.mfa`, as for the removal of a key in
+  ADR 0098), and lead to the generation of new codes with the reason.
 - **The values stored before are sealed by a data migration**, `accounts.0008`. It seals each
   value in the clear and leaves a value that already has the prefix: run twice, it changes
   nothing. Backward, it opens each sealed value again; one that no key opens stops the
