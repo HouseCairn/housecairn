@@ -442,6 +442,14 @@ MFA_SUPPORTED_TYPES = ["totp", "recovery_codes", "webauthn"]
 MFA_PASSKEY_LOGIN_ENABLED = True
 MFA_TOTP_ISSUER = "HouseCairn"
 MFA_WEBAUTHN_ALLOW_INSECURE_ORIGIN = DEBUG
+# One use per authenticator code, kept in the database, and the last second factor kept while
+# a home requires one (docs/adr/0098).
+MFA_ADAPTER = "housecairn.accounts.mfa.MFAAdapter"
+MFA_FORMS = {
+    "authenticate": "housecairn.accounts.mfa.AuthenticateForm",
+    "reauthenticate": "housecairn.accounts.mfa.ReauthenticateForm",
+    "activate_totp": "housecairn.accounts.mfa.ActivateForm",
+}
 
 # Generic OpenID Connect provider, enabled only when its variables are set. No
 # provider is named in the code: any compliant identity provider works.

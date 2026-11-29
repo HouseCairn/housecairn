@@ -72,6 +72,8 @@ class HomeListView(WebHomeScopedMixin, ListView[Home]):
                 "home": home,
                 "locked": not services.is_open(home, providers),
                 "provider": sso.provider_named(home.required_provider, self.request),
+                # Locked by its second factor only (docs/adr/0098): the provider, if any, is met.
+                "second_factor": not home.required_provider or home.required_provider in providers,
             }
             for home in context["homes"]
         ]
@@ -234,6 +236,8 @@ class HouseholdView(WebHomeScopedMixin, DetailView[Home]):
             required_provider=sso.provider_named(home.required_provider, self.request)
             if home.required_provider
             else None,
+            second_factor_form=kwargs.get("second_factor_form")
+            or forms.SecondFactorForm(initial={"required": home.requires_second_factor}),
             email_configured=email_is_configured(),
             invitation_days=get_setting("invitation_lifetime_days"),
             shared_link=self.request.session.pop("housecairn_shared_invitation", None),
@@ -865,6 +869,28 @@ class RequiredProviderView(HomeActionView):
             signed_in_with=sso.signed_in_providers(self.request),
         )
         messages.success(self.request, _("Sign-in requirement saved."))
+        return None
+
+
+class RequiredSecondFactorView(HomeActionView):
+    """An owner requires, or stops requiring, a second factor of the members (ADR 0098)."""
+
+    def act(self, home: Home) -> HttpResponse | None:
+        form = forms.SecondFactorForm(self.request.POST)
+        if not form.is_valid():  # pragma: no cover - a checkbox is always valid
+            raise FormRefused(second_factor_form=form)
+        try:
+            services.set_second_factor_requirement(
+                self.request.user,
+                home,
+                form.cleaned_data["required"],
+                signed_in_with=sso.signed_in_providers(self.request),
+            )
+        except ValidationError as exc:
+            # The owner has no second factor yet: said on the form, next to its box.
+            form.add_error("required", exc)
+            raise FormRefused(second_factor_form=form) from exc
+        messages.success(self.request, _("Second factor requirement saved."))
         return None
 
 

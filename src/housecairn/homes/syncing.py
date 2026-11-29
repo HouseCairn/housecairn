@@ -11,7 +11,8 @@ def register() -> None:
             # A rule of the instance (docs/adr/0021), not data of the home: a phone neither reads
             # nor writes it. The mark of the example home (docs/adr/0084) is the same: a column
             # of the server that the protocol ignores, and a pushed one is refused as forbidden.
-            skip=frozenset({"required_provider", "is_example"}),
+            # The second factor a home requires (docs/adr/0098) is a rule of the same kind.
+            skip=frozenset({"required_provider", "requires_second_factor", "is_example"}),
             # An archive made on the web reads as the clock of its write (ADR 0077, need 9).
             write_clock=frozenset({"archived_at"}),
         ),

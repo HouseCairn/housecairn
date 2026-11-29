@@ -84,6 +84,9 @@ msgstr "Un flux cesse de fonctionner quand la personne quitte le logement (le fl
 msgid "A home that requires a sign-in provider has no feed, since the address cannot prove which provider opened a session."
 msgstr "Un logement qui exige un fournisseur de connexion n'a pas de flux, car l'adresse ne peut pas prouver quel fournisseur a ouvert une session."
 
+msgid "A home that requires a second factor has no feed either: the address proves no second factor."
+msgstr "Un logement qui exige un second facteur n'a pas de flux non plus : l'adresse ne prouve aucun second facteur."
+
 msgid "The address is in the URL, so it can end up in logs. HouseCairn masks it itself: its access log and its warnings write `/calendar/feed/***.ics`. **Your reverse proxy writes it too**, and HouseCairn cannot change that: turn off or mask the access log of that path there (nginx example in [Reverse proxy](../administration/reverse-proxy.md)). Treat any log that held an address as a leak and regenerate the address."
 msgstr "L'adresse figure dans l'URL, elle peut donc finir dans des journaux. HouseCairn la masque lui-même : son journal d'accès et ses avertissements écrivent `/calendar/feed/***.ics`. **Votre proxy inverse l'écrit aussi**, et HouseCairn ne peut pas le changer : coupez ou masquez le journal d'accès de ce chemin chez lui (exemple nginx dans [Reverse proxy](../administration/reverse-proxy.md)). Considérez tout journal qui a contenu une adresse comme une fuite et renouvelez l'adresse."
 

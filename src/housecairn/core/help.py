@@ -23,6 +23,7 @@ HELP_PAGES: dict[str, str] = {
     "homes:invitation-resend": "screens/household/",
     "homes:invitation-revoke": "screens/household/",
     "homes:required-provider": "screens/household/",
+    "homes:required-second-factor": "screens/household/",
     "homes:leave": "screens/member/",
     "homes:unlock": "screens/household/",
     "homes:audit": "screens/audit/",

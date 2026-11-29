@@ -2,11 +2,14 @@
 (docs/adr/0095)."""
 
 import datetime
+import time
 from collections.abc import Callable, Iterator
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 from allauth.mfa.models import Authenticator
+from allauth.mfa.totp.internal import auth as totp_auth
 from allauth.usersessions.models import UserSession
 from django.conf import settings
 from django.contrib.sessions.models import Session
@@ -266,7 +269,10 @@ class TestSecurityChanges:
         assert UserSession.objects.filter(user=alice).count() == 1
 
     def test_adding_and_removing_an_authenticator_app_end_the_other_sessions(
-        self, alice: User, django_capture_on_commit_callbacks: Callable[..., Any]
+        self,
+        alice: User,
+        django_capture_on_commit_callbacks: Callable[..., Any],
+        monkeypatch: pytest.MonkeyPatch,
     ) -> None:
         phone = sign_in(alice)
         other = sign_in(alice, user_agent=SAFARI_IPHONE)
@@ -283,7 +289,10 @@ class TestSecurityChanges:
         assert signed_in(phone)
         assert not signed_in(other)
 
-        # A sign-in from elsewhere, with the second factor, then the removal of the app.
+        # A sign-in from elsewhere, with the second factor, then the removal of the app. The
+        # code that turned the app on is used up (docs/adr/0098): the next 30 seconds give one.
+        later = time.time() + 30
+        monkeypatch.setattr(totp_auth, "time", SimpleNamespace(time=lambda: later))
         laptop = Client(HTTP_USER_AGENT=SAFARI_IPHONE)
         laptop.post(reverse("account_login"), {"login": alice.email, "password": PASSWORD})
         laptop.post(reverse("mfa_authenticate"), {"code": current_code(secret)})

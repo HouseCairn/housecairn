@@ -122,7 +122,7 @@ value refused, the name of each field with its messages, `{"title": ["..."]}`.
 | --- | --- |
 | `400` | A value is missing or refused; the body names the field. |
 | `401` | No token, or a token that is wrong, expired or revoked. |
-| `403` | The token lacks the scope, your role does not allow it (a read-only member that writes), or the route is for a person signed in. A home that requires a sign-in provider answers `403` with `"code": "sso_required"` and the provider, until the session signs in through it. |
+| `403` | The token lacks the scope, your role does not allow it (a read-only member that writes), or the route is for a person signed in. A home that requires a sign-in provider answers `403` with `"code": "sso_required"` and the provider, until the session signs in through it. A home that requires a second factor answers `403` with `"code": "second_factor_required"` while the account has none; `requires_second_factor` says which homes do. |
 | `404` | Nothing at this address for you: an object of another home, or a home the token is not bound to, is a `404` and never a `403`, so that its existence does not show. |
 | `405` | A method the route does not offer (`PUT`, say). |
 | `429` | Too many attempts of a limited action, such as sending invitations; try again later. |

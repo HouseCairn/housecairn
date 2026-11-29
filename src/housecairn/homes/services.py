@@ -22,7 +22,7 @@ from housecairn.accounts.models import User
 from housecairn.audit import models as audit_models
 from housecairn.audit import services as audit
 from housecairn.demo import mode
-from housecairn.homes import files
+from housecairn.homes import files, sso
 from housecairn.homes.models import WRITE_ROLES, Hemisphere, Home, Invitation, Membership, Role
 from housecairn.instance.config import get_setting
 from housecairn.sync import rows as sync_rows
@@ -73,6 +73,26 @@ class SsoRequiredError(Exception):
         self.provider_id = home.required_provider
 
 
+class SecondFactorRequiredError(SsoRequiredError):
+    """The home requires a second factor and the account has none (docs/adr/0098).
+
+    A kind of `SsoRequiredError`, so that whatever refuses a home locked behind a provider
+    refuses this one too; the pages and the API answers tell the two apart.
+    """
+
+    def __init__(self, home: Home) -> None:
+        super().__init__(home)
+        self.provider_id = ""
+
+
+def second_factor_message(home: Home) -> str:
+    """Why a home requiring a second factor did not open, and what to do (docs/adr/0098)."""
+    return _(
+        "%(home)s opens only for accounts with a second factor. Add an authenticator app "
+        "or a passkey, then open the home again."
+    ) % {"home": home.name}
+
+
 def homes_for(
     user: AnyUser,
     *,
@@ -104,8 +124,15 @@ def real_homes(homes: models.QuerySet[Home]) -> models.QuerySet[Home]:
 
 
 def open_homes(homes: models.QuerySet[Home], providers: frozenset[str]) -> models.QuerySet[Home]:
-    """Of `homes`, those whose sign-in requirement `providers` satisfies (docs/adr/0021)."""
-    return homes.filter(models.Q(required_provider="") | models.Q(required_provider__in=providers))
+    """Of `homes`, those whose sign-in rules `providers` satisfies (docs/adr/0021, 0098).
+
+    `providers` is what `sso.signed_in_providers` returns; a plain frozenset has no second
+    factor, so it opens no home that requires one.
+    """
+    homes = homes.filter(models.Q(required_provider="") | models.Q(required_provider__in=providers))
+    if not sso.has_second_factor(providers):
+        homes = homes.filter(requires_second_factor=False)
+    return homes
 
 
 def active_homes(homes: models.QuerySet[Home]) -> models.QuerySet[Home]:
@@ -118,12 +145,18 @@ def active_homes(homes: models.QuerySet[Home]) -> models.QuerySet[Home]:
 
 
 def is_open(home: Home, providers: frozenset[str]) -> bool:
-    return not home.required_provider or home.required_provider in providers
+    if home.required_provider and home.required_provider not in providers:
+        return False
+    return not home.requires_second_factor or sso.has_second_factor(providers)
 
 
 def check_open(home: Home, providers: frozenset[str]) -> None:
-    if not is_open(home, providers):
+    """Refuse a home whose rules this sign-in does not meet: the provider first, as it comes
+    first when signing in, then the second factor."""
+    if home.required_provider and home.required_provider not in providers:
         raise SsoRequiredError(home)
+    if home.requires_second_factor and not sso.has_second_factor(providers):
+        raise SecondFactorRequiredError(home)
 
 
 def role_of(user: AnyUser, home: Home) -> Role | None:
@@ -270,6 +303,36 @@ def set_required_provider(
         audit.record("sso.required", actor=actor, home_id=home.id, provider=provider_id)
     else:
         audit.record("sso.lifted", actor=actor, home_id=home.id)
+    return home
+
+
+def set_second_factor_requirement(
+    actor: AnyUser, home: Home, required: bool, *, signed_in_with: frozenset[str]
+) -> Home:
+    """Require (or stop requiring) a second factor of every member of this home (ADR 0098).
+
+    Only an owner may, and only one whose account has a second factor: an owner cannot
+    lock the home against themselves. Setting what is already set changes nothing and
+    records nothing.
+    """
+    _require_owner(actor, home)
+    check_not_archived(home)  # who may open it waits until it is back (docs/adr/0089)
+    if required and not sso.has_second_factor(signed_in_with):
+        raise ValidationError(
+            _(
+                "Add a second factor to your account first, an authenticator app or a "
+                "passkey, then require one for the home."
+            )
+        )
+    if home.requires_second_factor == required:
+        return home
+    home.requires_second_factor = required
+    sync_rows.save(home, update_fields=["requires_second_factor", "updated_at"])
+    audit.record(
+        "second_factor.required" if required else "second_factor.lifted",
+        actor=actor,
+        home_id=home.id,
+    )
     return home
 
 

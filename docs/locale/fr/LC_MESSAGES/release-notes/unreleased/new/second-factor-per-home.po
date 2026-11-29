@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**Second factor required per home.** On **Household**, an owner whose account has a second factor can require one of every member: an authenticator app or a passkey, recovery codes alone do not count. A member without one is sent to add one, keeps their other homes, and their tokens and phone connections stop opening that home; the home leaves the calendar feeds. While a home requires one, the last app or passkey of a member cannot be removed. In the API, `requires_second_factor` reads the rule and, for an owner signed in, sets it; a home refused for it answers `second_factor_required`. See [Household](../../../screens/household.md#second-factor)."
+msgstr "**Second facteur exigé par logement.** Dans **Foyer**, un propriétaire dont le compte a un second facteur peut en exiger un de chaque membre : une application d'authentification ou une clé d'accès, les codes de récupération seuls ne comptent pas. Un membre qui n'en a pas est envoyé en ajouter un, garde ses autres logements, et ses jetons et téléphones connectés n'ouvrent plus ce logement ; le logement sort des flux de calendrier. Tant qu'un logement en exige un, la dernière application ou clé d'accès d'un membre ne peut pas être retirée. Dans l'API, `requires_second_factor` lit la règle et, pour un propriétaire connecté, la pose ; un logement refusé pour elle répond `second_factor_required`. Voir [Foyer](../../../screens/household.md#second-factor)."

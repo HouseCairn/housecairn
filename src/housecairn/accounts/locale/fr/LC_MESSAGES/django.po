@@ -72,6 +72,9 @@ msgstr "Ce champ est obligatoire."
 msgid "The two passwords differ."
 msgstr "Les deux mots de passe diffèrent."
 
+msgid "A home you belong to requires a second factor. Add another one, an authenticator app or a passkey, before you remove this one; or ask an owner of the home to lift the rule."
+msgstr "Un logement dont vous êtes membre exige un second facteur. Ajoutez-en un autre, une application d'authentification ou une clé d'accès, avant de retirer celui-ci ; ou demandez à un propriétaire du logement de lever la règle."
+
 msgid "The email could not be sent. Try again later, or ask the administrator to check the outgoing mail settings."
 msgstr "L'e-mail n'a pas pu être envoyé. Réessayez plus tard, ou demandez à l'administrateur de vérifier les réglages du courrier sortant."
 
@@ -137,6 +140,15 @@ msgstr "code d'installation"
 
 msgid "setup codes"
 msgstr "codes d'installation"
+
+msgid "time step"
+msgstr "pas de temps"
+
+msgid "last authenticator code step"
+msgstr "dernier pas de code d'authentification"
+
+msgid "last authenticator code steps"
+msgstr "derniers pas de code d'authentification"
 
 msgid "This is the only administrator of the instance."
 msgstr "C'est le seul administrateur de l'instance."

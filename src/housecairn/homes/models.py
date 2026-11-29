@@ -56,6 +56,11 @@ class Home(BaseModel):
     required_provider = models.CharField(
         _("required sign-in provider"), max_length=100, blank=True, default=""
     )
+    # Whether members open this home only with a second factor on their account, an
+    # authenticator app or a passkey (docs/adr/0098). Set by an owner, like the provider.
+    requires_second_factor = models.BooleanField(
+        _("second factor required"), default=False, db_default=False
+    )
     # When an owner archived the home (docs/adr/0079); empty: not archived. An archived home
     # is listed apart, sends no reminder and has an empty calendar feed, but stays readable,
     # editable and exportable when opened.

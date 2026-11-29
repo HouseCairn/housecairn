@@ -21,7 +21,9 @@ A connection reads the homes chosen when it was made, as long as its account is 
 them, with the account's role. A home it was not given, a home its account left, and a home
 that does not exist all answer `404`, never `403`. A home that requires a sign-in provider is
 read only by a connection made after signing in through it (`403` with
-`"code": "sso_required"` otherwise), as for an API token. An archived home is listed and read
+`"code": "sso_required"` otherwise), as for an API token. A home that requires a second
+factor is read only while the account has one (`403` with
+`"code": "second_factor_required"` otherwise). An archived home is listed and read
 like the others; it takes no change but the one that brings it back
 ([ADR 0089](../adr/0089-an-archived-home-is-read-only.md)).
 
@@ -452,6 +454,7 @@ itself:
 | `wrong_device` | `409` | A device id other than the one the connection pushed with, or one of another connection. |
 | `insecure_transport` | `403` | Plain HTTP outside the local network. |
 | `sso_required` | `403` | The home requires a sign-in provider the connection was not made with. |
+| `second_factor_required` | `403` | The home requires a second factor and the account has none. |
 | `cursor_expired` | `410` | `after` is older than the oldest change kept, or from before the account started or stopped writing in the home. |
 | `forbidden` | `403` | A file uploaded by a read-only member. |
 | `file_conflict` | `409` | A file id that holds other bytes, or is held by anything else. |

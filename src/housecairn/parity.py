@@ -20,6 +20,7 @@ PARITY: dict[str, tuple[str, ...]] = {
     "homes:invitation-resend": ("api-v1:home-invitation-resend",),
     "homes:invitation-revoke": ("api-v1:home-invitation-detail",),
     "homes:required-provider": ("api-v1:home-detail",),
+    "homes:required-second-factor": ("api-v1:home-detail",),
     "homes:leave": ("api-v1:home-leave",),
     "homes:unlock": ("api-v1:home-unlock",),
     "homes:audit": ("api-v1:home-audit",),

@@ -62,7 +62,17 @@ class NoTokenForHousehold(permissions.BasePermission):
 class HomeSerializer(serializers.ModelSerializer[Home]):
     role = serializers.SerializerMethodField()
     locked = serializers.SerializerMethodField(
-        help_text="True when the home requires a sign-in provider this session did not use."
+        help_text=(
+            "True when the home requires a sign-in provider this session did not use, or a "
+            "second factor the account does not have."
+        )
+    )
+    requires_second_factor = serializers.BooleanField(
+        required=False,
+        help_text=(
+            "True when members open the home only with a second factor on their account, an "
+            "authenticator app or a passkey. Set by an owner signed in, whose account has one."
+        ),
     )
     required_provider = serializers.CharField(
         required=False,
@@ -80,12 +90,20 @@ class HomeSerializer(serializers.ModelSerializer[Home]):
             "hemisphere",
             "role",
             "required_provider",
+            "requires_second_factor",
             "locked",
             "archived_at",
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "role", "locked", "archived_at", "created_at", "updated_at"]
+        read_only_fields = [
+            "id",
+            "role",
+            "locked",
+            "archived_at",
+            "created_at",
+            "updated_at",
+        ]
         extra_kwargs = {
             "archived_at": {
                 "help_text": (
@@ -161,8 +179,9 @@ class HomeViewSet(
 
     The list includes homes locked behind a sign-in provider (`locked`); reading
     or changing one answers 403 with `code: sso_required` until the session
-    signs in through it. It also includes archived homes (`archived_at` is set): the
-    screens hide them, the API does not, so an integration keeps seeing its homes.
+    signs in through it, or `code: second_factor_required` while the account of a home
+    that requires a second factor has none. It also includes archived homes (`archived_at` is
+    set): the screens hide them, the API does not, so an integration keeps seeing its homes.
     """
 
     serializer_class = HomeSerializer
@@ -202,7 +221,8 @@ class HomeViewSet(
         serializer.is_valid(raise_exception=True)
         changes = dict(serializer.validated_data)
         provider = changes.pop("required_provider", None)
-        if provider is not None and not is_session(request):
+        second_factor = changes.pop("requires_second_factor", None)
+        if (provider is not None or second_factor is not None) and not is_session(request):
             # Refused before anything is written: no rename applied, then a 403.
             raise exceptions.PermissionDenied(NoTokenForHousehold.message)
         try:
@@ -216,6 +236,13 @@ class HomeViewSet(
                         home,
                         provider,
                         declared=[p.id for p in sso.declared_providers(request)],
+                        signed_in_with=sso.signed_in_providers(request),
+                    )
+                if second_factor is not None:
+                    home = services.set_second_factor_requirement(
+                        request.user,
+                        home,
+                        second_factor,
                         signed_in_with=sso.signed_in_providers(request),
                     )
         except DjangoValidationError as exc:

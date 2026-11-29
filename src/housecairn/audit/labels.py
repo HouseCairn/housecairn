@@ -20,6 +20,8 @@ LABELS: dict[str, Promise] = {
     "invitation.accepted": _("Invitation accepted (%(role)s)"),
     "sso.required": _("Sign-in through %(provider)s required"),
     "sso.lifted": _("Sign-in requirement removed"),
+    "second_factor.required": _("Second factor required of the members"),
+    "second_factor.lifted": _("Second factor requirement removed"),
     "home.exported": _("Home exported"),
     "home.archived": _("Home archived"),
     "home.unarchived": _("Home brought back from the archive"),

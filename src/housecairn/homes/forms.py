@@ -58,6 +58,12 @@ class ProviderForm(LabelAboveMixin, forms.Form):
         field.choices = choices
 
 
+class SecondFactorForm(LabelAboveMixin, forms.Form):
+    required = forms.BooleanField(
+        label=_("Require a second factor to open this home"), required=False
+    )
+
+
 class InvitationSignupForm(LabelAboveMixin, forms.Form):
     """Password of the account created by accepting an invitation."""
 
