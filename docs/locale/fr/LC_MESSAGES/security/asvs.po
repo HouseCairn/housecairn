@@ -54,20 +54,20 @@ msgstr "Exigences"
 msgid "met"
 msgstr "atteinte"
 
-msgid "142"
-msgstr "142"
+msgid "144"
+msgstr "144"
 
 msgid "partial"
 msgstr "partielle"
 
-msgid "70"
-msgstr "70"
+msgid "74"
+msgstr "74"
 
 msgid "not met"
 msgstr "non atteinte"
 
-msgid "7"
-msgstr "7"
+msgid "1"
+msgstr "1"
 
 msgid "not applicable"
 msgstr "sans objet"
@@ -119,9 +119,6 @@ msgstr "Les gabarits Django échappent au rendu et l'API ne renvoie que du JSON.
 
 msgid "V1.2.1"
 msgstr "V1.2.1"
-
-msgid "1"
-msgstr "1"
 
 msgid "`src/housecairn/tasks/markup.py`, `src/housecairn/guide/terms.py`, `tests/test_tasks_markup.py`"
 msgstr "`src/housecairn/tasks/markup.py`, `src/housecairn/guide/terms.py`, `tests/test_tasks_markup.py`"
@@ -447,14 +444,17 @@ msgstr "Les scripts écrivent le texte avec textContent ; les fragments HTML arr
 msgid "V3.3.1"
 msgstr "V3.3.1"
 
-msgid "`src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py`"
-msgstr "`src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py`"
+msgid "`src/housecairn/settings.py`, `src/housecairn/core/cookies.py`, `tests/test_host_cookies.py`, [ADR 0099](../adr/0099-host-prefix-of-the-cookies.md)"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/core/cookies.py`, `tests/test_host_cookies.py`, [ADR 0099](../adr/0099-host-prefix-of-the-cookies.md)"
 
-msgid "Session, CSRF and device cookies are Secure, but no cookie uses a __Host- or __Secure- prefix and the language cookie is not Secure."
-msgstr "Les cookies de session, CSRF et d'appareil sont Secure, mais aucun n'a de préfixe __Host- ou __Secure- et le cookie de langue n'est pas Secure."
+msgid "Every cookie is Secure by default, the language cookie included (it follows the session cookie). `SESSION_COOKIE_SECURE` and `CSRF_COOKIE_SECURE` can be turned off for plain HTTP, and under a URL prefix or over plain HTTP the cookies keep plain names, with neither the `__Host-` nor the `__Secure-` prefix."
+msgstr "Tous les cookies sont `Secure` par défaut, celui de la langue compris (il suit le cookie de session). `SESSION_COOKIE_SECURE` et `CSRF_COOKIE_SECURE` peuvent être désactivés pour du HTTP simple, et sous un préfixe d'URL ou en HTTP simple les cookies gardent leurs noms ordinaires, sans préfixe `__Host-` ni `__Secure-`."
 
 msgid "V3.3.2"
 msgstr "V3.3.2"
+
+msgid "`src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py`"
 
 msgid "Session, CSRF and device cookies are SameSite=Lax; the language cookie carries no secret."
 msgstr "Les cookies de session, CSRF et d'appareil sont SameSite=Lax ; le cookie de langue ne porte aucun secret."
@@ -462,8 +462,11 @@ msgstr "Les cookies de session, CSRF et d'appareil sont SameSite=Lax ; le cookie
 msgid "V3.3.3"
 msgstr "V3.3.3"
 
-msgid "Cookies keep their default names, without the __Host- prefix."
-msgstr "Les cookies gardent leurs noms par défaut, sans le préfixe __Host-."
+msgid "`src/housecairn/core/cookies.py`, `src/housecairn/settings.py`, `tests/test_host_cookies.py`, [ADR 0099](../adr/0099-host-prefix-of-the-cookies.md)"
+msgstr "`src/housecairn/core/cookies.py`, `src/housecairn/settings.py`, `tests/test_host_cookies.py`, [ADR 0099](../adr/0099-host-prefix-of-the-cookies.md)"
+
+msgid "At the root of a host name over HTTPS, the session, CSRF, language, known-device and messages cookies are named `__Host-<name>`, and none sets a `Domain`. The prefix is not applied when the instance is served under a URL prefix (`HOUSECAIRN_URL_PREFIX`, or a prefix header such as Home Assistant's Ingress) or over plain HTTP (`DEBUG`, or Secure turned off): a browser drops a `__Host-` cookie there, so the plain names stay and a sibling host can set them."
+msgstr "À la racine d'un nom d'hôte en HTTPS, les cookies de session, CSRF, de langue, d'appareil connu et des messages s'appellent `__Host-<nom>`, et aucun ne pose de `Domain`. Le préfixe n'est pas appliqué quand l'instance est servie sous un préfixe d'URL (`HOUSECAIRN_URL_PREFIX`, ou un en-tête de préfixe comme l'Ingress de Home Assistant) ou en HTTP simple (`DEBUG`, ou Secure désactivé) : un navigateur rejette un cookie `__Host-` dans ces cas, les noms ordinaires restent donc et un hôte voisin peut les poser."
 
 msgid "V3.3.4"
 msgstr "V3.3.4"
@@ -726,8 +729,11 @@ msgstr "Les limites de débit, la preuve de travail de l'inscription et les comp
 msgid "V6.1.2"
 msgstr "V6.1.2"
 
-msgid "No list of context-specific words is documented."
-msgstr "Aucune liste de mots propres au contexte n'est documentée."
+msgid "`docs/administration/passwords.md`, `src/housecairn/accounts/password_validators.py`"
+msgstr "`docs/administration/passwords.md`, `src/housecairn/accounts/password_validators.py`"
+
+msgid "The list is documented: the product name, the instance name, the host of the public address, and the address, display name and homes of the account, with how each word is read."
+msgstr "La liste est documentée : le nom du produit, le nom de l'instance, l'hôte de l'adresse publique, et l'adresse, le nom affiché et les logements du compte, avec la façon dont chaque mot est lu."
 
 msgid "V6.1.3"
 msgstr "V6.1.3"
@@ -798,8 +804,11 @@ msgstr "Aucune expiration ni rotation périodique des mots de passe n'est config
 msgid "V6.2.11"
 msgstr "V6.2.11"
 
-msgid "Only similarity to the account's own attributes is checked, not a list of context words."
-msgstr "Seule la ressemblance avec les attributs du compte est vérifiée, pas une liste de mots du contexte."
+msgid "`src/housecairn/accounts/password_validators.py`, `src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`), `tests/test_password_context_words.py`"
+msgstr "`src/housecairn/accounts/password_validators.py`, `src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`), `tests/test_password_context_words.py`"
+
+msgid "`ContextWordValidator` refuses a password that contains a word of that list, ignoring case, accents and simple leetspeak, on every path that sets a password (sign-up, change, reset, invitations, first-account screen, management commands). Passwords set before are not checked again."
+msgstr "`ContextWordValidator` refuse un mot de passe qui contient un mot de cette liste, sans tenir compte de la casse, des accents ni du leetspeak simple, sur chaque chemin qui pose un mot de passe (inscription, changement, réinitialisation, invitations, écran du premier compte, commandes de gestion). Les mots de passe posés avant ne sont pas revérifiés."
 
 msgid "V6.2.12"
 msgstr "V6.2.12"
@@ -828,8 +837,8 @@ msgstr "V6.3.3"
 msgid "`src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md)"
 msgstr "`src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md)"
 
-msgid "Multi-factor authentication is required per home, on the decision of its owner, and is not on by default. Where a home requires it, the web screens, the API and its tokens, the phone connection, the calendar feed and the export enforce it; recovery codes alone do not count."
-msgstr "L'authentification multifacteur s'exige par logement, sur décision de son propriétaire, et n'est pas activée par défaut. Là où un logement l'exige, les écrans web, l'API et ses jetons, la connexion du téléphone, le flux de calendrier et l'export la font respecter ; les codes de récupération seuls ne comptent pas."
+msgid "Multi-factor authentication is required per home, on the decision of its owner, and is off by default; there is no instance-wide requirement, and a sign-in through a provider does not count as a factor. Where a home requires it, the web pages, the API and its tokens, the phone connection and the export enforce it, and the calendar feed leaves that home out; recovery codes alone do not count."
+msgstr "L'authentification multifacteur s'exige par logement, sur décision de son propriétaire, et n'est pas activée par défaut ; il n'y a pas d'exigence à l'échelle de l'instance, et une connexion par un fournisseur ne compte pas comme un facteur. Là où un logement l'exige, les pages web, l'API et ses jetons, la connexion du téléphone et l'export l'appliquent, et le flux de calendrier laisse ce logement de côté ; les codes de récupération seuls ne comptent pas."
 
 msgid "V6.3.4"
 msgstr "V6.3.4"
@@ -885,8 +894,11 @@ msgstr "Les codes de récupération et le code d'installation sont à usage uniq
 msgid "V6.5.2"
 msgstr "V6.5.2"
 
-msgid "Recovery codes are derived from a seed stored without hashing or encryption by django-allauth's default adapter."
-msgstr "Les codes de récupération dérivent d'une graine stockée sans hachage ni chiffrement par l'adaptateur par défaut de django-allauth."
+msgid "`src/housecairn/accounts/mfa.py`, `src/housecairn/instance/crypto.py`, `tests/test_authenticator_secrets.py`, [ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md)"
+msgstr "`src/housecairn/accounts/mfa.py`, `src/housecairn/instance/crypto.py`, `tests/test_authenticator_secrets.py`, [ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md)"
+
+msgid "The recovery codes are not stored: django-allauth derives them from a 320-bit random seed, which is now encrypted at rest (Fernet, a key of its own) instead of stored in the clear. It is encrypted, not hashed, because it must be read back to derive the codes. The requirement asks for a salted hash of lookup secrets under 112 bits, and the 8-digit codes are under it: whoever has the database and `SECRET_KEY` can derive them."
+msgstr "Les codes de récupération ne sont pas stockés : django-allauth les dérive d'une graine aléatoire de 320 bits, désormais chiffrée au repos (Fernet, une clé propre) au lieu d'être stockée en clair. Elle est chiffrée et non hachée, car il faut la relire pour dériver les codes. L'exigence demande un hachage salé des secrets de recherche de moins de 112 bits, et les codes à 8 chiffres sont en dessous : qui possède la base et `SECRET_KEY` peut les dériver."
 
 msgid "V6.5.3"
 msgstr "V6.5.3"
@@ -1353,8 +1365,11 @@ msgstr "L'enregistrement dynamique de clients n'est pas proposé."
 msgid "V10.4.8"
 msgstr "V10.4.8"
 
-msgid "Refresh tokens expire only after 90 days idle; a phone in use stays connected with no absolute limit."
-msgstr "Les jetons de rafraîchissement n'expirent qu'après 90 jours d'inactivité ; un téléphone utilisé reste connecté sans limite absolue."
+msgid "`src/housecairn/apitokens/oauth.py` (`ConnectionValidator`), `src/housecairn/settings.py`, `tests/test_mobile_sign_in_limit.py`, [ADR 0100](../adr/0100-absolute-lifetime-of-the-sign-in-of-a-phone.md)"
+msgstr "`src/housecairn/apitokens/oauth.py` (`ConnectionValidator`), `src/housecairn/settings.py`, `tests/test_mobile_sign_in_limit.py`, [ADR 0100](../adr/0100-absolute-lifetime-of-the-sign-in-of-a-phone.md)"
+
+msgid "A phone signs in again `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS` days after its sign-in (90 by default), however often its refresh token rotated; the 90-day idle limit stays. The access token issued just before the limit opens nothing after it."
+msgstr "Un téléphone se reconnecte `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS` jours après sa connexion (90 par défaut), quel que soit le nombre de rotations de son jeton de rafraîchissement ; la limite d'inactivité de 90 jours demeure. Le jeton d'accès émis juste avant la limite n'ouvre plus rien après elle."
 
 msgid "V10.4.9"
 msgstr "V10.4.9"
@@ -1458,11 +1473,11 @@ msgstr "V11 Cryptographie"
 msgid "V11.1.1"
 msgstr "V11.1.1"
 
-msgid "[cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
-msgstr "[cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md)"
+msgid "[cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, `tests/test_authenticator_secrets.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md), [ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md)"
+msgstr "[cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, `tests/test_authenticator_secrets.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md), [ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md)"
 
-msgid "Rotation through SECRET_KEY_FALLBACKS is documented, but one SECRET_KEY serves signing, sessions and, through HKDF with a fixed context, the encryption of stored secrets: there is no distinct key per use, nor a lifecycle documented for each."
-msgstr "La rotation par SECRET_KEY_FALLBACKS est documentée, mais une seule SECRET_KEY sert à la signature, aux sessions et, par HKDF à contexte fixe, au chiffrement des secrets enregistrés : il n'y a ni clé distincte par usage, ni cycle de vie documenté pour chacune."
+msgid "Rotation through SECRET_KEY_FALLBACKS is documented, and each use of the encryption at rest has its own key (an HKDF context and a prefix per use: instance settings, authenticator secrets). But every key still derives from the one SECRET_KEY, which also signs and serves sessions, and no key lifecycle (generation, schedule, retirement) follows a key management standard."
+msgstr "La rotation par SECRET_KEY_FALLBACKS est documentée, et chaque usage du chiffrement au repos a sa propre clé (un contexte HKDF et un préfixe par usage : réglages de l'instance, secrets des authentificateurs). Mais toutes les clés dérivent encore de l'unique SECRET_KEY, qui signe aussi et sert aux sessions, et aucun cycle de vie des clés (génération, calendrier, retrait) ne suit une norme de gestion des clés."
 
 msgid "V11.1.2"
 msgstr "V11.1.2"
@@ -1788,11 +1803,11 @@ msgstr "Les niveaux de protection sont documentés, mais pas un ensemble complet
 msgid "V14.2.1"
 msgstr "V14.2.1"
 
-msgid "`src/housecairn/settings.py`, `src/housecairn/core/log_redaction.py`, `src/housecairn/calendar/feeds.py`"
-msgstr "`src/housecairn/settings.py`, `src/housecairn/core/log_redaction.py`, `src/housecairn/calendar/feeds.py`"
+msgid "`src/housecairn/settings.py`, `src/housecairn/core/log_redaction.py`, `src/housecairn/calendar/feeds.py`, `tests/test_secret_urls_in_logs.py`"
+msgstr "`src/housecairn/settings.py`, `src/housecairn/core/log_redaction.py`, `src/housecairn/calendar/feeds.py`, `tests/test_secret_urls_in_logs.py`"
 
-msgid "Access tokens in query strings are refused, but calendar feed and invitation links carry their secret in the URL by design."
-msgstr "Les jetons d'accès dans l'URL sont refusés, mais les liens de flux de calendrier et d'invitation portent leur secret dans l'URL, par conception."
+msgid "Access tokens in query strings are refused, but calendar feed and invitation links carry their secret in the URL by design. The logs of the application mask them on every handler; the reverse proxy's logs, and logs written before the masking, may still hold them."
+msgstr "Les jetons d'accès dans l'URL sont refusés, mais les liens de flux de calendrier et d'invitation portent leur secret dans l'URL, par conception. Les journaux de l'application les masquent sur chaque gestionnaire ; les journaux du reverse proxy, et ceux écrits avant le masquage, peuvent encore les contenir."
 
 msgid "V14.2.2"
 msgstr "V14.2.2"
@@ -1971,8 +1986,11 @@ msgstr "V16 Journalisation de sécurité et gestion des erreurs"
 msgid "V16.1.1"
 msgstr "V16.1.1"
 
-msgid "No document lists the logs, their format, storage and access."
-msgstr "Aucun document ne liste les journaux, leur format, leur stockage et leur accès."
+msgid "[logs](logging.md), `tests/test_audit_log_inventory.py`, `src/housecairn/settings.py`"
+msgstr "[logs](logging.md), `tests/test_audit_log_inventory.py`, `src/housecairn/settings.py`"
+
+msgid "The inventory covers the two processes of the container (gunicorn, task worker), the entry point and the audit log: events, formats, storage, access, retention, and every audit action, checked against the code by a test. The logs of the reverse proxy and of the database server are the operator's and are not inventoried; the process log has no retention of its own."
+msgstr "L'inventaire couvre les deux processus du conteneur (gunicorn, worker de tâches), le point d'entrée et le journal d'audit : événements, formats, stockage, accès, rétention, et chaque action d'audit, vérifiés par un test contre le code. Les journaux du reverse proxy et du serveur de base de données sont ceux de l'opérateur et ne sont pas inventoriés ; le journal du processus n'a pas de rétention propre."
 
 msgid "V16.2.1"
 msgstr "V16.2.1"
@@ -1995,8 +2013,11 @@ msgstr "Les heures d'audit sont stockées en UTC, mais les lignes du journal du 
 msgid "V16.2.3"
 msgstr "V16.2.3"
 
-msgid "Logs go only to the console and the audit table, but there is no log inventory to compare against."
-msgstr "Les journaux ne vont qu'à la console et à la table d'audit, mais il n'y a pas d'inventaire de journaux pour comparer."
+msgid "`src/housecairn/settings.py`, [logs](logging.md), `tests/test_secret_urls_in_logs.py`"
+msgstr "`src/housecairn/settings.py`, [logs](logging.md), `tests/test_secret_urls_in_logs.py`"
+
+msgid "Logs go only to the standard streams and the audit table, as the inventory says, and a test checks that every handler masks secret addresses. No test compares the handlers with the inventory."
+msgstr "Les journaux vont seulement aux flux standard et à la table d'audit, comme le dit l'inventaire, et un test vérifie que chaque gestionnaire masque les adresses secrètes. Aucun test ne compare les gestionnaires à l'inventaire."
 
 msgid "V16.2.4"
 msgstr "V16.2.4"
@@ -2010,20 +2031,20 @@ msgstr "Les journaux utilisent les formats standard de Python et de gunicorn, pa
 msgid "V16.2.5"
 msgstr "V16.2.5"
 
-msgid "`src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `src/housecairn/notifications/outbound.py`"
-msgstr "`src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `src/housecairn/notifications/outbound.py`"
+msgid "`src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `tests/test_secret_urls_in_logs.py`, `src/housecairn/notifications/outbound.py`, [logs](logging.md)"
+msgstr "`src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `tests/test_secret_urls_in_logs.py`, `src/housecairn/notifications/outbound.py`, [logs](logging.md)"
 
-msgid "Feed secrets and notification URLs are kept out of logs, but logging is not tied to each protection level."
-msgstr "Les secrets des flux et les URL de notification sont exclus des journaux, mais la journalisation n'est pas liée à chaque niveau de protection."
+msgid "Secrets carried in addresses (calendar feed, invitations, email confirmation, password reset, the code and state of a provider callback) are masked on every handler of the process, notification addresses are kept out, and no logging call is given a password, a code or a token. Limits: the masking covers the declared routes and query names, a secret in the query string of a future route is not detected, the first-account code is written to the log on purpose, and logs written before the masking may still hold links that work."
+msgstr "Les secrets portés par des adresses (flux de calendrier, invitations, confirmation d'e-mail, réinitialisation du mot de passe, code et état du retour d'un fournisseur) sont masqués sur chaque gestionnaire du processus, les adresses de notification sont tenues à l'écart, et aucun appel de journalisation ne reçoit un mot de passe, un code ou un jeton. Limites : le masquage couvre les routes et les noms de paramètres déclarés, un secret dans la chaîne de requête d'une future route n'est pas détecté, le code du premier compte est écrit dans le journal volontairement, et les journaux écrits avant le masquage peuvent encore contenir des liens valides."
 
 msgid "V16.3.1"
 msgstr "V16.3.1"
 
-msgid "`src/housecairn/audit/signals.py`, `tests/test_audit_account.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md)"
-msgstr "`src/housecairn/audit/signals.py`, `tests/test_audit_account.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md)"
+msgid "`src/housecairn/audit/signals.py`, `src/housecairn/accounts/creation.py`, `tests/test_audit_account.py`, `tests/test_account_created.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md)"
+msgstr "`src/housecairn/audit/signals.py`, `src/housecairn/accounts/creation.py`, `tests/test_audit_account.py`, `tests/test_account_created.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md)"
 
-msgid "Sign-ins by password, passkey or provider, sign-outs, wrong passwords and wrong second factor codes (counted by the hour), and changes of the second factors, passkeys and password go to the audit log of the account, with the method and the type of second factor; nothing typed is kept."
-msgstr "Les connexions par mot de passe, clé d'accès ou fournisseur, les déconnexions, les mots de passe et les codes de second facteur erronés (comptés par heure) et les changements de seconds facteurs, de clés d'accès et de mot de passe vont au journal d'audit du compte, avec la méthode et le type de second facteur ; rien de ce qui est saisi n'est gardé."
+msgid "Sign-ins by password, passkey or provider, sign-outs, wrong passwords and wrong second-factor codes (counted by the hour), changes of the second factors, passkeys and password, and the creation of every account, whatever the way (`account.created`), are logged, with the method and the type of factor; nothing typed is kept. Not logged: attempts refused by the rate limit, and no test covers a refused passkey assertion."
+msgstr "Les connexions par mot de passe, clé d'accès ou fournisseur, les déconnexions, les mots de passe et les codes de second facteur erronés (comptés par heure), les changements des seconds facteurs, des clés d'accès et du mot de passe, et la création de chaque compte, quelle que soit la voie (`account.created`), sont journalisés, avec la méthode et le type de facteur ; rien de ce qui est saisi n'est conservé. Non journalisés : les tentatives refusées par la limite de débit, et aucun test ne couvre une assertion de clé d'accès refusée."
 
 msgid "V16.3.2"
 msgstr "V16.3.2"
@@ -2126,3 +2147,37 @@ msgstr "V17.3.1"
 
 msgid "V17.3.2"
 msgstr "V17.3.2"
+
+#~ msgid "70"
+#~ msgstr "70"
+
+#~ msgid "Session, CSRF and device cookies are Secure, but no cookie uses a __Host- or __Secure- prefix and the language cookie is not Secure."
+#~ msgstr "Les cookies de session, CSRF et d'appareil sont Secure, mais aucun n'a de préfixe __Host- ou __Secure- et le cookie de langue n'est pas Secure."
+
+#~ msgid "Cookies keep their default names, without the __Host- prefix."
+#~ msgstr "Les cookies gardent leurs noms par défaut, sans le préfixe __Host-."
+
+#~ msgid "No list of context-specific words is documented."
+#~ msgstr "Aucune liste de mots propres au contexte n'est documentée."
+
+#~ msgid "Only similarity to the account's own attributes is checked, not a list of context words."
+#~ msgstr "Seule la ressemblance avec les attributs du compte est vérifiée, pas une liste de mots du contexte."
+
+#~ msgid "Recovery codes are derived from a seed stored without hashing or encryption by django-allauth's default adapter."
+#~ msgstr "Les codes de récupération dérivent d'une graine stockée sans hachage ni chiffrement par l'adaptateur par défaut de django-allauth."
+
+#~ msgid "Refresh tokens expire only after 90 days idle; a phone in use stays connected with no absolute limit."
+#~ msgstr "Les jetons de rafraîchissement n'expirent qu'après 90 jours d'inactivité ; un téléphone utilisé reste connecté sans limite absolue."
+
+#~ msgid "Rotation through SECRET_KEY_FALLBACKS is documented, but one SECRET_KEY serves signing, sessions and, through HKDF with a fixed context, the encryption of stored secrets: there is no distinct key per use, nor a lifecycle documented for each."
+#~ msgstr "La rotation par SECRET_KEY_FALLBACKS est documentée, mais une seule SECRET_KEY sert à la signature, aux sessions et, par HKDF à contexte fixe, au chiffrement des secrets enregistrés : il n'y a ni clé distincte par usage, ni cycle de vie documenté pour chacune."
+
+#~ msgid "No document lists the logs, their format, storage and access."
+#~ msgstr "Aucun document ne liste les journaux, leur format, leur stockage et leur accès."
+
+#~ msgid "Logs go only to the console and the audit table, but there is no log inventory to compare against."
+#~ msgstr "Les journaux ne vont qu'à la console et à la table d'audit, mais il n'y a pas d'inventaire de journaux pour comparer."
+
+#~ msgid "Feed secrets and notification URLs are kept out of logs, but logging is not tied to each protection level."
+#~ msgstr "Les secrets des flux et les URL de notification sont exclus des journaux, mais la journalisation n'est pas liée à chaque niveau de protection."
+
