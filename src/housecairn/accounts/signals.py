@@ -9,7 +9,7 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.http import HttpRequest
 
-from housecairn.accounts import services
+from housecairn.accounts import creation, services
 from housecairn.accounts.models import User
 from housecairn.core.language import activate_for
 
@@ -18,6 +18,16 @@ from housecairn.core.language import activate_for
 def record_first_account(sender: type[User], instance: User, created: bool, **kwargs: Any) -> None:
     if created and not kwargs.get("raw", False):
         services.record_first_account(instance)
+
+
+@receiver(post_save, sender=User, dispatch_uid="housecairn.accounts.audit_account_created")
+def audit_account_created(sender: type[User], instance: User, created: bool, **kwargs: Any) -> None:
+    # Every way in, the command line included (accounts/creation.py). A restored archive
+    # (`raw`) brings its own log.
+    if created and not kwargs.get("raw", False):
+        from housecairn.audit import services as audit
+
+        audit.record("account.created", actor=instance, by=creation.current_way())
 
 
 @receiver(user_logged_in, dispatch_uid="housecairn.accounts.note_sign_in")

@@ -79,6 +79,7 @@ def reset(*, language: str | None = None, today: datetime.date | None = None) ->
     """Empty the instance, then create the two public accounts and the demonstration home."""
     from allauth.account.models import EmailAddress
 
+    from housecairn.accounts import creation
     from housecairn.accounts.models import User
     from housecairn.accounts.services import record_first_account
     from housecairn.homes.management.commands.load_demo_data import load
@@ -100,12 +101,13 @@ def reset(*, language: str | None = None, today: datetime.date | None = None) ->
             connection.ops.sql_flush(no_style(), _tables(), allow_cascade=True)
         )
         config.invalidate()
-        admin = User.objects.create_superuser(
-            email=mode.ADMIN_EMAIL, password=mode.PASSWORD, display_name=_("Demo admin")
-        )
-        member = User.objects.create_user(
-            email=mode.USER_EMAIL, password=mode.PASSWORD, display_name=_("Demo user")
-        )
+        with creation.creating(creation.DEMO):
+            admin = User.objects.create_superuser(
+                email=mode.ADMIN_EMAIL, password=mode.PASSWORD, display_name=_("Demo admin")
+            )
+            member = User.objects.create_user(
+                email=mode.USER_EMAIL, password=mode.PASSWORD, display_name=_("Demo user")
+            )
         for user in (admin, member):
             EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
         record_first_account(admin)

@@ -18,7 +18,7 @@ from django.http import HttpRequest
 from django.template.loader import render_to_string
 from django.template.response import TemplateResponse
 
-from housecairn.accounts import services
+from housecairn.accounts import creation, services
 from housecairn.accounts.models import User
 from housecairn.accounts.services import Decision
 from housecairn.core.links import external_url
@@ -59,6 +59,10 @@ def on_site(url: str) -> str:
 class AccountAdapter(DefaultAccountAdapter):  # type: ignore[misc]
     def is_open_for_signup(self, request: HttpRequest) -> bool:
         return bool(get_setting("signup_open"))
+
+    def save_user(self, request: HttpRequest, user: User, form: Any, commit: bool = True) -> Any:
+        with creation.creating(creation.SIGNUP):
+            return super().save_user(request, user, form, commit=commit)
 
     def send_mail(self, template_prefix: str, email: str, context: dict[str, Any]) -> None:
         for key in _EMAIL_LINKS:
@@ -223,6 +227,10 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):  # type: ignore[misc]
         return True
 
     def save_user(self, request: HttpRequest, sociallogin: SocialLogin, form: Any = None) -> User:
+        with creation.creating(creation.OIDC):
+            return self._save_user(request, sociallogin, form)
+
+    def _save_user(self, request: HttpRequest, sociallogin: SocialLogin, form: Any) -> User:
         email, verified = provider_identity(sociallogin)
         user: User = sociallogin.user
         decision = services.oidc_signup_decision(email, verified)

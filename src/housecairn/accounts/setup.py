@@ -26,6 +26,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from housecairn.accounts import creation
 from housecairn.accounts.models import InstanceSetup, SetupCode, SetupMethod, User
 
 logger = logging.getLogger("housecairn.security")
@@ -137,9 +138,10 @@ def create_first_admin(*, code: str, email: str, name: str, password: str) -> Us
             if not InstanceSetup.objects.exists() and not User.objects.exists():
                 # The row an OIDC sign-in would insert too: of the two, one fails on the key.
                 setup = InstanceSetup.objects.create(method=SetupMethod.SETUP_SCREEN)
-            user = User.objects.create_superuser(
-                email=address, password=password, display_name=name
-            )
+            with creation.creating(creation.SETUP_SCREEN):
+                user = User.objects.create_superuser(
+                    email=address, password=password, display_name=name
+                )
             EmailAddress.objects.create(user=user, email=address, primary=True, verified=True)
             if setup is not None:
                 setup.first_user = user

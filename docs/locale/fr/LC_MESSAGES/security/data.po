@@ -66,8 +66,8 @@ msgstr "Journaux"
 msgid "Process logs (requests, errors, the worker); the audit log of the instance."
 msgstr "Journaux du processus (requêtes, erreurs, le worker) ; le journal d'audit de l'instance."
 
-msgid "Standard output of the container, kept by the container runtime; secrets and calendar feed addresses removed (`src/housecairn/core/log_redaction.py`)."
-msgstr "Sortie standard du conteneur, gardée par le moteur de conteneurs ; secrets et adresses des flux de calendrier retirés (`src/housecairn/core/log_redaction.py`)."
+msgid "Standard output of the container, kept by the container runtime; the secret of every address that carries one (calendar feed, invitation, email confirmation, password reset, sign-in callback) masked in every handler, tracebacks included (`src/housecairn/core/log_redaction.py`, [Logging](logging.md)). Releases before this masking wrote invitation and password reset links in clear in the access log and in the warning of a 4xx answer."
+msgstr "Sortie standard du conteneur, conservée par le moteur de conteneurs ; le secret de toute adresse qui en porte un (flux de calendrier, invitation, confirmation d'adresse, réinitialisation du mot de passe, retour de connexion) masqué dans chaque gestionnaire, traces d'appels comprises (`src/housecairn/core/log_redaction.py`, [Journaux](logging.md)). Les versions antérieures à ce masquage écrivaient en clair les liens d'invitation et de réinitialisation du mot de passe dans le journal d'accès et dans l'avertissement d'une réponse 4xx."
 
 msgid "Where it lives"
 msgstr "Où elles se trouvent"
@@ -245,3 +245,7 @@ msgstr "Export"
 
 msgid "An owner exports all the data of a home as a zip with a JSON Schema ([Export of a home](../administration/data.md#export-of-a-home), [ADR 0048](../adr/0048-export-format-and-restore.md)). The archive never holds a secret: no token or its digest, no feed address, no invitation link, no notification address, no password, no setting of the instance. The export is written to the audit log of the home."
 msgstr "Un propriétaire exporte toutes les données d'un logement en un zip décrit par un JSON Schema ([Export d'un logement](../administration/data.md#export-of-a-home), [ADR 0048](../adr/0048-export-format-and-restore.md)). L'archive ne contient jamais de secret : aucun jeton ni son empreinte, aucune adresse de flux, aucun lien d'invitation, aucune adresse de notification, aucun mot de passe, aucun réglage de l'instance. L'export est inscrit au journal d'audit du logement."
+
+#~ msgid "Standard output of the container, kept by the container runtime; secrets and calendar feed addresses removed (`src/housecairn/core/log_redaction.py`)."
+#~ msgstr "Sortie standard du conteneur, gardée par le moteur de conteneurs ; secrets et adresses des flux de calendrier retirés (`src/housecairn/core/log_redaction.py`)."
+
