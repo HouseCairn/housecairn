@@ -19,6 +19,7 @@ import re
 from dataclasses import dataclass
 from functools import partial
 from typing import Any
+from urllib.parse import unquote
 
 MASK = "***"
 # A slash, as written or percent-encoded by a client: gunicorn writes the request line as
@@ -27,6 +28,24 @@ _SLASH = r"(?:/|%2F)"
 # One path segment: it stops at a slash (encoded or not), at the query string or fragment,
 # and at what cannot be in an address written in a log line (space, quote, angle bracket).
 _SEGMENT = r"(?:(?!%2F){stop}[^/?#\s\"'<>])+"
+# How many times a value is percent-decoded when looking for an address inside it.
+_DECODE_LIMIT = 5
+
+
+def _literal(segment: str) -> str:
+    """`segment` as a pattern, each character as written or percent-encoded (Django decodes the
+    path before it routes it, so `/%6Aoin/` is `/join/`)."""
+    return "".join(f"(?:{re.escape(c)}|%{ord(c):02X})" for c in segment)
+
+
+def _decoded(value: str) -> str:
+    """`value` percent-decoded until it no longer changes, at most `_DECODE_LIMIT` times."""
+    for _ in range(_DECODE_LIMIT):
+        step = unquote(value.replace("+", " "))
+        if step == value:
+            break
+        value = step
+    return value
 
 
 @dataclass(frozen=True)
@@ -47,13 +66,15 @@ class SecretRoute:
     why: str = ""
 
     def pattern(self) -> re.Pattern[str]:
-        head = _SLASH + _SLASH.join(re.escape(segment) for segment in self.prefix) + _SLASH
+        head = _SLASH + _SLASH.join(_literal(segment) for segment in self.prefix) + _SLASH
         if self.query:
             # The path up to the query string is kept; the query string is masked by key.
             return re.compile(f"({head}[^?#\\s\"'<>]*\\?)([^#\\s\"'<>]*)", re.IGNORECASE)
-        suffix = re.escape(self.suffix).replace(r"\.", r"(?:\.|%2E)")
+        # The suffix is optional: the address without it answers 404, and is still logged.
+        suffix = _literal(self.suffix) if self.suffix else ""
         stop = f"(?!{suffix})" if self.suffix else ""
-        return re.compile(f"({head})({_SEGMENT.format(stop=stop)})({suffix})", re.IGNORECASE)
+        optional = f"(?:{suffix})?" if self.suffix else ""
+        return re.compile(f"({head})({_SEGMENT.format(stop=stop)})({optional})", re.IGNORECASE)
 
 
 SECRET_ROUTES: tuple[SecretRoute, ...] = (
@@ -105,7 +126,7 @@ def _mask_query(query: str, keys: tuple[str, ...]) -> str:
     parts = []
     for part in query.split("&"):
         name, sep, _value = part.partition("=")
-        parts.append(f"{name}={MASK}" if sep and name.lower() in wanted else part)
+        parts.append(f"{name}={MASK}" if sep and _decoded(name).lower() in wanted else part)
     return "&".join(parts)
 
 
@@ -113,14 +134,43 @@ def _query_replacement(keys: tuple[str, ...], match: re.Match[str]) -> str:
     return match.group(1) + _mask_query(match.group(2), keys)
 
 
-def redact(text: str) -> str:
-    """`text` with the secret of any address of `SECRET_ROUTES` replaced by `***`."""
+_QUERY = re.compile(r"(\?)([^#\s\"'<>]*)")
+
+
+def _hides_secret_route(value: str) -> bool:
+    decoded = _decoded(value)
+    if unquote(decoded.replace("+", " ")) != decoded:
+        return True  # still encoded after the limit: nobody writes an address this way
+    return _redact_routes(decoded) != decoded
+
+
+def _mask_next(match: re.Match[str]) -> str:
+    """A `next` whose value, decoded as far as it goes, is an address of `SECRET_ROUTES`.
+
+    The route patterns already mask a value written plainly or encoded once and keep the path
+    around the mark; this catches the encodings they do not read (`%252F`) and masks the value.
+    """
+    parts = []
+    for part in match.group(2).split("&"):
+        name, sep, value = part.partition("=")
+        if sep and _decoded(name).lower() == "next" and _hides_secret_route(value):
+            part = f"{name}={MASK}"
+        parts.append(part)
+    return match.group(1) + "&".join(parts)
+
+
+def _redact_routes(text: str) -> str:
     for route, pattern in _PATTERNS:
         if route.query:
             text = pattern.sub(partial(_query_replacement, route.query), text)
         else:
             text = pattern.sub(lambda m: m.group(1) + MASK + m.group(3), text)
     return text
+
+
+def redact(text: str) -> str:
+    """`text` with the secret of any address of `SECRET_ROUTES` replaced by `***`."""
+    return _QUERY.sub(_mask_next, _redact_routes(text))
 
 
 class RedactSecrets(logging.Filter):

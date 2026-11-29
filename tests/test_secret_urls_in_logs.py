@@ -372,3 +372,130 @@ class TestTheMask:
     def test_masking_twice_changes_nothing(self, route: SecretRoute) -> None:
         once = log_redaction.redact(address(route))
         assert log_redaction.redact(once) == once
+
+
+def _variants(route: SecretRoute) -> dict[str, str]:
+    """Other ways to write the address of a path route that the application still answers to,
+    or answers 404 to: the secret is in the log line all the same."""
+    url = address(route)
+    first = route.prefix[0]
+    encoded_first = f"%{ord(first[0]):02X}" + first[1:]
+    return {
+        "as reversed": url,
+        "without the suffix": url.removesuffix(route.suffix),
+        "without the final slash": url.rstrip("/"),
+        "one more segment": url.rstrip("/") + "/more/",
+        "upper case": url.upper(),
+        "an encoded letter in the prefix": url.replace(first, encoded_first, 1),
+    }
+
+
+PATH_ROUTES = [route for route in SECRET_ROUTES if not route.query]
+VARIANTS = pytest.mark.parametrize(
+    ("route", "variant"),
+    [(route, name) for route in PATH_ROUTES for name in _variants(route)],
+    ids=lambda v: v.url_name if isinstance(v, SecretRoute) else v,
+)
+
+
+class TestEveryWayToWriteTheAddress:
+    @VARIANTS
+    def test_the_gunicorn_access_line(
+        self, route: SecretRoute, variant: str, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        out = gunicorn_access_line(capsys, _variants(route)[variant])
+        for secret in secrets_of(route):
+            assert secret.lower() not in out.lower()
+        assert MASK in out
+
+    @VARIANTS
+    def test_the_django_request_warning(
+        self, route: SecretRoute, variant: str, every_handler: io.StringIO
+    ) -> None:
+        log_response("Not Found: %s", _variants(route)[variant], response=HttpResponseNotFound())
+        written = every_handler.getvalue()
+        assert "Not Found: " in written
+        for secret in secrets_of(route):
+            assert secret.lower() not in written.lower()
+
+    def test_the_feed_without_its_suffix_is_masked_in_the_real_access_line(
+        self, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        token = SAMPLES["token"]
+        out = gunicorn_access_line(capsys, f"/calendar/feed/{token}")
+        assert '"GET /calendar/feed/*** HTTP/1.1" 404' in out
+        assert token not in out
+
+    @pytest.mark.django_db
+    def test_the_feed_without_its_suffix_is_masked_in_django_request(
+        self, every_handler: io.StringIO
+    ) -> None:
+        token = SAMPLES["token"]
+        assert Client().get(f"/calendar/feed/{token}").status_code == 404
+        written = every_handler.getvalue()
+        assert "Not Found: /calendar/feed/***" in written
+        assert token not in written
+
+
+CALLBACK = "/accounts/oidc/example/login/callback/"
+
+
+class TestEncodedQueryKeysAndNext:
+    @pytest.mark.parametrize(
+        "query",
+        [
+            "%63ode={c}&state={s}",
+            "code={c}&%73tate={s}",
+            "%43ODE={c}&%53tate={s}",
+            "%2563ode={c}&%2573tate={s}",
+            "co%64e={c}&state={s}",
+        ],
+    )
+    def test_the_callback_with_an_encoded_parameter_name(
+        self, query: str, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        code, state = QUERY_SAMPLES["code"], QUERY_SAMPLES["state"]
+        out = gunicorn_access_line(capsys, f"{CALLBACK}?" + query.format(c=code, s=state))
+        assert code not in out
+        assert state not in out
+        assert out.count("=***") >= 4  # request line, Referer; query atoms are not in the default
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "/join/{t}/",
+            "%2Fjoin%2F{t}%2F",
+            "%252Fjoin%252F{t}%252F",
+            "%25252Fjoin%25252F{t}",
+            "%252Finvitations%252F{t}",
+            "%252Faccounts%252Fconfirm-email%252F{t}%252F",
+        ],
+    )
+    @pytest.mark.parametrize("name", ["next", "%6Eext", "NEXT"])
+    def test_a_next_that_carries_an_address(
+        self, name: str, value: str, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        token = SAMPLES["token"]
+        url = f"/accounts/oidc/example/login/?{name}={value.format(t=token)}&process=login"
+        out = gunicorn_access_line(capsys, url)
+        assert token not in out
+        assert "process=login" in out
+
+    def test_a_next_that_carries_nothing_secret_is_kept(self) -> None:
+        text = "/accounts/login/?next=%252Ftoday%252F&x=1"
+        assert log_redaction.redact(text) == text
+
+    def test_a_next_encoded_beyond_the_limit_is_masked(self) -> None:
+        value = "/join/tok"
+        for _ in range(12):
+            value = value.replace("%", "%25").replace("/", "%2F")
+        assert log_redaction.redact(f"/login/?next={value}") == "/login/?next=***"
+
+    def test_the_django_request_warning_with_a_double_encoded_next(
+        self, every_handler: io.StringIO
+    ) -> None:
+        token = SAMPLES["token"]
+        log_response(
+            "Not Found: %s", f"/x/?next=%252Fjoin%252F{token}", response=HttpResponseNotFound()
+        )
+        assert token not in every_handler.getvalue()
