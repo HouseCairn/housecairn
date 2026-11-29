@@ -87,14 +87,14 @@ msgstr "Redirige les requêtes HTTP en clair vers HTTPS ; `/healthz` reste acces
 msgid "`SESSION_COOKIE_SECURE`"
 msgstr "`SESSION_COOKIE_SECURE`"
 
-msgid "Session cookie sent over HTTPS only. Same reading as `SECURE_SSL_REDIRECT`: an empty value turns it off."
-msgstr "Cookie de session envoyé en HTTPS seulement. Même lecture que `SECURE_SSL_REDIRECT` : une valeur vide le désactive."
+msgid "Session cookie sent over HTTPS only; the language, known device and messages cookies follow it. Same reading as `SECURE_SSL_REDIRECT`: an empty value turns it off. At the root, a `Secure` cookie is named with the `__Host-` prefix (see [Cookie names](url-prefix.md#cookie-names))."
+msgstr "Cookie de session envoyé en HTTPS seulement ; les cookies de langue, d'appareil connu et de messages le suivent. Même lecture que `SECURE_SSL_REDIRECT` : une valeur vide le désactive. À la racine, un cookie `Secure` porte le préfixe `__Host-` (voir [Noms des cookies](url-prefix.md#cookie-names))."
 
 msgid "`CSRF_COOKIE_SECURE`"
 msgstr "`CSRF_COOKIE_SECURE`"
 
-msgid "CSRF cookie sent over HTTPS only. Same reading as `SECURE_SSL_REDIRECT`."
-msgstr "Cookie CSRF envoyé en HTTPS seulement. Même lecture que `SECURE_SSL_REDIRECT`."
+msgid "CSRF cookie sent over HTTPS only. Same reading as `SECURE_SSL_REDIRECT`. At the root, `true` names it `__Host-csrftoken`."
+msgstr "Cookie CSRF envoyé en HTTPS seulement. Même lecture que `SECURE_SSL_REDIRECT`. À la racine, `true` le nomme `__Host-csrftoken`."
 
 msgid "`SECURE_HSTS_SECONDS`"
 msgstr "`SECURE_HSTS_SECONDS`"
@@ -524,4 +524,7 @@ msgstr "Un serveur PostgreSQL existant convient aussi : pointez `DATABASE_URL` v
 
 #~ msgid "Set it only to manage the key yourself."
 #~ msgstr "À définir seulement pour gérer la clé vous-même."
+
+#~ msgid "CSRF cookie sent over HTTPS only. Same reading as `SECURE_SSL_REDIRECT`."
+#~ msgstr "Cookie CSRF envoyé en HTTPS seulement. Même lecture que `SECURE_SSL_REDIRECT`."
 

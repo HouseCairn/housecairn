@@ -9,7 +9,11 @@ from django.shortcuts import redirect
 from django.utils.translation import gettext as _
 
 from housecairn.accounts.adapters import MailDeliveryError
-from housecairn.accounts.services import DEVICE_COOKIE, DEVICE_COOKIE_MAX_AGE
+from housecairn.accounts.services import (
+    DEVICE_COOKIE_MAX_AGE,
+    LEGACY_DEVICE_COOKIE,
+    device_cookie_name,
+)
 
 
 class DeviceCookieMiddleware:
@@ -20,14 +24,19 @@ class DeviceCookieMiddleware:
         response = self.get_response(request)
         secret = getattr(request, "housecairn_new_device", None)
         if secret:
+            name = device_cookie_name()
+            # No path nor domain: `/`, or the prefix that core.prefix puts on every cookie.
             response.set_cookie(
-                DEVICE_COOKIE,
+                name,
                 secret,
                 max_age=DEVICE_COOKIE_MAX_AGE,
                 secure=settings.SESSION_COOKIE_SECURE,
                 httponly=True,
                 samesite="Lax",
             )
+            if name != LEGACY_DEVICE_COOKIE and LEGACY_DEVICE_COOKIE in request.COOKIES:
+                # The cookie of before has moved to the new name (docs/adr/0099).
+                response.delete_cookie(LEGACY_DEVICE_COOKIE, samesite="Lax")
         return response
 
 

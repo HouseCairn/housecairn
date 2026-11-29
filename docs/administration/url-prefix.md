@@ -69,6 +69,34 @@ HOUSECAIRN_FORWARDED_ALLOW_IPS=192.0.2.10
 - The pages, forms and static files follow the prefix of the header, since the browser is
   behind that proxy. The cookies are limited to it.
 
+## Cookie names
+
+At the root of a host name over HTTPS, the cookies of HouseCairn are named with the `__Host-`
+prefix: `__Host-sessionid`, `__Host-csrftoken`, `__Host-django_language`,
+`__Host-housecairn_device` and `__Host-messages`. A browser keeps such a cookie only when it is
+`Secure`, has `Path=/` and no `Domain`, so no other host of the domain and no page over plain
+HTTP can set or replace it ([ADR 0099](../adr/0099-host-prefix-of-the-cookies.md)).
+
+The rule, fixed at start-up for each cookie:
+
+| `HOUSECAIRN_URL_PREFIX` | `HOUSECAIRN_URL_PREFIX_HEADER` | Cookie `Secure` | Name |
+| --- | --- | --- | --- |
+| empty | empty | yes | `__Host-sessionid`, ... |
+| empty | empty | no | `sessionid`, ... |
+| set | any | any | `sessionid`, ... |
+| any | set | any | `sessionid`, ... |
+
+- Under a prefix, fixed or given by a header, the cookies keep their plain names: their path
+  is the prefix, and a browser drops a `__Host-` cookie whose path is not `/`.
+- A cookie is `Secure` unless `DEBUG` is on or its variable turns it off:
+  `SESSION_COOKIE_SECURE` for the session cookie, `CSRF_COOKIE_SECURE` for the CSRF cookie;
+  the language, known device and messages cookies follow `SESSION_COOKIE_SECURE`. Over plain
+  HTTP, without `Secure`, the names stay plain too, so that the browser keeps them.
+- HouseCairn never sets a `Domain` on its cookies.
+
+Moving an instance from the root to a prefix, or the other way, changes the names: everyone
+signs in again once.
+
 ## Links sent away
 
 A link made to leave HouseCairn is always built on the public address:

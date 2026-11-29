@@ -4,6 +4,7 @@ from collections.abc import Callable, Iterator
 from typing import Any
 
 import pytest
+from django.conf import settings
 from django.test import Client
 from django.urls import reverse
 from django.utils import translation
@@ -50,7 +51,7 @@ class TestPersonLanguage:
     ) -> None:
         agenda.update_preferences(alice, language="fr")
         instance_services.update(admin_user, {"default_language": "en"})
-        signed_in.cookies["django_language"] = "en"
+        signed_in.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
         content = page(signed_in, HTTP_ACCEPT_LANGUAGE="en")
         assert "Display preferences" not in content
         assert 'lang="fr"' in content

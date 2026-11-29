@@ -12,6 +12,7 @@ from unittest import mock
 import pytest
 from allauth.account import app_settings as allauth_settings
 from allauth.account.internal.userkit import user_id_to_str
+from django.conf import settings
 from django.core import mail
 from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.test import Client
@@ -427,7 +428,7 @@ class TestLanguage:
         # The person's choice wins: the browser, then the language cookie.
         asked = client.get(reverse("account_login"), HTTP_ACCEPT_LANGUAGE="en-GB,en;q=0.9")
         assert '<html lang="en">' in asked.text
-        client.cookies["django_language"] = "en"
+        client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
         assert '<html lang="en">' in client.get(reverse("account_login")).text
 
     def test_an_unknown_language_is_refused(self, admin_user: User) -> None:
