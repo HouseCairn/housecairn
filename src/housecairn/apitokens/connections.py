@@ -4,6 +4,7 @@ import logging
 from collections.abc import Iterable
 from datetime import timedelta
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import QuerySet
@@ -175,6 +176,22 @@ def revoke(connection: AppConnection, *, actor: User | None = None, reason: str 
             title=locked.name or _("Mobile app"),
         )
     connection.revoked_at = locked.revoked_at
+
+
+def note_expired(connection: AppConnection) -> None:
+    """Write once, in the log of the account, that the phone's sign-in came to its end.
+
+    Nothing is revoked: the connection stays listed as expired, its refresh tokens are refused
+    by their age, and the next refresh of the phone gets `invalid_grant` again without a new
+    entry. Revoking its tokens here would turn the phone's next try into a reuse.
+    """
+    audit.record_account_once(
+        "appconnection.expired",
+        connection.user,
+        about=connection.pk,
+        title=connection.name or _("Mobile app"),
+        count=int(settings.HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS),
+    )
 
 
 def revoke_connection(actor: User, connection: AppConnection) -> None:

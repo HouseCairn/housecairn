@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**Security: a phone signs in again after 90 days.** A phone of the mobile app now signs in again in the browser 90 days after it was connected, however often it was used; renewing its access no longer pushes this limit back. The phone keeps its homes and what it has not sent, and the [Connected apps](../../../screens/api-tokens.md#connected-apps) list shows it as expired. A phone connected more than 90 days before the update signs in again at its next renewal. The administrator sets another number of days with `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`: see [Mobile app](../../../administration/settings.md#mobile-app). OAuth tokens issued by the server are no longer written to the log, even with `LOG_LEVEL=DEBUG`."
+msgstr "**Sécurité : un téléphone se reconnecte après 90 jours.** Un téléphone de l'application mobile se reconnecte désormais dans le navigateur 90 jours après avoir été connecté, quel que soit son usage ; renouveler son accès ne repousse plus cette limite. Le téléphone garde ses logements et ce qu'il n'a pas envoyé, et la liste des [Applications connectées](../../../screens/api-tokens.md#connected-apps) l'indique comme expiré. Un téléphone connecté plus de 90 jours avant la mise à jour se reconnecte à son prochain renouvellement. L'administrateur fixe un autre nombre de jours avec `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS` : voir [Application mobile](../../../administration/settings.md#mobile-app). Les jetons OAuth émis par le serveur ne sont plus écrits dans le journal, même avec `LOG_LEVEL=DEBUG`."
+

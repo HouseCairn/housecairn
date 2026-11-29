@@ -50,6 +50,9 @@ class TokenListView(LoginRequiredMixin, TemplateView):
             {
                 "connection": connection,
                 "homes": sorted(home.name for home in connection.homes.all()),
+                # Past its absolute limit (docs/adr/0100): listed until revoked, while the
+                # phone signs in again.
+                "expired": connection.is_expired,
             }
             for connection in connections.connections_of(user)
         ]

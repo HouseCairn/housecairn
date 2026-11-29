@@ -599,6 +599,12 @@ HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS: int = env.int(
 HOUSECAIRN_EVENT_PAYLOAD_MAX_BYTES = 16 * 1024
 # The mobile app's client (docs/adr/0078): on unless the instance turns it off.
 HOUSECAIRN_MOBILE_APP_ENABLED: bool = _ENV.values["mobile_app_enabled"]
+# A phone signs in again this many days after its sign-in, however often it renewed its
+# access (docs/adr/0100). Read as the limits of a session: whole days from 1 to 365, an empty
+# or invalid value keeps the default.
+HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS: int = session_limits.days_variable(
+    "HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS", 90
+)
 
 # OAuth 2 with PKCE for the mobile app, by django-oauth-toolkit (docs/adr/0078): each value
 # is a rule of that record, and a test reads them back.
@@ -664,4 +670,7 @@ LOGGING = {
     "filters": {"feed_secrets": {"()": "housecairn.core.log_redaction.RedactFeedAddresses"}},
     "handlers": {"console": {"class": "logging.StreamHandler", "filters": ["feed_secrets"]}},
     "root": {"handlers": ["console"], "level": env.str("LOG_LEVEL", default="INFO")},
+    # oauthlib writes each access token it issues at DEBUG: never below INFO, whatever
+    # LOG_LEVEL says (docs/adr/0100).
+    "loggers": {"oauthlib": {"level": "INFO"}},
 }
