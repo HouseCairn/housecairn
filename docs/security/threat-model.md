@@ -52,7 +52,7 @@ algorithms in [Cryptography](cryptography.md), the kinds of data in
 | --- | --- | --- | --- |
 | Password guessing, credential stuffing | S | Rate limits of sign-in, sign-up and password reset; minimum length 12, common password list and words tied to the instance or the account refused ([Password policy](../administration/passwords.md)); second factors and passkeys. | `src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`, `MFA_*`), `src/housecairn/instance/ratelimits.py`, [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md) |
 | Bots on open sign-up | S, D | Proof of work on the sign-up page, allowed and blocked domains, mandatory email verification. | `src/housecairn/accounts/services.py`, [ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md) |
-| Stolen session cookie | S, I | `Secure`, `HttpOnly`, `SameSite=Lax` cookies, HSTS, idle and absolute session limits, list and end of sessions. | `src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) |
+| Stolen session cookie | S, I | `Secure`, `HttpOnly`, `SameSite=Lax` cookies, named `__Host-` at the root of a host name over HTTPS ([ADR 0099](../adr/0099-host-prefix-of-the-cookies.md)), HSTS, idle and absolute session limits, list and end of sessions. | `src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, [ADR 0095](../adr/0095-session-lifetime-and-list-of-sessions.md) |
 | Cross-site request forgery | T | Django's CSRF middleware on every form and on the API used with a session. | `src/housecairn/settings.py` (`MIDDLEWARE`) |
 | Script injection | T, E | Templates escape by default; a Content Security Policy without inline script or style and without other origins. | [ADR 0011](../adr/0011-no-external-resources-and-csp.md), `src/housecairn/settings.py` (`CONTENT_SECURITY_POLICY`) |
 | Clickjacking | T | `X-Frame-Options: DENY` and `frame-ancestors 'none'`, same origin only if the administrator allows it. | `src/housecairn/settings.py` (`X_FRAME_OPTIONS`), [ADR 0055](../adr/0055-serving-under-a-path-prefix.md) |
@@ -133,8 +133,11 @@ These risks are known and accepted in this version. Each says why.
   link carry their secret, because a calendar application or an email can carry
   nothing else ([ADR 0052](../adr/0052-calendar-and-secret-ics-feeds.md),
   [ADR 0020](../adr/0020-household-roles-and-invitations.md)). They are long and
-  random, stored as SHA-256 digests, revocable, and kept out of the logs
-  (`src/housecairn/core/log_redaction.py`).
+  random, stored as SHA-256 digests, revocable, and masked in the logs of the
+  application (`src/housecairn/core/log_redaction.py`, [Logs](logging.md)). The
+  masking covers the declared routes only. Logs written by earlier releases, and the
+  logs of the reverse proxy, may still hold links that work: revoke pending
+  invitations and restrict or delete the old logs.
 - **TLS is the reverse proxy's.** HouseCairn speaks plain HTTP to its reverse
   proxy, which terminates TLS ([Reverse proxy](../administration/reverse-proxy.md)).
   The link between them must stay on the same host or a trusted network.

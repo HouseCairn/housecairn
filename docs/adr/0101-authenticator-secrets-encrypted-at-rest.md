@@ -79,9 +79,10 @@ encryption of the instance secrets and a key of its own. The decision is the mai
 - The fingerprint django-allauth makes for a trusted browser reads the stored seed. That
   feature is off in HouseCairn (`MFA_TRUST_ENABLED` is not set); were it turned on, the
   migration and every new set of codes would end the trust given before.
-- **ASVS.** V6.5.2 is met for the recovery codes, encrypted rather than hashed since they
-  must be read back. V11.1.1 is met in part: the secrets of the authenticators have a key of
-  their own, still derived from the one `SECRET_KEY`.
+- **ASVS.** V6.5.2 is met in part: the seed of the recovery codes is encrypted rather than
+  hashed since it must be read back, and the requirement asks for a salted hash of lookup
+  secrets under 112 bits (the checklist says so). V11.1.1 is met in part: the secrets of the
+  authenticators have a key of their own, still derived from the one `SECRET_KEY`.
 - A later version of django-allauth that passes another value through the hook gets it
   encrypted as well; one that stores a new secret without the hook does not. The tests read
   the stored values of a TOTP and of recovery codes, so that the second case shows.

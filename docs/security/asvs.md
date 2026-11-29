@@ -15,9 +15,9 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 
 | Status | Requirements |
 | --- | --- |
-| met | 142 |
-| partial | 70 |
-| not met | 7 |
+| met | 144 |
+| partial | 74 |
+| not met | 1 |
 | not applicable | 34 |
 | Total | 253 |
 
@@ -75,9 +75,9 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | --- | --- | --- | --- | --- |
 | V3.2.1 | 1 | met | `src/housecairn/tasks/files.py`, `tests/test_tasks_files.py`, `tests/test_photos.py` | Files are served with a fixed type, Content-Disposition and nosniff; text is never served as a page. |
 | V3.2.2 | 1 | met | `src/housecairn/static/js/copy-secret.js`, `tests/test_security.py` | Scripts write text with textContent; HTML fragments come escaped from the server. |
-| V3.3.1 | 1 | partial | `src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py` | Session, CSRF and device cookies are Secure, but no cookie uses a __Host- or __Secure- prefix and the language cookie is not Secure. |
+| V3.3.1 | 1 | partial | `src/housecairn/settings.py`, `src/housecairn/core/cookies.py`, `tests/test_host_cookies.py`, [ADR 0099](../adr/0099-host-prefix-of-the-cookies.md) | Every cookie is Secure by default, the language cookie included (it follows the session cookie). `SESSION_COOKIE_SECURE` and `CSRF_COOKIE_SECURE` can be turned off for plain HTTP, and under a URL prefix or over plain HTTP the cookies keep plain names, with neither the `__Host-` nor the `__Secure-` prefix. |
 | V3.3.2 | 2 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py` | Session, CSRF and device cookies are SameSite=Lax; the language cookie carries no secret. |
-| V3.3.3 | 2 | not met | `src/housecairn/settings.py` | Cookies keep their default names, without the __Host- prefix. |
+| V3.3.3 | 2 | partial | `src/housecairn/core/cookies.py`, `src/housecairn/settings.py`, `tests/test_host_cookies.py`, [ADR 0099](../adr/0099-host-prefix-of-the-cookies.md) | At the root of a host name over HTTPS, the session, CSRF, language, known-device and messages cookies are named `__Host-<name>`, and none sets a `Domain`. The prefix is not applied when the instance is served under a URL prefix (`HOUSECAIRN_URL_PREFIX`, or a prefix header such as Home Assistant's Ingress) or over plain HTTP (`DEBUG`, or Secure turned off): a browser drops a `__Host-` cookie there, so the plain names stay and a sibling host can set them. |
 | V3.3.4 | 2 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/middleware.py` | Session, CSRF and device cookies are HttpOnly. |
 | V3.4.1 | 1 | partial | `src/housecairn/settings.py`, [ADR 0012](../adr/0012-configuration-and-security-defaults.md) | HSTS lasts one year by default, but includeSubDomains is opt-in. |
 | V3.4.2 | 1 | not applicable | `src/housecairn/settings.py` | The application sends no CORS header, so browsers keep refusing cross-origin reads. |
@@ -127,7 +127,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | Requirement | Level | Status | Evidence | Remark |
 | --- | --- | --- | --- | --- |
 | V6.1.1 | 1 | met | [ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md), [ADR 0025](../adr/0025-rate-limit-counters-and-workers.md), [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md) | Rate limits, the sign-up proof of work and the counters are documented. |
-| V6.1.2 | 2 | not met |  | No list of context-specific words is documented. |
+| V6.1.2 | 2 | met | `docs/administration/passwords.md`, `src/housecairn/accounts/password_validators.py` | The list is documented: the product name, the instance name, the host of the public address, and the address, display name and homes of the account, with how each word is read. |
 | V6.1.3 | 2 | partial | [ADR 0007](../adr/0007-authentication-and-api-tokens.md), [ADR 0018](../adr/0018-sign-in-page-and-passkeys.md), [ADR 0021](../adr/0021-per-home-single-sign-on.md), [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md) | Each sign-in pathway is documented in its own ADR, not together with a comparison of strengths. |
 | V6.2.1 | 1 | met | `src/housecairn/settings.py` | Passwords need at least 12 characters. |
 | V6.2.2 | 1 | met | `src/housecairn/accounts/forms.py` |  |
@@ -139,18 +139,18 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V6.2.8 | 1 | met | `src/housecairn/accounts/forms.py` | Password fields are not stripped or truncated. |
 | V6.2.9 | 2 | met | `src/housecairn/settings.py` | No maximum length is set on passwords. |
 | V6.2.10 | 2 | met | `src/housecairn/settings.py` | No password expiry or periodic rotation is configured. |
-| V6.2.11 | 2 | not met | `src/housecairn/settings.py` | Only similarity to the account's own attributes is checked, not a list of context words. |
+| V6.2.11 | 2 | met | `src/housecairn/accounts/password_validators.py`, `src/housecairn/settings.py` (`AUTH_PASSWORD_VALIDATORS`), `tests/test_password_context_words.py` | `ContextWordValidator` refuses a password that contains a word of that list, ignoring case, accents and simple leetspeak, on every path that sets a password (sign-up, change, reset, invitations, first-account screen, management commands). Passwords set before are not checked again. |
 | V6.2.12 | 2 | partial | `src/housecairn/settings.py` | Only Django's common password list is checked, not a breached password corpus. |
 | V6.3.1 | 1 | met | `src/housecairn/instance/ratelimits.py`, `tests/test_proxy.py`, `tests/test_admin_login.py`, [ADR 0042](../adr/0042-rate-limits-quotas-language-and-instance-name.md) |  |
 | V6.3.2 | 1 | met | `src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md) | No account ships with the application; the first administrator needs a one-time code. |
-| V6.3.3 | 2 | partial | `src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md) | Multi-factor authentication is required per home, on the decision of its owner, and is not on by default. Where a home requires it, the web screens, the API and its tokens, the phone connection, the calendar feed and the export enforce it; recovery codes alone do not count. |
+| V6.3.3 | 2 | partial | `src/housecairn/homes/sso.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_home_second_factor.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md) | Multi-factor authentication is required per home, on the decision of its owner, and is off by default; there is no instance-wide requirement, and a sign-in through a provider does not count as a factor. Where a home requires it, the web pages, the API and its tokens, the phone connection and the export enforce it, and the calendar feed leaves that home out; recovery codes alone do not count. |
 | V6.3.4 | 2 | partial | `tests/test_admin_login.py`, `tests/test_credential_boundary.py`, `tests/test_token_sso.py`, [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md) | Controls are enforced across pathways, but the pathways are not inventoried in one document. |
 | V6.4.1 | 1 | met | `src/housecairn/accounts/setup.py`, `tests/test_setup_screen.py`, `tests/test_invitations.py` | The setup code and invitation links are random, single-use and expire. |
 | V6.4.2 | 1 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/forms.py` | Accounts have no password hint or secret question. |
 | V6.4.3 | 2 | met | `src/housecairn/settings.py`, `src/housecairn/accounts/sessions.py`, `tests/test_sessions.py` (`test_resetting_the_password_ends_the_other_sessions`) | Reset does not sign in, so the second factor is still asked, and it ends the other sessions. |
 | V6.4.4 | 2 | partial | `src/housecairn/settings.py` | Recovery codes cover a lost factor; no identity proofing process is defined otherwise. |
 | V6.5.1 | 2 | met | `src/housecairn/accounts/mfa.py`, `src/housecairn/accounts/second_factor.py`, `tests/test_totp_used_once.py`, `tests/test_setup_screen.py`, [ADR 0098](../adr/0098-second-factor-required-per-home.md) | Recovery codes and the setup code are single-use, recorded in the database. The last accepted time step of the authenticator app is recorded in the database too, and a step at or before it is refused, whatever the web process and the cache. |
-| V6.5.2 | 2 | not met | `src/housecairn/settings.py` | Recovery codes are derived from a seed stored without hashing or encryption by django-allauth's default adapter. |
+| V6.5.2 | 2 | partial | `src/housecairn/accounts/mfa.py`, `src/housecairn/instance/crypto.py`, `tests/test_authenticator_secrets.py`, [ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md) | The recovery codes are not stored: django-allauth derives them from a 320-bit random seed, which is now encrypted at rest (Fernet, a key of its own) instead of stored in the clear. It is encrypted, not hashed, because it must be read back to derive the codes. The requirement asks for a salted hash of lookup secrets under 112 bits, and the 8-digit codes are under it: whoever has the database and `SECRET_KEY` can derive them. |
 | V6.5.3 | 2 | met | `src/housecairn/accounts/setup.py`, `src/housecairn/settings.py` | django-allauth and the setup code use Python's secrets module. |
 | V6.5.4 | 2 | met | `src/housecairn/settings.py` | Recovery codes have 8 digits and the setup code is long and random. |
 | V6.5.5 | 2 | met | `src/housecairn/settings.py`, `tests/test_setup_screen.py` | TOTP uses a 30 second period and the setup code expires after an hour. |
@@ -228,7 +228,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | V10.4.5 | 1 | met | `src/housecairn/apitokens/oauth.py`, `tests/test_oauth.py` | Refresh tokens rotate at each use and a reused one revokes the whole connection. |
 | V10.4.6 | 2 | met | `src/housecairn/settings.py`, `tests/test_oauth.py` | PKCE is required with S256 only; plain and missing challenges are refused. |
 | V10.4.7 | 2 | not applicable | [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md) | Dynamic client registration is not offered. |
-| V10.4.8 | 2 | not met | `src/housecairn/settings.py`, [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md) | Refresh tokens expire only after 90 days idle; a phone in use stays connected with no absolute limit. |
+| V10.4.8 | 2 | met | `src/housecairn/apitokens/oauth.py` (`ConnectionValidator`), `src/housecairn/settings.py`, `tests/test_mobile_sign_in_limit.py`, [ADR 0100](../adr/0100-absolute-lifetime-of-the-sign-in-of-a-phone.md) | A phone signs in again `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS` days after its sign-in (90 by default), however often its refresh token rotated; the 90-day idle limit stays. The access token issued just before the limit opens nothing after it. |
 | V10.4.9 | 2 | met | `src/housecairn/apitokens/connections.py`, `tests/test_connected_apps.py` | A person revokes each connected phone from the web interface. |
 | V10.4.10 | 2 | not applicable | [ADR 0078](../adr/0078-oauth-2-with-pkce-for-the-mobile-app.md) | The only OAuth client is public; there is no confidential client. |
 | V10.4.11 | 2 | met | `src/housecairn/settings.py`, `src/housecairn/apitokens/oauth_views.py`, `tests/test_oauth.py` | The client has the scopes sync and homes.create only, the latter only when ticked at consent. |
@@ -247,7 +247,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 
 | Requirement | Level | Status | Evidence | Remark |
 | --- | --- | --- | --- | --- |
-| V11.1.1 | 2 | partial | [cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md) | Rotation through SECRET_KEY_FALLBACKS is documented, but one SECRET_KEY serves signing, sessions and, through HKDF with a fixed context, the encryption of stored secrets: there is no distinct key per use, nor a lifecycle documented for each. |
+| V11.1.1 | 2 | partial | [cryptography](cryptography.md), `src/housecairn/instance/crypto.py`, `tests/test_authenticator_secrets.py`, [ADR 0060](../adr/0060-secret-key-apart-from-the-backups.md), [ADR 0101](../adr/0101-authenticator-secrets-encrypted-at-rest.md) | Rotation through SECRET_KEY_FALLBACKS is documented, and each use of the encryption at rest has its own key (an HKDF context and a prefix per use: instance settings, authenticator secrets). But every key still derives from the one SECRET_KEY, which also signs and serves sessions, and no key lifecycle (generation, schedule, retirement) follows a key management standard. |
 | V11.1.2 | 2 | met | [cryptography](cryptography.md) | The inventory of algorithms and keys, where each is used, and their rotation is documented. |
 | V11.2.1 | 2 | met | `src/housecairn/instance/crypto.py`, `src/housecairn/notifications/webpush.py`, `uv.lock` | Cryptography uses the cryptography package, Django and Python's secrets module, with no own primitive. |
 | V11.2.2 | 2 | partial | `src/housecairn/instance/crypto.py`, `src/housecairn/settings.py` | Stored secrets carry a version prefix and MultiFernet allows key rotation, but the cipher itself is fixed. |
@@ -300,7 +300,7 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 | --- | --- | --- | --- | --- |
 | V14.1.1 | 2 | met | [data](data.md) | Sensitive data is classified into protection levels. |
 | V14.1.2 | 2 | partial | [data](data.md) | Protection levels are documented, but not a full set of requirements for each level. |
-| V14.2.1 | 1 | partial | `src/housecairn/settings.py`, `src/housecairn/core/log_redaction.py`, `src/housecairn/calendar/feeds.py` | Access tokens in query strings are refused, but calendar feed and invitation links carry their secret in the URL by design. |
+| V14.2.1 | 1 | partial | `src/housecairn/settings.py`, `src/housecairn/core/log_redaction.py`, `src/housecairn/calendar/feeds.py`, `tests/test_secret_urls_in_logs.py` | Access tokens in query strings are refused, but calendar feed and invitation links carry their secret in the URL by design. The logs of the application mask them on every handler; the reverse proxy's logs, and logs written before the masking, may still hold them. |
 | V14.2.2 | 2 | partial | `src/housecairn/core/offline.py`, `src/housecairn/calendar/views.py` | Sensitive answers such as feeds and tokens are no-store, but ordinary pages are not marked against shared caches. |
 | V14.2.3 | 2 | met | `tests/test_security.py`, [ADR 0011](../adr/0011-no-external-resources-and-csp.md), [index](index.md) | No telemetry and no third-party resource; a test refuses external URLs in templates and static files. |
 | V14.2.4 | 2 | partial | `src/housecairn/instance/crypto.py`, `src/housecairn/core/log_redaction.py`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md) | Encryption of secrets, log redaction and export erasure exist, but not tied to a documented set of requirements per level. |
@@ -330,13 +330,13 @@ The threats behind these requirements are in the [threat model](threat-model.md)
 
 | Requirement | Level | Status | Evidence | Remark |
 | --- | --- | --- | --- | --- |
-| V16.1.1 | 2 | not met | `src/housecairn/settings.py` | No document lists the logs, their format, storage and access. |
+| V16.1.1 | 2 | partial | [logs](logging.md), `tests/test_audit_log_inventory.py`, `src/housecairn/settings.py` | The inventory covers the two processes of the container (gunicorn, task worker), the entry point and the audit log: events, formats, storage, access, retention, and every audit action, checked against the code by a test. The logs of the reverse proxy and of the database server are the operator's and are not inventoried; the process log has no retention of its own. |
 | V16.2.1 | 2 | partial | `src/housecairn/audit/models.py`, `src/housecairn/settings.py` | Audit entries record when, who, what and the home, but process log lines have no formatter adding time or source. |
 | V16.2.2 | 2 | partial | `src/housecairn/settings.py`, `src/housecairn/audit/models.py` | Audit times are stored as UTC, but process log lines rely on the container runtime for timestamps. |
-| V16.2.3 | 2 | partial | `src/housecairn/settings.py` | Logs go only to the console and the audit table, but there is no log inventory to compare against. |
+| V16.2.3 | 2 | partial | `src/housecairn/settings.py`, [logs](logging.md), `tests/test_secret_urls_in_logs.py` | Logs go only to the standard streams and the audit table, as the inventory says, and a test checks that every handler masks secret addresses. No test compares the handlers with the inventory. |
 | V16.2.4 | 2 | partial | `src/housecairn/settings.py`, `src/housecairn/core/gunicorn_logging.py` | Logs use the standard Python and gunicorn formats, not a structured common format. |
-| V16.2.5 | 2 | partial | `src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `src/housecairn/notifications/outbound.py` | Feed secrets and notification URLs are kept out of logs, but logging is not tied to each protection level. |
-| V16.3.1 | 2 | met | `src/housecairn/audit/signals.py`, `tests/test_audit_account.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md) | Sign-ins by password, passkey or provider, sign-outs, wrong passwords and wrong second factor codes (counted by the hour), and changes of the second factors, passkeys and password go to the audit log of the account, with the method and the type of second factor; nothing typed is kept. |
+| V16.2.5 | 2 | partial | `src/housecairn/core/log_redaction.py`, `tests/test_log_redaction.py`, `tests/test_secret_urls_in_logs.py`, `src/housecairn/notifications/outbound.py`, [logs](logging.md) | Secrets carried in addresses (calendar feed, invitations, email confirmation, password reset, the code and state of a provider callback) are masked on every handler of the process, notification addresses are kept out, and no logging call is given a password, a code or a token. Limits: the masking covers the declared routes and query names, a secret in the query string of a future route is not detected, the first-account code is written to the log on purpose, and logs written before the masking may still hold links that work. |
+| V16.3.1 | 2 | partial | `src/housecairn/audit/signals.py`, `src/housecairn/accounts/creation.py`, `tests/test_audit_account.py`, `tests/test_account_created.py`, [ADR 0097](../adr/0097-account-scope-of-the-audit-log.md) | Sign-ins by password, passkey or provider, sign-outs, wrong passwords and wrong second-factor codes (counted by the hour), changes of the second factors, passkeys and password, and the creation of every account, whatever the way (`account.created`), are logged, with the method and the type of factor; nothing typed is kept. Not logged: attempts refused by the rate limit, and no test covers a refused passkey assertion. |
 | V16.3.2 | 2 | partial | `src/housecairn/settings.py` | Django logs 403 answers as warnings, but failed authorization is not recorded as a security event. |
 | V16.3.3 | 2 | partial | `src/housecairn/audit/models.py`, [ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md), [ADR 0045](../adr/0045-generic-lists-with-other-tabs-and-audit-of-content.md) | Sensitive operations are audited, but attempts to bypass input validation or anti-automation are not logged. |
 | V16.3.4 | 2 | partial | `src/housecairn/instance/mail.py`, `src/housecairn/core/netguard.py` | Unexpected errors are logged by Django, but backend TLS failures are not always logged. |
