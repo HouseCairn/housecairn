@@ -24,8 +24,8 @@ msgstr "Sécurité et connexion"
 msgid "How you sign in and how your account is protected, at `/more/security/`, from the **Me** group of [More](more.md):"
 msgstr "Comment vous vous connectez et comment votre compte est protégé, sur `/more/security/`, depuis le groupe **Moi** de [Plus](more.md) :"
 
-msgid "**Account security**: passkeys, the authenticator app and recovery codes."
-msgstr "**Sécurité du compte** : clés d'accès, application d'authentification et codes de récupération."
+msgid "**Account security**: passkeys, the authenticator app and recovery codes. A code of the authenticator app opens one sign-in only: typed again, even within its 30 seconds, it is refused. While one of your homes requires a second factor ([Household](household.md#second-factor)), your last app or passkey cannot be removed."
+msgstr "**Sécurité du compte** : clés d'accès, application d'authentification et codes de récupération. Un code de l'application d'authentification n'ouvre qu'une seule connexion : saisi de nouveau, même dans ses 30 secondes, il est refusé. Tant qu'un de vos logements exige un second facteur ([Foyer](household.md#second-factor)), votre dernière application ou clé d'accès ne peut pas être retirée."
 
 msgid "**Password**: change it, or set one if you sign in another way."
 msgstr "**Mot de passe** : le changer, ou en définir un si vous vous connectez autrement."

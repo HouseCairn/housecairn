@@ -4,11 +4,12 @@ from typing import Any
 from uuid import UUID
 
 from allauth.core.internal import ratelimit
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import models
 from django.http import HttpRequest, HttpResponse
 from django.http.response import HttpResponseBase
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 from django.template.response import TemplateResponse
 from django.utils import translation
 from django.utils.translation import gettext as _
@@ -181,7 +182,33 @@ def home_archived_response(request: HttpRequest, home: Home) -> HttpResponse:
     return response.render()
 
 
+def second_factor_required_response(
+    request: HttpRequest, exc: services.SecondFactorRequiredError
+) -> HttpResponse:
+    """The home requires a second factor (docs/adr/0098): to the page that adds one.
+
+    A page the person opens is sent there with the reason; an action or a fragment of a
+    page gets the same reason and the link, with 403.
+    """
+    if request.method in SAFE_METHODS and not request.headers.get("HX-Request"):
+        messages.warning(request, services.second_factor_message(exc.home))
+        return redirect("mfa_index")
+    response = TemplateResponse(
+        request,
+        "homes/second_factor_required.html",
+        {
+            "home": exc.home,
+            "message": services.second_factor_message(exc.home),
+            "is_owner": services.is_owner(request.user, exc.home),
+        },
+        status=403,
+    )
+    return response.render()
+
+
 def sso_required_response(request: HttpRequest, exc: services.SsoRequiredError) -> HttpResponse:
+    if isinstance(exc, services.SecondFactorRequiredError):
+        return second_factor_required_response(request, exc)
     provider = sso.provider_named(exc.provider_id, request)
     declared = any(p.id == exc.provider_id for p in sso.declared_providers(request))
     response = TemplateResponse(
@@ -196,6 +223,10 @@ def sso_required_response(request: HttpRequest, exc: services.SsoRequiredError) 
         status=403,
     )
     return response.render()
+
+
+# The code of a home refused because the account has no second factor (docs/adr/0098).
+SECOND_FACTOR_REQUIRED = "second_factor_required"
 
 
 class SsoRequiredApiError(exceptions.PermissionDenied):
@@ -223,6 +254,15 @@ def api_exception_handler(exc: Exception, context: dict[str, Any]) -> Response |
         # results of a push to it.
         return Response(
             {"detail": archived_message(), "code": services.HOME_ARCHIVED},
+            status=status.HTTP_403_FORBIDDEN,
+        )
+    if isinstance(exc, services.SecondFactorRequiredError):
+        # Before `SsoRequiredError`, which it is a kind of (docs/adr/0098).
+        return Response(
+            {
+                "detail": services.second_factor_message(exc.home),
+                "code": SECOND_FACTOR_REQUIRED,
+            },
             status=status.HTTP_403_FORBIDDEN,
         )
     if isinstance(exc, services.SsoRequiredError):

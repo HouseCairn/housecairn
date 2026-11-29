@@ -69,6 +69,7 @@ NOT_OF_A_HOME = {
     "accounts.InstanceSetup": "the first setup of the instance",
     "accounts.KnownDevice": "the browsers an account signed in from",
     "accounts.SetupCode": "the digest of the one-time code of the first-account screen",
+    "accounts.TotpStep": "the step of the last authenticator code an account used",
     "apitokens.ApiToken": "the API tokens of a person",
     "apitokens.AppConnection": "the phones a person connected (docs/adr/0078)",
     "apitokens.ConnectionGrant": "the authorization code of a connected phone",

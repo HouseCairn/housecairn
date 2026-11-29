@@ -244,6 +244,12 @@ CASES: list[Case] = [
         lambda c: reverse("homes:required-provider", args=[c["home"].id]),
         {"provider": "unknown"},
     ),
+    (
+        # The owner has no second factor yet: requiring one is refused (docs/adr/0098).
+        "household-second-factor",
+        lambda c: reverse("homes:required-second-factor", args=[c["home"].id]),
+        {"required": "on"},
+    ),
     ("instance-invite", lambda c: reverse("instance:invite"), {"email": "not an address"}),
     (
         "member-role",
@@ -521,7 +527,7 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     "apitokens/consent.html": ["app-consent"],
     "homes/delete.html": ["home-delete"],
     "homes/home_form.html": ["home-create", "home-edit"],
-    "homes/household.html": ["household-invite", "household-provider"],
+    "homes/household.html": ["household-invite", "household-provider", "household-second-factor"],
     "homes/import.html": ["home-import"],
     "homes/invitation.html": ["home-invitation"],
     "homes/member.html": ["member-role"],

@@ -154,6 +154,10 @@ class ConsentView(dot_views.AuthorizationView):  # type: ignore[misc]
                 form.add_error("homes", exc)
                 invalid: HttpResponse = self.form_invalid(form)
                 return invalid
+            except home_services.SecondFactorRequiredError as exc:
+                form.add_error("homes", home_services.second_factor_message(exc.home))
+                refused: HttpResponse = self.form_invalid(form)
+                return refused
             except home_services.SsoRequiredError as exc:
                 provider = sso.provider_named(exc.provider_id, self.request)
                 form.add_error(

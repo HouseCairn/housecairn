@@ -137,6 +137,9 @@ msgstr "Connexion exigée pour ouvrir ce logement"
 msgid "No requirement"
 msgstr "Aucune exigence"
 
+msgid "Require a second factor to open this home"
+msgstr "Exiger un second facteur pour ouvrir ce logement"
+
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -211,6 +214,9 @@ msgstr "Où se trouve le logement, pour les saisons : le printemps commence en m
 
 msgid "required sign-in provider"
 msgstr "fournisseur de connexion exigé"
+
+msgid "second factor required"
+msgstr "second facteur exigé"
 
 msgid "archived at"
 msgstr "archivé le"
@@ -413,11 +419,18 @@ msgstr "Ce logement exige une connexion par %(provider)s."
 msgid "The invitation is saved, but the email could not be sent. Send it again later."
 msgstr "L'invitation est enregistrée, mais l'e-mail n'a pas pu être envoyé. Renvoyez-la plus tard."
 
+#, python-format
+msgid "%(home)s opens only for accounts with a second factor. Add an authenticator app or a passkey, then open the home again."
+msgstr "%(home)s ne s'ouvre qu'aux comptes dotés d'un second facteur. Ajoutez une application d'authentification ou une clé d'accès, puis rouvrez le logement."
+
 msgid "This sign-in provider is not offered by this instance."
 msgstr "Cette instance ne propose pas ce fournisseur de connexion."
 
 msgid "Sign in through this provider first, then require it for the home."
 msgstr "Connectez-vous d'abord par ce fournisseur, puis exigez-le pour le logement."
+
+msgid "Add a second factor to your account first, an authenticator app or a passkey, then require one for the home."
+msgstr "Ajoutez d'abord un second facteur à votre compte, une application d'authentification ou une clé d'accès, puis exigez-en un pour le logement."
 
 msgid "This home's sign-in provider is still offered by this instance."
 msgstr "Le fournisseur de connexion de ce logement est toujours proposé par cette instance."
@@ -585,6 +598,9 @@ msgstr "Propriété transférée. Vous êtes désormais membre."
 
 msgid "Sign-in requirement saved."
 msgstr "Exigence de connexion enregistrée."
+
+msgid "Second factor requirement saved."
+msgstr "Exigence de second facteur enregistrée."
 
 #, python-format
 msgid "Welcome to %(home)s."
@@ -765,6 +781,9 @@ msgstr "Créer le logement"
 msgid "My homes"
 msgstr "Mes logements"
 
+msgid "Second factor required"
+msgstr "Second facteur exigé"
+
 #, python-format
 msgid "%(provider)s required"
 msgstr "%(provider)s exigé"
@@ -823,6 +842,15 @@ msgstr "Connexion"
 
 msgid "When a provider is required, members open this home only after signing in through it, not with a password or a passkey alone. Set it from a session signed in through that provider."
 msgstr "Quand un fournisseur est exigé, les membres n'ouvrent ce logement qu'après s'être connectés par lui, pas avec un mot de passe ou une passkey seuls. Réglez-le depuis une session connectée par ce fournisseur."
+
+msgid "Second factor"
+msgstr "Second facteur"
+
+msgid "When it is required, members open this home only if their account has a second factor, an authenticator app or a passkey; recovery codes alone do not count. Add one to your own account first."
+msgstr "Quand il est exigé, les membres n'ouvrent ce logement que si leur compte a un second facteur, une application d'authentification ou une clé d'accès ; les codes de récupération seuls ne comptent pas. Ajoutez-en d'abord un à votre propre compte."
+
+msgid "Members open this home only with a second factor on their account."
+msgstr "Les membres n'ouvrent ce logement qu'avec un second facteur sur leur compte."
 
 #, python-format
 msgid "Members open this home by signing in through %(provider)s."
@@ -968,6 +996,15 @@ msgstr "Restaurer : le logement revient tel qu'il était, avec les mêmes identi
 
 msgid "Restore as a copy: a new home next to the original, with new identifiers for everything it holds and its own copy of every file. The original is not touched. Its members and invitations are not copied: you are the only member of the copy. Its QR labels get new codes. Only an owner of the original may copy it while it is on this instance."
 msgstr "Restaurer comme copie : un nouveau logement à côté de l'original, avec de nouveaux identifiants pour tout ce qu'il contient et sa propre copie de chaque fichier. L'original n'est pas modifié. Ses membres et ses invitations ne sont pas copiés : vous êtes le seul membre de la copie. Ses étiquettes QR reçoivent de nouveaux codes. Seul un propriétaire de l'original peut le copier tant qu'il est sur cette instance."
+
+msgid "Add a second factor"
+msgstr "Ajouter un second facteur"
+
+msgid "An owner of the home set this rule; only an owner can lift it."
+msgstr "Un propriétaire du logement a posé cette règle ; seul un propriétaire peut la lever."
+
+msgid "Whatever the requirement, you can leave this home without a second factor."
+msgstr "Quelle que soit l'exigence, vous pouvez quitter ce logement sans second facteur."
 
 #, python-format
 msgid "This home opens only after signing in through %(provider)s."

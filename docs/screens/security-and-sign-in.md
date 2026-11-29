@@ -3,7 +3,10 @@
 How you sign in and how your account is protected, at `/more/security/`, from
 the **Me** group of [More](more.md):
 
-- **Account security**: passkeys, the authenticator app and recovery codes.
+- **Account security**: passkeys, the authenticator app and recovery codes. A code of the
+  authenticator app opens one sign-in only: typed again, even within its 30 seconds, it is
+  refused. While one of your homes requires a second factor
+  ([Household](household.md#second-factor)), your last app or passkey cannot be removed.
 - **Password**: change it, or set one if you sign in another way.
 - **Sessions**: the browsers where you are signed in; sign out one of them, or all the
   others ([Sessions](sessions.md)).

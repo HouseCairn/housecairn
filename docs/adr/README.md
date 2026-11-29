@@ -94,3 +94,4 @@ later record supersedes it.
 | [0095](0095-session-lifetime-and-list-of-sessions.md) | Sessions end after a week unused and a month in any case, and each person lists theirs | 2026-11-28 |
 | [0096](0096-contract-of-the-api-v1-checked-against-the-last-release.md) | The contract of /api/v1 is checked against the schema of the last release | 2026-11-28 |
 | [0097](0097-account-scope-of-the-audit-log.md) | Account scope of the audit log: sign-ins and second factors | 2026-11-28 |
+| [0098](0098-second-factor-required-per-home.md) | A second factor required per home, and one use per authenticator code | 2026-11-29 |

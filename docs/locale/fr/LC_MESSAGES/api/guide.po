@@ -109,8 +109,8 @@ msgstr "Pas de jeton, ou un jeton faux, expiré ou révoqué."
 msgid "`403`"
 msgstr "`403`"
 
-msgid "The token lacks the scope, your role does not allow it (a read-only member that writes), or the route is for a person signed in. A home that requires a sign-in provider answers `403` with `\"code\": \"sso_required\"` and the provider, until the session signs in through it."
-msgstr "Il manque la portée au jeton, votre rôle ne le permet pas (un membre en lecture seule qui écrit), ou la route est réservée à une personne connectée. Un logement qui impose un fournisseur de connexion répond `403` avec `\"code\": \"sso_required\"` et le fournisseur, tant que la session ne s'est pas connectée par lui."
+msgid "The token lacks the scope, your role does not allow it (a read-only member that writes), or the route is for a person signed in. A home that requires a sign-in provider answers `403` with `\"code\": \"sso_required\"` and the provider, until the session signs in through it. A home that requires a second factor answers `403` with `\"code\": \"second_factor_required\"` while the account has none; `requires_second_factor` says which homes do."
+msgstr "Il manque la portée au jeton, votre rôle ne le permet pas (un membre en lecture seule qui écrit), ou la route est réservée à une personne connectée. Un logement qui impose un fournisseur de connexion répond `403` avec `\"code\": \"sso_required\"` et le fournisseur, tant que la session ne s'est pas connectée par lui. Un logement qui exige un second facteur répond `403` avec `\"code\": \"second_factor_required\"` tant que le compte n'en a pas ; `requires_second_factor` indique les logements concernés."
 
 msgid "`404`"
 msgstr "`404`"

@@ -92,6 +92,9 @@ class TokenCreateView(LoginRequiredMixin, FormView[TokenForm]):
         except ValidationError as exc:
             form.add_error(None, exc)
             return self.form_invalid(form)
+        except home_services.SecondFactorRequiredError as exc:
+            form.add_error("homes", home_services.second_factor_message(exc.home))
+            return self.form_invalid(form)
         except home_services.SsoRequiredError as exc:
             provider = sso.provider_named(exc.provider_id, self.request)
             form.add_error(
@@ -189,6 +192,9 @@ class ConnectionEditView(LoginRequiredMixin, FormView[ConnectionForm]):
             )
         except ValidationError as exc:
             form.add_error(None, exc)
+            return self.form_invalid(form)
+        except home_services.SecondFactorRequiredError as exc:
+            form.add_error("homes", home_services.second_factor_message(exc.home))
             return self.form_invalid(form)
         except home_services.SsoRequiredError as exc:
             provider = sso.provider_named(exc.provider_id, self.request)

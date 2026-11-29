@@ -73,6 +73,8 @@ by the `icalendar` library in the tests.
   account is deactivated or deleted, or when the home is deleted.
 - A home that requires a sign-in provider has no feed, since the address cannot prove which
   provider opened a session.
+- A home that requires a second factor has no feed either: the address proves no second
+  factor.
 - The address is in the URL, so it can end up in logs. HouseCairn masks it itself: its access
   log and its warnings write `/calendar/feed/***.ics`. **Your reverse proxy writes it too**, and
   HouseCairn cannot change that: turn off or mask the access log of that path there (nginx

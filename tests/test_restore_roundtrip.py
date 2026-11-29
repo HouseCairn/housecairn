@@ -5,6 +5,10 @@ with everything it holds, and restored from its archive; the rows are compared f
 field, the many-to-many links set by set, and the files byte for byte.
 """
 
+import hashlib
+import io
+import json
+import zipfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -129,6 +133,56 @@ def test_from_the_web_only_the_person_restoring_is_matched(
     task = next(iter(snapshot(home.id)["tasks"].values()))
     assert task["assignee"] is None
     assert member.memberships.count() == 0
+
+
+def _without_second_factor_rule(data: bytes) -> bytes:
+    """The archive as a release of before the rule made it: no `requires_second_factor`."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        files = {name: archive.read(name) for name in archive.namelist()}
+    homes = json.loads(files["data/homes.json"])
+    del homes["home"]["requires_second_factor"]
+    files["data/homes.json"] = json.dumps(homes).encode()
+    manifest = json.loads(files["manifest.json"])
+    manifest["entries"]["data/homes.json"] = {
+        "sha256": hashlib.sha256(files["data/homes.json"]).hexdigest(),
+        "size": len(files["data/homes.json"]),
+    }
+    files["manifest.json"] = json.dumps(manifest).encode()
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as archive:
+        for name, body in files.items():
+            archive.writestr(name, body)
+    return out.getvalue()
+
+
+def test_the_sign_in_rules_of_the_home_come_back(alice: User, alice_home: Home) -> None:
+    """The provider and the second factor a home requires are both in its archive."""
+    Home.objects.filter(pk=alice_home.pk).update(
+        required_provider="example", requires_second_factor=True
+    )
+    home = Home.objects.get(pk=alice_home.pk)
+    archive = archive_bytes(home)
+    assert export_data(archive)["home"]["requires_second_factor"] is True
+    services.erase_home(home)
+
+    result = restore.restore_bytes(alice, archive)
+
+    assert result.home.id == home.id
+    restored = Home.objects.get(pk=home.id)
+    assert restored.required_provider == "example"
+    assert restored.requires_second_factor is True
+
+
+def test_an_archive_without_the_second_factor_rule_requires_none(
+    alice: User, alice_home: Home
+) -> None:
+    Home.objects.filter(pk=alice_home.pk).update(requires_second_factor=True)
+    archive = _without_second_factor_rule(archive_bytes(Home.objects.get(pk=alice_home.pk)))
+    services.erase_home(alice_home)
+
+    restore.restore_bytes(alice, archive)
+
+    assert Home.objects.get(pk=alice_home.pk).requires_second_factor is False
 
 
 def test_no_secret_of_a_person_or_of_the_instance_is_in_the_archive(

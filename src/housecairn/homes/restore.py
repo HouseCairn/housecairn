@@ -763,6 +763,15 @@ def _home_values(document: dict[str, Any], version: int) -> tuple[uuid.UUID, dic
                 raise ValueError(name)
         except (ValueError, TypeError, ValidationError):
             raise _bad("home", 0, name) from None
+    # The second factor the home requires (docs/adr/0098) came after format 4, without a new
+    # version: an archive made before has none, and its home requires none, as the migration
+    # left every home.
+    try:
+        values["requires_second_factor"] = _parse(
+            fields["requires_second_factor"], raw.get("requires_second_factor", False)
+        )
+    except (ValueError, TypeError):
+        raise _bad("home", 0, "requires_second_factor") from None
     try:
         home_id = uuid.UUID(str(raw.get("id")))
     except ValueError:

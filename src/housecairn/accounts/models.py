@@ -183,3 +183,24 @@ class SetupCode(models.Model):
 
     def __str__(self) -> str:
         return f"{self.created_at:%Y-%m-%d %H:%M}"
+
+
+class TotpStep(models.Model):
+    """The last time step of an authenticator code accepted for an account (docs/adr/0098).
+
+    A code of the authenticator app opens one sign-in only: the step it belongs to is kept
+    here, in the database that every web process shares, and a code of that step or an
+    earlier one is refused. Never the code itself, only the number of its 30-second step.
+    """
+
+    user = models.OneToOneField(
+        "accounts.User", on_delete=models.CASCADE, primary_key=True, related_name="+"
+    )
+    step = models.BigIntegerField(_("time step"))
+
+    class Meta:
+        verbose_name = _("last authenticator code step")
+        verbose_name_plural = _("last authenticator code steps")
+
+    def __str__(self) -> str:
+        return str(self.step)

@@ -96,7 +96,18 @@ def schema() -> dict[str, Any]:
             "required": ["app", "sections"],
         }
         if app == "homes":
-            body["properties"]["home"] = {"type": "object"}
+            body["properties"]["home"] = {
+                "type": "object",
+                "properties": {
+                    # Optional: added to format 4 after its first release (docs/adr/0098).
+                    "requires_second_factor": {
+                        "type": "boolean",
+                        "description": (
+                            "Members open the home only with a second factor; false when absent."
+                        ),
+                    },
+                },
+            }
             body["properties"]["people"] = {
                 "type": "array",
                 "items": {

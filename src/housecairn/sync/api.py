@@ -99,7 +99,8 @@ def readable_home(request: Request, home_id: uuid.UUID) -> Home:
 
     Erased while bound to this connection: 410 `home_gone`. Not one of its homes, or one its
     account left: 404. A home that requires a sign-in this connection was not made with: 403
-    `sso_required`, as for an API token.
+    `sso_required`, as for an API token; one that requires a second factor the account has
+    not: 403 `second_factor_required`.
     """
     if reading.was_bound_when_erased(home_id, _connection(request).pk):
         raise home_gone()
@@ -125,7 +126,7 @@ REFUSED: dict[int, OpenApiResponse] = {
     403: OpenApiResponse(
         description=(
             "`sync_needs_connection` (an API token or a session), the scope `sync` missing, "
-            "`insecure_transport`, or `sso_required`."
+            "`insecure_transport`, `sso_required`, or `second_factor_required`."
         )
     ),
     429: OpenApiResponse(description="Too many requests from this connection."),

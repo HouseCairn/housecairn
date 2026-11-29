@@ -72,7 +72,19 @@
         <button type="submit" class="button-secondary button-block">{% translate "Save" %}</button>
       </form>
     {% endif %}
+    {% if not home.is_archived %}
+      <h2>{% translate "Second factor" %}</h2>
+      <form method="post" action="{% url 'homes:required-second-factor' home_id=home.id %}" class="card">
+        {% csrf_token %}
+        {% next_field %}
+        {% include "components/form_errors.html" with form=second_factor_form only %}
+        {{ second_factor_form.as_p }}
+        <p class="small">{% translate "When it is required, members open this home only if their account has a second factor, an authenticator app or a passkey; recovery codes alone do not count. Add one to your own account first." %}</p>
+        <button type="submit" class="button-secondary button-block">{% translate "Save" %}</button>
+      </form>
+    {% endif %}
   {% else %}
+    {% if home.requires_second_factor %}<p class="small">{% translate "Members open this home only with a second factor on their account." %}</p>{% endif %}
     {% if required_provider %}<p class="small">{% blocktranslate with provider=required_provider.name %}Members open this home by signing in through {{ provider }}.{% endblocktranslate %}</p>{% endif %}
     <p class="small">{% translate "Only owners invite people and change roles." %}</p>
   {% endif %}

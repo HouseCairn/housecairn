@@ -58,7 +58,7 @@ published with this documentation (the ones of [version 3](../_static/schemas/ho
 
 | Document | Sections |
 | --- | --- |
-| `homes` | `home` (id, name, currency, hemisphere, sign-in requirement, `archived_at`, dates), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link). |
+| `homes` | `home` (id, name, currency, hemisphere, sign-in requirement, second factor requirement, `archived_at`, dates), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link). |
 | `events` | `events` received, without the token they came with. |
 | `rooms` | `rooms` (with the room memory), `items`, `photos`. |
 | `stock` | `stock_items`, `stock_suppliers`, `stock_movements`. The quantity in stock is the sum of the movements. |
@@ -104,6 +104,7 @@ instance that is upgraded, so that a restored archive holds what that instance w
 
 | Section | Field | Missing from | Value when missing |
 | --- | --- | --- | --- |
+| `home` | `requires_second_factor` | every version, made by 0.6.0 or earlier | `false` |
 | `stock_items` | `unit_price` | versions 2 and 3 made before 0.3.0 | `null` |
 | `items` | `ean`, `warranty_provider`, `warranty_provider_name` | versions 2 and 3; optional in every version (an archive of 0.4.0 or later always has them) | empty |
 | `items` | `warranty_duration_unit` | the same | `"year"` |
@@ -301,6 +302,11 @@ too, until the rule is lifted: the owner opens the locked page and chooses
 **Remove the sign-in requirement**, or the administrator uses **Remove these
 requirements** on the instance page
 ([Requiring single sign-on for a home](oidc.md#requiring-single-sign-on-for-a-home)).
+
+A home that required a second factor of its members still requires one once
+restored, or copied. Whoever restores it, or is matched, without an
+authenticator app or a passkey on their account adds one from **Account
+security** to open it ([Household](../screens/household.md#second-factor)).
 
 ## Deletion of a home
 

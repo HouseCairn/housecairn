@@ -61,7 +61,7 @@ fields a model lists in `SYNC_DERIVED` (`tasks.occurrence.visible_from`): they a
 every side and never synced (mobile ADR 0003). Dates are `YYYY-MM-DD`, amounts decimal strings
 with the places of their field (`12.50`). An application adjusts that for a model with
 `rows.register(model, rows.Spec(...))` in its `ready()`: columns left out (`homes.home` does not
-send `required_provider`, a rule of the instance), fields without a column (a photo sends its
+send `required_provider` nor `requires_second_factor`, the sign-in rules of the home), fields without a column (a photo sends its
 file as `image`, a reference with the size, type and dimensions of the stored picture, and no
 thumbnail; an attachment and a file of a project send theirs as `file`, see `sync.files`), and
 fields that read as the clock of their own write (`homes.home.archived_at`: an

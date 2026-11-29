@@ -56,3 +56,25 @@ through that provider; the
 homes list marks the homes it locks. If the instance stops offering that
 provider, the page that asks for it offers owners **Remove the sign-in
 requirement**.
+
+## Second factor
+
+An owner can require that members open this home only if their account has a second
+factor: an authenticator app or a passkey. Recovery codes alone do not count. The rule
+holds for every role, read-only members included, and for every way in: the screens, the
+API and its tokens, the connected phones and the export. A home that requires a second
+factor is left out of the [calendar feed](../guides/calendar.md), whose address proves no
+second factor.
+
+- A member without one who opens the home is sent to **Account security** to add one,
+  with the reason; their other homes and their account stay open, and they can still
+  leave the home. The homes list marks the home **Second factor required**.
+- An owner sets the rule only once their own account has a second factor, so that they
+  cannot lock themselves out; on this tab, or by the API from a session signed in
+  (`requires_second_factor`), never with an API token.
+- While a home requires one, the last authenticator app or passkey of a member cannot be
+  removed: add another one first, or ask an owner to lift the rule.
+
+Setting and lifting the rule are written in the [audit log](audit.md). A sign-in through
+a provider is no second factor of its own
+([ADR 0098](../adr/0098-second-factor-required-per-home.md)).

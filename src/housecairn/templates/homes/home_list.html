@@ -13,7 +13,7 @@
               <span class="row-title">{{ row.home.name }}</span>
               <span class="row-text">{{ row.home.currency }}</span>
             </span>
-            {% if row.locked %}<span class="pill pill-warning">{% blocktranslate with provider=row.provider.name %}{{ provider }} required{% endblocktranslate %}</span>{% endif %}
+            {% if row.locked %}<span class="pill pill-warning">{% if row.second_factor %}{% translate "Second factor required" %}{% else %}{% blocktranslate with provider=row.provider.name %}{{ provider }} required{% endblocktranslate %}{% endif %}</span>{% endif %}
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
         </li>
@@ -46,7 +46,7 @@
               <span class="row-title">{{ row.home.name }}</span>
               <span class="row-text">{{ row.home.currency }}</span>
             </span>
-            {% if row.locked %}<span class="pill pill-warning">{% blocktranslate with provider=row.provider.name %}{{ provider }} required{% endblocktranslate %}</span>{% endif %}
+            {% if row.locked %}<span class="pill pill-warning">{% if row.second_factor %}{% translate "Second factor required" %}{% else %}{% blocktranslate with provider=row.provider.name %}{{ provider }} required{% endblocktranslate %}{% endif %}</span>{% endif %}
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
         </li>

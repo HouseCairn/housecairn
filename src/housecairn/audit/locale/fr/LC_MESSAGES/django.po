@@ -52,6 +52,12 @@ msgstr "Connexion par %(provider)s exigée"
 msgid "Sign-in requirement removed"
 msgstr "Exigence de connexion retirée"
 
+msgid "Second factor required of the members"
+msgstr "Second facteur exigé des membres"
+
+msgid "Second factor requirement removed"
+msgstr "Exigence de second facteur retirée"
+
 msgid "Home exported"
 msgstr "Logement exporté"
 

@@ -7,6 +7,7 @@ from django.views.generic import RedirectView
 from django.views.i18n import set_language
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerSplitView
 
+from housecairn.accounts import mfa as account_mfa
 from housecairn.accounts import views as account_views
 from housecairn.audit import views as audit_views
 from housecairn.budget import views as budget_views
@@ -113,6 +114,8 @@ urlpatterns = [
     path("accounts/password/reset/done/", account_views.password_reset_done),
     # The person's sessions, with an end for each one (docs/adr/0095); allauth's name.
     path("accounts/sessions/", account_views.SessionsView.as_view()),
+    # Removing a passkey keeps the last second factor a home requires (docs/adr/0098).
+    path("accounts/2fa/webauthn/keys/<int:pk>/remove/", account_mfa.remove_webauthn),
     path("accounts/", include("allauth.urls")),
     path("admin/", admin.site.urls),
     path("api/v1/", include("housecairn.api_urls")),
