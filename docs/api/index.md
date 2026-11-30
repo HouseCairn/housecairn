@@ -12,6 +12,9 @@ web interface: every request only sees the homes of its user
 - **Versioned and stable**: version 1 only gets additions, checked against the schema of
   the last release; see [Stability of the API](#stability-of-the-api).
 - **Cursor pagination**, up to 200 items per page.
+  Two lists are the exception and answer a plain array: the notification channels (at most 10 per
+  person) and the push devices (at most 5 per person); a request over the ceiling is a 400
+  ([ADR 0102](../adr/0102-two-lists-of-notifications-stay-unpaginated.md)).
 - **Updates** with `PATCH`; `PUT` is not offered.
 - **Authentication** by API token, `Authorization: Bearer hc_...`, with the
   scopes `read`, `write` and `events`, bound to one or more homes and expiring
@@ -218,6 +221,9 @@ web interface: every request only sees the homes of its user
   scope reads them (any other token gets a 403); adding, renaming, deleting and testing a
   channel and changing the reminders are for the person signed in, and a token gets a 403
   there. Someone else's channel is a 404.
+  The lists of channels (`/api/v1/me/notification-channels/`, at most 10) and of push devices
+  (`/api/v1/me/push-devices/`, at most 5) are not paginated: each answers a plain array, bounded by
+  the ceiling above ([ADR 0102](../adr/0102-two-lists-of-notifications-stay-unpaginated.md)).
 - **Calendar** ([ADR 0052](../adr/0052-calendar-and-secret-ics-feeds.md)):
   `GET /api/v1/calendar/?from=YYYY-MM-DD&to=YYYY-MM-DD` returns the occurrences of the
   caller's homes (at most 400 days; `truncated` tells when the limit of 5 000 entries, or of 1 000 repeating

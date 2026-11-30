@@ -98,3 +98,4 @@ later record supersedes it.
 | [0099](0099-host-prefix-of-the-cookies.md) | The cookies take the `__Host-` prefix when served at the root over HTTPS | 2026-11-29 |
 | [0100](0100-absolute-lifetime-of-the-sign-in-of-a-phone.md) | A phone signs in again 90 days after its sign-in, however often it renewed | 2026-11-29 |
 | [0101](0101-authenticator-secrets-encrypted-at-rest.md) | The secrets of the authenticator app and of the recovery codes are encrypted at rest | 2026-11-29 |
+| [0102](0102-two-lists-of-notifications-stay-unpaginated.md) | Two lists of notifications stay unpaginated, each held by a ceiling | 2026-11-30 |
