@@ -655,9 +655,8 @@ def _check_free(home_id: uuid.UUID, prepared: list[Prepared]) -> None:
     if taken:
         raise _refuse(
             _(
-                "This instance already holds the objects of this archive: the home it was made "
-                "from is still here, or the archive was restored already. Restore it as a "
-                "copy, delete that home first, or restore on another instance."
+                "This home is already here, or the archive was restored already. Restore it as "
+                "a copy instead."
             )
         )
 

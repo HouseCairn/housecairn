@@ -51,10 +51,6 @@ msgstr "Budget"
 msgid "You can split it later."
 msgstr "Vous pourrez le répartir ensuite."
 
-#, python-format
-msgid "The season follows the hemisphere of the home (%(hemisphere)s): change it in the settings of the home."
-msgstr "La saison suit l'hémisphère du logement (%(hemisphere)s) : modifiez-le dans les réglages du logement."
-
 msgid "Give a duration between a minute and a year."
 msgstr "Indiquez une durée comprise entre une minute et un an."
 
@@ -246,9 +242,6 @@ msgstr "prévu"
 
 msgid "paid"
 msgstr "payé"
-
-msgid "What has been paid so far; Sure will check it against the real payments."
-msgstr "Ce qui a été payé jusqu'ici ; Sure le rapprochera des paiements réels."
 
 msgid "budget line"
 msgstr "ligne de budget"

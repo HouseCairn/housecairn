@@ -4,7 +4,7 @@
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
   <h1>{% translate "QR labels" %}</h1>
-  <p class="small">{% translate "Tick what to label, choose a layout and print the sheet. Scanning a sticker opens the page of the object, for the members of this home." %}</p>
+  <p class="small">{% translate "Tick, choose a layout, print." %}</p>
   {% if sections %}
     <form method="post" action="{% url 'labels:print' home_id=home.id %}" class="card">
       {% csrf_token %}
@@ -35,6 +35,7 @@
       </div>
     </form>
   {% else %}
-    <p class="empty">{% translate "Nothing to label yet: add rooms, items or stock items first." %}</p>
+    <p class="empty">{% translate "Nothing to label yet." %}</p>
+    {% if can_write %}<a class="button" href="{% url_with_next 'rooms:create' home_id=home.id %}">{% translate "Add a room" %}</a>{% endif %}
   {% endif %}
 {% endblock content %}

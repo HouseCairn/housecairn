@@ -621,10 +621,7 @@ def take_preview(actor: Any, home: Home, token: str) -> tuple[ImportPreview, dic
 
 
 def preview_invalid_message() -> str:
-    return _(
-        "This preview cannot be confirmed any more: it has expired, was already used, or "
-        "was made for another person or another home. Choose the files again."
-    )
+    return _("This preview has expired or was already used. Choose the files again.")
 
 
 # --- The entities ------------------------------------------------------------------------

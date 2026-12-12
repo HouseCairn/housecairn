@@ -33,5 +33,4 @@ class PreferencesForm(LabelAboveMixin, forms.ModelForm[DisplayPreference]):
             label=_("Language"),
             required=False,
             choices=[("", _("Automatic (browser, then instance default)")), *settings.LANGUAGES],
-            help_text=_("Applies to every page you open, on every device you sign in from."),
         )

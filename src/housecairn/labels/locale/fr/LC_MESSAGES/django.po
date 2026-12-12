@@ -108,8 +108,8 @@ msgstr "Créer une nouvelle étiquette"
 msgid "Revoke the label"
 msgstr "Révoquer l'étiquette"
 
-msgid "Tick what to label, choose a layout and print the sheet. Scanning a sticker opens the page of the object, for the members of this home."
-msgstr "Cochez ce qu'il faut étiqueter, choisissez une mise en page et imprimez la planche. Scanner un autocollant ouvre la page de l'objet, pour les membres de ce logement."
+msgid "Tick, choose a layout, print."
+msgstr "Cochez, choisissez une mise en page, imprimez."
 
 msgid "No label yet"
 msgstr "Pas encore d'étiquette"
@@ -130,5 +130,8 @@ msgstr "Vous pouvez imprimer les étiquettes qui existent ; les membres qui peuv
 msgid "Print the labels"
 msgstr "Imprimer les étiquettes"
 
-msgid "Nothing to label yet: add rooms, items or stock items first."
-msgstr "Rien à étiqueter pour l'instant : ajoutez d'abord des pièces, des éléments ou des articles."
+msgid "Nothing to label yet."
+msgstr "Rien à étiqueter pour l'instant."
+
+msgid "Add a room"
+msgstr "Ajouter une pièce"

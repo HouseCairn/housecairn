@@ -181,7 +181,7 @@ class BudgetLine(HomeOwnedModel):
     paid = money_field(
         _("paid"),
         default=ZERO,
-        help_text=_("What has been paid so far; Sure will check it against the real payments."),
+        help_text=_("What has been paid so far."),
     )
 
     class Meta:

@@ -488,8 +488,8 @@ msgstr "Se termine le %(date)s."
 msgid "New contractor"
 msgstr "Nouvel intervenant"
 
-msgid "Only used with Add a contractor… in the list above. The contractor joins the home when you save the item; complete it on its sheet."
-msgstr "Utilisé seulement avec « Ajouter un intervenant… » dans la liste ci-dessus. L'intervenant rejoint le logement à l'enregistrement de l'élément ; complétez-le ensuite sur sa fiche."
+msgid "Added to the home with the item. Complete its sheet later."
+msgstr "Ajouté au logement avec l'élément. Complétez sa fiche ensuite."
 
 msgid "Links and notes"
 msgstr "Liens et notes"

@@ -36,7 +36,7 @@ class TemplateForm(LabelAboveMixin, forms.Form):
         label=_("First date"),
         required=False,
         widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
-        help_text=_("Left empty, the tasks have no date until you give them one."),
+        help_text=_("Optional."),
     )
 
     def __init__(self, *args: Any, home: Home, **kwargs: Any) -> None:
@@ -49,9 +49,7 @@ def equipment_field() -> forms.MultipleChoiceField:
     """The equipment checked when a home is created: each adds the tasks of its templates."""
     return forms.MultipleChoiceField(
         label=_("What the home has"),
-        help_text=_(
-            "Each one checked adds its usual maintenance tasks. You can change them later."
-        ),
+        help_text=_("Adds their usual upkeep tasks."),
         choices=[(e.id, e.name.get()) for e in task_templates.library().equipment],
         widget=forms.CheckboxSelectMultiple,
         required=False,

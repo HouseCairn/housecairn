@@ -3,12 +3,37 @@
 from typing import Any, cast
 
 from django import forms
+from django.urls import reverse
+from django.utils.html import format_html
+from django.utils.safestring import SafeString
+from django.utils.translation import gettext
 
 from housecairn.accounts import names
 from housecairn.accounts.models import User
 from housecairn.accounts.names import person_name
 
 _DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
+
+
+def season_help(home: Any) -> SafeString:
+    """The help of a season field: the hemisphere of the home, and a link to change it.
+
+    The predefined seasons follow the hemisphere (docs/adr/0045); the help shows which one, as a
+    state, and where to change it (design/patterns.md, Words).
+    """
+    from housecairn.homes.models import Hemisphere
+
+    hemisphere = (
+        gettext("Southern hemisphere")
+        if home.hemisphere == Hemisphere.SOUTH
+        else gettext("Northern hemisphere")
+    )
+    return format_html(
+        '{} · <a href="{}">{}</a>',
+        hemisphere,
+        reverse("homes:edit", args=[home.id]),
+        gettext("Change"),
+    )
 
 
 class MultipleFileInput(forms.FileInput):

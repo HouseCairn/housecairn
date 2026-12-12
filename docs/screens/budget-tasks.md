@@ -22,7 +22,8 @@ is. **Paid in all** is every cost, any year; the file adds **Of which stock used
 which planned, with nothing typed**. The table shows
 **Planned**, **Paid** with the gauge, and where it stands in words, but no **Committed** and no
 **Used**: a task has no quote, so nothing is committed on it, and what it used is what it
-paid. The projects and the rooms keep both columns. Tasks without
+paid. The gauge reads the share of the planned amount paid (**80 % paid**). The projects and
+the rooms keep both columns. Tasks without
 an estimate or a cost are not listed; the page counts them. **How it is counted**, under the
 table and closed by default, holds these rules in short. With no task to list, the page says
 so and offers **Add a task** (owners and members). A row opens the task, whose page

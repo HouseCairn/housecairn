@@ -20,6 +20,7 @@ from housecairn.projects.models import (
 )
 from housecairn.rooms.models import Room
 from housecairn.tasks import durations, files
+from housecairn.tasks.forms.fields import season_help
 from housecairn.tasks.models import Priority, Season, Task
 
 _DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
@@ -93,11 +94,7 @@ class ProjectForm(LabelAboveMixin, forms.ModelForm[Project]):
         rooms = self.fields["rooms"]
         assert isinstance(rooms, forms.ModelMultipleChoiceField)  # noqa: S101 - narrows the type
         rooms.queryset = Room.objects.filter(home=home)
-        hemisphere = home.get_hemisphere_display().lower()
-        self.fields["season"].help_text = _(
-            "The season follows the hemisphere of the home (%(hemisphere)s): change it in the "
-            "settings of the home."
-        ) % {"hemisphere": hemisphere}
+        self.fields["season"].help_text = season_help(home)
         if not self.instance._state.adding:
             del self.fields["budget"]  # the budget lines are edited on the project page
             self.initial.setdefault("rooms", list(self.instance.rooms.all()))

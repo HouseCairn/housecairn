@@ -287,13 +287,13 @@ def test_an_object_already_on_the_instance_is_refused(
         document["sections"]["events"][0]["id"] = str(theirs.id)
 
     files = edit(entries(exported), "events", take_bobs_id)
-    refused(alice, rebuild(files), "already holds")
+    refused(alice, rebuild(files), "restored already")
     assert Event.objects.get(pk=theirs.pk).home == bob_home
 
 
 def test_restoring_twice_is_refused_and_explained(exported: bytes, alice: User) -> None:
     restore.restore_bytes(alice, exported)
-    refused(alice, exported, "already holds the objects of this archive")
+    refused(alice, exported, "the archive was restored already")
 
 
 @pytest.mark.parametrize(

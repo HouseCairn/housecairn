@@ -95,9 +95,8 @@ def check(home: Home, *, size: int, new_files: int = 1) -> None:
     if held.bytes + size > allowed.bytes:
         raise ValidationError(
             _(
-                "There is no room left for this file: the files of this home take "
-                "%(used)s of %(limit)s. Delete some, or ask the administrator of the "
-                "instance for more."
+                "This home has no room left for this file (%(used)s of %(limit)s). Delete "
+                "some files, or ask the administrator."
             ),
             params={"used": filesizeformat(held.bytes), "limit": filesizeformat(allowed.bytes)},
             code="quota_bytes",

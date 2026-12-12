@@ -122,6 +122,15 @@ msgstr "%(name)s est déjà un intervenant de ce logement : choisissez-le dans l
 msgid "Say which trade."
 msgstr "Dites de quel métier il s'agit."
 
+msgid "Southern hemisphere"
+msgstr "Hémisphère sud"
+
+msgid "Northern hemisphere"
+msgstr "Hémisphère nord"
+
+msgid "Change"
+msgstr "Modifier"
+
 msgid "Quantity"
 msgstr "Quantité"
 
@@ -172,14 +181,14 @@ msgstr "Note"
 msgid "Other costs (labour, purchases outside the stock)"
 msgstr "Autres coûts (main-d'œuvre, achats hors stock)"
 
-msgid "Leave it empty to count the planned amounts shown above; an amount typed replaces them and is added to the stock used. Do not type the stock again."
-msgstr "Laissez-le vide pour compter les montants prévus affichés plus haut ; un montant saisi les remplace et s'ajoute au stock utilisé. Ne saisissez pas le stock une seconde fois."
+msgid "With nothing typed, the planned amounts count as paid. Do not include the stock."
+msgstr "Sans montant saisi, le prévu compte comme payé. N'incluez pas le stock."
 
 msgid "Added to the stock used, shown above: do not type the stock again."
 msgstr "S'ajoute au stock utilisé, affiché plus haut : ne saisissez pas le stock une seconde fois."
 
-msgid "Leave it empty to count the planned amounts shown above; an amount typed, 0 included, replaces them."
-msgstr "Laissez-le vide pour compter les montants prévus affichés plus haut ; un montant saisi, 0 compris, les remplace."
+msgid "With nothing typed, the planned amounts count as paid; 0 is an amount."
+msgstr "Sans montant saisi, le prévu compte comme payé ; 0 est un montant."
 
 #, python-format
 msgid "Used: %(name)s"
@@ -202,9 +211,6 @@ msgstr "Langue"
 
 msgid "Automatic (browser, then instance default)"
 msgstr "Automatique (navigateur, puis défaut de l'instance)"
-
-msgid "Applies to every page you open, on every device you sign in from."
-msgstr "S'applique à toutes les pages que vous ouvrez, sur tous les appareils où vous vous connectez."
 
 msgid "the due date"
 msgstr "la date prévue"
@@ -251,9 +257,6 @@ msgstr "Compter depuis"
 msgid "Starting on"
 msgstr "À partir du"
 
-msgid "The same date as the due date above: changing one changes the other."
-msgstr "La même date que la date prévue plus haut : changer l'une change l'autre."
-
 msgid "Season"
 msgstr "Saison"
 
@@ -289,10 +292,6 @@ msgstr "Seulement sans article chiffré : avec, il est calculé à partir du sto
 
 msgid "Markdown: how to do it, step by step. Links to web pages only."
 msgstr "Markdown : comment faire, pas à pas. Liens vers des pages web seulement."
-
-#, python-format
-msgid "The season follows the hemisphere of the home (%(hemisphere)s): change it in the settings of the home."
-msgstr "La saison suit l'hémisphère du logement (%(hemisphere)s) : modifiez-le dans les réglages du logement."
 
 msgid "Give the first and the last month."
 msgstr "Indiquez le premier et le dernier mois."
@@ -332,14 +331,14 @@ msgstr "Choisissez au moins un modèle."
 msgid "First date"
 msgstr "Première date"
 
-msgid "Left empty, the tasks have no date until you give them one."
-msgstr "Laissées vides, les tâches n'ont pas de date tant que vous ne leur en donnez pas."
+msgid "Optional."
+msgstr "Facultatif."
 
 msgid "What the home has"
 msgstr "Ce que le logement possède"
 
-msgid "Each one checked adds its usual maintenance tasks. You can change them later."
-msgstr "Chaque élément coché ajoute ses tâches d'entretien habituelles. Vous pourrez les modifier ensuite."
+msgid "Adds their usual upkeep tasks."
+msgstr "Ajoute leurs tâches d'entretien habituelles."
 
 msgid "This stock item is not in this home."
 msgstr "Cet article n'est pas dans ce logement."
@@ -969,8 +968,8 @@ msgstr "%(amount)s à chaque fois, calculé à partir des articles de la tâche.
 msgid "New stock item"
 msgstr "Nouvel article"
 
-msgid "Only used with Add a stock item… in the list above. The item joins the stock of the home when you save the task; complete it on its sheet."
-msgstr "Utilisé seulement avec « Ajouter un article… » dans la liste ci-dessus. L'article rejoint le matériel du logement à l'enregistrement de la tâche ; complétez-le ensuite sur sa fiche."
+msgid "Added to the stock with the task. Complete its sheet later."
+msgstr "Ajouté au matériel avec la tâche. Complétez sa fiche ensuite."
 
 msgid "Remove this line"
 msgstr "Retirer cette ligne"
@@ -1002,11 +1001,8 @@ msgstr "Aucun article demandé."
 msgid "Add the stock item"
 msgstr "Ajouter l'article"
 
-msgid "Marking the task done takes these quantities from the stock; undoing puts them back."
-msgstr "Marquer la tâche faite prend ces quantités dans le stock ; annuler les remet."
-
-msgid "Stock items the task needs, with the quantity. Marking the task done takes these quantities from the stock."
-msgstr "Articles dont la tâche a besoin, avec la quantité. Marquer la tâche faite prend ces quantités dans le stock."
+msgid "Taken from stock when done."
+msgstr "Retiré du stock une fois la tâche faite."
 
 msgid "To remove a line, set its stock item to the dash."
 msgstr "Pour retirer une ligne, remettez son article sur le tiret."
@@ -1144,8 +1140,8 @@ msgstr "Préférences d'affichage"
 msgid "Postpone"
 msgstr "Reporter"
 
-msgid "How the Today screen is laid out for you. Other people of your homes keep their own."
-msgstr "La disposition de l'écran Aujourd'hui pour vous. Les autres personnes de vos logements gardent la leur."
+msgid "Only for you."
+msgstr "Pour vous seul."
 
 msgid "Group by"
 msgstr "Regrouper par"
@@ -1251,17 +1247,14 @@ msgstr "Ajouter la tâche"
 msgid "New room"
 msgstr "Nouvelle pièce"
 
-msgid "Only used with Add a room… in the list above. The room joins the home when you save the task."
-msgstr "Utilisé seulement avec « Ajouter une pièce… » dans la liste ci-dessus. La pièce rejoint le logement à l'enregistrement de la tâche."
+msgid "Added to the home with the task."
+msgstr "Ajoutée au logement avec la tâche."
 
 msgid "New item"
 msgstr "Nouvel élément"
 
-msgid "Only used with Add an item… in the list above. The item goes in the room chosen above, or added with the task; complete it on its sheet."
-msgstr "Utilisé seulement avec « Ajouter un élément… » dans la liste ci-dessus. L'élément va dans la pièce choisie ci-dessus, ou ajoutée avec la tâche ; complétez-le ensuite sur sa fiche."
-
-msgid "The period is the number of days, weeks, months or years chosen above, counted from the day the task is marked done."
-msgstr "La période est le nombre de jours, de semaines, de mois ou d'années choisi plus haut, compté depuis le jour où la tâche est marquée faite."
+msgid "Added to the room above with the task. Complete its sheet later."
+msgstr "Ajouté à la pièce ci-dessus avec la tâche. Complétez sa fiche ensuite."
 
 msgid "In short:"
 msgstr "En bref :"
@@ -1272,8 +1265,8 @@ msgstr "Qui"
 msgid "New contractor"
 msgstr "Nouvel intervenant"
 
-msgid "Only used with Add a contractor… in the list above. The contractor joins the home when you save the task; complete it on its sheet."
-msgstr "Utilisé seulement avec « Ajouter un intervenant… » dans la liste ci-dessus. L'intervenant rejoint le logement à l'enregistrement de la tâche ; complétez-le ensuite sur sa fiche."
+msgid "Added to the home with the task. Complete its sheet later."
+msgstr "Ajouté au logement avec la tâche. Complétez sa fiche ensuite."
 
 msgid "Time and budget"
 msgstr "Durée et budget"
@@ -1299,8 +1292,8 @@ msgstr "Les afficher"
 msgid "Add from a template"
 msgstr "Ajouter depuis un modèle"
 
-msgid "Common tasks of a home, with an indicative interval and its source. Tick those you need: each becomes a task of this home, which you can change like any other."
-msgstr "Des tâches courantes d'un logement, avec un intervalle indicatif et sa source. Cochez celles qu'il vous faut : chacune devient une tâche de ce logement, que vous modifiez comme les autres."
+msgid "Tick the tasks to add. You can edit them later."
+msgstr "Cochez les tâches à ajouter. Vous pourrez les modifier ensuite."
 
 #, python-format
 msgid "rule of %(region)s"
