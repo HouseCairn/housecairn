@@ -9,6 +9,7 @@ from django.utils.formats import number_format
 from django.utils.html import conditional_escape
 
 from housecairn.core.dates import current_locale
+from housecairn.core.widgets import MoneyInput
 
 register = template.Library()
 
@@ -59,3 +60,15 @@ def money(amount: Decimal | str | None, currency: str = "") -> str:
     except (InvalidOperation, TypeError, ValueError):
         return f"{_plain(number)}\u00a0{currency.upper()}"
     return _LETTER_THEN_DIGIT.sub("\\1\u00a0", text)
+
+
+@register.simple_tag
+def currency_in_fields(form: object, currency: str) -> str:
+    """Shows `currency` in every amount box of `form` (`core.widgets.MoneyInput`); writes nothing.
+
+    Put before the fields are drawn: `{% currency_in_fields form home.currency %}`.
+    """
+    for field in getattr(form, "fields", {}).values():
+        if isinstance(field.widget, MoneyInput):
+            field.widget.currency = currency or ""
+    return ""

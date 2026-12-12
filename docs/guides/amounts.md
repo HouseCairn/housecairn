@@ -11,7 +11,8 @@ quote, the envelope, and the labour budget, material budget and actual cost of a
 - **In English the comma is refused, and the message says what to type**: typing `12,5`
   shows "Enter a number with a point as the decimal mark, for example 12.5." In French the
   comma is the decimal mark and is accepted.
-- **The currency is the one of the home**, never typed.
+- **The currency is the one of the home**, never typed: its symbol is shown after each
+  amount box.
 - **The largest amount is 9999999999.99**, and the smallest 0. The API and the files
   always use a dot and no space: `"1250.50"`.
 

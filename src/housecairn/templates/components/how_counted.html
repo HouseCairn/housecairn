@@ -1,0 +1,8 @@
+{% load i18n %}{# Help on demand (design/patterns.md, Words): a folded block under what it explains, closed by default, that works without script and with a keyboard (`details`). `summary`, its title, "How it is counted" by default; `text`, the explanation, one paragraph per line; `help_url`, a page of the documentation that says more, if any. #}
+<details class="help-details">
+  <summary>{% if summary %}{{ summary }}{% else %}{% translate "How it is counted" %}{% endif %}</summary>
+  <div class="help-details-body">
+    {% for paragraph in text.splitlines %}{% if paragraph %}<p class="small">{{ paragraph }}</p>{% endif %}{% endfor %}
+    {% if help_url %}<p class="small"><a href="{{ help_url }}" rel="help">{% translate "More in the documentation" %}</a></p>{% endif %}
+  </div>
+</details>

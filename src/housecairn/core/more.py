@@ -68,7 +68,7 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
             Entry(
                 _("Household and roles"),
                 reverse("homes:household", kwargs=kwargs),
-                _("Who shares this home, and with which rights"),
+                _("Members and rights"),
                 ("homes:household", "homes:member", "homes:invite"),
                 icon="users",
             ),
@@ -83,14 +83,14 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
             Entry(
                 _("Contractors"),
                 reverse("tasks:contractors", kwargs=kwargs),
-                _("The people and companies who work on the home"),
+                _("Trades and companies"),
                 ("tasks:contractor*",),
                 icon="hardhat",
             ),
             Entry(
                 _("QR labels"),
                 reverse("labels:list", kwargs=kwargs),
-                _("Stickers that open a room, an item or an article"),
+                _("Print stickers"),
                 ("labels:*",),
                 icon="qr",
             ),
@@ -99,7 +99,7 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
         Entry(
             _("My homes"),
             reverse("homes:list"),
-            _("Add a home or open another one"),
+            _("Switch or add a home"),
             ("homes:list", "homes:create"),
             icon="homes",
         )
@@ -109,14 +109,14 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
         Entry(
             _("Notifications"),
             reverse("notifications:index"),
-            _("Where and when your reminders go"),
+            _("Reminder channels and times"),
             ("notifications:*",),
             icon="bell",
         ),
         Entry(
             _("Display preferences"),
             reverse("display-preferences"),
-            _("Language, and how the Today screen is laid out for you"),
+            _("Language and layout"),
             ("display-preferences",),
             icon="sliders",
         ),
@@ -130,14 +130,14 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
         Entry(
             _("API tokens"),
             reverse("api-tokens:list"),
-            _("Let Home Assistant or another tool read, change or send events to your homes"),
+            _("Home Assistant and other tools"),
             ("api-tokens:*",),
             icon="key",
         ),
         Entry(
             _("Security and sign-in"),
             reverse("more-security"),
-            _("Passkeys, password, email addresses, deleting your account"),
+            _("Password, passkeys, account"),
             ("more-security", "mfa_*", "account_*", "usersessions_*"),
             icon="shield",
         ),
@@ -173,7 +173,7 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                 Entry(
                     _("Guide"),
                     reverse("guide:index"),
-                    _("Five scenarios to try on an example home"),
+                    _("Try an example home"),
                     ("guide:*",),
                     icon="book",
                 ),
@@ -186,7 +186,7 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                 Entry(
                     _("iOS app (TestFlight beta)"),
                     about_links.TESTFLIGHT_URL,
-                    _("Join the beta on your iPhone"),
+                    _("Beta on your iPhone"),
                     icon="phone-download",
                     external=True,
                 ),

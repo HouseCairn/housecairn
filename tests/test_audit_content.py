@@ -131,14 +131,12 @@ class TestScreens:
         assert "alice" in content  # the name, as everywhere (ADR 0045)
         assert "alice@example.com" not in content
 
-    def test_the_empty_state_explains_what_will_be_found(
-        self, signed_in: Client, alice_home: Home
-    ) -> None:
+    def test_the_empty_state_is_one_sentence(self, signed_in: Client, alice_home: Home) -> None:
         AuditEvent.objects.filter(home_id=alice_home.id).delete()
         content = signed_in.get(
             reverse("homes:audit", kwargs={"home_id": alice_home.id})
         ).content.decode()
-        assert "appears here with who did it and when" in content
+        assert "Nothing recorded yet.</" in content
 
     def test_a_title_is_escaped(self, signed_in: Client, alice: User, alice_home: Home) -> None:
         room_services.create_room(alice, alice_home, name="<script>alert(1)</script>")

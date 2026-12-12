@@ -74,8 +74,8 @@ msgstr "%(done)s sur %(total)s"
 msgid "The earlier scenarios are not all done. The guide can add what they make to the example home, so that you can start here."
 msgstr "Les scénarios précédents ne sont pas tous faits. Le guide peut ajouter ce qu'ils créent au logement d'exemple, pour que vous commenciez ici."
 
-msgid "There is no example home yet. The guide can make it, with what the earlier scenarios add, so that you can start here."
-msgstr "Il n'y a pas encore de logement d'exemple. Le guide peut le créer, avec ce qu'ajoutent les scénarios précédents, pour que vous commenciez ici."
+msgid "No example home yet."
+msgstr "Pas encore de logement d'exemple."
 
 msgid "Add what the earlier scenarios make"
 msgstr "Ajouter ce que créent les scénarios précédents"

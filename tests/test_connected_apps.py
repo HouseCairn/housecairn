@@ -68,7 +68,7 @@ class TestList:
 
     def test_empty(self, alice: User, alice_home: Home) -> None:
         text = _signed_in(alice).get(LIST).content.decode()
-        assert "No connected app yet" in text
+        assert "No phone yet." in text
 
 
 class TestEdit:

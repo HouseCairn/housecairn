@@ -69,8 +69,8 @@ msgstr "Nom, devise, hémisphère, export"
 msgid "Household and roles"
 msgstr "Foyer et rôles"
 
-msgid "Who shares this home, and with which rights"
-msgstr "Qui partage ce logement, et avec quels droits"
+msgid "Members and rights"
+msgstr "Membres et droits"
 
 msgid "Reports"
 msgstr "Signalements"
@@ -81,20 +81,20 @@ msgstr "Problèmes signalés dans ce logement"
 msgid "Contractors"
 msgstr "Intervenants"
 
-msgid "The people and companies who work on the home"
-msgstr "Les personnes et entreprises qui interviennent dans le logement"
+msgid "Trades and companies"
+msgstr "Artisans et entreprises"
 
 msgid "QR labels"
 msgstr "Étiquettes QR"
 
-msgid "Stickers that open a room, an item or an article"
-msgstr "Des autocollants qui ouvrent une pièce, un élément ou un article"
+msgid "Print stickers"
+msgstr "Imprimer des autocollants"
 
 msgid "My homes"
 msgstr "Mes logements"
 
-msgid "Add a home or open another one"
-msgstr "Ajouter un logement ou en ouvrir un autre"
+msgid "Switch or add a home"
+msgstr "Changer ou ajouter un logement"
 
 msgid "Profile"
 msgstr "Profil"
@@ -105,14 +105,14 @@ msgstr "Votre nom d'affichage"
 msgid "Notifications"
 msgstr "Notifications"
 
-msgid "Where and when your reminders go"
-msgstr "Où et quand partent vos rappels"
+msgid "Reminder channels and times"
+msgstr "Canaux et heures des rappels"
 
 msgid "Display preferences"
 msgstr "Préférences d'affichage"
 
-msgid "Language, and how the Today screen is laid out for you"
-msgstr "La langue, et la disposition de l'écran Aujourd'hui pour vous"
+msgid "Language and layout"
+msgstr "Langue et disposition"
 
 msgid "Calendar in another application"
 msgstr "Calendrier dans une autre application"
@@ -123,14 +123,14 @@ msgstr "Flux de calendrier secrets"
 msgid "API tokens"
 msgstr "Jetons d'API"
 
-msgid "Let Home Assistant or another tool read, change or send events to your homes"
-msgstr "Laisser Home Assistant ou un autre outil lire vos logements, les modifier ou leur envoyer des événements"
+msgid "Home Assistant and other tools"
+msgstr "Home Assistant et autres outils"
 
 msgid "Security and sign-in"
 msgstr "Sécurité et connexion"
 
-msgid "Passkeys, password, email addresses, deleting your account"
-msgstr "Clés d'accès, mot de passe, adresses e-mail, suppression du compte"
+msgid "Password, passkeys, account"
+msgstr "Mot de passe, clés, compte"
 
 msgctxt "group of More"
 msgid "Home"
@@ -157,8 +157,8 @@ msgstr "Le guide de chaque écran"
 msgid "Guide"
 msgstr "Guide"
 
-msgid "Five scenarios to try on an example home"
-msgstr "Cinq scénarios à essayer sur un logement d'exemple"
+msgid "Try an example home"
+msgstr "Essayer un logement d'exemple"
 
 msgid "API documentation"
 msgstr "Documentation de l'API"
@@ -166,8 +166,8 @@ msgstr "Documentation de l'API"
 msgid "OpenAPI schema and test interface"
 msgstr "Schéma OpenAPI et interface de test"
 
-msgid "Join the beta on your iPhone"
-msgstr "Rejoindre la bêta sur votre iPhone"
+msgid "Beta on your iPhone"
+msgstr "Bêta sur votre iPhone"
 
 msgid "About"
 msgstr "À propos"
@@ -501,6 +501,12 @@ msgid_plural "There are %(counter)s errors:"
 msgstr[0] "Il y a %(counter)s erreur :"
 msgstr[1] "Il y a %(counter)s erreurs :"
 
+msgid "How it is counted"
+msgstr "Comment c'est compté"
+
+msgid "More in the documentation"
+msgstr "En savoir plus dans la documentation"
+
 #, python-format
 msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
@@ -509,6 +515,14 @@ msgstr[1] "%(counter)s résultats"
 
 msgid "Search"
 msgstr "Rechercher"
+
+#, python-format
+msgid "Image or document, %(size)s max."
+msgstr "Image ou document, %(size)s max."
+
+#, python-format
+msgid "JPEG, PNG or WebP, %(size)s max. Location data is removed."
+msgstr "JPEG, PNG ou WebP, %(size)s max. La localisation est supprimée."
 
 #, python-format
 msgid "Version %(version)s"
@@ -558,8 +572,8 @@ msgstr "Se déconnecter"
 msgid "Offline"
 msgstr "Hors ligne"
 
-msgid "This page was not saved on this device. Today and the task list of your home can be read offline once you have opened them with a connection."
-msgstr "Cette page n'a pas été enregistrée sur cet appareil. Aujourd'hui et la liste des tâches de votre logement se lisent hors ligne une fois ouvertes avec une connexion."
+msgid "This page isn't available offline. Open Today and your tasks online to read them offline."
+msgstr "Page non disponible hors ligne. Ouvrez Aujourd'hui et vos tâches en ligne pour les lire hors ligne."
 
 msgid "Try again"
 msgstr "Réessayer"

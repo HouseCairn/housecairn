@@ -473,7 +473,7 @@ msgid "deleted account or system"
 msgstr "compte supprimé ou système"
 
 msgid "Nothing recorded yet."
-msgstr "Rien n'est encore enregistré."
+msgstr "Rien d'enregistré pour l'instant."
 
 msgid "Pages"
 msgstr "Pages"
@@ -492,6 +492,3 @@ msgstr "Sécurité et connexion"
 
 msgid "Sign-ins to your account, refused sign-ins, and changes to its password, second factor and passkeys, with their date. Only you see it. It holds no password, code or address, and is deleted with your account."
 msgstr "Les connexions à votre compte, les connexions refusées et les changements de son mot de passe, de son second facteur et de ses clés d'accès, avec leur date. Vous seul le voyez. Il ne contient ni mot de passe, ni code, ni adresse, et il est supprimé avec votre compte."
-
-msgid "Nothing recorded yet. Each sign-in and each change to your password, second factor or passkeys appears here with its date."
-msgstr "Rien d'enregistré pour l'instant. Chaque connexion et chaque changement de votre mot de passe, de votre second facteur ou de vos clés d'accès apparaît ici avec sa date."

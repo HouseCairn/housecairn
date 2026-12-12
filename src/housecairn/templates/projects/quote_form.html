@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% load i18n navigation %}
+{% load i18n navigation money %}
 {% block head_title %}{% if quote %}{% translate "Edit the quote" %}{% else %}{% translate "Add a quote" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'projects:detail' home_id=home.id project_id=project.id as parent %}{% back_link parent project.title %}
   <h1>{% if quote %}{% translate "Edit the quote" %}{% else %}{% translate "Add a quote" %}{% endif %}</h1>
   <form method="post" class="card" enctype="multipart/form-data" novalidate>
-    {% csrf_token %}
+    {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
     {% include "components/form_errors.html" with form=form only %}
     {% include "tasks/_field.html" with field=form.contractor_name %}
@@ -19,14 +19,13 @@
     {% include "tasks/_field.html" with field=form.valid_until %}
     {% include "tasks/_field.html" with field=form.note %}
     {% include "tasks/_field.html" with field=form.upload %}
-    <p class="small">{% blocktranslate with size=max_bytes|filesizeformat %}An image, or a PDF, text, Word, Excel or OpenDocument file, up to {{ size }}.{% endblocktranslate %}</p>
+    {% include "components/upload_help.html" with max_bytes=max_bytes documents=True only %}
     <details class="form-section"{% if form.paperless_id.errors or form.paperless_url.errors %} open{% endif %}>
       <summary>{% translate "Document in Paperless-ngx" %}</summary>
       <p class="small">{% translate "Kept for a later connection to Paperless-ngx: nothing reads these two fields yet." %}</p>
       {% include "tasks/_field.html" with field=form.paperless_id %}
       {% include "tasks/_field.html" with field=form.paperless_url %}
     </details>
-    <p class="small">{% blocktranslate with currency=home.currency %}The amount is in {{ currency }}, the currency of the home.{% endblocktranslate %}</p>
     <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
   {% if quote %}

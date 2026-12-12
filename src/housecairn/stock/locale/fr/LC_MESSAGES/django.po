@@ -372,10 +372,6 @@ msgstr "Ajouter un article"
 msgid "It will be linked to %(name)s."
 msgstr "Il sera lié à %(name)s."
 
-#, python-format
-msgid "Label photo: JPEG, PNG or WebP, up to %(size)s. Location data and other information stored in the file are removed."
-msgstr "Photo de l'étiquette : JPEG, PNG ou WebP, jusqu'à %(size)s. La position et les autres informations stockées dans le fichier sont supprimées."
-
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -430,10 +426,6 @@ msgstr "Nouvel article"
 
 msgid "Link"
 msgstr "Lier"
-
-#, python-format
-msgid "The price is in %(currency)s, the currency of the home. The link is only stored: HouseCairn never opens it."
-msgstr "Le prix est en %(currency)s, la devise du logement. Le lien est seulement enregistré : HouseCairn ne l'ouvre jamais."
 
 msgid "Add the supplier"
 msgstr "Ajouter le fournisseur"

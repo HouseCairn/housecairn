@@ -1248,3 +1248,24 @@ progress.over::-moz-progress-bar {
     background: Highlight;
   }
 }
+
+/* Help on demand (templates/components/how_counted.html, design/patterns.md, Words):
+   a folded block, closed by default, under what it explains. */
+.help-details {
+  margin: var(--hc-space-2) 0 var(--hc-space-3);
+}
+
+.help-details > summary {
+  /* `list-item` keeps the triangle that says the block opens. */
+  min-height: var(--hc-layout-touch-target);
+  padding: var(--hc-space-3) 0;
+  box-sizing: border-box;
+  font-size: var(--hc-font-size-sm);
+  font-weight: var(--hc-font-weight-bold);
+  color: var(--hc-color-text-muted);
+  cursor: pointer;
+}
+
+.help-details-body {
+  max-width: 40rem;
+}

@@ -1,15 +1,14 @@
 {% extends "base.html" %}
-{% load i18n navigation %}
+{% load i18n navigation money %}
 {% block head_title %}{% if supplier %}{% translate "Edit the supplier" %}{% else %}{% translate "Add a supplier" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'stock:detail' home_id=home.id article_id=article.id as parent %}{% back_link parent article.name %}
   <h1>{% if supplier %}{% translate "Edit the supplier" %}{% else %}{% translate "Add a supplier" %}{% endif %}</h1>
   <form method="post" class="card">
-    {% csrf_token %}
+    {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
     {% include "components/form_errors.html" with form=form only %}
     {{ form.as_p }}
-    <p class="small">{% blocktranslate with currency=home.currency %}The price is in {{ currency }}, the currency of the home. The link is only stored: HouseCairn never opens it.{% endblocktranslate %}</p>
     <div class="form-submit"><button type="submit" class="button-block">{% if supplier %}{% translate "Save" %}{% else %}{% translate "Add the supplier" %}{% endif %}</button></div>
   </form>
   {% if supplier %}

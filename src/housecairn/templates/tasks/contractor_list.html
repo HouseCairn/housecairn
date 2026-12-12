@@ -19,7 +19,7 @@
       {% endfor %}
     </ul>
   {% else %}
-    <p class="empty">{% translate "No contractor yet. People and companies who work in this home, with their trade and how to reach them, are kept here." %}</p>
+    <p class="empty">{% translate "No contractor yet." %}</p>
   {% endif %}
   {% if can_write %}
     <a class="button button-block" href="{% url_with_next 'tasks:contractor-create' home_id=home.id %}">{% translate "Add a contractor" %}</a>

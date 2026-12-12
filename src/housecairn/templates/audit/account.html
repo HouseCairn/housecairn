@@ -17,7 +17,7 @@
       {% endfor %}
     </ul>
   {% else %}
-    <p class="empty">{% translate "Nothing recorded yet. Each sign-in and each change to your password, second factor or passkeys appears here with its date." %}</p>
+    <p class="empty">{% translate "Nothing recorded yet." %}</p>
   {% endif %}
   {% include "audit/_pager.html" %}
 {% endblock content %}

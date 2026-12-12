@@ -7,6 +7,8 @@ from django.core.exceptions import ValidationError
 from django.utils.formats import get_format
 from django.utils.translation import gettext_lazy as _
 
+from housecairn.core.widgets import MoneyInput
+
 _MONEY = {"inputmode": "decimal", "autocomplete": "off"}
 # Spaces that group thousands: the space, the no-break space and the narrow ones of French.
 _GROUPING = dict.fromkeys(map(ord, " \u00a0\u2009\u202f"))
@@ -66,7 +68,7 @@ class MoneyField(DecimalMarkField):
     """
 
     def __init__(self, **kwargs: Any) -> None:
-        kwargs.setdefault("widget", forms.TextInput(attrs=_MONEY))
+        kwargs.setdefault("widget", MoneyInput(attrs=_MONEY))
         kwargs.setdefault("max_digits", 12)
         kwargs.setdefault("decimal_places", 2)
         kwargs.setdefault("min_value", 0)
