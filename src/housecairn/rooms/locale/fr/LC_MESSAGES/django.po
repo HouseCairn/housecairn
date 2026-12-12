@@ -554,10 +554,6 @@ msgstr "Ajouter une pièce"
 msgid "Upload"
 msgstr "Envoyer"
 
-#, python-format
-msgid "JPEG, PNG or WebP, up to %(size)s. Location data and other information stored in the file are removed."
-msgstr "JPEG, PNG ou WebP, jusqu'à %(size)s. La position et les autres informations stockées dans le fichier sont supprimées."
-
 msgid "Type"
 msgstr "Type"
 

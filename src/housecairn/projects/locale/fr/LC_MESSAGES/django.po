@@ -134,8 +134,8 @@ msgstr "Année"
 msgid "Envelope"
 msgstr "Enveloppe"
 
-msgid "What you want to spend on work this year, in the currency of the home."
-msgstr "Ce que vous voulez dépenser en travaux cette année, dans la devise du logement."
+msgid "Your work budget for the year."
+msgstr "Votre budget travaux de l'année."
 
 msgid "The address cannot hold a user name or a password."
 msgstr "L'adresse ne peut pas contenir de nom d'utilisateur ni de mot de passe."
@@ -523,10 +523,6 @@ msgstr "Annuler"
 msgid "Annual envelope"
 msgstr "Enveloppe annuelle"
 
-#, python-format
-msgid "Amounts are in %(currency)s, the currency of the home."
-msgstr "Les montants sont en %(currency)s, la devise du logement."
-
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -593,8 +589,8 @@ msgstr "Total"
 msgid "Committed is the sum of the accepted quotes. The gap is the planned amount less the more of committed and paid."
 msgstr "L'engagé est la somme des devis acceptés. L'écart est le montant prévu moins le plus élevé de l'engagé et du payé."
 
-msgid "No budget line yet. Add one to say what you plan to spend."
-msgstr "Aucune ligne de budget pour l'instant. Ajoutez-en une pour dire ce que vous prévoyez de dépenser."
+msgid "No budget line yet."
+msgstr "Aucune ligne de budget pour l'instant."
 
 msgid "Quotes"
 msgstr "Devis"
@@ -658,10 +654,6 @@ msgstr "Photos"
 
 msgid "No photo yet."
 msgstr "Aucune photo pour l'instant."
-
-#, python-format
-msgid "JPEG, PNG or WebP, up to %(size)s. HouseCairn keeps the picture and nothing else: the location and every other piece of information hidden in the file are removed."
-msgstr "JPEG, PNG ou WebP, jusqu'à %(size)s. HouseCairn garde l'image et rien d'autre : la position et toute autre information cachée dans le fichier sont supprimées."
 
 msgid "Add the photo"
 msgstr "Ajouter la photo"
@@ -732,8 +724,8 @@ msgstr "Pas encore de budget"
 msgid "Compare the ticked projects"
 msgstr "Comparer les projets cochés"
 
-msgid "No project yet. A project is a piece of work with an end, such as redoing the bathroom."
-msgstr "Aucun projet pour l'instant. Un projet est un chantier qui a une fin, comme refaire la salle de bain."
+msgid "No project yet."
+msgstr "Aucun projet pour l'instant."
 
 msgid "No project in this tab."
 msgstr "Aucun projet dans cet onglet."
@@ -741,16 +733,8 @@ msgstr "Aucun projet dans cet onglet."
 msgid "No project matches."
 msgstr "Aucun projet ne correspond."
 
-#, python-format
-msgid "An image, or a PDF, text, Word, Excel or OpenDocument file, up to %(size)s."
-msgstr "Une image, ou un fichier PDF, texte, Word, Excel ou OpenDocument, jusqu'à %(size)s."
-
 msgid "Kept for a later connection to Paperless-ngx: nothing reads these two fields yet."
 msgstr "Gardés pour une connexion ultérieure à Paperless-ngx : rien ne lit encore ces deux champs."
-
-#, python-format
-msgid "The amount is in %(currency)s, the currency of the home."
-msgstr "Le montant est en %(currency)s, la devise du logement."
 
 msgid "Files of the quote"
 msgstr "Fichiers du devis"

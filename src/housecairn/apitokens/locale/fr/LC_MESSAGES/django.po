@@ -355,8 +355,8 @@ msgstr "Non"
 msgid "Edit"
 msgstr "Modifier"
 
-msgid "No connected app yet. Connect a phone from the HouseCairn mobile app, with the address of this server."
-msgstr "Aucune application connectée pour l'instant. Connectez un téléphone depuis l'application mobile HouseCairn, avec l'adresse de ce serveur."
+msgid "No phone yet. Sign in from the mobile app."
+msgstr "Aucun téléphone. Connectez-vous depuis l'app mobile."
 
 msgid "Revoke the token"
 msgstr "Révoquer le jeton"

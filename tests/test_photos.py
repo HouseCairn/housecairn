@@ -456,7 +456,7 @@ class TestScreens:
         self, signed_in: Client, alice_home: Home, owner_room: Room, owner_item: Item
     ) -> None:
         room_form = url("room-photo-add", alice_home, room_id=owner_room.id)
-        assert "up to 10" in signed_in.get(room_form).text
+        assert "10.0\xa0MB max." in signed_in.get(room_form).text
         response = signed_in.post(
             room_form,
             {"file": upload(image_bytes()), "caption": "North wall", "category": "behind_walls"},

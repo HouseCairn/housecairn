@@ -771,6 +771,12 @@ the review of the labels (NAV-14); a new screen **must** follow them.
   overview).
 - A new label goes into the catalog of its app, in both languages, in the same pull
   request, and `check_translations --sources` **must** pass.
+- **How much a screen says** follows the
+  [Words](https://github.com/HouseCairn/housecairn/blob/main/design/patterns.md#words) rules of
+  `design/patterns.md`: no introduction under the title, an empty state in one sentence, field
+  help of 12 words at most, explanations in a folded "How it is counted" block
+  (`components/how_counted.html`) or in the documentation. `tests/test_design_length.py`
+  refuses a string over 25 words.
 
 ## Tables on a phone
 
@@ -846,6 +852,8 @@ holds. The review checks the same list.
 - [ ] After a creation from a context, the person is back in the context with
   "Added · Open"; from the list of its own section, on the new record.
 - [ ] A deletion goes through a confirmation page and lands on the parent.
+- [ ] The texts follow the Words rules of `design/patterns.md`, and
+  `tests/test_design_length.py` passes without a new entry in its lists.
 - [ ] A form includes the summary of its errors (`components/form_errors.html`), and a folded
   section with a field in error opens.
 - [ ] Each new named web route has its entry in `housecairn/parity.py` (the API route

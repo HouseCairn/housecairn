@@ -1,15 +1,14 @@
 {% extends "base.html" %}
-{% load i18n navigation %}
+{% load i18n navigation money %}
 {% block head_title %}{% translate "Annual envelope" %}{% endblock head_title %}
 {% block content %}
   {% url 'projects:list' home_id=home.id as parent %}{% back_link parent %}
   <h1>{% translate "Annual envelope" %}</h1>
   <form method="post" class="card" novalidate>
-    {% csrf_token %}
+    {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
     {% include "components/form_errors.html" with form=form only %}
     {{ form.as_p }}
-    <p class="small">{% blocktranslate with currency=home.currency %}Amounts are in {{ currency }}, the currency of the home.{% endblocktranslate %}</p>
     <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
 {% endblock content %}

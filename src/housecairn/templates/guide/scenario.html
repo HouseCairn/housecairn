@@ -7,7 +7,7 @@
   <p class="lead">{{ summary }}</p>
   {% if catch_up %}
     <div class="card guide-catch-up">
-      <p>{% if home %}{% translate "The earlier scenarios are not all done. The guide can add what they make to the example home, so that you can start here." %}{% else %}{% translate "There is no example home yet. The guide can make it, with what the earlier scenarios add, so that you can start here." %}{% endif %}</p>
+      <p>{% if home %}{% translate "The earlier scenarios are not all done. The guide can add what they make to the example home, so that you can start here." %}{% else %}{% translate "No example home yet." %}{% endif %}</p>
       <form method="post" action="{% url 'guide:fill' scenario=scenario_id %}">
         {% csrf_token %}
         <button type="submit" class="button button-secondary">{% translate "Add what the earlier scenarios make" %}</button>

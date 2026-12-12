@@ -187,10 +187,6 @@ msgstr "Classer sans suite"
 msgid "Reopen"
 msgstr "Rouvrir"
 
-#, python-format
-msgid "A photo is optional: a JPEG, PNG or WebP image, %(max)s at most. Its location and other metadata are removed."
-msgstr "La photo est facultative : une image JPEG, PNG ou WebP, %(max)s au plus. Sa localisation et ses autres métadonnées sont supprimées."
-
 msgid "Send the report"
 msgstr "Envoyer le signalement"
 

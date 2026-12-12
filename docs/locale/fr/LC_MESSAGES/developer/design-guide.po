@@ -774,6 +774,9 @@ msgstr "**Une section compte quatre onglets au plus**, pour qu'ils tiennent sur 
 msgid "A new label goes into the catalog of its app, in both languages, in the same pull request, and `check_translations --sources` **must** pass."
 msgstr "Un nouveau libellé va dans le catalogue de son application, dans les deux langues, dans la même pull request, et `check_translations --sources` **doit** passer."
 
+msgid "**How much a screen says** follows the [Words](https://github.com/HouseCairn/housecairn/blob/main/design/patterns.md#words) rules of `design/patterns.md`: no introduction under the title, an empty state in one sentence, field help of 12 words at most, explanations in a folded \"How it is counted\" block (`components/how_counted.html`) or in the documentation. `tests/test_design_length.py` refuses a string over 25 words."
+msgstr "**Ce qu'un écran dit** suit les règles [Words](https://github.com/HouseCairn/housecairn/blob/main/design/patterns.md#words) de `design/patterns.md` : pas d'introduction sous le titre, un état vide en une phrase, une aide de champ de 12 mots au plus, les explications dans un bloc replié « Comment c'est compté » (`components/how_counted.html`) ou dans la documentation. `tests/test_design_length.py` refuse une chaîne de plus de 25 mots."
+
 msgid "Tables on a phone"
 msgstr "Tableaux sur téléphone"
 
@@ -857,6 +860,9 @@ msgstr "[ ] Après une création depuis un contexte, la personne revient au cont
 
 msgid "[ ] A deletion goes through a confirmation page and lands on the parent."
 msgstr "[ ] Une suppression passe par une page de confirmation et mène au parent."
+
+msgid "[ ] The texts follow the Words rules of `design/patterns.md`, and `tests/test_design_length.py` passes without a new entry in its lists."
+msgstr "[ ] Les textes suivent les règles Words de `design/patterns.md`, et `tests/test_design_length.py` passe sans nouvelle entrée dans ses listes."
 
 msgid "[ ] A form includes the summary of its errors (`components/form_errors.html`), and a folded section with a field in error opens."
 msgstr "[ ] Un formulaire inclut le résumé de ses erreurs (`components/form_errors.html`), et une section repliée qui contient un champ en erreur s'ouvre."
@@ -1106,3 +1112,4 @@ msgstr "L'audit a comparé l'interface à Material 3, aux recommandations d'Appl
 
 #~ msgid "An address sent away (an invitation email, a QR label, a calendar feed) is `homes.scoping.site_url(request)` followed by `reverse(…)`: the scheme and the host come from `HOUSECAIRN_SITE_URL` when it is set, else from the request, and the path, prefix included, from `reverse`."
 #~ msgstr "Une adresse envoyée au-dehors (un e-mail d'invitation, une étiquette QR, un flux de calendrier) est `homes.scoping.site_url(request)` suivi de `reverse(…)` : le schéma et l'hôte viennent de `HOUSECAIRN_SITE_URL` quand il est défini, sinon de la requête, et le chemin, préfixe compris, de `reverse`."
+

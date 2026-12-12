@@ -1,0 +1,2 @@
+{% load i18n %}{# The one line under a file field (design/patterns.md, Words): `max_bytes`, the largest file; `documents` when the field takes documents as well as images. What happens to the file is said here only. #}
+<p class="small">{% if documents %}{% blocktranslate trimmed with size=max_bytes|filesizeformat %}Image or document, {{ size }} max.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with size=max_bytes|filesizeformat %}JPEG, PNG or WebP, {{ size }} max. Location data is removed.{% endblocktranslate %}{% endif %}</p>

@@ -105,9 +105,9 @@
         </tr>
       </tfoot>
     </table>
-    <p class="small">{% translate "Committed is the sum of the accepted quotes. The gap is the planned amount less the more of committed and paid." %}</p>
+    {% translate "Committed is the sum of the accepted quotes. The gap is the planned amount less the more of committed and paid." as counted %}{% include "components/how_counted.html" with text=counted only %}
   {% else %}
-    <p class="empty">{% translate "No budget line yet. Add one to say what you plan to spend." %}</p>
+    <p class="empty">{% translate "No budget line yet." %}</p>
   {% endif %}
   {% if can_write %}
     <a class="button button-secondary button-block" href="{% url_with_next 'projects:line-create' home_id=home.id project_id=project.id %}">{% translate "Add a budget line" %}</a>
@@ -205,7 +205,7 @@
       {% next_field %}
       {% include "components/form_errors.html" with form=photo_form only %}
       {{ photo_form.as_p }}
-      <p class="small">{% blocktranslate with size=max_bytes|filesizeformat %}JPEG, PNG or WebP, up to {{ size }}. HouseCairn keeps the picture and nothing else: the location and every other piece of information hidden in the file are removed.{% endblocktranslate %}</p>
+      {% include "components/upload_help.html" with max_bytes=max_bytes only %}
       <button type="submit" class="button-secondary button-block">{% translate "Add the photo" %}</button>
     </form>
   {% endif %}

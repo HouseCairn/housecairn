@@ -1061,10 +1061,6 @@ msgstr "Ajouter des photos et des fichiers"
 msgid "Upload"
 msgstr "Envoyer"
 
-#, python-format
-msgid "Images (JPEG, PNG, WebP) and PDF, text, Word, Excel or OpenDocument files, up to %(size)s each. Location data and other information stored in an image are removed."
-msgstr "Images (JPEG, PNG, WebP) et fichiers PDF, texte, Word, Excel ou OpenDocument, jusqu'à %(size)s chacun. La position et les autres informations stockées dans une image sont supprimées."
-
 msgid "Choose the home whose tasks you want to open."
 msgstr "Choisissez le logement dont vous voulez ouvrir les tâches."
 
@@ -1117,8 +1113,8 @@ msgstr "Ajouter un intervenant"
 msgid "Contractors"
 msgstr "Intervenants"
 
-msgid "No contractor yet. People and companies who work in this home, with their trade and how to reach them, are kept here."
-msgstr "Aucun intervenant pour l'instant. Les personnes et les entreprises qui travaillent dans ce logement, avec leur métier et le moyen de les joindre, sont gardées ici."
+msgid "No contractor yet."
+msgstr "Aucun intervenant pour l'instant."
 
 msgid "Report a problem"
 msgstr "Signaler un problème"

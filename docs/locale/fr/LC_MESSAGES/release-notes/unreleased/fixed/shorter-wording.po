@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**Shorter texts.** The subtitles of More hold five words, empty states say one sentence, the line under a photo or file field is the same everywhere (\"JPEG, PNG or WebP, 10.0 MB max. Location data is removed.\"), and an amount box shows the symbol of the currency instead of a sentence under the form. The rule of a project's budget opens on demand, under **How it is counted**."
+msgstr "**Des textes plus courts.** Les sous-titres de Plus tiennent en cinq mots, les états vides en une phrase, la ligne sous un champ de photo ou de fichier est la même partout (« JPEG, PNG ou WebP, 10,0 Mio max. La localisation est supprimée. »), et un champ de montant affiche le symbole de la devise au lieu d'une phrase sous le formulaire. La règle du budget d'un projet s'ouvre à la demande, sous **Comment c'est compté**."
+

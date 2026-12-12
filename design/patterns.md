@@ -3,7 +3,8 @@
 The anatomy of the screens that the web application and the mobile app
 ([HouseCairn/housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile)) share: a
 record page, a row of label and value, a header, a form, a filter, an empty, loading or error
-state, and More. It is the third reference of the look, next to the tokens and the catalog:
+state, More, and how much a screen says ([Words](#words)). It is the third reference of the
+look, next to the tokens and the catalog:
 
 | What | Source of truth | The app follows it by |
 | --- | --- | --- |
@@ -172,7 +173,7 @@ maintainer, 2026-11-15).
 | Me | Profile · Notifications · Display preferences · Calendar in another application · API tokens · Security and sign-in | the same entries it has, in this order: Notifications (the screen of the reminders, which holds their switch), then Language and Display preferences when the app has them |
 | Instance | Instance administration (administrators only) | none: the instance is administered on the web |
 | Help | Help · API documentation · About | About; Help once the app's help is decided |
-| How you use Housecairn | none | the group of the app, last: the way the app is used, and the two others |
+| How you use HouseCairn | none | the group of the app, last: the way the app is used, and the two others |
 
 - An entry **must** have its icon (from the icon set) and its subtitle, on both sides: the
   subtitles are those of `more.py`.
@@ -183,6 +184,45 @@ maintainer, 2026-11-15).
   setting at the same place.
 - An action of a list (Add from a template) is not an entry of More: it is on the pages it
   applies to.
+
+## Words
+
+How much a screen says, on both sides (decision of the maintainer, 2026-12-12, after a wording
+audit found that 46 % of the words shown on the web explained how the app works). The
+[glossary](#glossary) says which word; these rules say how many.
+
+1. **A screen shows the action and the state.** The title is enough. One line of
+   introduction at most (12 words), only when the title does not say what the screen is for.
+2. **A label does not explain itself.** The line under an entry of a list or a menu shows a
+   state, or nothing. The subtitles of More hold 5 words at most.
+3. **Explanation opens on demand.** The `?` of the header leads to the documentation; a
+   folded block explains in place: on the web `components/how_counted.html` ("How it is
+   counted", a `details` closed by default), in the app a short sheet opened by ⓘ.
+4. **Speak of what the person does, not of how the app works.** Encryption, the relay, the
+   store, the rules of a calculation go in the help.
+5. **Privacy is said once, when it matters, in one short sentence.** "What the relay sees"
+   stays, on demand. The line under a file field is one shared string
+   (`components/upload_help.html`).
+6. **An empty state is one sentence that says what to do, and the button that does it.**
+   "No project yet.", then **Add a project**; never a definition.
+7. **A form field has help of 12 words at most**, only when an example is not enough. An
+   example in the field replaces an explanation; the unit and the currency are in the field
+   (`core.widgets.MoneyInput` shows the symbol of the home's currency after the amount).
+8. **An error or a message says what happened, then what to do**, in two short sentences at
+   most; no technical cause on screen.
+9. **One state, one wording, everywhere**, web and app. Nothing announces a feature that does
+   not exist yet.
+10. **Legal and security texts stay**, as short as they can be: the renewal of a
+    subscription, the links to the privacy policy and the terms, the recovery code, the
+    confirmation before a deletion.
+11. **The same rules in English and French.** The French holds at most 20 % more words; a
+    title fits on one line at 320 px. `tests/test_design_length.py` refuses any string of the
+    web catalogs over 25 words, and any French more than 20 % longer than its English (from 10
+    English words), except the strings it lists: `LONG_ALLOWED` (legal, security, help on
+    demand, each with its reason) and `WAITING` / `FRENCH_WAITING` (strings a later lot
+    rewrites, under its name; the lists only shrink).
+
+The name shown to people is **HouseCairn**, everywhere; technical identifiers stay in lowercase.
 
 ## Glossary
 
@@ -281,7 +321,7 @@ platforms.
 
 What never changes with the platform: the tokens (colours, Manrope, type scale, radii), the
 cards, rows, pills, buttons, segmented tabs and the bar of the five sections, the words, the
-order of a page, and the targets of 44 px at least. They are the look of Housecairn, not of a
+order of a page, and the targets of 44 px at least. They are the look of HouseCairn, not of a
 platform.
 
 | # | Control | Web | iPhone (app) | Android (app) | Why |

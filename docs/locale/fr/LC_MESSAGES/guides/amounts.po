@@ -33,8 +33,8 @@ msgstr "**Deux décimales au plus**, et une seule marque décimale. Une forme qu
 msgid "**In English the comma is refused, and the message says what to type**: typing `12,5` shows \"Enter a number with a point as the decimal mark, for example 12.5.\" In French the comma is the decimal mark and is accepted."
 msgstr "**En anglais la virgule est refusée, et le message dit quoi saisir** : taper `12,5` affiche « Enter a number with a point as the decimal mark, for example 12.5. » En français la virgule est la marque décimale et elle est acceptée."
 
-msgid "**The currency is the one of the home**, never typed."
-msgstr "**La devise est celle du logement**, jamais saisie."
+msgid "**The currency is the one of the home**, never typed: its symbol is shown after each amount box."
+msgstr "**La devise est celle du logement**, jamais saisie : son symbole s'affiche après chaque champ de montant."
 
 msgid "**The largest amount is 9999999999.99**, and the smallest 0. The API and the files always use a dot and no space: `\"1250.50\"`."
 msgstr "**Le plus grand montant est 9999999999.99**, et le plus petit 0. L'API et les fichiers utilisent toujours un point et aucune espace : `\"1250.50\"`."

@@ -10,6 +10,9 @@ anything.
 - **Screens:** the [design guide](docs/developer/design-guide.md) says where a
   screen goes, where its back link and forms lead, and how its actions behave.
   Follow its checklist in the pull request.
+- **Words:** the [Words](design/patterns.md#words) rules of `design/patterns.md` say how much
+  a screen may say (titles, field help, empty states, help on demand), in English and French;
+  `tests/test_design_length.py` enforces their ceilings.
 - **Decisions:** the architecture decision records in
   [docs/adr/](docs/adr/README.md). Read the relevant ones before changing a
   structure; a change that contradicts one needs a new record.

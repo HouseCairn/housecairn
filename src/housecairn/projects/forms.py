@@ -291,7 +291,7 @@ class EnvelopeForm(LabelAboveMixin, forms.Form):
     )
     amount = MoneyField(
         label=_("Envelope"),
-        help_text=_("What you want to spend on work this year, in the currency of the home."),
+        help_text=_("Your work budget for the year."),
     )
 
 
