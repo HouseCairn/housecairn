@@ -38,13 +38,6 @@ class RoomForm(LabelAboveMixin, forms.ModelForm[Room]):
         model = Room
         fields = ["kind", "name", "notes"]
         widgets = {"notes": forms.Textarea(attrs={"rows": 4})}
-        help_texts = {
-            "kind": _(
-                "Sets the icon and the filters of the room and, later, the task templates "
-                "offered for it. Choose Other if none fits."
-            ),
-            "name": _("Fills in by itself from the type; change it to name the room."),
-        }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
@@ -82,34 +75,24 @@ class RoomMemoryForm(LabelAboveMixin, forms.ModelForm[Room]):
             "wall_covering",
             "memory_notes",
         ]
-        widgets = {"memory_notes": forms.Textarea(attrs={"rows": 4})}
+        # An example in the field says what to write (design/patterns.md, Words, rule 7).
+        widgets = {
+            "paint_colour": forms.TextInput(attrs={"placeholder": _("e.g. warm white")}),
+            "floor_covering": forms.TextInput(
+                attrs={"placeholder": _("e.g. oak parquet, matt varnish")}
+            ),
+            "wall_covering": forms.TextInput(attrs={"placeholder": _("e.g. lining paper")}),
+            "memory_notes": forms.Textarea(
+                attrs={
+                    "rows": 4,
+                    "placeholder": _("e.g. water pipe along the north wall, 30 cm up"),
+                }
+            ),
+        }
         help_texts = {
-            "paint_colour": _("The colour as you would ask for it. Example: warm white."),
-            "paint_brand": _("The make of the paint. Example: Acme Paints."),
-            "paint_reference": _(
-                "The reference or the colour code on the tin, to order the same one. "
-                "Example: AC-1042."
-            ),
-            "paint_batch": _(
-                "The batch number printed on the tin; shades can differ from one batch to "
-                "another. Example: L23-0457."
-            ),
-            "paint_article": _(
-                "The tin left over, from your stock: its quantity and where it is are shown "
-                "here. Example: Sage wall paint, 2 litres. Add it to the stock first if it is "
-                "not there yet."
-            ),
-            "floor_covering": _(
-                "What covers the floor, with its make and reference if you know them. "
-                "Example: oak parquet, matt varnish."
-            ),
-            "wall_covering": _(
-                "What covers the walls, under the paint if any. Example: lining paper, then paint."
-            ),
-            "memory_notes": _(
-                "What the walls and floor hide, or anything else to remember about the work "
-                "done. Example: water pipe along the north wall, 30 cm above the floor."
-            ),
+            "paint_reference": _("As written on the tin."),
+            "paint_batch": _("Shades vary between batches."),
+            "paint_article": _("Pick it from your stock."),
         }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -145,7 +128,6 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
     room = forms.ModelChoiceField(
         label=_("Room"),
         queryset=Room.objects.none(),
-        help_text=_("Where the item is. Choose another room to move it."),
     )
     # The contractors of the home, the last choice adding one in place (the fields below,
     # read only with that choice; docs/developer/design-guide.md).
@@ -154,7 +136,6 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
         queryset=Contractor.objects.none(),
         required=False,
         new_label=_("Add a contractor…"),
-        help_text=_("Who services it, from the contractors of the home. Example: Acme Heating."),
     )
     new_contractor_name = _NEW_CONTRACTOR["new_contractor_name"]
     new_contractor_trade = _NEW_CONTRACTOR["new_contractor_trade"]
@@ -163,7 +144,7 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
         label=_("Links"),
         required=False,
         widget=forms.Textarea(attrs={"rows": 3}),
-        help_text=_("One per line: the address, then a label if you like."),
+        help_text=_("One link per line."),
     )
 
     class Meta:
@@ -195,18 +176,14 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
             "installed_on": _DATE,
             "warranty_starts_on": _DATE,
             "warranty_ends_on": _DATE,
+            "contract_number": forms.TextInput(attrs={"placeholder": _("e.g. C-2024-0187")}),
             "notes": forms.Textarea(attrs={"rows": 4}),
         }
+        # The help of the model is the description of the API field; the form says less.
         help_texts = {
-            "warranty_duration": _(
-                "The warranty of the manufacturer or of the shop, in months or years."
-            ),
-            "warranty_provider_name": _("Example: Acme, or the shop where you bought it."),
             "warranty_starts_on": _("Empty: from the purchase date."),
-            "warranty_ends_on": _(
-                "Worked out from the start and the duration. "
-                "Type it only when you do not know them."
-            ),
+            "warranty_ends_on": _("Calculated if left empty."),
+            "contract_number": "",
         }
 
     field_order = [
@@ -281,8 +258,5 @@ class PhotoForm(LabelAboveMixin, forms.Form):
         label=_("Category"),
         choices=PhotoCategory.choices,
         initial=PhotoCategory.GENERAL,
-        help_text=_(
-            "Behind the walls: pipes and cables photographed before the wall is closed, "
-            "to know where not to drill. Other: say what it is in the caption."
-        ),
+        help_text=_("Behind the walls: pipes and cables, before the wall is closed."),
     )

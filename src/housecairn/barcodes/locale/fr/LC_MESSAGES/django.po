@@ -18,14 +18,14 @@ msgstr "Codes-barres"
 msgid "Online lookup of barcodes"
 msgstr "Recherche en ligne des codes-barres"
 
-msgid "Ask Open Products Facts, then Open Food Facts, what a scanned code is. Only the code is sent, nothing else. Off: a code is only kept."
-msgstr "Demander à Open Products Facts, puis à Open Food Facts, ce qu'est un code scanné. Seul le code est envoyé, rien d'autre. Désactivé : le code est seulement gardé."
+msgid "Look up scanned codes on Open Products Facts, then Open Food Facts. Only the code is sent."
+msgstr "Chercher les codes scannés sur Open Products Facts, puis Open Food Facts. Seul le code est envoyé."
 
 msgid "barcode (EAN)"
 msgstr "code-barres (EAN)"
 
-msgid "The 8 to 14 digits under the bars. Scan it, or type it."
-msgstr "Les 8 à 14 chiffres sous les barres. Scannez-le, ou saisissez-le."
+msgid "Scan or type the digits."
+msgstr "Scannez ou saisissez les chiffres."
 
 msgid "Not a valid barcode: type the 8, 12, 13 or 14 digits under the bars (EAN-8, UPC-A, EAN-13 or GTIN-14)."
 msgstr "Ce n'est pas un code-barres valide : saisissez les 8, 12, 13 ou 14 chiffres sous les barres (EAN-8, UPC-A, EAN-13 ou GTIN-14)."

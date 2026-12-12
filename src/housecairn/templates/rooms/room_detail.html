@@ -31,7 +31,7 @@
         {% if room.memory_notes %}<div><dt>{% translate "Memory notes" %}</dt><dd class="prose">{{ room.memory_notes|linebreaksbr }}</dd></div>{% endif %}
       </dl>
     {% else %}
-      <p class="small">{% translate "Nothing noted yet: paint, floor and wall coverings, and what runs behind the walls." %}</p>
+      <p class="small">{% translate "Nothing noted yet." %}</p>
     {% endif %}
     {% if can_write %}
       <div class="button-row">

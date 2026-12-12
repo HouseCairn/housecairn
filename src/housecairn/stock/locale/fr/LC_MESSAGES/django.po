@@ -18,20 +18,17 @@ msgstr "Matériel"
 msgid "Compatible items"
 msgstr "Éléments compatibles"
 
-msgid "The equipment this fits, such as the boiler a filter is made for."
-msgstr "L'équipement concerné, par exemple la chaudière pour laquelle un filtre est fait."
-
 msgid "Rooms"
 msgstr "Pièces"
-
-msgid "Where it is used, besides the rooms of the equipment it fits."
-msgstr "Où il sert, en plus des pièces de l'équipement auquel il convient."
 
 msgid "Photo of the label"
 msgstr "Photo de l'étiquette"
 
 msgid "Remove the photo of the label"
 msgstr "Supprimer la photo de l'étiquette"
+
+msgid "Alert at or below this quantity."
+msgstr "Alerte à cette quantité ou en dessous."
 
 msgid "Stock items"
 msgstr "Articles"
@@ -148,6 +145,9 @@ msgstr "éléments compatibles"
 
 msgid "rooms"
 msgstr "pièces"
+
+msgid "Where it is used, besides the rooms of the equipment it fits."
+msgstr "Où il sert, en plus des pièces de l'équipement auquel il convient."
 
 msgid "notes"
 msgstr "notes"
@@ -325,8 +325,8 @@ msgstr "Sortir du stock"
 msgid "Set the count"
 msgstr "Fixer le compte"
 
-msgid "Set the count states what you counted on the shelf; the stock is corrected to it."
-msgstr "« Fixer le compte » indique ce que vous avez compté sur l'étagère ; le stock est corrigé en conséquence."
+msgid "Enter what's on the shelf."
+msgstr "Saisissez ce qu'il y a sur l'étagère."
 
 msgid "No compatible item chosen."
 msgstr "Aucun élément compatible choisi."

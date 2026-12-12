@@ -21,7 +21,10 @@ to preselect the room), and to edit one, at
 | Links | One address per line, then an optional label; ten at most, `http` or `https` only. |
 | Notes | Free text, 4,000 characters at most. |
 
-Only the name is required.
+Only the name is required. The manufacturer's warranty, the maintenance contract, and the
+links and notes are folded under their title, as the optional parts of the
+[task form](task-form.md) are; a part opens by itself when one of its fields has a value or
+an error.
 
 The link at the top and the form once sent lead back to the screen the form was
 opened from: an item added from its room goes back to the room, with the message

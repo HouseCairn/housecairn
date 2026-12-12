@@ -441,7 +441,7 @@ class TestOneList:
         self, signed_in: Client, alice_home: Home, owner_room: Room
     ) -> None:
         page = signed_in.get(url("room-photo-add", alice_home, room_id=owner_room.id)).text
-        assert "where not to drill" in page
+        assert "pipes and cables, before the wall is closed" in page
         for label in ("General", "Behind the walls", "Before the work", "After the work", "Other"):
             assert f">{label}</option>" in page
 

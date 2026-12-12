@@ -37,7 +37,7 @@ class EanField(models.CharField[str, str]):
         kwargs.setdefault("max_length", gtin.MAX_LENGTH)
         kwargs.setdefault("blank", True)
         kwargs.setdefault("validators", [gtin.validate])
-        kwargs.setdefault("help_text", _("The 8 to 14 digits under the bars. Scan it, or type it."))
+        kwargs.setdefault("help_text", _("Scan or type the digits."))
         super().__init__(*args, **kwargs)
 
     def deconstruct(self) -> Any:

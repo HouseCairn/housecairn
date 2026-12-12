@@ -102,8 +102,8 @@ msgstr "Notes"
 msgid "Free text, 4,000 characters at most."
 msgstr "Texte libre, 4 000 caractères au plus."
 
-msgid "Only the name is required."
-msgstr "Seul le nom est obligatoire."
+msgid "Only the name is required. The manufacturer's warranty, the maintenance contract, and the links and notes are folded under their title, as the optional parts of the [task form](task-form.md) are; a part opens by itself when one of its fields has a value or an error."
+msgstr "Seul le nom est obligatoire. La garantie du fabricant, le contrat d'entretien, et les liens et notes sont repliés sous leur titre, comme les parties facultatives du [formulaire de tâche](task-form.md) ; une partie s'ouvre d'elle-même quand l'un de ses champs a une valeur ou une erreur."
 
 msgid "The link at the top and the form once sent lead back to the screen the form was opened from: an item added from its room goes back to the room, with the message **Item added · Open**. Saved changes go back to where the form was opened."
 msgstr "Le lien du haut et le formulaire une fois envoyé ramènent à l'écran d'où le formulaire a été ouvert : un élément ajouté depuis sa pièce revient à la pièce, avec le message **Élément ajouté · Ouvrir**. Les modifications enregistrées ramènent là où le formulaire a été ouvert."
@@ -128,3 +128,7 @@ msgstr "Une étape du [guide](guide-scenario.md) ouvre ce formulaire dans le log
 
 #~ msgid "Installed on, warranty ends on"
 #~ msgstr "Posé le, fin de garantie"
+
+#~ msgid "Only the name is required."
+#~ msgstr "Seul le nom est obligatoire."
+
