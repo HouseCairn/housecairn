@@ -42,22 +42,6 @@ NOT_IN_COOLIFY = {
     "SECRET_KEY_FALLBACKS",  # a secret
     "DATABASE_URL",  # holds a password: set with the PostgreSQL service of the documentation
     "HOUSECAIRN_PORT",  # Coolify routes the domain to port 8000
-    # Documented by the hardening PR, not yet in the Coolify file: the version PR adds them
-    # there, and then removes them from this list (the test below fails until it does).
-    "SECURE_SSL_REDIRECT",
-    "SESSION_COOKIE_SECURE",
-    "CSRF_COOKIE_SECURE",
-    "SECURE_HSTS_SECONDS",
-    "SECURE_HSTS_INCLUDE_SUBDOMAINS",
-    "SECURE_HSTS_PRELOAD",
-    "MEDIA_ROOT",
-    "HOUSECAIRN_SESSION_IDLE_DAYS",
-    "HOUSECAIRN_SESSION_MAX_DAYS",
-    "HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS",
-    "HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS",
-    "HOUSECAIRN_TASKS_SYNC",
-    "OIDC_PROVIDER_ID",
-    "OIDC_PROVIDER_NAME",
 }
 # Keys of a Coolify service template header (templates/compose/*.yaml in Coolify).
 HEADER_KEYS = ("documentation", "slogan", "category", "tags", "port")
@@ -283,6 +267,29 @@ def test_new_variables_do_not_change_behaviour_when_empty(coolify: dict[str, Any
     assert (
         written_out["HOUSECAIRN_DOCS_URL"] == "${HOUSECAIRN_DOCS_URL:-https://docs.housecairn.app}"
     )
+    # Read with a default that empty would not give: false, a failed start-up, or an empty
+    # path, identifier or name (docs/administration/variables.md).
+    for name, default in (
+        ("SECURE_SSL_REDIRECT", "true"),
+        ("SESSION_COOKIE_SECURE", "true"),
+        ("CSRF_COOKIE_SECURE", "true"),
+        ("SECURE_HSTS_SECONDS", "31536000"),
+        ("MEDIA_ROOT", "/data/media"),
+        ("HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS", "90"),
+        ("OIDC_PROVIDER_ID", "oidc"),
+        ("OIDC_PROVIDER_NAME", "Single sign-on"),
+    ):
+        assert written_out[name] == f"${{{name}:-{default}}}", name
+    # Empty keeps the default: 7, 30 and 90 days, false.
+    for name in (
+        "HOUSECAIRN_SESSION_IDLE_DAYS",
+        "HOUSECAIRN_SESSION_MAX_DAYS",
+        "HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS",
+        "HOUSECAIRN_TASKS_SYNC",
+        "SECURE_HSTS_INCLUDE_SUBDOMAINS",
+        "SECURE_HSTS_PRELOAD",
+    ):
+        assert environment[name] == f"${{{name}:-}}", name
     assert environment["HOUSECAIRN_DEMO"] == "${HOUSECAIRN_DEMO:-}"
     assert environment["HOUSECAIRN_WEBPUSH_ENABLED"] == "${HOUSECAIRN_WEBPUSH_ENABLED:-}"
     # On by default, and empty reads as the default: `true` here would lock the field.

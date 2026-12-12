@@ -62,17 +62,25 @@ HouseCairn starts with all of them as they are.
 | Variable | Default in the file | See |
 | --- | --- | --- |
 | `HOUSECAIRN_FORWARDED_ALLOW_IPS` | `172.16.0.0/12` | [Trusted proxy](#trusted-proxy) below |
+| `MEDIA_ROOT` | `/data/media` | [Environment variables](variables.md) |
+| `SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` | `true`, `true`, `true` | [Environment variables](variables.md) |
+| `SECURE_HSTS_SECONDS` | `31536000`: one year | [Environment variables](variables.md) |
+| `SECURE_HSTS_INCLUDE_SUBDOMAINS`, `SECURE_HSTS_PRELOAD` | empty: off | [Environment variables](variables.md) |
 | `TIME_ZONE`, `HOUSECAIRN_DEFAULT_LANGUAGE`, `HOUSECAIRN_INSTANCE_NAME` | empty: the setting of the interface | [Environment variables](variables.md) |
 | `HOUSECAIRN_PHOTO_MAX_BYTES`, `HOUSECAIRN_HOME_STORAGE_MB`, `HOUSECAIRN_HOME_MAX_FILES` | empty: the setting of the interface | [Environment variables](variables.md) |
 | `HOUSECAIRN_SIGNUP_OPEN` | empty: closed | [Open sign-up](sign-up.md) |
 | `HOUSECAIRN_SIGNUP_POW_BITS`, `HOUSECAIRN_SIGNUP_ALLOWED_DOMAINS`, `HOUSECAIRN_SIGNUP_BLOCKED_DOMAINS`, `ACCOUNT_EMAIL_VERIFICATION`, `HOUSECAIRN_INVITATION_LIFETIME_DAYS` | empty: the default of the application | [Open sign-up](sign-up.md) |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL`, `EMAIL_USE_TLS`, `EMAIL_USE_SSL`, `EMAIL_TIMEOUT` | empty: email off | [Email](email.md) |
 | `OIDC_SERVER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `HOUSECAIRN_OIDC_SIGNUP`, `HOUSECAIRN_BOOTSTRAP_ADMIN_EMAIL` | empty: single sign-on off | [Single sign-on](oidc.md) |
+| `OIDC_PROVIDER_ID`, `OIDC_PROVIDER_NAME` | `oidc`, `Single sign-on` | [Single sign-on](oidc.md) |
 | `HOUSECAIRN_SETUP_SCREEN` | `true`: the first-account screen is on | [First start](../getting-started/first-start.md) |
 | `HOUSECAIRN_NOTIFICATIONS_ENABLED`, `HOUSECAIRN_NOTIFICATIONS_INTERVAL`, `HOUSECAIRN_NOTIFICATIONS_PRIVATE_NETWORKS`, `HOUSECAIRN_WEBPUSH_ENABLED`, `HOUSECAIRN_WEBPUSH_DISCREET` | empty: notifications off | [Notifications](../guides/notifications.md) |
 | `HOUSECAIRN_LINK_PREVIEW_ENABLED` | empty: off | [Projects](../guides/projects.md) |
 | `HOUSECAIRN_BARCODE_LOOKUP_ONLINE` | empty: off | [Barcodes](barcodes.md) |
 | `HOUSECAIRN_MOBILE_APP_ENABLED` | empty: on, and free in the interface | [Mobile app](settings.md#mobile-app) |
+| `HOUSECAIRN_SESSION_IDLE_DAYS`, `HOUSECAIRN_SESSION_MAX_DAYS` | empty: 7 and 30 days | [Sessions](settings.md#sessions) |
+| `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS` | empty: 90 days | [Mobile app](settings.md#mobile-app) |
+| `HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS` | `90` | [Environment variables](variables.md) |
 | `HOUSECAIRN_DEMO` | empty: a normal instance | [Demonstration instance](demo.md) |
 | `HOUSECAIRN_RATELIMIT_*` (eleven variables) | empty: the default limits | [Rate limits](rate-limits.md) |
 | `HOUSECAIRN_CACHE_URL` | `locmemcache://housecairn` | [Rate limits](rate-limits.md) |
@@ -80,6 +88,7 @@ HouseCairn starts with all of them as they are.
 | `HOUSECAIRN_DISALLOWED_HOST_HINT` | empty: no sentence | [Settings](settings.md#the-page-of-a-refused-host-name) |
 | `HOUSECAIRN_DOCS_URL` | `https://docs.housecairn.app` | [Environment variables](variables.md) |
 | `HOUSECAIRN_WEB_WORKERS`, `HOUSECAIRN_TASK_WORKERS` | `2`, `2` | [Environment variables](variables.md) |
+| `HOUSECAIRN_TASKS_SYNC` | empty: off, keep it so | [Environment variables](variables.md) |
 | `HOUSECAIRN_STOP_TIMEOUT` | empty: 20 seconds | [Environment variables](variables.md) |
 | `LOG_LEVEL` | `INFO` | [Environment variables](variables.md) |
 
