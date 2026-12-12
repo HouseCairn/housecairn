@@ -157,8 +157,9 @@ HouseCairn is still alpha software. This version strengthens the accounts: sessi
   derived from `SECRET_KEY`, and the update encrypts those already set: nobody sets them
   again. Removing a former key from `SECRET_KEY_FALLBACKS`, or restoring under another key,
   now also stops the apps and the recovery codes set before; passkeys keep working. A backup made from this version restores the apps and the recovery codes
-  only under the same `SECRET_KEY`, or with it in `SECRET_KEY_FALLBACKS`: keep the key with the
-  backups (`/data/secret_key` when the instance generated it). See
+  only under the same `SECRET_KEY`, or with it in `SECRET_KEY_FALLBACKS`: keep the key apart
+  from the backups, as [Back up](administration/backup.md#the-secret-key) says
+  (`/data/secret_key` when the instance generated it). See
   [Rotate the key](administration/settings.md#rotate-the-key).
 
 - **New cookie names: everyone signs in again once.** On an instance served at the root over
