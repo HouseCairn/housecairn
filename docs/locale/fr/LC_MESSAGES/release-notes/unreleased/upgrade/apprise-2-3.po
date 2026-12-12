@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**Apprise 2.3.0.** The notification library moves from 2.2.0 to 2.3.0. It adds six services (Azure Communication Services, AWS WhatsApp, Bale, Instagram, Notify! and OpsiMate); none is offered on the **Notifications** screen yet, each waits for a review of its code. The services already offered are unchanged."
+msgstr "**Apprise 2.3.0.** La bibliothèque de notifications passe de la version 2.2.0 à la 2.3.0. Elle ajoute six services (Azure Communication Services, AWS WhatsApp, Bale, Instagram, Notify! et OpsiMate) ; aucun n'est encore proposé sur l'écran **Notifications**, chacun attend la relecture de son code. Les services déjà proposés ne changent pas."
+
