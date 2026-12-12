@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n navigation l10n %}
+{% load i18n navigation l10n help %}
 {% block head_title %}{% translate "Budget by room" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Budget by room" %}</h1>
@@ -7,7 +7,6 @@
   {% include "budget/_year.html" %}
   <div id="results">
   {% include "budget/_csv.html" %}
-  <p class="small">{% blocktranslate with year=year|unlocalize %}Projects counted in {{ year }}, shared evenly between their rooms, and the upkeep of {{ year }}.{% endblocktranslate %}</p>
   {% if report.lines %}
     <table class="table-stack">
       <caption class="visually-hidden">{% translate "Planned, committed and paid, room by room" %}</caption>
@@ -26,8 +25,10 @@
         <tr><th scope="row">{% translate "Total" %}</th>{% include "budget/_row_amounts.html" with amounts=report.total %}</tr>
       </tfoot>
     </table>
+    {% blocktranslate asvar counted with year=year|unlocalize %}Projects counted in {{ year }}, shared evenly between their rooms, and the upkeep of {{ year }}.{% endblocktranslate %}{% include "components/how_counted.html" with text=counted help_url=help_url only %}
   {% else %}
-    <p class="empty">{% translate "No budget yet for this year. Give a project a budget line, or a task an estimate." %}</p>
+    <p class="empty">{% translate "No budget for this year." %}</p>
+    {% if can_write %}<a class="button button-secondary button-block" href="{% url_with_next 'projects:create' home_id=home.id %}">{% translate "Add a project" %}</a>{% endif %}
   {% endif %}
   </div>
 {% endblock content %}

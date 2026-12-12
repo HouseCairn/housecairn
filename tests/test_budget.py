@@ -945,9 +945,11 @@ class TestSummaryAtAGlance:
         for gone in ("Left to plan", "Paid", "Projects", "Upkeep", "Sure"):
             assert gone not in top, gone
         details = html.split("<details", 1)[1]
-        for kept in ("Left to plan", "Planned, projects and upkeep", "Paid", "Sure"):
+        for kept in ("Left to plan", "Planned, projects and upkeep", "Paid"):
             assert kept in details, kept  # still on the page, below the summary
         assert "Left to spend" not in html  # the same figure as "Left" above
+        # Nothing announces a feature that does not exist yet (design/patterns.md, Words).
+        assert "Budget in Sure" not in html
 
     def test_an_overrun_is_said_in_words(
         self, signed_in: Client, alice: User, alice_home: Home

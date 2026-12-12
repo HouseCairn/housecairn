@@ -531,11 +531,13 @@ class TestSetting:
         living_room_project: Project,
         settings: object,
     ) -> None:
+        # Off, the link form says nothing of reading: there is nothing to see (Words, rule 4).
         shown = signed_in.get(detail(alice_home, living_room_project)).content.decode()
-        assert "does not read the pages" in shown
+        assert "appear in a few seconds" not in shown
+        assert "read the pages" not in shown
         settings.HOUSECAIRN_LINK_PREVIEW_ENABLED = True  # type: ignore[attr-defined]
         shown = signed_in.get(detail(alice_home, living_room_project)).content.decode()
-        assert "reads the page once" in shown
+        assert "The title and picture of the page appear in a few seconds." in shown
 
 
 class TestValidation:

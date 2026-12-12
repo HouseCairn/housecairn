@@ -13,8 +13,8 @@ or changes one (`/h/<home id>/projects/quotes/<quote id>/edit/`).
   left empty.
 - **File of the quote** takes an image, or a PDF, text, Word, Excel or OpenDocument file,
   checked by its content (up to 5 files for a quote). **Delete** removes one.
-- **Document in Paperless-ngx** keeps a document number and a link for a later connection:
-  nothing reads them yet.
+- **Document in Paperless-ngx** notes the number of the document and its link; the project
+  shows the link with the quote.
 
 **Delete the quote** asks for confirmation and releases what it committed.
 

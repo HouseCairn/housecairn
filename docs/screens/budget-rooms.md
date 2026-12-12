@@ -7,7 +7,10 @@ the projects counted in the year that name it and the upkeep of its tasks in tha
 project in several rooms is shared evenly between them, in whole cents, the odd cents going
 to the first rooms, so the rooms always add up to the project. A row shows **Planned**,
 **Committed**, **Paid**, the gauge of **Used** against planned and, in words, where it
-stands. The total is at the foot of the table. Read-only members see the same page.
+stands. The total is at the foot of the table, and **How it is counted**, closed by default,
+says how a project is shared. With nothing in the year, the page says so and offers **Add a
+project**, whose **Budget** becomes its first budget line (owners and members). Read-only
+members see the same page.
 
 A room of the table opens the budget of that room, in Budget.
 
@@ -18,7 +21,8 @@ row of the room as a file.
 
 The same figures as the row of the room, line by line: each project counted in the year
 that names the room, with the share of the room, and each task of the room with a cost in
-the year. A project or a task opens its page, whose link at the top comes back here.
+the year. With nothing in the year, **Add a project** opens the project form with the room
+already chosen. A project or a task opens its page, whose link at the top comes back here.
 
 **Open the room** opens the [page of the room](room.md); Budget stays marked in the bar,
 and the link at the top of the room says **Budget** and comes back here. The link at the

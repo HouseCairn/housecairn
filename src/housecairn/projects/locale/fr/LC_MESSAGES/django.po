@@ -18,8 +18,8 @@ msgstr "Projets"
 msgid "Preview of inspiration links"
 msgstr "Aperçu des liens d'inspiration"
 
-msgid "When a link is added to a project, the server reads the page to find its title and its picture. Off: nothing is read, a link stays a plain address. The server never calls a private network or a cloud metadata service."
-msgstr "Quand un lien est ajouté à un projet, le serveur lit la page pour trouver son titre et son image. Désactivé : rien n'est lu, un lien reste une simple adresse. Le serveur n'appelle jamais un réseau privé ni un service de métadonnées de cloud."
+msgid "Read the title and picture of a page when a link is added to a project. The server only calls public addresses."
+msgstr "Lire le titre et l'image d'une page quand un lien est ajouté à un projet. Le serveur n'appelle que des adresses publiques."
 
 msgid "Rooms concerned"
 msgstr "Pièces concernées"
@@ -48,8 +48,8 @@ msgstr "Unité"
 msgid "Budget"
 msgstr "Budget"
 
-msgid "The amount you plan to spend. It becomes the first budget line, which you can split into materials and labour later."
-msgstr "Le montant que vous prévoyez de dépenser. Il devient la première ligne de budget, que vous pourrez scinder plus tard en matériel et main-d'œuvre."
+msgid "You can split it later."
+msgstr "Vous pourrez le répartir ensuite."
 
 #, python-format
 msgid "The season follows the hemisphere of the home (%(hemisphere)s): change it in the settings of the home."
@@ -68,14 +68,14 @@ msgstr "Prévu"
 msgid "Paid"
 msgstr "Payé"
 
-msgid "What has been paid so far. The committed amount comes from accepted quotes."
-msgstr "Ce qui a été payé jusqu'ici. Le montant engagé vient des devis acceptés."
+msgid "What has been paid so far."
+msgstr "Ce qui a été payé jusqu'ici."
 
 msgid "Contractor"
 msgstr "Intervenant"
 
-msgid "Pick one from the suggestions or type a new name: it joins the contractors of the home when you save."
-msgstr "Choisissez parmi les suggestions ou saisissez un nouveau nom : il rejoint les intervenants du logement à l'enregistrement."
+msgid "Pick or type a name."
+msgstr "Choisissez ou saisissez un nom."
 
 msgid "Amount"
 msgstr "Montant"
@@ -83,8 +83,8 @@ msgstr "Montant"
 msgid "Committed on"
 msgstr "Engagé sur"
 
-msgid "The budget line an accepted quote is committed on."
-msgstr "La ligne de budget sur laquelle un devis accepté est engagé."
+msgid "Charged to this line once accepted."
+msgstr "Engagé sur cette ligne une fois accepté."
 
 msgid "File of the quote"
 msgstr "Fichier du devis"
@@ -125,8 +125,8 @@ msgstr "Indiquez l'adresse d'une page web, par exemple https://example.com."
 msgid "Title"
 msgstr "Titre"
 
-msgid "Optional: left empty, the title of the page is used when it can be read."
-msgstr "Facultatif : laissé vide, le titre de la page est utilisé s'il peut être lu."
+msgid "Optional."
+msgstr "Facultatif."
 
 msgid "Year"
 msgstr "Année"
@@ -138,7 +138,7 @@ msgid "Your work budget for the year."
 msgstr "Votre budget travaux de l'année."
 
 msgid "The address cannot hold a user name or a password."
-msgstr "L'adresse ne peut pas contenir de nom d'utilisateur ni de mot de passe."
+msgstr "L'adresse ne peut contenir ni identifiant ni mot de passe."
 
 #, python-format
 msgid "At most %(max)d links for a project."
@@ -625,8 +625,8 @@ msgstr "Refuser le devis"
 msgid "Edit the quote"
 msgstr "Modifier le devis"
 
-msgid "Add a budget line to accept a quote: its amount is committed on it."
-msgstr "Ajoutez une ligne de budget pour accepter un devis : son montant y est engagé."
+msgid "Add a budget line to accept a quote."
+msgstr "Ajoutez une ligne de budget pour accepter un devis."
 
 msgid "No quote yet."
 msgstr "Aucun devis pour l'instant."
@@ -640,11 +640,8 @@ msgstr "Inspiration"
 msgid "No link yet."
 msgstr "Aucun lien pour l'instant."
 
-msgid "HouseCairn reads the page once, in the background, to find its title and its picture. They appear on the link in a few seconds. The picture is kept on this server. If the page cannot be read, the link stays as you typed it."
-msgstr "HouseCairn lit la page une seule fois, en arrière-plan, pour trouver son titre et son image. Ils apparaissent sur le lien dans quelques secondes. L'image est conservée sur ce serveur. Si la page ne peut pas être lue, le lien reste tel que vous l'avez saisi."
-
-msgid "The link is kept as you typed it: this instance does not read the pages."
-msgstr "Le lien est conservé tel que vous l'avez saisi : cette instance ne lit pas les pages."
+msgid "The title and picture of the page appear in a few seconds."
+msgstr "Le titre et l'image de la page apparaissent en quelques secondes."
 
 msgid "Add the link"
 msgstr "Ajouter le lien"
@@ -732,9 +729,6 @@ msgstr "Aucun projet dans cet onglet."
 
 msgid "No project matches."
 msgstr "Aucun projet ne correspond."
-
-msgid "Kept for a later connection to Paperless-ngx: nothing reads these two fields yet."
-msgstr "Gardés pour une connexion ultérieure à Paperless-ngx : rien ne lit encore ces deux champs."
 
 msgid "Files of the quote"
 msgstr "Fichiers du devis"

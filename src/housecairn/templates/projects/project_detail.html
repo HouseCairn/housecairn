@@ -152,7 +152,7 @@
               {% endif %}
               <a class="button button-secondary button-small" href="{% url_with_next 'projects:quote-edit' home_id=home.id quote_id=quote.id %}">{% translate "Edit the quote" %}</a>
             </div>
-            {% if quote.status != "accepted" and not lines %}<p class="small">{% translate "Add a budget line to accept a quote: its amount is committed on it." %}</p>{% endif %}
+            {% if quote.status != "accepted" and not lines %}<p class="small">{% translate "Add a budget line to accept a quote." %}</p>{% endif %}
           {% endif %}
         </li>
       {% endfor %}
@@ -181,7 +181,7 @@
       {% next_field %}
       {% include "components/form_errors.html" with form=link_form only %}
       {{ link_form.as_p }}
-      <p class="small">{% if preview_enabled %}{% translate "HouseCairn reads the page once, in the background, to find its title and its picture. They appear on the link in a few seconds. The picture is kept on this server. If the page cannot be read, the link stays as you typed it." %}{% else %}{% translate "The link is kept as you typed it: this instance does not read the pages." %}{% endif %}</p>
+      {% if preview_enabled %}<p class="small">{% translate "The title and picture of the page appear in a few seconds." %}</p>{% endif %}
       <button type="submit" class="button-secondary button-block">{% translate "Add the link" %}</button>
     </form>
   {% endif %}

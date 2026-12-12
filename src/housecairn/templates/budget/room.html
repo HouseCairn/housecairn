@@ -8,7 +8,6 @@
   {% include "budget/_year.html" %}
   <div id="results">
   {% include "budget/_csv.html" %}
-  <p class="small">{% blocktranslate with year=year|unlocalize %}Projects counted in {{ year }}, shared evenly between their rooms, and the upkeep of {{ year }}.{% endblocktranslate %}</p>
   {% if detail.projects or detail.tasks %}
     <table class="table-stack">
       <caption class="visually-hidden">{% translate "Planned, committed and paid, project by project and task by task" %}</caption>
@@ -33,8 +32,10 @@
         <tr><th scope="row">{% translate "Total" %}</th>{% include "budget/_row_amounts.html" with amounts=detail.total %}</tr>
       </tfoot>
     </table>
+    {% blocktranslate asvar counted with year=year|unlocalize %}Projects counted in {{ year }}, shared evenly between their rooms, and the upkeep of {{ year }}.{% endblocktranslate %}{% include "components/how_counted.html" with text=counted help_url=help_url only %}
   {% else %}
-    <p class="empty">{% translate "No budget yet for this room this year. Give a project of the room a budget line, or one of its tasks an estimate." %}</p>
+    <p class="empty">{% translate "No budget for this room this year." %}</p>
+    {% if can_write %}<a class="button button-secondary button-block" href="{% url_with_next 'projects:create' home_id=home.id q_rooms=room.id %}">{% translate "Add a project" %}</a>{% endif %}
   {% endif %}
   </div>
 {% endblock content %}

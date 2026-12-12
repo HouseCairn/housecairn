@@ -66,10 +66,7 @@ class ProjectForm(LabelAboveMixin, forms.ModelForm[Project]):
     budget = MoneyField(
         label=_("Budget"),
         required=False,
-        help_text=_(
-            "The amount you plan to spend. It becomes the first budget line, which you can "
-            "split into materials and labour later."
-        ),
+        help_text=_("You can split it later."),
     )
 
     field_order = [
@@ -130,7 +127,7 @@ class LineForm(LabelAboveMixin, forms.ModelForm[BudgetLine]):
     paid = MoneyField(
         label=_("Paid"),
         initial=0,
-        help_text=_("What has been paid so far. The committed amount comes from accepted quotes."),
+        help_text=_("What has been paid so far."),
     )
 
     class Meta:
@@ -144,10 +141,7 @@ class QuoteForm(LabelAboveMixin, forms.ModelForm[Quote]):
         max_length=120,
         required=False,
         widget=forms.TextInput(attrs={"list": "contractor-options", "autocomplete": "off"}),
-        help_text=_(
-            "Pick one from the suggestions or type a new name: it joins the contractors of "
-            "the home when you save."
-        ),
+        help_text=_("Pick or type a name."),
     )
     amount = MoneyField(label=_("Amount"), initial=0)
     budget_line = forms.ModelChoiceField(
@@ -155,7 +149,7 @@ class QuoteForm(LabelAboveMixin, forms.ModelForm[Quote]):
         queryset=BudgetLine.objects.none(),
         required=False,
         empty_label="—",
-        help_text=_("The budget line an accepted quote is committed on."),
+        help_text=_("Charged to this line once accepted."),
     )
     upload = forms.FileField(
         label=_("File of the quote"),
@@ -281,7 +275,7 @@ class LinkForm(LabelAboveMixin, forms.Form):
         label=_("Title"),
         max_length=200,
         required=False,
-        help_text=_("Optional: left empty, the title of the page is used when it can be read."),
+        help_text=_("Optional."),
     )
 
 

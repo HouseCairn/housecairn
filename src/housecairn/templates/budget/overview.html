@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n navigation l10n projects_extras money budget_extras dates %}
+{% load i18n navigation l10n projects_extras money budget_extras dates help %}
 {% block head_title %}{% translate "Budget" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Budget" %}</h1>
@@ -10,7 +10,7 @@
   <section class="card" aria-labelledby="envelope-title">
     <h2 id="envelope-title">{% blocktranslate with year=year|unlocalize %}Envelope {{ year }}{% endblocktranslate %}</h2>
     {% if envelope.envelope is None %}
-      <p class="small">{% translate "No envelope set for this year: the figures are those of the plans." %}</p>
+      <p class="small">{% translate "No envelope set for this year." %}</p>
     {% endif %}
     <dl class="facts">
       <div><dt>{% if envelope.envelope is None %}{% translate "Planned" context "amount" %}{% else %}{% translate "Envelope" %}{% endif %}</dt><dd>{{ envelope.set_aside|money:home.currency }}</dd></div>
@@ -33,9 +33,7 @@
         <div><dt>{% translate "Paid" %}</dt><dd>{{ envelope.total.paid|money:home.currency }}</dd></div>
         <div><dt>{% translate "Projects" %}</dt><dd>{% blocktranslate with planned=envelope.projects.planned|money:home.currency paid=envelope.projects.paid|money:home.currency %}planned {{ planned }}, paid {{ paid }}{% endblocktranslate %}</dd></div>
         <div><dt>{% translate "Upkeep" %}</dt><dd>{% blocktranslate with planned=envelope.upkeep.planned|money:home.currency paid=envelope.upkeep.paid|money:home.currency %}planned {{ planned }}, paid {{ paid }}{% endblocktranslate %}</dd></div>
-        <div><dt>{% translate "Budget in Sure" %}</dt><dd>{% translate "Not connected" %}</dd></div>
       </dl>
-      <p class="small">{% translate "Spent is the more of committed and paid, line by line." %}</p>
     </details>
     {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the envelope" %}</a>{% endif %}
   </section>
@@ -50,7 +48,6 @@
       {% endfor %}
     </tbody>
   </table>
-  <p class="small">{% translate "The stock a done task used is counted under Materials. With no amount typed, its labour planned is counted under Labour and its material budget under Materials. An amount typed is shared between Materials and Labour as its estimate is; a task with no estimate has no such share, and the amount is counted under Other." %}</p>
 
   <h2>{% translate "By year" %}</h2>
   <table class="table-stack">
@@ -69,7 +66,7 @@
 
   <h2>{% translate "Last 12 months" %}</h2>
   <section class="card">
-    <p class="small">{% blocktranslate with since=rolling.since|day until=rolling.until|day %}From {{ since }} to {{ until }}, the upkeep that was done. Payments on projects carry no date, so they are not in this figure.{% endblocktranslate %}</p>
+    <p class="small">{% translate "Upkeep done, last 12 months." %}</p>
     <dl class="facts">
       <div><dt>{% translate "Planned" context "amount" %}</dt><dd>{{ rolling.upkeep.planned|money:home.currency }}</dd></div>
       <div><dt>{% translate "Paid" %}</dt><dd>{{ rolling.upkeep.paid|money:home.currency }}</dd></div>
@@ -77,5 +74,6 @@
     </dl>
     {% if rolling.missing %}<p class="small">{% blocktranslate count counter=rolling.missing %}{{ counter }} task was done without a cost: its estimate is counted, nothing is paid.{% plural %}{{ counter }} tasks were done without a cost: their estimates are counted, nothing is paid.{% endblocktranslate %}</p>{% endif %}
   </section>
+  {% translate "Spent is the more of committed and paid, line by line." as a %}{% translate "Under Materials: the stock a done task used, and its material budget when nothing was typed." as b %}{% translate "Under Labour: its labour budget when nothing was typed." as c %}{% translate "An amount typed is shared between Materials and Labour as the estimate is; with no estimate, it counts under Other." as d %}{% blocktranslate asvar e with since=rolling.since|day until=rolling.until|day %}Last 12 months: from {{ since }} to {{ until }}. Payments on projects carry no date, so they are not in it.{% endblocktranslate %}{% lines a b c d e as counted %}{% include "components/how_counted.html" with text=counted help_url=help_url only %}
   </div>
 {% endblock content %}

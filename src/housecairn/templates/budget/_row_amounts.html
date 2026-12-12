@@ -1,6 +1,7 @@
-{% load i18n projects_extras money budget_extras %}{# The cells of the three amounts, the gauge and the words. `amounts`, `home`. #}
+{% load i18n projects_extras money budget_extras %}{# The cells of the three amounts, the gauge and the words. `amounts`, `home`. With `upkeep` (the tasks in no project), Committed and Used are left out: a task has no quote, so its committed amount is always zero and what it used is what it paid; the gauge goes with Paid. The figures are the same. #}
 <td data-label="{% translate 'Planned' context 'amount' %}">{{ amounts.planned|money:home.currency }}</td>
-<td data-label="{% translate 'Committed' %}">{{ amounts.committed|money:home.currency }}</td>
+{% if upkeep %}<td data-label="{% translate 'Paid' %}">{{ amounts.paid|money:home.currency }} {% gauge amounts %}</td>
+{% else %}<td data-label="{% translate 'Committed' %}">{{ amounts.committed|money:home.currency }}</td>
 <td data-label="{% translate 'Paid' %}">{{ amounts.paid|money:home.currency }}</td>
 <td data-label="{% translate 'Used' %}">{{ amounts.engaged|money:home.currency }} {% gauge amounts %}</td>
-<td data-label="{% translate 'Where it stands' %}">{% budget_gap amounts home.currency %}</td>
+{% endif %}<td data-label="{% translate 'Where it stands' %}">{% budget_gap amounts home.currency %}</td>

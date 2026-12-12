@@ -22,7 +22,6 @@
     {% include "components/upload_help.html" with max_bytes=max_bytes documents=True only %}
     <details class="form-section"{% if form.paperless_id.errors or form.paperless_url.errors %} open{% endif %}>
       <summary>{% translate "Document in Paperless-ngx" %}</summary>
-      <p class="small">{% translate "Kept for a later connection to Paperless-ngx: nothing reads these two fields yet." %}</p>
       {% include "tasks/_field.html" with field=form.paperless_id %}
       {% include "tasks/_field.html" with field=form.paperless_url %}
     </details>

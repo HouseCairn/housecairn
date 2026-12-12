@@ -19,7 +19,12 @@ planned when it was marked done
 no cost typed, no budget planned and no stock of value taken is counted in the plan with
 nothing paid, and flagged **done without a cost**, so the gap does not look better than it
 is. **Paid in all** is every cost, any year; the file adds **Of which stock used** and **Of
-which planned, with nothing typed**. Tasks without
-an estimate or a cost are not listed; the page counts them. A row opens the task, whose page
+which planned, with nothing typed**. The table shows
+**Planned**, **Paid** with the gauge, and where it stands in words, but no **Committed** and no
+**Used**: a task has no quote, so nothing is committed on it, and what it used is what it
+paid. The projects and the rooms keep both columns. Tasks without
+an estimate or a cost are not listed; the page counts them. **How it is counted**, under the
+table and closed by default, holds these rules in short. With no task to list, the page says
+so and offers **Add a task** (owners and members). A row opens the task, whose page
 has a **Cost** block, and the page of what was done (**Details**) shows the estimate next to
 the field for the real cost.

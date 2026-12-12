@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n navigation l10n money %}
+{% load i18n navigation l10n money help %}
 {% block head_title %}{% translate "Budget by project" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Budget by project" %}</h1>
@@ -7,8 +7,6 @@
   {% include "budget/_year.html" %}
   <div id="results">
   {% include "budget/_csv.html" %}
-  <p class="small">{% translate "Each project is counted in one year, the year it starts. An abandoned project plans nothing any more: what was paid on it shows as spent without a plan." %}</p>
-  <p class="small">{% translate "Planned is the budget lines of the project, and what its tasks plan beyond the lines of the same nature, materials or labour: an estimate a line already holds is not counted twice." %}</p>
   {% if report.lines %}
     <table class="table-stack">
       <caption class="visually-hidden">{% translate "Planned, committed and paid, project by project" %}</caption>
@@ -29,8 +27,10 @@
         <tr><th scope="row">{% translate "Total" %}</th><td></td>{% include "budget/_row_amounts.html" with amounts=report.total %}<td data-label="{% translate 'Still to pay' %}">{{ report.total.to_pay|money:home.currency }}</td></tr>
       </tfoot>
     </table>
+    {% translate "Each project counts in one year, the year it starts." as a %}{% translate "Planned is the budget lines, plus what the tasks plan beyond the lines of the same nature." as b %}{% translate "An estimate a line already holds is not counted twice." as c %}{% translate "An abandoned project plans nothing: what was paid on it shows as spent without a plan." as d %}{% lines a b c d as counted %}{% include "components/how_counted.html" with text=counted help_url=help_url only %}
   {% else %}
     <p class="empty">{% translate "No project yet." %}</p>
+    {% if can_write %}<a class="button button-secondary button-block" href="{% url_with_next 'projects:create' home_id=home.id %}">{% translate "Add a project" %}</a>{% endif %}
   {% endif %}
   </div>
 {% endblock content %}

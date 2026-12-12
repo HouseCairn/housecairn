@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% load i18n budget_extras navigation %}
+{% load i18n budget_extras navigation money %}
 {% block head_title %}{% translate "Details of what was done" %}{% endblock head_title %}
 {% block content %}
   {% url 'tasks:detail' home_id=home.id task_id=task.id as parent %}{% back_link parent task.title %}
   <h1>{% translate "Details of what was done" %}</h1>
   <form method="post" class="card">
-    {% csrf_token %}
+    {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
     {% occurrence_cost occurrence home %}
     {% include "components/form_errors.html" with form=form only %}

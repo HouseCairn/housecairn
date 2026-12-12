@@ -18,9 +18,8 @@ SETTINGS: tuple[Setting, ...] = (
         Section.PROJECTS,
         _("Preview of inspiration links"),
         _(
-            "When a link is added to a project, the server reads the page to find its title "
-            "and its picture. Off: nothing is read, a link stays a plain address. The server "
-            "never calls a private network or a cloud metadata service."
+            "Read the title and picture of a page when a link is added to a project. The "
+            "server only calls public addresses."
         ),
         False,
     ),
