@@ -17,8 +17,8 @@ SETTINGS: tuple[Setting, ...] = (
         Section.BARCODES,
         _("Online lookup of barcodes"),
         _(
-            "Ask Open Products Facts, then Open Food Facts, what a scanned code is. Only the "
-            "code is sent, nothing else. Off: a code is only kept."
+            "Look up scanned codes on Open Products Facts, then Open Food Facts. "
+            "Only the code is sent."
         ),
         False,
     ),

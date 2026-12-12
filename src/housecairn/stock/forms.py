@@ -28,14 +28,12 @@ class ArticleForm(LabelAboveMixin, forms.ModelForm[Article]):
         label=_("Compatible items"),
         queryset=Item.objects.none(),
         required=False,
-        help_text=_("The equipment this fits, such as the boiler a filter is made for."),
     )
     rooms = forms.ModelMultipleChoiceField(
         label=_("Rooms"),
         queryset=Room.objects.none(),
         required=False,
         widget=ChipSelectMultiple,
-        help_text=_("Where it is used, besides the rooms of the equipment it fits."),
     )
     label = forms.FileField(
         label=_("Photo of the label"),
@@ -62,6 +60,8 @@ class ArticleForm(LabelAboveMixin, forms.ModelForm[Article]):
         ]
         widgets = {"notes": forms.Textarea(attrs={"rows": 4})}
         field_classes = {"threshold": QuantityField, "unit_price": MoneyField}
+        # The help of the model is the description of the API field; the form says less.
+        help_texts = {"threshold": _("Alert at or below this quantity."), "unit_price": ""}
 
     def __init__(self, *args: Any, items: Any, rooms: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)

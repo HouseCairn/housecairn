@@ -23,7 +23,7 @@ class TestRoomForm:
         html = signed_in.get(create_url(alice_home)).content.decode()
         assert html.index('name="kind"') < html.index('name="name"')
         assert '<option value="" selected>Choose a type</option>' in html
-        assert "task templates" in html
+        assert "task templates" not in html  # the label says it (design/patterns.md, Words)
         assert 'src="/static/js/room-form.js"' in html or "js/room-form" in html
 
     def test_a_name_left_empty_takes_the_label_of_the_type(
@@ -65,8 +65,9 @@ class TestMemoryForm:
     ) -> None:
         url = reverse("rooms:memory", kwargs={"home_id": alice_home.id, "room_id": owner_room.id})
         html = signed_in.get(url).content.decode()
-        assert "what you can no longer see once the work is finished" in html
-        assert html.count("Example") >= 8
+        assert "see once the work is done." in html
+        assert html.count('placeholder="e.g. ') == 4
+        assert "Example" not in html
         assert "Paint left in stock" in html or "Paint left in stock".lower() in html.lower()
 
 

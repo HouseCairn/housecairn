@@ -15,47 +15,35 @@ msgstr ""
 msgid "Rooms"
 msgstr "Pièces"
 
-msgid "Sets the icon and the filters of the room and, later, the task templates offered for it. Choose Other if none fits."
-msgstr "Détermine l'icône et les filtres de la pièce et, plus tard, les modèles de tâches proposés pour elle. Choisissez Autre si aucun ne convient."
-
-msgid "Fills in by itself from the type; change it to name the room."
-msgstr "Se remplit tout seul d'après le type ; modifiez-le pour nommer la pièce."
-
 msgid "Choose a type"
 msgstr "Choisissez un type"
 
 msgid "Give the room a name."
 msgstr "Donnez un nom à la pièce."
 
-msgid "The colour as you would ask for it. Example: warm white."
-msgstr "La couleur comme vous la demanderiez. Exemple : blanc chaud."
+msgid "e.g. warm white"
+msgstr "ex. blanc chaud"
 
-msgid "The make of the paint. Example: Acme Paints."
-msgstr "La marque de la peinture. Exemple : Peintures Acme."
+msgid "e.g. oak parquet, matt varnish"
+msgstr "ex. parquet chêne, vernis mat"
 
-msgid "The reference or the colour code on the tin, to order the same one. Example: AC-1042."
-msgstr "La référence ou le code couleur inscrit sur le pot, pour recommander la même. Exemple : AC-1042."
+msgid "e.g. lining paper"
+msgstr "ex. toile de verre"
 
-msgid "The batch number printed on the tin; shades can differ from one batch to another. Example: L23-0457."
-msgstr "Le numéro de lot imprimé sur le pot ; les teintes peuvent différer d'un lot à l'autre. Exemple : L23-0457."
+msgid "e.g. water pipe along the north wall, 30 cm up"
+msgstr "ex. tuyau d'eau le long du mur nord, à 30 cm"
 
-msgid "The tin left over, from your stock: its quantity and where it is are shown here. Example: Sage wall paint, 2 litres. Add it to the stock first if it is not there yet."
-msgstr "Le pot restant, pris dans votre matériel : sa quantité et son emplacement s'affichent ici. Exemple : peinture murale sauge, 2 litres. Ajoutez-le d'abord au matériel s'il n'y est pas encore."
+msgid "As written on the tin."
+msgstr "Tel qu'inscrit sur le pot."
 
-msgid "What covers the floor, with its make and reference if you know them. Example: oak parquet, matt varnish."
-msgstr "Ce qui recouvre le sol, avec sa marque et sa référence si vous les connaissez. Exemple : parquet en chêne, vernis mat."
+msgid "Shades vary between batches."
+msgstr "La teinte varie d'un lot à l'autre."
 
-msgid "What covers the walls, under the paint if any. Example: lining paper, then paint."
-msgstr "Ce qui recouvre les murs, sous la peinture le cas échéant. Exemple : papier de doublage, puis peinture."
-
-msgid "What the walls and floor hide, or anything else to remember about the work done. Example: water pipe along the north wall, 30 cm above the floor."
-msgstr "Ce que cachent les murs et le sol, ou tout autre souvenir des travaux faits. Exemple : canalisation d'eau le long du mur nord, à 30 cm du sol."
+msgid "Pick it from your stock."
+msgstr "Choisissez-le dans votre matériel."
 
 msgid "Room"
 msgstr "Pièce"
-
-msgid "Where the item is. Choose another room to move it."
-msgstr "Où se trouve l'élément. Choisissez une autre pièce pour le déplacer."
 
 msgid "Maintenance contract: provider"
 msgstr "Contrat d'entretien : prestataire"
@@ -63,26 +51,20 @@ msgstr "Contrat d'entretien : prestataire"
 msgid "Add a contractor…"
 msgstr "Ajouter un intervenant…"
 
-msgid "Who services it, from the contractors of the home. Example: Acme Heating."
-msgstr "Qui l'entretient, parmi les intervenants du logement. Exemple : Acme Chauffage."
-
 msgid "Links"
 msgstr "Liens"
 
-msgid "One per line: the address, then a label if you like."
-msgstr "Un par ligne : l'adresse, puis une étiquette si vous le souhaitez."
+msgid "One link per line."
+msgstr "Un lien par ligne."
 
-msgid "The warranty of the manufacturer or of the shop, in months or years."
-msgstr "La garantie du fabricant ou du magasin, en mois ou en années."
-
-msgid "Example: Acme, or the shop where you bought it."
-msgstr "Exemple : Acme, ou le magasin où vous l'avez acheté."
+msgid "e.g. C-2024-0187"
+msgstr "ex. C-2024-0187"
 
 msgid "Empty: from the purchase date."
 msgstr "Vide : à partir de la date d'achat."
 
-msgid "Worked out from the start and the duration. Type it only when you do not know them."
-msgstr "Calculée à partir du départ et de la durée. Ne la saisissez que si vous ne les connaissez pas."
+msgid "Calculated if left empty."
+msgstr "Calculée si laissée vide."
 
 msgid "Photo"
 msgstr "Photo"
@@ -93,8 +75,8 @@ msgstr "Légende"
 msgid "Category"
 msgstr "Catégorie"
 
-msgid "Behind the walls: pipes and cables photographed before the wall is closed, to know where not to drill. Other: say what it is in the caption."
-msgstr "Derrière les murs : tuyaux et câbles photographiés avant la fermeture du mur, pour savoir où ne pas percer. Autre : précisez de quoi il s'agit dans la légende."
+msgid "Behind the walls: pipes and cables, before the wall is closed."
+msgstr "Derrière les murs : tuyaux et câbles, avant de fermer le mur."
 
 msgid "This file is not a valid JPEG, PNG or WebP image."
 msgstr "Ce fichier n'est pas une image JPEG, PNG ou WebP valide."
@@ -246,6 +228,9 @@ msgstr "fin de garantie"
 
 msgid "maintenance contract: provider"
 msgstr "contrat d'entretien : prestataire"
+
+msgid "Who services it, from the contractors of the home. Example: Acme Heating."
+msgstr "Qui l'entretient, parmi les intervenants du logement. Exemple : Acme Chauffage."
 
 msgid "maintenance contract: number"
 msgstr "contrat d'entretien : numéro"
@@ -506,6 +491,9 @@ msgstr "Nouvel intervenant"
 msgid "Only used with Add a contractor… in the list above. The contractor joins the home when you save the item; complete it on its sheet."
 msgstr "Utilisé seulement avec « Ajouter un intervenant… » dans la liste ci-dessus. L'intervenant rejoint le logement à l'enregistrement de l'élément ; complétez-le ensuite sur sa fiche."
 
+msgid "Links and notes"
+msgstr "Liens et notes"
+
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -587,8 +575,8 @@ msgstr "Revêtement de mur"
 msgid "Memory notes"
 msgstr "Notes de mémoire"
 
-msgid "Nothing noted yet: paint, floor and wall coverings, and what runs behind the walls."
-msgstr "Rien de noté pour l'instant : peinture, revêtements de sol et de murs, et ce qui passe derrière les murs."
+msgid "Nothing noted yet."
+msgstr "Rien de noté pour l'instant."
 
 msgid "Edit the memory"
 msgstr "Modifier la mémoire"
@@ -649,5 +637,8 @@ msgstr "Terminé"
 msgid "Change the order"
 msgstr "Changer l'ordre"
 
-msgid "The memory of a room keeps what you can no longer see once the work is finished: the paint, the floor and wall coverings, and what runs behind the walls. Every field is optional."
-msgstr "La mémoire d'une pièce garde ce qu'on ne voit plus une fois les travaux finis : la peinture, les revêtements de sol et de murs, et ce qui passe derrière les murs. Tous les champs sont facultatifs."
+msgid "What you won't see once the work is done."
+msgstr "Ce qu'on ne voit plus une fois les travaux finis."
+
+msgid "Add a stock item"
+msgstr "Ajouter un article"

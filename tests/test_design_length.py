@@ -75,11 +75,6 @@ LONG_ALLOWED: dict[str, str] = {
 # Long strings that a later lot of the audit rewrites (T2 home and stock, T3 money, T4 tasks
 # and homes, T5 me and sign-in, T6 administration and guide). Each lot empties its own.
 WAITING: dict[str, str] = {
-    "Ask Open Products Facts, then Open Food Facts, what a scanned code is. Only the code is sent, nothing else. Off: a code is only kept.": "T2 barcodes",
-    "Behind the walls: pipes and cables photographed before the wall is closed, to know where not to drill. Other: say what it is in the caption.": "T2 rooms",
-    "The memory of a room keeps what you can no longer see once the work is finished: the paint, the floor and wall coverings, and what runs behind the walls. Every field is optional.": "T2 rooms",
-    "The tin left over, from your stock: its quantity and where it is are shown here. Example: Sage wall paint, 2 litres. Add it to the stock first if it is not there yet.": "T2 rooms",
-    "What the walls and floor hide, or anything else to remember about the work done. Example: water pipe along the north wall, 30 cm above the floor.": "T2 rooms",
     "A time done with no amount typed counts what the task planned when it was marked done: its labour, and its materials when the stock does not work them out.": "T3 budget",
     "Each project is counted in one year, the year it starts. An abandoned project plans nothing any more: what was paid on it shows as spent without a plan.": "T3 budget",
     "No budget yet for this room this year. Give a project of the room a budget line, or one of its tasks an estimate.": "T3 budget",
@@ -206,8 +201,6 @@ def test_a_string_is_not_on_two_lists() -> None:
 
 # French more than 20 % longer than the English, waiting for the lot of its app.
 FRENCH_WAITING: dict[str, str] = {
-    "Nothing noted yet: paint, floor and wall coverings, and what runs behind the walls.": "T2 rooms",
-    "What covers the walls, under the paint if any. Example: lining paper, then paint.": "T2 rooms",
     "Homes are added by currency. Amounts in different currencies are never converted.": "T3 budget",
     "Spent is the more of committed and paid, line by line.": "T3 budget",
     "The address cannot hold a user name or a password.": "T3 projects",

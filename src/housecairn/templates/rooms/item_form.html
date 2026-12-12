@@ -17,42 +17,48 @@
     {% csrf_token %}
     {% next_field %}
     {% include "components/form_errors.html" with form=form only %}
+    {# The fields everyone fills in, then the optional parts folded like those of the task form (docs/screens/item-form.md); a part opens when one of its fields has a value or an error. #}
     {% for field in form %}
-      {% if field.name == "new_contractor_name" or field.name == "new_contractor_trade" or field.name == "new_contractor_trade_other" or field.name|slice:":9" == "warranty_" %}
-      {% else %}
+      {% if field.name|slice:":9" != "warranty_" and field.name|slice:":9" != "contract_" and field.name|slice:":15" != "new_contractor_" and field.name != "links" and field.name != "notes" %}
         {% include "tasks/_field.html" %}
       {% endif %}
-      {% if field.name == "installed_on" %}
-        {# The warranty of the maker or of the shop, apart from the maintenance contract (docs/adr/0080). #}
-        <fieldset class="add-in-place">
-          <legend>{% translate "Manufacturer's warranty" %}</legend>
-          <p>
-            {{ form.warranty_duration.errors }}{{ form.warranty_duration_unit.errors }}
-            <label for="{{ form.warranty_duration.id_for_label }}">{% translate "Duration" %}</label>
-            <span class="field-pair">{{ form.warranty_duration }}<label class="sr-only" for="{{ form.warranty_duration_unit.id_for_label }}">{% translate "Unit" %}</label>{{ form.warranty_duration_unit }}</span>
-            <span class="helptext">{{ form.warranty_duration.help_text }}</span>
-            {% if autosave %}<span id="autosave-error-{{ form.warranty_duration.html_name }}" class="autosave-error" hidden></span><span id="autosave-error-{{ form.warranty_duration_unit.html_name }}" class="autosave-error" hidden></span>{% endif %}
-          </p>
-          {% include "tasks/_field.html" with field=form.warranty_provider %}
-          {% include "tasks/_field.html" with field=form.warranty_provider_name %}
-          {% include "tasks/_field.html" with field=form.warranty_starts_on %}
-          {% include "tasks/_field.html" with field=form.warranty_ends_on %}
-          {% if item.warranty_ends_on %}<p class="small" data-warranty-end>{% load dates %}{% blocktranslate with date=item.warranty_ends_on|day %}Ends on {{ date }}.{% endblocktranslate %}</p>{% endif %}
-        </fieldset>
-      {% endif %}
-      {% if field.name == "contract_contractor" %}
-        {# Added in place: shown with the choice "Add a contractor…"; without script always shown, and read only with that choice. #}
-        <fieldset class="add-in-place" data-shown-when="contract_contractor=new">
-          <legend>{% translate "New contractor" %}</legend>
-          <p class="helptext">{% translate "Only used with Add a contractor… in the list above. The contractor joins the home when you save the item; complete it on its sheet." %}</p>
-          {% include "tasks/_field.html" with field=form.new_contractor_name %}
-          {% include "tasks/_field.html" with field=form.new_contractor_trade %}
-          <div data-shown-when="new_contractor_trade=other">
-            {% include "tasks/_field.html" with field=form.new_contractor_trade_other %}
-          </div>
-        </fieldset>
-      {% endif %}
     {% endfor %}
+    <details class="form-section"{% if form.warranty_duration.value or form.warranty_provider.value or form.warranty_provider_name.value or form.warranty_starts_on.value or form.warranty_ends_on.value or form.warranty_duration.errors or form.warranty_duration_unit.errors or form.warranty_provider.errors or form.warranty_provider_name.errors or form.warranty_starts_on.errors or form.warranty_ends_on.errors %} open{% endif %}>
+      {# The warranty of the maker or of the shop, apart from the maintenance contract (docs/adr/0080). #}
+      <summary>{% translate "Manufacturer's warranty" %}</summary>
+      <p>
+        {{ form.warranty_duration.errors }}{{ form.warranty_duration_unit.errors }}
+        <label for="{{ form.warranty_duration.id_for_label }}">{% translate "Duration" %}</label>
+        <span class="field-pair">{{ form.warranty_duration }}<label class="sr-only" for="{{ form.warranty_duration_unit.id_for_label }}">{% translate "Unit" %}</label>{{ form.warranty_duration_unit }}</span>
+        {% if autosave %}<span id="autosave-error-{{ form.warranty_duration.html_name }}" class="autosave-error" hidden></span><span id="autosave-error-{{ form.warranty_duration_unit.html_name }}" class="autosave-error" hidden></span>{% endif %}
+      </p>
+      {% include "tasks/_field.html" with field=form.warranty_provider %}
+      {% include "tasks/_field.html" with field=form.warranty_provider_name %}
+      {% include "tasks/_field.html" with field=form.warranty_starts_on %}
+      {% include "tasks/_field.html" with field=form.warranty_ends_on %}
+      {% if item.warranty_ends_on %}<p class="small" data-warranty-end>{% load dates %}{% blocktranslate with date=item.warranty_ends_on|day %}Ends on {{ date }}.{% endblocktranslate %}</p>{% endif %}
+    </details>
+    <details class="form-section"{% if form.contract_contractor.value or form.contract_number.value or form.contract_url.value or form.contract_contractor.errors or form.new_contractor_name.errors or form.new_contractor_trade.errors or form.new_contractor_trade_other.errors or form.contract_number.errors or form.contract_url.errors %} open{% endif %}>
+      <summary>{% translate "Maintenance contract" %}</summary>
+      {% include "tasks/_field.html" with field=form.contract_contractor %}
+      {# Added in place: shown with the choice "Add a contractor…"; without script always shown, and read only with that choice. #}
+      <fieldset class="add-in-place" data-shown-when="contract_contractor=new">
+        <legend>{% translate "New contractor" %}</legend>
+        <p class="helptext">{% translate "Only used with Add a contractor… in the list above. The contractor joins the home when you save the item; complete it on its sheet." %}</p>
+        {% include "tasks/_field.html" with field=form.new_contractor_name %}
+        {% include "tasks/_field.html" with field=form.new_contractor_trade %}
+        <div data-shown-when="new_contractor_trade=other">
+          {% include "tasks/_field.html" with field=form.new_contractor_trade_other %}
+        </div>
+      </fieldset>
+      {% include "tasks/_field.html" with field=form.contract_number %}
+      {% include "tasks/_field.html" with field=form.contract_url %}
+    </details>
+    <details class="form-section"{% if form.links.value or form.notes.value or form.links.errors or form.notes.errors %} open{% endif %}>
+      <summary>{% translate "Links and notes" %}</summary>
+      {% include "tasks/_field.html" with field=form.links %}
+      {% include "tasks/_field.html" with field=form.notes %}
+    </details>
     <datalist id="brand-suggestions">{% for brand in form.brands %}<option value="{{ brand }}">{% endfor %}</datalist>
     <div class="form-submit"><button type="submit" class="button-block">{% if item %}{% translate "Save" %}{% else %}{% translate "Add the item" %}{% endif %}</button></div>
     {% if autosave %}{% include "components/autosave_status.html" %}{% endif %}
