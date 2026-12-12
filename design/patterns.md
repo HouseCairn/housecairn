@@ -216,11 +216,16 @@ audit found that 46 % of the words shown on the web explained how the app works)
     subscription, the links to the privacy policy and the terms, the recovery code, the
     confirmation before a deletion.
 11. **The same rules in English and French.** The French holds at most 20 % more words; a
-    title fits on one line at 320 px. `tests/test_design_length.py` refuses any string of the
-    web catalogs over 25 words, and any French more than 20 % longer than its English (from 10
-    English words), except the strings it lists: `LONG_ALLOWED` (legal, security, help on
-    demand, each with its reason) and `WAITING` / `FRENCH_WAITING` (strings a later lot
-    rewrites, under its name; the lists only shrink).
+    title fits on one line at 320 px. `tests/test_design_length.py` reads every string of the
+    web catalogs, English and French, and refuses one over 25 words, or a French more than
+    20 % longer than its English (from 10 English words). Its one list of exceptions,
+    `LONG_ALLOWED`, holds legal texts and help on demand only, each with its reason; a security
+    text stays, under the ceiling. The test also fails on an exception that is no longer long.
+
+The wording audit of the web is done: its lots T0 to T6 (these rules, the shared strings, the
+home, money, tasks and homes, Me and sign-in, the administration of the instance and the guide)
+are done, and no string waits for a later lot. A new text follows these rules from its first
+pull request.
 
 The name shown to people is **HouseCairn**, everywhere; technical identifiers stay in lowercase.
 

@@ -16,10 +16,7 @@ SETTINGS: tuple[Setting, ...] = (
         Kind.BOOL,
         Section.MOBILE_APP,
         _("Mobile app"),
-        _(
-            "People may connect the HouseCairn mobile app. Off: no phone connects or syncs; "
-            "connected phones resume when turned back on."
-        ),
+        _("Off: no phone connects or syncs until it is turned back on."),
         True,
     ),
 )

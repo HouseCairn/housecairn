@@ -18,8 +18,8 @@ msgstr "Codes-barres"
 msgid "Online lookup of barcodes"
 msgstr "Recherche en ligne des codes-barres"
 
-msgid "Look up scanned codes on Open Products Facts, then Open Food Facts. Only the code is sent."
-msgstr "Chercher les codes scannés sur Open Products Facts, puis Open Food Facts. Seul le code est envoyé."
+msgid "Sends the scanned code to Open Products Facts, then Open Food Facts."
+msgstr "Envoie le code scanné à Open Products Facts, puis à Open Food Facts."
 
 msgid "barcode (EAN)"
 msgstr "code-barres (EAN)"

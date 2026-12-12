@@ -73,7 +73,8 @@ second factor.
   cannot lock themselves out; on this tab, or by the API from a session signed in
   (`requires_second_factor`), never with an API token.
 - While a home requires one, the last authenticator app or passkey of a member cannot be
-  removed: add another one first, or ask an owner to lift the rule.
+  removed: the member adds another one first, or an owner lifts the requirement on this
+  tab, which lets the member remove it.
 
 Setting and lifting the rule are written in the [audit log](audit.md). A sign-in through
 a provider is no second factor of its own

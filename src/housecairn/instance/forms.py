@@ -19,10 +19,7 @@ class ProviderForm(LabelAboveMixin, forms.Form):
     slug = forms.CharField(
         label=_("Identifier"),
         max_length=32,
-        help_text=_(
-            "In the redirect URI; lowercase letters, digits and hyphens. It never changes "
-            "and is never given to another provider."
-        ),
+        help_text=_("In the redirect URI; lowercase letters, digits and hyphens. Never changes."),
     )
     name = forms.CharField(
         label=_("Name"), max_length=64, help_text=_("On the button, such as Company SSO.")
@@ -38,9 +35,7 @@ class ProviderForm(LabelAboveMixin, forms.Form):
         required=False,
         max_length=1024,
         widget=forms.PasswordInput(render_value=False, attrs={"autocomplete": "new-password"}),
-        help_text=_(
-            "Write only: it is never shown again. Empty: unchanged, but a new issuer clears it."
-        ),
+        help_text=_("Write only. Empty: unchanged; a new issuer clears it."),
     )
     # A box has its label beside it, without a colon, as on the settings screen.
     pkce = forms.BooleanField(

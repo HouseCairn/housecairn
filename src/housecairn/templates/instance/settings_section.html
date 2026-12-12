@@ -7,7 +7,8 @@
   {% tab_bar "instance" %}
   {% if server %}
   <section class="card">
-    <p class="small">{% translate "These are set by environment variables only: the instance needs them before it has a database, or they could lock you out. Read only; no secret is shown." %}</p>
+    <p class="small">{% translate "Set by environment variables only. No secret is shown." %}</p>
+    {% translate "Why only variables" as summary %}{% translate "The instance needs them before it has a database, and a wrong value could lock you out." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
     <dl class="facts">
       {% for row in server_rows %}
         <div><dt>{{ row.label }} (<code>{{ row.env }}</code>)</dt><dd>{{ row.value }}</dd></div>
@@ -50,6 +51,7 @@
                 <a href="{{ docs_settings_url }}">{% translate "Documentation" %}</a>
               </p>
             {% endif %}
+            {% if item.setting.detail %}{% translate "Details" context "setting" as summary %}{% include "components/how_counted.html" with summary=summary text=item.setting.detail only %}{% endif %}
           {% endwith %}
         {% endfor %}
         {% if form.fields %}
@@ -57,7 +59,7 @@
         {% endif %}
         {% if test_email %}
           <button type="submit" name="test_email" value="1" formnovalidate class="button-secondary button-block">{% translate "Test the connection to the mail server" %}</button>
-          <p class="small">{% translate "Opens a connection with the settings in force and closes it; nothing is sent. You can save without testing." %}</p>
+          <p class="small">{% translate "Connects with the settings in force; nothing is sent." %}</p>
         {% endif %}
         {% if demo_mode %}</fieldset>{% endif %}
       </form>

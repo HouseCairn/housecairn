@@ -5,7 +5,8 @@
   {% url 'more' as parent %}{% back_link parent %}
   <h1>{% translate "Sign-in providers" %}</h1>
   {% tab_bar "instance" %}
-  <p class="small">{% translate "OpenID Connect providers people can sign in with, as well as the built-in sign-in. A provider set by environment variables is shown read only. An identity never reaches an existing account through its address: each person links it once signed in." %}</p>
+  <p class="small">{% translate "Sign-in with an OpenID Connect provider." %}</p>
+  {% translate "Linking an account" as summary %}{% translate "An identity never joins an existing account by its address: each person links it once signed in." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
 
   {% if providers %}
     <div class="list">
@@ -34,7 +35,7 @@
       {% endfor %}
     </div>
   {% else %}
-    <p class="small card">{% translate "No provider yet: people sign in with a password or a passkey." %}</p>
+    <p class="small card">{% translate "No provider yet." %}</p>
   {% endif %}
 
   {% if demo_mode %}
@@ -47,7 +48,7 @@
     <p class="small">{% blocktranslate %}Redirect URI to register at the provider: <code>{{ callback_base }}&lt;identifier&gt;/login/callback/</code>{% endblocktranslate %}</p>
     <button type="submit" class="button-block">{% translate "Add" %}</button>
     <button type="submit" name="test" value="1" formnovalidate class="button-secondary button-block">{% translate "Test the issuer" %}</button>
-    <p class="small">{% translate "Reads the issuer's OpenID configuration and checks it; nothing is saved. You can save without testing." %}</p>
+    <p class="small">{% translate "Checks the issuer's OpenID configuration; nothing is saved." %}</p>
   </form>
   {% endif %}
 {% endblock content %}

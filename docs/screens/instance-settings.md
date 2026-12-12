@@ -16,8 +16,8 @@ The link at the top of a section leads back to **Instance settings**.
 Each setting is paired with an environment variable (see [Settings](../administration/settings.md)):
 
 - **Editable**: no variable sets it. Change the value and press the button at the bottom of
-  the page of its section. The default is shown below the field; **Restore the default** appears when you
-  have changed it.
+  the page of its section. A short help and the default are shown below the field; **Restore
+  the default** appears when you have changed it.
 - **Locked**: a variable sets it. The field is read-only and shows the value in force, the
   name of the variable and a link to the documentation.
 - **Secret** (the SMTP password): write only. The screen says whether one is stored; leave
@@ -31,7 +31,13 @@ limits** (see [Rate limits](../administration/rate-limits.md)) and **Files of a 
 (largest file, space and number of files of each home). **Test the connection** checks the
 mail server with the settings in force and sends nothing.
 **Server**, the last line of the index, lists the variables that stay in the environment,
-read-only.
+read-only; **Why only variables**, folded, says why they are not in the interface.
+
+A setting whose help leaves something out says it under **Details**, folded below the field:
+the anti-robot work, the channels on the local network, the notifications on the device and
+the preview of inspiration links. What has a consequence for security stays in the help
+itself: any account can make the server call the local network, the push service sees when
+a notification is sent, the server reads the linked pages.
 
 **Notifications** turns reminders on or off for the whole instance (off by default) and sets
 how often the background worker looks for them, from 1 to 60 minutes (see

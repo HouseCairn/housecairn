@@ -39,8 +39,8 @@ msgstr "Le logement d'exemple a été supprimé."
 msgid "Example home"
 msgstr "Logement d'exemple"
 
-msgid "Fictional values, to try HouseCairn for real. It stays on this instance."
-msgstr "Des valeurs fictives, pour essayer HouseCairn pour de vrai. Il reste sur cette instance."
+msgid "Fictional data to try HouseCairn."
+msgstr "Données fictives pour essayer HouseCairn."
 
 msgid "Back to the guide"
 msgstr "Retour au guide"
@@ -60,8 +60,8 @@ msgstr "Annuler"
 msgid "Delete the example home"
 msgstr "Supprimer le logement d'exemple"
 
-msgid "Five short scenarios, done for real on an example home with fictional values. You delete the example home in one press when you are done."
-msgstr "Cinq courts scénarios, faits pour de vrai sur un logement d'exemple aux valeurs fictives. Vous supprimez le logement d'exemple d'un geste quand vous avez fini."
+msgid "Five short scenarios on an example home."
+msgstr "Cinq courts scénarios sur un logement d'exemple."
 
 msgctxt "guide scenario"
 msgid "Done"
@@ -71,8 +71,8 @@ msgstr "Fait"
 msgid "%(done)s of %(total)s"
 msgstr "%(done)s sur %(total)s"
 
-msgid "The earlier scenarios are not all done. The guide can add what they make to the example home, so that you can start here."
-msgstr "Les scénarios précédents ne sont pas tous faits. Le guide peut ajouter ce qu'ils créent au logement d'exemple, pour que vous commenciez ici."
+msgid "The earlier scenarios are not all done."
+msgstr "Les scénarios précédents ne sont pas tous faits."
 
 msgid "No example home yet."
 msgstr "Pas encore de logement d'exemple."

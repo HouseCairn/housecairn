@@ -19,17 +19,17 @@
     {% csrf_token %}
     {% include "instance/_provider_form.html" %}
     {% if state.linked_accounts %}
-      <p class="small">{% translate "Accounts are linked to this provider, so its issuer cannot change: declare a new provider for another issuer." %}</p>
+      <p class="small">{% translate "Accounts are linked, so the issuer is fixed. Add a new provider for another issuer." %}</p>
     {% endif %}
     <button type="submit" class="button-block">{% translate "Save" %}</button>
     <button type="submit" name="test" value="1" formnovalidate class="button-secondary button-block">{% translate "Test the issuer" %}</button>
-    <p class="small">{% translate "Reads the issuer's OpenID configuration and checks it; nothing is saved. You can save without testing." %}</p>
+    <p class="small">{% translate "Checks the issuer's OpenID configuration; nothing is saved." %}</p>
   </form>
 
   <h2>{% translate "Delete the provider" %}</h2>
   <form method="post" action="{% url 'instance:provider' slug=provider.slug %}" class="card">
     {% csrf_token %}
-    <p class="small">{% translate "People can no longer sign in with it; its identifier is never given to another provider. A provider that a home requires cannot be deleted: disable it instead." %}</p>
+    <p class="small">{% translate "People can no longer sign in with it. A provider a home requires can only be disabled." %}</p>
     <button type="submit" name="delete" value="1" class="button-danger button-block">{% translate "Delete" %}</button>
   </form>
 {% endblock content %}

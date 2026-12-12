@@ -24,6 +24,9 @@ msgstr "Fournisseurs de connexion"
 msgid "The OpenID Connect providers of the instance, at `/instance/providers/`, reached from **Instance administration**. Administrators only; anyone else gets a 404."
 msgstr "Les fournisseurs OpenID Connect de l'instance, à `/instance/providers/`, depuis **Administration de l'instance**. Réservé aux administrateurs ; toute autre personne obtient une 404."
 
+msgid "**Linking an account**, folded under the first line, says that an identity never joins an existing account by its address: each person links it once signed in (see [Single sign-on](../administration/oidc.md))."
+msgstr "**Lier un compte**, replié sous la première ligne, dit qu'une identité ne rejoint jamais un compte existant par son adresse : chacun la lie une fois connecté (voir [Authentification unique](../administration/oidc.md))."
+
 msgid "**Set by variables**: the provider of the `OIDC_*` variables, read only, with its issuer, client identifier, whether a client secret is set, and the number of linked accounts."
 msgstr "**Défini par les variables** : le fournisseur des variables `OIDC_*`, en lecture seule, avec son émetteur, son identifiant client, la présence d'un secret client et le nombre de comptes liés."
 

@@ -3,6 +3,10 @@
 The OpenID Connect providers of the instance, at `/instance/providers/`, reached from
 **Instance administration**. Administrators only; anyone else gets a 404.
 
+**Linking an account**, folded under the first line, says that an identity never joins an
+existing account by its address: each person links it once signed in (see
+[Single sign-on](../administration/oidc.md)).
+
 - **Set by variables**: the provider of the `OIDC_*` variables, read only, with its issuer,
   client identifier, whether a client secret is set, and the number of linked accounts.
 - **Declared here**: one row per provider, enabled or disabled, with its identifier and the

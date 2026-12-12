@@ -5,7 +5,7 @@
   {% url 'more' as parent %}{% back_link parent %}
   <h1>{% translate "Instance settings" %}</h1>
   {% tab_bar "instance" %}
-  <p class="small">{% translate "Each setting can be set here or by an environment variable. A variable wins: the field is then locked and shows the value in force. Without a variable, the value you choose is stored and the default is shown." %}</p>
+  <p class="small">{% translate "An environment variable overrides and locks a field." %}</p>
   <div class="list">
     {% for section in sections %}
       <a class="row" href="{{ section.url }}">
