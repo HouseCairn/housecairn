@@ -440,3 +440,47 @@ leave those ranges. The facts on 2026-11-28, from the CPython pull requests:
 These eight remain reported, medium and below; they do not fail the check, and
 nothing ignores them. A 3.13.x release that carries the backports will still be
 matched by Grype until the CNA records list fixed 3.13 versions.
+
+## Amendment, 2026-12-12: OpenSSL and glibc fixes
+
+**Finding.** From 2026-12-07, the `Container image` check failed on every pull
+request (#233, #234). Grype matched, with a fix available:
+
+- `libssl3t64`, `openssl` and `openssl-provider-legacy` `3.5.9-1~deb13u1`: nine
+  high CVEs (CVE-2026-124709, CVE-2026-107494, CVE-2026-95692, CVE-2026-107496,
+  CVE-2026-121482, CVE-2026-88823, CVE-2026-84786, CVE-2026-95691,
+  CVE-2026-107493) and four medium ones, fixed in `3.5.10-1~deb13u1`
+  (DSA-6682-1, 2026-12-04, `trixie-security`);
+- `libc6` and `libc-bin` `2.41-12+deb13u5`: CVE-2026-84243 and CVE-2026-136270
+  (high) and six medium and low ones, fixed in `2.41-12+deb13u6` (DSA-6693-1,
+  2026-12-08, `trixie-security`);
+- the Python 3.13.18 interpreter: the eight CVEs of the amendment of
+  2026-11-28 and CVE-2026-107784 (medium), whose CNA range ends at 3.16.0. No
+  release newer than 3.13.18 exists in the 3.13 line; as for the other eight,
+  it is reported, does not fail the check, and nothing ignores it.
+
+**Base image.** The pinned `python:3.13.18-slim-trixie` index
+(`sha256:168d3a5d...`, rebuilt on 2026-11-24) is still the latest one of the
+3.13 line on 2026-12-12: the Docker Hub tags `3.13.18-slim-trixie`,
+`3.13-slim-trixie` and `3.13-slim` all point to it, last updated on 2026-11-28.
+No base image with the fixes exists, so there is no digest to move to.
+
+**Why no pull request proposed it.** Dependabot proposes a base image only when
+its tag or digest changes, and neither has changed since the pin; its security
+updates follow the GitHub Advisory Database, which does not cover the Debian
+packages of an image. The daily schedule and the cooldown exclusion of the
+amendment of 2026-11-08 (2) are in place and will propose the rebuild the day it
+is published. Nothing could have been automatic here.
+
+**Changes.**
+
+- The upgrade step of the final stage also upgrades `libc6`, `libc-bin`,
+  `libssl3t64`, `openssl` and `openssl-provider-legacy` from `trixie-security`,
+  and their floors are the fixed versions (`2.41-12+deb13u6`,
+  `3.5.10-1~deb13u1`). The fixed versions are published there for amd64 and
+  arm64 (`Packages` indexes read on 2026-12-12).
+- `tests/test_image.py` lists the five packages with their floors, as upgraded.
+
+Nothing is ignored and the threshold of the blocking scan is unchanged. When the
+base image is rebuilt with these fixes, the five packages leave the upgrade, and
+their floors stay.

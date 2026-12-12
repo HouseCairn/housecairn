@@ -82,26 +82,35 @@ RUN DEBUG=true .venv/bin/python manage.py build_design_tokens \
 FROM python:3.13.18-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 # Debian security fixes that the base image does not carry yet (docs/adr/0015,
-# amendments of 2026-11-08 and 2026-11-28). The Python image is rebuilt some
-# days after a Debian security advisory; until then, a fixable vulnerability of
-# the base image would be reported on every pull request, and a high one would
-# block them. Only the packages named here are upgraded, from the base image's
-# own trixie-security source, and the build fails if the installed version is
-# still below the fixed one. Remove a package from the upgrade once the pinned
-# base image carries its fix; its version floor stays.
+# amendments of 2026-11-08, 2026-11-28 and 2026-12-12). The Python image is
+# rebuilt some days after a Debian security advisory; until then, a fixable
+# vulnerability of the base image would be reported on every pull request, and
+# a high one would block them. Only the packages named here are upgraded, from
+# the base image's own trixie-security source, and the build fails if the
+# installed version is still below the fixed one. Remove a package from the
+# upgrade once the pinned base image carries its fix; its version floor stays.
+# - libc6, libc-bin: CVE-2026-84243, CVE-2026-136270 (high) and six medium and
+#   low ones (DSA-6693-1), fixed in 2.41-12+deb13u6.
+# - libssl3t64, openssl, openssl-provider-legacy: nine high CVEs, among them
+#   CVE-2026-124709, and four medium ones (DSA-6682-1), fixed in
+#   3.5.10-1~deb13u1.
 # - libzstd1: CVE-2026-124851 (DSA-6657-1), fixed in 1.5.7+dfsg-1+deb13u1.
 # - login.defs, passwd: CVE-2026-135901 (DSA-6661-1), fixed in
 #   1:4.17.4-2+deb13u1.
-# Floors only, for fixes the pinned base image already carries, so that a base
-# image without them fails the build on every platform:
-# - libc6, libc-bin: CVE-2026-19499, CVE-2026-5435 (high) and twelve medium
-#   and low ones, fixed in 2.41-12+deb13u5.
+# Floor only, for a fix the pinned base image already carries, so that a base
+# image without it fails the build on every platform:
 # - zlib1g: CVE-2026-76844, CVE-2026-85091 (DSA-6613-1), fixed in
 #   1:1.3.dfsg+really1.3.1-1+deb13u1.
 # hadolint ignore=DL3008
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade libzstd1 login.defs passwd \
-    && dpkg-query -W -f='${Package} ${Version}\n' libc6 libc-bin libzstd1 login.defs passwd zlib1g \
+    && apt-get install -y --no-install-recommends --only-upgrade libc6 libc-bin libssl3t64 openssl openssl-provider-legacy libzstd1 login.defs passwd \
+    && dpkg-query -W -f='${Package} ${Version}\n' libc6 libc-bin libssl3t64 openssl openssl-provider-legacy libzstd1 login.defs passwd zlib1g \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libssl3t64)" \
+        ge '3.5.10-1~deb13u1' \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' openssl)" \
+        ge '3.5.10-1~deb13u1' \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' openssl-provider-legacy)" \
+        ge '3.5.10-1~deb13u1' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libzstd1)" \
         ge '1.5.7+dfsg-1+deb13u1' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' login.defs)" \
@@ -109,9 +118,9 @@ RUN apt-get update \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' passwd)" \
         ge '1:4.17.4-2+deb13u1' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libc6)" \
-        ge '2.41-12+deb13u5' \
+        ge '2.41-12+deb13u6' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libc-bin)" \
-        ge '2.41-12+deb13u5' \
+        ge '2.41-12+deb13u6' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' zlib1g)" \
         ge '1:1.3.dfsg+really1.3.1-1+deb13u1' \
     && rm -rf /var/lib/apt/lists/*
