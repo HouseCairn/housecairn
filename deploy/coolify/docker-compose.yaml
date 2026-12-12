@@ -40,6 +40,16 @@ services:
       - HOUSECAIRN_FORWARDED_ALLOW_IPS=${HOUSECAIRN_FORWARDED_ALLOW_IPS:-172.16.0.0/12}
       - DEBUG=false
       - HOUSECAIRN_DATA_DIR=/data
+      # Folder of the uploaded files. Its default is written out: empty is not valid.
+      - MEDIA_ROOT=${MEDIA_ROOT:-/data/media}
+      # HTTPS redirect, secure cookies and HSTS (docs/administration/variables.md). The first
+      # four defaults are written out: empty would read as false, or stop the start-up.
+      - SECURE_SSL_REDIRECT=${SECURE_SSL_REDIRECT:-true}
+      - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-true}
+      - CSRF_COOKIE_SECURE=${CSRF_COOKIE_SECURE:-true}
+      - SECURE_HSTS_SECONDS=${SECURE_HSTS_SECONDS:-31536000}
+      - SECURE_HSTS_INCLUDE_SUBDOMAINS=${SECURE_HSTS_INCLUDE_SUBDOMAINS:-}
+      - SECURE_HSTS_PRELOAD=${SECURE_HSTS_PRELOAD:-}
       # Settings that the interface can also change: empty, the field stays
       # free in the interface; set, it locks it (docs/administration/settings.md).
       - TIME_ZONE=${TIME_ZONE:-}
@@ -76,11 +86,21 @@ services:
       # The mobile app (docs/administration/settings.md#mobile-app): on while empty, and
       # free in the interface; `true` written here would lock it there.
       - HOUSECAIRN_MOBILE_APP_ENABLED=${HOUSECAIRN_MOBILE_APP_ENABLED:-}
+      # Sessions and phones of the mobile app, in days (docs/administration/settings.md#sessions):
+      # empty, 7 days without use, 30 days after the sign-in, 90 days for a phone.
+      - HOUSECAIRN_SESSION_IDLE_DAYS=${HOUSECAIRN_SESSION_IDLE_DAYS:-}
+      - HOUSECAIRN_SESSION_MAX_DAYS=${HOUSECAIRN_SESSION_MAX_DAYS:-}
+      - HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS=${HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS:-}
+      # Lifetime offered first for an API token. Its default is written out: empty is not valid.
+      - HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS=${HOUSECAIRN_API_TOKEN_DEFAULT_LIFETIME_DAYS:-90}
       # Single sign-on through any OpenID Connect provider: off while
       # OIDC_SERVER_URL is empty (docs/administration/oidc.md).
       - OIDC_SERVER_URL=${OIDC_SERVER_URL:-}
       - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-}
       - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET:-}
+      # Identifier and name of the provider. Their defaults are written out: empty is not valid.
+      - OIDC_PROVIDER_ID=${OIDC_PROVIDER_ID:-oidc}
+      - OIDC_PROVIDER_NAME=${OIDC_PROVIDER_NAME:-Single sign-on}
       - HOUSECAIRN_OIDC_SIGNUP=${HOUSECAIRN_OIDC_SIGNUP:-}
       - HOUSECAIRN_BOOTSTRAP_ADMIN_EMAIL=${HOUSECAIRN_BOOTSTRAP_ADMIN_EMAIL:-}
       # First-account screen (/setup/): `true` is its default, since an empty value would
@@ -114,6 +134,8 @@ services:
       # Web server and task worker processes, and the application log level.
       - HOUSECAIRN_WEB_WORKERS=${HOUSECAIRN_WEB_WORKERS:-2}
       - HOUSECAIRN_TASK_WORKERS=${HOUSECAIRN_TASK_WORKERS:-2}
+      # Empty, false: the task workers run the background tasks. Keep it so.
+      - HOUSECAIRN_TASKS_SYNC=${HOUSECAIRN_TASKS_SYNC:-}
       - HOUSECAIRN_STOP_TIMEOUT=${HOUSECAIRN_STOP_TIMEOUT:-}
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
     volumes:
