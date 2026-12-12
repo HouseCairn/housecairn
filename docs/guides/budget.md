@@ -67,7 +67,8 @@ what was spent. *Used* is the more of committed and paid, line by line, and the 
 planned less used: **... left**, **On budget** or **Over budget by ...**. Rows also show the
 *Used* amount, then a gauge with its percentage; colour is never the only signal. The budget
 of the upkeep shows neither *Committed* nor *Used*: a task has no quote, so nothing is
-committed on it and what it used is what it paid; its gauge is next to *Paid*.
+committed on it and what it used is what it paid; its gauge is next to *Paid* and says
+**% paid**.
 
 ## Example: painting the living room
 

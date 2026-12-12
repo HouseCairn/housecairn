@@ -14,7 +14,7 @@
       <p class="small">{% translate "If your account is not linked to this provider yet, link it first from your linked accounts." %} <a href="{% url 'socialaccount_connections' %}">{% translate "Linked accounts" %}</a></p>
     {% else %}
       {% if is_owner %}
-        <p class="small">{% translate "This instance no longer offers this provider, so nobody can open this home. As an owner, you can remove the requirement: members then sign in as usual." %}</p>
+        <p class="small">{% translate "This provider is no longer offered, so nobody can open this home. You can remove the requirement." %}</p>
         <form method="post" action="{% url 'homes:unlock' home_id=home.id %}">
           {% csrf_token %}
           <button type="submit">{% translate "Remove the sign-in requirement" %}</button>

@@ -708,10 +708,10 @@ class TestVerifiedAddress:
         client.force_login(ivy)
         page = client.get(link(raw))
         assert "Join the home" not in page.text
-        assert "Verify this address in your account first" in page.text
+        assert "Verify Ivy@Example.com in your account, then open the link again." in page.text
         assert f'href="{reverse("account_email")}"' in page.text
         post = client.post(link(raw))
-        assert "Verify this address in your account first" in post.text
+        assert "Verify Ivy@Example.com in your account" in post.text
         assert services.role_of(ivy, alice_home) is None
         assert not EmailAddress.objects.filter(user=ivy, verified=True).exists()
         # Verified (case ignored), the same link works.
@@ -728,7 +728,7 @@ class TestVerifiedAddress:
         client.force_login(ivy)
         page = client.post(link(raw))
         assert "Join the home" not in page.text
-        assert "cannot send email to verify it" in page.text
+        assert "Your address ivy@example.com needs to be verified." in page.text
         assert reverse("account_email") not in page.text
         assert services.role_of(ivy, alice_home) is None
 

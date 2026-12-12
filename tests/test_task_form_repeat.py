@@ -177,9 +177,9 @@ class TestTheFormShows:
         assert 'name="repeat_start"' in page
         assert 'type="date"' in page
         assert 'data-shown-when="repeat_from=fixed"' in page
-        assert 'data-shown-when="repeat_from=after_last"' in page
         assert 'data-shown-when="season=custom"' in page
-        assert "counted from the day the task is marked done" in page
+        # The choice "the day it is done" says it: no sentence repeats it (Words, rule 2).
+        assert "counted from the day the task is marked done" not in page
         assert "js/task-form.js" in page
         assert summary_url(alice_home) in page
         assert "Not repeated: the task is done once." in page

@@ -23,7 +23,7 @@
     {% if shared_link %}
       <section class="card">
         <h2>{% translate "Invitation link" %}</h2>
-        <p class="small">{% translate "This instance does not send email. Give this link to the person you invite: it is shown only once and works once." %}</p>
+        <p class="small">{% translate "Give this link to the person you invite. It is shown only once." %}</p>
         <p class="code mono">{{ shared_link }}</p>
       </section>
     {% endif %}
@@ -35,7 +35,7 @@
       {% include "components/form_errors.html" with form=invite_form only %}
       {{ invite_form.as_p }}
       <button type="submit" class="button-block">{% translate "Invite" %}</button>
-      <p class="small">{% if email_configured %}{% translate "The invitation is sent by email, with a link that works once." %}{% else %}{% translate "This instance does not send email: you will get a link to pass on, which works once." %}{% endif %} {% blocktranslate count days=invitation_days %}It expires after {{ days }} day.{% plural %}It expires after {{ days }} days.{% endblocktranslate %}</p>
+      <p class="small">{% if email_configured %}{% translate "The invitation is sent by email, with a link that works once." %} {% blocktranslate count days=invitation_days %}It expires after {{ days }} day.{% plural %}It expires after {{ days }} days.{% endblocktranslate %}{% else %}{% blocktranslate count days=invitation_days %}You'll get a one-time link, valid {{ days }} day.{% plural %}You'll get a one-time link, valid {{ days }} days.{% endblocktranslate %}{% endif %}</p>
     </form>
     {% endif %}
     {% if invitations %}
@@ -68,7 +68,7 @@
         {% next_field %}
         {% include "components/form_errors.html" with form=provider_form only %}
         {{ provider_form.as_p }}
-        <p class="small">{% translate "When a provider is required, members open this home only after signing in through it, not with a password or a passkey alone. Set it from a session signed in through that provider." %}</p>
+        <p class="small">{% translate "Members must sign in through this provider. Set it while signed in through it." %}</p>
         <button type="submit" class="button-secondary button-block">{% translate "Save" %}</button>
       </form>
     {% endif %}
@@ -79,7 +79,8 @@
         {% next_field %}
         {% include "components/form_errors.html" with form=second_factor_form only %}
         {{ second_factor_form.as_p }}
-        <p class="small">{% translate "When it is required, members open this home only if their account has a second factor, an authenticator app or a passkey; recovery codes alone do not count. Add one to your own account first." %}</p>
+        <p class="small">{% translate "Members without a second factor lose access." %}</p>
+        {% translate "What counts as a second factor" as summary %}{% translate "An authenticator app or a passkey. Recovery codes alone do not count." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
         <button type="submit" class="button-secondary button-block">{% translate "Save" %}</button>
       </form>
     {% endif %}

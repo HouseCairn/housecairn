@@ -16,7 +16,7 @@ from django.urls import reverse
 
 from housecairn.accounts.models import User
 from housecairn.homes.models import Home
-from housecairn.projects.models import Project
+from housecairn.projects.models import BudgetLine, Project
 from housecairn.rooms.models import Room
 from housecairn.tasks import services as task_services
 
@@ -109,6 +109,21 @@ class TestThreeAmounts:
         assert "Used" not in parsed.cell_labels
         assert {"Planned", "Paid", "Where it stands"} <= set(parsed.cell_labels)
         assert "<progress" in html  # the gauge stays, next to Paid
+
+    def test_the_gauge_of_the_upkeep_says_paid(
+        self, signed_in: Client, alice_home: Home, living_room_project: Project, upkeep_task: None
+    ) -> None:
+        # Used is not shown in Upkeep, so its gauge, next to Paid, says paid; same figure.
+        html, parsed = page(signed_in, "tasks", alice_home, this_year())
+        assert "0 % paid" in html
+        assert "% used" not in html
+        assert 'aria-label="Paid against planned"' in html
+        assert "what it used is what it paid" not in html
+        assert "The gauge is the share of the planned amount paid." in parsed.help[0][1]
+        # The projects keep Used, and their gauge says used.
+        projects, _parsed = page(signed_in, "projects", alice_home, this_year())
+        assert "0 % used" in projects
+        assert "% paid" not in projects
 
     @pytest.mark.parametrize("name", ["projects", "rooms"])
     def test_the_projects_and_the_rooms_keep_the_three_amounts(
@@ -232,3 +247,9 @@ class TestNothingAnnouncedThatDoesNotExist:
         assert "Document in Paperless-ngx" in html  # the fields stay: they hold a link
         assert "later connection" not in html
         assert "nothing reads" not in html
+
+    def test_the_paid_of_a_budget_line_does_not_promise_sure(self) -> None:
+        # The help of the model field is the description of the API (rule 9).
+        help_text = str(BudgetLine._meta.get_field("paid").help_text)
+        assert help_text == "What has been paid so far."
+        assert "Sure" not in help_text

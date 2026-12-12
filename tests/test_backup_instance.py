@@ -348,7 +348,7 @@ def test_restore_home_from_the_command_line_attaches_the_people_with_an_account(
         Membership.objects.filter(home_id=alice_home.id).values_list("user__email", "role")
     )
     assert roles == {"alice@example.com": "owner", "member@example.com": "member"}
-    with pytest.raises(CommandError, match="already holds"):
+    with pytest.raises(CommandError, match="restored already"):
         call_command(
             "restore_home", str(path), "--owner", "alice@example.com", stdout=io.StringIO()
         )

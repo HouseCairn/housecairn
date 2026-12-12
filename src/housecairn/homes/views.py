@@ -748,10 +748,8 @@ class ArchiveView(ConfirmedActionView):
         return {
             "title": _("Archive this home?"),
             "text": _(
-                "%(home)s will be listed apart, hidden from Today and from the home selector, "
-                "send no reminder, and its calendar feeds will be empty. It becomes read only: "
-                "nothing is deleted, you can open it and export it, and bring it back to "
-                "change it."
+                "%(home)s will be hidden from Today and send no reminders. It becomes read "
+                "only; you can bring it back."
             )
             % {"home": home.name},
             "action": reverse("homes:archive", args=[home.id]),

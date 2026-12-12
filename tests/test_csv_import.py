@@ -601,7 +601,10 @@ def test_a_confirmation_needs_a_preview_of_this_person_in_this_home(
     token = fields["preview"]
 
     def refused(page: Any) -> bool:
-        return page.status_code == 200 and b"cannot be confirmed any more" in page.content
+        return (
+            page.status_code == 200
+            and b"This preview has expired or was already used." in page.content
+        )
 
     # No preview, a token made up, a token signed for something else.
     assert refused(send_back(client, url, {"confirm": "1"}))

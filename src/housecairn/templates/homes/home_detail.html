@@ -6,7 +6,7 @@
   <h1>{{ home.name }}{% if home.is_archived %} <span class="pill">{% translate "Archived" %}</span>{% endif %}{% if home.is_example %} <span class="pill pill-info">{% translate "Example" context "home" %}</span>{% endif %}</h1>
   {% tab_bar "home" %}
   {% if home.is_archived %}
-    <div class="alert alert-info" role="status">{% translate "This home is archived. It is hidden from Today and from the home selector, sends no reminder and its calendar feeds are empty. It is read only until an owner brings it back." %}</div>
+    <div class="alert alert-info" role="status">{% translate "This home is archived, so it is read only. An owner can bring it back." %}</div>
   {% endif %}
   <section class="card">
     <dl class="facts">
@@ -21,7 +21,6 @@
     <a class="row" href="{% url_with_next 'homes:edit' home_id=home.id %}">
       <span class="row-body">
         <span class="row-title">{% translate "Name, currency and hemisphere" %}</span>
-        <span class="row-text">{% translate "The hemisphere decides what spring, summer and the other seasons mean for the tasks" %}</span>
       </span>
       {% include "components/icon.html" with name="chevron" class="chevron" %}
     </a>
@@ -42,7 +41,7 @@
         {% csrf_token %}
         {% next_field %}
         <button type="submit" class="button-secondary button-block">{% translate "Export all data" %}</button>
-        <p class="small">{% translate "One archive with everything of this home, in an open format." %}</p>
+        <p class="small">{% translate "Everything, in an open format." %}</p>
       </form>
     </div>
   {% endif %}

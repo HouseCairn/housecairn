@@ -19,6 +19,9 @@ class HomeForm(LabelAboveMixin, forms.ModelForm[Home]):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.fields["hemisphere"].required = False
+        # The help of the model describes the API; on screen, a few words (design/patterns.md).
+        self.fields["currency"].help_text = ""
+        self.fields["hemisphere"].help_text = _("Sets when seasons start.")
 
     def clean_hemisphere(self) -> str:
         """Left out, the hemisphere is the default one (a form posted by an older client)."""

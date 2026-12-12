@@ -474,7 +474,7 @@ class TestScreen:
         assert 'value="restore"' in page
         assert 'value="copy"' in page
         assert "Restore as a copy" in page
-        assert "Its members and invitations are not copied" in page
+        assert "a new home next to the original, with new QR labels." in page
         assert 'data-shown-when="mode=copy"' in page
 
     def test_a_copy_from_the_web_with_a_name_lands_in_the_list(

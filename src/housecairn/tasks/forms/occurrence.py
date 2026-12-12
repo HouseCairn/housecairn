@@ -49,16 +49,15 @@ class CompletionForm(LabelAboveMixin, forms.ModelForm[Occurrence]):
             )
             self.fields["actual_cost"].help_text = (
                 gettext(
-                    "Leave it empty to count the planned amounts shown above; an amount typed "
-                    "replaces them and is added to the stock used. Do not type the stock again."
+                    "With nothing typed, the planned amounts count as paid. Do not include the "
+                    "stock."
                 )
                 if planned
                 else gettext("Added to the stock used, shown above: do not type the stock again.")
             )
         elif planned:
             self.fields["actual_cost"].help_text = gettext(
-                "Leave it empty to count the planned amounts shown above; an amount typed, 0 "
-                "included, replaces them."
+                "With nothing typed, the planned amounts count as paid; 0 is an amount."
             )
         # One field per stock item the closing took: the quantity really used.
         for draw in draws:

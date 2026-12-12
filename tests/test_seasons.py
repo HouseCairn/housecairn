@@ -180,7 +180,10 @@ class TestScreens:
     ) -> None:
         home_services.update_home(alice, alice_home, hemisphere="south")
         page = signed_in.get(reverse("tasks:create", kwargs={"home_id": alice_home.id})).text
-        assert "hemisphere of the home (southern)" in page
+        # The hemisphere as a state, and where to change it (design/patterns.md, Words).
+        edit = reverse("homes:edit", kwargs={"home_id": alice_home.id})
+        assert f'Southern hemisphere · <a href="{edit}">Change</a>' in page
+        assert "hemisphere of the home" not in page
 
     def test_the_task_page_says_the_season(
         self, signed_in: Client, alice: User, alice_home: Home

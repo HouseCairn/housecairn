@@ -20,6 +20,7 @@ from housecairn.tasks.forms.fields import (
     MultipleFileField,
     MultipleFileInput,
     PersonChoiceField,
+    season_help,
 )
 from housecairn.tasks.models import (
     Contractor,
@@ -129,7 +130,6 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
         label=_("Starting on"),
         required=False,
         widget=_DATE,
-        help_text=_("The same date as the due date above: changing one changes the other."),
     )
     season = forms.ChoiceField(
         label=_("Season"),
@@ -248,11 +248,7 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
         self._choices("item").queryset = services.items_for_forms(home)
         self._choices("assignee").queryset = services.members_for_forms(home)
         self._choices("contractor").queryset = services.contractors_of(home)
-        hemisphere = home.get_hemisphere_display().lower()
-        self.fields["season"].help_text = _(
-            "The season follows the hemisphere of the home (%(hemisphere)s): change it in the "
-            "settings of the home."
-        ) % {"hemisphere": hemisphere}
+        self.fields["season"].help_text = season_help(home)
         for name in ("room", "item", "assignee", "contractor"):
             self.fields[name].empty_label = "—"  # type: ignore[attr-defined]
         if not with_files:

@@ -6,7 +6,7 @@
   {# Added in place: shown with the choice "Add a stock item…"; without script always shown, and read only with that choice. #}
   <fieldset class="add-in-place" data-shown-when="article=new">
     <legend>{% translate "New stock item" %}</legend>
-    <p class="helptext">{% translate "Only used with Add a stock item… in the list above. The item joins the stock of the home when you save the task; complete it on its sheet." %}</p>
+    <p class="helptext">{% translate "Added to the stock with the task. Complete its sheet later." %}</p>
     {% include "tasks/_field.html" with field=line.new_article_name %}
     {% include "tasks/_field.html" with field=line.new_article_unit %}
     <div data-shown-when="new_article_unit=other">

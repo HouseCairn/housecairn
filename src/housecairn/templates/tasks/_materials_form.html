@@ -1,7 +1,7 @@
 {% load i18n %}{# The stock items a task needs. `materials`: the formset. With script, + adds a line and − removes one (static/js/task-form.js); without, "Add a line" sends the form back with one more line and checks nothing. #}
 {{ materials.management_form }}
 {{ materials.non_form_errors }}
-<p class="small">{% translate "Stock items the task needs, with the quantity. Marking the task done takes these quantities from the stock." %} <span data-material-nojs>{% translate "To remove a line, set its stock item to the dash." %}</span></p>
+<p class="small">{% translate "Taken from stock when done." %} <span data-material-nojs>{% translate "To remove a line, set its stock item to the dash." %}</span></p>
 <div data-material-lines data-prefix="{{ materials.prefix }}" data-max="{{ materials.max_num }}">
   {% for line in materials %}{% include "tasks/_material_line.html" with line=line number=forloop.counter %}{% endfor %}
 </div>

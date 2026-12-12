@@ -826,7 +826,7 @@ def create_account_for_invitation(raw: str, *, password: str) -> User:
     if invitation is None:
         raise Invitation.DoesNotExist
     if not invitation.delivered_by_email:
-        raise PermissionDenied(_("This link was not sent by email: it cannot create an account."))
+        raise PermissionDenied(_("This link cannot create an account."))
     if User.objects.filter(email__iexact=invitation.email).exists():
         raise ValidationError(_("An account already uses this address: sign in to accept."))
     with creation.creating(creation.HOME_INVITATION):

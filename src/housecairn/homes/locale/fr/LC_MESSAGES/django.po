@@ -16,7 +16,7 @@ msgid "Homes"
 msgstr "Logements"
 
 msgid "This file is not in UTF-8. Save it again as “CSV UTF-8 (comma delimited)”."
-msgstr "Ce fichier n'est pas en UTF-8. Enregistrez-le de nouveau au format « CSV UTF-8 (délimité par des virgules) »."
+msgstr "Ce fichier n'est pas en UTF-8. Enregistrez-le au format « CSV UTF-8 (délimité par des virgules) »."
 
 msgid "This file is not a CSV table."
 msgstr "Ce fichier n'est pas un tableau CSV."
@@ -101,8 +101,8 @@ msgstr "Une ligne de ce nom est déjà dans ce logement : celle-ci est ajoutée 
 msgid "These files are too large: %(size)s MB at most in all."
 msgstr "Ces fichiers sont trop volumineux : %(size)s Mo au plus en tout."
 
-msgid "This preview cannot be confirmed any more: it has expired, was already used, or was made for another person or another home. Choose the files again."
-msgstr "Cet aperçu ne peut plus être confirmé : il a expiré, a déjà servi, ou a été fait pour une autre personne ou un autre logement. Choisissez de nouveau les fichiers."
+msgid "This preview has expired or was already used. Choose the files again."
+msgstr "Cet aperçu a expiré ou a déjà servi. Choisissez de nouveau les fichiers."
 
 msgid "Every item is in a room."
 msgstr "Chaque élément est dans une pièce."
@@ -124,6 +124,9 @@ msgstr "Tâches"
 
 msgid "The example home cannot be exported."
 msgstr "Le logement d'exemple ne peut pas être exporté."
+
+msgid "Sets when seasons start."
+msgstr "Détermine le début des saisons."
 
 msgid "Email address"
 msgstr "Adresse e-mail"
@@ -289,8 +292,8 @@ msgid "This home already holds %(count)d files, its limit: delete some, or ask t
 msgstr "Ce logement contient déjà %(count)d fichiers, sa limite : supprimez-en, ou demandez-en davantage à l'administrateur de l'instance."
 
 #, python-format
-msgid "There is no room left for this file: the files of this home take %(used)s of %(limit)s. Delete some, or ask the administrator of the instance for more."
-msgstr "Il ne reste pas de place pour ce fichier : les fichiers de ce logement occupent %(used)s sur %(limit)s. Supprimez-en, ou demandez-en davantage à l'administrateur de l'instance."
+msgid "This home has no room left for this file (%(used)s of %(limit)s). Delete some files, or ask the administrator."
+msgstr "Ce logement n'a plus de place pour ce fichier (%(used)s sur %(limit)s). Supprimez des fichiers, ou demandez à l'administrateur."
 
 #, python-format
 msgid "This is a demonstration instance: its files take %(used)s of the %(limit)s it allows. Try again after the nightly reset."
@@ -362,7 +365,7 @@ msgstr "L'archive a été modifiée après sa création : ses fichiers ne sont p
 
 #, python-format
 msgid "The archive holds data this instance does not know (%(app)s): update HouseCairn first."
-msgstr "L'archive contient des données que cette instance ne connaît pas (%(app)s) : mettez d'abord HouseCairn à jour."
+msgstr "L'archive contient des données inconnues ici (%(app)s) : mettez d'abord HouseCairn à jour."
 
 #, python-format
 msgid "A data file of the archive is not valid: %(name)s."
@@ -380,8 +383,8 @@ msgstr "L'archive contient deux fois le même objet (%(section)s)."
 msgid "The archive refers to an object it does not hold (%(section)s, object %(index)s, %(field)s)."
 msgstr "L'archive renvoie à un objet qu'elle ne contient pas (%(section)s, objet %(index)s, %(field)s)."
 
-msgid "This instance already holds the objects of this archive: the home it was made from is still here, or the archive was restored already. Restore it as a copy, delete that home first, or restore on another instance."
-msgstr "Cette instance contient déjà les objets de cette archive : le logement d'origine est encore là, ou l'archive a déjà été restaurée. Restaurez-la comme copie, supprimez d'abord ce logement, ou restaurez sur une autre instance."
+msgid "This home is already here, or the archive was restored already. Restore it as a copy instead."
+msgstr "Ce logement est déjà là, ou l'archive a déjà été restaurée. Restaurez-la plutôt comme copie."
 
 #, python-format
 msgid "A file of the archive is not a valid image: %(name)s."
@@ -407,7 +410,7 @@ msgid "The name of the copy is too long (at most %(max)s characters)."
 msgstr "Le nom de la copie est trop long (%(max)s caractères au plus)."
 
 msgid "This archive conflicts with data already on this instance; nothing was restored."
-msgstr "Cette archive entre en conflit avec des données déjà présentes sur cette instance ; rien n'a été restauré."
+msgstr "Cette archive est en conflit avec des données déjà présentes ; rien n'a été restauré."
 
 msgid "This home is archived, so it is read only. An owner can bring it back."
 msgstr "Ce logement est archivé : il est en lecture seule. Un propriétaire peut le remettre en service."
@@ -433,7 +436,7 @@ msgid "Add a second factor to your account first, an authenticator app or a pass
 msgstr "Ajoutez d'abord un second facteur à votre compte, une application d'authentification ou une clé d'accès, puis exigez-en un pour le logement."
 
 msgid "This home's sign-in provider is still offered by this instance."
-msgstr "Le fournisseur de connexion de ce logement est toujours proposé par cette instance."
+msgstr "Le fournisseur de connexion de ce logement est toujours proposé."
 
 msgid "Type the exact name of the home to delete it."
 msgstr "Saisissez le nom exact du logement pour le supprimer."
@@ -462,8 +465,8 @@ msgstr "Cette invitation est destinée à une autre adresse e-mail."
 msgid "Verify this address in your account first, then open the link again."
 msgstr "Vérifiez d'abord cette adresse dans votre compte, puis rouvrez le lien."
 
-msgid "This link was not sent by email: it cannot create an account."
-msgstr "Ce lien n'a pas été envoyé par e-mail : il ne peut pas créer de compte."
+msgid "This link cannot create an account."
+msgstr "Ce lien ne peut pas créer de compte."
 
 msgid "An account already uses this address: sign in to accept."
 msgstr "Un compte utilise déjà cette adresse : connectez-vous pour accepter."
@@ -568,8 +571,8 @@ msgid "Archive this home?"
 msgstr "Archiver ce logement ?"
 
 #, python-format
-msgid "%(home)s will be listed apart, hidden from Today and from the home selector, send no reminder, and its calendar feeds will be empty. It becomes read only: nothing is deleted, you can open it and export it, and bring it back to change it."
-msgstr "%(home)s sera listé à part, masqué d'Aujourd'hui et du sélecteur de logement, n'enverra aucun rappel et ses flux de calendrier seront vides. Il passe en lecture seule : rien n'est supprimé, vous pouvez l'ouvrir et l'exporter, et le remettre en service pour le modifier."
+msgid "%(home)s will be hidden from Today and send no reminders. It becomes read only; you can bring it back."
+msgstr "%(home)s sera masqué d'Aujourd'hui et n'enverra plus de rappels. Il passe en lecture seule ; vous pourrez le remettre en service."
 
 msgid "Archive"
 msgstr "Archiver"
@@ -638,8 +641,8 @@ msgstr "%(home)s est archivé : il peut être consulté et exporté, mais pas mo
 msgid "Home audit log"
 msgstr "Journal d'audit du logement"
 
-msgid "Who did what in this home and when: rooms, items, tasks, photos and files added, changed or deleted, roles, invitations, the sign-in rule, exports. Each entry names what it concerns by its title only. Only owners see it, and it holds no note, cost, file or procedure."
-msgstr "Qui a fait quoi dans ce logement et quand : pièces, éléments, tâches, photos et fichiers ajoutés, modifiés ou supprimés, rôles, invitations, règle de connexion, exports. Chaque entrée désigne son objet par son titre seulement. Seuls les propriétaires le voient, et il ne contient ni note, ni coût, ni fichier, ni mode opératoire."
+msgid "Who did what in this home, and when. Only owners see it."
+msgstr "Qui a fait quoi dans ce logement, et quand. Seuls les propriétaires le voient."
 
 msgid "Nothing recorded yet."
 msgstr "Rien d'enregistré pour l'instant."
@@ -651,10 +654,10 @@ msgid "Delete this home"
 msgstr "Supprimer ce logement"
 
 #, python-format
-msgid "Deleting %(home)s removes it for good, with everything in it, for the %(counter)s person who belongs to it. There is no way back."
-msgid_plural "Deleting %(home)s removes it for good, with everything in it, for the %(counter)s people who belong to it. There is no way back."
-msgstr[0] "La suppression de %(home)s l'efface définitivement, avec tout son contenu, pour la %(counter)s personne qui en fait partie. Il n'y a pas de retour en arrière."
-msgstr[1] "La suppression de %(home)s l'efface définitivement, avec tout son contenu, pour les %(counter)s personnes qui en font partie. Il n'y a pas de retour en arrière."
+msgid "%(home)s and everything in it will be deleted for its %(counter)s member. This cannot be undone."
+msgid_plural "%(home)s and everything in it will be deleted for its %(counter)s members. This cannot be undone."
+msgstr[0] "%(home)s et tout son contenu seront supprimés pour son %(counter)s membre. C'est irréversible."
+msgstr[1] "%(home)s et tout son contenu seront supprimés pour ses %(counter)s membres. C'est irréversible."
 
 msgid "Export the home first if you want to keep its data."
 msgstr "Exportez d'abord le logement si vous voulez conserver ses données."
@@ -712,9 +715,6 @@ msgctxt "home"
 msgid "Example"
 msgstr "Exemple"
 
-msgid "This home is archived. It is hidden from Today and from the home selector, sends no reminder and its calendar feeds are empty. It is read only until an owner brings it back."
-msgstr "Ce logement est archivé. Il est masqué d'Aujourd'hui et du sélecteur de logement, n'envoie aucun rappel et ses flux de calendrier sont vides. Il est en lecture seule jusqu'à ce qu'un propriétaire le remette en service."
-
 msgid "Your role"
 msgstr "Votre rôle"
 
@@ -730,9 +730,6 @@ msgstr "Réglages"
 msgid "Name, currency and hemisphere"
 msgstr "Nom, devise et hémisphère"
 
-msgid "The hemisphere decides what spring, summer and the other seasons mean for the tasks"
-msgstr "L'hémisphère décide ce que veulent dire le printemps, l'été et les autres saisons pour les tâches"
-
 msgid "Household and roles"
 msgstr "Foyer et rôles"
 
@@ -745,8 +742,8 @@ msgstr[1] "%(counter)s personnes"
 msgid "Your data"
 msgstr "Vos données"
 
-msgid "One archive with everything of this home, in an open format."
-msgstr "Une archive avec tout le contenu de ce logement, dans un format ouvert."
+msgid "Everything, in an open format."
+msgstr "Tout, dans un format ouvert."
 
 msgid "Tables for a spreadsheet"
 msgstr "Tableaux pour un tableur"
@@ -768,9 +765,6 @@ msgstr "Ajouter un logement"
 
 msgid "This is the example home of the guide: its values are fictional, and you delete it in one press when you are done."
 msgstr "C'est le logement d'exemple du guide : ses valeurs sont fictives, et vous le supprimez d'un geste quand vous avez fini."
-
-msgid "Each home has its own rooms, tasks, budget and currency. You will be its owner, and can invite the rest of the household."
-msgstr "Chaque logement a ses pièces, ses tâches, son budget et sa devise. Vous en serez propriétaire, et pourrez inviter le reste du foyer."
 
 msgid "Save"
 msgstr "Enregistrer"
@@ -803,8 +797,8 @@ msgstr "vous"
 msgid "Invitation link"
 msgstr "Lien d'invitation"
 
-msgid "This instance does not send email. Give this link to the person you invite: it is shown only once and works once."
-msgstr "Cette instance n'envoie pas d'e-mails. Donnez ce lien à la personne invitée : il n'est affiché qu'une fois et ne sert qu'une fois."
+msgid "Give this link to the person you invite. It is shown only once."
+msgstr "Donnez ce lien à la personne invitée. Il n'est affiché qu'une fois."
 
 msgid "Invite someone"
 msgstr "Inviter quelqu'un"
@@ -815,14 +809,17 @@ msgstr "Inviter"
 msgid "The invitation is sent by email, with a link that works once."
 msgstr "L'invitation part par e-mail, avec un lien qui ne sert qu'une fois."
 
-msgid "This instance does not send email: you will get a link to pass on, which works once."
-msgstr "Cette instance n'envoie pas d'e-mails : vous obtiendrez un lien à transmettre, qui ne sert qu'une fois."
-
 #, python-format
 msgid "It expires after %(days)s day."
 msgid_plural "It expires after %(days)s days."
 msgstr[0] "Il expire au bout de %(days)s jour."
 msgstr[1] "Il expire au bout de %(days)s jours."
+
+#, python-format
+msgid "You'll get a one-time link, valid %(days)s day."
+msgid_plural "You'll get a one-time link, valid %(days)s days."
+msgstr[0] "Vous obtiendrez un lien à usage unique, valable %(days)s jour."
+msgstr[1] "Vous obtiendrez un lien à usage unique, valable %(days)s jours."
 
 msgid "Pending invitations"
 msgstr "Invitations en attente"
@@ -840,14 +837,20 @@ msgstr "Révoquer"
 msgid "Sign-in"
 msgstr "Connexion"
 
-msgid "When a provider is required, members open this home only after signing in through it, not with a password or a passkey alone. Set it from a session signed in through that provider."
-msgstr "Quand un fournisseur est exigé, les membres n'ouvrent ce logement qu'après s'être connectés par lui, pas avec un mot de passe ou une passkey seuls. Réglez-le depuis une session connectée par ce fournisseur."
+msgid "Members must sign in through this provider. Set it while signed in through it."
+msgstr "Les membres doivent se connecter par ce fournisseur. Réglez-le en étant connecté par lui."
 
 msgid "Second factor"
 msgstr "Second facteur"
 
-msgid "When it is required, members open this home only if their account has a second factor, an authenticator app or a passkey; recovery codes alone do not count. Add one to your own account first."
-msgstr "Quand il est exigé, les membres n'ouvrent ce logement que si leur compte a un second facteur, une application d'authentification ou une clé d'accès ; les codes de récupération seuls ne comptent pas. Ajoutez-en d'abord un à votre propre compte."
+msgid "Members without a second factor lose access."
+msgstr "Les membres sans second facteur perdent l'accès."
+
+msgid "What counts as a second factor"
+msgstr "Ce qui compte comme second facteur"
+
+msgid "An authenticator app or a passkey. Recovery codes alone do not count."
+msgstr "Application d'authentification ou clé d'accès ; les codes de récupération seuls ne suffisent pas."
 
 msgid "Members open this home only with a second factor on their account."
 msgstr "Les membres n'ouvrent ce logement qu'avec un second facteur sur leur compte."
@@ -859,8 +862,8 @@ msgstr "Les membres ouvrent ce logement en se connectant par %(provider)s."
 msgid "Only owners invite people and change roles."
 msgstr "Seuls les propriétaires invitent et changent les rôles."
 
-msgid "CSV files with the columns of the tables this home exports, separated by commas, in UTF-8. Nothing is written before you confirm: the next page shows each row, accepted or refused, with the reason. A single row refused, and nothing is imported."
-msgstr "Des fichiers CSV avec les colonnes des tableaux que ce logement exporte, séparés par des virgules, en UTF-8. Rien n'est écrit avant votre confirmation : la page suivante montre chaque ligne, acceptée ou refusée, avec la raison. Une seule ligne refusée, et rien n'est importé."
+msgid "CSV files, as exported. You'll check every row before import."
+msgstr "Fichiers CSV, comme à l'export. Vous vérifierez chaque ligne avant l'import."
 
 #, python-format
 msgid "At most %(rows)s rows and %(megabytes)s MB for the files of one import."
@@ -925,15 +928,15 @@ msgid "This home is archived; the invitation will work again once it is brought 
 msgstr "Ce logement est archivé ; l'invitation reprendra quand il sera remis en service."
 
 #, python-format
-msgid "This link was handed over, not sent by email, so it does not prove that %(email)s is yours. Verify this address in your account first, then open the link again."
-msgstr "Ce lien vous a été remis, et non envoyé par e-mail : il ne prouve donc pas que l'adresse %(email)s est la vôtre. Vérifiez d'abord cette adresse dans votre compte, puis rouvrez le lien."
+msgid "Verify %(email)s in your account, then open the link again."
+msgstr "Vérifiez %(email)s dans votre compte, puis rouvrez le lien."
 
 msgid "Verify the address"
 msgstr "Vérifier l'adresse"
 
 #, python-format
-msgid "This link was handed over, not sent by email, so it does not prove that %(email)s is yours, and this instance cannot send email to verify it. Ask the administrator of this instance."
-msgstr "Ce lien vous a été remis, et non envoyé par e-mail : il ne prouve donc pas que l'adresse %(email)s est la vôtre, et cette instance ne peut pas envoyer d'e-mail pour la vérifier. Demandez à l'administrateur de cette instance."
+msgid "Your address %(email)s needs to be verified. Ask the administrator."
+msgstr "Votre adresse %(email)s doit être vérifiée. Demandez à l'administrateur."
 
 msgid "Join the home"
 msgstr "Rejoindre le logement"
@@ -945,8 +948,8 @@ msgstr "Vous êtes connecté avec une autre adresse. Déconnectez-vous, rouvrez 
 msgid "An account already uses this address: sign in to accept the invitation."
 msgstr "Un compte utilise déjà cette adresse : connectez-vous pour accepter l'invitation."
 
-msgid "This link was handed over by the person who invited you, not sent by email, so it cannot create an account. Sign in with the invited address, then open the link again. Without an account, ask the administrator of this instance."
-msgstr "Ce lien vous a été remis par la personne qui vous a invité, et non envoyé par e-mail : il ne peut donc pas créer de compte. Connectez-vous avec l'adresse invitée, puis rouvrez le lien. Sans compte, demandez à l'administrateur de cette instance."
+msgid "This link cannot create an account. Sign in with the invited address, then open it again."
+msgstr "Ce lien ne peut pas créer de compte. Connectez-vous avec l'adresse invitée, puis rouvrez-le."
 
 msgid "Create your account"
 msgstr "Créer votre compte"
@@ -967,8 +970,8 @@ msgstr "Continuer avec %(provider)s"
 msgid "This invitation link does not work"
 msgstr "Ce lien d'invitation ne fonctionne pas"
 
-msgid "It may have been used already, revoked, replaced by a newer link, or it may have expired. Ask the person who invited you to send it again."
-msgstr "Il a peut-être déjà servi, été révoqué, remplacé par un lien plus récent, ou il a expiré. Demandez à la personne qui vous a invité de le renvoyer."
+msgid "It may have been used, revoked or expired. Ask for a new one."
+msgstr "Il a peut-être déjà servi, été révoqué ou expiré. Demandez-en un nouveau."
 
 msgid "Back to sign-in"
 msgstr "Retour à la connexion"
@@ -988,14 +991,14 @@ msgstr "Retirer du logement"
 msgid "Leave this home"
 msgstr "Quitter ce logement"
 
-msgid "The archive becomes a new home, with its rooms, tasks, history, stock, projects and files. You will be its owner. The people of the archive are not added: invite them again."
-msgstr "L'archive devient un nouveau logement, avec ses pièces, tâches, historique, stock, projets et fichiers. Vous en serez propriétaire. Les personnes de l'archive ne sont pas ajoutées : invitez-les de nouveau."
+msgid "The archive becomes a new home that you own. Invite its people again."
+msgstr "L'archive devient un nouveau logement dont vous êtes propriétaire. Invitez de nouveau ses membres."
 
-msgid "Restore: the home comes back as it was, with the same identifiers, so that its QR labels and links still lead to it. Refused while the home it was made from is on this instance."
-msgstr "Restaurer : le logement revient tel qu'il était, avec les mêmes identifiants, pour que ses étiquettes QR et ses liens y mènent toujours. Refusé tant que le logement d'origine est sur cette instance."
+msgid "Restore: the home comes back as it was, QR labels included."
+msgstr "Restaurer : le logement revient tel qu'il était, étiquettes QR comprises."
 
-msgid "Restore as a copy: a new home next to the original, with new identifiers for everything it holds and its own copy of every file. The original is not touched. Its members and invitations are not copied: you are the only member of the copy. Its QR labels get new codes. Only an owner of the original may copy it while it is on this instance."
-msgstr "Restaurer comme copie : un nouveau logement à côté de l'original, avec de nouveaux identifiants pour tout ce qu'il contient et sa propre copie de chaque fichier. L'original n'est pas modifié. Ses membres et ses invitations ne sont pas copiés : vous êtes le seul membre de la copie. Ses étiquettes QR reçoivent de nouveaux codes. Seul un propriétaire de l'original peut le copier tant qu'il est sur cette instance."
+msgid "Restore as a copy: a new home next to the original, with new QR labels."
+msgstr "Restaurer comme copie : un nouveau logement à côté de l'original, avec de nouvelles étiquettes QR."
 
 msgid "Add a second factor"
 msgstr "Ajouter un second facteur"
@@ -1016,8 +1019,8 @@ msgstr "Si votre compte n'est pas encore lié à ce fournisseur, liez-le d'abord
 msgid "Linked accounts"
 msgstr "Comptes liés"
 
-msgid "This instance no longer offers this provider, so nobody can open this home. As an owner, you can remove the requirement: members then sign in as usual."
-msgstr "Cette instance ne propose plus ce fournisseur, donc personne ne peut ouvrir ce logement. En tant que propriétaire, vous pouvez retirer l'exigence : les membres se connectent alors comme d'habitude."
+msgid "This provider is no longer offered, so nobody can open this home. You can remove the requirement."
+msgstr "Ce fournisseur n'est plus proposé : personne ne peut ouvrir ce logement. Vous pouvez retirer l'exigence."
 
 msgid "Remove the sign-in requirement"
 msgstr "Retirer l'exigence de connexion"

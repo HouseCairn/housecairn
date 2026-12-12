@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**Shorter texts for tasks, homes, the household, import and QR labels.** Field help holds a few words, pages open on their title, and the help under a season shows the hemisphere of the home with a **Change** link. On the upkeep budget, the gauge next to **Paid** now says **% paid**."
+msgstr "**Des textes plus courts pour les tâches, les logements, le foyer, l'import et les étiquettes QR.** L'aide des champs tient en quelques mots, les pages s'ouvrent sur leur titre, et l'aide sous une saison montre l'hémisphère du logement avec un lien **Modifier**. Dans le budget de l'entretien, la jauge à côté de **Payé** indique maintenant **% payé**."

@@ -4,7 +4,7 @@
 {% block content %}
   {% url 'tasks:list' home_id=home.id as parent %}{% back_link parent %}
   <h1>{% translate "Add from a template" %}</h1>
-  <p class="small">{% translate "Common tasks of a home, with an indicative interval and its source. Tick those you need: each becomes a task of this home, which you can change like any other." %}</p>
+  <p class="small">{% translate "Tick the tasks to add. You can edit them later." %}</p>
   <form method="post">
     {% csrf_token %}
     {% next_field %}

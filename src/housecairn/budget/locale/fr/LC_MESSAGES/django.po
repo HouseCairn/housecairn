@@ -106,8 +106,15 @@ msgstr "Télécharger en CSV"
 msgid "No budget set"
 msgstr "Aucun budget fixé"
 
+msgid "Paid against planned"
+msgstr "Payé par rapport au prévu"
+
 msgid "Used against planned"
 msgstr "Consommé par rapport au prévu"
+
+#, python-format
+msgid "%(percent)s %% paid"
+msgstr "%(percent)s %% payé"
 
 #, python-format
 msgid "%(percent)s %% used"
@@ -420,5 +427,5 @@ msgstr "Le coût par an suit la répétition : une tâche tous les 3 ans coûte 
 msgid "A task that does not repeat on the calendar has none."
 msgstr "Une tâche qui ne se répète pas sur le calendrier n'en a pas."
 
-msgid "A task has no quote: what it used is what it paid."
-msgstr "Une tâche n'a pas de devis : son consommé est ce qu'elle a payé."
+msgid "The gauge is the share of the planned amount paid."
+msgstr "La jauge montre la part du prévu qui est payée."

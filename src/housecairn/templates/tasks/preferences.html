@@ -4,7 +4,7 @@
 {% block content %}
   {% url 'index' as parent %}{% back_link parent %}
   <h1>{% translate "Display preferences" %}</h1>
-  <p class="small">{% translate "How the Today screen is laid out for you. Other people of your homes keep their own." %}</p>
+  <p class="small">{% translate "Only for you." %}</p>
   <form method="post" novalidate>
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">

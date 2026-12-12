@@ -14,8 +14,11 @@ register = template.Library()
 
 
 @register.inclusion_tag("budget/_gauge.html")
-def gauge(amounts: Amounts) -> dict[str, Any]:
-    """Engaged against planned, as a labelled gauge. The words carry the meaning, not the bar."""
+def gauge(amounts: Amounts, paid: bool = False) -> dict[str, Any]:
+    """Engaged against planned, as a labelled gauge. The words carry the meaning, not the bar.
+
+    `paid`: the words say paid rather than used (Upkeep, where the two are the same amount).
+    """
     if amounts.planned <= ZERO:
         return {"percent": None, "amounts": amounts}
     percent = int((amounts.engaged * 100 / amounts.planned).quantize(Decimal(1)))
@@ -24,6 +27,7 @@ def gauge(amounts: Amounts) -> dict[str, Any]:
         "shown": min(percent, 100),
         "over": percent > 100,
         "amounts": amounts,
+        "paid": paid,
     }
 
 

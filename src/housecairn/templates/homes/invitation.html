@@ -10,10 +10,10 @@
     {% if same_address and needs_verification %}
       <div class="alert alert-warning" role="status">
         {% if email_configured %}
-          {% blocktranslate with email=invitation.email %}This link was handed over, not sent by email, so it does not prove that {{ email }} is yours. Verify this address in your account first, then open the link again.{% endblocktranslate %}
+          {% blocktranslate with email=invitation.email %}Verify {{ email }} in your account, then open the link again.{% endblocktranslate %}
           <a href="{% url 'account_email' %}">{% translate "Verify the address" %}</a>
         {% else %}
-          {% blocktranslate with email=invitation.email %}This link was handed over, not sent by email, so it does not prove that {{ email }} is yours, and this instance cannot send email to verify it. Ask the administrator of this instance.{% endblocktranslate %}
+          {% blocktranslate with email=invitation.email %}Your address {{ email }} needs to be verified. Ask the administrator.{% endblocktranslate %}
         {% endif %}
       </div>
     {% elif same_address %}
@@ -28,7 +28,7 @@
     {% if account_exists %}
       <div class="alert alert-info" role="status">{% translate "An account already uses this address: sign in to accept the invitation." %}</div>
     {% elif not invitation.delivered_by_email %}
-      <div class="alert alert-info" role="status">{% translate "This link was handed over by the person who invited you, not sent by email, so it cannot create an account. Sign in with the invited address, then open the link again. Without an account, ask the administrator of this instance." %}</div>
+      <div class="alert alert-info" role="status">{% translate "This link cannot create an account. Sign in with the invited address, then open it again." %}</div>
     {% elif form %}
       <h2>{% translate "Create your account" %}</h2>
       <form method="post">
