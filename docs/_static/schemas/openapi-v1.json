@@ -179,7 +179,7 @@
         "/api/v1/homes/": {
             "get": {
                 "operationId": "homes_list",
-                "description": "Homes of the authenticated user (narrowed to the token's homes, if any).\n\nThe list includes homes locked behind a sign-in provider (`locked`); reading\nor changing one answers 403 with `code: sso_required` until the session\nsigns in through it. It also includes archived homes (`archived_at` is set): the\nscreens hide them, the API does not, so an integration keeps seeing its homes.",
+                "description": "Homes of the authenticated user (narrowed to the token's homes, if any).\n\nThe list includes homes locked behind a sign-in provider (`locked`); reading\nor changing one answers 403 with `code: sso_required` until the session\nsigns in through it, or `code: second_factor_required` while the account of a home\nthat requires a second factor has none. It also includes archived homes (`archived_at` is\nset): the screens hide them, the API does not, so an integration keeps seeing its homes.",
                 "parameters": [
                     {
                         "name": "cursor",
@@ -229,7 +229,7 @@
             },
             "post": {
                 "operationId": "homes_create",
-                "description": "Homes of the authenticated user (narrowed to the token's homes, if any).\n\nThe list includes homes locked behind a sign-in provider (`locked`); reading\nor changing one answers 403 with `code: sso_required` until the session\nsigns in through it. It also includes archived homes (`archived_at` is set): the\nscreens hide them, the API does not, so an integration keeps seeing its homes.",
+                "description": "Homes of the authenticated user (narrowed to the token's homes, if any).\n\nThe list includes homes locked behind a sign-in provider (`locked`); reading\nor changing one answers 403 with `code: sso_required` until the session\nsigns in through it, or `code: second_factor_required` while the account of a home\nthat requires a second factor has none. It also includes archived homes (`archived_at` is\nset): the screens hide them, the API does not, so an integration keeps seeing its homes.",
                 "tags": [
                     "homes"
                 ],
@@ -271,7 +271,7 @@
         "/api/v1/homes/{home_id}/": {
             "get": {
                 "operationId": "homes_retrieve",
-                "description": "Homes of the authenticated user (narrowed to the token's homes, if any).\n\nThe list includes homes locked behind a sign-in provider (`locked`); reading\nor changing one answers 403 with `code: sso_required` until the session\nsigns in through it. It also includes archived homes (`archived_at` is set): the\nscreens hide them, the API does not, so an integration keeps seeing its homes.",
+                "description": "Homes of the authenticated user (narrowed to the token's homes, if any).\n\nThe list includes homes locked behind a sign-in provider (`locked`); reading\nor changing one answers 403 with `code: sso_required` until the session\nsigns in through it, or `code: second_factor_required` while the account of a home\nthat requires a second factor has none. It also includes archived homes (`archived_at` is\nset): the screens hide them, the API does not, so an integration keeps seeing its homes.",
                 "parameters": [
                     {
                         "in": "path",
@@ -313,7 +313,7 @@
             },
             "patch": {
                 "operationId": "homes_partial_update",
-                "description": "Homes of the authenticated user (narrowed to the token's homes, if any).\n\nThe list includes homes locked behind a sign-in provider (`locked`); reading\nor changing one answers 403 with `code: sso_required` until the session\nsigns in through it. It also includes archived homes (`archived_at` is set): the\nscreens hide them, the API does not, so an integration keeps seeing its homes.",
+                "description": "Homes of the authenticated user (narrowed to the token's homes, if any).\n\nThe list includes homes locked behind a sign-in provider (`locked`); reading\nor changing one answers 403 with `code: sso_required` until the session\nsigns in through it, or `code: second_factor_required` while the account of a home\nthat requires a second factor has none. It also includes archived homes (`archived_at` is\nset): the screens hide them, the API does not, so an integration keeps seeing its homes.",
                 "parameters": [
                     {
                         "in": "path",
@@ -10360,7 +10360,7 @@
                         "description": "No valid access token: missing, expired or revoked."
                     },
                     "403": {
-                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, or `sso_required`."
+                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, `sso_required`, or `second_factor_required`."
                     },
                     "429": {
                         "description": "Too many requests from this connection."
@@ -10505,7 +10505,7 @@
                         "description": "No valid access token: missing, expired or revoked."
                     },
                     "403": {
-                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, or `sso_required`."
+                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, `sso_required`, or `second_factor_required`."
                     },
                     "429": {
                         "description": "Too many requests from this connection."
@@ -10587,7 +10587,7 @@
                         "description": "No valid access token: missing, expired or revoked."
                     },
                     "403": {
-                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, or `sso_required`."
+                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, `sso_required`, or `second_factor_required`."
                     },
                     "429": {
                         "description": "Too many requests from this connection."
@@ -10756,7 +10756,7 @@
                         "description": "No valid access token: missing, expired or revoked."
                     },
                     "403": {
-                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, or `sso_required`."
+                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, `sso_required`, or `second_factor_required`."
                     },
                     "429": {
                         "description": "Too many requests from this connection."
@@ -10814,7 +10814,7 @@
                         "description": "No valid access token: missing, expired or revoked."
                     },
                     "403": {
-                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, or `sso_required`."
+                        "description": "`sync_needs_connection` (an API token or a session), the scope `sync` missing, `insecure_transport`, `sso_required`, or `second_factor_required`."
                     },
                     "429": {
                         "description": "Too many requests from this connection."
@@ -10825,7 +10825,7 @@
         "/api/v1/sync/info": {
             "get": {
                 "operationId": "sync_info_retrieve",
-                "description": "The versions of the sync protocol this server speaks and where the mobile app signs in; `oauth` is null when the instance turned the mobile app off. With an access token of a connected app, also the server's version, the limits it keeps to (`limits`: reads, snapshots and pushes per minute per connection, operations and bytes per push) and the connection.",
+                "description": "The versions of the sync protocol this server speaks and where the mobile app signs in; `oauth` is null when the instance turned the mobile app off. With an access token of a connected app, also the server's version, the entity types it carries (`entity_types`), the lowest schema version that may write (`min_sv`), the limits it keeps to (`limits`: reads, snapshots and pushes per minute per connection, operations and bytes per push) and the connection.",
                 "tags": [
                     "sync"
                 ],
@@ -10987,7 +10987,7 @@
                     "ean": {
                         "type": "string",
                         "title": "Barcode (EAN)",
-                        "description": "The 8 to 14 digits under the bars. Scan it, or type it.",
+                        "description": "Scan or type the digits.",
                         "maxLength": 14
                     },
                     "dimensions": {
@@ -11114,7 +11114,7 @@
                     "ean": {
                         "type": "string",
                         "title": "Barcode (EAN)",
-                        "description": "The 8 to 14 digits under the bars. Scan it, or type it.",
+                        "description": "Scan or type the digits.",
                         "maxLength": 14
                     },
                     "dimensions": {
@@ -11507,7 +11507,7 @@
                         "type": "string",
                         "format": "decimal",
                         "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
-                        "description": "What has been paid so far; Sure will check it against the real payments."
+                        "description": "What has been paid so far."
                     },
                     "gap": {
                         "type": "string",
@@ -11573,7 +11573,7 @@
                         "type": "string",
                         "format": "decimal",
                         "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
-                        "description": "What has been paid so far; Sure will check it against the real payments."
+                        "description": "What has been paid so far."
                     }
                 },
                 "required": [
@@ -12730,10 +12730,14 @@
                         "description": "Identifier of the sign-in provider members must use; empty for none.",
                         "maxLength": 100
                     },
+                    "requires_second_factor": {
+                        "type": "boolean",
+                        "description": "True when members open the home only with a second factor on their account, an authenticator app or a passkey. Set by an owner signed in, whose account has one."
+                    },
                     "locked": {
                         "type": "boolean",
                         "readOnly": true,
-                        "description": "True when the home requires a sign-in provider this session did not use."
+                        "description": "True when the home requires a sign-in provider this session did not use, or a second factor the account does not have."
                     },
                     "archived_at": {
                         "type": [
@@ -12819,6 +12823,10 @@
                         "type": "string",
                         "description": "Identifier of the sign-in provider members must use; empty for none.",
                         "maxLength": 100
+                    },
+                    "requires_second_factor": {
+                        "type": "boolean",
+                        "description": "True when members open the home only with a second factor on their account, an authenticator app or a passkey. Set by an owner signed in, whose account has one."
                     }
                 },
                 "required": [
@@ -13193,7 +13201,7 @@
                     "ean": {
                         "type": "string",
                         "title": "Barcode (EAN)",
-                        "description": "The 8 to 14 digits under the bars. Scan it, or type it.",
+                        "description": "Scan or type the digits.",
                         "maxLength": 14
                     },
                     "purchased_on": {
@@ -13362,7 +13370,7 @@
                     "ean": {
                         "type": "string",
                         "title": "Barcode (EAN)",
-                        "description": "The 8 to 14 digits under the bars. Scan it, or type it.",
+                        "description": "Scan or type the digits.",
                         "maxLength": 14
                     },
                     "purchased_on": {
@@ -14975,7 +14983,7 @@
                     "ean": {
                         "type": "string",
                         "title": "Barcode (EAN)",
-                        "description": "The 8 to 14 digits under the bars. Scan it, or type it.",
+                        "description": "Scan or type the digits.",
                         "maxLength": 14
                     },
                     "dimensions": {
@@ -15091,7 +15099,7 @@
                         "type": "string",
                         "format": "decimal",
                         "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
-                        "description": "What has been paid so far; Sure will check it against the real payments."
+                        "description": "What has been paid so far."
                     }
                 }
             },
@@ -15207,6 +15215,10 @@
                         "type": "string",
                         "description": "Identifier of the sign-in provider members must use; empty for none.",
                         "maxLength": 100
+                    },
+                    "requires_second_factor": {
+                        "type": "boolean",
+                        "description": "True when members open the home only with a second factor on their account, an authenticator app or a passkey. Set by an owner signed in, whose account has one."
                     }
                 }
             },
@@ -15246,7 +15258,7 @@
                     "ean": {
                         "type": "string",
                         "title": "Barcode (EAN)",
-                        "description": "The 8 to 14 digits under the bars. Scan it, or type it.",
+                        "description": "Scan or type the digits.",
                         "maxLength": 14
                     },
                     "purchased_on": {
@@ -15794,7 +15806,7 @@
                 "properties": {
                     "site_url": {
                         "type": "string",
-                        "description": "Scheme and host of the instance, such as https://home.example.com, used for links in emails. Empty: the address of the request.",
+                        "description": "For links in emails, such as https://home.example.com. Empty: the request's address.",
                         "maxLength": 1024
                     },
                     "signup_open": {
@@ -15807,7 +15819,7 @@
                                 "$ref": "#/components/schemas/OidcSignupEnum"
                             }
                         ],
-                        "description": "closed: only invited people and the first administrator; open: anyone the provider accepts.\n\n* `closed` - closed\n* `open` - open"
+                        "description": "open: anyone the provider accepts; closed: invited people only.\n\n* `closed` - closed\n* `open` - open"
                     },
                     "signup_allowed_domains": {
                         "type": "array",
@@ -15831,13 +15843,13 @@
                         "type": "integer",
                         "maximum": 24,
                         "minimum": 8,
-                        "description": "Zero bits the browser must find before signing up, from 8 to 24; 16 takes a second."
+                        "description": "From 8 to 24; 16 takes the browser about a second."
                     },
                     "invitation_lifetime_days": {
                         "type": "integer",
                         "maximum": 90,
                         "minimum": 1,
-                        "description": "Days an invitation link stays valid, from 1 to 90. Applies to new links."
+                        "description": "From 1 to 90. Applies to new links."
                     },
                     "email_host": {
                         "type": "string",
@@ -15852,7 +15864,7 @@
                     },
                     "email_use_tls": {
                         "type": "boolean",
-                        "description": "Upgrade the connection with STARTTLS. Ignored when TLS from the first byte is on."
+                        "description": "Ignored when TLS from the first byte is on."
                     },
                     "email_use_ssl": {
                         "type": "boolean",
@@ -15874,16 +15886,16 @@
                         "type": "integer",
                         "maximum": 120,
                         "minimum": 1,
-                        "description": "How long to wait for the mail server, from 1 to 120."
+                        "description": "From 1 to 120."
                     },
                     "default_from_email": {
                         "type": "string",
-                        "description": "Address emails come from, such as HouseCairn <noreply@example.com>.",
+                        "description": "Such as HouseCairn <noreply@example.com>.",
                         "maxLength": 1024
                     },
                     "instance_name": {
                         "type": "string",
-                        "description": "In the app bar, the title of the pages and the emails, at most 64 characters. Empty: HouseCairn.",
+                        "description": "In the app bar, page titles and emails. At most 64 characters.",
                         "maxLength": 1024
                     },
                     "default_language": {
@@ -15892,11 +15904,11 @@
                                 "$ref": "#/components/schemas/DefaultLanguageEnum"
                             }
                         ],
-                        "description": "en or fr. For people whose browser asks for no language the instance offers; the language a browser asks for always wins.\n\n* `en` - en\n* `fr` - fr"
+                        "description": "For browsers that ask for no language the instance offers.\n\n* `en` - en\n* `fr` - fr"
                     },
                     "time_zone": {
                         "type": "string",
-                        "description": "Of the households, such as Europe/Paris: it decides what today is, and so what is late. Times are stored in UTC.",
+                        "description": "Such as Europe/Paris. Decides what today is, and so what is late.",
                         "maxLength": 1024
                     },
                     "ratelimit_login": {
@@ -15927,13 +15939,13 @@
                         "type": "integer",
                         "maximum": 1000,
                         "minimum": 1,
-                        "description": "Per client address, from 1 to 1000; an address gets at most 5 a minute."
+                        "description": "Per client address, 1 to 1000; at most 5 per email address."
                     },
                     "ratelimit_invitations": {
                         "type": "integer",
                         "maximum": 1000,
                         "minimum": 1,
-                        "description": "Per person, to a home or to the instance, from 1 to 1000."
+                        "description": "Per person, to homes or the instance, from 1 to 1000."
                     },
                     "ratelimit_invitations_day": {
                         "type": "integer",
@@ -15957,7 +15969,7 @@
                         "type": "integer",
                         "maximum": 1000,
                         "minimum": 1,
-                        "description": "Links added while previews are on, from 1 to 1000; each one makes the server read a web page."
+                        "description": "From 1 to 1000. Each preview reads a web page."
                     },
                     "ratelimit_link_previews_home": {
                         "type": "integer",
@@ -15969,53 +15981,53 @@
                         "type": "integer",
                         "maximum": 104857600,
                         "minimum": 10240,
-                        "description": "A photo or an attachment, as sent, from 10240 (10 KB) to 104857600 (100 MB); 10485760 is 10 MB."
+                        "description": "A photo or attachment, from 10240 (10 KB) to 104857600 (100 MB)."
                     },
                     "home_storage_mb": {
                         "type": "integer",
                         "maximum": 1048576,
                         "minimum": 1,
-                        "description": "Photos, attachments and their thumbnails, deleted ones included until they are purged; from 1 to 1048576 (1 TB)."
+                        "description": "Deleted files count until purged. From 1 to 1048576 (1 TB)."
                     },
                     "home_max_files": {
                         "type": "integer",
                         "maximum": 1000000,
                         "minimum": 1,
-                        "description": "Photos and attachments, deleted ones included until they are purged; 1 to 1000000."
+                        "description": "Deleted files count until purged. From 1 to 1000000."
                     },
                     "notifications_enabled": {
                         "type": "boolean",
-                        "description": "People may add channels (ntfy, Telegram, email...) and receive reminders. Off: nothing is sent and no channel can be added or tested."
+                        "description": "Reminders by ntfy, Telegram, email and more. Off: nothing is sent."
                     },
                     "notifications_interval": {
                         "type": "integer",
                         "maximum": 60,
                         "minimum": 1,
-                        "description": "How often the background worker looks for reminders to send, from 1 to 60."
+                        "description": "From 1 to 60."
                     },
                     "notifications_private_networks": {
                         "type": "boolean",
-                        "description": "Channels may send to private network addresses (a home or office network, or a name that resolves to one), for a ntfy or a Gotify next to the instance. Any person with an account can then make the server call such an address. Loopback, link-local and cloud metadata addresses stay refused."
+                        "description": "Any account can then make the server call your local network."
                     },
                     "webpush_enabled": {
                         "type": "boolean",
-                        "description": "People may receive their notifications on a phone or a computer, through the push service of their browser: Google for Chrome, Edge and most others, Mozilla for Firefox, Apple for Safari. The message is encrypted for the device; the push service sees when it is sent, its size and the device."
+                        "description": "The browser's push service sees when one is sent, not its content."
                     },
                     "webpush_discreet": {
                         "type": "boolean",
-                        "description": "A notification on the device says only that a task is due or a problem was reported, with a link: no title of a task, no name of a home, on a locked screen either."
+                        "description": "No task title or home name, even on a locked screen."
                     },
                     "link_preview_enabled": {
                         "type": "boolean",
-                        "description": "When a link is added to a project, the server reads the page to find its title and its picture. Off: nothing is read, a link stays a plain address. The server never calls a private network or a cloud metadata service."
+                        "description": "The server then reads each linked page. Public addresses only."
                     },
                     "mobile_app_enabled": {
                         "type": "boolean",
-                        "description": "People may connect the HouseCairn mobile app to their account, each phone with the homes they choose, and revoke it from their access page. Off: no phone can connect or sync; the connected phones stay listed and work again when it is turned back on."
+                        "description": "Off: no phone connects or syncs until it is turned back on."
                     },
                     "barcode_lookup_online": {
                         "type": "boolean",
-                        "description": "Ask Open Products Facts, then Open Food Facts, what a scanned code is. Only the code is sent, nothing else. Off: a code is only kept."
+                        "description": "Sends the scanned code to Open Products Facts, then Open Food Facts."
                     }
                 }
             },
@@ -17827,10 +17839,11 @@
             "ScopeEnum": {
                 "enum": [
                     "home",
-                    "instance"
+                    "instance",
+                    "account"
                 ],
                 "type": "string",
-                "description": "* `home` - Home\n* `instance` - Instance"
+                "description": "* `home` - Home\n* `instance` - Instance\n* `account` - Account"
             },
             "ScopesEnum": {
                 "enum": [
@@ -18262,6 +18275,15 @@
                     "features": {
                         "type": "array",
                         "items": {}
+                    },
+                    "entity_types": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "min_sv": {
+                        "type": "integer"
                     },
                     "limits": {
                         "type": "object",
