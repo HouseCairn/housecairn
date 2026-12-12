@@ -5,7 +5,7 @@
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
   <h1>{% translate "Delete this home" %}</h1>
   <section class="card">
-    <div class="alert alert-warning" role="status">{% blocktranslate count counter=member_count %}{{ home }} and everything in it will be deleted for its {{ counter }} member. This cannot be undone.{% plural %}{{ home }} and everything in it will be deleted for its {{ counter }} members. This cannot be undone.{% endblocktranslate %}</div>
+    <div class="alert alert-warning" role="status">{% blocktranslate count counter=member_count %}{{ home }} and everything in it will be deleted for its only member. This cannot be undone.{% plural %}{{ home }} and everything in it will be deleted for its {{ counter }} members. This cannot be undone.{% endblocktranslate %}</div>
     <p>{% translate "Export the home first if you want to keep its data." %}</p>
     <form method="post" action="{% url 'homes:export' home_id=home.id %}">
       {% csrf_token %}

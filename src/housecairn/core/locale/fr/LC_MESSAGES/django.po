@@ -397,7 +397,7 @@ msgid "Thank you for using %(name)s."
 msgstr "Merci d'utiliser %(name)s."
 
 msgid "Your account was just signed in from a browser or device we had not seen before."
-msgstr "Votre compte vient d'être utilisé pour se connecter depuis un navigateur ou un appareil que nous n'avions pas encore vu."
+msgstr "Votre compte vient de se connecter depuis un navigateur ou un appareil inconnu jusqu'ici."
 
 msgid "New sign-in to your account"
 msgstr "Nouvelle connexion à votre compte"
@@ -448,7 +448,7 @@ msgid "Use a passkey saved on this device or on your phone."
 msgstr "Utiliser une clé d'accès enregistrée sur cet appareil ou sur votre téléphone."
 
 msgid "Passkey sign-in did not complete. You can try again or use your password."
-msgstr "La connexion par clé d'accès n'a pas abouti. Vous pouvez réessayer ou utiliser votre mot de passe."
+msgstr "La connexion par clé d'accès n'a pas abouti. Réessayez ou utilisez votre mot de passe."
 
 #, python-format
 msgid "Continue with %(provider)s"
@@ -639,8 +639,8 @@ msgstr "Hors ligne : données du %(when)s"
 msgid "Changes are off until the connection is back."
 msgstr "Les modifications sont désactivées jusqu'au retour de la connexion."
 
-msgid "The browsers where you are signed in. End a session you do not know, or one on a device you no longer use. The phones of the mobile app are under Connected apps."
-msgstr "Les navigateurs où vous êtes connecté. Fermez une session que vous ne reconnaissez pas, ou celle d'un appareil que vous n'utilisez plus. Les téléphones de l'application mobile sont sous Applications connectées."
+msgid "End a session you don't recognise. Phones are under Connected apps."
+msgstr "Fermez une session inconnue. Les téléphones sont dans Applications connectées."
 
 msgid "This is a demonstration account: only your own session is shown."
 msgstr "Ceci est un compte de démonstration : seule votre propre session est affichée."

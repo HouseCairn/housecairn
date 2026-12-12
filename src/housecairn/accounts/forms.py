@@ -5,16 +5,51 @@ from typing import Any
 from allauth.account.forms import ChangePasswordForm as AllauthChangePasswordForm
 from allauth.account.forms import LoginForm as AllauthLoginForm
 from allauth.account.forms import ReauthenticateForm as AllauthReauthenticateForm
+from allauth.account.forms import ResetPasswordKeyForm as AllauthResetPasswordKeyForm
+from allauth.account.forms import SetPasswordForm as AllauthSetPasswordForm
 from allauth.account.forms import SignupForm as AllauthSignupForm
 from django import forms
 from django.conf import settings
 from django.contrib.auth import password_validation
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 
 from housecairn.accounts import antibot, names, services
 from housecairn.core.forms import LabelAboveMixin
 from housecairn.homes.scoping import allow
+
+
+def new_password_help() -> str:
+    """The help under a new password: its length, and no common password.
+
+    The other rules of the validators (not numeric only, no word of the account or of the
+    instance) show as an error only when a password breaks them (design/patterns.md, Words).
+    """
+    length = next(
+        (
+            validator.min_length
+            for validator in password_validation.get_default_password_validators()
+            if isinstance(validator, password_validation.MinimumLengthValidator)
+        ),
+        0,
+    )
+    return ngettext(
+        "At least %(count)s character, not a common password.",
+        "At least %(count)s characters, not a common password.",
+        length,
+    ) % {"count": length}
+
+
+class NewPasswordHelpMixin:
+    """Show `new_password_help` under the new password, instead of the list of every rule."""
+
+    fields: dict[str, Any]
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        if "password1" in self.fields:
+            self.fields["password1"].help_text = new_password_help()
 
 
 class LoginForm(LabelAboveMixin, AllauthLoginForm):  # type: ignore[misc]
@@ -35,7 +70,11 @@ class LoginForm(LabelAboveMixin, AllauthLoginForm):  # type: ignore[misc]
             self.fields["password"].help_text = ""
 
 
-class ChangePasswordForm(LabelAboveMixin, AllauthChangePasswordForm):  # type: ignore[misc]
+class ChangePasswordForm(
+    NewPasswordHelpMixin,
+    LabelAboveMixin,
+    AllauthChangePasswordForm,  # type: ignore[misc]
+):
     """Password change form without the reset link on an instance that cannot send mail.
 
     allauth puts "Forgot your password?" under the current password; without outgoing
@@ -68,9 +107,7 @@ class ProfileForm(LabelAboveMixin, forms.Form):
         label=_("Display name"),
         max_length=names.DISPLAY_NAME_MAX_LENGTH,
         required=False,
-        help_text=_(
-            "How the other members of your homes see you, instead of your address. Optional."
-        ),
+        help_text=_("Shown to your household."),
     )
 
 
@@ -107,7 +144,23 @@ class DeleteAccountForm(LabelAboveMixin, forms.Form):
         return data
 
 
-class SignupForm(LabelAboveMixin, AllauthSignupForm):  # type: ignore[misc]
+class SetPasswordForm(
+    NewPasswordHelpMixin,
+    LabelAboveMixin,
+    AllauthSetPasswordForm,  # type: ignore[misc]
+):
+    """Set a first password (an account made through a provider), with the short help."""
+
+
+class ResetPasswordKeyForm(
+    NewPasswordHelpMixin,
+    LabelAboveMixin,
+    AllauthResetPasswordKeyForm,  # type: ignore[misc]
+):
+    """The new password after a reset link, with the short help."""
+
+
+class SignupForm(NewPasswordHelpMixin, LabelAboveMixin, AllauthSignupForm):  # type: ignore[misc]
     """Open sign-up: the allowed and blocked domains, and the proof of work (docs/adr/0024)."""
 
     pow_solution = forms.CharField(required=False, widget=forms.HiddenInput)
@@ -147,8 +200,8 @@ class SignupForm(LabelAboveMixin, AllauthSignupForm):  # type: ignore[misc]
                 self.add_error(
                     None,
                     _(
-                        "The check that you are not a robot did not complete. "
-                        "Wait a few seconds for it on the page, with JavaScript on, then try again."
+                        "The robot check did not finish. "
+                        "Wait a few seconds, with JavaScript on, then try again."
                     ),
                 )
         return data

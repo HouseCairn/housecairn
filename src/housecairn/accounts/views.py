@@ -199,9 +199,8 @@ class SignupView(allauth_views.SignupView):  # type: ignore[misc]
             form.add_error(
                 None,
                 _(
-                    "The confirmation email could not be sent, so the account was not "
-                    "created. Try again later, or ask the administrator to check the "
-                    "outgoing mail settings."
+                    "The confirmation email could not be sent: the account was not "
+                    "created. Try again later or ask the administrator."
                 ),
             )
             return self.form_invalid(form)  # type: ignore[no-any-return]
@@ -257,8 +256,8 @@ class SetupView(View):
             form.add_error(
                 "code",
                 _(
-                    "This code is not valid: it is wrong, it has expired or it was used. "
-                    "Restart HouseCairn, or run “manage setup_code”, to get a new one."
+                    "This code is wrong, expired or used. "
+                    "Restart HouseCairn, or run “manage setup_code”, for a new one."
                 ),
             )
             return self.render(form, status=400)

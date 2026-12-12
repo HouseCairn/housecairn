@@ -47,7 +47,8 @@ A task can be limited to a season: **Spring**, **Summer**, **Autumn**, **Winter*
 **Custom months** (a first and a last month; November to March is fine). The two month
 fields show only with **Custom months**; without script they stay visible and are ignored
 for another season. The predefined seasons follow the **hemisphere** of the home, shown
-under the field with a **Change** link, which you set on the [home](home.md) page: in the northern hemisphere spring is March to May, summer
+under the field. Its **Change** link opens the settings of the [home](home.md), where the
+hemisphere is set, in a new tab, so what you typed in the form stays. In the northern hemisphere spring is March to May, summer
 June to August, autumn September to November and winter December to February; in the
 southern one they are shifted by six months. Changing the hemisphere of the home moves the
 tasks on a predefined season; a custom season keeps its months.

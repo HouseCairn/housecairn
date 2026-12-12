@@ -17,10 +17,8 @@ SETTINGS: tuple[Setting, ...] = (
         Section.MOBILE_APP,
         _("Mobile app"),
         _(
-            "People may connect the HouseCairn mobile app to their account, each phone with "
-            "the homes they choose, and revoke it from their access page. Off: no phone can "
-            "connect or sync; the connected phones stay listed and work again when it is "
-            "turned back on."
+            "People may connect the HouseCairn mobile app. Off: no phone connects or syncs; "
+            "connected phones resume when turned back on."
         ),
         True,
     ),

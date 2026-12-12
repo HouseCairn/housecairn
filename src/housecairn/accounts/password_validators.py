@@ -149,8 +149,7 @@ class ContextWordValidator:
                     raise ValidationError(
                         _(
                             "This password contains a word tied to this instance or to your "
-                            "account, such as the name of the application, your name or email "
-                            "address, or the name of a home. Choose a password that does not."
+                            "account, such as a home's name. Choose another."
                         ),
                         code="password_context_word",
                     )
@@ -158,7 +157,7 @@ class ContextWordValidator:
     def get_help_text(self) -> str:
         return str(
             _(
-                "Your password can't contain the name of the application or of the instance, "
-                "your name or email address, or the name of one of your homes."
+                "Your password can't contain your name, your address, or the name of a home "
+                "or of the instance."
             )
         )

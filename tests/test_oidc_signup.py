@@ -49,7 +49,7 @@ OIDC_PROVIDERS = {
         ]
     }
 }
-REFUSED_TEXT = "No account on this instance matches this identity"
+REFUSED_TEXT = "No account matches this identity"
 
 
 @pytest.fixture(autouse=True)

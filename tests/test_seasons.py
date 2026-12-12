@@ -182,7 +182,10 @@ class TestScreens:
         page = signed_in.get(reverse("tasks:create", kwargs={"home_id": alice_home.id})).text
         # The hemisphere as a state, and where to change it (design/patterns.md, Words).
         edit = reverse("homes:edit", kwargs={"home_id": alice_home.id})
-        assert f'Southern hemisphere · <a href="{edit}">Change</a>' in page
+        assert (
+            f'Southern hemisphere · <a href="{edit}" target="_blank" rel="noopener">Change'
+            '<span class="sr-only"> (opens in a new tab)</span></a>' in page
+        )
         assert "hemisphere of the home" not in page
 
     def test_the_task_page_says_the_season(

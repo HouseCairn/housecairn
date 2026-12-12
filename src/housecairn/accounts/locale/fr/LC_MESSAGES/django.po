@@ -18,11 +18,17 @@ msgstr "C'est le seul administrateur de l'instance : nommez d'abord un autre com
 msgid "Accounts"
 msgstr "Comptes"
 
+#, python-format
+msgid "At least %(count)s character, not a common password."
+msgid_plural "At least %(count)s characters, not a common password."
+msgstr[0] "Au moins %(count)s caractère, pas un mot de passe courant."
+msgstr[1] "Au moins %(count)s caractères, pas un mot de passe courant."
+
 msgid "Display name"
 msgstr "Nom d'affichage"
 
-msgid "How the other members of your homes see you, instead of your address. Optional."
-msgstr "Comment les autres membres de vos logements vous voient, à la place de votre adresse. Facultatif."
+msgid "Shown to your household."
+msgstr "Visible par votre foyer."
 
 msgid "Type your email address to confirm"
 msgstr "Saisissez votre adresse e-mail pour confirmer"
@@ -42,8 +48,8 @@ msgstr "Le mot de passe n'est pas correct."
 msgid "Sign-up is not open to addresses of this domain."
 msgstr "L'inscription n'est pas ouverte aux adresses de ce domaine."
 
-msgid "The check that you are not a robot did not complete. Wait a few seconds for it on the page, with JavaScript on, then try again."
-msgstr "La vérification que vous n'êtes pas un robot n'a pas abouti. Attendez-la quelques secondes sur la page, avec JavaScript activé, puis réessayez."
+msgid "The robot check did not finish. Wait a few seconds, with JavaScript on, then try again."
+msgstr "La vérification anti-robot n'a pas abouti. Attendez quelques secondes, avec JavaScript activé, puis réessayez."
 
 msgid "Setup code"
 msgstr "Code d'installation"
@@ -72,8 +78,8 @@ msgstr "Ce champ est obligatoire."
 msgid "The two passwords differ."
 msgstr "Les deux mots de passe diffèrent."
 
-msgid "A home you belong to requires a second factor. Add another one, an authenticator app or a passkey, before you remove this one; or ask an owner of the home to lift the rule."
-msgstr "Un logement dont vous êtes membre exige un second facteur. Ajoutez-en un autre, une application d'authentification ou une clé d'accès, avant de retirer celui-ci ; ou demandez à un propriétaire du logement de lever la règle."
+msgid "A home you belong to requires a second factor. Add another one before removing this one."
+msgstr "Un logement dont vous êtes membre exige un second facteur. Ajoutez-en un autre avant de retirer celui-ci."
 
 msgid "Your recovery codes were made with a key this instance no longer has. Generate new ones."
 msgstr "Vos codes de récupération ont été générés avec une clé que cette instance n'a plus. Générez-en de nouveaux."
@@ -153,11 +159,11 @@ msgstr "dernier pas de code d'authentification"
 msgid "last authenticator code steps"
 msgstr "derniers pas de code d'authentification"
 
-msgid "This password contains a word tied to this instance or to your account, such as the name of the application, your name or email address, or the name of a home. Choose a password that does not."
-msgstr "Ce mot de passe contient un mot lié à cette instance ou à votre compte, comme le nom de l'application, votre nom ou votre adresse e-mail, ou le nom d'un logement. Choisissez un mot de passe qui n'en contient pas."
+msgid "This password contains a word tied to this instance or to your account, such as a home's name. Choose another."
+msgstr "Ce mot de passe contient un mot lié à cette instance ou à votre compte, comme le nom d'un logement. Choisissez-en un autre."
 
-msgid "Your password can't contain the name of the application or of the instance, your name or email address, or the name of one of your homes."
-msgstr "Votre mot de passe ne peut pas contenir le nom de l'application ou de l'instance, votre nom ou votre adresse e-mail, ni le nom d'un de vos logements."
+msgid "Your password can't contain your name, your address, or the name of a home or of the instance."
+msgstr "Votre mot de passe ne peut contenir ni votre nom, ni votre adresse, ni le nom d'un logement ou de l'instance."
 
 msgid "This is the only administrator of the instance."
 msgstr "C'est le seul administrateur de l'instance."
@@ -187,11 +193,11 @@ msgstr "Votre nom d'affichage sera repris de votre fournisseur à votre prochain
 msgid "Profile saved."
 msgstr "Profil enregistré."
 
-msgid "The confirmation email could not be sent, so the account was not created. Try again later, or ask the administrator to check the outgoing mail settings."
-msgstr "L'e-mail de confirmation n'a pas pu être envoyé, donc le compte n'a pas été créé. Réessayez plus tard, ou demandez à l'administrateur de vérifier les réglages du courrier sortant."
+msgid "The confirmation email could not be sent: the account was not created. Try again later or ask the administrator."
+msgstr "L'e-mail de confirmation n'a pas pu être envoyé : le compte n'a pas été créé. Réessayez plus tard ou demandez à l'administrateur."
 
-msgid "This code is not valid: it is wrong, it has expired or it was used. Restart HouseCairn, or run “manage setup_code”, to get a new one."
-msgstr "Ce code n'est pas valable : il est faux, expiré ou déjà utilisé. Redémarrez HouseCairn, ou lancez « manage setup_code », pour en obtenir un nouveau."
+msgid "This code is wrong, expired or used. Restart HouseCairn, or run “manage setup_code”, for a new one."
+msgstr "Ce code est faux, expiré ou déjà utilisé. Redémarrez HouseCairn, ou lancez « manage setup_code », pour en avoir un nouveau."
 
 msgid "Welcome to HouseCairn. Your administrator account is ready."
 msgstr "Bienvenue dans HouseCairn. Votre compte administrateur est prêt."
@@ -217,8 +223,8 @@ msgstr "Supprimer mon compte"
 msgid "Security and sign-in"
 msgstr "Sécurité et connexion"
 
-msgid "This erases your account, your sign-in methods, your API tokens and the homes where you are the only member. It cannot be undone. Homes shared with others stay with them."
-msgstr "Cela efface votre compte, vos méthodes de connexion, vos jetons d'API et les logements dont vous êtes le seul membre. Cette action est irréversible. Les logements partagés avec d'autres personnes leur restent."
+msgid "This erases your account, its API tokens and the homes only you belong to. Shared homes stay with their members. This cannot be undone."
+msgstr "Cela efface votre compte, ses jetons d'API et les logements dont vous êtes le seul membre. Les logements partagés restent à leurs membres. C'est irréversible."
 
 msgid "You are the only administrator of this instance. Make someone else an administrator first."
 msgstr "Vous êtes le seul administrateur de cette instance. Nommez d'abord un autre administrateur."
@@ -232,17 +238,14 @@ msgstr "Supprimer définitivement mon compte"
 msgid "Sign-in refused"
 msgstr "Connexion refusée"
 
-msgid "No account on this instance matches this identity, and new accounts cannot be created through single sign-on. Ask the administrator of this instance for access."
-msgstr "Aucun compte de cette instance ne correspond à cette identité, et l'authentification unique ne permet pas de créer de nouveaux comptes. Demandez un accès à l'administrateur de cette instance."
+msgid "No account matches this identity, and single sign-on cannot create one. Ask the administrator for access."
+msgstr "Aucun compte ne correspond à cette identité ; l'authentification unique n'en crée pas. Demandez l'accès à l'administrateur."
 
 msgid "Back to sign-in"
 msgstr "Retour à la connexion"
 
 msgid "Profile"
 msgstr "Profil"
-
-msgid "Your display name is what the other members of your homes see: on tasks you are in charge of, in the history and in the household. Without one, the first part of your address is shown."
-msgstr "Votre nom d'affichage est ce que les autres membres de vos logements voient : sur les tâches dont vous êtes responsable, dans l'historique et dans le foyer. Sans nom, le début de votre adresse est affiché."
 
 #, python-format
 msgid "Taken from %(provider)s. It follows the name your provider gives at each sign-in through it, until you change it here."
@@ -255,7 +258,7 @@ msgid "Save"
 msgstr "Enregistrer"
 
 msgid "You typed your display name: sign-in providers do not change it."
-msgstr "Vous avez saisi votre nom d'affichage : les fournisseurs de connexion ne le modifient pas."
+msgstr "Vous avez saisi votre nom d'affichage : les fournisseurs ne le modifient pas."
 
 msgid "Use the provider's name"
 msgstr "Reprendre le nom du fournisseur"
@@ -267,8 +270,8 @@ msgstr "Langue"
 msgid "Your pages, reminders and notifications are in %(language)s."
 msgstr "Vos pages, rappels et notifications sont en %(language)s."
 
-msgid "Automatic: the language of your browser, then the default language of the instance."
-msgstr "Automatique : la langue de votre navigateur, puis la langue par défaut de l'instance."
+msgid "Automatic: your browser's language."
+msgstr "Automatique : langue du navigateur."
 
 msgid "Change the language"
 msgstr "Changer de langue"
@@ -279,5 +282,5 @@ msgstr "Premier compte"
 msgid "Create the administrator"
 msgstr "Créer l'administrateur"
 
-msgid "This instance has no administrator yet. Enter the code HouseCairn wrote in its log when it started, then create the account that will run the instance."
-msgstr "Cette instance n'a pas encore d'administrateur. Saisissez le code que HouseCairn a écrit dans son journal au démarrage, puis créez le compte qui gérera l'instance."
+msgid "Enter the setup code from the server log, then create the admin account."
+msgstr "Saisissez le code de configuration du journal du serveur, puis créez le compte administrateur."

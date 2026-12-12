@@ -4,7 +4,6 @@
 {% block content %}
   {% url 'more' as parent %}{% back_link parent %}
   <h1>{% translate "Profile" %}</h1>
-  <p class="small">{% translate "Your display name is what the other members of your homes see: on tasks you are in charge of, in the history and in the household. Without one, the first part of your address is shown." %}</p>
   <form method="post" class="card" novalidate>
     {% csrf_token %}
     {% include "components/form_errors.html" with form=form only %}
@@ -25,7 +24,7 @@
   {% endif %}
   <section class="card" aria-labelledby="profile-language">
     <h2 id="profile-language">{% translate "Language" %}</h2>
-    <p class="small">{% if language_name %}{% blocktranslate with language=language_name %}Your pages, reminders and notifications are in {{ language }}.{% endblocktranslate %}{% else %}{% translate "Automatic: the language of your browser, then the default language of the instance." %}{% endif %}</p>
+    <p class="small">{% if language_name %}{% blocktranslate with language=language_name %}Your pages, reminders and notifications are in {{ language }}.{% endblocktranslate %}{% else %}{% translate "Automatic: your browser's language." %}{% endif %}</p>
     {% url 'profile' as here %}
     <a class="button-secondary button-block" href="{% url 'display-preferences' %}?next={{ here|urlencode }}">{% translate "Change the language" %}</a>
   </section>

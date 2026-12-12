@@ -385,6 +385,8 @@ ACCOUNT_USER_DISPLAY = "housecairn.accounts.names.person_name"
 ACCOUNT_FORMS = {
     "login": "housecairn.accounts.forms.LoginForm",
     "change_password": "housecairn.accounts.forms.ChangePasswordForm",
+    "set_password": "housecairn.accounts.forms.SetPasswordForm",
+    "reset_password_from_key": "housecairn.accounts.forms.ResetPasswordKeyForm",
     "reauthenticate": "housecairn.accounts.forms.ReauthenticateForm",
     "signup": "housecairn.accounts.forms.SignupForm",
 }

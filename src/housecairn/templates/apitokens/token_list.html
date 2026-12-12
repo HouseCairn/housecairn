@@ -4,7 +4,7 @@
 {% block content %}
   {% url 'more' as parent %}{% back_link parent %}
   <h1>{% translate "API tokens" %}</h1>
-  <p class="small">{% translate "A token lets another tool, such as Home Assistant, use HouseCairn for you, in the homes you choose and with the rights you give it. It acts as you: keep it secret, give each tool its own, and revoke one you no longer use. A token cannot create or revoke tokens." %}</p>
+  <p class="small">{% translate "Lets a tool like Home Assistant act for you. Keep it secret." %}</p>
   {% if has_homes %}
     <a class="button button-block" href="{% url_with_next 'api-tokens:new' %}">{% translate "Create a token" %}</a>
   {% else %}
@@ -42,7 +42,7 @@
     <p class="empty">{% translate "No API token yet." %}</p>
   {% endif %}
   <h2 id="connected-apps">{% translate "Connected apps" %}</h2>
-  <p class="small">{% translate "Each phone you connected with the HouseCairn mobile app, with the homes it sees and changes as you can. Revoke a phone you lost or no longer use." %}</p>
+  <p class="small">{% translate "Revoke a phone you no longer use." %}</p>
   {% if connection_rows %}
     <table class="table-stack">
       <caption class="visually-hidden">{% translate "Your connected apps" %}</caption>

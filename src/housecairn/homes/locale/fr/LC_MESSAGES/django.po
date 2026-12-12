@@ -654,9 +654,9 @@ msgid "Delete this home"
 msgstr "Supprimer ce logement"
 
 #, python-format
-msgid "%(home)s and everything in it will be deleted for its %(counter)s member. This cannot be undone."
+msgid "%(home)s and everything in it will be deleted for its only member. This cannot be undone."
 msgid_plural "%(home)s and everything in it will be deleted for its %(counter)s members. This cannot be undone."
-msgstr[0] "%(home)s et tout son contenu seront supprimés pour son %(counter)s membre. C'est irréversible."
+msgstr[0] "%(home)s et tout son contenu seront supprimés pour son seul membre. C'est irréversible."
 msgstr[1] "%(home)s et tout son contenu seront supprimés pour ses %(counter)s membres. C'est irréversible."
 
 msgid "Export the home first if you want to keep its data."
@@ -838,7 +838,7 @@ msgid "Sign-in"
 msgstr "Connexion"
 
 msgid "Members must sign in through this provider. Set it while signed in through it."
-msgstr "Les membres doivent se connecter par ce fournisseur. Réglez-le en étant connecté par lui."
+msgstr "Les membres doivent se connecter par ce fournisseur. Réglez-le en étant connecté avec ce fournisseur."
 
 msgid "Second factor"
 msgstr "Second facteur"

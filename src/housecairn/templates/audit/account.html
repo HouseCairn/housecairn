@@ -4,7 +4,7 @@
 {% block content %}
   {% url 'more-security' as parent %}{% translate "Security and sign-in" as label %}{% back_link parent label %}
   <h1>{% translate "Account activity" %}</h1>
-  <p class="small">{% translate "Sign-ins to your account, refused sign-ins, and changes to its password, second factor and passkeys, with their date. Only you see it. It holds no password, code or address, and is deleted with your account." %}</p>
+  <p class="small">{% translate "Sign-ins and security changes. Only you see this." %}</p>
   {% if page %}
     <ul class="card-list">
       {% for entry in page %}

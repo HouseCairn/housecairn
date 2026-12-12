@@ -135,8 +135,14 @@ msgstr "Ignorée"
 msgid "Calendar feeds"
 msgstr "Flux de calendrier"
 
-msgid "A feed lets a calendar application (Google Calendar, Apple Calendar, Thunderbird, Home Assistant) show your tasks. Its address is a secret: anyone who has it sees the tasks of the feed, so share it with nobody. It shows titles, home, room, date and status, never notes, costs or files."
-msgstr "Un flux permet à une application de calendrier (Google Agenda, Calendrier d'Apple, Thunderbird, Home Assistant) d'afficher vos tâches. Son adresse est secrète : quiconque la possède voit les tâches du flux, ne la partagez donc avec personne. Il montre les titres, le logement, la pièce, la date et le statut, jamais les notes, les coûts ni les fichiers."
+msgid "Show your tasks in a calendar app. Keep the address secret: anyone with it sees the tasks."
+msgstr "Affichez vos tâches dans une application de calendrier. Gardez l'adresse secrète : quiconque l'a voit les tâches."
+
+msgid "What a feed shows"
+msgstr "Ce que montre un flux"
+
+msgid "Titles, home, room, date and status; never notes, costs or files."
+msgstr "Titres, logement, pièce, date et statut ; jamais notes, coûts ni fichiers."
 
 msgid "Your new feed address"
 msgstr "L'adresse de votre nouveau flux"

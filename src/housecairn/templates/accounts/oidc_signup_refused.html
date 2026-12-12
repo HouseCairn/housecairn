@@ -9,7 +9,7 @@
     {% translate "Sign-in refused" %}
   {% endelement %}
   {% element p %}
-    {% translate "No account on this instance matches this identity, and new accounts cannot be created through single sign-on. Ask the administrator of this instance for access." %}
+    {% translate "No account matches this identity, and single sign-on cannot create one. Ask the administrator for access." %}
   {% endelement %}
   {% url "account_login" as login_url %}
   {% element p %}

@@ -8,7 +8,7 @@
 {% block content %}
   {% url 'more-security' as parent %}{% translate "Security and sign-in" as label %}{% back_link parent label %}
   <h1>{% translate "Sessions" %}</h1>
-  <p class="small">{% translate "The browsers where you are signed in. End a session you do not know, or one on a device you no longer use. The phones of the mobile app are under Connected apps." %}</p>
+  <p class="small">{% translate "End a session you don't recognise. Phones are under Connected apps." %}</p>
   {% if shared %}
     <p class="small">{% translate "This is a demonstration account: only your own session is shown." %}</p>
   {% endif %}
