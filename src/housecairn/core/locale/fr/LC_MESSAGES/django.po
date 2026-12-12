@@ -130,7 +130,7 @@ msgid "Security and sign-in"
 msgstr "Sécurité et connexion"
 
 msgid "Password, passkeys, account"
-msgstr "Mot de passe, clés, compte"
+msgstr "Connexion, clés d'accès, compte"
 
 msgctxt "group of More"
 msgid "Home"
