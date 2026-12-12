@@ -131,6 +131,9 @@ msgstr "Hémisphère nord"
 msgid "Change"
 msgstr "Modifier"
 
+msgid "(opens in a new tab)"
+msgstr "(s'ouvre dans un nouvel onglet)"
+
 msgid "Quantity"
 msgstr "Quantité"
 

@@ -33,8 +33,8 @@ msgstr "En-tête de jeton invalide."
 msgid "Mobile app"
 msgstr "Application mobile"
 
-msgid "People may connect the HouseCairn mobile app to their account, each phone with the homes they choose, and revoke it from their access page. Off: no phone can connect or sync; the connected phones stay listed and work again when it is turned back on."
-msgstr "Chacun peut connecter l'application mobile HouseCairn à son compte, chaque téléphone avec les logements qu'il choisit, et la révoquer depuis sa page d'accès. Désactivé : aucun téléphone ne peut se connecter ni se synchroniser ; les téléphones connectés restent dans la liste et fonctionnent de nouveau quand le réglage est réactivé."
+msgid "People may connect the HouseCairn mobile app. Off: no phone connects or syncs; connected phones resume when turned back on."
+msgstr "Chacun peut connecter l'application mobile HouseCairn. Désactivé : aucun téléphone ne se connecte ni ne se synchronise ; les téléphones connectés reprennent à la réactivation."
 
 msgid "Choose at least one home."
 msgstr "Choisissez au moins un logement."
@@ -187,8 +187,8 @@ msgstr "Ces logements exigent des fournisseurs de connexion différents : créez
 msgid "Plain HTTP is accepted only from the local network. Use HTTPS."
 msgstr "Le HTTP non chiffré n'est accepté que depuis le réseau local. Utilisez HTTPS."
 
-msgid "Plain HTTP is accepted only on the IP address of the server on the local network, not on a name. Use HTTPS, or the server's local IP address."
-msgstr "Le HTTP non chiffré n'est accepté que sur l'adresse IP du serveur sur le réseau local, pas sur un nom. Utilisez HTTPS, ou l'adresse IP locale du serveur."
+msgid "Plain HTTP works only with the server's local IP address, not a name. Use HTTPS or that address."
+msgstr "Le HTTP non chiffré ne marche qu'avec l'adresse IP locale du serveur, pas un nom. Utilisez HTTPS ou cette adresse."
 
 msgid "Plain HTTP is accepted only on a local address. Use HTTPS."
 msgstr "Le HTTP non chiffré n'est accepté que sur une adresse locale. Utilisez HTTPS."
@@ -297,8 +297,8 @@ msgstr "Ce logement exige un fournisseur de connexion que cette instance ne prop
 msgid "Create the token"
 msgstr "Créer le jeton"
 
-msgid "A token lets another tool, such as Home Assistant, use HouseCairn for you, in the homes you choose and with the rights you give it. It acts as you: keep it secret, give each tool its own, and revoke one you no longer use. A token cannot create or revoke tokens."
-msgstr "Un jeton permet à un autre outil, comme Home Assistant, d'utiliser HouseCairn pour vous, dans les logements que vous choisissez et avec les droits que vous lui donnez. Il agit en votre nom : gardez-le secret, donnez-en un à chaque outil et révoquez celui que vous n'utilisez plus. Un jeton ne peut ni créer ni révoquer de jetons."
+msgid "Lets a tool like Home Assistant act for you. Keep it secret."
+msgstr "Permet à un outil comme Home Assistant d'agir pour vous. Gardez-le secret."
 
 msgid "Create a token"
 msgstr "Créer un jeton"
@@ -337,8 +337,8 @@ msgstr "Aucun jeton d'API pour le moment."
 msgid "Connected apps"
 msgstr "Applications connectées"
 
-msgid "Each phone you connected with the HouseCairn mobile app, with the homes it sees and changes as you can. Revoke a phone you lost or no longer use."
-msgstr "Chaque téléphone que vous avez connecté avec l'application mobile HouseCairn, avec les logements qu'il voit et modifie comme vous le pouvez. Révoquez un téléphone perdu ou que vous n'utilisez plus."
+msgid "Revoke a phone you no longer use."
+msgstr "Révoquez un téléphone que vous n'utilisez plus."
 
 msgid "Your connected apps"
 msgstr "Vos applications connectées"

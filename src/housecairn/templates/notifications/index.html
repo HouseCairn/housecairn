@@ -9,7 +9,7 @@
     <p class="card">{% translate "Notifications are turned off on this instance: its administrator can turn them on." %}</p>
   {% endif %}
   <h2>{% translate "Channels" %}</h2>
-  <p class="small">{% translate "Where your reminders go. Only you see your channels; their addresses are never shown again." %}</p>
+  <p class="small">{% translate "Where your reminders go." %}</p>
   {% if channels %}
     <div class="list">
       {% for channel in channels %}
@@ -34,7 +34,7 @@
       <button type="submit" class="button-block">{% translate "Add the channel" %}</button>
     </form>
     <h3>{% translate "Services" %}</h3>
-    <p class="small">{% translate "The address starts with the scheme of its service. Here is an example for each service, where its messages go, and a link to its page in the Apprise documentation, which lists its options." %}</p>
+    <p class="small">{% translate "An example address for each service, with a link to its options." %}</p>
     {% for family, label, services in families %}
       <details class="card">
         <summary>{{ label }} ({{ services|length }})</summary>
@@ -48,7 +48,7 @@
   {% endif %}
   {% if enabled and push_enabled %}
     <h2>{% translate "On this device" %}</h2>
-    <p class="small">{% translate "Notifications on your phone or computer, through the push service of the browser: Google for Chrome and Edge, Mozilla for Firefox, Apple for Safari. On an iPhone, install the application first (Share, Add to Home Screen)." %}</p>
+    <p class="small">{% translate "Reminders on this device, through your browser's push service." %}</p>
     {% if devices %}
       <div class="list">
         {% for device in devices %}
@@ -67,7 +67,7 @@
         <label for="webpush-name">{% translate "Name of this device" %}</label>
         <input type="text" id="webpush-name" name="name" maxlength="60" required placeholder="{% translate "My phone" %}">
       </p>
-      <p class="small" data-webpush-blocked hidden>{% translate "Notifications are blocked for this site in this browser, so it cannot receive reminders. To turn them back on, allow notifications for this site in the browser settings (the icon next to the address, or the site settings), then reload this page." %}</p>
+      <p class="small" data-webpush-blocked hidden>{% translate "Notifications are blocked for this site. Allow them in the browser's site settings, then reload this page." %}</p>
       <p class="small" data-webpush-unsupported hidden>{% translate "This browser cannot receive notifications. On an iPhone or an iPad, install the application first, then open it from the home screen." %}</p>
       <p class="small" data-webpush-denied hidden>{% translate "Notifications are blocked for this site in the browser: allow them in its settings, then try again." %}</p>
       <p class="small" data-webpush-failed hidden>{% translate "This device could not be added. Try again later." %}</p>

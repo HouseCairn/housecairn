@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "First account" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Create the administrator" %}</h1>
-  <p class="lead">{% translate "This instance has no administrator yet. Enter the code HouseCairn wrote in its log when it started, then create the account that will run the instance." %}</p>
+  <p class="lead">{% translate "Enter the setup code from the server log, then create the admin account." %}</p>
   <form method="post" action="{% url 'setup' %}">
     {% csrf_token %}
     {% include "components/form_errors.html" with form=form only %}

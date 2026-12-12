@@ -50,8 +50,8 @@ def refusal(request: HttpRequest) -> str | None:
     host = _host_address(request)
     if host is None:
         return _(
-            "Plain HTTP is accepted only on the IP address of the server on the local "
-            "network, not on a name. Use HTTPS, or the server's local IP address."
+            "Plain HTTP works only with the server's local IP address, not a name. "
+            "Use HTTPS or that address."
         )
     if is_public(host):
         return _("Plain HTTP is accepted only on a local address. Use HTTPS.")

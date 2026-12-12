@@ -31,7 +31,10 @@ class TestTasks:
     ) -> None:
         html = get(signed_in, form, home_id=alice_home.id)
         edit = reverse("homes:edit", kwargs={"home_id": alice_home.id})
-        assert f'Northern hemisphere · <a href="{edit}">Change</a>' in html
+        assert (
+            f'Northern hemisphere · <a href="{edit}" target="_blank" rel="noopener">Change'
+            '<span class="sr-only"> (opens in a new tab)</span></a>' in html
+        )
         assert "The season follows the hemisphere" not in html
 
     def test_the_things_added_in_place_say_where_they_go(
@@ -100,7 +103,7 @@ class TestHomes:
         assert "will be hidden from Today and send no reminders." in archive
         assert "calendar feeds" not in archive
         delete = get(signed_in, "homes:delete", home_id=alice_home.id)
-        assert "and everything in it will be deleted for its 1 member." in delete
+        assert "and everything in it will be deleted for its only member." in delete
         assert "This cannot be undone." in delete
 
     def test_the_household_folds_what_counts_as_a_second_factor(

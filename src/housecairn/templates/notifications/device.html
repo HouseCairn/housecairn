@@ -4,7 +4,7 @@
 {% block content %}
   {% url 'notifications:index' as parent %}{% translate "Notifications" as label %}{% back_link parent label %}
   <h1>{{ device.name }}</h1>
-  <p class="small">{% blocktranslate with service=device.service %}Notifications reach this device through the push service of {{ service }}. They are encrypted for the device: {{ service }} sees when one is sent and its size, not what it says.{% endblocktranslate %}</p>
+  <p class="small">{% blocktranslate with service=device.service %}Sent through the push service of {{ service }}. It sees when one is sent and its size, not what it says.{% endblocktranslate %}</p>
   <form method="post" class="card" novalidate>
     {% csrf_token %}
     {% include "components/form_errors.html" with form=form only %}

@@ -64,20 +64,20 @@ msgstr "Fréquence à laquelle la tâche de fond cherche les rappels à envoyer,
 msgid "Channels on the local network"
 msgstr "Canaux sur le réseau local"
 
-msgid "Channels may send to private network addresses (a home or office network, or a name that resolves to one), for a ntfy or a Gotify next to the instance. Any person with an account can then make the server call such an address. Loopback, link-local and cloud metadata addresses stay refused."
-msgstr "Les canaux peuvent envoyer à des adresses de réseau privé (un réseau domestique ou de bureau, ou un nom qui y mène), pour un ntfy ou un Gotify voisin de l'instance. Toute personne qui a un compte peut alors faire appeler une telle adresse par le serveur. Les adresses de bouclage, de lien local et de métadonnées des fournisseurs de cloud restent refusées."
+msgid "For a nearby ntfy or Gotify. Any account can then make the server call private addresses; loopback and cloud metadata stay refused."
+msgstr "Pour un ntfy ou un Gotify voisin. Tout compte peut alors faire appeler une adresse privée par le serveur ; bouclage et métadonnées cloud restent refusés."
 
 msgid "Notifications on the device"
 msgstr "Notifications sur l'appareil"
 
-msgid "People may receive their notifications on a phone or a computer, through the push service of their browser: Google for Chrome, Edge and most others, Mozilla for Firefox, Apple for Safari. The message is encrypted for the device; the push service sees when it is sent, its size and the device."
-msgstr "Chacun peut recevoir ses notifications sur un téléphone ou un ordinateur, par le service push de son navigateur : Google pour Chrome, Edge et la plupart des autres, Mozilla pour Firefox, Apple pour Safari. Le message est chiffré pour l'appareil ; le service push voit quand il part, sa taille et l'appareil."
+msgid "Notifications on people's devices, through the browser's push service (Google, Mozilla or Apple), which sees when one is sent, not its content."
+msgstr "Notifications sur les appareils de chacun, par le service push du navigateur (Google, Mozilla ou Apple), qui voit quand l'une part, pas son contenu."
 
 msgid "Discreet notifications on the device"
 msgstr "Notifications discrètes sur l'appareil"
 
-msgid "A notification on the device says only that a task is due or a problem was reported, with a link: no title of a task, no name of a home, on a locked screen either."
-msgstr "Une notification sur l'appareil dit seulement qu'une tâche est à faire ou qu'un problème a été signalé, avec un lien : ni titre de tâche, ni nom de logement, écran verrouillé compris."
+msgid "Says only that a task is due or a problem was reported: no task title or home name, even on a locked screen."
+msgstr "Indique seulement qu'une tâche est à faire ou qu'un problème a été signalé : ni titre de tâche ni nom de logement, même écran verrouillé."
 
 msgid "This device receives your notifications."
 msgstr "Cet appareil reçoit vos notifications."
@@ -133,6 +133,12 @@ msgstr "Par exemple ntfys://ntfy.sh/mon-sujet ou tgram://123456789:jeton-du-bot/
 
 msgid "Enabled"
 msgstr "Activé"
+
+msgid "Sent from this time."
+msgstr "Envoyés à partir de cette heure."
+
+msgid "One message a day."
+msgstr "Un seul message par jour."
 
 msgid "Test never sent"
 msgstr "Test jamais envoyé"
@@ -250,8 +256,8 @@ msgstr "Les options qui ajoutent des en-têtes ou des champs à la requête (+no
 msgid "The instance does not send to this address."
 msgstr "L'instance n'envoie pas à cette adresse."
 
-msgid "This address is on a private network, which this instance does not send to. An administrator of the instance can allow it: Settings, Notifications, Channels on the local network."
-msgstr "Cette adresse est sur un réseau privé, auquel cette instance n'envoie pas. Un administrateur de l'instance peut l'autoriser : Réglages, Notifications, Canaux sur le réseau local."
+msgid "This address is on a private network. An administrator can allow it in Settings, Notifications."
+msgstr "Cette adresse est sur un réseau privé. Un administrateur peut l'autoriser dans Réglages, Notifications."
 
 msgid "The address of a channel cannot change: delete the channel and add another."
 msgstr "L'adresse d'un canal ne peut pas changer : supprimez le canal et ajoutez-en un autre."
@@ -315,8 +321,8 @@ msgstr "Plus tard"
 msgid "Do not ask again"
 msgstr "Ne plus demander"
 
-msgid "On an iPhone or an iPad, install the application first: in Safari, select Share, then Add to Home Screen, and open it from the home screen. The offer comes back there."
-msgstr "Sur un iPhone ou un iPad, installez d'abord l'application : dans Safari, touchez Partager, puis Sur l'écran d'accueil, et ouvrez-la depuis l'écran d'accueil. La proposition reviendra là."
+msgid "On an iPhone or iPad, first add the app to the home screen (Share, Add to Home Screen), then open it from there."
+msgstr "Sur iPhone ou iPad, ajoutez d'abord l'application à l'écran d'accueil (Partager, Sur l'écran d'accueil), puis ouvrez-la depuis celui-ci."
 
 msgid "This device now receives your reminders."
 msgstr "Cet appareil reçoit maintenant vos rappels."
@@ -350,8 +356,8 @@ msgid "Delete the channel"
 msgstr "Supprimer le canal"
 
 #, python-format
-msgid "Notifications reach this device through the push service of %(service)s. They are encrypted for the device: %(service)s sees when one is sent and its size, not what it says."
-msgstr "Les notifications arrivent sur cet appareil par le service push de %(service)s. Elles sont chiffrées pour l'appareil : %(service)s voit quand l'une part et sa taille, pas ce qu'elle dit."
+msgid "Sent through the push service of %(service)s. It sees when one is sent and its size, not what it says."
+msgstr "Envoyées par le service push de %(service)s. Il voit quand l'une part et sa taille, pas ce qu'elle dit."
 
 msgid "Send a test notification"
 msgstr "Envoyer une notification de test"
@@ -365,8 +371,8 @@ msgstr "Les notifications sont désactivées sur cette instance : son administra
 msgid "Channels"
 msgstr "Canaux"
 
-msgid "Where your reminders go. Only you see your channels; their addresses are never shown again."
-msgstr "Là où partent vos rappels. Vous seul voyez vos canaux ; leurs adresses ne sont plus jamais affichées."
+msgid "Where your reminders go."
+msgstr "Où partent vos rappels."
 
 msgctxt "channel"
 msgid "off"
@@ -384,14 +390,14 @@ msgstr "Ajouter le canal"
 msgid "Services"
 msgstr "Services"
 
-msgid "The address starts with the scheme of its service. Here is an example for each service, where its messages go, and a link to its page in the Apprise documentation, which lists its options."
-msgstr "L'adresse commence par le schéma de son service. Voici un exemple pour chaque service, où vont ses messages, et un lien vers sa page dans la documentation d'Apprise, qui en liste les options."
+msgid "An example address for each service, with a link to its options."
+msgstr "Un exemple d'adresse pour chaque service, avec un lien vers ses options."
 
 msgid "On this device"
 msgstr "Sur cet appareil"
 
-msgid "Notifications on your phone or computer, through the push service of the browser: Google for Chrome and Edge, Mozilla for Firefox, Apple for Safari. On an iPhone, install the application first (Share, Add to Home Screen)."
-msgstr "Des notifications sur votre téléphone ou votre ordinateur, par le service push du navigateur : Google pour Chrome et Edge, Mozilla pour Firefox, Apple pour Safari. Sur un iPhone, installez d'abord l'application (Partager, Sur l'écran d'accueil)."
+msgid "Reminders on this device, through your browser's push service."
+msgstr "Rappels sur cet appareil, par le service push du navigateur."
 
 msgid "Name of this device"
 msgstr "Nom de cet appareil"
@@ -399,8 +405,8 @@ msgstr "Nom de cet appareil"
 msgid "My phone"
 msgstr "Mon téléphone"
 
-msgid "Notifications are blocked for this site in this browser, so it cannot receive reminders. To turn them back on, allow notifications for this site in the browser settings (the icon next to the address, or the site settings), then reload this page."
-msgstr "Les notifications sont bloquées pour ce site dans ce navigateur : il ne peut donc pas recevoir de rappels. Pour les rétablir, autorisez les notifications de ce site dans les réglages du navigateur (l'icône à côté de l'adresse, ou les réglages du site), puis rechargez cette page."
+msgid "Notifications are blocked for this site. Allow them in the browser's site settings, then reload this page."
+msgstr "Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du site du navigateur, puis rechargez cette page."
 
 msgid "This browser cannot receive notifications. On an iPhone or an iPad, install the application first, then open it from the home screen."
 msgstr "Ce navigateur ne peut pas recevoir de notifications. Sur un iPhone ou un iPad, installez d'abord l'application, puis ouvrez-la depuis l'écran d'accueil."

@@ -4,7 +4,8 @@
 {% block content %}
   {% url 'more' as parent %}{% back_link parent %}
   <h1>{% translate "Calendar feeds" %}</h1>
-  <p class="small">{% translate "A feed lets a calendar application (Google Calendar, Apple Calendar, Thunderbird, Home Assistant) show your tasks. Its address is a secret: anyone who has it sees the tasks of the feed, so share it with nobody. It shows titles, home, room, date and status, never notes, costs or files." %}</p>
+  <p class="small">{% translate "Show your tasks in a calendar app. Keep the address secret: anyone with it sees the tasks." %}</p>
+  {% translate "What a feed shows" as summary %}{% translate "Titles, home, room, date and status; never notes, costs or files." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
   {% if new_url %}
     <section class="card" role="status" aria-labelledby="new-feed">
       <h2 id="new-feed">{% translate "Your new feed address" %}</h2>

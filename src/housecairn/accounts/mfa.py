@@ -28,8 +28,7 @@ from housecairn.accounts import second_factor
 from housecairn.instance.crypto import AUTHENTICATORS, SecretUnreadableError
 
 LAST_FACTOR_KEPT = _(
-    "A home you belong to requires a second factor. Add another one, an authenticator app "
-    "or a passkey, before you remove this one; or ask an owner of the home to lift the rule."
+    "A home you belong to requires a second factor. Add another one before removing this one."
 )
 
 

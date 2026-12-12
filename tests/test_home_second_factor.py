@@ -381,7 +381,7 @@ class TestKeepingTheLastFactor:
         assert refused.status_code == 302
         assert Authenticator.objects.filter(pk=passkey.pk).exists()
         # The reason is shown on the next page (the list of keys needs a real key to draw).
-        assert "before you remove this one" in client.get(reverse("profile")).text
+        assert "before removing this one" in client.get(reverse("profile")).text
 
     def test_without_a_home_that_requires_one_the_factor_goes(
         self, bob: User, bob_home: Home

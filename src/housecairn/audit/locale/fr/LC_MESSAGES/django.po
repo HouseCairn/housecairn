@@ -490,5 +490,5 @@ msgstr "Activité du compte"
 msgid "Security and sign-in"
 msgstr "Sécurité et connexion"
 
-msgid "Sign-ins to your account, refused sign-ins, and changes to its password, second factor and passkeys, with their date. Only you see it. It holds no password, code or address, and is deleted with your account."
-msgstr "Les connexions à votre compte, les connexions refusées et les changements de son mot de passe, de son second facteur et de ses clés d'accès, avec leur date. Vous seul le voyez. Il ne contient ni mot de passe, ni code, ni adresse, et il est supprimé avec votre compte."
+msgid "Sign-ins and security changes. Only you see this."
+msgstr "Connexions et changements de sécurité. Vous seul les voyez."

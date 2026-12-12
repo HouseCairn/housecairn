@@ -187,7 +187,9 @@ class TestMatching:
         assert CODE in [e.code for e in caught.value.error_list]
 
     def test_the_help_text_is_listed(self) -> None:
-        assert any("name of the application" in t for t in password_validators_help_texts())
+        assert any(
+            "name of a home or of the instance" in t for t in password_validators_help_texts()
+        )
 
 
 class TestNoLeak:

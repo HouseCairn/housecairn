@@ -192,4 +192,4 @@ class TestWhatThePageSays:
         client.force_login(alice)
         page = client.get(reverse("notifications:index")).content.decode()
         assert "data-webpush-blocked" in page
-        assert "allow notifications for this site in the browser settings" in page
+        assert "site settings, then reload this page" in page

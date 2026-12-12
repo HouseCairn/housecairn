@@ -54,9 +54,8 @@ REFUSALS = {
     ),
     "address": gettext_lazy("The instance does not send to this address."),
     "private": gettext_lazy(
-        "This address is on a private network, which this instance does not send to. An "
-        "administrator of the instance can allow it: Settings, Notifications, Channels on "
-        "the local network."
+        "This address is on a private network. An administrator can allow it in Settings, "
+        "Notifications."
     ),
 }
 ADDRESS_FIXED = gettext_lazy(

@@ -5,7 +5,7 @@
   {% url 'more-security' as parent %}{% translate "Security and sign-in" as label %}{% back_link parent label %}
   <h1>{% translate "Delete my account" %}</h1>
   <section class="card">
-    <p>{% translate "This erases your account, your sign-in methods, your API tokens and the homes where you are the only member. It cannot be undone. Homes shared with others stay with them." %}</p>
+    <p>{% translate "This erases your account, its API tokens and the homes only you belong to. Shared homes stay with their members. This cannot be undone." %}</p>
     {% if last_admin %}
       <div class="alert alert-warning" role="status">{% translate "You are the only administrator of this instance. Make someone else an administrator first." %}</div>
     {% endif %}

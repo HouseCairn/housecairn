@@ -203,7 +203,7 @@ class TestTheScreen:
         used = submit(client, fresh).content.decode()
 
         def error(page: str) -> str:
-            start = page.index("This code is not valid")
+            start = page.index("This code is wrong")
             return page[start : page.index("</", start)]
 
         assert error(wrong) == error(expired) == error(used)

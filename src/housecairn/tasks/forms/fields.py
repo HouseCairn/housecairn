@@ -28,11 +28,14 @@ def season_help(home: Any) -> SafeString:
         if home.hemisphere == Hemisphere.SOUTH
         else gettext("Northern hemisphere")
     )
+    # A new tab: following the link from Add a task or Add a project must not lose what
+    # was typed in the form.
     return format_html(
-        '{} · <a href="{}">{}</a>',
+        '{} · <a href="{}" target="_blank" rel="noopener">{}<span class="sr-only"> {}</span></a>',
         hemisphere,
         reverse("homes:edit", args=[home.id]),
         gettext("Change"),
+        gettext("(opens in a new tab)"),
     )
 
 

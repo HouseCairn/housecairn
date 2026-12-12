@@ -42,10 +42,8 @@ SETTINGS: tuple[Setting, ...] = (
         Section.NOTIFICATIONS,
         _("Channels on the local network"),
         _(
-            "Channels may send to private network addresses (a home or office network, or "
-            "a name that resolves to one), for a ntfy or a Gotify next to the instance. Any "
-            "person with an account can then make the server call such an address. "
-            "Loopback, link-local and cloud metadata addresses stay refused."
+            "For a nearby ntfy or Gotify. Any account can then make the server call private "
+            "addresses; loopback and cloud metadata stay refused."
         ),
         False,
     ),
@@ -57,10 +55,8 @@ SETTINGS: tuple[Setting, ...] = (
         Section.NOTIFICATIONS,
         _("Notifications on the device"),
         _(
-            "People may receive their notifications on a phone or a computer, through the "
-            "push service of their browser: Google for Chrome, Edge and most others, "
-            "Mozilla for Firefox, Apple for Safari. The message is encrypted for the "
-            "device; the push service sees when it is sent, its size and the device."
+            "Notifications on people's devices, through the browser's push service (Google, "
+            "Mozilla or Apple), which sees when one is sent, not its content."
         ),
         False,
     ),
@@ -72,9 +68,8 @@ SETTINGS: tuple[Setting, ...] = (
         Section.NOTIFICATIONS,
         _("Discreet notifications on the device"),
         _(
-            "A notification on the device says only that a task is due or a problem was "
-            "reported, with a link: no title of a task, no name of a home, on a locked "
-            "screen either."
+            "Says only that a task is due or a problem was reported: no task title or home "
+            "name, even on a locked screen."
         ),
         True,
     ),
