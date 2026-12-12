@@ -454,8 +454,10 @@ request (#233, #234). Grype matched, with a fix available:
 - `libc6` and `libc-bin` `2.41-12+deb13u5`: CVE-2026-84243 and CVE-2026-136270
   (high) and six medium and low ones, fixed in `2.41-12+deb13u6` (DSA-6693-1,
   2026-12-08, `trixie-security`);
-- the Python 3.13.18 interpreter: the same medium and lower CVEs as in the
-  amendment of 2026-11-28, still without a 3.13 fix.
+- the Python 3.13.18 interpreter: the eight CVEs of the amendment of
+  2026-11-28 and CVE-2026-107784 (medium), whose CNA range ends at 3.16.0. No
+  release newer than 3.13.18 exists in the 3.13 line; as for the other eight,
+  it is reported, does not fail the check, and nothing ignores it.
 
 **Base image.** The pinned `python:3.13.18-slim-trixie` index
 (`sha256:168d3a5d...`, rebuilt on 2026-11-24) is still the latest one of the
