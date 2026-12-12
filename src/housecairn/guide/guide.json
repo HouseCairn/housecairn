@@ -265,10 +265,7 @@
     {
       "id": "recurring-task",
       "title": { "en": "Plan a recurring task", "fr": "Planifier une tâche récurrente" },
-      "summary": {
-        "en": "A task that comes back by itself, so that you do not have to remember it.",
-        "fr": "Une tâche qui revient toute seule, pour ne pas avoir à y penser."
-      },
+      "summary": { "en": "Never forget a recurring task.", "fr": "N'oubliez plus une tâche récurrente." },
       "steps": [
         {
           "id": "recurring-task.1",

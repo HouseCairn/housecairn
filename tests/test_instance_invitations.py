@@ -220,7 +220,7 @@ class TestScreens:
         client.force_login(admin_user)
         page = client.get(reverse("instance:overview"))
         assert reverse("instance:invite") not in page.text
-        assert "cannot send email" in page.text
+        assert "Outgoing email is not set up. Set it up to invite people." in page.text
         response = client.post(reverse("instance:invite"), {"email": "x@example.com"}, follow=True)
         assert "cannot send email" in response.text
         assert not InstanceInvitation.objects.exists()

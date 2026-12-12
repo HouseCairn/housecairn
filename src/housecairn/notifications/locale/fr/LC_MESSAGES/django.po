@@ -52,32 +52,38 @@ msgstr "Le fournisseur, dans l'UE"
 msgid "The provider, outside the EU or not said"
 msgstr "Le fournisseur, hors de l'UE ou sans le dire"
 
-msgid "People may add channels (ntfy, Telegram, email...) and receive reminders. Off: nothing is sent and no channel can be added or tested."
-msgstr "Chacun peut ajouter des canaux (ntfy, Telegram, e-mail…) et recevoir des rappels. Désactivé : rien n'est envoyé et aucun canal ne peut être ajouté ni testé."
+msgid "Reminders by ntfy, Telegram, email and more. Off: nothing is sent."
+msgstr "Rappels par ntfy, Telegram, e-mail et autres. Désactivé : rien n'est envoyé."
 
 msgid "Check for reminders every (minutes)"
 msgstr "Chercher les rappels toutes les (minutes)"
 
-msgid "How often the background worker looks for reminders to send, from 1 to 60."
-msgstr "Fréquence à laquelle la tâche de fond cherche les rappels à envoyer, de 1 à 60."
+msgid "From 1 to 60."
+msgstr "De 1 à 60."
 
 msgid "Channels on the local network"
 msgstr "Canaux sur le réseau local"
 
-msgid "For a nearby ntfy or Gotify. Any account can then make the server call private addresses; loopback and cloud metadata stay refused."
-msgstr "Pour un ntfy ou un Gotify voisin. Tout compte peut alors faire appeler une adresse privée par le serveur ; bouclage et métadonnées cloud restent refusés."
+msgid "Any account can then make the server call your local network."
+msgstr "Tout compte peut alors faire appeler votre réseau local par le serveur."
+
+msgid "For a nearby ntfy or Gotify. Loopback and cloud metadata addresses stay refused."
+msgstr "Pour un ntfy ou un Gotify voisin. Bouclage et métadonnées cloud restent refusés."
 
 msgid "Notifications on the device"
 msgstr "Notifications sur l'appareil"
 
-msgid "Notifications on people's devices, through the browser's push service (Google, Mozilla or Apple), which sees when one is sent, not its content."
-msgstr "Notifications sur les appareils de chacun, par le service push du navigateur (Google, Mozilla ou Apple), qui voit quand l'une part, pas son contenu."
+msgid "The browser's push service sees when one is sent, not its content."
+msgstr "Le service push du navigateur voit quand l'une part, pas son contenu."
+
+msgid "Google, Mozilla or Apple, depending on each person's browser."
+msgstr "Google, Mozilla ou Apple, selon le navigateur de chacun."
 
 msgid "Discreet notifications on the device"
 msgstr "Notifications discrètes sur l'appareil"
 
-msgid "Says only that a task is due or a problem was reported: no task title or home name, even on a locked screen."
-msgstr "Indique seulement qu'une tâche est à faire ou qu'un problème a été signalé : ni titre de tâche ni nom de logement, même écran verrouillé."
+msgid "No task title or home name, even on a locked screen."
+msgstr "Ni titre de tâche ni nom de logement, même écran verrouillé."
 
 msgid "This device receives your notifications."
 msgstr "Cet appareil reçoit vos notifications."

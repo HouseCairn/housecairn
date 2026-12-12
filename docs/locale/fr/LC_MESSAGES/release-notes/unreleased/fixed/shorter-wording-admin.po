@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**Shorter texts for the administration of the instance and the guide.** Each page of the administration opens on one short line; a setting keeps a short help, its range, its default and what it means for security, and folds the rest under **Details**. The guide opens on one line, and the banner of the example home says only that its data is fictional."
+msgstr "**Des textes plus courts pour l'administration de l'instance et le guide.** Chaque page de l'administration s'ouvre sur une courte ligne ; un réglage garde une courte aide, sa plage, son défaut et ce qu'il implique pour la sécurité, et replie le reste sous **Détails**. Le guide s'ouvre sur une ligne, et le bandeau du logement d'exemple dit seulement que ses données sont fictives."
+

@@ -13,13 +13,13 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "This is a demonstration instance: the administration site can be read, not changed."
-msgstr "Ceci est une instance de démonstration : le site d'administration se lit, il ne se modifie pas."
+msgstr "Instance de démonstration : le site d'administration se lit mais ne se modifie pas."
 
 msgid "Demonstration"
 msgstr "Démonstration"
 
 msgid "This is a demonstration account: its password, address and access stay as they are."
-msgstr "Ceci est un compte de démonstration : son mot de passe, son adresse et ses accès restent tels quels."
+msgstr "Compte de démonstration : son mot de passe, son adresse et ses accès ne changent pas."
 
 msgid "This is a demonstration instance: no account can be created on it."
 msgstr "Ceci est une instance de démonstration : aucun compte ne peut y être créé."
@@ -31,7 +31,7 @@ msgid "Not available on the demonstration instance."
 msgstr "Indisponible sur l'instance de démonstration."
 
 msgid "This is a demonstration instance: its settings can be read, not changed."
-msgstr "Ceci est une instance de démonstration : ses réglages se lisent, ils ne se modifient pas."
+msgstr "Instance de démonstration : ses réglages se lisent mais ne se modifient pas."
 
 msgid "This is a demonstration instance: nothing is sent from it."
 msgstr "Ceci est une instance de démonstration : rien n'en part."
@@ -56,4 +56,4 @@ msgstr "Mot de passe :"
 
 #, python-format
 msgid "Demonstration instance: everything you enter here is public, and the instance is reset every night at %(time)s (%(zone)s)."
-msgstr "Instance de démonstration : tout ce que vous saisissez ici est public, et l'instance est remise à zéro chaque nuit à %(time)s (%(zone)s)."
+msgstr "Instance de démonstration : tout ce que vous saisissez ici est public, et l'instance est réinitialisée chaque nuit à %(time)s (%(zone)s)."

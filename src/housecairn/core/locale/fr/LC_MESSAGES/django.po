@@ -402,8 +402,8 @@ msgstr "Votre compte vient de se connecter depuis un navigateur ou un appareil i
 msgid "New sign-in to your account"
 msgstr "Nouvelle connexion à votre compte"
 
-msgid "A phone was connected to your account with the HouseCairn mobile app. If it was not you, revoke it in Connected apps, on the page of your API tokens, and change your password."
-msgstr "Un téléphone a été connecté à votre compte avec l'application mobile HouseCairn. Si ce n'était pas vous, révoquez-le dans Applications connectées, sur la page de vos jetons d'API, et changez votre mot de passe."
+msgid "A phone was connected to your account. If it wasn't you, revoke it in Connected apps, under API tokens, and change your password."
+msgstr "Un téléphone a été connecté à votre compte. Si ce n'est pas vous, révoquez-le (Jetons d'API, Applications connectées) et changez de mot de passe."
 
 msgid "A phone was connected to your account"
 msgstr "Un téléphone a été connecté à votre compte"

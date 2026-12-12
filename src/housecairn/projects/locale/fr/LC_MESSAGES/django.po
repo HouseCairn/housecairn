@@ -18,8 +18,11 @@ msgstr "Projets"
 msgid "Preview of inspiration links"
 msgstr "Aperçu des liens d'inspiration"
 
-msgid "Read the title and picture of a page when a link is added to a project. The server only calls public addresses."
-msgstr "Lire le titre et l'image d'une page quand un lien est ajouté à un projet. Le serveur n'appelle que des adresses publiques."
+msgid "The server then reads each linked page. Public addresses only."
+msgstr "Le serveur lit alors chaque page liée. Adresses publiques seulement."
+
+msgid "Once, for its title and picture, just after the link is added to a project. Private networks and cloud metadata stay refused."
+msgstr "Une fois, pour son titre et son image, juste après l'ajout du lien à un projet. Réseaux privés et métadonnées cloud restent refusés."
 
 msgid "Rooms concerned"
 msgstr "Pièces concernées"

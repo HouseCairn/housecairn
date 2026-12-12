@@ -6,7 +6,8 @@ the **Me** group of [More](more.md):
 - **Account security**: passkeys, the authenticator app and recovery codes. A code of the
   authenticator app opens one sign-in only: typed again, even within its 30 seconds, it is
   refused. While one of your homes requires a second factor
-  ([Household](household.md#second-factor)), your last app or passkey cannot be removed.
+  ([Household](household.md#second-factor)), your last app or passkey cannot be removed:
+  add another one first, or ask an owner of the home to lift the requirement.
   The secret of the app and the recovery codes are kept encrypted. If the instance lost
   the key they were made with, the page counts no recovery code and offers to generate new
   ones; the page of the codes leads there too, with the reason.

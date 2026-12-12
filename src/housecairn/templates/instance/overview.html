@@ -5,7 +5,7 @@
   {% url 'more' as parent %}{% back_link parent %}
   <h1>{% translate "Instance administration" %}</h1>
   {% tab_bar "instance" %}
-  <p class="small">{% translate "You run this instance: accounts, invitations, sign-in providers. You see no home, no task and no document, and no member of a home you do not belong to." %}</p>
+  <p class="small">{% translate "You can't see the content of homes you don't belong to." %}</p>
   <section class="card">
     <dl class="facts">
       <div><dt>{% translate "Accounts" %}</dt><dd>{{ accounts }}</dd></div>
@@ -23,10 +23,10 @@
       {% include "components/form_errors.html" with form=invite_form only %}
       {{ invite_form.as_p }}
       <button type="submit" class="button-block">{% translate "Invite" %}</button>
-      <p class="small">{% translate "The person receives a link by email, which works once. They create their account and then their own home." %}</p>
+      <p class="small">{% translate "They get a one-time link by email, then create their account." %}</p>
     </form>
   {% else %}
-    <p class="small card">{% translate "This instance cannot send email, so it cannot invite by link. Set up outgoing email to invite people." %}</p>
+    <p class="small card">{% translate "Outgoing email is not set up. Set it up to invite people." %}</p>
   {% endif %}
   {% if invitations %}
     <h2>{% translate "Pending invitations" %}</h2>

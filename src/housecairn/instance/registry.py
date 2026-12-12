@@ -109,6 +109,8 @@ class Setting:
     check: Callable[[Any], None] | None = field(default=None, compare=False)
     # False: the check applies to what is typed in the interface, not to an existing variable.
     strict_env: bool = True
+    # What the help leaves out, folded under it on the screen (design/patterns.md, Words).
+    detail: Promise | None = field(default=None, compare=False)
 
     @property
     def secret(self) -> bool:
@@ -228,10 +230,7 @@ _SETTINGS: tuple[Setting, ...] = (
         Kind.STR,
         Section.ADDRESS,
         _("Public address"),
-        _(
-            "Scheme and host of the instance, such as https://home.example.com, used for links "
-            "in emails. Empty: the address of the request."
-        ),
+        _("For links in emails, such as https://home.example.com. Empty: the request's address."),
         "",
         check=_check_site_url,
     ),
@@ -252,10 +251,7 @@ _SETTINGS: tuple[Setting, ...] = (
         Kind.CHOICE,
         Section.SIGNUP,
         _("Sign-up through single sign-on"),
-        _(
-            "closed: only invited people and the first administrator; "
-            "open: anyone the provider accepts."
-        ),
+        _("open: anyone the provider accepts; closed: invited people only."),
         "closed",
         choices=("closed", "open"),
     ),
@@ -286,10 +282,13 @@ _SETTINGS: tuple[Setting, ...] = (
         Kind.INT,
         Section.SIGNUP,
         _("Anti-robot work"),
-        _("Zero bits the browser must find before signing up, from 8 to 24; 16 takes a second."),
+        _("From 8 to 24; 16 takes the browser about a second."),
         16,
         minimum=8,
         maximum=24,
+        detail=_(
+            "Zero bits the browser must find before signing up; each bit more doubles the work."
+        ),
     ),
     Setting(
         "invitation_lifetime_days",
@@ -298,7 +297,7 @@ _SETTINGS: tuple[Setting, ...] = (
         Kind.INT,
         Section.INVITATIONS,
         _("Invitation lifetime (days)"),
-        _("Days an invitation link stays valid, from 1 to 90. Applies to new links."),
+        _("From 1 to 90. Applies to new links."),
         7,
         minimum=1,
         maximum=90,
@@ -334,7 +333,7 @@ _SETTINGS: tuple[Setting, ...] = (
         Kind.BOOL,
         Section.EMAIL,
         _("STARTTLS"),
-        _("Upgrade the connection with STARTTLS. Ignored when TLS from the first byte is on."),
+        _("Ignored when TLS from the first byte is on."),
         True,
     ),
     Setting(
@@ -374,7 +373,7 @@ _SETTINGS: tuple[Setting, ...] = (
         Kind.INT,
         Section.EMAIL,
         _("SMTP timeout (seconds)"),
-        _("How long to wait for the mail server, from 1 to 120."),
+        _("From 1 to 120."),
         15,
         minimum=1,
         maximum=120,
@@ -386,7 +385,7 @@ _SETTINGS: tuple[Setting, ...] = (
         Kind.STR,
         Section.EMAIL,
         _("Sender address"),
-        _("Address emails come from, such as HouseCairn <noreply@example.com>."),
+        _("Such as HouseCairn <noreply@example.com>."),
         "HouseCairn <noreply@localhost>",
         check=_check_from,
         strict_env=False,
@@ -420,10 +419,7 @@ _SETTINGS += (
         Kind.STR,
         Section.INSTANCE,
         _("Name of the instance"),
-        _(
-            "In the app bar, the title of the pages and the emails, at most 64 characters. "
-            "Empty: HouseCairn."
-        ),
+        _("In the app bar, page titles and emails. At most 64 characters."),
         PRODUCT_NAME,
         check=_check_instance_name,
     ),
@@ -434,10 +430,7 @@ _SETTINGS += (
         Kind.CHOICE,
         Section.INSTANCE,
         _("Default language"),
-        _(
-            "en or fr. For people whose browser asks for no language the instance offers; "
-            "the language a browser asks for always wins."
-        ),
+        _("For browsers that ask for no language the instance offers."),
         "en",
         choices=LANGUAGES,
     ),
@@ -448,10 +441,7 @@ _SETTINGS += (
         Kind.STR,
         Section.INSTANCE,
         _("Time zone"),
-        _(
-            "Of the households, such as Europe/Paris: it decides what today is, and so what "
-            "is late. Times are stored in UTC."
-        ),
+        _("Such as Europe/Paris. Decides what today is, and so what is late."),
         "UTC",
         check=_check_time_zone,
     ),
@@ -491,7 +481,7 @@ _SETTINGS += (
         "ratelimit_password_reset",
         "HOUSECAIRN_RATELIMIT_PASSWORD_RESET",
         _("Password reset requests a minute"),
-        _("Per client address, from 1 to 1000; an address gets at most 5 a minute."),
+        _("Per client address, 1 to 1000; at most 5 per email address."),
         20,
         1000,
     ),
@@ -499,7 +489,7 @@ _SETTINGS += (
         "ratelimit_invitations",
         "HOUSECAIRN_RATELIMIT_INVITATIONS",
         _("Invitations sent a minute"),
-        _("Per person, to a home or to the instance, from 1 to 1000."),
+        _("Per person, to homes or the instance, from 1 to 1000."),
         10,
         1000,
     ),
@@ -531,10 +521,7 @@ _SETTINGS += (
         "ratelimit_link_previews",
         "HOUSECAIRN_RATELIMIT_LINK_PREVIEWS",
         _("Link previews a minute, per person"),
-        _(
-            "Links added while previews are on, from 1 to 1000; each one makes the server "
-            "read a web page."
-        ),
+        _("From 1 to 1000. Each preview reads a web page."),
         10,
         1000,
     ),
@@ -553,10 +540,7 @@ _SETTINGS += (
         Kind.INT,
         Section.FILES,
         _("Largest file (bytes)"),
-        _(
-            "A photo or an attachment, as sent, from 10240 (10 KB) to 104857600 (100 MB); "
-            "10485760 is 10 MB."
-        ),
+        _("A photo or attachment, from 10240 (10 KB) to 104857600 (100 MB)."),
         10 * 1024 * 1024,
         minimum=10 * 1024,
         maximum=100 * 1024 * 1024,
@@ -568,10 +552,7 @@ _SETTINGS += (
         Kind.INT,
         Section.FILES,
         _("Space for the files of a home (MB)"),
-        _(
-            "Photos, attachments and their thumbnails, deleted ones included until they are "
-            "purged; from 1 to 1048576 (1 TB)."
-        ),
+        _("Deleted files count until purged. From 1 to 1048576 (1 TB)."),
         5120,
         minimum=1,
         maximum=1024 * 1024,
@@ -583,7 +564,7 @@ _SETTINGS += (
         Kind.INT,
         Section.FILES,
         _("Number of files of a home"),
-        _("Photos and attachments, deleted ones included until they are purged; 1 to 1000000."),
+        _("Deleted files count until purged. From 1 to 1000000."),
         5000,
         minimum=1,
         maximum=1_000_000,

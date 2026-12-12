@@ -17,10 +17,11 @@ SETTINGS: tuple[Setting, ...] = (
         Kind.BOOL,
         Section.PROJECTS,
         _("Preview of inspiration links"),
-        _(
-            "Read the title and picture of a page when a link is added to a project. The "
-            "server only calls public addresses."
-        ),
+        _("The server then reads each linked page. Public addresses only."),
         False,
+        detail=_(
+            "Once, for its title and picture, just after the link is added to a project. "
+            "Private networks and cloud metadata stay refused."
+        ),
     ),
 )

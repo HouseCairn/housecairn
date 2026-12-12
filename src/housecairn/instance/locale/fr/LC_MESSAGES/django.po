@@ -21,8 +21,8 @@ msgstr "Adresse e-mail"
 msgid "Identifier"
 msgstr "Identifiant"
 
-msgid "In the redirect URI; lowercase letters, digits and hyphens. It never changes and is never given to another provider."
-msgstr "Dans l'URI de redirection ; lettres minuscules, chiffres et tirets. Il ne change jamais et n'est jamais donné à un autre fournisseur."
+msgid "In the redirect URI; lowercase letters, digits and hyphens. Never changes."
+msgstr "Dans l'URI de redirection ; lettres minuscules, chiffres et tirets. Ne change jamais."
 
 msgid "Name"
 msgstr "Nom"
@@ -42,8 +42,8 @@ msgstr "Identifiant client"
 msgid "Client secret"
 msgstr "Secret client"
 
-msgid "Write only: it is never shown again. Empty: unchanged, but a new issuer clears it."
-msgstr "Écriture seule : il n'est plus jamais affiché. Vide : inchangé, mais un nouvel émetteur l'efface."
+msgid "Write only. Empty: unchanged; a new issuer clears it."
+msgstr "Écriture seule. Vide : inchangé ; un nouvel émetteur l'efface."
 
 msgid "PKCE"
 msgstr "PKCE"
@@ -151,8 +151,8 @@ msgid "Accounts are linked to this provider: another issuer could sign in as the
 msgstr "Des comptes sont liés à ce fournisseur : un autre émetteur pourrait se connecter à leur place. Déclarez un nouveau fournisseur pour le nouvel émetteur."
 
 #, python-format
-msgid "%(count)s home(s) require this provider: it cannot be deleted. Disable it instead; the owners, or you from the instance page, can then remove the requirement."
-msgstr "%(count)s logement(s) exigent ce fournisseur : il ne peut pas être supprimé. Désactivez-le plutôt ; les propriétaires, ou vous depuis la page de l'instance, pourront alors retirer l'exigence."
+msgid "%(count)s home(s) require this provider: disable it instead."
+msgstr "%(count)s logement(s) exigent ce fournisseur : désactivez-le plutôt."
 
 msgid "The issuer answers with a valid OpenID configuration."
 msgstr "L'émetteur répond par une configuration OpenID valide."
@@ -282,8 +282,8 @@ msgstr "Doit être un fuseau horaire de la base IANA, tel que Europe/Paris."
 msgid "Must be an address, such as HouseCairn <noreply@example.com>."
 msgstr "Doit être une adresse, par exemple HouseCairn <noreply@example.com>."
 
-msgid "Scheme and host of the instance, such as https://home.example.com, used for links in emails. Empty: the address of the request."
-msgstr "Schéma et hôte de l'instance, par exemple https://home.example.com, utilisés pour les liens des e-mails. Vide : l'adresse de la requête."
+msgid "For links in emails, such as https://home.example.com. Empty: the request's address."
+msgstr "Pour les liens des e-mails, par exemple https://home.example.com. Vide : l'adresse de la requête."
 
 msgid "Open sign-up"
 msgstr "Inscription ouverte"
@@ -294,8 +294,8 @@ msgstr "Tout le monde peut créer un compte depuis la page d'inscription. Néces
 msgid "Sign-up through single sign-on"
 msgstr "Inscription par authentification unique"
 
-msgid "closed: only invited people and the first administrator; open: anyone the provider accepts."
-msgstr "closed : seulement les personnes invitées et le premier administrateur ; open : toute personne que le fournisseur accepte."
+msgid "open: anyone the provider accepts; closed: invited people only."
+msgstr "open : toute personne acceptée par le fournisseur ; closed : invités seulement."
 
 msgid "Allowed domains"
 msgstr "Domaines autorisés"
@@ -312,14 +312,17 @@ msgstr "Séparés par des virgules. Ces domaines ne peuvent pas s'inscrire."
 msgid "Anti-robot work"
 msgstr "Travail anti-robot"
 
-msgid "Zero bits the browser must find before signing up, from 8 to 24; 16 takes a second."
-msgstr "Nombre de bits à zéro que le navigateur doit trouver avant l'inscription, de 8 à 24 ; 16 prend environ une seconde."
+msgid "From 8 to 24; 16 takes the browser about a second."
+msgstr "De 8 à 24 ; 16 prend environ une seconde au navigateur."
+
+msgid "Zero bits the browser must find before signing up; each bit more doubles the work."
+msgstr "Bits à zéro que le navigateur doit trouver avant l'inscription ; chaque bit de plus double le travail."
 
 msgid "Invitation lifetime (days)"
 msgstr "Validité d'une invitation (jours)"
 
-msgid "Days an invitation link stays valid, from 1 to 90. Applies to new links."
-msgstr "Nombre de jours de validité d'un lien d'invitation, de 1 à 90. S'applique aux nouveaux liens."
+msgid "From 1 to 90. Applies to new links."
+msgstr "De 1 à 90. S'applique aux nouveaux liens."
 
 msgid "SMTP server"
 msgstr "Serveur SMTP"
@@ -336,8 +339,8 @@ msgstr "587 pour STARTTLS, 465 pour TLS dès le premier octet."
 msgid "STARTTLS"
 msgstr "STARTTLS"
 
-msgid "Upgrade the connection with STARTTLS. Ignored when TLS from the first byte is on."
-msgstr "Passe la connexion en TLS avec STARTTLS. Ignoré quand TLS dès le premier octet est activé."
+msgid "Ignored when TLS from the first byte is on."
+msgstr "Ignoré quand TLS dès le premier octet est activé."
 
 msgid "TLS from the first byte"
 msgstr "TLS dès le premier octet"
@@ -360,32 +363,32 @@ msgstr "Écriture seule : il n'est plus jamais affiché."
 msgid "SMTP timeout (seconds)"
 msgstr "Délai SMTP (secondes)"
 
-msgid "How long to wait for the mail server, from 1 to 120."
-msgstr "Délai d'attente du serveur de messagerie, de 1 à 120."
+msgid "From 1 to 120."
+msgstr "De 1 à 120."
 
 msgid "Sender address"
 msgstr "Adresse d'expédition"
 
-msgid "Address emails come from, such as HouseCairn <noreply@example.com>."
-msgstr "Adresse d'expédition des e-mails, par exemple HouseCairn <noreply@example.com>."
+msgid "Such as HouseCairn <noreply@example.com>."
+msgstr "Par exemple HouseCairn <noreply@example.com>."
 
 msgid "Name of the instance"
 msgstr "Nom de l'instance"
 
-msgid "In the app bar, the title of the pages and the emails, at most 64 characters. Empty: HouseCairn."
-msgstr "Dans la barre de l'application, le titre des pages et les e-mails, au plus 64 caractères. Vide : HouseCairn."
+msgid "In the app bar, page titles and emails. At most 64 characters."
+msgstr "Dans la barre de l'application, les pages et les e-mails. 64 caractères au plus."
 
 msgid "Default language"
 msgstr "Langue par défaut"
 
-msgid "en or fr. For people whose browser asks for no language the instance offers; the language a browser asks for always wins."
-msgstr "en ou fr. Pour les personnes dont le navigateur ne demande aucune langue proposée par l'instance ; la langue que demande un navigateur l'emporte toujours."
+msgid "For browsers that ask for no language the instance offers."
+msgstr "Pour les navigateurs qui ne demandent aucune langue proposée."
 
 msgid "Time zone"
 msgstr "Fuseau horaire"
 
-msgid "Of the households, such as Europe/Paris: it decides what today is, and so what is late. Times are stored in UTC."
-msgstr "Celui des foyers, tel que Europe/Paris : il décide du jour d'aujourd'hui, donc de ce qui est en retard. Les heures sont enregistrées en UTC."
+msgid "Such as Europe/Paris. Decides what today is, and so what is late."
+msgstr "Par exemple Europe/Paris. Décide du jour, donc de ce qui est en retard."
 
 msgid "Sign-ins a minute"
 msgstr "Connexions par minute"
@@ -411,13 +414,13 @@ msgstr "Par adresse client, de 1 à 100000 ; pas moins que par minute."
 msgid "Password reset requests a minute"
 msgstr "Demandes de réinitialisation du mot de passe par minute"
 
-msgid "Per client address, from 1 to 1000; an address gets at most 5 a minute."
-msgstr "Par adresse client, de 1 à 1000 ; une adresse e-mail en reçoit au plus 5 par minute."
+msgid "Per client address, 1 to 1000; at most 5 per email address."
+msgstr "Par adresse client, de 1 à 1000 ; au plus 5 par adresse e-mail."
 
 msgid "Invitations sent a minute"
 msgstr "Invitations envoyées par minute"
 
-msgid "Per person, to a home or to the instance, from 1 to 1000."
+msgid "Per person, to homes or the instance, from 1 to 1000."
 msgstr "Par personne, à un logement ou à l'instance, de 1 à 1000."
 
 msgid "Invitations sent a day"
@@ -438,8 +441,8 @@ msgstr "Par administrateur, de 1 à 60."
 msgid "Link previews a minute, per person"
 msgstr "Aperçus de liens par minute, par personne"
 
-msgid "Links added while previews are on, from 1 to 1000; each one makes the server read a web page."
-msgstr "Liens ajoutés quand les aperçus sont activés, de 1 à 1000 ; chacun fait lire une page web au serveur."
+msgid "From 1 to 1000. Each preview reads a web page."
+msgstr "De 1 à 1000. Chaque aperçu lit une page web."
 
 msgid "Link previews a minute, per home"
 msgstr "Aperçus de liens par minute, par logement"
@@ -450,20 +453,20 @@ msgstr "Tous les membres d'un logement ensemble, de 1 à 1000."
 msgid "Largest file (bytes)"
 msgstr "Fichier le plus gros (octets)"
 
-msgid "A photo or an attachment, as sent, from 10240 (10 KB) to 104857600 (100 MB); 10485760 is 10 MB."
-msgstr "Une photo ou une pièce jointe, telle qu'envoyée, de 10240 (10 Ko) à 104857600 (100 Mo) ; 10485760 vaut 10 Mo."
+msgid "A photo or attachment, from 10240 (10 KB) to 104857600 (100 MB)."
+msgstr "Une photo ou une pièce jointe, de 10240 (10 Ko) à 104857600 (100 Mo)."
 
 msgid "Space for the files of a home (MB)"
 msgstr "Espace des fichiers d'un logement (Mo)"
 
-msgid "Photos, attachments and their thumbnails, deleted ones included until they are purged; from 1 to 1048576 (1 TB)."
-msgstr "Photos, pièces jointes et leurs miniatures, y compris celles supprimées jusqu'à leur purge ; de 1 à 1048576 (1 To)."
+msgid "Deleted files count until purged. From 1 to 1048576 (1 TB)."
+msgstr "Fichiers supprimés comptés jusqu'à leur purge. De 1 à 1048576 (1 To)."
 
 msgid "Number of files of a home"
 msgstr "Nombre de fichiers d'un logement"
 
-msgid "Photos and attachments, deleted ones included until they are purged; 1 to 1000000."
-msgstr "Photos et pièces jointes, y compris celles supprimées jusqu'à leur purge ; de 1 à 1000000."
+msgid "Deleted files count until purged. From 1 to 1000000."
+msgstr "Fichiers supprimés comptés jusqu'à leur purge. De 1 à 1000000."
 
 msgid "Secret key of the instance"
 msgstr "Clé secrète de l'instance"
@@ -521,7 +524,7 @@ msgid "Unknown setting."
 msgstr "Réglage inconnu."
 
 msgid "A secret cannot be empty: reset it to remove it."
-msgstr "Un secret ne peut pas être vide : rétablissez le défaut pour le retirer."
+msgstr "Un secret ne peut être vide : rétablissez le défaut pour l'effacer."
 
 msgid "Open sign-up verifies addresses by email: set the SMTP server first, or keep sign-up closed."
 msgstr "L'inscription ouverte vérifie les adresses par e-mail : renseignez d'abord le serveur SMTP, ou laissez l'inscription fermée."
@@ -685,8 +688,8 @@ msgstr "Continuer avec %(provider)s"
 msgid "Instance administration"
 msgstr "Administration de l'instance"
 
-msgid "You run this instance: accounts, invitations, sign-in providers. You see no home, no task and no document, and no member of a home you do not belong to."
-msgstr "Vous gérez cette instance : comptes, invitations, fournisseurs de connexion. Vous ne voyez aucun logement, aucune tâche ni aucun document, ni aucun membre d'un logement dont vous ne faites pas partie."
+msgid "You can't see the content of homes you don't belong to."
+msgstr "Vous ne voyez pas le contenu des logements dont vous n'êtes pas membre."
 
 msgid "Accounts"
 msgstr "Comptes"
@@ -712,11 +715,11 @@ msgstr "Inviter quelqu'un sur l'instance"
 msgid "Invite"
 msgstr "Inviter"
 
-msgid "The person receives a link by email, which works once. They create their account and then their own home."
-msgstr "La personne reçoit par e-mail un lien qui ne fonctionne qu'une fois. Elle crée son compte, puis son propre logement."
+msgid "They get a one-time link by email, then create their account."
+msgstr "L'invité reçoit par e-mail un lien à usage unique, puis crée son compte."
 
-msgid "This instance cannot send email, so it cannot invite by link. Set up outgoing email to invite people."
-msgstr "Cette instance ne peut pas envoyer d'e-mail, donc elle ne peut pas inviter par lien. Configurez l'e-mail sortant pour inviter des personnes."
+msgid "Outgoing email is not set up. Set it up to invite people."
+msgstr "L'e-mail sortant n'est pas configuré. Configurez-le pour inviter des personnes."
 
 msgid "Pending invitations"
 msgstr "Invitations en attente"
@@ -758,8 +761,8 @@ msgstr "Comptes liés"
 msgid "Homes that require it"
 msgstr "Logements qui l'exigent"
 
-msgid "Accounts are linked to this provider, so its issuer cannot change: declare a new provider for another issuer."
-msgstr "Des comptes sont liés à ce fournisseur, son émetteur ne peut donc pas changer : déclarez un nouveau fournisseur pour un autre émetteur."
+msgid "Accounts are linked, so the issuer is fixed. Add a new provider for another issuer."
+msgstr "Des comptes sont liés : l'émetteur ne change plus. Ajoutez un fournisseur pour un autre émetteur."
 
 msgid "Save"
 msgstr "Enregistrer"
@@ -767,20 +770,26 @@ msgstr "Enregistrer"
 msgid "Test the issuer"
 msgstr "Tester l'émetteur"
 
-msgid "Reads the issuer's OpenID configuration and checks it; nothing is saved. You can save without testing."
-msgstr "Lit la configuration OpenID de l'émetteur et la vérifie ; rien n'est enregistré. Vous pouvez enregistrer sans tester."
+msgid "Checks the issuer's OpenID configuration; nothing is saved."
+msgstr "Vérifie la configuration OpenID de l'émetteur ; rien n'est enregistré."
 
 msgid "Delete the provider"
 msgstr "Supprimer le fournisseur"
 
-msgid "People can no longer sign in with it; its identifier is never given to another provider. A provider that a home requires cannot be deleted: disable it instead."
-msgstr "On ne peut plus se connecter par lui ; son identifiant n'est jamais donné à un autre fournisseur. Un fournisseur exigé par un logement ne peut pas être supprimé : désactivez-le plutôt."
+msgid "People can no longer sign in with it. A provider a home requires can only be disabled."
+msgstr "Plus personne ne peut se connecter avec lui. Un fournisseur exigé par un logement peut seulement être désactivé."
 
 msgid "Delete"
 msgstr "Supprimer"
 
-msgid "OpenID Connect providers people can sign in with, as well as the built-in sign-in. A provider set by environment variables is shown read only. An identity never reaches an existing account through its address: each person links it once signed in."
-msgstr "Les fournisseurs OpenID Connect par lesquels on peut se connecter, en plus de la connexion intégrée. Un fournisseur défini par des variables d'environnement est affiché en lecture seule. Une identité n'atteint jamais un compte existant par son adresse : chacun la lie une fois connecté."
+msgid "Sign-in with an OpenID Connect provider."
+msgstr "Connexion par un fournisseur OpenID Connect."
+
+msgid "Linking an account"
+msgstr "Lier un compte"
+
+msgid "An identity never joins an existing account by its address: each person links it once signed in."
+msgstr "Une identité ne rejoint jamais un compte existant par son adresse : chacun la lie une fois connecté."
 
 msgid "Set by the variables <code>OIDC_SERVER_URL</code>, <code>OIDC_CLIENT_ID</code> and the others: change it there."
 msgstr "Défini par les variables <code>OIDC_SERVER_URL</code>, <code>OIDC_CLIENT_ID</code> et les autres : modifiez-le là."
@@ -797,11 +806,11 @@ msgid_plural "%(counter)s linked accounts"
 msgstr[0] "%(counter)s compte lié"
 msgstr[1] "%(counter)s comptes liés"
 
-msgid "No provider yet: people sign in with a password or a passkey."
-msgstr "Aucun fournisseur pour l'instant : on se connecte par mot de passe ou par clé d'accès."
+msgid "No provider yet."
+msgstr "Aucun fournisseur pour l'instant."
 
 msgid "This is a demonstration instance: its settings can be read, not changed."
-msgstr "Ceci est une instance de démonstration : ses réglages se lisent, ils ne se modifient pas."
+msgstr "Instance de démonstration : ses réglages se lisent mais ne se modifient pas."
 
 msgid "Add a provider"
 msgstr "Ajouter un fournisseur"
@@ -816,8 +825,8 @@ msgstr "Ajouter"
 msgid "Instance settings"
 msgstr "Réglages de l'instance"
 
-msgid "Each setting can be set here or by an environment variable. A variable wins: the field is then locked and shows the value in force. Without a variable, the value you choose is stored and the default is shown."
-msgstr "Chaque réglage peut être posé ici ou par une variable d'environnement. La variable l'emporte : le champ est alors verrouillé et affiche la valeur en vigueur. Sans variable, la valeur choisie est enregistrée et le défaut est affiché."
+msgid "An environment variable overrides and locks a field."
+msgstr "Une variable d'environnement prend le pas et verrouille le champ."
 
 #, python-format
 msgid "%(counter)s setting"
@@ -834,8 +843,14 @@ msgstr[1] "%(counter)s définis par des variables"
 msgid "Read only: set by environment variables."
 msgstr "Lecture seule : définis par des variables d'environnement."
 
-msgid "These are set by environment variables only: the instance needs them before it has a database, or they could lock you out. Read only; no secret is shown."
-msgstr "Ces réglages ne passent que par des variables d'environnement : l'instance en a besoin avant d'avoir une base de données, ou ils pourraient vous enfermer dehors. Lecture seule ; aucun secret n'est affiché."
+msgid "Set by environment variables only. No secret is shown."
+msgstr "Définis par des variables d'environnement seulement. Aucun secret n'est affiché."
+
+msgid "Why only variables"
+msgstr "Pourquoi seulement des variables"
+
+msgid "The instance needs them before it has a database, and a wrong value could lock you out."
+msgstr "L'instance en a besoin avant d'avoir une base de données, et une valeur fausse pourrait vous bloquer dehors."
 
 msgid "A secret is stored."
 msgstr "Un secret est enregistré."
@@ -858,15 +873,19 @@ msgstr "Imposé par le mode démonstration. Valeur en vigueur : %(value)s."
 msgid "Set by the variable <code>%(env)s</code>. Value in force: %(value)s."
 msgstr "Défini par la variable <code>%(env)s</code>. Valeur en vigueur : %(value)s."
 
+msgctxt "setting"
+msgid "Details"
+msgstr "Détails"
+
 msgid "Test the connection to the mail server"
 msgstr "Tester la connexion au serveur de messagerie"
 
-msgid "Opens a connection with the settings in force and closes it; nothing is sent. You can save without testing."
-msgstr "Ouvre une connexion avec les réglages en vigueur puis la ferme ; rien n'est envoyé. Vous pouvez enregistrer sans tester."
+msgid "Connects with the settings in force; nothing is sent."
+msgstr "Se connecte avec les réglages en vigueur ; rien n'est envoyé."
 
 #, python-format
-msgid "Each home may hold %(files)s files taking %(space)s, deleted files included until they are purged. A home is shown by its identifier and its numbers only: you see no name, no member and no file."
-msgstr "Chaque logement peut contenir %(files)s fichiers occupant %(space)s, fichiers supprimés compris jusqu'à leur purge. Un logement n'apparaît que par son identifiant et ses chiffres : vous ne voyez ni nom, ni membre, ni fichier."
+msgid "Up to %(files)s files and %(space)s per home, deleted files included until purged."
+msgstr "Jusqu'à %(files)s fichiers et %(space)s par logement, fichiers supprimés compris jusqu'à la purge."
 
 msgid "Change the quotas"
 msgstr "Modifier les quotas"

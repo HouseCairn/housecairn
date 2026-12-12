@@ -33,8 +33,8 @@ msgstr "En-tête de jeton invalide."
 msgid "Mobile app"
 msgstr "Application mobile"
 
-msgid "People may connect the HouseCairn mobile app. Off: no phone connects or syncs; connected phones resume when turned back on."
-msgstr "Chacun peut connecter l'application mobile HouseCairn. Désactivé : aucun téléphone ne se connecte ni ne se synchronise ; les téléphones connectés reprennent à la réactivation."
+msgid "Off: no phone connects or syncs until it is turned back on."
+msgstr "Désactivé : aucun téléphone ne se connecte ni ne se synchronise jusqu'à la réactivation."
 
 msgid "Choose at least one home."
 msgstr "Choisissez au moins un logement."
@@ -223,8 +223,8 @@ msgstr "Révoquer l'application connectée"
 msgid "Revoke %(name)s?"
 msgstr "Révoquer %(name)s ?"
 
-msgid "The phone loses its access with its next request; its homes stay on it, and it says it was disconnected. This cannot be undone: you would connect it again."
-msgstr "Le téléphone perd son accès à sa prochaine requête ; ses logements y restent, et il indique qu'il a été déconnecté. C'est définitif : il faudrait le connecter de nouveau."
+msgid "The phone loses its access at its next request; its homes stay on it. This cannot be undone: you would connect it again."
+msgstr "Le téléphone perd son accès à sa prochaine requête ; ses logements y restent. C'est définitif : il faudrait le connecter de nouveau."
 
 msgid "Revoke"
 msgstr "Révoquer"

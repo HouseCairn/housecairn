@@ -16,10 +16,7 @@ SETTINGS: tuple[Setting, ...] = (
         Kind.BOOL,
         Section.BARCODES,
         _("Online lookup of barcodes"),
-        _(
-            "Look up scanned codes on Open Products Facts, then Open Food Facts. "
-            "Only the code is sent."
-        ),
+        _("Sends the scanned code to Open Products Facts, then Open Food Facts."),
         False,
     ),
 )

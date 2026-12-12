@@ -493,11 +493,7 @@ def delete(actor: User, provider: OidcProvider) -> None:
             raise ValidationError(
                 {
                     "slug": [
-                        _(
-                            "%(count)s home(s) require this provider: it cannot be deleted. "
-                            "Disable it instead; the owners, or you from the instance page, "
-                            "can then remove the requirement."
-                        )
+                        _("%(count)s home(s) require this provider: disable it instead.")
                         % {"count": homes}
                     ]
                 }

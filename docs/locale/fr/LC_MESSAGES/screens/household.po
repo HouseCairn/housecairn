@@ -84,9 +84,6 @@ msgstr "Exigence de connexion"
 msgid "When the instance offers single sign-on, an owner can require that members open this home only after signing in through one of its providers, such as Company SSO. A password, a passkey or an API token alone then no longer opens the home, except a token created from a session signed in through that provider ([API tokens](api-tokens.md)). Set the rule from a session signed in through that provider; the homes list marks the homes it locks. If the instance stops offering that provider, the page that asks for it offers owners **Remove the sign-in requirement**."
 msgstr "Quand l'instance propose l'authentification unique, un propriétaire peut exiger que les membres n'ouvrent ce logement qu'après s'être connectés par l'un de ses fournisseurs, par exemple Company SSO. Un mot de passe, une clé d'accès ou un jeton d'API seuls n'ouvrent alors plus le logement, sauf un jeton créé depuis une session connectée par ce fournisseur ([jetons d'API](api-tokens.md)). Réglez cette exigence depuis une session connectée par ce fournisseur ; la liste des logements signale ceux qu'elle verrouille. Si l'instance cesse de proposer ce fournisseur, la page qui le demande propose aux propriétaires **Retirer l'exigence de connexion**."
 
-#~ msgid "The household of a home, with its members and a pending invitation, on a computer."
-#~ msgstr "Le foyer d'un logement, avec ses membres et une invitation en attente, sur ordinateur."
-
 msgid "Second factor"
 msgstr "Second facteur"
 
@@ -99,9 +96,12 @@ msgstr "Un membre qui n'en a pas et ouvre le logement est envoyé vers **Sécuri
 msgid "An owner sets the rule only once their own account has a second factor, so that they cannot lock themselves out; on this tab, or by the API from a session signed in (`requires_second_factor`), never with an API token."
 msgstr "Un propriétaire ne pose la règle qu'une fois que son propre compte a un second facteur, pour ne pas s'enfermer dehors ; dans cet onglet, ou par l'API depuis une session connectée (`requires_second_factor`), jamais avec un jeton d'API."
 
-msgid "While a home requires one, the last authenticator app or passkey of a member cannot be removed: add another one first, or ask an owner to lift the rule."
-msgstr "Tant qu'un logement en exige un, la dernière application d'authentification ou clé d'accès d'un membre ne peut pas être retirée : ajoutez-en d'abord une autre, ou demandez à un propriétaire de lever la règle."
+msgid "While a home requires one, the last authenticator app or passkey of a member cannot be removed: the member adds another one first, or an owner lifts the requirement on this tab, which lets the member remove it."
+msgstr "Tant qu'un logement en exige un, la dernière application d'authentification ou clé d'accès d'un membre ne peut pas être retirée : le membre en ajoute d'abord une autre, ou un propriétaire lève l'exigence dans cet onglet, ce qui permet au membre de la retirer."
 
 msgid "Setting and lifting the rule are written in the [audit log](audit.md). A sign-in through a provider is no second factor of its own ([ADR 0098](../adr/0098-second-factor-required-per-home.md))."
 msgstr "La pose et le retrait de la règle sont inscrits dans le [journal d'audit](audit.md). Une connexion par un fournisseur n'est pas un second facteur en soi ([ADR 0098](../adr/0098-second-factor-required-per-home.md))."
+
+#~ msgid "The household of a home, with its members and a pending invitation, on a computer."
+#~ msgstr "Le foyer d'un logement, avec ses membres et une invitation en attente, sur ordinateur."
 

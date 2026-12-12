@@ -16,10 +16,7 @@ SETTINGS: tuple[Setting, ...] = (
         Kind.BOOL,
         Section.NOTIFICATIONS,
         _("Notifications"),
-        _(
-            "People may add channels (ntfy, Telegram, email...) and receive reminders. "
-            "Off: nothing is sent and no channel can be added or tested."
-        ),
+        _("Reminders by ntfy, Telegram, email and more. Off: nothing is sent."),
         False,
     ),
     Setting(
@@ -29,7 +26,7 @@ SETTINGS: tuple[Setting, ...] = (
         Kind.INT,
         Section.NOTIFICATIONS,
         _("Check for reminders every (minutes)"),
-        _("How often the background worker looks for reminders to send, from 1 to 60."),
+        _("From 1 to 60."),
         5,
         minimum=1,
         maximum=60,
@@ -41,11 +38,11 @@ SETTINGS: tuple[Setting, ...] = (
         Kind.BOOL,
         Section.NOTIFICATIONS,
         _("Channels on the local network"),
-        _(
-            "For a nearby ntfy or Gotify. Any account can then make the server call private "
-            "addresses; loopback and cloud metadata stay refused."
-        ),
+        _("Any account can then make the server call your local network."),
         False,
+        detail=_(
+            "For a nearby ntfy or Gotify. Loopback and cloud metadata addresses stay refused."
+        ),
     ),
     Setting(
         "webpush_enabled",
@@ -54,11 +51,9 @@ SETTINGS: tuple[Setting, ...] = (
         Kind.BOOL,
         Section.NOTIFICATIONS,
         _("Notifications on the device"),
-        _(
-            "Notifications on people's devices, through the browser's push service (Google, "
-            "Mozilla or Apple), which sees when one is sent, not its content."
-        ),
+        _("The browser's push service sees when one is sent, not its content."),
         False,
+        detail=_("Google, Mozilla or Apple, depending on each person's browser."),
     ),
     Setting(
         "webpush_discreet",
@@ -67,10 +62,7 @@ SETTINGS: tuple[Setting, ...] = (
         Kind.BOOL,
         Section.NOTIFICATIONS,
         _("Discreet notifications on the device"),
-        _(
-            "Says only that a task is due or a problem was reported: no task title or home "
-            "name, even on a locked screen."
-        ),
+        _("No task title or home name, even on a locked screen."),
         True,
     ),
 )
