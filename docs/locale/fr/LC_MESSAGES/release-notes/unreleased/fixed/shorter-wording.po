@@ -18,6 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-msgid "**Shorter texts.** The subtitles of More hold five words, empty states say one sentence, the line under a photo or file field is the same everywhere (\"JPEG, PNG or WebP, 10 MB max. Location data is removed.\"), and an amount box shows the symbol of the currency instead of a sentence under the form. The rule of a project's budget opens on demand, under **How it is counted**."
-msgstr "**Des textes plus courts.** Les sous-titres de Plus tiennent en cinq mots, les états vides en une phrase, la ligne sous un champ de photo ou de fichier est la même partout (« JPEG, PNG ou WebP, 10 Mo max. La localisation est supprimée. »), et un champ de montant affiche le symbole de la devise au lieu d'une phrase sous le formulaire. La règle du budget d'un projet s'ouvre à la demande, sous **Comment c'est compté**."
+msgid "**Shorter texts.** The subtitles of More hold five words, empty states say one sentence, the line under a photo or file field is the same everywhere (\"JPEG, PNG or WebP, 10.0 MB max. Location data is removed.\"), and an amount box shows the symbol of the currency instead of a sentence under the form. The rule of a project's budget opens on demand, under **How it is counted**."
+msgstr "**Des textes plus courts.** Les sous-titres de Plus tiennent en cinq mots, les états vides en une phrase, la ligne sous un champ de photo ou de fichier est la même partout (« JPEG, PNG ou WebP, 10,0 Mio max. La localisation est supprimée. »), et un champ de montant affiche le symbole de la devise au lieu d'une phrase sous le formulaire. La règle du budget d'un projet s'ouvre à la demande, sous **Comment c'est compté**."
 
