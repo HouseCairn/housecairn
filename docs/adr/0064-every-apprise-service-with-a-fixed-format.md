@@ -7,8 +7,8 @@
 ## Context
 
 ADR 0043 accepted eleven services. People use many more (Microsoft Teams, Rocket.Chat,
-Zulip, Pushbullet, Bark, the SMS gateways of their operator), and Apprise 2.2.0, the
-version of `uv.lock`, has 183 plugins and 255 schemes (2.1.0, which this record first
+Zulip, Pushbullet, Bark, the SMS gateways of their operator), and Apprise 2.3.0, the
+version of `uv.lock`, has 189 plugins and 262 schemes (2.1.0, which this record first
 reviewed, had 171 and 240). A channel makes the server send a
 request to an address a person typed, so a service is only added after reading its plugin:
 the method, the host, the path, the format of the body, the headers, and the options of
@@ -56,7 +56,7 @@ Apprise with a new plugin fails that test until the plugin is reviewed here.
 **The Kodi plugin** keeps the version of its protocol in an attribute named `protocol`: the
 check that the scheme parsed is the one typed now reads the schemes of the class.
 
-### Inventory of Apprise 2.2.0
+### Inventory of Apprise 2.3.0
 
 "Requests" gives the methods the plugin uses and whether the host is fixed (the API of the
 provider, or one of its regions) or typed (the server of the person, under the guard).
@@ -214,8 +214,11 @@ marked typed here, and those forms go through the guard of ADR 0059 like the oth
 | `goalert`, `goalerts` | GoAlert | admitted | POST, host typed |
 | `firehydrant` | FireHydrant | admitted | POST, host fixed |
 | `xmatters` | xMatters | admitted | POST, host typed |
+| `acs` | Azure Communication Services | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
 | `amqp`, `amqps` | AMQP | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (AMQP) |
 | `aprs` | Aprs | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (APRS-IS) |
+| `awswhatsapp` | AWS End User Messaging Social (WhatsApp) | refused | uploads attachments to an S3 bucket named by the address and signs requests for AWS; the `:key` options of the address fill template fields (criterion 2); not reviewed further |
+| `bale` | Bale | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
 | `blink1` | blink(1) | refused | acts on the server itself, not on a service (a USB light of the server) |
 | `bluesky`, `bsky` | BlueSky | refused | publishes a public post by default: the reminders would be public |
 | `dbus`, `kde`, `qt` | DBus Notification | refused | acts on the server itself, not on a service (D-Bus desktop notification) |
@@ -228,6 +231,7 @@ marked typed here, and those forms go through the guard of ADR 0059 like the oth
 | `gnome` | Gnome Notification | refused | acts on the server itself, not on a service (GNOME desktop notification) |
 | `growl` | Growl | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (GNTP) |
 | `hassio`, `hassios` | HomeAssistant | refused | needs a Home Assistant token, which carries every right of its user (golden rule 3) |
+| `instagram` | Instagram | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
 | `irc`, `ircs` | IRC | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (IRC) |
 | `jira` | Jira | refused | an option (`action=`) chooses the method (DELETE) and the path of the request |
 | `json`, `jsons` | JSON | refused | generic webhook: the address chooses the method, the path, the headers and the fields |
@@ -237,7 +241,9 @@ marked typed here, and those forms go through the guard of ADR 0059 like the oth
 | `mqtt`, `mqtts` | MQTT Notification | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (MQTT) |
 | `nostr` | Nostr | refused | publishes a public note to relays over WebSocket (`wss://`): not HTTP(S) or SMTP, and the reminders would be public |
 | `notica`, `noticas` | Notica | refused | its self-hosted form posts to a path chosen whole by the address |
+| `notifyapp` | Notify! | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
 | `opsgenie` | Opsgenie | refused | an option (`action=`) chooses the method (DELETE) and the path of the request |
+| `opsimate`, `opsimates` | OpsiMate | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
 | `pinglet`, `pinglets` | Pinglet | refused | posts to a path chosen whole by the address (prefix, namespace, topic) |
 | `reddit` | Reddit | refused | publishes a public post by default: the reminders would be public |
 | `rsyslog` | Remote Syslog | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (syslog over UDP or TCP) |
@@ -252,10 +258,13 @@ marked typed here, and those forms go through the guard of ADR 0059 like the oth
 
 ## Consequences
 
-- 148 services, 195 schemes, are accepted; 35 plugins, 60 schemes, are refused, each for a reason above.
+- 148 services, 195 schemes, are accepted; 41 plugins, 67 schemes, are refused, each for a reason above.
 - Apprise 2.2.0 added twelve plugins and one scheme (`kudosity`, an alias of Burst SMS).
   Eleven of the plugins are admitted on the criteria above; Nostr is refused.
-- A service refused for want of review (Session, Delta Chat) can be admitted by a later
-  record, after its review.
+- Apprise 2.3.0 added six plugins and seven schemes (Azure Communication Services, AWS
+  WhatsApp, Bale, Instagram, Notify!, OpsiMate). None is admitted for now: each is refused
+  for want of review, and a later record can admit it.
+- A service refused for want of review (Session, Delta Chat, and the six of Apprise 2.3.0)
+  can be admitted by a later record, after its review.
 - An update of Apprise that adds a plugin, or a scheme to a plugin, fails the tests until
   this table and the list say what to do with it.
