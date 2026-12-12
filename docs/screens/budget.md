@@ -16,9 +16,8 @@ reads it, read-only members included. How the figures are worked out is in the
   committed and paid) and what is **Left**. Next to the gauge, a sentence says the share
   spent in percent; past the limit it says **Over by ...** and *over budget*, so colour is
   never the only signal. **Details of the year** (closed by default) holds the rest: planned
-  against the envelope, what is left to plan, what is paid, projects and upkeep apart, and
-  **Budget in Sure**, which says *Not connected*: that place is kept for a later version and
-  nothing is fetched. **Set the envelope** (owners and members) leads to the projects screen.
+  against the envelope, what is left to plan, what is paid, projects and upkeep apart. **Set
+  the envelope** (owners and members) leads to the projects screen.
 - **By nature** splits the year into materials, labour, rental and other. The stock a task
   took when it was done, at its unit prices of that day, counts under *Materials*. A task
   done with nothing typed has paid what it planned when it was marked done: its labour budget
@@ -31,6 +30,11 @@ reads it, read-only members included. How the figures are worked out is in the
 - **By year** lists every year that has a figure, with its envelope.
 - **Last 12 months** is the upkeep done since the same day last year. Payments on projects
   carry no date, so they are not in it.
+
+**How it is counted**, at the foot of the page and closed by default, holds the rules above in
+short: what *Spent* is, what goes under each nature, and why payments on projects are not in
+the last 12 months. Each tab of the budget has its own, with a link to its page of this
+documentation.
 
 Every row says where the budget stands in words (**... left**, **On budget** or **Over budget
 by ...**) and shows a gauge with its percentage: colour is never the only signal.

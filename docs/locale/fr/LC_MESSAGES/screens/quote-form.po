@@ -39,8 +39,8 @@ msgstr "**Statut** est demandé, reçu, accepté ou refusé. Un devis accepté e
 msgid "**File of the quote** takes an image, or a PDF, text, Word, Excel or OpenDocument file, checked by its content (up to 5 files for a quote). **Delete** removes one."
 msgstr "**Fichier du devis** prend une image, ou un fichier PDF, texte, Word, Excel ou OpenDocument, vérifié d'après son contenu (5 fichiers au plus par devis). **Supprimer** en retire un."
 
-msgid "**Document in Paperless-ngx** keeps a document number and a link for a later connection: nothing reads them yet."
-msgstr "**Document dans Paperless-ngx** garde un numéro de document et un lien pour une connexion ultérieure : rien ne les lit encore."
+msgid "**Document in Paperless-ngx** notes the number of the document and its link; the project shows the link with the quote."
+msgstr "**Document dans Paperless-ngx** note le numéro du document et son lien ; le projet affiche le lien avec le devis."
 
 msgid "**Delete the quote** asks for confirmation and releases what it committed."
 msgstr "**Supprimer le devis** demande confirmation et libère ce qu'il engageait."
@@ -56,3 +56,7 @@ msgstr "Une étape du [guide](guide-scenario.md) ouvre ce formulaire dans le log
 
 #~ msgid "**Amount** is in the currency of the home, from 0 to 9,999,999,999.99."
 #~ msgstr "**Montant** est dans la devise du logement, de 0 à 9 999 999 999,99."
+
+#~ msgid "**Document in Paperless-ngx** keeps a document number and a link for a later connection: nothing reads them yet."
+#~ msgstr "**Document dans Paperless-ngx** garde un numéro de document et un lien pour une connexion ultérieure : rien ne les lit encore."
+

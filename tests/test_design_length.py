@@ -72,20 +72,9 @@ LONG_ALLOWED: dict[str, str] = {
     'The photos of Open Products Facts and Open Food Facts are under the <a href="%(ccbysa)s" rel="license noopener noreferrer">Creative Commons Attribution-ShareAlike 3.0</a> licence: each one is shown with its source and its author.': "legal: the licence of the photos",
 }
 
-# Long strings that a later lot of the audit rewrites (T2 home and stock, T3 money, T4 tasks
-# and homes, T5 me and sign-in, T6 administration and guide). Each lot empties its own.
+# Long strings that a later lot of the audit rewrites (T4 tasks and homes, T5 me and sign-in,
+# T6 administration and guide). Each lot empties its own.
 WAITING: dict[str, str] = {
-    "A time done with no amount typed counts what the task planned when it was marked done: its labour, and its materials when the stock does not work them out.": "T3 budget",
-    "Each project is counted in one year, the year it starts. An abandoned project plans nothing any more: what was paid on it shows as spent without a plan.": "T3 budget",
-    "No budget yet for this room this year. Give a project of the room a budget line, or one of its tasks an estimate.": "T3 budget",
-    "Planned is the budget lines of the project, and what its tasks plan beyond the lines of the same nature, materials or labour: an estimate a line already holds is not counted twice.": "T3 budget",
-    "The cost a year follows the repetition: a task every 3 years costs a third of its estimate a year. A task that does not repeat on the calendar has none.": "T3 budget",
-    "The stock a done task used is counted under Materials. With no amount typed, its labour planned is counted under Labour and its material budget under Materials. An amount typed is shared between Materials and Labour as its estimate is; a task with no estimate has no such share, and the amount is counted under Other.": "T3 budget",
-    "The tasks that are in no project, with the occurrences of %(year)s: those done, the one open, and those the repetition will still bring before the end of the year. An open task with no date counts in the current year. A task of a project counts in its project.": "T3 budget",
-    "With no amount typed, the planned amounts count as paid, as the task planned them when it was marked done. An amount typed replaces them.": "T3 budget",
-    "With no amount typed, the planned amounts count as paid, as the task planned them when it was marked done. An amount typed replaces them; the stock used stays counted.": "T3 budget",
-    "HouseCairn reads the page once, in the background, to find its title and its picture. They appear on the link in a few seconds. The picture is kept on this server. If the page cannot be read, the link stays as you typed it.": "T3 projects",
-    "When a link is added to a project, the server reads the page to find its title and its picture. Off: nothing is read, a link stays a plain address. The server never calls a private network or a cloud metadata service.": "T3 projects",
     "%(home)s will be listed apart, hidden from Today and from the home selector, send no reminder, and its calendar feeds will be empty. It becomes read only: nothing is deleted, you can open it and export it, and bring it back to change it.": "T4 homes",
     "CSV files with the columns of the tables this home exports, separated by commas, in UTF-8. Nothing is written before you confirm: the next page shows each row, accepted or refused, with the reason. A single row refused, and nothing is imported.": "T4 homes",
     "Deleting %(home)s removes it for good, with everything in it, for the %(counter)s people who belong to it. There is no way back.": "T4 homes",
@@ -201,9 +190,6 @@ def test_a_string_is_not_on_two_lists() -> None:
 
 # French more than 20 % longer than the English, waiting for the lot of its app.
 FRENCH_WAITING: dict[str, str] = {
-    "Homes are added by currency. Amounts in different currencies are never converted.": "T3 budget",
-    "Spent is the more of committed and paid, line by line.": "T3 budget",
-    "The address cannot hold a user name or a password.": "T3 projects",
     "The archive holds data this instance does not know (%(app)s): update HouseCairn first.": "T4 homes",
     "This archive conflicts with data already on this instance; nothing was restored.": "T4 homes",
     "This file is not in UTF-8. Save it again as “CSV UTF-8 (comma delimited)”.": "T4 homes",

@@ -20,11 +20,14 @@ from django.test import Client
 from django.urls import reverse
 from django.utils import translation
 
+from housecairn.accounts.models import User
 from housecairn.core.forms import MoneyField
 from housecairn.core.widgets import MoneyInput
 from housecairn.homes.models import Home
 from housecairn.projects.models import Project
 from housecairn.stock.models import Article
+from housecairn.tasks import services as task_services
+from housecairn.tasks.models import Occurrence
 
 pytest_plugins = (
     "tests.rooms_fixtures",
@@ -176,6 +179,16 @@ class TestCurrencyInFields:
 
 
 class TestHowCounted:
+    def test_lines_make_one_paragraph_each(self) -> None:
+        # Each rule stays a short string of its own in the catalogs; `lines` joins them.
+        html = Template(
+            '{% load help %}{% lines "One rule." "" "Two <rules>." as text %}'
+            '{% include "components/how_counted.html" with text=text only %}'
+        ).render(Context())
+        paragraphs = parse(html).find("p", **{"class": "small"})
+        assert len(paragraphs) == 2
+        assert "Two &lt;rules&gt;." in html
+
     @pytest.mark.parametrize(
         ("language", "title"), [("en", "How it is counted"), ("fr", "Comment c'est compté")]
     )
@@ -241,7 +254,7 @@ class TestUploadHelp:
 
 
 def _amount_pages() -> list[tuple[str, Callable[[dict[str, Any]], str], tuple[str, ...]]]:
-    """The six forms that show the symbol, with the amount boxes of each."""
+    """The eight forms that show the symbol, with the amount boxes of each."""
     return [
         ("project", lambda c: reverse("projects:create", args=[c["home"].id]), ("budget",)),
         (
@@ -261,6 +274,19 @@ def _amount_pages() -> list[tuple[str, Callable[[dict[str, Any]], str], tuple[st
             lambda c: reverse("stock:supplier-create", args=[c["home"].id, c["article"].id]),
             ("last_price",),
         ),
+        (
+            "task",
+            lambda c: reverse("tasks:create", args=[c["home"].id]),
+            ("labour_budget", "material_budget"),
+        ),
+        (
+            "done",
+            lambda c: reverse(
+                "tasks:occurrence-edit",
+                args=[c["home"].id, c["occurrence"].task_id, c["occurrence"].id],
+            ),
+            ("actual_cost",),
+        ),
     ]
 
 
@@ -273,13 +299,22 @@ class TestPagesShowTheSymbol:
     def test_every_amount_box_carries_the_symbol_of_the_home(
         self,
         signed_in: Client,
+        alice: User,
         alice_home: Home,
         living_room_project: Project,
         article: Article,
         url: Callable[[dict[str, Any]], str],
         boxes: tuple[str, ...],
     ) -> None:
-        context = {"home": alice_home, "project": living_room_project, "article": article}
+        task = task_services.create_task(alice, alice_home, title="Bleed the radiators")
+        occurrence = Occurrence.objects.get(task=task, status="planned")
+        task_services.complete(alice, occurrence, on=task_services.today())
+        context = {
+            "home": alice_home,
+            "project": living_room_project,
+            "article": article,
+            "occurrence": occurrence,
+        }
         response = signed_in.get(url(context), HTTP_ACCEPT_LANGUAGE="en")
         assert response.status_code == 200
         page = parse(response.content.decode())

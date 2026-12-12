@@ -7,7 +7,7 @@
       <div><dt>{% translate "Used" %}</dt><dd>{{ detail.total.engaged|money:home.currency }}</dd></div>
     </dl>
   {% else %}
-    <p class="empty">{% translate "No budget yet for this room this year." %}</p>
+    <p class="empty">{% translate "No budget for this room this year." %}</p>
   {% endif %}
   <div class="button-row">
     <a class="button button-secondary button-small" href="{% url_with_next 'budget:room' home_id=home.id room_id=room.id q_year=year %}">{% translate "See the budget detail" %}</a>

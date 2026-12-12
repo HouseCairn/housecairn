@@ -137,6 +137,33 @@ def test_a_part_of_the_item_form_opens_when_it_holds_something(
     assert [summary for summary, is_open in parsed.details if is_open] == [opened]
 
 
+def test_the_warranty_opens_on_an_error_of_its_unit_alone(
+    signed_in: Client, alice_home: Home, owner_room: Room
+) -> None:
+    # Only the unit is wrong, and it is not a value that opens the part by itself: the part
+    # must open on the error, or the person sees an error she cannot find.
+    address = reverse(
+        "rooms:item-create", kwargs={"home_id": alice_home.id, "room_id": owner_room.id}
+    )
+    response = signed_in.post(
+        address,
+        {
+            "name": "Boiler",
+            "kind": "equipment",
+            "room": str(owner_room.id),
+            "warranty_duration_unit": "fortnight",
+        },
+        HTTP_ACCEPT_LANGUAGE="en",
+    )
+    assert response.status_code == 200
+    assert response.context["form"].errors.keys() == {"warranty_duration_unit"}
+    parsed = _Page()
+    parsed.feed(response.text)
+    assert [summary for summary, is_open in parsed.details if is_open] == [
+        "Manufacturer's warranty"
+    ]
+
+
 def test_which_unit_shows_with_the_unit_other_only(
     signed_in: Client, alice_home: Home, article: Article
 ) -> None:

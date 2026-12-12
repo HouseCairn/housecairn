@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n navigation l10n money %}
+{% load i18n navigation l10n money help %}
 {% block head_title %}{% translate "Budget of the upkeep" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Budget of the upkeep" %}</h1>
@@ -7,7 +7,7 @@
   {% include "budget/_year.html" %}
   <div id="results">
   {% include "budget/_csv.html" %}
-  <p class="small">{% blocktranslate with year=year|unlocalize %}The tasks that are in no project, with the occurrences of {{ year }}: those done, the one open, and those the repetition will still bring before the end of the year. An open task with no date counts in the current year. A task of a project counts in its project.{% endblocktranslate %}</p>
+  <p class="small">{% blocktranslate with year=year|unlocalize %}Tasks outside projects, for {{ year }}.{% endblocktranslate %}</p>
   {% if report.lines %}
     <table class="table-stack">
       <caption class="visually-hidden">{% translate "Estimate, cost a year and what was paid, task by task" %}</caption>
@@ -16,7 +16,7 @@
           <th scope="col">{% translate "Task" %}</th>
           <th scope="col">{% translate "Estimate each time" %}</th>
           <th scope="col">{% translate "Cost a year" %}</th>
-          {% include "budget/_head_amounts.html" %}
+          {% include "budget/_head_amounts.html" with upkeep=True %}
           <th scope="col">{% translate "Paid in all" %}</th>
         </tr>
       </thead>
@@ -26,19 +26,20 @@
             <th scope="row"><a class="row-link" href="{% url_with_next 'tasks:detail' home_id=home.id task_id=line.id %}">{{ line.label }}</a>{% if line.extra.room %}<br><span class="small">{{ line.extra.room }}</span>{% endif %}</th>
             <td data-label="{% translate 'Estimate each time' %}">{% if line.extra.estimate is None %}—{% else %}{{ line.extra.estimate|money:home.currency }}{% if line.extra.stock_estimate %}<br><span class="small">{% blocktranslate with amount=line.extra.stock_estimate|money:home.currency %}materials from the stock: {{ amount }}{% endblocktranslate %}</span>{% endif %}{% endif %}{% if line.extra.unpriced_materials %}<br><span class="small">{% blocktranslate count counter=line.extra.unpriced_materials %}{{ counter }} stock item without a price{% plural %}{{ counter }} stock items without a price{% endblocktranslate %}</span>{% endif %}</td>
             <td data-label="{% translate 'Cost a year' %}">{% if line.extra.annual_cost is None %}—{% else %}{{ line.extra.annual_cost|money:home.currency }}{% endif %}</td>
-            {% include "budget/_row_amounts.html" with amounts=line.amounts %}
+            {% include "budget/_row_amounts.html" with amounts=line.amounts upkeep=True %}
             <td data-label="{% translate 'Paid in all' %}">{{ line.extra.total_paid|money:home.currency }}{% if line.extra.missing_costs %}<br><span class="small">{% blocktranslate count counter=line.extra.missing_costs %}{{ counter }} done without a cost{% plural %}{{ counter }} done without a cost{% endblocktranslate %}</span>{% endif %}</td>
           </tr>
         {% endfor %}
       </tbody>
       <tfoot>
-        <tr><th scope="row">{% translate "Total" %}</th><td></td><td></td>{% include "budget/_row_amounts.html" with amounts=report.total %}<td></td></tr>
+        <tr><th scope="row">{% translate "Total" %}</th><td></td><td></td>{% include "budget/_row_amounts.html" with amounts=report.total upkeep=True %}<td></td></tr>
       </tfoot>
     </table>
-    <p class="small">{% translate "The cost a year follows the repetition: a task every 3 years costs a third of its estimate a year. A task that does not repeat on the calendar has none." %}</p>
   {% else %}
-    <p class="empty">{% translate "No task has an estimate or a cost yet. Give a task a labour or material budget." %}</p>
+    <p class="empty">{% translate "No task has an estimate or a cost yet." %}</p>
+    {% if can_write %}<a class="button button-secondary button-block" href="{% url_with_next 'tasks:create' home_id=home.id %}">{% translate "Add a task" %}</a>{% endif %}
   {% endif %}
   {% if report.note.unlisted %}<p class="small">{% blocktranslate count counter=report.note.unlisted %}{{ counter }} task without an estimate or a cost is not listed.{% plural %}{{ counter }} tasks without an estimate or a cost are not listed.{% endblocktranslate %}</p>{% endif %}
+  {% translate "Planned counts the times done in the year, the one open, and those the repetition still brings before 31 December." as a %}{% translate "An open task with no date counts in the current year." as b %}{% translate "A task of a project counts in its project." as c %}{% translate "The cost a year follows the repetition: a task every 3 years costs a third of its estimate a year." as d %}{% translate "A task that does not repeat on the calendar has none." as e %}{% translate "A task has no quote: what it used is what it paid." as f %}{% lines a b c d e f as counted %}{% include "components/how_counted.html" with text=counted help_url=help_url only %}
   </div>
 {% endblock content %}

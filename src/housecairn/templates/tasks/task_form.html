@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n navigation static %}
+{% load i18n navigation static money %}
 {% block extra_head %}<script src="{% static 'js/task-form.js' %}" defer></script>{% if autosave %}<script src="{% static 'js/autosave.js' %}" defer></script>{% endif %}{% endblock extra_head %}
 {% block head_title %}{% if task %}{% translate "Edit the task" %}{% else %}{% translate "Add a task" %}{% endif %}{% endblock head_title %}
 {% block content %}
@@ -11,7 +11,7 @@
     <h1>{% translate "Add a task" %}</h1>
   {% endif %}
   <form method="post" data-task-form{% if form.uploads %} enctype="multipart/form-data"{% endif %}{% if autosave %} data-autosave{% endif %}>
-    {% csrf_token %}
+    {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
     {% if materials.can_add_more %}{# Enter in a field saves the task: this button, first in the form, is the one it presses, not "Add a line" of the materials. #}<button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true">{% if task %}{% translate "Save" %}{% else %}{% translate "Add the task" %}{% endif %}</button>{% endif %}
     {% include "components/form_errors.html" with form=form formset=materials only %}
