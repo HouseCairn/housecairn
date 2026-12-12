@@ -20,6 +20,201 @@ The notes of each version are also published with it on the project's
 ```{release-fragments} upgrade
 ```
 
+## 0.7.0
+
+HouseCairn is still alpha software. This version strengthens the accounts: sessions with an idle and an absolute limit, which you can list and end, a log of the sign-ins and changes of your own account, a second factor that an owner can require for a home, the secrets of the authenticator apps encrypted in the database, cookies named with the `__Host-` prefix, phones of the mobile app that sign in again after 90 days, and passwords made of the name of the instance or of the person refused. The texts of the interface are shorter, in English and in French, and the image carries Debian security fixes of OpenSSL and glibc. Read the upgrade notes before updating: everyone signs in again once, five migrations run, one of which encrypts the authenticator secrets with a key derived from `SECRET_KEY`, and going back to 0.6.0 needs the backup made before.
+
+### New
+
+- **Account activity.** Security and sign-in leads to the log of your own account: each
+  sign-in and how (password, passkey, sign-in provider, second factor), sign-outs,
+  sign-ins refused for a wrong password or code (one line per hour with their number),
+  and the changes to your password, authenticator app, recovery codes and passkeys. Only
+  you see it; it holds no password, code or address, and goes with your account. The log of the instance counts, by the
+  hour, the sign-ins refused for addresses without an account, without the addresses.
+  See [Account activity](screens/account-activity.md).
+
+- **A stable API.** Every change to the code is now checked against the API schema of the
+  last release, published with this documentation: version 1 of the API only gets additions,
+  and a field, a route or a status that a client relies on can no longer go unnoticed. The
+  rules, and the deprecation period for what is to go (two minor releases and six
+  months), are in [Stability of the API](api/index.md#stability-of-the-api)
+  ([ADR 0096](adr/0096-contract-of-the-api-v1-checked-against-the-last-release.md)).
+
+- **Cookies that no other host can set.** Served at the root of a host name over HTTPS, the
+  session, CSRF, language, known device and messages cookies are now named with the `__Host-`
+  prefix, such as `__Host-sessionid`. A browser keeps such a cookie only when it is secure,
+  for the whole host and for no other: another site of the same domain, or a page over plain
+  HTTP, can no longer set or replace it. The language cookie is now secure too. Under a path
+  prefix, Home Assistant's Ingress included, and over plain HTTP, the names stay as they were
+  ([Cookie names](administration/url-prefix.md#cookie-names),
+  [ADR 0099](adr/0099-host-prefix-of-the-cookies.md)).
+
+- **Security: a phone signs in again after 90 days.** A phone of the mobile app now signs in again
+  in the browser 90 days after it was connected, however often it was used; renewing its access
+  no longer pushes this limit back. The phone keeps its homes and what it has not sent, and the
+  [Connected apps](screens/api-tokens.md#connected-apps) list shows it as expired. A
+  phone connected more than 90 days before the update signs in again at its next renewal. The
+  administrator sets another number of days with `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`: see
+  [Mobile app](administration/settings.md#mobile-app). OAuth tokens issued by the server
+  are no longer written to the log, even with `LOG_LEVEL=DEBUG`.
+
+- **Security: no passwords made of the name of the instance or of the person.** A password can no longer
+  contain `housecairn`, the name of the instance or the host of its public address, the
+  address or display name of the account, or the name of one of its homes, whatever the case
+  or accents, and with simple substitutions such as `h0usec4irn`. The check runs when a
+  password is set: sign-up, change, reset, invitations, the first-account screen,
+  `createsuperuser` and `changepassword`. Existing passwords stay valid. See
+  [Password policy](administration/passwords.md).
+
+- **Second factor required per home.** On **Household and roles**, an owner whose account has a second
+  factor can require one of every member: an authenticator app or a passkey, recovery codes
+  alone do not count. A member without one is sent to add one, keeps their other homes, and
+  their tokens and phone connections stop opening that home; the home leaves the calendar
+  feeds. While a home requires one, the last app or passkey of a member cannot be removed.
+  In the API, `requires_second_factor` reads the rule and, for an owner signed in, sets it; a
+  home refused for it answers `second_factor_required`. The rule is in the archive of the
+  home, as the sign-in provider: a restored home requires a second factor again, and an
+  archive made by 0.6.0 or earlier restores a home that requires none; the export format
+  stays version 4. See [Household](screens/household.md#second-factor).
+
+- **Security documentation.** The [Security](security/index.md) pages now hold the
+  threat model, the state of every OWASP ASVS 5.0 Level 1 and 2 requirement, the inventory of
+  the cryptography with the rotation of each key, and the classification of the data, with where
+  it lives and how long it is kept.
+
+- **Sessions.** **Security and sign-in, Sessions** lists the browsers where you are signed in,
+  with their last activity, and signs out one of them or all the others. A session now ends after
+  7 days without use and 30 days after its sign-in in any case, **Remember Me** or not; the
+  administrator sets other limits with `HOUSECAIRN_SESSION_IDLE_DAYS` and
+  `HOUSECAIRN_SESSION_MAX_DAYS`. Changing your password, or adding or removing a second factor,
+  signs out your other sessions. See [Sessions](screens/sessions.md).
+
+### Fixed
+
+- **Container image security fixes.** The image carries the Debian security fixes of OpenSSL (`libssl3t64` 3.5.10-1~deb13u1) and glibc (`libc6` 2.41-12+deb13u6), on amd64 and arm64. Update to the new image to get them.
+
+- **Security: invitation and password reset links masked in the logs.** Until now only the
+  address of a calendar feed was masked. The links of home and instance invitations, of email
+  confirmation and of password reset, and the code of a sign-in provider's callback, were
+  written in clear in the access log and in the warning of a 4xx answer; whoever could read
+  those logs could use a link before the person it was sent to. They are now masked in every
+  log of the application, the Referer and tracebacks included
+  ([Logging](security/logging.md)). **If you keep logs from earlier releases**, they
+  may hold links that still work: revoke the pending invitations and send them again, or wait
+  for them to expire, and delete or restrict those logs. A password reset link stops working
+  three days after it was sent, or once the password has changed. Your reverse proxy writes these addresses too: see
+  [Logs and the addresses that carry a secret](administration/reverse-proxy.md#logs-and-the-addresses-that-carry-a-secret).
+- **Every new account is in the audit log of the instance.** The entry "Account created" is now
+  written for each way an account is created (open sign-up, sign-in provider, setup screen,
+  invitation, `manage.py createsuperuser`), with the way it came in and nothing else.
+
+- **Shorter texts for the administration of the instance and the guide.** Each page of the
+  administration opens on one short line; a setting keeps a short help, its range, its default
+  and what it means for security, and folds the rest under **Details**. The guide opens on one
+  line, and the banner of the example home says only that its data is fictional.
+
+- **Shorter texts in rooms, items and stock.** The memory of a room shows an example in its
+  fields instead of a sentence under each, with **Add a stock item** next to the paint left
+  over. The item form folds its warranty, maintenance contract, links and notes, which open
+  when they hold something. **Which unit** of a stock item shows only with the unit **Other**.
+
+- **Shorter texts for the profile, the password, API tokens, sessions, account activity, notifications and calendar feeds.** Pages open on their title or one short line, a new password shows its two main rules (the others only when broken), and what a calendar feed shows is folded. The **Change** link under a season opens the settings of the home in a new tab, so the task or project being typed is not lost.
+
+- **Shorter texts in the budget and projects.** Each tab of the budget folds how it counts
+  under **How it is counted**, and an empty tab offers the button that fills it. The budget
+  of the upkeep no longer shows **Committed** and **Used**: a task has no quote, and what it
+  used is what it paid. The forms of projects, quotes and tasks show the currency symbol after each
+  amount, and nothing announces a connection that does not exist yet.
+
+- **Shorter texts for tasks, homes, the household, import and QR labels.** Field help holds a few words, pages open on their title, and the help under a season shows the hemisphere of the home with a **Change** link. On the upkeep budget, the gauge next to **Paid** now says **% paid**.
+
+- **Shorter texts.** The subtitles of More hold five words, empty states say one sentence, the
+  line under a photo field is the same everywhere ("JPEG, PNG or WebP, 10.0 MB max.
+  Location data is removed."), and an amount box shows the symbol of the currency instead of
+  a sentence under the form. The rule of a project's budget opens on demand, under
+  **How it is counted**.
+
+- **Security: a code of the authenticator app opens one sign-in only.** With the default cache,
+  each web process kept its own list of used codes, so a code used on one was accepted again on
+  the other for the rest of its 30 seconds. The step of each accepted code is now kept in the
+  database, whatever the cache. See [Security and sign-in](screens/security-and-sign-in.md).
+
+### Upgrade notes
+
+- **Five migrations and three new variables.** `accounts.0007` keeps the time step of the last
+  authenticator code each account used, `accounts.0008` encrypts the authenticator secrets
+  (below), `audit.0002` lets the audit log hold the entries of an account, `homes.0009` adds the
+  rule of the second factor, off for every home, and `projects.0005` only changes the help of a
+  field. Three environment variables are new, all optional: `HOUSECAIRN_SESSION_IDLE_DAYS`,
+  `HOUSECAIRN_SESSION_MAX_DAYS` and `HOUSECAIRN_MOBILE_REFRESH_MAX_DAYS`
+  ([Environment variables](administration/variables.md)). No dependency is new, and the export
+  format stays version 4.
+
+- **Security: the secrets of the authenticator apps and of the recovery codes are encrypted
+  in the database.** They were stored in the clear, so a copy of the database gave every
+  recovery code and every code of the apps. They are now encrypted with a key of their own
+  derived from `SECRET_KEY`, and the update encrypts those already set: nobody sets them
+  again. Removing a former key from `SECRET_KEY_FALLBACKS`, or restoring under another key,
+  now also stops the apps and the recovery codes set before; passkeys keep working. A backup made from this version restores the apps and the recovery codes
+  only under the same `SECRET_KEY`, or with it in `SECRET_KEY_FALLBACKS`: keep the key with the
+  backups (`/data/secret_key` when the instance generated it). See
+  [Rotate the key](administration/settings.md#rotate-the-key).
+
+- **New cookie names: everyone signs in again once.** On an instance served at the root over
+  HTTPS, the cookies take the `__Host-` prefix, so a browser signed in before the update is
+  signed out, and a form opened before it is refused once: load the page again. The language
+  chosen on the sign-in page goes back to the browser's once; the language a signed-in person
+  chose in their display preferences does not change. A browser already known to an account
+  stays known: its next sign-in sends no "new sign-in" alert. The phones of the mobile app and
+  the API tokens stay connected. Under a path prefix, nothing changes
+  ([Cookie names](administration/url-prefix.md#cookie-names)).
+
+- **Everyone signs in again once.** A browser signed in before the update is signed out at its
+  next request, so that every session has its start and can be ended from the list of
+  [Sessions](screens/sessions.md). The phones of the mobile app and the API tokens stay
+  connected. Two optional variables set the limits of a session, `HOUSECAIRN_SESSION_IDLE_DAYS`
+  (7 by default) and `HOUSECAIRN_SESSION_MAX_DAYS` (30): see
+  [Sessions](administration/settings.md#sessions).
+
+- **No home requires a second factor after the update.** The rule is off for every home, so
+  nobody is sent to add a second factor until an owner turns it on in **Household and roles**,
+  which only an owner whose own account has an authenticator app or a passkey can do. The members
+  of that home without one are then sent to add one, and their tokens and phones stop opening it
+  ([Household](screens/household.md#second-factor)).
+
+- **Phones of the mobile app connected more than 90 days ago sign in again.** The limit counts from
+  the sign-in of each phone, those connected before the update included: such a phone is refused
+  its next renewal, signs in again in the browser and keeps its homes and the changes it has not
+  sent; the phone shows **Sign in again**
+  ([Mobile app](administration/settings.md#mobile-app)).
+
+- **`/sync/info` gives `entity_types` and `min_sv`.** With the access token of a phone, the answer
+  now also lists the entity types the server carries and the lowest schema version that may write,
+  `1` in this version, as before: no phone loses the right to write. Both are
+  additions, which a client that does not read them ignores ([Sync API](api/sync.md)).
+
+- **Existing passwords stay valid.** The new rule on the words of a password applies only when a
+  password is set: nobody is asked to change theirs at the update
+  ([Password policy](administration/passwords.md)).
+
+- **The image.** Python stays 3.13.18 on the same base image; OpenSSL (`libssl3t64`, `openssl`,
+  `openssl-provider-legacy` 3.5.10-1~deb13u1) and glibc (`libc6`, `libc-bin` 2.41-12+deb13u6) are
+  upgraded from Debian's security source when the image is built, and the build fails if any of
+  them is below its fixed version. No Python package of the image changes.
+
+- **Shorter texts, in English and in French.** Many labels, help texts and empty states of the web
+  interface are shorter or have moved under **Details** or **How it is counted**: a habit or a
+  written procedure that quotes a sentence of the interface may no longer find it. What the screens
+  do is unchanged, apart from the fixes above.
+
+- **Going back to 0.6.0 needs the backup made before the update.** Version 0.6.0 does not know the
+  five migrations: run on the updated database, it would read the encrypted secrets as if they were
+  in the clear, and every code of the authenticator apps and every recovery code would be refused.
+  [Back up](administration/backup.md) before updating, as each update asks, and to go back, restore
+  that backup on 0.6.0 ([Update](administration/update.md)): what was done since the backup is lost,
+  the account activity included.
+
 ## 0.6.0
 
 HouseCairn is still alpha software. This version counts in the real cost of a done task the stock it used, at the unit prices of the day it was taken, and, when no amount is typed, what the task planned; the mobile app receives these values, so that it can show the same real cost. It also limits the open reports of read-only members only, restores the archives of 0.1.0 to 0.3.2 again, offers eleven more notification services and carries Debian security fixes in the image. Read the upgrade notes before updating: three migrations run, which change the real cost of the tasks already done, and going back to 0.5.2 needs the backup made before.
