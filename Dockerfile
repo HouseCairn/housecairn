@@ -7,7 +7,7 @@
 # together).
 
 # uv, to install the locked dependencies (ADR 0001). Same version as the CI.
-FROM ghcr.io/astral-sh/uv:0.13.11@sha256:1ea230654c80de5037be1cee4885211349a1cbae3606d4d69c9bd975783759e1 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
 
 # ---------------------------------------------------------------------------
 # Build stage: dependencies, design tokens, translations, static files.
