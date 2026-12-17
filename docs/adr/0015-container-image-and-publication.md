@@ -484,3 +484,33 @@ is published. Nothing could have been automatic here.
 Nothing is ignored and the threshold of the blocking scan is unchanged. When the
 base image is rebuilt with these fixes, the five packages leave the upgrade, and
 their floors stay.
+
+## Amendment, 2026-12-18: shadow fix
+
+**Finding.** From 2026-12-16, the daily `Image scan` of `edge` failed (runs
+49841169172 and 50045361738, image built from `b0c5330` on 2026-12-12). Grype
+matched one high vulnerability with a fix available:
+
+- `login.defs` and `passwd` `1:4.17.4-2+deb13u1`: CVE-2026-150246 (high), fixed
+  in `1:4.17.5-0+deb13u1` (DSA-6714-1, 2026-12-15, `trixie-security`);
+- the Python 3.13.18 interpreter: the nine CVEs of the amendments of 2026-11-28
+  and 2026-12-12, medium and below, unchanged.
+
+The image of `edge` was built before the advisory, so its upgrade step installed
+the previous fix; a rebuild would already pick up the new one, but nothing
+required it.
+
+**Base image.** The pinned `python:3.13.18-slim-trixie` index
+(`sha256:168d3a5d...`) is still the latest one on 2026-12-18 (Docker Hub, last
+updated on 2026-11-28). There is no digest to move to.
+
+**Changes.**
+
+- The floors of `login.defs` and `passwd` in the upgrade step of the final stage
+  move to `1:4.17.5-0+deb13u1`. Both packages were already upgraded from
+  `trixie-security`, where the fixed version is published for amd64 (`passwd`),
+  arm64 (`passwd`) and all architectures (`login.defs`) (`Packages` indexes read
+  on 2026-12-18).
+- `tests/test_image.py` lists the new floors.
+
+Nothing is ignored and the threshold of the blocking scan is unchanged.

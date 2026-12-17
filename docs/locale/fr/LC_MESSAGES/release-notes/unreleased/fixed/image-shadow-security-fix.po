@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+
+msgid "**Container image security fix.** The image carries the Debian security fix of shadow (`login.defs` and `passwd` 1:4.17.5-0+deb13u1), on amd64 and arm64. Update to the new image to get it."
+msgstr "**Correctif de sécurité de l'image de conteneur.** L'image embarque le correctif de sécurité Debian de shadow (`login.defs` et `passwd` 1:4.17.5-0+deb13u1), sur amd64 et arm64. Passez à la nouvelle image pour en bénéficier."

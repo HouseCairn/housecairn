@@ -92,9 +92,9 @@ def test_base_image_security_upgrades_have_a_floor() -> None:
 
 
 # Debian packages whose security fixes the final stage requires (docs/adr/0015,
-# amendments of 2026-11-08, 2026-11-28 and 2026-12-12): minimum version, and
-# whether the pinned base image lacks the fix, so the step upgrades it. A floor
-# only goes up; change it here and in the Dockerfile together.
+# amendments of 2026-11-08, 2026-11-28, 2026-12-12 and 2026-12-18): minimum
+# version, and whether the pinned base image lacks the fix, so the step upgrades
+# it. A floor only goes up; change it here and in the Dockerfile together.
 WATCHED_PACKAGES = {
     "libc6": ("2.41-12+deb13u6", True),
     "libc-bin": ("2.41-12+deb13u6", True),
@@ -103,8 +103,8 @@ WATCHED_PACKAGES = {
     "openssl-provider-legacy": ("3.5.10-1~deb13u1", True),
     "zlib1g": ("1:1.3.dfsg+really1.3.1-1+deb13u1", False),
     "libzstd1": ("1.5.7+dfsg-1+deb13u1", True),
-    "login.defs": ("1:4.17.4-2+deb13u1", True),
-    "passwd": ("1:4.17.4-2+deb13u1", True),
+    "login.defs": ("1:4.17.5-0+deb13u1", True),
+    "passwd": ("1:4.17.5-0+deb13u1", True),
 }
 
 
