@@ -82,20 +82,22 @@ RUN DEBUG=true .venv/bin/python manage.py build_design_tokens \
 FROM python:3.13.18-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 # Debian security fixes that the base image does not carry yet (docs/adr/0015,
-# amendments of 2026-11-08, 2026-11-28 and 2026-12-12). The Python image is
-# rebuilt some days after a Debian security advisory; until then, a fixable
-# vulnerability of the base image would be reported on every pull request, and
-# a high one would block them. Only the packages named here are upgraded, from
-# the base image's own trixie-security source, and the build fails if the
-# installed version is still below the fixed one. Remove a package from the
-# upgrade once the pinned base image carries its fix; its version floor stays.
+# amendments of 2026-11-08, 2026-11-28, 2026-12-12 and 2026-12-18). The Python
+# image is rebuilt some days after a Debian security advisory; until then, a
+# fixable vulnerability of the base image would be reported on every pull
+# request, and a high one would block them. Only the packages named here are
+# upgraded, from the base image's own trixie-security source, and the build
+# fails if the installed version is still below the fixed one. Remove a package
+# from the upgrade once the pinned base image carries its fix; its version
+# floor stays.
 # - libc6, libc-bin: CVE-2026-84243, CVE-2026-136270 (high) and six medium and
 #   low ones (DSA-6693-1), fixed in 2.41-12+deb13u6.
 # - libssl3t64, openssl, openssl-provider-legacy: nine high CVEs, among them
 #   CVE-2026-124709, and four medium ones (DSA-6682-1), fixed in
 #   3.5.10-1~deb13u1.
 # - libzstd1: CVE-2026-124851 (DSA-6657-1), fixed in 1.5.7+dfsg-1+deb13u1.
-# - login.defs, passwd: CVE-2026-135901 (DSA-6661-1), fixed in
+# - login.defs, passwd: CVE-2026-150246 (high, DSA-6714-1), fixed in
+#   1:4.17.5-0+deb13u1, after CVE-2026-135901 (DSA-6661-1), fixed in
 #   1:4.17.4-2+deb13u1.
 # Floor only, for a fix the pinned base image already carries, so that a base
 # image without it fails the build on every platform:
@@ -114,9 +116,9 @@ RUN apt-get update \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libzstd1)" \
         ge '1.5.7+dfsg-1+deb13u1' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' login.defs)" \
-        ge '1:4.17.4-2+deb13u1' \
+        ge '1:4.17.5-0+deb13u1' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' passwd)" \
-        ge '1:4.17.4-2+deb13u1' \
+        ge '1:4.17.5-0+deb13u1' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libc6)" \
         ge '2.41-12+deb13u6' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libc-bin)" \
