@@ -61,9 +61,10 @@ family, with an example address and a link to its page in the Apprise documentat
 
 - **Messaging**: DingTalk, Discord, Feishu, Flock, Fluxer, Google Chat, GroupMe, Guilded,
   Gupshup (WhatsApp), KakaoTalk, KOOK, Lark, LINE, Matrix, Mattermost, Microsoft Teams
-  (through a Power Automate workflow), Notifico (IRC), QQ, Revolt, Rocket.Chat, Ryver,
-  Slack, Stackfield, Telegram, Threema Gateway, Twist, Viber, Webex, WeChat Work, WeCom
-  bot, Whapi.Cloud (WhatsApp), WhatsApp Business, Zalo, Zoho Cliq, Zoom Team Chat, Zulip.
+  (through a Power Automate workflow), Notifico (IRC), QQ, Rocket.Chat, Ryver, Slack,
+  Stackfield, Stoat (formerly Revolt), Telegram, Threema Gateway, Twist, Viber, Webex,
+  WeChat Work, WeCom bot, Whapi.Cloud (WhatsApp), WhatsApp Business, Zalo, Zoho Cliq, Zoom
+  Team Chat, Zulip.
 - **Push notifications**: Bark, Chanify, Dot., IFTTT, Join, Kumulos, Lauther, LFG Alarm,
   Notifiarr, ntfy, OneSignal, Pingram, Prowl, Pushbullet, PushDeer, Pushed, PushMe,
   Pushover, PushPlus, Pushsafer, PushWard, Pushy, ServerChan, Signalgrid, Simplepush, Spug

@@ -62,7 +62,7 @@ SERVICES: tuple[Service, ...] = (
     _S(
         "Telegram",
         "messaging",
-        ("tgram",),
+        ("tgram", "telegram"),
         "tgram://555000111:token-of-the-bot/444333222",
         "elsewhere",
         "telegram",
@@ -172,11 +172,11 @@ SERVICES: tuple[Service, ...] = (
         "viber",
     ),
     _S(
-        "Revolt",
+        "Stoat (formerly Revolt)",
         "messaging",
-        ("revolt",),
-        "revolt://bot-token-0123456789/channel0123456789",
-        "elsewhere",
+        ("stoat", "stoats", "revolt", "revolts"),
+        "stoat://bot-token-0123456789/channel0123456789",
+        "self",
         "revolt",
     ),
     _S(

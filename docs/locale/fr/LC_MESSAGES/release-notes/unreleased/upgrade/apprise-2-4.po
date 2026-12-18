@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Apprise 2.4.0.** The notification library moves from 2.3.0 to 2.4.0. Revolt is now called Stoat: the **Notifications** screen lists it as Stoat (formerly Revolt), accepts `stoat://` addresses and a Stoat server of your own (`stoats://stoat.example.com/bot-token/channel`), and its messages go to `api.stoat.chat`. A channel saved with a `revolt://` address keeps working and keeps its name; there is nothing to change. Telegram accepts `telegram://` as well as `tgram://`. Apprise 2.4.0 adds seventeen services; none is offered yet, each waits for a review of its code."
+msgstr "**Apprise 2.4.0.** La bibliothèque de notifications passe de la version 2.3.0 à la 2.4.0. Revolt s'appelle désormais Stoat : l'écran **Notifications** le présente comme Stoat (anciennement Revolt), accepte les adresses `stoat://` et un serveur Stoat à vous (`stoats://stoat.example.com/bot-token/channel`), et ses messages partent vers `api.stoat.chat`. Un canal enregistré avec une adresse `revolt://` continue de fonctionner et garde son nom ; il n'y a rien à changer. Telegram accepte `telegram://` en plus de `tgram://`. Apprise 2.4.0 ajoute dix-sept services ; aucun n'est encore proposé, chacun attend la relecture de son code."

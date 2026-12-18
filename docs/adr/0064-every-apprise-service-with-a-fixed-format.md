@@ -7,8 +7,8 @@
 ## Context
 
 ADR 0043 accepted eleven services. People use many more (Microsoft Teams, Rocket.Chat,
-Zulip, Pushbullet, Bark, the SMS gateways of their operator), and Apprise 2.3.0, the
-version of `uv.lock`, has 189 plugins and 262 schemes (2.1.0, which this record first
+Zulip, Pushbullet, Bark, the SMS gateways of their operator), and Apprise 2.4.0, the
+version of `uv.lock`, has 206 plugins and 289 schemes (2.1.0, which this record first
 reviewed, had 171 and 240). A channel makes the server send a
 request to an address a person typed, so a service is only added after reading its plugin:
 the method, the host, the path, the format of the body, the headers, and the options of
@@ -56,17 +56,17 @@ Apprise with a new plugin fails that test until the plugin is reviewed here.
 **The Kodi plugin** keeps the version of its protocol in an attribute named `protocol`: the
 check that the scheme parsed is the one typed now reads the schemes of the class.
 
-### Inventory of Apprise 2.3.0
+### Inventory of Apprise 2.4.0
 
 "Requests" gives the methods the plugin uses and whether the host is fixed (the API of the
 provider, or one of its regions) or typed (the server of the person, under the guard).
 Some services have a fixed host by default and take a typed one in another form of the
-address: Microsoft Teams (workflows), Fluxer, Notifico, PushDeer and Better Stack. They are
-marked typed here, and those forms go through the guard of ADR 0059 like the others.
+address: Microsoft Teams (workflows), Fluxer, Notifico, PushDeer, Better Stack and Stoat. They
+are marked typed here, and those forms go through the guard of ADR 0059 like the others.
 
 | Schemes | Service | Verdict | Requests, or why refused |
 | --- | --- | --- | --- |
-| `tgram` | Telegram | admitted | POST, host fixed |
+| `tgram`, `telegram` | Telegram | admitted | POST, host fixed |
 | `discord` | Discord | admitted | POST, host fixed |
 | `slack` | Slack | admitted | GET/REQUEST, host fixed |
 | `matrix`, `matrixs` | Matrix | admitted | GET/POST/PUT, host typed |
@@ -80,7 +80,7 @@ marked typed here, and those forms go through the guard of ADR 0059 like the oth
 | `whatsapp` | WhatsApp (Business API) | admitted | POST, host fixed |
 | `line` | LINE | admitted | POST, host fixed |
 | `viber` | Viber | admitted | POST, host fixed |
-| `revolt` | Revolt | admitted | POST, host fixed |
+| `stoat`, `stoats`, `revolt`, `revolts` | Stoat (formerly Revolt) | admitted | POST, host typed (`api.stoat.chat` by default; a self-hosted server goes in front of the token, and `path=` is a typed prefix followed by a fixed path) |
 | `guilded` | Guilded | admitted | HTTPS POST, host fixed |
 | `fluxer`, `fluxers` | Fluxer | admitted | POST, host typed |
 | `flock` | Flock | admitted | POST, host fixed |
@@ -115,7 +115,7 @@ marked typed here, and those forms go through the guard of ADR 0059 like the oth
 | `pushdeer`, `pushdeers` | PushDeer | admitted | POST, host typed |
 | `pushme` | PushMe | admitted | POST, host fixed |
 | `pushplus`, `wecom` | PushPlus | admitted | POST, host fixed |
-| `schan` | ServerChan | admitted | POST, host fixed |
+| `schan` | ServerChan | admitted | POST, host fixed (the form of the SendKey picks `sctapi.ftqq.com` or a subdomain of `ft07.com`) |
 | `chanify` | Chanify | admitted | POST, host fixed |
 | `wxpusher` | WxPusher | admitted | POST, host fixed |
 | `wpush` | WPush | admitted | POST, host fixed |
@@ -216,11 +216,15 @@ marked typed here, and those forms go through the guard of ADR 0059 like the oth
 | `xmatters` | xMatters | admitted | POST, host typed |
 | `acs` | Azure Communication Services | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
 | `amqp`, `amqps` | AMQP | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (AMQP) |
+| `anypush` | anypush | refused | not admitted: new in Apprise 2.4.0 (POST to `anypush.app`), its options were not reviewed yet |
 | `aprs` | Aprs | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (APRS-IS) |
 | `awswhatsapp` | AWS End User Messaging Social (WhatsApp) | refused | uploads attachments to an S3 bucket named by the address and signs requests for AWS; the `:key` options of the address fill template fields (criterion 2); not reviewed further |
 | `bale` | Bale | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
 | `blink1` | blink(1) | refused | acts on the server itself, not on a service (a USB light of the server) |
 | `bluesky`, `bsky` | BlueSky | refused | publishes a public post by default: the reminders would be public |
+| `callmebot` | CallMeBot | refused | not admitted: new in Apprise 2.4.0 (GET with the message in the query, to one of five CallMeBot addresses that `mode=` picks, one of them a phone call), its options were not reviewed yet |
+| `callmemcp` | CallMeMCP | refused | not admitted: new in Apprise 2.4.0 (POST to `callmemcp.com`), its options were not reviewed yet |
+| `cups`, `cupss` | CUPS Printer | refused | acts on the server itself, not on a service: its local mode writes to the CUPS socket of the server, and the message is printed on paper |
 | `dbus`, `kde`, `qt` | DBus Notification | refused | acts on the server itself, not on a service (D-Bus desktop notification) |
 | `deltachat`, `deltachats` | Delta Chat | refused | not admitted: the PGP modes of the plugin were not reviewed |
 | `fcm` | Firebase Cloud Messaging | refused | reads a key file on the server (`keyfile=`) |
@@ -232,39 +236,60 @@ marked typed here, and those forms go through the guard of ADR 0059 like the oth
 | `growl` | Growl | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (GNTP) |
 | `hassio`, `hassios` | HomeAssistant | refused | needs a Home Assistant token, which carries every right of its user (golden rule 3) |
 | `instagram` | Instagram | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
+| `ipp`, `ipps` | IPP Printer | refused | sends a print job to a printer, at a path chosen whole by the address |
 | `irc`, `ircs` | IRC | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (IRC) |
 | `jira` | Jira | refused | an option (`action=`) chooses the method (DELETE) and the path of the request |
 | `json`, `jsons` | JSON | refused | generic webhook: the address chooses the method, the path, the headers and the fields |
 | `macosx` | MacOSX Notification | refused | acts on the server itself, not on a service (runs a program) |
 | `mastodon`, `mastodons`, `toot`, `toots` | Mastodon | refused | publishes a public post by default: the reminders would be public |
+| `max` | MAX | refused | not admitted: new in Apprise 2.4.0 (POST to `platform-api.max.ru` or `platform-api2.max.ru`, which `version=` picks), its options were not reviewed yet |
 | `misskey`, `misskeys` | Misskey | refused | publishes a public post by default: the reminders would be public |
 | `mqtt`, `mqtts` | MQTT Notification | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (MQTT) |
+| `nextmsg` | NextMsg | refused | not admitted: new in Apprise 2.4.0 (POST to `api.nextmsg.app`), its options were not reviewed yet |
 | `nostr` | Nostr | refused | publishes a public note to relays over WebSocket (`wss://`): not HTTP(S) or SMTP, and the reminders would be public |
 | `notica`, `noticas` | Notica | refused | its self-hosted form posts to a path chosen whole by the address |
+| `notifly` | Notifly | refused | the `:key` options of the address fill fields of the request (`payload_extras`, criterion 2); not reviewed further |
 | `notifyapp` | Notify! | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
 | `opsgenie` | Opsgenie | refused | an option (`action=`) chooses the method (DELETE) and the path of the request |
 | `opsimate`, `opsimates` | OpsiMate | refused | not admitted: new in Apprise 2.3.0, its plugin was not reviewed yet |
+| `opush` | Opush | refused | not admitted: new in Apprise 2.4.0 (POST to `opu.sh`), its options were not reviewed yet |
 | `pinglet`, `pinglets` | Pinglet | refused | posts to a path chosen whole by the address (prefix, namespace, topic) |
 | `reddit` | Reddit | refused | publishes a public post by default: the reminders would be public |
 | `rsyslog` | Remote Syslog | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (syslog over UDP or TCP) |
 | `session`, `sessions`, `sogs` | Session Open Group Server | refused | not admitted: no example could be checked in this review (keys of Session) |
 | `smpp`, `smpps` | SMPP | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (SMPP) |
+| `sparetext`, `sparetexts` | Sparetext | refused | not admitted: new in Apprise 2.4.0 (POST to `sparetext.dev` or to a typed host), its options were not reviewed yet |
 | `syslog` | Syslog | refused | acts on the server itself, not on a service (writes to the local log) |
+| `taskade` | Taskade | refused | not admitted: new in Apprise 2.4.0 (creates tasks in a project of `www.taskade.com`), its options were not reviewed yet |
+| `teltonika`, `teltonikas` | Teltonika | refused | not admitted: new in Apprise 2.4.0 (GET and POST to the typed host of a router, with a session it logs in to), its options were not reviewed yet |
+| `textbee` | textbee | refused | not admitted: new in Apprise 2.4.0 (POST to `api.textbee.dev`), its options were not reviewed yet |
 | `tweet`, `twitter`, `x` | Twitter | refused | publishes a public post by default: the reminders would be public |
 | `vapid` | Vapid Web Push Notifications | refused | reads a key file and a subscription file on the server (`keyfile=`, `subfile=`) |
+| `vikunja`, `vikunjas` | Vikunja | refused | creates or changes tasks in a project, and an option (`update=replace`) rewrites a task that exists; not reviewed further |
+| `vk` | VK (Vkontakte) | refused | not admitted: new in Apprise 2.4.0 (POST to `api.vk.ru`), its options were not reviewed yet |
+| `waha`, `wahas` | WAHA | refused | not admitted: new in Apprise 2.4.0 (POST to a typed host), its options were not reviewed yet |
 | `windows` | Windows Notification | refused | acts on the server itself, not on a service (Windows desktop notification) |
+| `wirepusher` | WirePusher | refused | an option (`image_url=`) puts an image from the network in the message (criterion 5), and `callback=` gives the provider an address to call; not reviewed further |
 | `xml`, `xmls` | XML | refused | generic webhook: the address chooses the method, the path, the headers and the fields |
 | `xmpp`, `xmpps` | XMPP | refused | not HTTP(S) or SMTP: its own protocol over a raw socket (XMPP) |
 
 ## Consequences
 
-- 148 services, 195 schemes, are accepted; 41 plugins, 67 schemes, are refused, each for a reason above.
+- 148 services, 199 schemes, are accepted; 58 plugins, 90 schemes, are refused, each for a reason
+  above.
 - Apprise 2.2.0 added twelve plugins and one scheme (`kudosity`, an alias of Burst SMS).
   Eleven of the plugins are admitted on the criteria above; Nostr is refused.
 - Apprise 2.3.0 added six plugins and seven schemes (Azure Communication Services, AWS
   WhatsApp, Bale, Instagram, Notify!, OpsiMate). None is admitted for now: each is refused
   for want of review, and a later record can admit it.
-- A service refused for want of review (Session, Delta Chat, and the six of Apprise 2.3.0)
-  can be admitted by a later record, after its review.
+- Apprise 2.4.0 added seventeen plugins and twenty-seven schemes. None of the new plugins is
+  admitted: CUPS, IPP, Notifly, Vikunja and WirePusher are refused for a reason read in their
+  code, the twelve others for want of review. Four schemes join admitted plugins: `telegram`,
+  an alias of `tgram`, and `stoat`, `stoats` and `revolts`: Revolt was renamed Stoat, and its
+  plugin now calls `api.stoat.chat` and takes a self-hosted server in front of the token. A
+  channel saved with `revolt://` keeps working and keeps the name of the service it was saved
+  with (Revolt); its messages now go to `api.stoat.chat`.
+- A service refused for want of review (Session, Delta Chat, the six of Apprise 2.3.0 and the
+  twelve of Apprise 2.4.0) can be admitted by a later record, after its review.
 - An update of Apprise that adds a plugin, or a scheme to a plugin, fails the tests until
   this table and the list say what to do with it.
