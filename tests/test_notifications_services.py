@@ -39,7 +39,7 @@ EXPECTED = {
     "webex": ("POST", "api.ciscospark.com"), "gchat": ("POST", "chat.googleapis.com"),
     "threema": ("POST", "msgapi.threema.ch"), "whatsapp": ("POST", "graph.facebook.com"),
     "line": ("POST", "api.line.me"), "viber": ("POST", "chatapi.viber.com"),
-    "revolt": ("POST", "api.revolt.chat"), "guilded": ("POST", "media.guilded.gg"),
+    "stoat": ("POST", "api.stoat.chat"), "guilded": ("POST", "media.guilded.gg"),
     "fluxer": ("POST", "api.fluxer.app"), "flock": ("POST", "api.flock.com"),
     "ryver": ("POST", "example-org.ryver.com"), "twist": ("POST", "api.twist.com"),
     "cliq": ("POST", "cliq.zoho.com"), "zoom": ("POST", "inbots.zoom.us"),
@@ -130,7 +130,7 @@ TYPED = [
     "nclouds", "nctalks", "synologys", "humhubs", "smseagles", "evolutions", "onebots",
     "gorushs", "parseps", "pjets", "lametrics", "embys", "jellyfins", "kodis", "enigma2s",
     "goalerts", "zulip", "workflows", "fluxer", "notifico", "pushdeer", "betterstack", "infobip",
-    "xmatters",
+    "xmatters", "stoat",
 ]  # fmt: skip
 # The form of the address that names the host, where the example names the provider.
 TYPED_FORMS = {
@@ -138,6 +138,7 @@ TYPED_FORMS = {
     "notifico": "notificos://{host}/1234/abcdef0123456789abcdef0123456789",
     "pushdeer": "pushdeers://{host}/abcdef0123456789abcdef0123456789",
     "betterstack": "betterstack://api-token-0123456789@{host}",
+    "stoat": "stoats://{host}/bot-token-0123456789/channel0123456789",
 }
 
 
@@ -329,6 +330,20 @@ class TestTypedHosts:
         sealed = outbound.seal(_typed_url(name, "typed.example.org"))
         assert outbound.deliver(sealed, title="t", body="b") is outbound.Outcome.PRIVATE
         assert connected == []
+
+
+class TestRevoltRenamedStoat:
+    """Apprise 2.4.0 renamed Revolt to Stoat: an address saved as `revolt://` still works."""
+
+    URL = "revolt://bot-token-0123456789/channel0123456789"
+
+    def test_a_revolt_address_reaches_the_api_of_stoat(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        assert outbound.parse(self.URL).scheme == "revolt"
+        answer = _Answer(monkeypatch)
+        outbound.deliver(outbound.seal(self.URL), title="Fixed", body="Body")
+        assert answer.calls[0] == ("POST", "api.stoat.chat")
 
 
 class TestMailServerOption:
