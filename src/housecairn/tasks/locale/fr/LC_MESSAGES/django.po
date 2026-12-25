@@ -1201,6 +1201,9 @@ msgstr[1] "%(counter)s jours avant la date"
 msgid "Then"
 msgstr "Ensuite"
 
+msgid "What you need"
+msgstr "Il faut"
+
 msgid "How to do it"
 msgstr "Comment faire"
 
@@ -1209,9 +1212,6 @@ msgstr "Détails"
 
 msgid "Notes"
 msgstr "Notes"
-
-msgid "What you need"
-msgstr "Il faut"
 
 msgid "Photos of the item"
 msgstr "Photos de l'équipement"
