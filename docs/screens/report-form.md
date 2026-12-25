@@ -11,7 +11,7 @@ one included; it is the only thing a view-only member writes. It is one tap from
   The file is checked by its content, not by its name; the location and every other
   piece of information hidden in it are removed; it counts in the storage of the home.
 
-**Send the report** shows the report and thanks you. A view-only member may have 20 open
+**Report the problem** shows the report and thanks you. A view-only member may have 20 open
 reports at the same time; wait for some to be dealt with before sending more. The manager and
 the members who may write have no limit, and a report made into a task no longer counts. The members who may write
 and have a notification channel are told (see the [guide](../guides/qr-labels.md)).
