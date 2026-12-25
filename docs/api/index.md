@@ -81,7 +81,10 @@ web interface: every request only sees the homes of its user
   `POST /api/v1/homes/<home id>/tasks/from-templates/` with `templates` (identifiers),
   and optionally `room` and `due_on`, makes one task per template in the language of the
   request and answers `201` with them; an unknown template is a `400` and makes none. It
-  needs a role that writes, and the `write` scope.
+  needs a role that writes, and the `write` scope. Each piece of equipment says whether it has
+  a tile in the first use (`start`); each template says whether it is a legal obligation of its
+  `region` (`obligation`) and the day its source was read (`source.read_on`, `YYYY-MM-DD`)
+  ([ADR 0105](../adr/0105-library-of-about-forty-pieces-of-equipment-and-obligations-by-country.md)).
 - **Tasks** of a home: `/api/v1/homes/<home id>/tasks/`, `.../occurrences/`,
   `.../contractors/` (name, `trade` from a list or `other` with `trade_other`, `phone`,
   `email`, `address`, `note`; `GET .../contractors/<id>/vcard/` gives the contact file) and

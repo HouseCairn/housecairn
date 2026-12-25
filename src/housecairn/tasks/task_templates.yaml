@@ -6,6 +6,12 @@
 # everyone. The file is checked against docs/_static/schemas/task-templates.schema.json
 # by tests/test_task_templates.py, and at start-up.
 #
+# A rule that is a legal obligation says `obligation: true`, names its `region`, and cites an
+# official source with the date it was read (`read_on`); see docs/adr/0105.
+#
+# `start: true` on a piece of equipment puts its tile in the first use (docs/adr/0103); the
+# others are found in Add from a template.
+#
 # No secret and no personal data here: only generic tasks and public sources.
 
 version: 1
@@ -13,32 +19,92 @@ version: 1
 equipment:
   - id: smoke-alarm
     name: {en: Smoke alarms, fr: Détecteurs de fumée}
+    start: true
   - id: co-alarm
     name: {en: Carbon monoxide alarms, fr: Détecteurs de monoxyde de carbone}
+    start: true
   - id: boiler
     name: {en: "Boiler (gas, oil or wood)", fr: "Chaudière (gaz, fioul ou bois)"}
+    start: true
   - id: fireplace
     name: {en: Fireplace or stove, fr: Cheminée ou poêle}
+    start: true
   - id: heat-pump
     name: {en: Heat pump or air conditioner, fr: Pompe à chaleur ou climatiseur}
+    start: true
   - id: forced-air
     name: {en: Forced-air heating or cooling, fr: Chauffage ou climatisation à air pulsé}
+    start: true
   - id: ventilation
     name: {en: Mechanical ventilation, fr: VMC}
+    start: true
   - id: water-heater
     name: {en: Hot water tank, fr: Chauffe-eau à accumulation}
+    start: true
   - id: water-softener
     name: {en: Water softener, fr: Adoucisseur d'eau}
+    start: true
   - id: gutters
     name: {en: Gutters, fr: Gouttières}
+    start: true
   - id: bathroom
     name: {en: Bathroom, fr: Salle de bain}
+    start: true
   - id: dryer
     name: {en: Tumble dryer, fr: Sèche-linge}
+    start: true
   - id: electrical
     name: {en: Electrical installation, fr: Installation électrique}
+    start: true
   - id: septic-tank
     name: {en: Septic tank, fr: Fosse septique}
+    start: true
+  - id: pellet-stove
+    name: {en: Pellet stove, fr: Poêle à granulés}
+  - id: heat-pump-water
+    name: {en: Air-to-water heat pump, fr: Pompe à chaleur air-eau}
+  - id: heat-recovery-ventilation
+    name: {en: Heat-recovery ventilation (double flux), fr: VMC double flux}
+  - id: radiators
+    name: {en: Water radiators, fr: Radiateurs à eau}
+  - id: gas-hose
+    name: {en: Gas cooker hose, fr: Tuyau de gaz de cuisinière}
+  - id: refrigerator
+    name: {en: Refrigerator, fr: Réfrigérateur}
+  - id: dishwasher
+    name: {en: Dishwasher, fr: Lave-vaisselle}
+  - id: washing-machine
+    name: {en: Washing machine, fr: Lave-linge}
+  - id: range-hood
+    name: {en: Range hood, fr: Hotte de cuisine}
+  - id: fire-extinguisher
+    name: {en: Fire extinguisher, fr: Extincteur}
+  - id: windows
+    name: {en: Windows and doors, fr: Fenêtres et portes}
+  - id: roof
+    name: {en: Roof, fr: Toiture}
+  - id: microstation
+    name: {en: Compact sewage treatment plant, fr: Microstation d'épuration}
+  - id: well
+    name: {en: Private well or borehole, fr: Puits ou forage privé}
+  - id: pool
+    name: {en: Swimming pool, fr: Piscine}
+  - id: solar-panels
+    name: {en: Solar panels, fr: Panneaux solaires}
+  - id: garage-door
+    name: {en: Automatic garage door or gate, fr: Porte de garage ou portail automatique}
+  - id: lawn-mower
+    name: {en: Petrol lawn mower, fr: Tondeuse thermique}
+  - id: robot-mower
+    name: {en: Robotic lawn mower, fr: Tondeuse robot}
+  - id: irrigation
+    name: {en: Irrigation system, fr: Arrosage automatique}
+  - id: hedges
+    name: {en: Hedges, fr: Haies}
+  - id: brush-clearing
+    name: {en: Legal brush clearing (forest-fire areas), fr: Débroussaillement obligatoire (zones à risque d'incendie)}
+  - id: diagnostics
+    name: {en: Property diagnostics (France), fr: Diagnostics immobiliers (France)}
 
 templates:
   - id: smoke-alarm-test
@@ -108,6 +174,7 @@ templates:
     minutes: 60
     materials: []
     region: FR
+    obligation: true
     note:
       en: >-
         In France, a yearly service by a qualified heating engineer is required by law for
@@ -120,6 +187,7 @@ templates:
     source:
       title: Service-Public.fr, Entretien annuel de la chaudière
       url: https://www.service-public.gouv.fr/particuliers/vosdroits/F20760
+      read_on: "2026-12-25"
 
   - id: chimney-sweep
     equipment: fireplace
@@ -130,6 +198,7 @@ templates:
     minutes: 60
     materials: []
     region: FR
+    obligation: true
     note:
       en: >-
         In France, sweeping by a qualified sweep is required at least once a year, and
@@ -144,6 +213,7 @@ templates:
     source:
       title: Service-Public.fr, Faire un feu dans une cheminée ou un poêle
       url: https://www.service-public.gouv.fr/particuliers/vosdroits/F32437
+      read_on: "2026-12-25"
 
   - id: heat-pump-service
     equipment: heat-pump
@@ -154,6 +224,7 @@ templates:
     minutes: 60
     materials: []
     region: FR
+    obligation: true
     note:
       en: >-
         In France, heat pumps and air conditioners of 4 to 70 kW must be serviced at least
@@ -164,6 +235,7 @@ templates:
     source:
       title: Ministère de la Transition écologique, Entretien et inspection des systèmes de chauffage et de climatisation
       url: https://www.ecologie.gouv.fr/politiques-publiques/entretien-inspection-systemes-chauffage-climatisation
+      read_on: "2026-12-25"
 
   - id: air-filter
     equipment: forced-air
@@ -369,3 +441,756 @@ templates:
     source:
       title: U.S. EPA, How to care for your septic system
       url: https://www.epa.gov/septic/how-care-your-septic-system
+
+  # ---- Heating (ADR 0105) ----
+
+  - id: pellet-stove-service
+    equipment: pellet-stove
+    title: {en: Have the pellet stove serviced, fr: Faire entretenir le poêle à granulés}
+    applies_to: {item_kind: equipment, room_kinds: [living]}
+    every: {interval: 1, unit: year}
+    minutes: 60
+    materials: []
+    region: FR
+    obligation: true
+    note:
+      en: >-
+        In France, a solid-fuel stove must be serviced at least every 12 months, and the
+        professional gives you a certificate to keep (Public Health Code, R1331-68 and
+        R1331-75). Elsewhere, follow the manufacturer and the rules of your country.
+      fr: >-
+        En France, un poêle à combustible solide est entretenu au moins tous les 12 mois, et
+        le professionnel remet une attestation à conserver (code de la santé publique,
+        R1331-68 et R1331-75). Ailleurs, suivez le fabricant et les règles de votre pays.
+    source:
+      title: Légifrance, Code de la santé publique, entretien des foyers et appareils de chauffage
+      url: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000047869233
+      read_on: "2026-12-25"
+
+  - id: pellet-stove-sweep
+    equipment: pellet-stove
+    title: {en: Have the stove flue swept, fr: Faire ramoner le conduit du poêle}
+    applies_to: {item_kind: equipment, room_kinds: [living]}
+    every: {interval: 1, unit: year}
+    minutes: 60
+    materials: []
+    region: FR
+    obligation: true
+    note:
+      en: >-
+        In France, flues are swept at least every 12 months (R1331-71); the sanitary rules of
+        your département may require more. Ask the town hall. Elsewhere, follow the rules of
+        your country.
+      fr: >-
+        En France, les conduits sont ramonés au moins tous les 12 mois (R1331-71) ; le
+        règlement sanitaire de votre département peut en exiger davantage. Demandez à la
+        mairie. Ailleurs, suivez les règles de votre pays.
+    source:
+      title: Légifrance, Code de la santé publique, ramonage des conduits de fumée
+      url: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000047869233
+      read_on: "2026-12-25"
+
+  - id: pellet-stove-hopper
+    equipment: pellet-stove
+    title: {en: Empty and clean the pellet hopper, fr: Vider et nettoyer le réservoir à granulés}
+    applies_to: {item_kind: equipment, room_kinds: [living]}
+    every: {interval: 1, unit: year}
+    season: spring
+    minutes: 30
+    materials:
+      - {en: Vacuum cleaner for ash, fr: Aspirateur à cendres}
+    note:
+      en: At the end of the heating season. Left-over pellets cake and block the screw, the plug and the air inlets.
+      fr: En fin de saison de chauffe. Les granulés restants s'agglomèrent et bloquent la vis, la bougie et les entrées d'air.
+    source:
+      title: ADEME, Installer et utiliser un poêle à granulés
+      url: https://librairie.ademe.fr/index.php?controller=attachment&id_attachment=4601&preview=1
+      read_on: "2026-12-25"
+
+  - id: heat-pump-water-service
+    equipment: heat-pump-water
+    title: {en: Have the air-to-water heat pump serviced, fr: Faire entretenir la pompe à chaleur air-eau}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor, utility]}
+    every: {interval: 2, unit: year}
+    minutes: 60
+    materials: []
+    region: FR
+    obligation: true
+    note:
+      en: >-
+        In France, heat pumps of 4 to 70 kW must be serviced one calendar year in two, except
+        those that only make hot water for one home. Elsewhere, follow the manufacturer.
+      fr: >-
+        En France, les pompes à chaleur de 4 à 70 kW sont entretenues une année civile sur
+        deux, sauf celles qui ne font que l'eau chaude d'un seul logement. Ailleurs, suivez le
+        fabricant.
+    source:
+      title: Ministère de la Transition écologique, Entretien et inspection des systèmes de chauffage et de climatisation
+      url: https://www.ecologie.gouv.fr/politiques-publiques/entretien-inspection-systemes-chauffage-climatisation
+      read_on: "2026-12-25"
+
+  - id: radiators-bleed
+    equipment: radiators
+    title: {en: Bleed the radiators, fr: Purger les radiateurs}
+    applies_to: {item_kind: equipment, room_kinds: [living, bedroom]}
+    every: {interval: 1, unit: year}
+    season: autumn
+    minutes: 30
+    materials:
+      - {en: "Bleed key, container and cloth", fr: "Clé de purge, récipient et chiffon"}
+    procedure:
+      en: Switch the boiler off and let the radiators cool. Open the bleed screw slowly until water runs, then close it and check the pressure of the circuit.
+      fr: Éteignez la chaudière et laissez refroidir les radiateurs. Ouvrez la vis de purge doucement jusqu'à ce que l'eau coule, refermez-la et contrôlez la pression du circuit.
+    source:
+      title: ENGIE, Purger un radiateur
+      url: https://particuliers.engie.fr/economies-energie/conseils-equipements-chauffage/conseils-radiateurs/purger-radiateur-gaz.html
+      read_on: "2026-12-25"
+
+  # ---- Ventilation ----
+
+  - id: hrv-filters-dust
+    equipment: heat-recovery-ventilation
+    title: {en: Dust the filters of the ventilation unit, fr: Dépoussiérer les filtres de la VMC double flux}
+    applies_to: {item_kind: equipment, room_kinds: [attic, utility]}
+    every: {interval: 6, unit: month}
+    minutes: 20
+    materials: []
+    note:
+      en: Switch the unit off first. Follow the maker's manual.
+      fr: Coupez d'abord l'alimentation. Suivez la notice du fabricant.
+    source:
+      title: Qualitel, Entretien du système de ventilation
+      url: https://www.qualitel.org/particuliers/conseils/comment-bien-assurer-lentretien-de-votre-systeme-de-ventilation
+      read_on: "2026-12-25"
+
+  - id: hrv-filters-replace
+    equipment: heat-recovery-ventilation
+    title: {en: Replace the filters of the ventilation unit, fr: Remplacer les filtres de la VMC double flux}
+    applies_to: {item_kind: equipment, room_kinds: [attic, utility]}
+    every: {interval: 1, unit: year}
+    season: summer
+    minutes: 20
+    materials:
+      - {en: Filters of the model of the unit, fr: Filtres du modèle de l'appareil}
+    note:
+      en: Once or twice a year, at least once after the pollen season; sooner in a town.
+      fr: Une à deux fois par an, au moins une fois après la saison des pollens ; plus tôt en ville.
+    source:
+      title: ADEME, Comment améliorer la qualité de l'air chez soi ?
+      url: https://librairie.ademe.fr/index.php?controller=attachment&id_attachment=11477
+      read_on: "2026-12-25"
+
+  - id: hrv-ducts
+    equipment: heat-recovery-ventilation
+    title: {en: Have the ventilation ducts cleaned, fr: Faire nettoyer les conduits de ventilation}
+    applies_to: {item_kind: equipment, room_kinds: [attic, utility]}
+    every: {interval: 5, unit: year}
+    minutes: 120
+    materials: []
+    note:
+      en: Every 5 to 10 years.
+      fr: Tous les 5 à 10 ans.
+    source:
+      title: Qualitel, VMC double flux
+      url: https://www.qualitel.org/particuliers/equipements-et-materiaux-maison/ventilation/vmc-double-flux
+      read_on: "2026-12-25"
+
+  # ---- Building ----
+
+  - id: roof-check
+    equipment: roof
+    title: {en: Have a roofer check the roof, fr: Faire contrôler la toiture par un couvreur}
+    applies_to: {item_kind: surface, room_kinds: [outdoor, attic]}
+    every: {interval: 1, unit: year}
+    minutes: 60
+    materials: []
+    note:
+      en: Every year and after a big storm. First look from the ground with binoculars; do not climb on the roof yourself.
+      fr: Chaque année et après une grosse tempête. Regardez d'abord depuis le sol avec des jumelles ; ne montez pas sur le toit vous-même.
+    source:
+      title: Qualitel, Entretien de toiture, façades et gouttières
+      url: https://www.qualitel.org/particuliers/conseils/bien-entretenir-les-facades-gouttieres-et-toiture-de-votre-maison
+      read_on: "2026-12-25"
+
+  - id: roof-moss
+    equipment: roof
+    title: {en: Have the moss cleaned off the roof, fr: Faire démousser la toiture}
+    applies_to: {item_kind: surface, room_kinds: [outdoor, attic]}
+    every: {interval: 3, unit: year}
+    minutes: 240
+    materials:
+      - {en: Biodegradable anti-moss product, fr: Produit antimousse biodégradable}
+    note:
+      en: Not with a pressure washer. A roofer works safely at height.
+      fr: Pas au nettoyeur haute pression. Un couvreur travaille en sécurité en hauteur.
+    source:
+      title: Qualitel, Entretien de toiture, façades et gouttières
+      url: https://www.qualitel.org/particuliers/conseils/bien-entretenir-les-facades-gouttieres-et-toiture-de-votre-maison
+      read_on: "2026-12-25"
+
+  - id: windows-upkeep
+    equipment: windows
+    title: {en: Clean and lubricate the windows and their hardware, fr: Nettoyer et lubrifier les fenêtres et leur quincaillerie}
+    applies_to: {item_kind: surface, room_kinds: [living, bedroom, hallway]}
+    every: {interval: 1, unit: year}
+    season: spring
+    minutes: 90
+    materials:
+      - {en: "Soft cloth, mild soap and lubricant", fr: "Chiffon doux, savon doux et lubrifiant"}
+    note:
+      en: Clean the weep holes of the frames too. Follow the instructions of the window maker.
+      fr: Dégagez aussi les trous d'évacuation des cadres. Suivez les consignes du fabricant des fenêtres.
+    source:
+      title: BC Housing, Residential window and door maintenance guide
+      url: https://www.bchousing.org/publications/Maintenance-Matters-04-Residential-Windows-Exterior-Doors.pdf
+      read_on: "2026-12-25"
+
+  - id: garage-door-reverse
+    equipment: garage-door
+    title: {en: Test the reversing of the garage door, fr: Tester le renversement de la porte de garage}
+    applies_to: {item_kind: equipment, room_kinds: [garage, outdoor]}
+    every: {interval: 1, unit: month}
+    minutes: 5
+    materials:
+      - {en: Board laid flat (a 2 by 4), fr: Planche posée à plat (type 2 x 4 pouces)}
+    procedure:
+      en: With the door open, lay a board flat on the floor in its path and close the door. It must reverse when it touches the board. Test again after any adjustment.
+      fr: Porte ouverte, posez une planche à plat au sol sur son passage et fermez la porte. Elle doit remonter au contact de la planche. Testez de nouveau après tout réglage.
+    source:
+      title: U.S. CPSC, 16 CFR Part 1211, instructions for garage door openers
+      url: https://www.ecfr.gov/current/title-16/part-1211/subpart-A
+      read_on: "2026-12-25"
+
+  - id: garage-door-photo-eye
+    equipment: garage-door
+    title: {en: Test the photo eyes of the garage door, fr: Tester les cellules de la porte de garage}
+    applies_to: {item_kind: equipment, room_kinds: [garage, outdoor]}
+    every: {interval: 1, unit: month}
+    minutes: 5
+    materials: []
+    procedure:
+      en: Close the door and wave a long object through the beam, the door must stop and reopen. Then clean the lenses with a dry cloth.
+      fr: Fermez la porte et passez un objet long dans le faisceau, la porte doit s'arrêter et se rouvrir. Nettoyez ensuite les lentilles avec un chiffon sec.
+    source:
+      title: International Door Association, Safety and maintenance
+      url: https://doors.org/find-a-qualified-professional/care-maintenance
+      read_on: "2026-12-25"
+
+  # ---- Water and sewage ----
+
+  - id: microstation-service
+    equipment: microstation
+    title: {en: Have the sewage plant serviced, fr: Faire entretenir la microstation}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor]}
+    every: {interval: 1, unit: year}
+    minutes: 90
+    materials: []
+    region: FR
+    note:
+      en: >-
+        In France, the guide of an approved plant states a check at least once a year; the
+        level of sludge tells when to empty it. A service contract is optional. Elsewhere,
+        follow the maker.
+      fr: >-
+        En France, le guide d'une microstation agréée prévoit un contrôle au moins une fois
+        par an ; le niveau de boues dit quand vidanger. Le contrat d'entretien est facultatif.
+        Ailleurs, suivez le fabricant.
+    source:
+      title: Ministère de la Transition écologique, Cadre d'agrément des dispositifs d'assainissement non collectif
+      url: https://www.assainissement-non-collectif.developpement-durable.gouv.fr/IMG/pdf/16_10_2023_-_cadre_de_la_procedure_d_evaluation_anc_-_vf.pdf
+      read_on: "2026-12-25"
+
+  - id: spanc-inspection
+    equipment: microstation
+    title: {en: Plan the public inspection of the sewage system, fr: Prévoir le contrôle du service d'assainissement}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor]}
+    every: {interval: 10, unit: year}
+    minutes: 60
+    materials: []
+    region: FR
+    obligation: true
+    note:
+      en: >-
+        In France, the public service for non-collective sewage (SPANC) inspects an installation
+        at least every 10 years; your commune sets the frequency and notifies you of the visit.
+        Elsewhere, follow the rules of your country.
+      fr: >-
+        En France, le service public d'assainissement non collectif (SPANC) contrôle une
+        installation au moins tous les 10 ans ; votre commune fixe la fréquence et vous
+        notifie la visite. Ailleurs, suivez les règles de votre pays.
+    source:
+      title: Service-Public.fr, Assainissement des eaux usées domestiques
+      url: https://www.service-public.gouv.fr/particuliers/vosdroits/F447
+      read_on: "2026-12-25"
+
+  - id: well-water-test
+    equipment: well
+    title: {en: Have the well water analysed, fr: Faire analyser l'eau du puits}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor]}
+    every: {interval: 1, unit: year}
+    minutes: 30
+    materials: []
+    region: FR
+    note:
+      en: >-
+        In France, an analysis by an approved laboratory is recommended at least once a year
+        for the water a family drinks from a private well. Elsewhere, follow your health
+        authority.
+      fr: >-
+        En France, une analyse par un laboratoire agréé est recommandée au moins une fois par
+        an pour l'eau qu'une famille boit d'un puits privé. Ailleurs, suivez votre autorité
+        sanitaire.
+    source:
+      title: Ministère de la Transition écologique, Puits et forages privés
+      url: https://side.developpement-durable.gouv.fr/digitalCollection/DigitalCollectionAttachmentDownloadHandler.ashx?documentId=623799&parentDocumentId=230658&skipCopyright=true&skipWatermark=true
+      read_on: "2026-12-25"
+
+  - id: irrigation-winterize
+    equipment: irrigation
+    title: {en: Drain the irrigation system before frost, fr: Purger l'arrosage automatique avant le gel}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor]}
+    every: {interval: 1, unit: year}
+    season: autumn
+    minutes: 60
+    materials:
+      - {en: Air compressor, fr: Compresseur d'air}
+    note:
+      en: Blow the lines out with compressed air; do not rely on drain valves alone.
+      fr: Soufflez les canalisations à l'air comprimé ; ne vous fiez pas aux seules vannes de purge.
+    source:
+      title: Colorado State University Extension, Preparing your sprinkler system for winter
+      url: https://extension.colostate.edu/resource/home-sprinkler-systems-preparing-your-sprinkler-system-for-winter
+      read_on: "2026-12-25"
+
+  - id: irrigation-spring
+    equipment: irrigation
+    title: {en: Inspect the irrigation system in spring, fr: Contrôler l'arrosage automatique au printemps}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor]}
+    every: {interval: 1, unit: year}
+    season: spring
+    minutes: 30
+    materials: []
+    note:
+      en: Inspect it before the first watering, to leave time for repairs.
+      fr: Contrôlez-le avant le premier arrosage, pour avoir le temps de réparer.
+    source:
+      title: Oregon State University Extension, Inspecting and maintaining irrigation systems
+      url: https://extension.oregonstate.edu/catalog/pub/em9869
+      read_on: "2026-12-25"
+
+  # ---- Swimming pool ----
+
+  - id: pool-water-test
+    equipment: pool
+    title: {en: Test the pool water, fr: Analyser l'eau de la piscine}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor]}
+    every: {interval: 1, unit: week}
+    season: summer
+    minutes: 10
+    materials:
+      - {en: Test kit or strips for pH and disinfectant, fr: Kit ou bandelettes pour le pH et le désinfectant}
+    note:
+      en: Check the pH and the disinfectant once or twice a week.
+      fr: Contrôlez le pH et le désinfectant une à deux fois par semaine.
+    source:
+      title: Bayrol, Le guide du traitement de votre piscine
+      url: https://www.bayrol.fr/sites/bayrol/files/product_file/2026-03/BAYROL_Guide-du-traitement-eau_FR.pdf
+      read_on: "2026-12-25"
+
+  - id: pool-filter-check
+    equipment: pool
+    title: {en: Check and backwash the pool filter, fr: Contrôler et contre-laver le filtre de la piscine}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor, utility]}
+    every: {interval: 1, unit: week}
+    season: summer
+    minutes: 15
+    materials: []
+    note:
+      en: In the season. A rising pressure on the gauge means the filter is clogging.
+      fr: En saison. Une pression qui monte au manomètre signale un filtre qui s'encrasse.
+    source:
+      title: Fédération des professionnels de la piscine, Guide d'utilisation de votre piscine
+      url: https://piscinesdumontblanc.fr/wp-content/uploads/2026/03/Guide-FPP-2026-PISCINE-MT-BLANC-WEB.pdf
+      read_on: "2026-12-25"
+
+  - id: pool-filter-descale
+    equipment: pool
+    title: {en: Clean the pool filter medium with a product, fr: Décolmater le média filtrant de la piscine}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor, utility]}
+    every: {interval: 1, unit: year}
+    season: spring
+    minutes: 60
+    materials:
+      - {en: Filter cleaning product, fr: Produit de décolmatage}
+    note:
+      en: The medium is also replaced from time to time, ask your pool professional.
+      fr: Le média se remplace aussi de temps en temps, demandez à votre pisciniste.
+    source:
+      title: Fédération des professionnels de la piscine, Guide d'utilisation de votre piscine
+      url: https://piscinesdumontblanc.fr/wp-content/uploads/2026/03/Guide-FPP-2026-PISCINE-MT-BLANC-WEB.pdf
+      read_on: "2026-12-25"
+
+  - id: pool-winterize
+    equipment: pool
+    title: {en: Put the pool into winter mode, fr: Hiverner la piscine}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor]}
+    every: {interval: 1, unit: year}
+    season: autumn
+    minutes: 120
+    materials: []
+    note:
+      en: When the water falls below about 12 °C. Too early spoils the water; too late risks frost damage.
+      fr: Quand l'eau passe sous 12 °C environ. Trop tôt abîme l'eau ; trop tard expose au gel.
+    source:
+      title: Fédération des professionnels de la piscine, Hivernage
+      url: https://www.propiscines.fr/je-suis-un-particulier/jentretiens-ma-piscine/preparer-ma-piscine-aux-changements-de-saison/hivernage
+      read_on: "2026-12-25"
+
+  - id: pool-safety-device
+    equipment: pool
+    title: {en: Check the safety device of the pool, fr: Vérifier le dispositif de sécurité de la piscine}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor]}
+    every: {interval: 1, unit: year}
+    season: spring
+    minutes: 15
+    materials: []
+    region: FR
+    obligation: false
+    note:
+      en: >-
+        In France, an uncovered private in-ground pool must have one safety device (barrier,
+        alarm, safety cover or shelter); the fine is 45,000 euros. The law sets no checking
+        interval: once a year is our suggestion, then follow your installer's note. Elsewhere,
+        follow the rules of your country.
+      fr: >-
+        En France, une piscine privée enterrée non couverte a un dispositif de sécurité
+        (barrière, alarme, couverture ou abri) ; l'amende est de 45 000 euros. La loi ne fixe
+        pas d'intervalle de contrôle : une fois par an est notre suggestion, puis suivez la
+        note de votre installateur. Ailleurs, suivez les règles de votre pays.
+    source:
+      title: Service-Public.fr, Dispositif de sécurité des piscines privées
+      url: https://www.service-public.gouv.fr/particuliers/vosdroits/F1722
+      read_on: "2026-12-25"
+
+  # ---- Garden and outdoors ----
+
+  - id: solar-check
+    equipment: solar-panels
+    title: {en: Look over the solar panels and the inverter, fr: Contrôler à vue les panneaux solaires et l'onduleur}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor, utility]}
+    every: {interval: 1, unit: year}
+    minutes: 20
+    materials: []
+    procedure:
+      en: From the ground, look for broken or dirty modules, leaves, loose fixings and shade from plants. In the technical room, look at the inverter and its breaker without opening them, and dust the vents. Do not climb on the roof.
+      fr: Depuis le sol, cherchez modules cassés ou sales, feuilles, fixations desserrées et ombre de la végétation. Dans le local, regardez l'onduleur et son disjoncteur sans les ouvrir, et dépoussiérez les grilles. Ne montez pas sur le toit.
+    source:
+      title: HESPUL via projet-panneaux-solaires.fr, Entretien et nettoyage
+      url: https://projet-panneaux-solaires.fr/entretien-nettoyage
+      read_on: "2026-12-25"
+
+  - id: mower-service
+    equipment: lawn-mower
+    title: {en: Service the lawn mower, fr: Réviser la tondeuse}
+    applies_to: {item_kind: equipment, room_kinds: [garage, outdoor]}
+    every: {interval: 1, unit: year}
+    season: spring
+    minutes: 60
+    materials:
+      - {en: "Engine oil, air filter and fuel filter", fr: "Huile moteur, filtre à air et filtre à carburant"}
+      - {en: Spark plug, fr: Bougie d'allumage}
+    note:
+      en: Oil and filters every year, spark plug every two years; the manual of your model comes first.
+      fr: Huile et filtres chaque année, bougie tous les deux ans ; la notice de votre modèle prime.
+    source:
+      title: University of Illinois Extension, Mower maintenance
+      url: https://extension.illinois.edu/lawns/mower-maintenance
+      read_on: "2026-12-25"
+
+  - id: mower-blade
+    equipment: lawn-mower
+    title: {en: Sharpen the mower blade, fr: Affûter la lame de la tondeuse}
+    applies_to: {item_kind: equipment, room_kinds: [garage, outdoor]}
+    every: {interval: 6, unit: month}
+    minutes: 30
+    materials: []
+    note:
+      en: At least twice a year, more often on a big lawn. Sharpen and balance the blade.
+      fr: Au moins deux fois par an, plus souvent sur une grande pelouse. Affûtez et équilibrez la lame.
+    source:
+      title: University of Florida IFAS, Lawn mower care and safety
+      url: https://gardeningsolutions.ifas.ufl.edu/care/tools-and-equipment/lawn-mower-care-and-safety
+      read_on: "2026-12-25"
+
+  - id: robot-mower-blades
+    equipment: robot-mower
+    title: {en: Replace the blades of the robot mower, fr: Remplacer les lames de la tondeuse robot}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor, garage]}
+    every: {interval: 4, unit: week}
+    minutes: 10
+    materials:
+      - {en: Blades and new screws of the model, fr: Lames et vis neuves du modèle}
+    note:
+      en: One maker gives 3 to 6 weeks for the main blades under normal conditions. Replace the screw with the blade, and follow your maker.
+      fr: Un fabricant indique 3 à 6 semaines pour les lames principales en conditions normales. Changez la vis avec la lame et suivez votre fabricant.
+    source:
+      title: Husqvarna, Automower blades replacement
+      url: https://www.husqvarna.com/us/support/articles/ka-01722
+      read_on: "2026-12-25"
+
+  - id: robot-mower-winter
+    equipment: robot-mower
+    title: {en: Clean the robot mower before winter storage, fr: Nettoyer la tondeuse robot avant l'hivernage}
+    applies_to: {item_kind: equipment, room_kinds: [outdoor, garage]}
+    every: {interval: 1, unit: year}
+    season: autumn
+    minutes: 60
+    materials:
+      - {en: Blades and new screws of the model, fr: Lames et vis neuves du modèle}
+    note:
+      en: Clean the body and the charging contacts, replace the blades and screws, store it dry and frost-free.
+      fr: Nettoyez le corps et les contacts de charge, changez lames et vis, rangez-la au sec et à l'abri du gel.
+    source:
+      title: Husqvarna, Automower winter maintenance and storage
+      url: https://www.husqvarna.com/us/support/articles/complete-winter-storage-guide-for-your-automower-robotic-lawn-mower-ka-70051
+      read_on: "2026-12-25"
+
+  - id: hedge-trim
+    equipment: hedges
+    title: {en: Trim the hedge, fr: Tailler la haie}
+    applies_to: {item_kind: surface, room_kinds: [outdoor]}
+    every: {interval: 1, unit: year}
+    season: summer
+    minutes: 120
+    materials:
+      - {en: Hedge trimmer or shears, fr: Taille-haie ou cisailles}
+    note:
+      en: Once a year for an informal hedge, one to three times for a formal one. Look for nests first; nesting birds are protected in many countries (in the UK the season is usually March to August).
+      fr: Une fois par an pour une haie libre, une à trois fois pour une haie taillée. Cherchez d'abord les nids ; les oiseaux qui nichent sont protégés dans de nombreux pays (au Royaume-Uni, de mars à août en général).
+    source:
+      title: Royal Horticultural Society, Pruning hedges
+      url: https://www.rhs.org.uk/plants/types/hedges/pruning-hedges
+      read_on: "2026-12-25"
+
+  - id: brush-clearing
+    equipment: brush-clearing
+    title: {en: Clear the brush around the house, fr: Débroussailler autour de la maison}
+    applies_to: {item_kind: surface, room_kinds: [outdoor]}
+    every: {interval: 1, unit: year}
+    season: spring
+    minutes: 480
+    materials: []
+    region: FR
+    obligation: true
+    note:
+      en: >-
+        In France, within 200 m of woods, heath or scrub classified at risk of fire, the owner
+        clears at least 50 m around buildings, every year (cut trees in winter, low plants up
+        to the end of spring). Check on the official map whether your plot is concerned; your
+        prefecture sets the details. Elsewhere, follow the rules of your country.
+      fr: >-
+        En France, à moins de 200 m de bois, landes ou garrigues classés à risque d'incendie,
+        le propriétaire débroussaille au moins 50 m autour des bâtiments, chaque année (arbres
+        en hiver, végétation basse jusqu'à la fin du printemps). Vérifiez sur la carte
+        officielle si votre terrain est concerné ; la préfecture fixe les détails. Ailleurs,
+        suivez les règles de votre pays.
+    source:
+      title: Service-Public.fr, Feux de forêt, débroussaillez votre terrain
+      url: https://www.service-public.gouv.fr/particuliers/actualites/A16955
+      read_on: "2026-12-25"
+
+  # ---- Appliances and safety ----
+
+  - id: fridge-coils
+    equipment: refrigerator
+    title: {en: Clean the coils of the refrigerator, fr: Nettoyer le condenseur du réfrigérateur}
+    applies_to: {item_kind: equipment, room_kinds: [kitchen]}
+    every: {interval: 6, unit: month}
+    minutes: 20
+    materials:
+      - {en: Vacuum cleaner and coil brush, fr: Aspirateur et brosse fine}
+    note:
+      en: Every six months to a year, more often with shedding pets.
+      fr: Tous les six mois à un an, plus souvent avec des animaux qui perdent leurs poils.
+    source:
+      title: U.S. Department of Energy, Purchasing and maintaining refrigerators and freezers
+      url: https://www.energy.gov/energysaver/purchasing-and-maintaining-refrigerators-and-freezers
+      read_on: "2026-12-25"
+
+  - id: dishwasher-deep-clean
+    equipment: dishwasher
+    title: {en: Clean the dishwasher thoroughly, fr: Nettoyer le lave-vaisselle à fond}
+    applies_to: {item_kind: equipment, room_kinds: [kitchen]}
+    every: {interval: 2, unit: month}
+    minutes: 30
+    materials:
+      - {en: Descaling and degreasing cleaner for dishwashers, fr: Nettoyant détartrant et dégraissant pour lave-vaisselle}
+    procedure:
+      en: Rinse the spray arms, descale and degrease the tub, wipe the door seals with a soft cloth.
+      fr: Rincez les bras d'aspersion, détartrez et dégraissez la cuve, essuyez les joints de porte avec un chiffon doux.
+    note:
+      en: Every one to two months; look at the filter at each use.
+      fr: Tous les un à deux mois ; regardez le filtre à chaque utilisation.
+    source:
+      title: ADEME, Entretenez votre lave-vaisselle
+      url: https://epargnonsnosressources.gouv.fr/entretien/lave-vaisselle
+      read_on: "2026-12-25"
+
+  - id: washer-monthly
+    equipment: washing-machine
+    title: {en: Clean the washing machine, fr: Entretenir le lave-linge}
+    applies_to: {item_kind: equipment, room_kinds: [utility, bathroom, kitchen]}
+    every: {interval: 1, unit: month}
+    minutes: 20
+    materials: []
+    procedure:
+      en: Run an empty hot cycle (60 or 90 °C). Clean the drain filter and the detergent drawer, and wipe the door seal.
+      fr: Lancez un cycle à vide à haute température (60 ou 90 °C). Nettoyez le filtre de vidange et le bac à lessive, et essuyez le joint de porte.
+    source:
+      title: ADEME, Entretien du linge
+      url: https://agirpourlatransition.ademe.fr/particuliers/amenager-maison/entretenir/entretien-linge-conseils-sante-environnement
+      read_on: "2026-12-25"
+
+  - id: washer-descale
+    equipment: washing-machine
+    title: {en: Descale the washing machine, fr: Détartrer le lave-linge}
+    applies_to: {item_kind: equipment, room_kinds: [utility, bathroom, kitchen]}
+    every: {interval: 6, unit: month}
+    minutes: 10
+    materials:
+      - {en: White vinegar or descaler, fr: Vinaigre blanc ou détartrant}
+    note:
+      en: One to three times a year, depending on the hardness of the water. Run an empty hot cycle with the product.
+      fr: Une à trois fois par an, selon la dureté de l'eau. Lancez un cycle à vide à haute température avec le produit.
+    source:
+      title: ADEME, Entretien du linge
+      url: https://agirpourlatransition.ademe.fr/particuliers/amenager-maison/entretenir/entretien-linge-conseils-sante-environnement
+      read_on: "2026-12-25"
+
+  - id: hood-filter
+    equipment: range-hood
+    title: {en: Wash the grease filter of the range hood, fr: Laver le filtre à graisse de la hotte}
+    applies_to: {item_kind: equipment, room_kinds: [kitchen]}
+    every: {interval: 3, unit: month}
+    minutes: 15
+    materials:
+      - {en: Dish soap, fr: Liquide vaisselle}
+    note:
+      en: Metal mesh filters go in the dishwasher or soak in warm soapy water. Replace a filter that cannot be washed.
+      fr: Les filtres en mailles métalliques vont au lave-vaisselle ou trempent dans de l'eau chaude savonneuse. Remplacez un filtre qui ne se lave pas.
+    source:
+      title: Building America Solution Center, Clean or replace range hood filter
+      url: https://basc.pnnl.gov/diy-guides/clean-or-replace-range-hood-filter
+      read_on: "2026-12-25"
+
+  - id: extinguisher-check
+    equipment: fire-extinguisher
+    title: {en: Check the fire extinguisher, fr: Contrôler l'extincteur}
+    applies_to: {item_kind: equipment, room_kinds: [kitchen, hallway, garage]}
+    every: {interval: 1, unit: month}
+    minutes: 5
+    materials: []
+    procedure:
+      en: It is in its place and easy to reach, the pin and seal are intact, the gauge is in the green, it feels full, and it shows no corrosion or damage.
+      fr: Il est à sa place et accessible, la goupille et le plomb sont intacts, le manomètre est dans le vert, il paraît plein, et il ne présente ni corrosion ni dommage.
+    source:
+      title: NFPA, Comprehensive guide to portable fire extinguishers
+      url: https://www.nfpa.org/en/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers
+      read_on: "2026-12-25"
+
+  - id: gas-hose-check
+    equipment: gas-hose
+    title: {en: Check the date on the gas hose, fr: Vérifier la date du tuyau de gaz}
+    applies_to: {item_kind: equipment, room_kinds: [kitchen]}
+    every: {interval: 1, unit: year}
+    minutes: 5
+    materials: []
+    region: FR
+    note:
+      en: >-
+        In France, the order of 23 February 2018 (article 11) says a flexible gas hose is
+        replaced if damaged and, in any case, before the replacement date written on its
+        sleeve, for the installations it covers. Elsewhere, follow the rules of your country.
+      fr: >-
+        En France, l'arrêté du 23 février 2018 (article 11) prévoit qu'un tuyau flexible de gaz
+        est remplacé s'il est détérioré et, dans tous les cas, avant la date limite inscrite sur
+        sa gaine, pour les installations qu'il couvre. Ailleurs, suivez les règles de votre pays.
+    source:
+      title: Légifrance, Arrêté du 23 février 2018, article 11
+      url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000036669948
+      read_on: "2026-12-25"
+
+  # ---- Property diagnostics, when you sell or let (France) ----
+
+  - id: diag-dpe
+    equipment: diagnostics
+    title: {en: Renew the energy performance diagnostic (DPE), fr: Renouveler le diagnostic de performance énergétique (DPE)}
+    applies_to: {item_kind: equipment, room_kinds: [other]}
+    every: {interval: 10, unit: year}
+    minutes: 60
+    materials: []
+    region: FR
+    obligation: true
+    note:
+      en: >-
+        In France, a DPE is required to sell or let and is valid 10 years (those made from
+        1 January 2018 to 30 June 2021 have not been valid since 1 January 2025). Only needed
+        when you sell or let. Elsewhere, follow the rules of your country.
+      fr: >-
+        En France, le DPE est exigé pour vendre ou louer et vaut 10 ans (ceux faits du 1er
+        janvier 2018 au 30 juin 2021 ne sont plus valables depuis le 1er janvier 2025).
+        Seulement quand vous vendez ou louez. Ailleurs, suivez les règles de votre pays.
+    source:
+      title: Service-Public.fr, Diagnostic de performance énergétique (DPE)
+      url: https://www.service-public.gouv.fr/particuliers/vosdroits/F16096
+      read_on: "2026-12-25"
+
+  - id: diag-electricity
+    equipment: diagnostics
+    title: {en: Renew the electrical installation diagnostic, fr: Renouveler le diagnostic de l'installation électrique}
+    applies_to: {item_kind: equipment, room_kinds: [other]}
+    every: {interval: 3, unit: year}
+    minutes: 60
+    materials: []
+    region: FR
+    obligation: true
+    note:
+      en: >-
+        In France, required to sell or let only when the installation is more than 15 years old;
+        valid 3 years for a sale and 6 years for a lease, and a Consuel certificate under 6 years
+        old can replace it for a lease. Only needed when you sell or let (3 years covers both).
+        Elsewhere, follow the rules of your country.
+      fr: >-
+        En France, exigé pour vendre ou louer seulement quand l'installation a plus de 15 ans ;
+        valable 3 ans pour une vente et 6 ans pour une location, et une attestation Consuel de
+        moins de 6 ans peut le remplacer pour une location. Seulement quand vous vendez ou louez
+        (3 ans couvre les deux). Ailleurs, suivez les règles de votre pays.
+    source:
+      title: Service-Public.fr, Diagnostic de l'installation intérieure d'électricité
+      url: https://www.service-public.gouv.fr/particuliers/vosdroits/F18692
+      read_on: "2026-12-25"
+
+  - id: diag-gas
+    equipment: diagnostics
+    title: {en: Renew the gas installation diagnostic, fr: Renouveler le diagnostic de l'installation de gaz}
+    applies_to: {item_kind: equipment, room_kinds: [other]}
+    every: {interval: 3, unit: year}
+    minutes: 60
+    materials: []
+    region: FR
+    obligation: true
+    note:
+      en: >-
+        In France, required to sell or let only when the installation is more than 15 years old;
+        valid 3 years for a sale and 6 years for a lease, and a conformity certificate under 3
+        years old can replace it. Only needed when you sell or let (3 years covers both).
+        Elsewhere, follow the rules of your country.
+      fr: >-
+        En France, exigé pour vendre ou louer seulement quand l'installation a plus de 15 ans ;
+        valable 3 ans pour une vente et 6 ans pour une location, et un certificat de conformité
+        de moins de 3 ans peut le remplacer. Seulement quand vous vendez ou louez (3 ans couvre
+        les deux). Ailleurs, suivez les règles de votre pays.
+    source:
+      title: Service-Public.fr, Diagnostic de l'installation intérieure de gaz
+      url: https://www.service-public.gouv.fr/particuliers/vosdroits/F17337
+      read_on: "2026-12-25"

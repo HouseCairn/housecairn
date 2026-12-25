@@ -265,6 +265,29 @@ class TestStepThree:
         page = client.get(equipment_url(furnished)).content.decode()
         assert page.count("Added") == 2
 
+    def test_sent_again_in_another_language_it_makes_nothing_twice(
+        self, alice: User, furnished: Home
+    ) -> None:
+        """What a French page made is found when the same page is sent in English."""
+        client_of(alice, "fr").post(equipment_url(furnished), {"equipment": ["smoke-alarm"]})
+        tasks = Task.objects.filter(home=furnished).count()
+        items = Item.objects.filter(home=furnished).count()
+        assert tasks
+        assert onboarding.is_added(furnished, "smoke-alarm")
+        client_of(alice, "en").post(equipment_url(furnished), {"equipment": ["smoke-alarm"]})
+        assert Task.objects.filter(home=furnished).count() == tasks
+        assert Item.objects.filter(home=furnished).count() == items
+
+    def test_the_tiles_are_the_common_equipment_and_the_rest_is_in_the_library(
+        self, alice: User, furnished: Home
+    ) -> None:
+        library = task_templates.library()
+        page = client_of(alice).get(equipment_url(furnished)).content.decode()
+        assert page.count('name="equipment"') == len(library.starting)
+        assert 'value="smoke-alarm"' in page
+        assert 'value="pool"' not in page
+        assert len(library.starting) < len(library.equipment)
+
     def test_in_french_the_item_and_tasks_are_in_french(self, alice: User, furnished: Home) -> None:
         client_of(alice, "fr").post(equipment_url(furnished), {"equipment": ["smoke-alarm"]})
         assert Item.objects.filter(home=furnished, name="Détecteurs de fumée").exists()

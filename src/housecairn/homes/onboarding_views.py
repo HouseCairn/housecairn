@@ -183,7 +183,7 @@ class StartEquipmentView(StepView):
                 "added": onboarding.is_added(self.home, equipment.id),
                 "checked": equipment.id in chosen,
             }
-            for equipment in library.equipment
+            for equipment in library.starting
         ]
 
     def show(self) -> HttpResponse:

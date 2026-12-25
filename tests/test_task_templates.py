@@ -1,11 +1,13 @@
 """The library of task templates and the tasks it makes (docs/adr/0049)."""
 
 import copy
+import datetime
 import json
 import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import jsonschema
 import pytest
@@ -46,6 +48,9 @@ def test_the_schema_refuses_a_template_without_a_source_or_a_language() -> None:
         lambda t: t["source"].update(url="http://example.com"),
         lambda t: t.update(region="FR") or t.pop("note", None),
         lambda t: t["every"].update(unit="fortnight"),
+        lambda t: t.update(obligation=True),
+        lambda t: t.update(region="FR", note=t["title"]) or t["source"].pop("read_on", None),
+        lambda t: t["source"].update(read_on="yesterday"),
     ):
         broken = raw()
         change(broken["templates"][0])
@@ -73,11 +78,61 @@ def test_every_interval_has_its_source_and_a_regional_rule_says_so() -> None:
             assert "Ailleurs" in template.note.fr
 
 
+def test_the_library_covers_about_forty_pieces_of_equipment() -> None:
+    found = task_templates.library()
+    assert len(found.equipment) >= 35
+    assert len(found.templates) >= 60
+    # The first use keeps a short list of tiles; the rest is found in Add from a template.
+    assert 10 <= len(found.starting) <= 16
+    assert {"pool", "pellet-stove", "brush-clearing", "diagnostics"} <= {
+        e.id for e in found.equipment
+    }
+    assert not {"pool", "brush-clearing", "diagnostics"} & {e.id for e in found.starting}
+
+
+def test_every_rule_of_a_country_names_it_and_dates_its_reading() -> None:
+    for template in task_templates.library().templates:
+        if template.region:
+            assert re.fullmatch(r"[A-Z]{2}", template.region), template.id
+            assert template.read_on, template.id
+            assert template.note is not None
+            assert "Elsewhere" in template.note.en, template.id
+            assert "Ailleurs" in template.note.fr, template.id
+        if template.read_on:
+            assert datetime.date.fromisoformat(template.read_on) <= datetime.date.today()
+
+
+def test_an_obligation_cites_an_official_source_of_its_country() -> None:
+    obligations = [t for t in task_templates.library().templates if t.obligation]
+    assert {"boiler-service", "chimney-sweep", "brush-clearing", "diag-dpe"} <= {
+        t.id for t in obligations
+    }
+    for template in obligations:
+        host = urlsplit(template.source_url).hostname or ""
+        assert template.region == "FR", template.id
+        assert host.endswith(task_templates.OFFICIAL_HOSTS), template.id
+        assert template.read_on, template.id
+
+
+def test_the_law_is_not_overstated() -> None:
+    found = {t.id: t for t in task_templates.library().templates}
+    # The law requires the presence of a pool safety device, not a yearly check of it.
+    assert not found["pool-safety-device"].obligation
+    # The electrical and gas diagnostics are only due when the installation is over 15 years old.
+    for template_id in ("diag-electricity", "diag-gas"):
+        note = found[template_id].note
+        assert note is not None
+        assert "15 years" in note.en, template_id
+        assert "15 ans" in note.fr, template_id
+
+
 def test_the_library_holds_no_secret_and_no_personal_data() -> None:
     text = json.dumps(raw(), ensure_ascii=False)  # the values, not the comments
     assert "@" not in text
     assert not re.search(r"(?i)password|token|secret|api[_-]?key", text)
-    assert not re.search(r"\+?\d[\d .-]{8,}\d", text)  # no phone number
+    # No phone number: neither a date nor the digits of an address count as one.
+    prose = re.sub(r"https://\S+|\d{4}-\d{2}-\d{2}", "", text)
+    assert not re.search(r"\+?\d[\d .-]{8,}\d", prose)
 
 
 @pytest.mark.parametrize(
@@ -158,6 +213,29 @@ def test_the_smoke_alarm_battery_is_added_in_two_steps(alice: User, alice_home: 
     # Back to the list of tasks; under a path prefix, the prefix comes first.
     assert done["Location"].endswith(tasks.removeprefix(settings.FORCE_SCRIPT_NAME or ""))
     assert Task.objects.filter(home=alice_home, title__icontains="battery").count() == 1
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("language", "label", "read"),
+    [
+        ("en", "legal obligation in FR", "Source read on"),
+        ("fr", "obligation légale en FR", "Source consultée le"),
+    ],
+)
+def test_a_legal_obligation_is_labelled_and_its_task_dates_its_source(
+    alice: User, alice_home: Home, language: str, label: str, read: str
+) -> None:
+    client = Client(HTTP_ACCEPT_LANGUAGE=language)
+    client.force_login(alice)
+    page = reverse("tasks:templates", kwargs={"home_id": alice_home.id})
+    shown = client.get(page).content.decode()
+    assert label in shown
+    assert 'value="brush-clearing"' in shown
+    client.post(page, {"templates": ["brush-clearing"]})
+    task = Task.objects.get(home=alice_home)
+    assert read in task.notes
+    assert "2026" in task.notes
 
 
 @pytest.mark.django_db
