@@ -363,7 +363,7 @@ class TestDeletion:
         html = signed_in.get(
             rooms("item-delete", home_id=alice_home.id, item_id=owner_item.id), {"next": edit}
         ).content.decode()
-        assert f'<a class="button button-secondary" href="{edit}">' in html
+        assert f'<a data-discard class="button button-secondary" href="{edit}">' in html
 
     def test_a_contractor_deleted_with_its_own_page_as_next_lands_on_the_list(
         self, signed_in: Client, alice: User, alice_home: Home
