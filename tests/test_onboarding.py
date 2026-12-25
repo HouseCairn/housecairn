@@ -306,6 +306,22 @@ class TestTheStepsWorkWithoutScript:
         assert 'type="submit"' in form
 
 
+class TestBackLinks:
+    def test_each_step_names_where_its_back_link_leads(self, alice: User, alice_home: Home) -> None:
+        client = client_of(alice)
+        today = reverse("tasks:today", kwargs={"home_id": alice_home.id})
+        cases = [
+            (reverse("homes:start"), reverse("homes:list"), "My homes"),
+            (rooms_url(alice_home), today, "Today"),
+            (equipment_url(alice_home), rooms_url(alice_home), "Rooms"),
+        ]
+        for page, target, label in cases:
+            html = client.get(page).content.decode()
+            back = html.split('class="back-link', 1)[1].split("</a>", 1)[0]
+            assert f'href="{target}"' in back, page
+            assert label in back, page
+
+
 class TestRoles:
     @pytest.mark.parametrize("role", [Role.OWNER, Role.MEMBER])
     def test_who_writes_in_the_home_goes_through_the_steps(
