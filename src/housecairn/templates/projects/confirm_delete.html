@@ -10,7 +10,7 @@
     <p>{{ message }}</p>
     <div class="button-row">
       <button type="submit" class="button-danger">{% translate "Delete" %}</button>
-      <a class="button button-secondary" href="{{ cancel_url }}">{% translate "Cancel" %}</a>
+      <a data-discard class="button button-secondary" href="{{ cancel_url }}">{% translate "Cancel" %}</a>
     </div>
   </form>
 {% endblock content %}

@@ -472,6 +472,9 @@ msgstr "Votre session a expiré. Rechargez la page pour vous reconnecter."
 msgid "Could not update. Try again."
 msgstr "Mise à jour impossible. Réessayez."
 
+msgid "You have unsaved changes. Leave this page and lose them?"
+msgstr "Vous avez des modifications non enregistrées. Quitter cette page et les perdre ?"
+
 msgid "Skip to content"
 msgstr "Aller au contenu"
 

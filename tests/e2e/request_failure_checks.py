@@ -11,13 +11,20 @@ the one of `upkeep_feedback_checks.py`:
   button back, never stacks a second message on a second try and keeps the Undo banner of a
   previous action; the message hides no button at 320, 360, 375 and 1280 px in French; the
   next try that succeeds clears it. Without script Done still posts.
+- `leaving`: a creation form (task, room) that was filled in asks before a link or a reload takes
+  it away; the question is the browser's own `confirm`, so that it also works on iOS, where
+  `beforeunload` is not reliable. It asks nothing of an intact form, of a form that was sent,
+  of a sheet that saves itself, or of an explicit Cancel; a form shown again with errors asks.
+  Nothing is stored. Without script nothing asks and the form posts.
 """
 
 import argparse
+import contextlib
 import re
 import sys
 
-from playwright.sync_api import Browser, Page, expect, sync_playwright
+from playwright.sync_api import Browser, Dialog, Page, expect, sync_playwright
+from playwright.sync_api import Error as PlaywrightError
 
 EMAIL = "feedback@example.com"
 PASSWORD = "correct-horse-battery-staple"
@@ -237,6 +244,142 @@ def without_script(browser: Browser, base: str) -> None:
     context.close()
 
 
+QUESTION = "You have unsaved changes. Leave this page and lose them?"
+
+
+class Asked:
+    """The dialogs of a page, answered as told: `accept` is what the person presses."""
+
+    def __init__(self, page: Page) -> None:
+        self.seen: list[tuple[str, str]] = []
+        self.accept = False
+        page.on("dialog", self._on)
+
+    def _on(self, dialog: Dialog) -> None:
+        self.seen.append((dialog.type, dialog.message))
+        dialog.accept() if self.accept else dialog.dismiss()
+
+    def reset(self, accept: bool = False) -> None:
+        self.seen = []
+        self.accept = accept
+
+
+def _to_rooms(page: Page) -> None:
+    page.locator("nav a").nth(1).click()
+    page.wait_for_load_state("load")
+
+
+def leaving(browser: Browser, base: str) -> None:
+    context = browser.new_context(viewport={"width": 390, "height": 900}, locale="en-GB")
+    page = context.new_page()
+    asked = Asked(page)
+    sign_in(page, base)
+    home = today(page, base).removesuffix("today/")
+    creation = f"{home}tasks/new/?next={home}"
+
+    def open_form(url: str) -> None:
+        asked.reset(accept=True)  # leaving whatever was typed on the page before
+        page.goto(url)
+        page.wait_for_load_state("load")
+        page.wait_for_timeout(300)  # the script remembers the form once the page is ready
+        asked.reset()
+
+    open_form(creation)
+    _to_rooms(page)
+    check(
+        asked.seen == [] and "/rooms/" in page.url,
+        f"intact form: a link leaves, asks nothing {asked.seen}",
+    )
+
+    open_form(creation)
+    page.fill("#id_title", "A task never sent")
+    page.locator("nav a").nth(1).click()
+    page.wait_for_timeout(300)
+    check(asked.seen == [("confirm", QUESTION)], f"typed task, link: the question {asked.seen}")
+    check("/tasks/new/" in page.url, "typed task, link, stay: still on the form")
+    check(
+        page.input_value("#id_title") == "A task never sent",
+        "typed task, stay: what was typed is there",
+    )
+    asked.reset(accept=True)
+    _to_rooms(page)
+    check(
+        "/rooms/" in page.url and len(asked.seen) == 1,
+        "typed task, leave: the link goes on, asked once",
+    )
+
+    open_form(creation)
+    page.click("#id_title")  # a reload asks only a page the person has used
+    page.fill("#id_title", "A task never sent")
+    with contextlib.suppress(PlaywrightError):  # held back by the question: that is the answer
+        page.reload(timeout=3000)
+    check(asked.seen == [("beforeunload", "")], f"typed task, reload: beforeunload {asked.seen}")
+
+    open_form(creation)
+    page.fill("#id_title", "A task sent")
+    page.locator("form [type=submit]:not(.visually-hidden)").first.click()
+    page.wait_for_load_state("load")
+    check(
+        asked.seen == [] and "/tasks/new/" not in page.url,
+        f"sent form: leaves without asking {asked.seen}",
+    )
+
+    open_form(creation)
+    page.evaluate("document.querySelector('form[data-task-form]').noValidate = true")
+    page.fill("#id_title", "")
+    page.locator("form [type=submit]:not(.visually-hidden)").first.click()
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(300)
+    asked.reset()
+    check(page.locator("[data-form-errors]").count() == 1, "refused form: the errors are shown")
+    page.locator("nav a").nth(1).click()
+    page.wait_for_timeout(300)
+    check(
+        len(asked.seen) == 1, f"refused form, link: asks, what was typed is only there {asked.seen}"
+    )
+
+    open_form(f"{home}rooms/new/?next={home}rooms/")
+    page.fill("#id_name", "A room never sent")
+    page.locator("nav a").nth(1).click()
+    page.wait_for_timeout(300)
+    check(len(asked.seen) == 1, f"typed room, link: the question {asked.seen}")
+
+    open_form(f"{home}items/")
+    page.locator("[data-item-list] a", has_text="Espresso machine").click()
+    page.locator("a", has_text="Edit the item").click()
+    page.wait_for_url(re.compile(r".*/edit/.*"))
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(300)
+    asked.reset()
+    page.fill("#id_serial_number", "SN-LEAVE-1")
+    expect(page.locator("#autosave-status")).to_have_text("Saved", timeout=5000)
+    _to_rooms(page)
+    check(asked.seen == [], f"sheet that saves itself: a link leaves without asking {asked.seen}")
+
+    open_form(f"{home}today/")
+    page.locator("a", has_text="Report a problem").first.click()
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(300)
+    asked.reset()
+    field = page.locator("main form textarea, main form input[type=text]").first
+    field.fill("A problem never sent")
+    page.locator("a[data-discard]").first.click()
+    page.wait_for_load_state("load")
+    check(asked.seen == [], f"explicit Cancel: leaves without asking {asked.seen}")
+    context.close()
+
+    context = browser.new_context(viewport={"width": 390, "height": 900}, java_script_enabled=False)
+    page = context.new_page()
+    asked = Asked(page)
+    sign_in(page, base)
+    page.goto(creation)
+    page.fill("#id_title", "A task sent without script")
+    page.locator("nav a").nth(1).click()
+    page.wait_for_load_state("load")
+    check(asked.seen == [] and "/rooms/" in page.url, "no script: nothing asks, the link leaves")
+    context.close()
+
+
 def _all(browser: Browser, base: str) -> None:
     failing(browser, base)
     timeout(browser, base)
@@ -246,7 +389,7 @@ def _all(browser: Browser, base: str) -> None:
     without_script(browser, base)
 
 
-CHECKS = {"failures": _all}
+CHECKS = {"failures": _all, "leaving": leaving}
 
 
 def main() -> None:

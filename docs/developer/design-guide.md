@@ -526,6 +526,32 @@ the way of that case; the token is not a promise against duplicates.
 
 A new creation form gets all this by its address alone: its route ends in `new/`.
 
+### Leaving a form that was filled in
+
+A form that was filled in and not sent **must** ask before a link or a reload takes it away,
+without which everything typed is lost in silence (the fields of a creation form are empty
+again on Back, `autocomplete="off"` above). `static/js/leave-warning.js` is loaded by
+`base.html` on every signed-in page, with its question in an attribute (translated), and asks
+through two doors, because neither is enough: `beforeunload` (a computer, Android) and a
+click on a link of the page, with the browser's own `confirm` (Safari on iOS does not honour
+`beforeunload` reliably, and a `confirm` is shown by every browser, read by screen readers
+and needs no markup).
+
+- It watches the forms that post and neither save themselves (`data-autosave`) nor work
+  through HTMX (`hx-*`): no attribute to add on a new creation form. A form is changed when a
+  field no longer holds what it held once the page was ready (a default a script fills in is
+  not a change); a form shown again with errors (`data-form-errors`) is changed from the start,
+  as what it holds is only there.
+- It asks nothing of an intact form, of a form being sent, of a sheet that saves itself, of a
+  link to the same page (`#anchor`), to another tab, or marked `data-discard`. **Every
+  Cancel link of a form carries `data-discard`**: pressing it is choosing to drop what was typed.
+- No draft: nothing is stored in the browser, so that nothing personal stays on a shared
+  phone. What it cannot do: the back gesture of iOS and closing the application or the tab on
+  iOS leave without asking, and a form restored by the browser after a reload counts as
+  untouched.
+- `tests/test_leave_warning.py` checks the page and the script; `tests/e2e/request_failure_checks.py
+  leaving` checks the behaviour in a browser, in CI.
+
 ## Current home
 
 Most households have one home; some have two or more (a second home, a rented
