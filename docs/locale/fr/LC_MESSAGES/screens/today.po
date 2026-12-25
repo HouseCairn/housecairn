@@ -23,6 +23,9 @@ msgstr "Aujourd'hui"
 msgid "What to do in a home, at `/h/<home id>/today/`. It is the screen to open every day, and the one the application opens on: the [start page](start-page.md) leads to it, with several homes on the [current home](my-home.md#the-current-home) or on all your homes together. **Today** is also linked from the [task list](tasks.md)."
 msgstr "Ce qu'il y a à faire dans un logement, sur `/h/<home id>/today/`. C'est l'écran à ouvrir chaque jour, et celui sur lequel l'application s'ouvre : la [page de départ](start-page.md) y mène, avec plusieurs logements sur le [logement courant](my-home.md#the-current-home) ou sur tous vos logements ensemble. **Aujourd'hui** est aussi relié depuis la [liste des tâches](tasks.md)."
 
+msgid "When a task due within 7 days lists a [stock item](stock.md) that is not in stock enough, a line above the tasks says it (*2 stock items to buy before “Change the filter”*) and **To buy** opens the [stock](stock.md) on that section."
+msgstr "Quand une tâche due dans les 7 jours liste un [article du stock](stock.md) dont il n'y a pas assez, une ligne au-dessus des tâches le dit (*2 articles à racheter avant « Changer le filtre »*) et **À racheter** ouvre le [stock](stock.md) sur cette section."
+
 msgid "The page is made of sections, in this order:"
 msgstr "La page est faite de sections, dans cet ordre :"
 

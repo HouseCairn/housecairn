@@ -1,0 +1,42 @@
+{% load i18n stock_extras navigation %}{# The section of Stock that opens the page: what is to buy, worked out (stock.to_buy), with "Bought" in the row and an add by name. #}
+<section aria-labelledby="to-buy-title">
+  <h2 id="to-buy-title">{% translate "To buy" %}{% if to_buy_rows %} <span class="small">({{ to_buy_rows|length }})</span>{% endif %}</h2>
+  {% if to_buy_rows %}
+    <ul class="card-list">
+      {% for row in to_buy_rows %}
+        <li class="row to-buy-row">
+          <span class="row-body">
+            <a class="row-title" href="{% url_with_next 'stock:detail' home_id=home.id article_id=row.article.id %}">{{ row.article.name }}</a>
+            <span class="row-text">{% blocktranslate with stocked=row.article|amount:row.stock %}{{ stocked }} in stock{% endblocktranslate %}{% if row.low %} · {% translate "Running low" %}{% endif %}{% for need in row.needs|slice:":2" %} · {% blocktranslate with title=need.title day=need.due_on|date:"SHORT_DATE_FORMAT" %}For “{{ title }}”, {{ day }}{% endblocktranslate %}{% endfor %}{% if not row.low and not row.needs %} · {% translate "Added by hand" %}{% endif %}</span>
+          </span>
+          {% if can_write %}
+            <form method="post" action="{% url 'stock:bought' home_id=home.id article_id=row.article.id %}" class="inline-form">
+              {% csrf_token %}
+              {% next_field %}
+              <label class="visually-hidden" for="bought-{{ row.article.id }}">{% blocktranslate with name=row.article.name %}Quantity of {{ name }} bought{% endblocktranslate %}</label>
+              <input type="number" id="bought-{{ row.article.id }}" name="quantity" value="{{ row.proposed|stringformat:'s' }}" min="0.01" step="0.01" inputmode="decimal">
+              <button type="submit" class="button-small">{% translate "Bought" %}</button>
+            </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">{% translate "Nothing to buy." %}</p>
+  {% endif %}
+  {% if can_write %}
+    <form method="post" action="{% url 'stock:to-buy-add' home_id=home.id %}" class="card to-buy-add">
+      {% csrf_token %}
+      {% next_field %}
+      <p>
+        <label for="to-buy-name">{% translate "Something to restock" %}</label>
+        <input type="text" id="to-buy-name" name="name" maxlength="120" required autocomplete="off">
+      </p>
+      <p>
+        <label for="to-buy-quantity">{% translate "Quantity" %}</label>
+        <input type="number" id="to-buy-quantity" name="quantity" value="1" min="0.01" step="0.01" inputmode="decimal" required>
+      </p>
+      <button type="submit" class="button-secondary">{% translate "Add to To buy" %}</button>
+    </form>
+  {% endif %}
+</section>

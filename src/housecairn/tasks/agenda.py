@@ -23,6 +23,7 @@ from housecairn.accounts.names import person_name
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
 from housecairn.rooms.models import Item
+from housecairn.stock import to_buy
 from housecairn.tasks import costs, recurrence, services
 from housecairn.tasks.models import (
     CLOSED_STATUSES,
@@ -186,6 +187,29 @@ def today_sections(
         if in_season:
             sections.append(Section("season", _("In season"), in_season))
     return sections
+
+
+@dataclass(frozen=True)
+class RestockNotice:
+    """On Today: stock items that a task due soon needs and that are not in stock enough."""
+
+    count: int
+    task_title: str
+    due_on: datetime.date
+
+
+RESTOCK_NOTICE_DAYS = 7
+
+
+def restock_notice(home: Home, *, day: datetime.date | None = None) -> RestockNotice | None:
+    """What to buy before the next task that lacks something, or nothing (docs/adr/0104)."""
+    needing = [row for row in to_buy.rows_of(home, day=day, days=RESTOCK_NOTICE_DAYS) if row.needs]
+    if not needing:
+        return None
+    first = min(
+        (row.needs[0] for row in needing), key=lambda need: (need.due_on, need.title.casefold())
+    )
+    return RestockNotice(len(needing), first.title, first.due_on)
 
 
 # ---------- My home ----------

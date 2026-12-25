@@ -26,7 +26,7 @@ from housecairn.homes.scoping import WebHomeScopedMixin
 from housecairn.rooms import conf
 from housecairn.rooms.models import Item
 from housecairn.rooms.services import items_of, rooms_of
-from housecairn.stock import forms, services
+from housecairn.stock import forms, services, to_buy
 from housecairn.stock.files import label_response
 from housecairn.stock.models import Article, Supplier
 from housecairn.tasks import materials as task_materials
@@ -104,6 +104,7 @@ class ArticleListView(HomeStockMixin, TemplateView):
         everything = not query and not low
         return super().get_context_data(
             **self.page(
+                to_buy_rows=to_buy.rows_of(self.home) if everything else [],
                 rows=rows,
                 query=query,
                 low=low,
@@ -116,6 +117,81 @@ class ArticleListView(HomeStockMixin, TemplateView):
             ),
             **kwargs,
         )
+
+
+# ---------- to buy ----------
+
+
+class ToBuyActionView(HomeStockMixin, View):
+    """An action of the To buy section: a POST from a row, then back to the section."""
+
+    require_write = True
+    http_method_names = ["post"]
+
+    def back(self) -> HttpResponse:
+        page = _url("list", home_id=self.home.id)
+        return redirect(navigation.stay(self.request, page))
+
+    def refuse(self, form: Any) -> HttpResponse:
+        for message in banner_messages(form):
+            messages.error(self.request, message)
+        return self.back()
+
+
+class ToBuyBoughtView(ToBuyActionView):
+    """Bought: the quantity comes into the stock, which takes the item off the list."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        article = self.get_article()
+        form = forms.QuantityToBuyForm(request.POST)
+        if not form.is_valid():
+            return self.refuse(form)
+        try:
+            to_buy.bought(request.user, article, form.cleaned_data["quantity"])
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            messages.success(request, _("Added to stock."))
+        return self.back()
+
+
+class ToBuyWantView(ToBuyActionView):
+    """Put a stock item on To buy, from its page."""
+
+    def back(self) -> HttpResponse:
+        page = _url("detail", home_id=self.home.id, article_id=self.kwargs["article_id"])
+        return redirect(navigation.stay(self.request, page))
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        article = self.get_article()
+        form = forms.QuantityToBuyForm(request.POST)
+        if not form.is_valid():
+            return self.refuse(form)
+        try:
+            to_buy.want(request.user, article, form.cleaned_data["quantity"])
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            messages.success(request, _("Added to To buy."))
+        return self.back()
+
+
+class ToBuyAddView(ToBuyActionView):
+    """Something to restock: a stock item by its name, created when it does not exist."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        form = forms.RestockNameForm(request.POST)
+        if not form.is_valid():
+            return self.refuse(form)
+        try:
+            to_buy.want_by_name(
+                request.user, self.home, form.cleaned_data["name"], form.cleaned_data["quantity"]
+            )
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            messages.success(request, _("Added to To buy."))
+        return self.back()
 
 
 class ArticleFormMixin(HomeStockMixin, FormView[Any]):

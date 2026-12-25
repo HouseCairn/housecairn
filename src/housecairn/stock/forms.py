@@ -125,3 +125,15 @@ class MovementForm(LabelAboveMixin, forms.Form):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.fields["occurred_on"].initial = timezone.localdate()
+
+
+class QuantityToBuyForm(forms.Form):
+    """The quantity bought, or to buy, from a row of To buy (a plain field in the row)."""
+
+    quantity = QuantityField(min_value=0)
+
+
+class RestockNameForm(QuantityToBuyForm):
+    """Something to restock: the name of a stock item, which is created if there is none."""
+
+    name = forms.CharField(max_length=120)

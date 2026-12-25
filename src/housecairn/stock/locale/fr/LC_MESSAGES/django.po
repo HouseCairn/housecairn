@@ -132,6 +132,12 @@ msgstr "Seulement avec l'unité Autre. Exemple : sac."
 msgid "threshold"
 msgstr "seuil"
 
+msgid "quantity to buy"
+msgstr "quantité à racheter"
+
+msgid "What was asked to buy, until it comes into stock."
+msgstr "Ce qu'on a demandé de racheter, jusqu'à l'entrée en stock."
+
 msgid "unit price"
 msgstr "prix unitaire"
 
@@ -233,6 +239,9 @@ msgstr "La quantité doit être supérieure à zéro."
 msgid "Only %(available)s in stock."
 msgstr "Il n'y en a que %(available)s en stock."
 
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
 msgctxt "stock filter"
 msgid "All"
 msgstr "Tous"
@@ -240,6 +249,12 @@ msgstr "Tous"
 msgctxt "stock filter"
 msgid "To buy"
 msgstr "À racheter"
+
+msgid "Added to stock."
+msgstr "Ajouté au stock."
+
+msgid "Added to To buy."
+msgstr "Ajouté à racheter."
 
 msgid "This file is too large."
 msgstr "Ce fichier est trop volumineux."
@@ -282,6 +297,36 @@ msgstr "Fournisseur supprimé."
 
 msgid "To buy"
 msgstr "À racheter"
+
+#, python-format
+msgid "%(stocked)s in stock"
+msgstr "%(stocked)s en stock"
+
+msgid "Running low"
+msgstr "Bientôt épuisé"
+
+#, python-format
+msgid "For “%(title)s”, %(day)s"
+msgstr "Pour « %(title)s », %(day)s"
+
+msgid "Added by hand"
+msgstr "Ajouté à la main"
+
+#, python-format
+msgid "Quantity of %(name)s bought"
+msgstr "Quantité achetée de %(name)s"
+
+msgid "Bought"
+msgstr "Acheté"
+
+msgid "Nothing to buy."
+msgstr "Rien à racheter."
+
+msgid "Something to restock"
+msgstr "Un article à racheter"
+
+msgid "Add to To buy"
+msgstr "Ajouter à racheter"
 
 msgid "Threshold"
 msgstr "Seuil"
@@ -378,6 +423,9 @@ msgstr "Ajouter l'article"
 
 msgid "Delete the stock item"
 msgstr "Supprimer l'article"
+
+msgid "All stock"
+msgstr "Tout le stock"
 
 msgid "Filter the stock"
 msgstr "Filtrer le stock"

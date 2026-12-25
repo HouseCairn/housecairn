@@ -57,8 +57,14 @@ msgstr "La quantité ne se saisit jamais : c'est la somme des mouvements. Sur la
 msgid "A **count dated in the past** states what is on the shelf now: its difference is worked out against the whole stock at the moment you record it, wherever the date puts the line in the history. The date only places the line."
 msgstr "Un **compte daté dans le passé** dit ce qu'il y a sur l'étagère maintenant : son écart se calcule avec tout le stock au moment où vous l'enregistrez, quelle que soit la place que la date donne à la ligne dans l'historique. La date ne fait que placer la ligne."
 
-msgid "Set a **threshold** to see which items are running out: they carry a **To buy** label, and **To buy** in the list keeps them."
-msgstr "Fixez un **seuil** pour voir quels articles s'épuisent : ils portent la mention **À racheter**, et **À racheter** dans la liste les isole."
+msgid "Set a **threshold** to see which items are running out: they carry a **To buy** label and go to the top of the **Stock** screen, in its **To buy** section."
+msgstr "Fixez un **seuil** pour voir ce qui va manquer : ces articles portent une étiquette **À racheter** et passent en tête de l'écran **Stock**, dans sa section **À racheter**."
+
+msgid "Know what to buy"
+msgstr "Savoir quoi racheter"
+
+msgid "The **Stock** screen opens on **To buy**: the items at or below their threshold, then those that a task due in the next 30 days needs more of than you have, each with its reason. At the shop, press **Bought** with the quantity (the one proposed is a start): it goes into the stock and the item leaves the list. **Something to restock** adds an item by its name, and **Add to To buy** on the page of an item does the same; a name that does not exist makes a stock item, so that a task can use it later. It stays a list of the stock, not a shopping list: there is no free text, no aisle and no price. When a task due within the week lacks stock, [Today](../screens/today.md) says so above the tasks."
+msgstr "L'écran **Stock** s'ouvre sur **À racheter** : les articles au seuil ou en dessous, puis ceux dont une tâche due dans les 30 prochains jours a besoin de plus que ce que vous avez, chacun avec sa raison. Au magasin, appuyez sur **Acheté** avec la quantité (celle proposée n'est qu'un point de départ) : elle entre en stock et l'article quitte la liste. **Un article à racheter** ajoute un article par son nom, et **Ajouter à racheter** sur la page d'un article fait de même ; un nom qui n'existe pas crée un article du stock, qu'une tâche pourra utiliser plus tard. Cela reste une liste du stock, pas une liste de courses : pas de texte libre, pas de rayon, pas de prix. Quand une tâche due dans la semaine manque de stock, [Aujourd'hui](../screens/today.md) le dit au-dessus des tâches."
 
 msgid "Let the tasks use the stock"
 msgstr "Laisser les tâches utiliser le matériel"

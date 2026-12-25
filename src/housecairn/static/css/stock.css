@@ -19,3 +19,24 @@
   height: auto;
   border-radius: var(--hc-radius-sm);
 }
+
+/* To buy, the top of Stock: the row keeps its quantity field and its button on one line
+   when there is room, and wraps under the name when there is not (320 px). */
+.to-buy-row {
+  flex-wrap: wrap;
+}
+
+.to-buy-row .row-body {
+  flex: 1 1 12rem;
+}
+
+.to-buy-row .inline-form {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-2);
+  margin: 0;
+}
+
+.to-buy-row .inline-form input[type="number"] {
+  width: 5.5rem;
+}

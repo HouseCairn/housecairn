@@ -4,6 +4,10 @@
 {% block content %}
   <h1>{% translate "Stock" %}</h1>
   {% tab_bar "rooms" %}
+  {% if to_buy_rows or rows and everything %}
+    {% include "stock/_to_buy.html" %}
+    <h2>{% translate "All stock" %}</h2>
+  {% endif %}
   {% translate "Filter the stock" as stock_label %}{% filter_tabs stock_label "low" low_key low_choices "" "q" %}
   <form method="get" class="filter-bar" role="search" {% live_form %}>
     {% if low %}<input type="hidden" name="low" value="1">{% endif %}

@@ -6,6 +6,9 @@
   {% load notifications_extras %}{% device_banner %}
   {% load reports_extras %}{% open_reports_line home %}
   {% tab_bar "today" %}
+  {% if restock %}
+    <p class="undo-banner" role="status"><span>{% blocktranslate count counter=restock.count with title=restock.task_title %}{{ counter }} stock item to buy before “{{ title }}”{% plural %}{{ counter }} stock items to buy before “{{ title }}”{% endblocktranslate %}</span><a class="button button-secondary button-small" href="{% url_with_next 'stock:list' home_id=home.id %}">{% translate "To buy" %}</a></p>
+  {% endif %}
   {% for section in sections %}
     <section aria-labelledby="section-{{ forloop.counter }}">
       <h2 id="section-{{ forloop.counter }}"{% if section.key == "overdue" %} class="section-overdue"{% endif %}>

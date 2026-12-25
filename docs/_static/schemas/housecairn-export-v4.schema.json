@@ -1267,6 +1267,13 @@
                       ],
                       "pattern": "^-?\\d+(\\.\\d+)?$"
                     },
+                    "wanted_quantity": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^-?\\d+(\\.\\d+)?$"
+                    },
                     "unit_price": {
                       "type": [
                         "string",
