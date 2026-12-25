@@ -1,0 +1,5 @@
+{% load i18n %}{# Where the person is in the first use (docs/adr/0103): `step` of `steps`. #}
+<div class="onboarding-steps">
+  <p class="small">{% blocktranslate trimmed %}Step {{ step }} of {{ steps }}{% endblocktranslate %}</p>
+  <div class="onboarding-bar" aria-hidden="true">{% for mark in "123" %}<span{% if forloop.counter <= step %} class="is-done"{% endif %}></span>{% endfor %}</div>
+</div>

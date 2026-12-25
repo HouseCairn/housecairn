@@ -49,6 +49,12 @@ Read-only members see the same page and none of the **Done** buttons.
 
 ## Nothing to do yet
 
-When Today has nothing to show, a card **Guide** under **Nothing to do for now.** offers
-**Open the guide**: the [guide](guide.md) walks through the application on an example home.
-The card goes as soon as Today shows a task.
+When Today has nothing to show, it says **Nothing to do for now.**, or, when open tasks have no
+date, how many: "Nothing planned soon: 5 tasks have no date.", with **Plan them**, which opens
+the list of the tasks. A home that has neither a room nor a task also offers **Set up the
+home**, the second step of [Add a home](new-home.md), to those who may change it. Below, a card
+**Guide** offers **Open the guide**: the [guide](guide.md) walks through the application on an
+example home. The card goes as soon as Today shows a task.
+
+Today is also where a person lands after the last step of [Add a home](new-home.md), and after
+joining a home from an invitation ("Welcome to Main house. Here is what needs doing.").

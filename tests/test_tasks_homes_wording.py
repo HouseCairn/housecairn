@@ -71,7 +71,12 @@ class TestTasks:
 
 class TestHomes:
     def test_the_home_form_holds_a_few_words(self, signed_in: Client) -> None:
-        html = get(signed_in, "homes:create")
+        # The one-page form stays for the example home of the guide; a new home starts with
+        # the first use in three steps, which keeps the same help (docs/adr/0103).
+        start = get(signed_in, "homes:start")
+        assert "Sets when seasons start." in start
+        response = signed_in.get(reverse("homes:create") + "?guide=1", HTTP_ACCEPT_LANGUAGE="en")
+        html = response.content.decode()
         assert "Sets when seasons start." in html
         assert "Adds their usual upkeep tasks." in html
         for gone in (

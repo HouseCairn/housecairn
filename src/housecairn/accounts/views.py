@@ -267,8 +267,10 @@ class SetupView(View):
             form.add_error("email", exc)
             return self.render(form, status=400)
         django_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-        messages.success(request, _("Welcome to HouseCairn. Your administrator account is ready."))
-        return redirect(reverse("instance:overview"))
+        messages.success(request, _("Your server is ready. Now set up your home."))
+        # The administrator starts as everyone does, with the first use of a home; the
+        # administration of the instance stays in More (docs/adr/0103).
+        return redirect(reverse("homes:start"))
 
 
 class SessionsView(LoginRequiredMixin, View):

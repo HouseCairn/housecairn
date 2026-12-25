@@ -199,8 +199,8 @@ msgstr "L'e-mail de confirmation n'a pas pu être envoyé : le compte n'a pas é
 msgid "This code is wrong, expired or used. Restart HouseCairn, or run “manage setup_code”, for a new one."
 msgstr "Ce code est faux, expiré ou déjà utilisé. Redémarrez HouseCairn, ou lancez « manage setup_code », pour en avoir un nouveau."
 
-msgid "Welcome to HouseCairn. Your administrator account is ready."
-msgstr "Bienvenue dans HouseCairn. Votre compte administrateur est prêt."
+msgid "Your server is ready. Now set up your home."
+msgstr "Votre serveur est prêt. Préparez maintenant votre logement."
 
 msgid "This is a demonstration account: its other sessions are other visitors."
 msgstr "Ceci est un compte de démonstration : ses autres sessions sont celles d'autres visiteurs."

@@ -36,8 +36,8 @@ msgstr "**Votre nom** : comment les membres de vos logements vous verront."
 msgid "**Email address** and **Password**, twice: the rules for passwords are those of every account."
 msgstr "**Adresse e-mail** et **Mot de passe**, deux fois : les règles de mot de passe sont celles de tous les comptes."
 
-msgid "**Create the administrator** creates the account, uses the code up, signs you in and opens the administration of the instance. The creation is in the audit log of the instance, without the code. A code that was refused because of the address or the password stays usable until it expires."
-msgstr "**Créer l'administrateur** crée le compte, épuise le code, vous connecte et ouvre l'administration de l'instance. La création figure dans le journal d'audit de l'instance, sans le code. Un code refusé à cause de l'adresse ou du mot de passe reste utilisable jusqu'à son expiration."
+msgid "**Create the administrator** creates the account, uses the code up, signs you in and opens the first step of [Add a home](new-home.md), as for everyone; the administration of the instance is in **More**. The creation is in the audit log of the instance, without the code. A code that was refused because of the address or the password stays usable until it expires."
+msgstr "**Créer l'administrateur** crée le compte, épuise le code, vous connecte et ouvre la première étape d'[Ajouter un logement](new-home.md), comme pour tout le monde ; l'administration de l'instance est dans **Plus**. La création figure dans le journal d'audit de l'instance, sans le code. Un code refusé à cause de l'adresse ou du mot de passe reste utilisable jusqu'à son expiration."
 
 msgid "The page is limited per client address: after a few tries in a minute it answers “Too many requests”."
 msgstr "La page est limitée par adresse de client : au bout de quelques essais en une minute, elle répond « Trop de requêtes »."
