@@ -64,10 +64,10 @@ def issue_token(
     """
     scope_values = sorted({Scope(s).value for s in scopes})
     if not scope_values:
-        raise ValidationError(_("A token needs at least one scope."))
+        raise ValidationError(_("Tick at least one right."))
     home_list = list(homes)
     if not home_list:
-        raise ValidationError(_("A token is bound to at least one home."))
+        raise ValidationError(_("Choose at least one home."))
     visible = set(home_services.homes_for(user).values_list("id", flat=True))
     if any(home.id not in visible for home in home_list):
         raise PermissionDenied

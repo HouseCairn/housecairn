@@ -5,19 +5,19 @@ with its tabs **Summary**, **Rooms**, **Projects** and **Upkeep**. `/budget/` go
 [current home](my-home.md#the-current-home), without asking which home.
 
 The page is figures only: nothing on it changes your data, so everyone who can open the home
-reads it, read-only members included. How the figures are worked out is in the
+reads it, view-only members included. How the figures are worked out is in the
 [budget guide](../guides/budget.md).
 
 - **Year** picks the year of the figures: the page follows the choice, with no button (without
   JavaScript, a **Show** button appears). **Download as CSV** gives the same figures as a
   file, for the year shown.
-- **The envelope of the year** is three figures and a gauge: what is set aside (the
-  **envelope**, or **Planned** when no envelope is set), what is **Spent** (the more of
-  committed and paid) and what is **Left**. Next to the gauge, a sentence says the share
-  spent in percent; past the limit it says **Over by ...** and *over budget*, so colour is
+- **The yearly budget** is two figures and a gauge: what is set aside (the
+  **yearly budget**, or **Planned** when none is set) and what is **Left** (planned less the
+  higher of committed and paid). Next to the gauge, a sentence says the share committed or
+  paid in percent; past the limit it says **Over by ...** and *over budget*, so colour is
   never the only signal. **Details of the year** (closed by default) holds the rest: planned
-  against the envelope, what is left to plan, what is paid, projects and upkeep apart. **Set
-  the envelope** (owners and members) leads to the projects screen.
+  against the yearly budget, what is left to plan, what is paid, projects and upkeep apart. **Set
+  the yearly budget** (managers and members) leads to the projects screen.
 - **By nature** splits the year into materials, labour, rental and other. The stock a task
   took when it was done, at its unit prices of that day, counts under *Materials*. A task
   done with nothing typed has paid what it planned when it was marked done: its labour budget
@@ -27,12 +27,12 @@ reads it, read-only members included. How the figures are worked out is in the
   against its own plan; with no estimate, it counts under *Other*
   ([ADR 0090](../adr/0090-real-cost-counts-the-stock-used.md),
   [ADR 0091](../adr/0091-a-task-done-with-nothing-typed-pays-its-plan.md)).
-- **By year** lists every year that has a figure, with its envelope.
+- **By year** lists every year that has a figure, with its yearly budget.
 - **Last 12 months** is the upkeep done since the same day last year. Payments on projects
   carry no date, so they are not in it.
 
 **How it is counted**, at the foot of the page and closed by default, holds the rules above in
-short: what *Spent* is, what goes under each nature, and why payments on projects are not in
+short: what *Left* is, what goes under each nature, and why payments on projects are not in
 the last 12 months. Each tab of the budget has its own, with a link to its page of this
 documentation.
 

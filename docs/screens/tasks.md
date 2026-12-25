@@ -8,7 +8,7 @@ Each row is one time a task has to be done (an occurrence): its title, the room
 and the item it concerns, and when. The oldest dates come first, so the arrears
 stay on top and are shown in red (**2 days late**); a task with no date comes
 last. A task made from a report that has a photo carries a **Photo** label next
-to its date (a read-only member sees it for their own reports only). A row opens
+to its date (a view-only member sees it for their own reports only). A row opens
 the [task](task.md); **Done** on the right of the row marks it done in one tap,
 for every task, without reloading the page, and a banner at the bottom offers
 **Undo** right after, as on [Today](today.md).
@@ -26,6 +26,6 @@ for every task, without reloading the page, and a banner at the bottom offers
   and **Calendar**. The [contractors](contractors.md) and the
   [display preferences](display-preferences.md) are in [More](more.md).
 - **Add a task** opens the [task form](task-form.md).
-- **Add from a template** opens the [library of task templates](task-templates.md).
+- **Add common tasks** opens the [library of task templates](task-templates.md).
 
-Read-only members see the same list and none of the buttons that change it.
+View-only members see the same list and none of the buttons that change it.

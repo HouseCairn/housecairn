@@ -128,7 +128,7 @@ class TestRoomPage:
             )
         ).text
         link = reverse("tasks:templates", kwargs={"home_id": owner_room.home_id})
-        assert re.search(rf'href="{link}\?room={owner_room.id}[^"]*">Add from a template</a>', html)
+        assert re.search(rf'href="{link}\?room={owner_room.id}[^"]*">Add common tasks</a>', html)
 
     def test_a_reader_is_not_offered_it(
         self, client: Client, reader: User, owner_room: Room

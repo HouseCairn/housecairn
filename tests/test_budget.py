@@ -139,13 +139,13 @@ class TestPaintingTheLivingRoom:
     def test_the_amount_used_is_shown_beside_the_gauge_and_in_the_file(
         self, signed_in: Client, alice_home: Home, painted: Project
     ) -> None:
-        # Used is 350 + 620 = 970 for the project: the amount, then the gauge and its percentage.
+        # Committed or paid is 350 + 620 = 970 for the project: Left says it, then the gauge.
         html = signed_in.get(url("projects", alice_home)).content.decode()
-        assert "970.00" in html
-        assert "121 % used" in html
+        assert "170.00" in html
+        assert "121 % committed or paid" in html
         file = signed_in.get(url("projects", alice_home) + "?export=csv")
         head, row = csv_rows(file)[:2]
-        assert row[head.index("Used")] == "970.00"
+        assert row[head.index("Committed or paid")] == "970.00"
 
     def test_the_figure_of_a_row_gauge_shares_the_line_of_the_bar(
         self, signed_in: Client, alice_home: Home, painted: Project
@@ -154,7 +154,7 @@ class TestPaintingTheLivingRoom:
         gauge = html.split('<span class="gauge">', 1)[1].split("</span>\n  </span>", 1)[0]
         assert '<progress class="over"' in gauge  # 121 %: beyond the plan
         assert "gauge-figure" in gauge
-        assert "121 % used" in gauge
+        assert "121 % committed or paid" in gauge
 
 
 class TestToPayIsCountedLineByLine:
@@ -862,12 +862,14 @@ class TestAccess:
         for page in self.PAGES:
             assert client.get(url(page, alice_home)).status_code == 200, page
         html = client.get(url("overview", alice_home)).content.decode()
-        assert "Set the envelope" not in html
+        assert "Set the yearly budget" not in html
 
-    def test_an_owner_can_reach_the_envelope_from_the_overview(
+    def test_a_manager_can_reach_the_yearly_budget_from_the_overview(
         self, signed_in: Client, alice_home: Home
     ) -> None:
-        assert "Set the envelope" in signed_in.get(url("overview", alice_home)).content.decode()
+        assert (
+            "Set the yearly budget" in signed_in.get(url("overview", alice_home)).content.decode()
+        )
 
     @pytest.mark.parametrize("who", ["bob", "site_admin"])
     def test_another_home_and_the_instance_administrator_see_nothing(
@@ -919,21 +921,21 @@ class TestSummaryAtAGlance:
         card = html.split('aria-labelledby="envelope-title"', 1)[1].split("</section>", 1)[0]
         return card.split("<details", 1)[0]
 
-    def test_three_figures_and_a_gauge_with_an_envelope(
+    def test_two_figures_and_a_gauge_with_a_yearly_budget(
         self, signed_in: Client, alice: User, alice_home: Home
     ) -> None:
         project_services.set_envelope(alice, alice_home, year=2026, amount=D("1000"))
         task = make_task(alice, alice_home, labour_budget=D("150"), due=datetime.date(2026, 6, 1))
         finish(alice, task, on=datetime.date(2026, 6, 2), cost="250")
         top = self.top(self.page(signed_in, alice_home))
-        assert top.count("<dt>") == 3
-        for label in ("Envelope", "Spent", "Left"):
+        assert top.count("<dt>") == 2
+        for label in ("Yearly budget", "Left"):
             assert f"<dt>{label}</dt>" in top
-        for amount in ("1,000.00", "250.00", "750.00"):
+        for amount in ("1,000.00", "750.00"):
             assert amount in top, amount
         assert "<progress" in top
         assert 'value="25"' in top
-        assert "25 % spent" in top  # the words carry it, not the bar
+        assert "25 % committed or paid" in top  # the words carry it, not the bar
         assert "<progress class=" not in top  # within the envelope: the normal colour
 
     def test_the_details_hold_the_other_figures(
@@ -960,7 +962,7 @@ class TestSummaryAtAGlance:
         top = self.top(self.page(signed_in, alice_home))
         assert "Over by" in top
         assert "150.00" in top
-        assert "250 % spent: over budget" in top
+        assert "250 % committed or paid: over budget" in top
         assert 'value="100"' in top  # the bar is full, not past it
         assert '<progress class="over"' in top  # and in the warning colour
 
@@ -969,14 +971,14 @@ class TestSummaryAtAGlance:
     ) -> None:
         make_task(alice, alice_home, labour_budget=D("150"), due=datetime.date(2026, 6, 1))
         top = self.top(self.page(signed_in, alice_home))
-        assert top.count("<dt>") == 3
+        assert top.count("<dt>") == 2
         assert "<dt>Planned</dt>" in top
         assert "150.00" in top
-        assert "0 % spent" in top
+        assert "0 % committed or paid" in top
 
     def test_nothing_to_set_aside_has_no_gauge(self, signed_in: Client, alice_home: Home) -> None:
         top = self.top(self.page(signed_in, alice_home))
-        assert top.count("<dt>") == 3
+        assert top.count("<dt>") == 2
         assert "<progress" not in top
 
     def test_french(self, signed_in: Client, alice: User, alice_home: Home) -> None:
@@ -984,7 +986,7 @@ class TestSummaryAtAGlance:
         task = make_task(alice, alice_home, labour_budget=D("50"), due=datetime.date(2026, 6, 1))
         finish(alice, task, on=datetime.date(2026, 6, 2), cost="250")
         top = self.top(self.page(signed_in, alice_home, language="fr"))
-        for word in ("Enveloppe", "Dépensé", "Reste", "Dépassement", "dépensé"):
+        for word in ("Budget de l'année", "Reste", "Dépassement", "engagé ou payé"):
             assert word in top, word
 
 

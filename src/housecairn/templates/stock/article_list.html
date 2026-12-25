@@ -20,7 +20,7 @@
               <span class="row-title">{{ row.article.name }}</span>
               <span class="row-text">{{ row.article|amount:row.article.quantity }}{% if row.article.storage_location %} · {{ row.article.storage_location }}{% endif %}</span>
             </span>
-            {% if row.low %}<span class="pill pill-warning">{% translate "Low" %}</span>{% endif %}
+            {% if row.low %}<span class="pill pill-warning">{% translate "To buy" %}</span>{% endif %}
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
         </li>

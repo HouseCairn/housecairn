@@ -119,7 +119,7 @@ class TestSectionTabs:
         ] == [
             "Pièces",
             "Équipements",
-            "Matériel",
+            "Stock",
         ]
         projects = signed_in.get(reverse("projects:list", kwargs=kwargs), headers=fr).text
         assert [t for t, _ in tabs_of(projects)] == ["En cours", "Idées", "Terminés"]
@@ -147,13 +147,13 @@ class TestHomeTabs:
         for view, label in [
             ("homes:detail", "Home settings"),
             ("homes:household", "Household and roles"),
-            ("homes:audit", "Home audit log"),
+            ("homes:audit", "Activity log"),
         ]:
             html = signed_in.get(reverse(view, kwargs={"home_id": alice_home.id})).content.decode()
             assert [t for t, _ in tabs_of(html)] == [
                 "Home settings",
                 "Household and roles",
-                "Home audit log",
+                "Activity log",
             ]
             assert current(html) == [label]
 
@@ -189,13 +189,13 @@ class TestInstanceTabs:
             ("instance:providers", "Sign-in providers"),
             # The files of the homes are a page of the overview: four tabs, not five.
             ("instance:usage", "Overview"),
-            ("instance:audit", "Instance audit log"),
+            ("instance:audit", "Instance activity log"),
         ]:
             html = admin.get(reverse(view)).content.decode()
             assert [t for t, _ in tabs_of(html)] == [
                 "Overview",
                 "Settings",
                 "Sign-in providers",
-                "Instance audit log",
+                "Instance activity log",
             ]
             assert current(html) == [label]

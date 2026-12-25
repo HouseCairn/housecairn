@@ -9,7 +9,7 @@
   {% url 'homes:list' as parent %}{% back_link parent %}
   <h1>{% translate "Add a home" %}</h1>
   {% if from_guide %}
-  <p class="small">{% translate "This is the example home of the guide: its values are fictional, and you delete it in one press when you are done." %}</p>
+  <p class="small">{% translate "This is the guide's example home: its data is fictional; delete it when you are done." %}</p>
   {% endif %}
   {% endif %}
   <form method="post" class="card">

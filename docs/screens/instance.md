@@ -28,7 +28,7 @@ providers** and the **Instance audit log**, and are the same on each of those pa
 - **Accounts** opens the administration site, where accounts are deactivated,
   deleted and made administrators (the address of an account and its password
   cannot be changed there, and no account is created there). Deleting an account follows
-  the rules of erasure: the only administrator, and the only owner of a home
+  the rules of erasure: the only administrator, and the only manager of a home
   with other members, cannot be deleted.
 - **Files of the homes** (from the overview): the space and the number of files each home takes, against the
   quotas, by identifier only (see [Files of the homes](instance-usage.md)).

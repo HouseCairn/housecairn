@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "QR labels and reports"
 msgstr "Étiquettes QR et signalements"
@@ -36,8 +36,8 @@ msgstr "Le code contient l'adresse de l'instance et un identifiant aléatoire de
 msgid "What a sticker does"
 msgstr "Ce que fait un autocollant"
 
-msgid "Scanning opens `/l/<code>/`. If you are not signed in, you sign in and come back. A member of the home goes to the page of the object, read-only members included. Anyone else sees \"Page not found\", the same page as for a sticker that was revoked, deleted or never issued, so a code tells nothing to someone who is not in the home."
-msgstr "Scanner ouvre `/l/<code>/`. Si vous n'êtes pas connecté, vous vous connectez puis revenez. Un membre du logement arrive sur la page de l'objet, lecteurs compris. Tout autre voit « Page introuvable », la même page que pour un autocollant révoqué, supprimé ou jamais émis : un code n'apprend donc rien à qui n'est pas dans le logement."
+msgid "Scanning opens `/l/<code>/`. If you are not signed in, you sign in and come back. A member of the home goes to the page of the object, view-only members included. Anyone else sees \"Page not found\", the same page as for a sticker that was revoked, deleted or never issued, so a code tells nothing to someone who is not in the home."
+msgstr "Scanner ouvre `/l/<code>/`. Si vous n'êtes pas connecté, vous vous connectez puis revenez. Un membre du logement arrive sur la page de l'objet, membres en consultation compris. Tout autre voit « Page introuvable », la même page que pour un autocollant révoqué, supprimé ou jamais émis : un code n'apprend donc rien à qui n'est pas dans le logement."
 
 msgid "A sticker that is lost, photographed or shared is replaced: open the label and press **Make a new label** (the old sticker stops opening anything) or **Revoke the label**."
 msgstr "Un autocollant perdu, photographié ou partagé se remplace : ouvrez l'étiquette et appuyez sur **Créer une nouvelle étiquette** (l'ancien autocollant n'ouvre plus rien) ou sur **Révoquer l'étiquette**."
@@ -51,8 +51,8 @@ msgstr "Signaler un problème"
 msgid "Every member of the home has **Report a problem**, on the page of a room, an item or a stock item (the place is then filled in), on the list of reports and after scanning a sticker. The form has two fields and a photo: *What is wrong?* (required) and *Where?* (a room, an item or a stock item, optional). The photo is optional too: it is checked by its content, stripped of its location and counts in the storage of the home."
 msgstr "Tout membre du logement a **Signaler un problème**, sur la page d'une pièce, d'un élément ou d'un article (le lieu est alors rempli), sur la liste des signalements et après avoir scanné un autocollant. Le formulaire a deux champs et une photo : *Qu'est-ce qui ne va pas ?* (obligatoire) et *Où ?* (une pièce, un élément ou un article, facultatif). La photo est facultative aussi : elle est vérifiée par son contenu, privée de sa localisation et comptée dans le stockage du logement."
 
-msgid "A report is not a task: it has no date and no owner, and may stay open as long as nobody decides. A person who may write opens it on the **Reports** screen, or from the line on **Today**, and chooses:"
-msgstr "Un signalement n'est pas une tâche : il n'a ni date ni responsable, et peut rester ouvert tant que personne ne décide. Une personne qui peut écrire l'ouvre sur l'écran **Signalements**, ou depuis la ligne d'**Aujourd'hui**, et choisit :"
+msgid "A report is not a task: it has no date and no manager, and may stay open as long as nobody decides. A person who may write opens it on the **Problems** screen, or from the line on **Today**, and chooses:"
+msgstr "Un signalement n'est pas une tâche : il n'a ni date ni gestionnaire, et peut rester ouvert tant que personne ne décide. Une personne qui peut écrire l'ouvre sur l'écran **Problèmes**, ou depuis la ligne d'**Aujourd'hui**, et choisit :"
 
 msgid "**Make it a task**: a task with the same title, place and no date, linked to the report. The page of the task then shows the report it comes from (who reported, when, the text and the photo as a thumbnail that opens it full size), and the task list and Today mark such a task with a **Photo** label when the report has one;"
 msgstr "**En faire une tâche** : une tâche avec le même titre, le même lieu et sans date, liée au signalement. La page de la tâche montre alors le signalement dont elle vient (qui l'a signalé, quand, le texte et la photo en vignette qui s'ouvre en grand), et la liste des tâches et Aujourd'hui marquent une telle tâche d'une étiquette **Photo** quand le signalement en a une ;"
@@ -63,8 +63,8 @@ msgstr "**Marquer comme résolu** ou **Classer sans suite** ;"
 msgid "**Reopen**, if a closed report comes back."
 msgstr "**Rouvrir**, si un signalement classé revient."
 
-msgid "The person who reported sees their own reports under **My reports** and nothing of anyone else's; they cannot change anything else in the home. Reports are shown by the name of the person, as everywhere (two people of one name are told apart by their address in brackets)."
-msgstr "La personne qui a signalé voit ses propres signalements sous **Mes signalements** et rien de ceux des autres ; elle ne peut rien changer d'autre dans le logement. Les signalements sont montrés avec le nom de la personne, comme partout (deux personnes de même nom se distinguent par leur adresse entre parenthèses)."
+msgid "The person who reported sees their own reports under **Reported by me** and nothing of anyone else's; they cannot change anything else in the home. Reports are shown by the name of the person, as everywhere (two people of one name are told apart by their address in brackets)."
+msgstr "La personne qui a signalé voit ses propres signalements sous **Signalés par moi** et rien de ceux des autres ; elle ne peut rien changer d'autre dans le logement. Les signalements sont montrés avec le nom de la personne, comme partout (deux personnes de même nom se distinguent par leur adresse entre parenthèses)."
 
 msgid "Be told"
 msgstr "Être prévenu"

@@ -9,7 +9,7 @@
     <form class="home-switcher-menu" method="post" action="{% url 'homes:current' %}">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ home_switcher.next }}">
-      <p class="home-switcher-title">{% translate "Change of home" %}</p>
+      <p class="home-switcher-title">{% translate "Switch home" %}</p>
       <ul>
         {% if home_switcher.all_offered %}
           <li><button type="submit" name="home" value="all" class="home-switcher-choice"{% if home_switcher.all_shown %} aria-current="true"{% endif %}>{% translate "All homes" %}</button></li>

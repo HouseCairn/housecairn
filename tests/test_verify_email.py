@@ -138,7 +138,7 @@ def test_the_audit_log_of_the_instance_gets_a_line(make_user: Callable[..., User
     assert entry.target_user == ivy
     assert entry.actor is None
     assert entry.detail == {}
-    assert label(entry.action, entry.detail) == "Email address verified from the server"
+    assert label(entry.action, entry.detail) == "Email address verified by an administrator"
 
 
 class TestAccountWithoutAddressRecord:

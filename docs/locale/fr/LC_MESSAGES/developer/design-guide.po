@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Design guide"
 msgstr "Guide de conception"
@@ -146,8 +146,8 @@ msgstr "La page de bienvenue **doit** n'être montrée qu'à un visiteur déconn
 msgid "With several homes, the page of all homes **must** name each home by a heading that opens its Today, and each of its rows **must** name its home. It has one row of tabs, Today and Calendar (no list of all tasks across homes), and **must not** repeat a row of tabs per home: rows with the same name are the same landmark to a screen reader."
 msgstr "Avec plusieurs logements, la page de tous les logements **doit** nommer chaque logement par un titre qui ouvre son Aujourd'hui, et chacune de ses lignes **doit** nommer son logement. Elle a une seule rangée d'onglets, Aujourd'hui et Calendrier (pas de liste de toutes les tâches de tous les logements), et **ne doit pas** répéter une rangée d'onglets par logement : des rangées de même nom sont le même repère pour un lecteur d'écran."
 
-msgid "**Report a problem** **must** be on Today for every role, a read-only one included: signing a problem is often the only thing that person does, and it takes one tap to open the form instead of six. The count of the reports that wait **must** follow the entry Reports of More, for the members who may write, read once per request."
-msgstr "**Signaler un problème** **doit** être sur Aujourd'hui pour tous les rôles, la lecture seule comprise : signaler est souvent la seule chose que fait cette personne, et il faut un geste pour ouvrir le formulaire au lieu de six. Le nombre de signalements en attente **doit** suivre l'entrée Signalements de Plus, pour les membres qui peuvent écrire, lu une seule fois par requête."
+msgid "**Report a problem** **must** be on Today for every role, a view-only one included: signing a problem is often the only thing that person does, and it takes one tap to open the form instead of six. The count of the reports that wait **must** follow the entry Reports of More, for the members who may write, read once per request."
+msgstr "**Signaler un problème** **doit** être sur Aujourd'hui pour tous les rôles, un membre en consultation compris : signaler est souvent la seule chose que fait cette personne, et il faut un geste pour ouvrir le formulaire au lieu de six. Le nombre de signalements en attente **doit** suivre l'entrée Signalements de Plus, pour les membres qui peuvent écrire, lu une seule fois par requête."
 
 msgid "A screen of an earlier version that was folded into Today (`/me/`) **must** redirect to its successor, keeping the query, so that a saved link or a home-screen icon still works."
 msgstr "Un écran d'une version antérieure fondu dans Aujourd'hui (`/me/`) **doit** rediriger vers son successeur, en gardant la requête, pour qu'un lien enregistré ou une icône d'écran d'accueil fonctionne encore."

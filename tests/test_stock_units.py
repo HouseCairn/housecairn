@@ -108,7 +108,7 @@ class TestRules:
 class TestScreens:
     def test_the_form_offers_the_list(self, signed_in: Client, alice_home: Home) -> None:
         page = signed_in.get(url("create", alice_home))
-        for label in ("Piece", "Litre", "Metre", "Kilogram", "Roll", "Box", "Other"):
+        for label in ("Unit", "Litre", "Metre", "Kilogram", "Roll", "Box", "Other"):
             assert f">{label}</option>" in page.text
 
     def test_the_form_keeps_the_text_of_other(self, signed_in: Client, alice_home: Home) -> None:

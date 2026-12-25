@@ -110,7 +110,7 @@ class ArticleListView(HomeStockMixin, TemplateView):
                 low_key="1" if low else "",
                 low_choices=[
                     ("", pgettext("stock filter", "All")),
-                    ("1", pgettext("stock filter", "Low stock")),
+                    ("1", pgettext("stock filter", "To buy")),
                 ],
                 everything=everything,
             ),
@@ -342,9 +342,7 @@ class ConfirmDeleteView(HomeStockMixin, TemplateView):
 
 
 class ArticleDeleteView(ConfirmDeleteView):
-    message = gettext_lazy(
-        "The stock item, its suppliers and its movements disappear from the screens."
-    )
+    message = gettext_lazy("The stock item, its suppliers and its movements are deleted.")
 
     def target(self) -> Article:
         return self.get_article()

@@ -56,10 +56,9 @@ GONE = frozenset({404, 410})
 ADDED = gettext_lazy("This device receives your notifications.")
 DELETED = gettext_lazy("This device no longer receives your notifications.")
 TEST_QUEUED = gettext_lazy("A test notification is on its way to this device.")
-OFF = gettext_lazy("Notifications on the device are turned off on this instance.")
+OFF = gettext_lazy("Notifications on the device are turned off on this server.")
 REFUSED = gettext_lazy(
-    "The push service of this browser is not one this instance sends to: use Chrome, "
-    "Edge, Firefox or Safari."
+    "This server cannot send to this browser's push service: use Chrome, Edge, Firefox or Safari."
 )
 
 

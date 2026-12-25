@@ -1,7 +1,7 @@
 """The words of the budget and of projects (design/patterns.md, Words; lot T3 of the audit).
 
-- The Upkeep tab shows no Committed and no Used: a task has no quote, so its committed amount is
-  always zero and what it used is what it paid. The projects and the rooms keep both.
+- The Upkeep tab shows no Committed: a task has no quote, so its committed amount is always
+  zero. The projects and the rooms keep it.
 - How a tab counts is folded in `components/how_counted.html`, never written above the table.
 - An empty tab says what to do in one sentence, with the button that does it.
 """
@@ -92,7 +92,7 @@ def upkeep_task(alice: User, alice_home: Home) -> None:
 
 
 class TestThreeAmounts:
-    def test_the_upkeep_shows_no_committed_and_no_used(
+    def test_the_upkeep_shows_no_committed(
         self, signed_in: Client, alice_home: Home, upkeep_task: None
     ) -> None:
         html, parsed = page(signed_in, "tasks", alice_home, this_year())
@@ -102,27 +102,26 @@ class TestThreeAmounts:
             "Cost a year",
             "Planned",
             "Paid",
-            "Where it stands",
+            "Left",
             "Paid in all",
         ]
         assert "Committed" not in parsed.cell_labels
-        assert "Used" not in parsed.cell_labels
-        assert {"Planned", "Paid", "Where it stands"} <= set(parsed.cell_labels)
+        assert {"Planned", "Paid", "Left"} <= set(parsed.cell_labels)
         assert "<progress" in html  # the gauge stays, next to Paid
 
     def test_the_gauge_of_the_upkeep_says_paid(
         self, signed_in: Client, alice_home: Home, living_room_project: Project, upkeep_task: None
     ) -> None:
-        # Used is not shown in Upkeep, so its gauge, next to Paid, says paid; same figure.
+        # The gauge of the Upkeep sits next to Paid and says paid; same figure.
         html, parsed = page(signed_in, "tasks", alice_home, this_year())
         assert "0 % paid" in html
-        assert "% used" not in html
+        assert "% committed or paid" not in html
         assert 'aria-label="Paid against planned"' in html
         assert "what it used is what it paid" not in html
         assert "The gauge is the share of the planned amount paid." in parsed.help[0][1]
-        # The projects keep Used, and their gauge says used.
+        # The projects keep Committed, and their gauge, next to Left, says committed or paid.
         projects, _parsed = page(signed_in, "projects", alice_home, this_year())
-        assert "0 % used" in projects
+        assert "0 % committed or paid" in projects
         assert "% paid" not in projects
 
     @pytest.mark.parametrize("name", ["projects", "rooms"])
@@ -135,7 +134,7 @@ class TestThreeAmounts:
         name: str,
     ) -> None:
         _html, parsed = page(signed_in, name, alice_home, this_year())
-        for label in ("Planned", "Committed", "Paid", "Used", "Where it stands"):
+        for label in ("Planned", "Committed", "Paid", "Left"):
             assert label in parsed.heads, label
             assert label in parsed.cell_labels, label
 
@@ -146,7 +145,7 @@ class TestHowItIsCounted:
         [
             (
                 "overview",
-                "Spent is the more of committed and paid, line by line.",
+                "Left = planned \u2212 the higher of committed and paid, budget line by",
                 "The stock a done task used is counted under Materials.",
             ),
             (

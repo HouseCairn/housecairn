@@ -83,7 +83,7 @@ class Template:
                 lines.append(self.note.get(language))
             if self.materials:
                 lines.append(
-                    _("Material: %(list)s.")
+                    _("What you need: %(list)s.")
                     % {"list": ", ".join(m.get(language) for m in self.materials)}
                 )
             lines.append(

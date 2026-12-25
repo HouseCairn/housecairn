@@ -179,20 +179,20 @@ class TestReportsCount:
         report_services.create_report(reader, alice_home, title="The tap drips")
         report_services.create_report(reader, alice_home, title="The door sticks")
         html, _ = self.count_queries(signed_in, today(alice_home))
-        assert "Reports (2)" in html
+        assert "Problems (2)" in html
         elsewhere = reverse("tasks:list", kwargs={"home_id": alice_home.id})
         html, _ = self.count_queries(signed_in, elsewhere)
-        assert "Reports (2)" in html
+        assert "Problems (2)" in html
 
     def test_a_reader_sees_no_count(self, client: Client, reader: User, alice_home: Home) -> None:
         report_services.create_report(reader, alice_home, title="The tap drips")
         client.force_login(reader)
         html, _ = self.count_queries(client, today(alice_home))
-        assert "Reports (" not in html
+        assert "Problems (" not in html
 
     def test_no_count_when_nothing_waits(self, signed_in: Client, alice_home: Home) -> None:
         html, _ = self.count_queries(signed_in, today(alice_home))
-        assert "Reports (" not in html
+        assert "Problems (" not in html
 
     def test_the_page_reads_the_reports_once(
         self, signed_in: Client, reader: User, alice_home: Home

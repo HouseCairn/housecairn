@@ -11,7 +11,7 @@ date, postponed), the priority, how the task repeats, the title, the room and th
 item (both link to their page) and the person it is assigned to. Its buttons:
 
 - **Done**: the occurrence is closed today and, if the task repeats, the next one is
-  created. The stock items of **Materials** are taken from the stock; if it held less,
+  created. The stock items of **What you need** are taken from the stock; if it held less,
   the task is done anyway and a message says what was missing. A banner offers
   **Undo**, which brings back the occurrence, removes the one that was created and puts
   the stock back.
@@ -30,7 +30,7 @@ reported, the text of the report, which opens the [report](report.md), and its p
 thumbnail that opens the photo full size. A report without a photo has the same block
 without the thumbnail. The photo is served by the same protected address as on the report:
 a member of the home sees it, nobody else does. Members who may write see every report the
-task was made from; a read-only member sees their own only. The section is absent for a
+task was made from; a view-only member sees their own only. The section is absent for a
 task that does not come from a report.
 
 **When** gives the rule of repetition, the date, the masking delay and the next
@@ -45,7 +45,7 @@ first six photos of the item or room the task is linked to, with a link to its s
 they are managed; the section is absent when there is none. Photos of another home are
 never shown.
 
-**Materials** lists the stock items the task needs, with the quantity, what is in
+**What you need** lists the stock items the task needs, with the quantity, what is in
 stock, the unit price of the stock item when it has one, and a label when it is not
 enough; **Remove** takes one off, the quantity field
 changes it and **Add the stock item** adds one. On a phone the quantity field moves
@@ -80,4 +80,4 @@ the real cost of every time done, **Of which stock used** its part from the stoc
 which planned, with nothing typed** its part from the plan. A task of a project has no such
 block: its money is in the budget lines of the project, and its times done count no plan.
 
-Read-only members see everything and none of the buttons.
+View-only members see everything and none of the buttons.

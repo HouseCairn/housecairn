@@ -21,7 +21,7 @@
       {% include "components/form_errors.html" with form=role_form only %}
       {{ role_form.as_p }}
       <button type="submit" class="button-secondary button-block">{% translate "Change the role" %}</button>
-      <p class="small">{% translate "A home always keeps at least one owner." %}</p>
+      <p class="small">{% translate "A home needs at least one manager: make another member manager first." %}</p>
     </form>
     {% endif %}
     {% if not is_me %}
@@ -30,7 +30,7 @@
           <form method="post" action="{% url 'homes:transfer' home_id=home.id member_id=membership.id %}">
             {% csrf_token %}
             {% next_field %}
-            <button type="submit" class="button-secondary">{% translate "Make owner, and become a member myself" %}</button>
+            <button type="submit" class="button-secondary">{% translate "Make manager, and become a member myself" %}</button>
           </form>
         {% endif %}
         <a class="button button-danger" href="{% url 'homes:member-remove' home_id=home.id member_id=membership.id %}">{% translate "Remove from the home" %}</a>

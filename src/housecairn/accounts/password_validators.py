@@ -148,7 +148,7 @@ class ContextWordValidator:
                 if _fold(word, one) in folded:
                     raise ValidationError(
                         _(
-                            "This password contains a word tied to this instance or to your "
+                            "This password contains a word tied to this server or to your "
                             "account, such as a home's name. Choose another."
                         ),
                         code="password_context_word",
@@ -158,6 +158,6 @@ class ContextWordValidator:
         return str(
             _(
                 "Your password can't contain your name, your address, or the name of a home "
-                "or of the instance."
+                "or of this server."
             )
         )

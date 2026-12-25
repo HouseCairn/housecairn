@@ -270,7 +270,7 @@ def create_report(
         >= MAX_OPEN_PER_REPORTER
     ):
         raise ValidationError(
-            _("You already have %(max)d open reports: they must be dealt with first.")
+            _("You already have %(max)d open problems: wait until some are dealt with.")
             % {"max": MAX_OPEN_PER_REPORTER}
         )
     with transaction.atomic():
@@ -306,7 +306,7 @@ def make_task(actor: AnyUser, report: Report) -> Task:
     """Make the report into a task with no date, and keep the link between the two."""
     _require_write(actor, report.home)
     if report.status != ReportStatus.OPEN:
-        raise ValidationError(_("Only an open report can be made into a task."))
+        raise ValidationError(_("Only an open problem can be made into a task."))
     where = report.where
     task = task_services.create_task(
         actor,
@@ -322,7 +322,7 @@ def make_task(actor: AnyUser, report: Report) -> Task:
         updated_at=timezone.now(),
     )
     if not changed:  # somebody else dealt with it first: undo the task too
-        raise ValidationError(_("Only an open report can be made into a task."))
+        raise ValidationError(_("Only an open problem can be made into a task."))
     report.status, report.task = ReportStatus.TASK, task
     audit.record_object("report.converted", actor=actor, home_id=report.home_id, title=report.title)
     return task
@@ -342,7 +342,7 @@ def close_report(actor: AnyUser, report: Report, *, resolution: str) -> Report:
         updated_at=timezone.now(),
     )
     if not changed:
-        raise ValidationError(_("This report is already closed."))
+        raise ValidationError(_("This problem is already closed."))
     report.refresh_from_db()
     audit.record_object(
         "report.closed",
@@ -371,6 +371,6 @@ def reopen_report(actor: AnyUser, report: Report) -> Report:
         updated_at=timezone.now(),
     )
     if not changed:
-        raise ValidationError(_("Only a closed report can be reopened."))
+        raise ValidationError(_("Only a closed problem can be reopened."))
     report.refresh_from_db()
     return report

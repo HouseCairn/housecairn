@@ -60,23 +60,22 @@ project plans nothing, from its lines or its tasks. What a project paid is what 
 lines say: a task of a project done with nothing typed does not count its plan as paid, which
 would count it a second time.
 
-## Planned, committed, paid, used, gap
+## Planned, committed, paid, left
 
 *Planned* is what you plan to spend. *Committed* is what accepted quotes promise. *Paid* is
-what was spent. *Used* is the more of committed and paid, line by line, and the *gap* is
-planned less used: **... left**, **On budget** or **Over budget by ...**. Rows also show the
-*Used* amount, then a gauge with its percentage; colour is never the only signal. The budget
-of the upkeep shows neither *Committed* nor *Used*: a task has no quote, so nothing is
-committed on it and what it used is what it paid; its gauge is next to *Paid* and says
-**% paid**.
+what was paid. *Left* is planned less the higher of committed and paid, line by line:
+**... left**, **On budget** or **Over budget by ...**. In the projects, a gauge with its
+percentage sits next to *Left*; colour is never the only signal. The budget of the upkeep
+shows no *Committed*: a task has no quote, so nothing is committed on it; its gauge is next
+to *Paid* and says **% paid**.
 
 ## Example: painting the living room
 
 A project "Paint the living room" has two lines, paint 300 and labour 500, so 800 planned.
 You ask two painters; you accept the one at 620 on the labour line, and you pay 350 for the
-paint. Used is 350 + 620 = 970 and the gap is 800 - 970 = -170: **Over budget by €170.00**, on the budget of the room, on the project and in the totals of the year. A task of
-upkeep in the same room, "Wash the walls", estimated at 50 and done for 80, adds a gap of
--30 to the room and shows in the upkeep, so the room reads 850 planned and 1050 used, -200.
+paint. The higher of committed and paid is 350 + 620 = 970 and what is left is 800 - 970 = -170: **Over budget by €170.00**, on the budget of the room, on the project and in the totals of the year. A task of
+upkeep in the same room, "Wash the walls", estimated at 50 and done for 80, leaves -30
+in the room and shows in the upkeep, so the room reads 850 planned and 1050 committed or paid, -200 left.
 
 ## By room, by project, by task
 
@@ -104,20 +103,20 @@ or 53 times in a year and a daily one 365 or 366. Nothing is written: these time
 out when you read the page.
 
 A task done with no cost typed counts at its estimate in the plan and as nothing paid, and is
-flagged, so that the gap does not look better than it is.
+flagged, so that what is left does not look better than it is.
 
-## The envelope, years and the last 12 months
+## The yearly budget, years and the last 12 months
 
 The top of the overview is three figures and a gauge: what is set aside for the year (the
-envelope, or the plans when there is no envelope), what is **spent** (the more of committed and
-paid, line by line, projects and upkeep together) and what is **left**, with the share spent in
-words next to the gauge. When the spending passes what is set aside, the figure says **Over by**
-and the gauge says *over budget*. The other figures (the plans against the envelope, what is
+yearly budget, or the plans when none is set) and what is **left** (planned less the higher of
+committed and paid, line by line, projects and upkeep together), with the share committed or
+paid in words next to the gauge. When it passes what is set aside, the figure says **Over by**
+and the gauge says *over budget*. The other figures (the plans against the yearly budget, what is
 paid, projects and upkeep apart) are under **Details of the year**. The overview also splits the year by nature (materials, labour, rental, other; the real cost of a
 task is shared between materials and labour as its estimate is, or counts under Other if it
 has no estimate). **By year** lists every year with a figure.
 **Last 12 months** is the upkeep done since the same day last year; payments on projects have
-no date and are not in it. The envelope is set from **Projects**.
+no date and are not in it. The yearly budget is set from **Projects**.
 
 ## Several homes and currencies
 
@@ -128,5 +127,5 @@ by currency; amounts in different currencies are never converted.
 
 Every page has **Download as CSV**: UTF-8, a comma, amounts with a dot. A text that would
 start a formula in a spreadsheet (`=`, `+`, `-`, `@`) is written with a leading quote so that
-it stays text. The same figures are in the [API](../api/index.md). Read-only members read
+it stays text. The same figures are in the [API](../api/index.md). View-only members read
 everything; nothing here changes data.

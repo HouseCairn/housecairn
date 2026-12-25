@@ -85,7 +85,9 @@ _NEW_CONTRACTOR = new_contractor_fields()
 class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
     """A task: the title is the only required field; the rest is under the headings."""
 
-    assignee = PersonChoiceField(label=_("Assignee"), queryset=User.objects.none(), required=False)
+    assignee = PersonChoiceField(
+        label=_("Assigned to"), queryset=User.objects.none(), required=False
+    )
     # The rooms and the items of the home in lists, the last choice adding one in place
     # (the fields that follow each, read only with that choice).
     room = AddInPlaceChoiceField(
@@ -175,9 +177,9 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
     # Amounts are typed the way the person writes them, as in projects (docs/adr/0051).
     labour_budget = MoneyField(label=_("Labour budget"), required=False)
     material_budget = MoneyField(
-        label=_("Material budget"),
+        label=_("Materials budget"),
         required=False,
-        help_text=_("Only without priced stock items: with them, it is calculated from the stock."),
+        help_text=_("Calculated from the stock items when they have a price."),
     )
     uploads = MultipleFileField(
         label=_("Photos and files"),
@@ -239,7 +241,7 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
         }
         labels = {"repeat_unit": _("Unit")}
         help_texts = {
-            "procedure": _("Markdown: how to do it, step by step. Links to web pages only."),
+            "procedure": _("How to do it, step by step."),
         }
 
     def __init__(self, *args: Any, home: Any, with_files: bool = True, **kwargs: Any) -> None:

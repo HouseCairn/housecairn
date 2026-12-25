@@ -5,18 +5,18 @@
   <h1>{% translate "Projects" %}</h1>
   {% tab_bar "projects" %}
   <section class="card" aria-labelledby="envelope-title">
-    <h2 id="envelope-title">{% blocktranslate with year=envelope.year %}Budget envelope {{ year }}{% endblocktranslate %}</h2>
+    <h2 id="envelope-title">{% blocktranslate with year=envelope.year %}Budget {{ year }}{% endblocktranslate %}</h2>
     {% if envelope.envelope is None %}
-      <p class="small">{% translate "No envelope set for this year." %}</p>
+      <p class="small">{% translate "No yearly budget set." %}</p>
     {% else %}
       <dl class="facts">
-        <div><dt>{% translate "Envelope" %}</dt><dd>{{ envelope.envelope|money:home.currency }}</dd></div>
+        <div><dt>{% translate "Yearly budget" %}</dt><dd>{{ envelope.envelope|money:home.currency }}</dd></div>
         <div><dt>{% translate "Planned for the projects going on" %}</dt><dd>{{ envelope.planned|money:home.currency }}</dd></div>
         <div><dt>{% translate "Paid so far" %}</dt><dd>{{ envelope.paid|money:home.currency }}</dd></div>
-        <div><dt>{% translate "Left in the envelope" %}</dt><dd>{% if envelope.left < 0 %}{% blocktranslate with amount=envelope.left|money:home.currency %}{{ amount }} (over the envelope){% endblocktranslate %}{% else %}{{ envelope.left|money:home.currency }}{% endif %}</dd></div>
+        <div><dt>{% translate "Left" %}</dt><dd>{% if envelope.left < 0 %}{% blocktranslate with amount=envelope.left|money:home.currency %}{{ amount }} (over budget){% endblocktranslate %}{% else %}{{ envelope.left|money:home.currency }}{% endif %}</dd></div>
       </dl>
     {% endif %}
-    {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the envelope" %}</a>{% endif %}
+    {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the yearly budget" %}</a>{% endif %}
   </section>
   <form method="get" class="filter-bar" role="search" {% live_form %}>
     {% if view %}<input type="hidden" name="view" value="{{ view }}">{% endif %}

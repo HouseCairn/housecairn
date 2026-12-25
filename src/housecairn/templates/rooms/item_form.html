@@ -44,7 +44,7 @@
       {# Added in place: shown with the choice "Add a contractor…"; without script always shown, and read only with that choice. #}
       <fieldset class="add-in-place" data-shown-when="contract_contractor=new">
         <legend>{% translate "New contractor" %}</legend>
-        <p class="helptext">{% translate "Added to the home with the item. Complete its sheet later." %}</p>
+        <p class="helptext">{% translate "Added to the home with the item. Fill in its details later." %}</p>
         {% include "tasks/_field.html" with field=form.new_contractor_name %}
         {% include "tasks/_field.html" with field=form.new_contractor_trade %}
         <div data-shown-when="new_contractor_trade=other">

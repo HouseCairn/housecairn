@@ -24,7 +24,7 @@ links are shown on the page of the stock item, and the page of a room lists the 
 items that concern it (listed on the room, compatible with one of its items, or its
 paint left over).
 
-You can also start from the equipment: its page has a **Materials** section that lists the stock
+You can also start from the equipment: its page has a **Stock items** section that lists the stock
 items it uses, links others (**Link a stock item**), adds a new one already linked (**New stock
 item**) and takes a link away (**Remove**, which keeps the stock item). It is the same link,
 edited from either side.
@@ -47,7 +47,7 @@ the product as the label of a stock item that has none: it is shown with its sou
 
 The quantity is never typed in: it is the sum of the movements. On the page of an
 item, enter a quantity and press **Add to stock** after a purchase, **Take from
-stock** when you use some, or **Set the count** after counting the shelf, which
+stock** when you use some, or **Count what's left** after counting the shelf, which
 corrects the stock to what you counted. A movement is never edited; a mistake is
 corrected by another one, so the history always explains the figure.
 
@@ -55,12 +55,12 @@ A **count dated in the past** states what is on the shelf now: its difference is
 out against the whole stock at the moment you record it, wherever the date puts the line in
 the history. The date only places the line.
 
-Set a **threshold** to see which items are running out: they carry a **Low** label,
-and **Low stock only** in the list keeps them.
+Set a **threshold** to see which items are running out: they carry a **To buy** label,
+and **To buy** in the list keeps them.
 
 ## Let the tasks use the stock
 
-A task lists the stock items it needs, with a quantity, in the **Materials** section of its
+A task lists the stock items it needs, with a quantity, in the **What you need** section of its
 form or on its page (see [Tasks and recurrence](tasks-and-recurrence.md)). Marking the task
 **Done** takes those quantities from the stock, in one gesture; **Undo** puts them back. The
 exits and entries this writes name the task on the page of the stock item. If the stock
@@ -91,7 +91,7 @@ item by the name of a supplier.
 
 ## Share
 
-Everyone in the home sees the same stock; members and owners change it, read-only
+Everyone in the home sees the same stock; members and managers change it, view-only
 members change nothing. The same data is available to scripts through the
 [API](../api/index.md) (`articles`, `suppliers` and `movements`), with the `read` and
 `write` scopes of an API token. The stock, the materials of the tasks and what each closing took are part of the

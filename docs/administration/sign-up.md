@@ -1,7 +1,7 @@
 # Open sign-up
 
-By default nobody can create an account: people come in by invitation, from an
-owner of a home or from the administrator of the instance. You may open
+By default nobody can create an account: people come in by invitation, from a
+manager of a home or from the administrator of the instance. You may open
 sign-up to everyone with `HOUSECAIRN_SIGNUP_OPEN=true`
 ([ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md)). Do it once the
 instance is run in earnest: open sign-up invites robots.

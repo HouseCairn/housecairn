@@ -12,8 +12,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "This is a demonstration instance: the administration site can be read, not changed."
-msgstr "Instance de démonstration : le site d'administration se lit mais ne se modifie pas."
+msgid "This is a demo server: the administration site can be read, not changed."
+msgstr "Serveur de démonstration : le site d'administration se lit mais ne se modifie pas."
 
 msgid "Demonstration"
 msgstr "Démonstration"
@@ -21,20 +21,20 @@ msgstr "Démonstration"
 msgid "This is a demonstration account: its password, address and access stay as they are."
 msgstr "Compte de démonstration : son mot de passe, son adresse et ses accès ne changent pas."
 
-msgid "This is a demonstration instance: no account can be created on it."
-msgstr "Ceci est une instance de démonstration : aucun compte ne peut y être créé."
+msgid "This is a demo server: no account can be created on it."
+msgstr "Serveur de démonstration : aucun compte ne peut y être créé."
 
-msgid "This is a demonstration instance: the demonstration home and the place of the demonstration accounts in it stay as they are."
-msgstr "Ceci est une instance de démonstration : le logement de démonstration et la place des comptes de démonstration dans ce logement restent tels quels."
+msgid "This is a demo server: the demo home and its demo accounts stay as they are."
+msgstr "Serveur de démonstration : le logement et les comptes de démonstration restent tels quels."
 
-msgid "Not available on the demonstration instance."
-msgstr "Indisponible sur l'instance de démonstration."
+msgid "Not available on the demo server."
+msgstr "Indisponible sur le serveur de démonstration."
 
-msgid "This is a demonstration instance: its settings can be read, not changed."
-msgstr "Instance de démonstration : ses réglages se lisent mais ne se modifient pas."
+msgid "This is a demo server: its settings can be read, not changed."
+msgstr "Serveur de démonstration : ses réglages se lisent mais ne se modifient pas."
 
-msgid "This is a demonstration instance: nothing is sent from it."
-msgstr "Ceci est une instance de démonstration : rien n'en part."
+msgid "This is a demo server: no email or message is sent."
+msgstr "Serveur de démonstration : aucun e-mail ni message n'est envoyé."
 
 msgid "Demo admin"
 msgstr "Admin de démo"
@@ -55,5 +55,5 @@ msgid "Password:"
 msgstr "Mot de passe :"
 
 #, python-format
-msgid "Demonstration instance: everything you enter here is public, and the instance is reset every night at %(time)s (%(zone)s)."
-msgstr "Instance de démonstration : tout ce que vous saisissez ici est public, et l'instance est réinitialisée chaque nuit à %(time)s (%(zone)s)."
+msgid "Demo server: everything you enter is public and erased every night at %(time)s (%(zone)s)."
+msgstr "Serveur de démonstration : tout ce que vous saisissez est public, effacé chaque nuit à %(time)s (%(zone)s)."

@@ -223,7 +223,7 @@ def test_an_unknown_action_is_shown_as_its_code() -> None:
     from housecairn.audit.labels import label
 
     assert label("something.new", {}) == "something.new"
-    assert label("member.role_changed", {"role": "owner"}) == "Role changed to Owner"
+    assert label("member.role_changed", {"role": "owner"}) == "Role changed to Manager"
     assert label("member.role_changed", {}) == "Role changed to"
 
 

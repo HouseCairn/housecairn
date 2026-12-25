@@ -1,7 +1,7 @@
 # Entering an amount
 
 The same rule applies to every amount you type: the budget of a project, a budget line, a
-quote, the envelope, and the labour budget, material budget and actual cost of a task.
+quote, the yearly budget, and the labour budget, materials budget and actual cost of a task.
 
 - **Write it as you speak.** In English `1250.50`, in French `1 250,50`. In French the point
   works too (`1250.50`), and spaces that group thousands are accepted (`1 250,50`).

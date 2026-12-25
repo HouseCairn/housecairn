@@ -19,7 +19,7 @@ msgid "Room"
 msgstr "Pièce"
 
 msgid "Item"
-msgstr "Élément"
+msgstr "Équipement"
 
 msgid "Stock item"
 msgstr "Article"
@@ -69,7 +69,7 @@ msgid "QR label revoked: the sticker no longer opens anything."
 msgstr "Étiquette QR révoquée : l'autocollant n'ouvre plus rien."
 
 msgid "Print stickers that open a room, an item or a stock item"
-msgstr "Imprimer des autocollants qui ouvrent une pièce, un élément ou un article"
+msgstr "Imprimer des autocollants qui ouvrent une pièce, un équipement ou un article"
 
 msgid "Make a QR label"
 msgstr "Créer une étiquette QR"

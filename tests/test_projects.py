@@ -1028,12 +1028,12 @@ class TestEnvelope:
         response = signed_in.post(url("envelope", alice_home), {"year": year, "amount": "4000"})
         assert response.status_code == 302
         html = signed_in.get(url("list", alice_home)).content.decode()
-        assert f"Budget envelope {year}" in html
+        assert "Yearly budget" in html
         assert "4,000.00" in html
         assert "3,200.00" in html
         over = signed_in.post(url("envelope", alice_home), {"year": year, "amount": "100"})
         assert over.status_code == 302
-        assert "over the envelope" in signed_in.get(url("list", alice_home)).content.decode()
+        assert "(over budget)" in signed_in.get(url("list", alice_home)).content.decode()
 
 
 class TestAccess:

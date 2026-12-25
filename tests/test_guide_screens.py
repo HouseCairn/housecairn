@@ -109,7 +109,7 @@ def test_step_one_opens_the_new_home_form_filled_in_from_the_guide(alice_client:
 
 def test_the_steps_of_a_later_scenario_wait_for_the_example_home(alice_client: Client) -> None:
     html = alice_client.get(SCENARIO_2).content.decode()
-    assert "Add what the earlier scenarios make" in html
+    assert "Do the earlier scenarios for me" in html
     assert "Fill in for me" not in html
     assert "Add the example home first" in html
 

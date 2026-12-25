@@ -557,7 +557,7 @@ def new_records_and_materials(browser: Browser, base: str) -> None:
             rooms = page.locator("#id_room option").all_text_contents()
             items = page.locator("#id_item option").all_text_contents()
             check(rooms[-1] == "Ajouter une pièce…", f"{label}: the last room choice: {rooms}")
-            check(items[-1] == "Ajouter un élément…", f"{label}: the last item choice: {items}")
+            check(items[-1] == "Ajouter un équipement…", f"{label}: the last item choice: {items}")
             kinds = page.locator("#id_new_room_kind option").all_text_contents()
             check("Cuisine" in kinds, f"{label}: the types of room, translated: {kinds}")
             for field in ("#id_new_room_name", "#id_new_item_name"):
@@ -838,8 +838,8 @@ def home_archive(browser: Browser, base: str) -> None:
 
 
 ABOUT_WIDTHS = (375, 1280)
-# The label of the first link and the mark of a store without an address, per language.
-ABOUT_TEXTS = {"en": ("Website", "Coming soon"), "fr": ("Site web", "Bientôt")}
+# The label of the first link, per language.
+ABOUT_TEXTS = {"en": "Website", "fr": "Site web"}
 
 
 def _note_foreign(found: list[str], host: str) -> Any:
@@ -854,12 +854,12 @@ def about_links(browser: Browser, base: str) -> None:
     """The links of the About screen, measured. Local only.
 
     At 375 and 1280 px, in English and in French, with and without script: six links with a
-    safe `rel`, two stores that are not links, tiles of 44 px at least inside the width, and no
+    safe `rel`, no store without an address, tiles of 44 px at least inside the width, and no
     request to another host. Prints the measures.
     """
     host = urlsplit(base).netloc
     for width in ABOUT_WIDTHS:
-        for locale, (first, soon) in ABOUT_TEXTS.items():
+        for locale, first in ABOUT_TEXTS.items():
             for script in (True, False):
                 label = f"{width} px, {locale}{'' if script else ', no script'}"
                 context = browser.new_context(
@@ -878,11 +878,10 @@ def about_links(browser: Browser, base: str) -> None:
                 for index in range(links.count()):
                     rel = set((links.nth(index).get_attribute("rel") or "").split())
                     check(rel == {"noopener", "noreferrer"}, f"{label}: rel of link {index}")
-                stores = page.locator("span.about-link-soon")
-                check(stores.count() == 2, f"{label}: two stores without a link")
-                check(page.locator("a.about-link-soon").count() == 0, f"{label}: no store link")
-                for index in range(stores.count()):
-                    check(soon in stores.nth(index).inner_text(), f"{label}: store marked {soon}")
+                check(
+                    page.locator("span.about-link").count() == 0,
+                    f"{label}: no link without an address",
+                )
                 tiles = page.locator(".about-links .about-link")
                 for index in range(tiles.count()):
                     box = tiles.nth(index).bounding_box()

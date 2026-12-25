@@ -26,8 +26,8 @@ good: your sign-in methods, your API tokens, the homes where you are the only
 member, and the invitations to your address. Homes you share with others stay
 with them. Type your address, and your password if you have one.
 
-- If you are the only owner of a home with other members, the page lists it:
-  hand ownership over, or delete the home, first.
+- If you are the only manager of a home with other members, the page lists it:
+  make another member manager, or delete the home, first.
 - The only administrator of the instance cannot delete the account.
 
 The link at the top of the page leads back to **Security and sign-in**.

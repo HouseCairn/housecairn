@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Rooms"
 msgstr "Pièces"
@@ -33,6 +33,6 @@ msgstr "**Changer l'ordre** affiche un bouton monter et un bouton descendre par 
 msgid "The search field looks for a name among the rooms and the items of the home. It has a magnifier and no button: what you type replaces the list of rooms, in place, with the rooms and the items found, listed apart, each linking to its page (`/h/<home id>/rooms/?q=<text>`); empty the field to get the list back. Without JavaScript, Enter opens the [search](search.md) page. The search ignores case and looks for the text anywhere in the name."
 msgstr "Le champ de recherche cherche un nom parmi les pièces et les éléments du logement. Il a une loupe et aucun bouton : ce que vous tapez remplace, sur place, la liste des pièces par les pièces et les éléments trouvés, listés à part, chacun lié à sa page (`/h/<home id>/rooms/?q=<texte>`) ; videz le champ pour retrouver la liste. Sans JavaScript, Entrée ouvre la page de [recherche](search.md). La recherche ignore la casse et cherche le texte n'importe où dans le nom."
 
-msgid "Read-only members see the same list and none of the buttons that change it."
-msgstr "Les membres en lecture seule voient la même liste et aucun des boutons qui la modifient."
+msgid "View-only members see the same list and none of the buttons that change it."
+msgstr "Les membres en consultation voient la même liste et aucun des boutons qui la modifient."
 

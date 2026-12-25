@@ -25,9 +25,9 @@ def template_choices() -> list[tuple[str, list[tuple[str, str]]]]:
 
 class TemplateForm(LabelAboveMixin, forms.Form):
     templates = forms.MultipleChoiceField(
-        label=_("Templates"),
+        label=_("Common tasks"),
         widget=forms.CheckboxSelectMultiple,
-        error_messages={"required": _("Choose at least one template.")},
+        error_messages={"required": _("Tick at least one task.")},
     )
     room = forms.ModelChoiceField(
         label=_("Room"), queryset=Room.objects.none(), required=False, empty_label=_("No room")

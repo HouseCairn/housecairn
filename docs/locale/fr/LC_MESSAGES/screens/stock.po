@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Stock"
 msgstr "Matériel"
 
-msgid "The stock of a home, at `/h/<home id>/stock/`. It is the **Stock** tab of **Rooms** in the navigation; `/stock/` opens it directly, on the [current home](my-home.md#the-current-home) when you belong to several. Each row shows the name of the item, its current quantity with its unit and where it is stored; a **Low** label appears when the quantity has fallen to the threshold or below. A row opens the [stock item](stock-item.md)."
-msgstr "Le matériel d'un logement, à `/h/<id du logement>/stock/`. C'est l'onglet **Matériel** de **Pièces** dans la navigation ; `/stock/` l'ouvre directement, sur le [logement courant](my-home.md#the-current-home) quand vous appartenez à plusieurs. Chaque ligne indique le nom de l'article, sa quantité actuelle avec son unité et son lieu de rangement ; la mention **Bas** apparaît quand la quantité est descendue au seuil ou en dessous. Une ligne ouvre l'[article](stock-item.md)."
+msgid "The stock of a home, at `/h/<home id>/stock/`. It is the **Stock** tab of **Rooms** in the navigation; `/stock/` opens it directly, on the [current home](my-home.md#the-current-home) when you belong to several. Each row shows the name of the item, its current quantity with its unit and where it is stored; a **To buy** label appears when the quantity has fallen to the threshold or below. A row opens the [stock item](stock-item.md)."
+msgstr "Le stock d'un logement, à `/h/<id du logement>/stock/`. C'est l'onglet **Stock** de **Pièces** dans la navigation ; `/stock/` l'ouvre directement, sur le [logement courant](my-home.md#the-current-home) quand vous appartenez à plusieurs. Chaque ligne indique le nom de l'article, sa quantité actuelle avec son unité et son lieu de rangement ; la mention **À racheter** apparaît quand la quantité est descendue au seuil ou en dessous. Une ligne ouvre l'[article](stock-item.md)."
 
 msgid "**Add a stock item** opens the [stock item form](stock-item-form.md). Only the name is required."
 msgstr "**Ajouter un article** ouvre le [formulaire d'article](stock-item-form.md). Seul le nom est requis."
@@ -30,9 +30,9 @@ msgstr "**Ajouter un article** ouvre le [formulaire d'article](stock-item-form.m
 msgid "The search field looks for the text anywhere in the name, in the manufacturer reference or in the name or reference of a supplier, ignoring case: `/h/<home id>/stock/?q=<text>`. It has a magnifier and no button: the list follows what you type. Without JavaScript, press Enter."
 msgstr "Le champ de recherche cherche le texte n'importe où dans le nom, dans la référence fabricant ou dans le nom ou la référence d'un fournisseur, sans tenir compte de la casse : `/h/<id du logement>/stock/?q=<texte>`. Il a une loupe et aucun bouton : la liste suit ce que vous tapez. Sans JavaScript, appuyez sur Entrée."
 
-msgid "Two tabs, **All** and **Low stock**, switch between every item and the items at or below their threshold: `/h/<home id>/stock/?low=1`. An item with no threshold is never low. The words searched stay when you change tab."
-msgstr "Deux onglets, **Tous** et **Stock bas**, passent de tous les articles à ceux qui sont au niveau de leur seuil ou en dessous : `/h/<id du logement>/stock/?low=1`. Un article sans seuil n'est jamais bas. Les mots cherchés restent quand vous changez d'onglet."
+msgid "Two tabs, **All** and **To buy**, switch between every item and the items at or below their threshold: `/h/<home id>/stock/?low=1`. An item with no threshold is never low. The words searched stay when you change tab."
+msgstr "Deux onglets, **Tous** et **À racheter**, passent de tous les articles à ceux qui sont au niveau de leur seuil ou en dessous : `/h/<id du logement>/stock/?low=1`. Un article sans seuil n'est jamais à racheter. Les mots cherchés restent quand vous changez d'onglet."
 
-msgid "Read-only members see the same list and none of the buttons that change it."
-msgstr "Les membres en lecture seule voient la même liste et aucun des boutons qui la modifient."
+msgid "View-only members see the same list and none of the buttons that change it."
+msgstr "Les membres en consultation voient la même liste et aucun des boutons qui la modifient."
 

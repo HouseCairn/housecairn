@@ -9,7 +9,7 @@ never made twice. The steps are plain forms and work without JavaScript.
    holds the currency of the home's budget (an ISO 4217 code such as EUR) and its hemisphere
    (**Northern** or **Southern**, for the seasons of the tasks). Both come from the region your
    browser asks for (`en-AU` gives AUD and the southern hemisphere); without a region, EUR and
-   the northern hemisphere. **Continue** creates the home, with you as its owner.
+   the northern hemisphere. **Continue** creates the home, with you as its manager.
 2. **Which rooms does it have?** Rooms to tick in one go (kitchen, living room, bathroom,
    hallway, utility room, office, garage, cellar, attic, outdoor) and a number of
    **Bedrooms**. **Continue** adds the rooms the home does not have yet; it removes none. Two
@@ -31,7 +31,7 @@ when you know it. Without any room, the tasks are made without an item.
 
 The last step opens [Today](today.md) of the home, with a sentence on the plan: "Your
 plan is ready: 9 tasks. First, on Sat, Jan 2: Test the smoke alarms." You change
-or delete these tasks like any other, and add more later with **Add from a template**. A home
+or delete these tasks like any other, and add more later with **Add common tasks**. A home
 that has neither a room nor a task offers **Set up the home** on Today, which opens the second
 step again.
 

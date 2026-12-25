@@ -229,12 +229,12 @@ class SetupForm(LabelAboveMixin, forms.Form):
                 "inputmode": "text",
             }
         ),
-        help_text=_("Written in the log of HouseCairn when it started."),
+        help_text=_("Printed in the server log at startup."),
     )
     name = forms.CharField(
         label=_("Your name"),
         max_length=names.DISPLAY_NAME_MAX_LENGTH,
-        help_text=_("How the members of your homes will see you."),
+        help_text=_("Shown to your household."),
         widget=forms.TextInput(attrs={"autocomplete": "name"}),
     )
     email = forms.EmailField(

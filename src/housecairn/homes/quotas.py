@@ -87,7 +87,7 @@ def check(home: Home, *, size: int, new_files: int = 1) -> None:
         raise ValidationError(
             _(
                 "This home already holds %(count)d files, its limit: delete some, "
-                "or ask the administrator of the instance for more."
+                "or ask the server administrator for more."
             ),
             params={"count": allowed.files},
             code="quota_files",
@@ -105,7 +105,7 @@ def check(home: Home, *, size: int, new_files: int = 1) -> None:
 
 
 def _check_demo_total(size: int) -> None:
-    """On a demonstration instance, a quota for all the homes together (docs/adr/0071).
+    """On a demo server, a quota for all the homes together (docs/adr/0071).
 
     Anyone may create homes there, each with its own quota: without it, the disk would only
     be bounded by the number of homes a visitor creates before the nightly reset.
@@ -118,7 +118,7 @@ def _check_demo_total(size: int) -> None:
     if held + size > mode.INSTANCE_STORAGE_BYTES:
         raise ValidationError(
             _(
-                "This is a demonstration instance: its files take %(used)s of the %(limit)s "
+                "This is a demo server: its files take %(used)s of the %(limit)s "
                 "it allows. Try again after the nightly reset."
             ),
             params={

@@ -124,7 +124,7 @@ class Room(HomeOwnedModel):
 
 
 class ItemKind(models.TextChoices):
-    EQUIPMENT = "equipment", _("Equipment")
+    EQUIPMENT = "equipment", _("Appliance")
     SURFACE = "surface", _("Surface")
 
 

@@ -7,7 +7,7 @@
     <h1>{{ home.name }}</h1>
     <p class="lead">{{ message }}</p>
     <a class="button" href="{% url 'mfa_index' %}">{% translate "Add a second factor" %}</a>
-    {% if not is_owner %}<p class="small">{% translate "An owner of the home set this rule; only an owner can lift it." %}</p>{% endif %}
+    {% if not is_owner %}<p class="small">{% translate "A manager of the home set this rule; only a manager can lift it." %}</p>{% endif %}
     <p class="small">{% translate "Whatever the requirement, you can leave this home without a second factor." %}</p>
     <a class="button button-secondary" href="{% url 'homes:leave' home_id=home.id %}">{% translate "Leave this home" %}</a>
   </section>

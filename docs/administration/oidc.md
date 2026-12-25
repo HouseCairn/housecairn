@@ -118,7 +118,7 @@ Providers are declared by the administrator of the instance only, with the
 variables above or in the interface. Single sign-on is never required for the whole instance: the
 built-in sign-in (password, passkey, second factor) stays the default.
 
-An owner can require that the members of one home sign in through a declared
+A manager can require that the members of one home sign in through a declared
 provider, from **Household and roles**. The rule is checked each time the home
 is opened, by the web and by the API:
 
@@ -129,7 +129,7 @@ is opened, by the web and by the API:
 - an API token opens such a home only if it was created by a member signed in
   through the provider ([API tokens](../screens/api-tokens.md),
   [ADR 0057](../adr/0057-api-tokens-of-a-home-that-requires-a-provider.md)). The
-  token remembers the provider: it stops opening the home if the owner requires
+  token remembers the provider: it stops opening the home if the manager requires
   another one. HouseCairn does not see an account disabled at the provider until
   the next sign-in, so such a token keeps working until it expires (one year at
   most) or is revoked: disable the account or remove the member in HouseCairn to
@@ -138,7 +138,7 @@ is opened, by the web and by the API:
 A member whose account is not yet linked to the provider links it from the
 account pages, signed in, then signs in through the provider. If a provider is
 removed from the instance, the homes that require it stay locked until the
-rule is lifted. An owner opens the locked page and chooses **Remove the
+rule is lifted. A manager opens the locked page and chooses **Remove the
 sign-in requirement** (it is offered only when the provider is no longer
 declared); or the administrator uses **Remove these requirements** on the
 [instance page](../screens/instance.md), which clears them all without showing

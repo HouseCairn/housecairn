@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Open sign-up"
 msgstr "Inscription libre"
 
-msgid "By default nobody can create an account: people come in by invitation, from an owner of a home or from the administrator of the instance. You may open sign-up to everyone with `HOUSECAIRN_SIGNUP_OPEN=true` ([ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md)). Do it once the instance is run in earnest: open sign-up invites robots."
-msgstr "Par défaut, personne ne peut créer de compte : on entre sur invitation, d'un propriétaire de logement ou de l'administrateur de l'instance. Vous pouvez ouvrir l'inscription à tout le monde avec `HOUSECAIRN_SIGNUP_OPEN=true` ([ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md)). Faites-le quand l'instance est exploitée pour de bon : l'inscription libre attire les robots."
+msgid "By default nobody can create an account: people come in by invitation, from a manager of a home or from the administrator of the instance. You may open sign-up to everyone with `HOUSECAIRN_SIGNUP_OPEN=true` ([ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md)). Do it once the instance is run in earnest: open sign-up invites robots."
+msgstr "Par défaut, personne ne peut créer de compte : on entre sur invitation, d'un gestionnaire de logement ou de l'administrateur de l'instance. Vous pouvez ouvrir l'inscription à tout le monde avec `HOUSECAIRN_SIGNUP_OPEN=true` ([ADR 0024](../adr/0024-open-sign-up-and-anti-robot-check.md)). Faites-le quand l'instance est exploitée pour de bon : l'inscription libre attire les robots."
 
 msgid "What opening sign-up needs"
 msgstr "Ce qu'il faut pour ouvrir l'inscription"

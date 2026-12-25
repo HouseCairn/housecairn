@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load i18n navigation dates tabs %}
-{% block head_title %}{% translate "Reports" %}{% endblock head_title %}
+{% block head_title %}{% translate "Problems" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% if sees_all %}{% translate "Reports" %}{% else %}{% translate "My reports" %}{% endif %}</h1>
-  {% if filters %}{% translate "Filter the reports" as filter_label %}{% filter_tabs filter_label "show" shown filters "open" %}{% endif %}
+  <h1>{% if sees_all %}{% translate "Problems" %}{% else %}{% translate "Reported by me" %}{% endif %}</h1>
+  {% if filters %}{% translate "Filter the problems" as filter_label %}{% filter_tabs filter_label "show" shown filters "open" %}{% endif %}
   {% if page %}
     <ul class="card-list">
       {% for report in page %}

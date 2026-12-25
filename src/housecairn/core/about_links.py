@@ -3,8 +3,8 @@
 Every address the About screen points to is written here and nowhere else: the project
 site, the documentation, the three repositories, the iOS beta and the Android store. The
 iOS beta address (`TESTFLIGHT_URL`) is also the one More points to: change it here only. A
-store whose address is empty is shown as a "Coming soon" icon without a link; to publish
-the application in a store, set its address in `STORE_URLS`: the icon becomes a link, with
+store whose address is empty is left out; to publish
+the application in a store, set its address in `STORE_URLS`: the link appears, with
 no other change.
 
 The links only leave the page when someone follows them: the screen loads nothing from

@@ -260,7 +260,7 @@ class EnvelopeView(PrefillMixin, HomeProjectsMixin, FormView[forms.EnvelopeForm]
         except ValidationError as exc:
             _form_errors(form, exc)
             return self.form_invalid(form)
-        messages.success(self.request, _("Envelope saved."))
+        messages.success(self.request, _("Yearly budget saved."))
         return redirect(
             navigation.back_url(
                 self.request, reverse("projects:list", kwargs={"home_id": self.home.id})
@@ -562,8 +562,7 @@ class LineEditView(PrefillMixin, LineFormMixin):
 
 class LineDeleteView(ConfirmDeleteView):
     message = gettext_lazy(
-        "The budget line disappears. The quotes accepted on it go back to Received: they "
-        "commit nothing any more."
+        "The budget line disappears. Quotes accepted on it go back to Received and commit nothing."
     )
 
     def target(self) -> BudgetLine:
@@ -781,7 +780,7 @@ class ThumbnailView(FileView):
 
 
 class FileDeleteView(ConfirmDeleteView):
-    message = gettext_lazy("The file disappears from the project and from the disk.")
+    message = gettext_lazy("The file is deleted for good.")
 
     def target(self) -> ProjectFile:
         return self.get_photo()
@@ -861,7 +860,7 @@ class LinkStatusView(HomeProjectsMixin, TemplateView):
 
 
 class LinkDeleteView(ConfirmDeleteView):
-    message = gettext_lazy("The link and its picture disappear from the project and from the disk.")
+    message = gettext_lazy("The link and its picture are deleted for good.")
 
     def target(self) -> ProjectLink:
         return self.get_link()

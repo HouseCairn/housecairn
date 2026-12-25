@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Entering an amount"
 msgstr "Saisir un montant"
 
-msgid "The same rule applies to every amount you type: the budget of a project, a budget line, a quote, the envelope, and the labour budget, material budget and actual cost of a task."
-msgstr "La même règle vaut pour tous les montants que vous saisissez : le budget d'un projet, une ligne de budget, un devis, l'enveloppe, et le budget de main-d'œuvre, le budget de matériel et le coût réel d'une tâche."
+msgid "The same rule applies to every amount you type: the budget of a project, a budget line, a quote, the yearly budget, and the labour budget, materials budget and actual cost of a task."
+msgstr "La même règle vaut pour tous les montants que vous saisissez : le budget d'un projet, une ligne de budget, un devis, le budget de l'année, et le budget de main-d'œuvre, le budget de fournitures et le coût réel d'une tâche."
 
 msgid "**Write it as you speak.** In English `1250.50`, in French `1 250,50`. In French the point works too (`1250.50`), and spaces that group thousands are accepted (`1 250,50`)."
 msgstr "**Écrivez-le comme vous le dites.** En anglais `1250.50`, en français `1 250,50`. En français le point passe aussi (`1250.50`), et les espaces qui groupent les milliers sont acceptés (`1 250,50`)."

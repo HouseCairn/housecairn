@@ -28,7 +28,7 @@ ALLOWED_URL_NAMES = frozenset({"login", "logout"})
 
 
 def admin_message() -> str:
-    return _("This is a demonstration instance: the administration site can be read, not changed.")
+    return _("This is a demo server: the administration site can be read, not changed.")
 
 
 def _read_only(original: Callable[..., bool]) -> Callable[..., bool]:

@@ -48,7 +48,7 @@ def keep(request: HttpRequest, record: Any, saved_code: str) -> bool:
     except ValidationError as exc:
         messages.warning(
             request,
-            _("The sheet is saved, but the photo of the product could not be added: %(why)s")
+            _("Saved, but the product photo could not be added: %(why)s")
             % {"why": " ".join(exc.messages)},
         )
         return False

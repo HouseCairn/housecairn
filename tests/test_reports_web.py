@@ -155,10 +155,10 @@ class TestLists:
     ) -> None:
         services.create_report(member, alice_home, title="Somebody else's")
         body = signed(client, reader).get(url("list", alice_home)).content.decode()
-        assert "My reports" in body
+        assert "Reported by me" in body
         assert "The tap drips" in body
         assert "Somebody else" not in body
-        assert "Reported by" not in body
+        assert "<dt>Reported by</dt>" not in body
 
     def test_a_writer_sees_the_open_ones_first_and_can_filter(
         self,
@@ -444,7 +444,7 @@ class TestHomePage:
         address = reverse("homes:detail", kwargs={"home_id": alice_home.id})
         body = signed(client, alice).get(address).content.decode()
         assert url("list", alice_home) in body
-        assert "1 report waiting" in body
+        assert "1 problem waiting" in body
         assert reverse("labels:list", kwargs={"home_id": alice_home.id}) in body
         body = signed(client, reader).get(address).content.decode()
         assert url("list", alice_home) in body

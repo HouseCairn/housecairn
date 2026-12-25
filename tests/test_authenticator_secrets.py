@@ -201,7 +201,7 @@ class TestUnreadableRecoveryCodes:
     def test_the_codes_lead_to_new_ones(self, browser: Client, name: str) -> None:
         response = browser.get(reverse(name), follow=True)
         assert response.redirect_chain == [(reverse("mfa_generate_recovery_codes"), 302)]
-        assert "no longer has" in response.content.decode()
+        assert "no longer work" in response.content.decode()
 
     def test_new_codes_replace_them(self, browser: Client, alice: User) -> None:
         assert browser.get(reverse("mfa_generate_recovery_codes")).status_code == 200

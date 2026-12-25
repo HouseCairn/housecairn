@@ -40,7 +40,7 @@ What depends on it is hidden or falls back: the *Forgot your password?* link
 and its pages (404), the page of email addresses, invitations to the instance,
 security alerts (not recorded
 either), and open sign-up (refused at start-up). An invitation to a home shows
-its link once to the owner, who passes it on; such a link cannot create an
+its link once to the manager, who passes it on; such a link cannot create an
 account.
 
 If the mail server fails, nothing breaks: an invitation stays saved and the
@@ -49,7 +49,7 @@ logged without the address.
 
 ## Verifying an address by hand
 
-An invitation to a home that the owner handed over by hand is accepted only by an account that
+An invitation to a home that the manager handed over by hand is accepted only by an account that
 verified the invited address. Without outgoing email nobody can verify it: an account made by
 `createsuperuser`, or signed up while verification was off, is stuck. The administrator of the
 server verifies the address from the command line:

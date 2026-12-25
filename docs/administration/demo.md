@@ -17,7 +17,7 @@ any account, HouseCairn creates:
 
 | Account | Address | Password |
 | --- | --- | --- |
-| Administrator of the instance, owner of the home | `admin@example.com` | `housecairn-demo` |
+| Administrator of the instance, manager of the home | `admin@example.com` | `housecairn-demo` |
 | User, member of the home (read and write) | `user@example.com` | `housecairn-demo` |
 
 and the fictional home of `load_demo_data`, in the default language of the instance

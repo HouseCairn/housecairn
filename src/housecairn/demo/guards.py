@@ -36,9 +36,7 @@ def _user_saving(sender: Any, instance: Any, raw: bool = False, **_kwargs: Any) 
     if not mode.guarded() or raw:
         return
     if instance._state.adding:
-        raise mode.DemoRefusedError(
-            _("This is a demonstration instance: no account can be created on it.")
-        )
+        raise mode.DemoRefusedError(_("This is a demo server: no account can be created on it."))
     before = sender.all_objects if hasattr(sender, "all_objects") else sender._default_manager
     row = before.filter(pk=instance.pk).values(*PROTECTED_FIELDS).first()
     if row is None or not mode.is_demo_address(row["email"]):
@@ -69,10 +67,7 @@ def _account_row_changing(sender: Any, instance: Any, raw: bool = False, **_kwar
 
 
 def _place_message() -> str:
-    return _(
-        "This is a demonstration instance: the demonstration home and the place of the "
-        "demonstration accounts in it stay as they are."
-    )
+    return _("This is a demo server: the demo home and its demo accounts stay as they are.")
 
 
 def is_demo_home(home_id: Any) -> bool:

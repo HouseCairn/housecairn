@@ -1,7 +1,7 @@
 # Report a problem
 
-The form at `/h/<home id>/reports/new/`. Every member of the home may use it, a read-only
-one included; it is the only thing a read-only member writes. It is one tap from
+The form at `/h/<home id>/reports/new/`. Every member of the home may use it, a view-only
+one included; it is the only thing a view-only member writes. It is one tap from
 [Today](today.md), where **Report a problem** is under the title.
 
 - **What is wrong?** is the only required field: one line, 200 characters at most.
@@ -11,8 +11,8 @@ one included; it is the only thing a read-only member writes. It is one tap from
   The file is checked by its content, not by its name; the location and every other
   piece of information hidden in it are removed; it counts in the storage of the home.
 
-**Send the report** shows the report and thanks you. A read-only member may have 20 open
-reports at the same time; wait for some to be dealt with before sending more. The owner and
+**Report the problem** shows the report and thanks you. A view-only member may have 20 open
+reports at the same time; wait for some to be dealt with before sending more. The manager and
 the members who may write have no limit, and a report made into a task no longer counts. The members who may write
 and have a notification channel are told (see the [guide](../guides/qr-labels.md)).
 

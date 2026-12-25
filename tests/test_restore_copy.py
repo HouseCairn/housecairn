@@ -309,7 +309,7 @@ class TestRights:
             {"archive": upload(archive, "home.zip", "application/zip"), "mode": "copy"},
         )
         assert response.status_code == 403
-        assert "only one of its owners may copy it" in response.content.decode()
+        assert "only one of its managers may copy it" in response.content.decode()
         assert Home.all_objects.count() == homes
 
     def test_the_api_refuses_a_member_and_never_takes_a_token(
@@ -331,7 +331,7 @@ class TestRights:
             url, {"archive": upload(archive, "home.zip", "application/zip"), "as_copy": "true"}
         )
         assert response.status_code == 403
-        assert "only one of its owners" in response.json()["detail"]
+        assert "only one of its managers" in response.json()["detail"]
         _token, raw = token_services.issue_token(
             person, name="all", scopes=["read", "write"], homes=[original]
         )
@@ -356,7 +356,7 @@ class TestRights:
         path = tmp_path / "home.zip"
         path.write_bytes(archive)
         homes = Home.all_objects.count()
-        with pytest.raises(CommandError, match="only one of its owners"):
+        with pytest.raises(CommandError, match="only one of its managers"):
             call_command("restore_home", str(path), "--owner", person.email, "--copy")
         assert Home.all_objects.count() == homes
 

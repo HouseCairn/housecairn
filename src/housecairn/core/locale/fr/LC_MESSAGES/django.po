@@ -72,8 +72,8 @@ msgstr "Foyer et rôles"
 msgid "Members and rights"
 msgstr "Membres et droits"
 
-msgid "Reports"
-msgstr "Signalements"
+msgid "Problems"
+msgstr "Problèmes signalés"
 
 msgid "Problems reported in this home"
 msgstr "Problèmes signalés dans ce logement"
@@ -82,7 +82,7 @@ msgid "Contractors"
 msgstr "Intervenants"
 
 msgid "Trades and companies"
-msgstr "Artisans et entreprises"
+msgstr "Métiers et entreprises"
 
 msgid "QR labels"
 msgstr "Étiquettes QR"
@@ -145,8 +145,8 @@ msgstr "Instance"
 msgid "Instance administration"
 msgstr "Administration de l'instance"
 
-msgid "Accounts, invitations, settings, audit log"
-msgstr "Comptes, invitations, réglages, journal d'audit"
+msgid "Accounts, invitations, settings, activity log"
+msgstr "Comptes, invitations, réglages, journal d'activité"
 
 msgid "Help"
 msgstr "Aide"
@@ -193,7 +193,7 @@ msgid "Search"
 msgstr "Recherche"
 
 msgid "Stock"
-msgstr "Matériel"
+msgstr "Stock"
 
 msgid "Projects"
 msgstr "Projets"
@@ -226,10 +226,10 @@ msgid "Edit the room"
 msgstr "Modifier la pièce"
 
 msgid "Add an item"
-msgstr "Ajouter un élément"
+msgstr "Ajouter un équipement"
 
 msgid "Edit the item"
-msgstr "Modifier l'élément"
+msgstr "Modifier l'équipement"
 
 msgid "Add a stock item"
 msgstr "Ajouter un article"
@@ -262,13 +262,13 @@ msgid "Edit the quote"
 msgstr "Modifier le devis"
 
 msgid "Add a budget line"
-msgstr "Ajouter une ligne de budget"
+msgstr "Ajouter un poste"
 
 msgid "Edit the budget line"
-msgstr "Modifier la ligne de budget"
+msgstr "Modifier le poste"
 
-msgid "Annual envelope"
-msgstr "Enveloppe annuelle"
+msgid "Yearly budget"
+msgstr "Budget de l'année"
 
 msgid "Add a contractor"
 msgstr "Ajouter un intervenant"
@@ -285,8 +285,8 @@ msgstr "Révoquer le jeton"
 msgid "Import tables"
 msgstr "Importer des tableaux"
 
-msgid "Add from a template"
-msgstr "Ajouter depuis un modèle"
+msgid "Add common tasks"
+msgstr "Ajouter des tâches courantes"
 
 msgctxt "added message"
 msgid "Open"
@@ -324,8 +324,8 @@ msgid "Upkeep"
 msgstr "Entretien"
 
 msgctxt "tab"
-msgid "Home audit log"
-msgstr "Journal"
+msgid "Activity log"
+msgstr "Journal d'activité"
 
 msgid "Overview"
 msgstr "Aperçu"
@@ -337,14 +337,14 @@ msgctxt "tab"
 msgid "Sign-in providers"
 msgstr "SSO"
 
-msgid "Instance audit log"
-msgstr "Journal d'audit de l'instance"
+msgid "Instance activity log"
+msgstr "Journal d'activité de l'instance"
 
 msgid "Home"
 msgstr "Logement"
 
-msgid "What needs doing in the house, where, when, with what and for how much."
-msgstr "Ce qu'il y a à faire dans la maison, où, quand, avec quoi et pour combien."
+msgid "Your home's upkeep, remembered for you."
+msgstr "L'entretien de votre maison, sans rien avoir à retenir."
 
 msgid "Bad request"
 msgstr "Requête invalide"
@@ -385,8 +385,8 @@ msgstr "Attendez une minute, puis réessayez."
 msgid "Something went wrong"
 msgstr "Une erreur est survenue"
 
-msgid "The server could not complete your request. Try again in a moment; if it keeps happening, tell the administrator of this instance."
-msgstr "Le serveur n'a pas pu traiter votre demande. Réessayez dans un instant ; si cela continue, prévenez l'administrateur de cette instance."
+msgid "The server could not complete your request. Try again in a moment; if it keeps happening, tell the server administrator."
+msgstr "Le serveur n'a pas pu traiter votre demande. Réessayez dans un instant ; si cela continue, prévenez l'administrateur du serveur."
 
 #, python-format
 msgid "Hello from %(name)s!"
@@ -414,8 +414,8 @@ msgstr "Se connecter"
 msgid "This instance has no administrator yet."
 msgstr "Cette instance n'a pas encore d'administrateur."
 
-msgid "Create the administrator with the code written in the log of HouseCairn."
-msgstr "Créez l'administrateur avec le code écrit dans le journal de HouseCairn."
+msgid "Create the administrator with the code from the server log."
+msgstr "Créez l'administrateur avec le code du journal du serveur."
 
 msgid "Send me a sign-in code"
 msgstr "Envoyez-moi un code de connexion"
@@ -488,7 +488,7 @@ msgid "Type to search"
 msgstr "Saisissez pour rechercher"
 
 msgid "Selected"
-msgstr "Éléments choisis"
+msgstr "Équipements choisis"
 
 #, python-brace-format
 msgid "Remove {name}"
@@ -578,14 +578,11 @@ msgstr "Liens"
 msgid "(opens in a new tab)"
 msgstr "(s'ouvre dans un nouvel onglet)"
 
-msgid "Coming soon"
-msgstr "Bientôt"
-
 msgid "Add a home"
 msgstr "Ajouter un logement"
 
-msgid "New to HouseCairn? Try it on an example home, in five short scenarios, then delete it in one press."
-msgstr "Vous découvrez HouseCairn ? Essayez-le sur un logement d'exemple, en cinq courts scénarios, puis supprimez-le d'un geste."
+msgid "New to HouseCairn? Try it on an example home, then delete it."
+msgstr "Vous découvrez HouseCairn ? Essayez-le sur un logement d'exemple, puis supprimez-le."
 
 msgid "Open the guide"
 msgstr "Ouvrir le guide"
@@ -647,7 +644,7 @@ msgstr "Logement courant :"
 msgid "All homes"
 msgstr "Tous les logements"
 
-msgid "Change of home"
+msgid "Switch home"
 msgstr "Changer de logement"
 
 msgid "Language"

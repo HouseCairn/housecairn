@@ -181,4 +181,4 @@ def test_which_unit_shows_with_the_unit_other_only(
     # The threshold says its consequence in a few words, tied to the box.
     threshold = parsed.field("threshold")
     assert threshold["aria-describedby"] in parsed.ids()
-    assert "Alert at or below this quantity." in text
+    assert "Goes to To buy at or below this quantity." in text

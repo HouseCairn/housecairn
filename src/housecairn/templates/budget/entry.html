@@ -9,16 +9,16 @@
       <input id="budget-year" type="number" name="year" value="{{ year|unlocalize }}" min="2000" max="2200">
       <button type="submit" class="button-secondary button-small">{% translate "Show" %}</button>
     </form>
-    <p class="small">{% translate "Homes are added by currency. Amounts in different currencies are never converted." %}</p>
+    <p class="small">{% translate "Totals are per currency; amounts are never converted." %}</p>
     {% for currency, entry in combined.items %}
       <section class="card" aria-labelledby="currency-{{ currency }}">
         <h2 id="currency-{{ currency }}">{{ currency }}</h2>
         <dl class="facts">
-          {% if entry.envelope is not None %}<div><dt>{% translate "Envelope" %}</dt><dd>{{ entry.envelope|money:currency }}</dd></div>{% endif %}
+          {% if entry.envelope is not None %}<div><dt>{% translate "Yearly budget" %}</dt><dd>{{ entry.envelope|money:currency }}</dd></div>{% endif %}
           <div><dt>{% translate "Planned" context "amount" %}</dt><dd>{{ entry.total.planned|money:currency }}</dd></div>
-          <div><dt>{% translate "Used" %}</dt><dd>{{ entry.total.engaged|money:currency }}</dd></div>
+          <div><dt>{% translate "Committed" %}</dt><dd>{{ entry.total.committed|money:currency }}</dd></div>
           <div><dt>{% translate "Paid" %}</dt><dd>{{ entry.total.paid|money:currency }}</dd></div>
-          <div><dt>{% translate "Where it stands" %}</dt><dd>{% budget_gap entry.total currency %}</dd></div>
+          <div><dt>{% translate "Left" %}</dt><dd>{% budget_gap entry.total currency %}</dd></div>
         </dl>
         <ul class="card-list">
           {% for home, report in entry.homes %}

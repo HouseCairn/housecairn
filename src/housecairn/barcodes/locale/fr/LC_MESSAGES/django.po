@@ -49,8 +49,8 @@ msgid "barcode lookups"
 msgstr "recherches de codes-barres"
 
 #, python-format
-msgid "The sheet is saved, but the photo of the product could not be added: %(why)s"
-msgstr "La fiche est enregistrée, mais la photo du produit n'a pas pu être ajoutée : %(why)s"
+msgid "Saved, but the product photo could not be added: %(why)s"
+msgstr "Enregistré, mais la photo du produit n'a pas pu être ajoutée : %(why)s"
 
 #, python-format
 msgid "Photo by %(author)s"
@@ -69,8 +69,8 @@ msgid "The lookup is taking long. Scan the code again in a moment."
 msgstr "La recherche prend du temps. Scannez de nouveau le code dans un moment."
 
 #, python-format
-msgid "Found in %(source)s. Check before you use it: only the empty fields are filled, nothing is saved until you save the form."
-msgstr "Trouvé dans %(source)s. Vérifiez avant de l'utiliser : seuls les champs vides sont remplis, rien n'est enregistré avant que vous enregistriez le formulaire."
+msgid "Found in %(source)s. Only empty fields were filled: check them, then save."
+msgstr "Trouvé dans %(source)s. Seuls les champs vides ont été remplis : vérifiez-les, puis enregistrez."
 
 msgid "Name"
 msgstr "Nom"
@@ -87,20 +87,20 @@ msgstr "Catégorie"
 msgid "Photo of the product"
 msgstr "Photo du produit"
 
-msgid "Keep this photo, if the sheet has none"
-msgstr "Garder cette photo, si la fiche n'en a pas"
+msgid "Keep this photo, if there is none yet"
+msgstr "Garder cette photo, s'il n'y en a pas déjà une"
 
 msgid "Use these values"
 msgstr "Utiliser ces valeurs"
 
-msgid "This code is in none of the open databases. Fill the sheet by hand."
-msgstr "Ce code n'est dans aucune des bases ouvertes. Remplissez la fiche à la main."
+msgid "This code is in none of the open databases. Fill in the details by hand."
+msgstr "Ce code n'est dans aucune des bases ouvertes. Remplissez les informations à la main."
 
-msgid "The open databases could not be read. Try again later, or fill the sheet by hand."
-msgstr "Les bases ouvertes n'ont pas pu être lues. Réessayez plus tard, ou remplissez la fiche à la main."
+msgid "The open databases could not be read. Try again later, or fill in the details by hand."
+msgstr "Les bases ouvertes n'ont pas pu être lues. Réessayez plus tard, ou remplissez les informations à la main."
 
-msgid "The code is kept with the sheet. Looking it up in the open databases is off on this server."
-msgstr "Le code est gardé avec la fiche. La recherche dans les bases ouvertes est désactivée sur ce serveur."
+msgid "The code is saved. Online lookup is off on this server."
+msgstr "Le code est enregistré. La recherche en ligne est désactivée sur ce serveur."
 
 msgid "Turn on the lookup of barcodes in the settings of the server"
 msgstr "Activer la recherche des codes-barres dans les réglages du serveur"
