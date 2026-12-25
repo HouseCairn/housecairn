@@ -335,7 +335,7 @@ msgstr "Réglages"
 
 msgctxt "tab"
 msgid "Sign-in providers"
-msgstr "Fournisseurs"
+msgstr "Connexion"
 
 msgid "Instance activity log"
 msgstr "Journal d'activité de l'instance"
