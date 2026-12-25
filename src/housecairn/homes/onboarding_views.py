@@ -23,7 +23,7 @@ from django.views import View
 from housecairn.core.dates import weekday_day
 from housecairn.homes import forms, onboarding, services
 from housecairn.homes.models import Home
-from housecairn.homes.scoping import WebHomeScopedMixin
+from housecairn.homes.scoping import WebHomeScopedMixin, homes_for_request
 from housecairn.tasks import task_templates
 
 STEPS = 3
@@ -94,7 +94,7 @@ class StartView(LoginRequiredMixin, View):
 
     def made_before(self, home_id: uuid.UUID) -> Home | None:
         """The home this page already made, by an earlier send of it."""
-        home: Home | None = Home.objects.filter(pk=home_id).first()
+        home: Home | None = homes_for_request(self.request).filter(pk=home_id).first()
         if home is not None and services.is_owner(self.request.user, home):
             return home
         return None
