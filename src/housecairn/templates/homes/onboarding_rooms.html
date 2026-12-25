@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "Which rooms does it have?" %}{% endblock head_title %}
+{% block content %}
+  {% url 'tasks:today' home_id=home.id as parent %}{% back_link parent %}
+  {% include "homes/_onboarding_steps.html" %}
+  <h1>{% translate "Which rooms does it have?" %}</h1>
+  <p class="lead">{% translate "You can add or rename them later." %}</p>
+  <form method="post" class="card onboarding">
+    {% csrf_token %}
+    {% include "components/form_errors.html" with form=form only %}
+    <fieldset class="pick">
+      <legend class="sr-only">{% translate "Rooms" %}</legend>
+      {{ form.kinds.errors }}
+      {% for choice in form.kinds %}
+        <label class="pick-option" for="{{ choice.id_for_label }}">{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>
+      {% endfor %}
+    </fieldset>
+    {% include "tasks/_field.html" with field=form.bedrooms %}
+    <div class="form-submit">
+      <button type="submit" class="button-block">{% translate "Continue" %}</button>
+      <button type="submit" name="skip" value="1" class="button-block button-secondary" formnovalidate>{% translate "Skip this step" %}</button>
+    </div>
+  </form>
+{% endblock content %}

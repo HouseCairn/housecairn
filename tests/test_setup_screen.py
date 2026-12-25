@@ -141,7 +141,7 @@ class TestTheScreen:
         assert client.get(reverse("setup")).status_code == 200
         response = submit(client, code)
         assert response.status_code == 302
-        assert response["Location"] == reverse("instance:overview")
+        assert response["Location"] == reverse("homes:start")
         user = User.objects.get(email="sam@example.com")
         assert user.is_staff
         assert user.is_superuser

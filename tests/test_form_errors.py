@@ -235,6 +235,21 @@ CASES: list[Case] = [
     ("home-create", lambda c: reverse("homes:create"), {"name": ""}),
     ("home-edit", lambda c: reverse("homes:edit", args=[c["home"].id]), {"name": ""}),
     (
+        "home-start",
+        lambda c: reverse("homes:start"),
+        {"name": "", "currency": "EUR", "home_id": "00000000-0000-4000-8000-000000000001"},
+    ),
+    (
+        "home-start-rooms",
+        lambda c: reverse("homes:start-rooms", args=[c["home"].id]),
+        {"bedrooms": "99"},
+    ),
+    (
+        "home-start-equipment",
+        lambda c: reverse("homes:start-equipment", args=[c["home"].id]),
+        {"equipment": "no-such-equipment"},
+    ),
+    (
         "household-invite",
         lambda c: reverse("homes:invite", args=[c["home"].id]),
         {"email": "not an address", "role": "member"},
@@ -527,6 +542,9 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     "apitokens/consent.html": ["app-consent"],
     "homes/delete.html": ["home-delete"],
     "homes/home_form.html": ["home-create", "home-edit"],
+    "homes/onboarding_name.html": ["home-start"],
+    "homes/onboarding_rooms.html": ["home-start-rooms"],
+    "homes/onboarding_equipment.html": ["home-start-equipment"],
     "homes/household.html": ["household-invite", "household-provider", "household-second-factor"],
     "homes/import.html": ["home-import"],
     "homes/invitation.html": ["home-invitation"],
