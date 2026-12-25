@@ -11,7 +11,7 @@
       {% next_field %}
       <div class="button-row">
         <button type="submit" class="{{ button_class|default:'button-danger' }}">{{ button }}</button>
-        <a class="button button-secondary" href="{{ cancel }}">{% translate "Cancel" %}</a>
+        <a data-discard class="button button-secondary" href="{{ cancel }}">{% translate "Cancel" %}</a>
       </div>
     </form>
   </section>

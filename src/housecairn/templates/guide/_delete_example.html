@@ -6,7 +6,7 @@
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ delete.next }}">
       <button type="submit" class="button button-danger" autofocus>{% translate "Delete" %}</button>
-      <a class="button button-secondary" href="{{ delete.cancel_url }}">{% translate "Cancel" %}</a>
+      <a data-discard class="button button-secondary" href="{{ delete.cancel_url }}">{% translate "Cancel" %}</a>
     </form>
   </div>
 {% else %}

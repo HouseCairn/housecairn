@@ -10,7 +10,7 @@
     <p>{% translate "The tool that uses this token loses its access with its next request. This cannot be undone: you would create a new token." %}</p>
     <div class="button-row">
       <button type="submit" class="button-danger">{% translate "Revoke" %}</button>
-      <a class="button button-secondary" href="{{ cancel_url }}">{% translate "Cancel" %}</a>
+      <a data-discard class="button button-secondary" href="{{ cancel_url }}">{% translate "Cancel" %}</a>
     </div>
   </form>
 {% endblock content %}

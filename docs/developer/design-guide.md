@@ -473,6 +473,28 @@ same pattern.
   back button cannot show it again. A row that left the list after Done (an open
   list no longer shows it) has no anchor to come back to: the page then opens at its
   top.
+- **When the request fails** the person is told, never left to guess. A request in place
+  can fail without a swap: the network is down while the browser still thinks it is
+  online, the server answers 4xx or 5xx (HTMX swaps none of them), the answer does not
+  come in time (`timeout` of `htmx-config`, 30 s), or the session ended and the server
+  redirected the request to the sign-in page. `static/js/request-errors.js` handles each of
+  them for every HTMX request of a signed-in page, with no attribute on the form: it adds
+  a message with `role="alert"` in `#undo-region`, beside the banner of a previous
+  action (whose Undo stays), gives the focus back to the button HTMX had turned off,
+  swaps nothing, and removes the message at the next request. A write says "Not saved"
+  only when the server refused before doing anything: a refusal (4xx, such as the CSRF
+  check) asks to reload the page and try again, and an ended session asks to sign in
+  again. When the server may have done the work before the answer was lost, the message
+  never says that nothing was saved, and asks to reload the page to see whether it was:
+  after a server error (5xx, including a 502 or 504 from a reverse proxy, as the action
+  is committed before the row is rendered), after a request that could not be completed
+  (network unreachable, connection reset) and after a timeout. A second try after an
+  action that did go through creates nothing twice: the server answers that the
+  occurrence is already closed. A read (search, filter) says it could not update.
+  The texts are attributes of the script tag in `base.html`, so that they are translated.
+  Nothing is queued for later (ADR 0065): the person sends the action again. A fragment
+  that refuses a form on purpose answers 200 with the errors, as the autosave does, and
+  keeps its behaviour. `tests/e2e/request_failure_checks.py` runs these cases in CI.
 - **The task page and the calendar** keep the post and its redirect, with or without
   script: an action there changes the whole card (state, history, materials), or an
   entry that is not an occurrence row. The banner comes from the session, as above,
@@ -509,6 +531,32 @@ record. Only the empty fields (`autocomplete="off"`) and the person's attention 
 the way of that case; the token is not a promise against duplicates.
 
 A new creation form gets all this by its address alone: its route ends in `new/`.
+
+### Leaving a form that was filled in
+
+A form that was filled in and not sent **must** ask before a link or a reload takes it away,
+without which everything typed is lost in silence (the fields of a creation form are empty
+again on Back, `autocomplete="off"` above). `static/js/leave-warning.js` is loaded by
+`base.html` on every signed-in page, with its question in an attribute (translated), and asks
+through two doors, because neither is enough: `beforeunload` (a computer, Android) and a
+click on a link of the page, with the browser's own `confirm` (Safari on iOS does not honour
+`beforeunload` reliably, and a `confirm` is shown by every browser, read by screen readers
+and needs no markup).
+
+- It watches the forms that post and neither save themselves (`data-autosave`) nor work
+  through HTMX (`hx-*`): no attribute to add on a new creation form. A form is changed when a
+  field no longer holds what it held once the page was ready (a default a script fills in is
+  not a change); a form shown again with errors (`data-form-errors`) is changed from the start,
+  as what it holds is only there.
+- It asks nothing of an intact form, of a form being sent, of a sheet that saves itself, of a
+  link to the same page (`#anchor`), to another tab, or marked `data-discard`. **Every
+  Cancel link of a form carries `data-discard`**: pressing it is choosing to drop what was typed.
+- No draft: nothing is stored in the browser, so that nothing personal stays on a shared
+  phone. What it cannot do: the back gesture of iOS and closing the application or the tab on
+  iOS leave without asking, and a form restored by the browser after a reload counts as
+  untouched.
+- `tests/test_leave_warning.py` checks the page and the script; `tests/e2e/request_failure_checks.py
+  leaving` checks the behaviour in a browser, in CI.
 
 ## Current home
 

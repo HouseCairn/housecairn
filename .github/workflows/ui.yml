@@ -169,6 +169,8 @@ jobs:
           for _ in $(seq 1 30); do curl -fsS http://127.0.0.1:8007/healthz && break; sleep 1; done
           curl -fsS http://127.0.0.1:8007/healthz >/dev/null || { cat "$RUNNER_TEMP/feedback-server.log"; exit 1; }
           uv run python tests/e2e/upkeep_feedback_checks.py --base http://localhost:8007
+          # Done with the network cut, a server error, a refusal and an ended session (the same demo home).
+          uv run python tests/e2e/request_failure_checks.py --base http://localhost:8007
       - name: The offer to receive the reminders on this device, with a simulated browser push (docs/adr/0072)
         env:
           HOUSECAIRN_NOTIFICATIONS_ENABLED: "true"
