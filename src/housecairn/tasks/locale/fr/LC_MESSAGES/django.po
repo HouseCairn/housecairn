@@ -1303,12 +1303,12 @@ msgid "Tick the tasks to add. You can edit them later."
 msgstr "Cochez les tâches à ajouter. Vous pourrez les modifier ensuite."
 
 #, python-format
-msgid "rule of %(region)s"
-msgstr "règle de %(region)s"
-
-#, python-format
 msgid "legal obligation in %(region)s"
 msgstr "obligation légale en %(region)s"
+
+#, python-format
+msgid "rule of %(region)s"
+msgstr "règle de %(region)s"
 
 msgid "source"
 msgstr "source"
