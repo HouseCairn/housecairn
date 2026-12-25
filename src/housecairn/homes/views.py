@@ -113,12 +113,20 @@ class HomeCreateView(PrefillMixin, LoginRequiredMixin, FormView[forms.NewHomeFor
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         return super().get_context_data(from_guide=self.from_guide(), **kwargs)
 
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        # A new home starts with the first use in three steps (docs/adr/0103); this form
+        # stays for the example home of the guide.
+        if not self.from_guide():
+            return redirect("homes:start")
+        return super().get(request, *args, **kwargs)
+
     def form_valid(self, form: forms.NewHomeForm) -> HttpResponse:
         from housecairn.tasks import task_templates
 
         if self.from_guide():
             return self.example_made(form)
-        # The home and the tasks of the equipment checked, together or not at all.
+        # The home and the tasks of the equipment checked, together or not at all; only a
+        # client of before posts here without the guide.
         with transaction.atomic():
             home = services.create_home(
                 self.request.user,
@@ -974,10 +982,7 @@ class InvitationView(View):
         except Invitation.DoesNotExist as exc:
             raise Http404 from exc
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-        messages.success(request, _("Welcome to %(home)s.") % {"home": self.invitation.home.name})
-        return HttpResponseRedirect(
-            reverse("homes:detail", kwargs={"home_id": self.invitation.home_id})
-        )
+        return self.welcome(self.invitation.home)
 
     def accept(self, user: User) -> HttpResponse:
         try:
@@ -986,8 +991,14 @@ class InvitationView(View):
             return self.render()
         except Invitation.DoesNotExist as exc:
             raise Http404 from exc
-        messages.success(self.request, _("You joined %(home)s.") % {"home": membership.home.name})
-        return redirect("homes:detail", home_id=membership.home_id)
+        return self.welcome(membership.home)
+
+    def welcome(self, home: Home) -> HttpResponse:
+        """Whoever joins lands on Today of the home: what is to do (docs/adr/0103)."""
+        messages.success(
+            self.request, _("Welcome to %(home)s. Here is what needs doing.") % {"home": home.name}
+        )
+        return HttpResponseRedirect(reverse("tasks:today", kwargs={"home_id": home.pk}))
 
 
 # ---------- current home ----------

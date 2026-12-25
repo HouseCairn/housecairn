@@ -37,6 +37,7 @@ STYLE_LAYERS = (
     "guide.css",
     "forms.css",
     "chip-select.css",
+    "onboarding.css",
     "utilities.css",
 )
 

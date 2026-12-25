@@ -1308,8 +1308,22 @@ msgstr "source"
 msgid "Add the tasks"
 msgstr "Ajouter les tâches"
 
+#, python-format
+msgid "Nothing planned soon: %(count)s task has no date."
+msgid_plural "Nothing planned soon: %(count)s tasks have no date."
+msgstr[0] "Rien de prévu bientôt : %(count)s tâche sans date."
+msgstr[1] "Rien de prévu bientôt : %(count)s tâches sans date."
+
+msgid "Plan it"
+msgid_plural "Plan them"
+msgstr[0] "La planifier"
+msgstr[1] "Les planifier"
+
 msgid "Nothing to do for now."
 msgstr "Rien à faire pour l'instant."
+
+msgid "Set up the home"
+msgstr "Préparer le logement"
 
 msgid "Guide"
 msgstr "Guide"

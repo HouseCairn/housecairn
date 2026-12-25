@@ -19,7 +19,15 @@
       </ul>
     </section>
   {% empty %}
-    <p class="empty">{% translate "Nothing to do for now." %}</p>
+    {% if undated %}
+      <p class="empty">{% blocktranslate count count=undated trimmed %}Nothing planned soon: {{ count }} task has no date.{% plural %}Nothing planned soon: {{ count }} tasks have no date.{% endblocktranslate %}</p>
+      <a class="button button-secondary" href="{% url 'tasks:list' home_id=home.id %}">{% blocktranslate count count=undated trimmed %}Plan it{% plural %}Plan them{% endblocktranslate %}</a>
+    {% else %}
+      <p class="empty">{% translate "Nothing to do for now." %}</p>
+    {% endif %}
+    {% if unset and can_write %}
+      <a class="button" href="{% url 'homes:start-rooms' home_id=home.id %}">{% translate "Set up the home" %}</a>
+    {% endif %}
     <section class="card" aria-labelledby="guide-card-title">
       <h2 id="guide-card-title">{% translate "Guide" %}</h2>
       <p>{% translate "Not sure where to start? Try HouseCairn on an example home." %}</p>

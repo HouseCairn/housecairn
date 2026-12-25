@@ -69,8 +69,8 @@ msgstr "Se connecter"
 msgid "Open the address of your instance and sign in with the account you created."
 msgstr "Ouvrez l'adresse de votre instance et connectez-vous avec le compte que vous avez créé."
 
-msgid "The first account opens the administration of the server. To create your first home, go to the start page and choose **Add a home**: a name, a currency, and the equipment to start from. See [Add a home](../screens/new-home.md)."
-msgstr "Le premier compte ouvre l'administration du serveur. Pour créer votre premier logement, allez à la page d'accueil et choisissez **Ajouter un logement** : un nom, une devise et les équipements de départ. Voir [Ajouter un logement](../screens/new-home.md)."
+msgid "The first account made on the first-account screen goes straight to [Add a home](../screens/new-home.md): its name, its rooms and its equipment, in three steps that can be skipped. The home then opens on Today, with its upkeep tasks already dated. An account without a home sees the welcome page, with **Add a home**."
+msgstr "Le premier compte créé sur l'écran du premier compte va directement à [Ajouter un logement](../screens/new-home.md) : son nom, ses pièces et ses équipements, en trois étapes que l'on peut passer. Le logement s'ouvre ensuite sur Aujourd'hui, avec ses tâches d'entretien déjà datées. Un compte sans logement voit la page d'accueil, avec **Ajouter un logement**."
 
 #~ msgid "The sign-in page, on a computer."
 #~ msgstr "La page de connexion, sur ordinateur."

@@ -2,13 +2,25 @@
 
 from django.urls import path
 
-from housecairn.homes import views
+from housecairn.homes import onboarding_views, views
 
 app_name = "homes"
 
 urlpatterns = [
     path("", views.HomeListView.as_view(), name="list"),
     path("new/", views.HomeCreateView.as_view(), name="create"),
+    # The first use of a home, in three steps (docs/adr/0103).
+    path("start/", onboarding_views.StartView.as_view(), name="start"),
+    path(
+        "<uuid:home_id>/start/rooms/",
+        onboarding_views.StartRoomsView.as_view(),
+        name="start-rooms",
+    ),
+    path(
+        "<uuid:home_id>/start/equipment/",
+        onboarding_views.StartEquipmentView.as_view(),
+        name="start-equipment",
+    ),
     # The selector of the current home, in the app bar (design guide, "Current home").
     path("current/", views.CurrentHomeView.as_view(), name="current"),
     path("<uuid:home_id>/", views.HomeDetailView.as_view(), name="detail"),

@@ -759,9 +759,22 @@ class TodayView(HomeTasksMixin, TemplateView):
         report_services.mark_photo_reports(
             self.home, self.request.user, [row for section in sections for row in section.rows]
         )
+        # The empty state says what waits without a date, and offers to finish the first use
+        # of a home that has neither room nor task (docs/adr/0103).
+        undated = 0
+        unset = False
+        if not sections:
+            undated = services.open_occurrences(self.home, day=day).filter(due_on=None).count()
+            unset = (
+                not self.home.is_example
+                and not Task.objects.filter(home=self.home).exists()
+                and not services.rooms_for_forms(self.home).exists()
+            )
         return super().get_context_data(
             **self.page(
                 sections=sections,
+                undated=undated,
+                unset=unset,
                 prefs=prefs,
                 show_person=prefs.today_group != "person",
                 today=day,
