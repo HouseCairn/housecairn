@@ -84,7 +84,7 @@ def typed_by_hand(browser: Browser, base: str) -> None:
     )
     check("Salts" in page.input_value("textarea[name=notes]"), "the category goes in the notes")
 
-    found.get_by_label("Keep this photo, if the sheet has none").check()
+    found.get_by_label("Keep this photo, if there is none yet").check()
     page.locator("form button[type=submit].button-block").click()
     page.wait_for_url(re.compile(r".*/stock/[0-9a-f-]+/$"))
     check(page.locator("img.stock-label").count() == 1, "the stock item has the photo as its label")
