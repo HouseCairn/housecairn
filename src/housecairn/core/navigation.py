@@ -162,7 +162,7 @@ LABELS: dict[str, Any] = {
     "budget:room": _("Budget"),
     "budget:projects": _("Budget"),
     "budget:tasks": _("Budget"),
-    "reports:list": _("Reports"),
+    "reports:list": _("Problems"),
     "reports:detail": Record("reports.Report", "report_id", "title"),
     "labels:list": _("QR labels"),
     "labels:detail": _("QR label"),
@@ -261,13 +261,13 @@ FORM_TITLES: dict[str, Any] = {
     "projects:quote-edit": _("Edit the quote"),
     "projects:line-create": _("Add a budget line"),
     "projects:line-edit": _("Edit the budget line"),
-    "projects:envelope": _("Annual envelope"),
+    "projects:envelope": _("Yearly budget"),
     "tasks:contractor-create": _("Add a contractor"),
     "tasks:contractor-edit": _("Edit the contractor"),
     "api-tokens:new": _("New API token"),
     "api-tokens:revoke": _("Revoke the token"),
     "homes:import": _("Import tables"),
-    "tasks:templates": _("Add from a template"),
+    "tasks:templates": _("Add common tasks"),
 }
 
 RECORD_TITLES: dict[str, Record] = {

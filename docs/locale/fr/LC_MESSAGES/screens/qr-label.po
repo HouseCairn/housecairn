@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "QR label"
 msgstr "Étiquette QR"
@@ -36,8 +36,8 @@ msgstr "**Imprimer cette étiquette** télécharge un PDF de cette étiquette se
 msgid "**Make a new label** and **Revoke the label**, for members who may write: a new label has a new code and the old sticker stops opening anything; revoking stops it without replacing it. Both are recorded in the [audit log](audit.md), with the name of the object and never the code. Use them when a sticker is lost, photographed or shared."
 msgstr "**Créer une nouvelle étiquette** et **Révoquer l'étiquette**, pour les membres qui peuvent écrire : une nouvelle étiquette a un nouveau code et l'ancien autocollant n'ouvre plus rien ; révoquer l'arrête sans la remplacer. Les deux sont consignés dans le [journal d'audit](audit.md), avec le nom de l'objet et jamais le code. Servez-vous-en quand un autocollant est perdu, photographié ou partagé."
 
-msgid "Read-only members see the code and print it; they do not see the buttons that change it."
-msgstr "Les membres en lecture seule voient le code et l'impriment ; ils ne voient pas les boutons qui le modifient."
+msgid "View-only members see the code and print it; they do not see the buttons that change it."
+msgstr "Les membres en consultation voient le code et l'impriment ; ils ne voient pas les boutons qui le modifient."
 
 msgid "Made from a room, an item or a stock item, the label opens with a link at the top back to that page. Revoking the label leads back to the screen it was opened from, or to the list of labels."
 msgstr "Créée depuis une pièce, un élément ou un article, l'étiquette s'ouvre avec un lien du haut qui ramène à cette page. Révoquer l'étiquette ramène à l'écran d'où elle a été ouverte, ou à la liste des étiquettes."

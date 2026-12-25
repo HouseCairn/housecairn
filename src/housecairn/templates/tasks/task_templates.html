@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load i18n navigation %}
-{% block head_title %}{% translate "Add from a template" %}{% endblock head_title %}
+{% block head_title %}{% translate "Add common tasks" %}{% endblock head_title %}
 {% block content %}
   {% url 'tasks:list' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{% translate "Add from a template" %}</h1>
+  <h1>{% translate "Add common tasks" %}</h1>
   <p class="small">{% translate "Tick the tasks to add. You can edit them later." %}</p>
   <form method="post">
     {% csrf_token %}

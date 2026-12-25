@@ -840,7 +840,7 @@ class TestPublicAccountsStayWhole:
         return reverse("homes:household", kwargs={"home_id": home.id})
 
     def refused(self, answer: Any) -> None:
-        assert "demonstration" in answer.content.decode()
+        assert "demo server" in answer.content.decode().lower()
 
     # --- the administration site ---
 
@@ -1081,7 +1081,7 @@ class TestBanner:
     def test_on_every_page(self, demo: None, client: Client) -> None:
         signed_in(client, member())
         page = client.get(reverse("index"), follow=True).content.decode()
-        assert "Demonstration instance" in page
+        assert "Demo server" in page
         assert "03:00 (Europe/Paris)" in page
 
     def test_identifiers_on_the_sign_in_screen(self, demo: None, client: Client) -> None:

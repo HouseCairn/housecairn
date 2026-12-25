@@ -1,20 +1,19 @@
 ---
 myst:
   html_meta:
-    description: "HouseCairn plans your home's maintenance and renovation work, room by room: what to do, where, when, with what and for how much. Free, self-hosted, works with Home Assistant."
+    description: "Your home's upkeep, remembered for you: tasks by room and appliance, reminders, what to buy. Self-hosted, works with Home Assistant."
 ---
 
 # HouseCairn
 
 :::{container} hc-hero
-**Plan your home's maintenance and renovation work, room by room.**
+**Your home's upkeep, remembered for you.**
 
-HouseCairn keeps the list of everything your house needs, from recurring upkeep
-such as the smoke detector battery to projects such as repainting the living
-room. For each job it knows the room, the date, the supplies and the planned
-cost, and anyone in the household marks it done in one tap. It is free software
-that you host yourself, works on its own, and connects to Home Assistant if you
-use it.
+HouseCairn is the upkeep logbook for your home: tasks by room and appliance,
+reminders, and what to buy. For each job it knows the room, the date and the
+supplies, and anyone in the household marks it done in one tap. Projects, quotes
+and budget come second. It is free software that you host yourself, works on its
+own, and connects to Home Assistant if you use it.
 :::
 
 For example:

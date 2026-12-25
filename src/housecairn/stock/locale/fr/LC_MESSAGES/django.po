@@ -13,10 +13,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Stock"
-msgstr "Matériel"
+msgstr "Stock"
 
 msgid "Compatible items"
-msgstr "Éléments compatibles"
+msgstr "Équipements compatibles"
 
 msgid "Rooms"
 msgstr "Pièces"
@@ -27,8 +27,8 @@ msgstr "Photo de l'étiquette"
 msgid "Remove the photo of the label"
 msgstr "Supprimer la photo de l'étiquette"
 
-msgid "Alert at or below this quantity."
-msgstr "Alerte à cette quantité ou en dessous."
+msgid "Goes to To buy at or below this quantity."
+msgstr "Passe dans À racheter à cette quantité ou en dessous."
 
 msgid "Stock items"
 msgstr "Articles"
@@ -45,8 +45,8 @@ msgstr "Date"
 msgid "Note"
 msgstr "Note"
 
-msgid "Piece"
-msgstr "Pièce"
+msgid "Unit"
+msgstr "Unité"
 
 msgid "Litre"
 msgstr "Litre"
@@ -69,10 +69,11 @@ msgstr "Boîte"
 msgid "Other"
 msgstr "Autre"
 
-msgid "piece"
-msgid_plural "pieces"
-msgstr[0] "pièce"
-msgstr[1] "pièces"
+msgctxt "piece"
+msgid "unit"
+msgid_plural "units"
+msgstr[0] "unité"
+msgstr[1] "unités"
 
 msgid "litre"
 msgid_plural "litres"
@@ -131,9 +132,6 @@ msgstr "Seulement avec l'unité Autre. Exemple : sac."
 msgid "threshold"
 msgstr "seuil"
 
-msgid "The stock is flagged when it falls to this quantity or below."
-msgstr "Le stock est signalé quand il descend à cette quantité ou en dessous."
-
 msgid "unit price"
 msgstr "prix unitaire"
 
@@ -141,7 +139,7 @@ msgid "What one unit costs, to plan the cost of the tasks that use it."
 msgstr "Ce que coûte une unité, pour prévoir le coût des tâches qui l'utilisent."
 
 msgid "compatible items"
-msgstr "éléments compatibles"
+msgstr "équipements compatibles"
 
 msgid "rooms"
 msgstr "pièces"
@@ -214,7 +212,7 @@ msgid "This file is empty."
 msgstr "Ce fichier est vide."
 
 msgid "This item is not in this home."
-msgstr "Cet élément n'est pas dans ce logement."
+msgstr "Cet équipement n'est pas dans ce logement."
 
 msgid "This room is not in this home."
 msgstr "Cette pièce n'est pas dans ce logement."
@@ -222,8 +220,8 @@ msgstr "Cette pièce n'est pas dans ce logement."
 msgid "This stock item is not in this home."
 msgstr "Cet article n'est pas dans ce logement."
 
-msgid "The difference with the stock is too large to be recorded."
-msgstr "L'écart avec le stock est trop grand pour être enregistré."
+msgid "This quantity is too large. Check it and try again."
+msgstr "Cette quantité est trop grande. Vérifiez-la et réessayez."
 
 msgid "Choose entry, exit or inventory."
 msgstr "Choisissez entrée, sortie ou inventaire."
@@ -240,8 +238,8 @@ msgid "All"
 msgstr "Tous"
 
 msgctxt "stock filter"
-msgid "Low stock"
-msgstr "Stock bas"
+msgid "To buy"
+msgstr "À racheter"
 
 msgid "This file is too large."
 msgstr "Ce fichier est trop volumineux."
@@ -261,8 +259,8 @@ msgstr "Articles liés."
 msgid "Stock item taken out of this equipment."
 msgstr "Article retiré de cet équipement."
 
-msgid "The stock item, its suppliers and its movements disappear from the screens."
-msgstr "L'article, ses fournisseurs et ses mouvements disparaissent des écrans."
+msgid "The stock item, its suppliers and its movements are deleted."
+msgstr "L'article, ses fournisseurs et ses mouvements sont supprimés."
 
 msgid "Stock item deleted."
 msgstr "Article supprimé."
@@ -282,8 +280,8 @@ msgstr "Le fournisseur disparaît de l'article."
 msgid "Supplier deleted."
 msgstr "Fournisseur supprimé."
 
-msgid "Low stock"
-msgstr "Stock bas"
+msgid "To buy"
+msgstr "À racheter"
 
 msgid "Threshold"
 msgstr "Seuil"
@@ -322,17 +320,17 @@ msgstr "Ajouter au stock"
 msgid "Take from stock"
 msgstr "Sortir du stock"
 
-msgid "Set the count"
-msgstr "Fixer le compte"
+msgid "Count what's left"
+msgstr "Faire l'inventaire"
 
 msgid "Enter what's on the shelf."
 msgstr "Saisissez ce qu'il y a sur l'étagère."
 
 msgid "No compatible item chosen."
-msgstr "Aucun élément compatible choisi."
+msgstr "Aucun équipement compatible choisi."
 
-msgid "Needed by tasks"
-msgstr "Demandé par des tâches"
+msgid "Needed for these tasks"
+msgstr "Il faut pour ces tâches"
 
 msgid "Suppliers"
 msgstr "Fournisseurs"
@@ -350,7 +348,7 @@ msgid "Edit the supplier"
 msgstr "Modifier le fournisseur"
 
 msgid "No supplier yet."
-msgstr "Aucun fournisseur pour l'instant."
+msgstr "Pas encore de fournisseur."
 
 msgid "Add a supplier"
 msgstr "Ajouter un fournisseur"
@@ -363,7 +361,7 @@ msgid "counted %(count)s"
 msgstr "compté : %(count)s"
 
 msgid "No movement yet."
-msgstr "Aucun mouvement pour l'instant."
+msgstr "Pas encore de mouvement."
 
 msgid "Add a stock item"
 msgstr "Ajouter un article"
@@ -382,22 +380,19 @@ msgid "Delete the stock item"
 msgstr "Supprimer l'article"
 
 msgid "Filter the stock"
-msgstr "Filtrer le matériel"
+msgstr "Filtrer le stock"
 
 msgid "Search by name, reference or supplier"
 msgstr "Rechercher par nom, référence ou fournisseur"
 
-msgid "Low"
-msgstr "Basse"
-
 msgid "No stock item yet."
-msgstr "Aucun article pour l'instant."
+msgstr "Pas encore d'article."
 
 msgid "No stock item matches."
 msgstr "Aucun article ne correspond."
 
 msgid "Choose the home whose stock you want to open."
-msgstr "Choisissez le logement dont vous voulez ouvrir le matériel."
+msgstr "Choisissez le logement dont vous voulez ouvrir le stock."
 
 msgid "You have no home to open yet."
 msgstr "Vous n'avez pas encore de logement à ouvrir."

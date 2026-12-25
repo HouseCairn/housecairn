@@ -183,7 +183,7 @@ def test_a_file_larger_than_the_instance_accepts_is_refused(exported: bytes, ali
     files = entries(exported)
     big = next(n for n in files if n.startswith("files/photos/"))
     files[big] = b"\0" * (restore._file_limit() + 1)
-    refused(alice, rebuild(files), "larger than this instance accepts")
+    refused(alice, rebuild(files), "larger than this server accepts")
 
 
 def test_a_byte_changed_after_the_export_is_refused(exported: bytes, alice: User) -> None:

@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Projects and quotes"
 msgstr "Projets et devis"
@@ -90,14 +90,14 @@ msgstr "**Ajouter le lien** d'une page qui vous a donné une idée (une salle de
 msgid "Compare and plan the year"
 msgstr "Comparer et planifier l'année"
 
-msgid "Tick projects in the list and **Compare the ticked projects** to see their cost, duration, priority and season side by side. **Set the envelope** on the list gives the amount you want to spend on work this year; the list sets it against the planned budget of the projects that are not finished nor abandoned. The [budget](budget.md) sets the envelope against the projects and the upkeep of the year together, room by room and project by project."
-msgstr "Cochez des projets dans la liste et **Comparer les projets cochés** pour voir leur coût, leur durée, leur priorité et leur saison côte à côte. **Fixer l'enveloppe**, dans la liste, donne le montant que vous voulez dépenser en travaux cette année ; la liste le compare au budget prévu des projets qui ne sont ni terminés ni abandonnés. Le [budget](budget.md) compare l'enveloppe aux projets et à l'entretien de l'année ensemble, pièce par pièce et projet par projet."
+msgid "Tick projects in the list and **Compare the ticked projects** to see their cost, duration, priority and season side by side. **Set the yearly budget** on the list gives the amount you want to spend on work this year; the list sets it against the planned budget of the projects that are not finished nor abandoned. The [budget](budget.md) sets the yearly budget against the projects and the upkeep of the year together, room by room and project by project."
+msgstr "Cochez des projets dans la liste et **Comparer les projets cochés** pour voir leur coût, leur durée, leur priorité et leur saison côte à côte. **Fixer le budget de l'année**, dans la liste, donne le montant que vous voulez dépenser en travaux cette année ; la liste le compare au budget prévu des projets qui ne sont ni terminés ni abandonnés. Le [budget](budget.md) compare le budget de l'année aux projets et à l'entretien de l'année ensemble, pièce par pièce et projet par projet."
 
 msgid "Share"
 msgstr "Partager"
 
-msgid "Everyone in the home sees the same projects; members and owners change them, read-only members change nothing. The same data is available to scripts through the [API](../api/index.md) (`projects`, `budget-lines`, `quotes`, `project-files`, `project-links`, `project-tasks` and `envelope`), with the `read` and `write` scopes of an API token. The projects are part of the [export of the home](../administration/data.md), photos, pictures of links and files of quotes included, and are erased with it."
-msgstr "Tout le monde dans le logement voit les mêmes projets ; les membres et les propriétaires les modifient, les membres en lecture seule ne modifient rien. Les mêmes données sont disponibles pour les scripts par l'[API](../api/index.md) (`projects`, `budget-lines`, `quotes`, `project-files`, `project-links`, `project-tasks` et `envelope`), avec les portées `read` et `write` d'un jeton d'API. Les projets font partie de l'[export du logement](../administration/data.md), photos, images de liens et fichiers de devis compris, et sont effacés avec lui."
+msgid "Everyone in the home sees the same projects; members and managers change them, view-only members change nothing. The same data is available to scripts through the [API](../api/index.md) (`projects`, `budget-lines`, `quotes`, `project-files`, `project-links`, `project-tasks` and `envelope`), with the `read` and `write` scopes of an API token. The projects are part of the [export of the home](../administration/data.md), photos, pictures of links and files of quotes included, and are erased with it."
+msgstr "Tout le monde dans le logement voit les mêmes projets ; les membres et les gestionnaires les modifient, les membres en consultation ne modifient rien. Les mêmes données sont disponibles pour les scripts par l'[API](../api/index.md) (`projects`, `budget-lines`, `quotes`, `project-files`, `project-links`, `project-tasks` et `envelope`), avec les portées `read` et `write` d'un jeton d'API. Les projets font partie de l'[export du logement](../administration/data.md), photos, images de liens et fichiers de devis compris, et sont effacés avec lui."
 
 #~ msgid "The gap of a line is the planned amount less the more of committed and paid, and the gap of the project is the sum of the gaps of its lines, so that an overrun on one line is not hidden by room left on another. The page says it in words, never by colour alone: **... left**, **On budget** or **Over budget by ...**. For the living room painted with a plan of 800, a quote of 620 accepted and 120 paid, the gap is 180 and the page says \"180.00 EUR left\". Amounts have two decimals and go up to 9,999,999,999.99."
 #~ msgstr "L'écart d'une ligne est le montant prévu moins le plus élevé de l'engagé et du payé, et l'écart du projet est la somme des écarts de ses lignes : un dépassement sur une ligne n'est pas masqué par la marge d'une autre. La page le dit en toutes lettres, jamais par la seule couleur : **... restants**, **Budget respecté** ou **Budget dépassé de ...**. Pour le salon peint avec un prévu de 800, un devis de 620 accepté et 120 payés, l'écart est de 180 et la page dit « 180,00 EUR restants ». Les montants ont deux décimales et vont jusqu'à 9 999 999 999,99."

@@ -53,7 +53,7 @@ class TestTheSection:
         page = signed_in.get(item_page(alice_home, owner_item)).content.decode()
         assert 'id="stock"' in page
         assert "Boiler filter" in page
-        assert "3 pieces" in page
+        assert "3 units" in page
         assert "12.50" in page
         detail = reverse(
             "stock:detail", kwargs={"home_id": alice_home.id, "article_id": article.id}
@@ -417,7 +417,7 @@ class TestFrench:
         self, signed_in: Client, alice_home: Home, owner_item: Item, article: Article
     ) -> None:
         page = signed_in.get(item_page(alice_home, owner_item), HTTP_ACCEPT_LANGUAGE="fr").text
-        for text in ("Matériel", "Lier un article", "Nouvel article", "Retirer"):
+        for text in ("Articles", "Lier un article", "Nouvel article", "Retirer"):
             assert text in page, text
         link = signed_in.get(
             stock_url("item-link", alice_home, owner_item), HTTP_ACCEPT_LANGUAGE="fr"

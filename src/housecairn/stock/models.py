@@ -8,7 +8,7 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
-from django.utils.translation import ngettext
+from django.utils.translation import ngettext, npgettext
 
 from housecairn.barcodes.fields import EanField
 from housecairn.homes.models import HomeOwnedModel
@@ -25,7 +25,7 @@ def quantity_field(label: Any, **options: Any) -> models.DecimalField[Decimal, D
 class Unit(models.TextChoices):
     """The units of an article: a short list plus Other, which says its own (docs/adr/0046)."""
 
-    PIECE = "piece", _("Piece")
+    PIECE = "piece", _("Unit")
     LITRE = "litre", _("Litre")
     MILLILITRE = "millilitre", _("Millilitre (mL)")
     METRE = "metre", _("Metre")
@@ -48,7 +48,7 @@ def unit_text(unit: str, other: str, quantity: Decimal | int = 1) -> str:
         count = 2 if quantity > 1 else 0
     match unit:
         case Unit.PIECE:
-            return ngettext("piece", "pieces", count)
+            return npgettext("piece", "unit", "units", count)
         case Unit.LITRE:
             return ngettext("litre", "litres", count)
         case Unit.MILLILITRE:
@@ -97,7 +97,7 @@ class Article(HomeOwnedModel):
         null=True,
         blank=True,
         validators=[NON_NEGATIVE],
-        help_text=_("The stock is flagged when it falls to this quantity or below."),
+        help_text=_("Goes to To buy at or below this quantity."),
     )
     # What one unit costs, in the currency of the home: the planned cost of a task that
     # lists the article is worked out from it (docs/adr/0062). The real price paid stays in

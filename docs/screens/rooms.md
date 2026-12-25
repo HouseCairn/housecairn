@@ -18,4 +18,4 @@ list [every item of the home](equipment.md) and its [stock](stock.md).
   JavaScript, Enter opens the [search](search.md) page. The search ignores case and looks
   for the text anywhere in the name.
 
-Read-only members see the same list and none of the buttons that change it.
+View-only members see the same list and none of the buttons that change it.

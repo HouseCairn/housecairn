@@ -7,7 +7,7 @@
   <form method="post" class="card">
     {% csrf_token %}
     {% next_field %}
-    <p>{% translate "The contractor disappears from the screens. The tasks that named them stay, without a contractor." %}</p>
+    <p>{% translate "The contractor is deleted. The tasks that named them stay, without a contractor." %}</p>
     <div class="button-row">
       <button type="submit" class="button-danger">{% translate "Delete" %}</button>
       {% back_href parent as cancel %}<a data-discard class="button button-secondary" href="{{ cancel }}">{% translate "Cancel" %}</a>

@@ -18,8 +18,8 @@ msgstr "Calendrier"
 msgid "This home is archived. Bring it back to make a feed of it."
 msgstr "Ce logement est archivé. Remettez-le en service pour en créer un flux."
 
-msgid "You already have a feed for this. Regenerate it to get a new address."
-msgstr "Vous avez déjà un flux pour cela. Demandez-lui une nouvelle adresse."
+msgid "You already have a feed for this. Give it a new address instead."
+msgstr "Vous avez déjà un flux pour cela. Changez plutôt son adresse."
 
 msgid "forecast"
 msgstr "prévision"
@@ -130,7 +130,7 @@ msgid "Postponed"
 msgstr "Reportée"
 
 msgid "Skipped"
-msgstr "Ignorée"
+msgstr "Passée"
 
 msgid "Calendar feeds"
 msgstr "Flux de calendrier"
@@ -170,5 +170,5 @@ msgstr "Révoquer"
 msgid "Create"
 msgstr "Créer"
 
-msgid "A new address stops the old one at once. Revoking deletes the feed. Leaving a home revokes your feed of that home."
-msgstr "Une nouvelle adresse arrête l'ancienne aussitôt. Révoquer supprime le flux. Quitter un logement révoque votre flux de ce logement."
+msgid "A new address stops the old one at once. Revoke deletes the feed."
+msgstr "Une nouvelle adresse arrête aussitôt l'ancienne. Révoquer supprime le flux."

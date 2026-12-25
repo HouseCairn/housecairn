@@ -7,7 +7,7 @@
   <section class="card">
     <p class="stock-quantity">
       <strong>{{ quantity|floatformat:"-2" }}</strong>{% with unit=article|unit_after:quantity %}{% if unit %} {{ unit }}{% endif %}{% endwith %}
-      {% if low %}<span class="pill pill-warning">{% translate "Low stock" %}</span>{% endif %}
+      {% if low %}<span class="pill pill-warning">{% translate "To buy" %}</span>{% endif %}
     </p>
     <dl class="facts">
       {% if article.threshold is not None %}<div><dt>{% translate "Threshold" %}</dt><dd>{{ article.threshold|floatformat:"-2" }}</dd></div>{% endif %}
@@ -41,7 +41,7 @@
       <div class="button-row">
         <button type="submit" name="kind" value="entry">{% translate "Add to stock" %}</button>
         <button type="submit" name="kind" value="exit" class="button-secondary">{% translate "Take from stock" %}</button>
-        <button type="submit" name="kind" value="inventory" class="button-secondary">{% translate "Set the count" %}</button>
+        <button type="submit" name="kind" value="inventory" class="button-secondary">{% translate "Count what's left" %}</button>
       </div>
       <p class="small">{% translate "Enter what's on the shelf." %}</p>
     </form>
@@ -81,7 +81,7 @@
   {% endif %}
 
   {% if tasks %}
-    <h2>{% translate "Needed by tasks" %}</h2>
+    <h2>{% translate "Needed for these tasks" %}</h2>
     <ul class="card-list">
       {% for task in tasks %}
         <li>

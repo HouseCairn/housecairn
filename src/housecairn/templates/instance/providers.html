@@ -39,7 +39,7 @@
   {% endif %}
 
   {% if demo_mode %}
-  <p class="small demo-read-only">{% translate "This is a demonstration instance: its settings can be read, not changed." %}</p>
+  <p class="small demo-read-only">{% translate "This is a demo server: its settings can be read, not changed." %}</p>
   {% else %}
   <h2>{% translate "Add a provider" %}</h2>
   <form method="post" action="{% url 'instance:providers' %}" class="card">

@@ -3,7 +3,7 @@
 One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`.
 
 - **The quantity** at the top is the sum of the movements below; it is stored
-  nowhere else. A **Low stock** label shows when it is at or below the threshold. The
+  nowhere else. A **To buy** label shows when it is at or below the threshold. The
   **Unit price** is shown with the threshold when there is one.
 - **Record a movement** takes a quantity, a date (today by default) and a note, then
   one button: **Add to stock** (an entry), **Take from stock** (an exit) or **Set the
@@ -14,7 +14,7 @@ One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`.
   list it in their materials. A movement written by a task names that task.
 - **Compatible items** lists the equipment or surfaces of the home this fits; each
   one opens its [item page](item.md). The link can also be made and removed from the item
-  page, in its **Materials** section.
+  page, in its **Stock items** section.
 - **Suppliers** lists where to buy it: name, supplier reference, purchase link and
   the last price paid, in the currency of the home. **Add a supplier** and **Edit
   the supplier** open the [supplier form](supplier-form.md). The purchase link is a
@@ -27,11 +27,11 @@ One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`.
   screens and the API.
 
 - **QR label** opens the [label](qr-label.md) of this stock item; **Make a QR label** makes
-  it when there is none, for members who may write. Read-only members see the label and
+  it when there is none, for members who may write. View-only members see the label and
   print it. **Report a problem** opens the [report form](report-form.md) with this stock
-  item as the place; every member sees it, read-only members included.
+  item as the place; every member sees it, view-only members included.
 
-Read-only members see everything and none of the buttons that change it.
+View-only members see everything and none of the buttons that change it.
 
 The link at the top leads back to the screen the stock item was opened from (a room, an
 item, a task, the stock), and to the stock otherwise. Recording a movement brings you back

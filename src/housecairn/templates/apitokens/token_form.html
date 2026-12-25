@@ -26,7 +26,7 @@
                       {% blocktranslate with provider=box.data.provider.name %}A token opens this home only if you create it after signing in through {{ provider }}.{% endblocktranslate %}
                       <button type="submit" form="sso-continue-{{ box.data.provider.id }}" class="link-button">{% blocktranslate with provider=box.data.provider.name %}Continue with {{ provider }}{% endblocktranslate %}</button>
                     {% else %}
-                      {% translate "This home requires a sign-in provider this instance no longer offers: no token can open it until an owner removes the requirement." %}
+                      {% translate "This home requires a sign-in provider this server no longer offers: no token can open it until a manager removes the requirement." %}
                     {% endif %}
                   </span>
                 {% endif %}

@@ -223,7 +223,7 @@ class ReportToTaskView(ReportActionView):
 
     def act(self, report: Report) -> str:
         self.task = services.make_task(self.request.user, report)
-        return _("Task added from the report.")
+        return _("Task added from the problem.")
 
 
 class ReportCloseView(ReportActionView):
@@ -233,10 +233,10 @@ class ReportCloseView(ReportActionView):
             report,
             resolution=self.request.POST.get("resolution", ""),
         )
-        return _("Report closed.")
+        return _("Problem closed.")
 
 
 class ReportReopenView(ReportActionView):
     def act(self, report: Report) -> str:
         services.reopen_report(self.request.user, report)
-        return _("Report reopened.")
+        return _("Problem reopened.")

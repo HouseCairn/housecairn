@@ -108,7 +108,7 @@ Two other ways remain:
   (prints `/data/backups/db-<UTC date and time>.sqlite3`); then copy
   `/data/media/` as well, and keep the key apart.
 
-The owners of a home can also keep their own copy of it: **Export all data**,
+The managers of a home can also keep their own copy of it: **Export all data**,
 which a restore makes a new home again ([Export and deletion](data.md)).
 
 ## Restore

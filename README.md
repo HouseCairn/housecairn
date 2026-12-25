@@ -2,7 +2,10 @@
 
 # HouseCairn
 
-**Everything your home needs, room by room: what to do, when, with what, and for how much.**
+**Your home's upkeep, remembered for you.**
+
+HouseCairn is the upkeep logbook for your home: tasks by room and appliance,
+reminders, and what to buy. Projects and budget come second.
 
 [![CI](https://github.com/HouseCairn/housecairn/actions/workflows/ci.yml/badge.svg?event=merge_group)](https://github.com/HouseCairn/housecairn/actions/workflows/ci.yml?query=event%3Amerge_group)
 [![Image](https://github.com/HouseCairn/housecairn/actions/workflows/image.yml/badge.svg?branch=main)](https://github.com/HouseCairn/housecairn/actions/workflows/image.yml?query=branch%3Amain)
@@ -70,7 +73,7 @@ everyone in the household can use it.
 ### Know what it costs
 
 - **Supplies on the task**: three filters, two litres of paint. Tap **Done** and
-  the stock goes down; a **Low** mark appears before you run out.
+  the stock goes down; a **To buy** mark appears before you run out.
 - **Equipment**: the boiler, the smoke detectors, the espresso machine, with
   brand, model, warranty end date and photos.
 - **The cost of each task**: planned in advance, real once it is done, in the
@@ -81,21 +84,20 @@ everyone in the household can use it.
 
 - **Projects**: repaint the living room, redo the bathroom. Each has its steps,
   which are ordinary tasks.
-- **Quotes and craftspeople**: collect the quotes, keep the contacts, accept one.
+- **Quotes and contractors**: collect quotes, keep contacts, accept one.
 - **Budget**: what you planned, what you committed to, what you paid, and
   whether you are over.
 
 ### All of it, room by room
 
-Everything is filed under the rooms of your home. Open the kitchen and you see
-its tasks, its equipment, its supplies and its budget. Open the bathroom and you
-see the renovation, with its quotes. Each room also remembers its paint
-(colour, brand, reference), its floor and wall coverings.
+Everything is filed under the rooms of your home. Open the kitchen: its tasks,
+its equipment, what to buy for it, and its paint and coverings (colour, brand,
+reference, floor and wall).
 
 ### And also
 
-- **A household**: invite the others, as owner, member or read-only.
-- **Problem reports**: anyone can report what is broken, and turn it into a task.
+- **A household**: invite the others, as manager, member or view only.
+- **Problems**: anyone can report what is broken, and turn it into a task.
 - **QR labels**: stick a printed label on the boiler; scanning it opens its page.
 - **Your data, out and in**: CSV import and export, and a full export of a home.
 - **Phone app**: in development, with an iOS beta open (see the repositories below).
@@ -125,7 +127,7 @@ alpha software and has not been used in a real home for long.
 2. It belongs to the *Espresso machine* of the kitchen.
 3. It uses one water filter at 7.90, taken from the stock each time you tap **Done**.
 4. The budget plans it at 31.60 a year.
-5. The stock goes down, and the filter is marked **Low** before you run out.
+5. The stock goes down, and the filter is marked **To buy** before you run out.
 
 The [Examples](https://docs.housecairn.app/guides/examples/) page follows this job and a
 bathroom renovation, with its quotes and its budget, step by step.

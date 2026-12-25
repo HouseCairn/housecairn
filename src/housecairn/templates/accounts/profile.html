@@ -9,9 +9,9 @@
     {% include "components/form_errors.html" with form=form only %}
     {{ form.as_p }}
     {% if taken_from %}
-      <p class="small" id="display-name-source">{% blocktranslate with provider=taken_from %}Taken from {{ provider }}. It follows the name your provider gives at each sign-in through it, until you change it here.{% endblocktranslate %}</p>
+      <p class="small" id="display-name-source">{% blocktranslate with provider=taken_from %}From {{ provider }}, updated at each sign-in until you change it here.{% endblocktranslate %}</p>
     {% elif linked and by_provider %}
-      <p class="small" id="display-name-source">{% translate "Your provider will give your display name at your next sign-in through it, unless you type one here." %}</p>
+      <p class="small" id="display-name-source">{% translate "Leave empty to use your provider's name at your next sign-in." %}</p>
     {% endif %}
     <button type="submit" class="button-block">{% translate "Save" %}</button>
   </form>

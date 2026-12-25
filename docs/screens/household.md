@@ -2,19 +2,19 @@
 
 The people of a home and what each may do, at `/h/<home id>/household/`. Open
 it from the page of the home. People are listed by their [display name](profile.md); their
-address is on their own page. Every member sees the list; only owners invite
+address is on their own page. Every member sees the list; only managers invite
 people, change roles and set the sign-in rule.
 
 ## Roles
 
 | Role | What it allows |
 | --- | --- |
-| Owner | Everything, the household included: invite, change roles, remove members. |
+| Manager | Everything, the household included: invite, change roles, remove members. |
 | Member | Tasks, projects, marking work done. |
-| Read only | Sees the home and changes nothing: for a tenant or a craftsperson. |
+| View only | Sees the home and changes nothing: for a tenant or a contractor. |
 
-A home always keeps at least one owner: the last owner can neither change
-their own role nor leave. Make someone else owner first.
+A home always keeps at least one manager: the last manager can neither change
+their own role nor leave. Make someone else manager first.
 
 ## Invite someone
 
@@ -40,28 +40,28 @@ link you handed over yourself, because the instance sends no email, creates
 nothing: the person signs in with the invited address, or an administrator
 creates the account first. One invitation at a time per address.
 
-## Audit log
+## Activity log
 
-The **Home audit log** tab, for owners, lists who did what in this home. See [Audit log of a
+The **Activity log** tab, for managers, lists who did what in this home. See [Activity log of a
 home](audit.md).
 
 ## Sign-in rule
 
-When the instance offers single sign-on, an owner can require that members
+When the instance offers single sign-on, a manager can require that members
 open this home only after signing in through one of its providers, such as
 Company SSO. A password, a passkey or an API token alone then no longer opens
 the home, except a token created from a session signed in through that
 provider ([API tokens](api-tokens.md)). Set the rule from a session signed in
 through that provider; the
 homes list marks the homes it locks. If the instance stops offering that
-provider, the page that asks for it offers owners **Remove the sign-in
+provider, the page that asks for it offers managers **Remove the sign-in
 requirement**.
 
 ## Second factor
 
-An owner can require that members open this home only if their account has a second
+A manager can require that members open this home only if their account has a second
 factor: an authenticator app or a passkey. Recovery codes alone do not count. The rule
-holds for every role, read-only members included, and for every way in: the screens, the
+holds for every role, view-only members included, and for every way in: the screens, the
 API and its tokens, the connected phones and the export. A home that requires a second
 factor is left out of the [calendar feed](../guides/calendar.md), whose address proves no
 second factor.
@@ -69,11 +69,11 @@ second factor.
 - A member without one who opens the home is sent to **Account security** to add one,
   with the reason; their other homes and their account stay open, and they can still
   leave the home. The homes list marks the home **Second factor required**.
-- An owner sets the rule only once their own account has a second factor, so that they
+- A manager sets the rule only once their own account has a second factor, so that they
   cannot lock themselves out; on this tab, or by the API from a session signed in
   (`requires_second_factor`), never with an API token.
 - While a home requires one, the last authenticator app or passkey of a member cannot be
-  removed: the member adds another one first, or an owner lifts the requirement on this
+  removed: the member adds another one first, or a manager lifts the requirement on this
   tab, which lets the member remove it.
 
 Setting and lifting the rule are written in the [audit log](audit.md). A sign-in through

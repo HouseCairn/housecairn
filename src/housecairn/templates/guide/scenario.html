@@ -10,7 +10,7 @@
       <p>{% if home %}{% translate "The earlier scenarios are not all done." %}{% else %}{% translate "No example home yet." %}{% endif %}</p>
       <form method="post" action="{% url 'guide:fill' scenario=scenario_id %}">
         {% csrf_token %}
-        <button type="submit" class="button button-secondary">{% translate "Add what the earlier scenarios make" %}</button>
+        <button type="submit" class="button button-secondary">{% translate "Do the earlier scenarios for me" %}</button>
       </form>
     </div>
   {% endif %}

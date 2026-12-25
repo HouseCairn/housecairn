@@ -9,17 +9,17 @@
         {% if row.material_from_stock %}<div><dt>{% translate "Materials, from the stock" %}</dt><dd data-materials-from-stock>{{ row.stock.amount|money:home.currency }}</dd></div>{% endif %}
         {% if row.annual_cost is not None %}<div><dt>{% translate "Cost a year" %}</dt><dd>{{ row.annual_cost|money:home.currency }}</dd></div>{% endif %}
       </dl>
-      {% if row.material_from_stock %}<p class="small">{% translate "The materials are calculated from the stock items of the task: quantity times unit price." %}</p>{% endif %}
+      {% if row.material_from_stock %}<p class="small">{% translate "Materials = quantity × unit price of the task's stock items." %}</p>{% endif %}
     {% endif %}
     <h3 class="cost-kind"><span class="pill">{% translate "Real" %}</span></h3>
     <dl class="facts" data-real>
       <div><dt>{% translate "Paid so far" %}</dt><dd>{{ paid|money:home.currency }}</dd></div>
       {% if stock_used %}<div><dt>{% translate "Of which stock used" %}</dt><dd data-stock-used>{{ stock_used|money:home.currency }}</dd></div>{% endif %}
-      {% if from_plan %}<div><dt>{% translate "Of which planned, with nothing typed" %}</dt><dd data-from-plan>{{ from_plan|money:home.currency }}</dd></div>{% endif %}
+      {% if from_plan %}<div><dt>{% translate "Of which estimated (no amount entered)" %}</dt><dd data-from-plan>{{ from_plan|money:home.currency }}</dd></div>{% endif %}
     </dl>
-    {% if from_plan %}<p class="small">{% translate "A time done with nothing typed counts what the task planned." %}</p>{% endif %}
-    {% if stock_used %}<p class="small">{% translate "The stock taken when the task was done counts at the unit prices of that day; the amounts typed are added to it." %}</p>{% endif %}
-    {% if unpriced_draws %}<p class="small" data-stock-unpriced>{% blocktranslate count counter=unpriced_draws %}{{ counter }} stock item was taken without a unit price: it counts for nothing in what was paid.{% plural %}{{ counter }} stock items were taken without a unit price: they count for nothing in what was paid.{% endblocktranslate %}</p>{% endif %}
+    {% if from_plan %}<p class="small">{% translate "Each time done with no amount entered counts the task's estimate." %}</p>{% endif %}
+    {% if stock_used %}<p class="small">{% translate "Stock used counts at its price on the day; amounts entered are added." %}</p>{% endif %}
+    {% if unpriced_draws %}<p class="small" data-stock-unpriced>{% blocktranslate count counter=unpriced_draws %}{{ counter }} stock item was used without a unit price: it counts as zero.{% plural %}{{ counter }} stock items were used without a unit price: they count as zero.{% endblocktranslate %}</p>{% endif %}
     {% if row.stock.unpriced %}<p class="small">{% blocktranslate count counter=row.stock.unpriced %}{{ counter }} stock item without a price is not counted: give it a unit price on its page.{% plural %}{{ counter }} stock items without a price are not counted: give them a unit price on their page.{% endblocktranslate %}</p>{% endif %}
     {% if missing %}<p class="small">{% blocktranslate count counter=missing %}{{ counter }} time done without a cost: add it in the details of what was done.{% plural %}{{ counter }} times done without a cost: add them in the details of what was done.{% endblocktranslate %}</p>{% endif %}
   </section>

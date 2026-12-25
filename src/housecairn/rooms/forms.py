@@ -132,7 +132,7 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
     # The contractors of the home, the last choice adding one in place (the fields below,
     # read only with that choice; docs/developer/design-guide.md).
     contract_contractor = AddInPlaceChoiceField(
-        label=_("Maintenance contract: provider"),
+        label=_("Maintenance contract: contractor"),
         queryset=Contractor.objects.none(),
         required=False,
         new_label=_("Add a contractor…"),

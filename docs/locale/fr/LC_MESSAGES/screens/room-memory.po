@@ -16,10 +16,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-msgid "Room memory"
-msgstr "Mémoire de la pièce"
+msgid "Paint and coverings"
+msgstr "Peintures et revêtements"
 
 msgid "What you can no longer see once the work is finished, at `/h/<home id>/rooms/<room id>/memory/`: the paint, the floor and wall coverings, and what runs behind the walls. It is there to find it again when a wall needs touching up or a floor replacing. Every field is optional; the colour, the coverings and the notes show an example in the field."
 msgstr "Ce qu'on ne voit plus une fois les travaux finis, sur `/h/<home id>/rooms/<room id>/memory/` : la peinture, les revêtements de sol et de murs, et ce qui passe derrière les murs. Elle sert à le retrouver quand un mur a besoin de retouches ou un sol d'être remplacé. Tous les champs sont facultatifs ; la couleur, les revêtements et les notes montrent un exemple dans le champ."
@@ -68,4 +68,7 @@ msgstr "Les photos de ce qui est derrière les murs s'ajoutent depuis la [page d
 
 #~ msgid "Free text, 4,000 characters at most."
 #~ msgstr "Texte libre, 4 000 caractères au plus."
+
+#~ msgid "Room memory"
+#~ msgstr "Mémoire de la pièce"
 

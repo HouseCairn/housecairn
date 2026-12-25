@@ -139,7 +139,7 @@ def manifest(request: HttpRequest) -> HttpResponse:
         # The name of the instance (docs/adr/0042); JSON escapes it.
         "name": instance_name(),
         "short_name": instance_name(),
-        "description": _("What needs doing in the house, where, when, with what and for how much."),
+        "description": _("Your home's upkeep, remembered for you."),
         "lang": request.LANGUAGE_CODE,
         "start_url": reverse("index"),
         # Under a path prefix, the installed application stays in it (docs/adr/0055).

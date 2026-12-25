@@ -526,7 +526,7 @@ def delete_task(actor: AnyUser, task: Task) -> None:
 
 def _require_open(occurrence: Occurrence) -> None:
     if not occurrence.is_open:
-        raise ValidationError(_("This occurrence is already closed."))
+        raise ValidationError(_("This time is already done or skipped."))
 
 
 def _lock(occurrence: Occurrence) -> Occurrence:
@@ -671,13 +671,13 @@ def undo(actor: AnyUser, occurrence: Occurrence) -> Occurrence:
     _require_write(actor, occurrence.home)
     locked = _lock(occurrence)
     if locked.status not in (Status.DONE, Status.SKIPPED):
-        raise ValidationError(_("Only a task that was marked done or skipped can be undone."))
+        raise ValidationError(_("Only a task marked done or skipped can be undone."))
     # Locked as well: a "Done" on the next occurrence meanwhile makes this a 400, not a 500.
     following = Occurrence.objects.select_for_update().filter(follows=locked).first()
     if following is not None:
         if not _untouched(following):
             raise ValidationError(
-                _("The next occurrence has been changed since: it cannot be undone any more.")
+                _("The next time was changed since: this can no longer be undone.")
             )
         _withdraw(following)
     materials.return_draws(actor, locked, on=today())
@@ -758,7 +758,7 @@ def add_attachment(
     """
     _require_write(actor, task.home)
     if occurrence is not None and occurrence.task_id != task.id:
-        raise ValidationError({"occurrence": _("This occurrence is not one of this task.")})
+        raise ValidationError({"occurrence": _("This time does not belong to this task.")})
     if Attachment.objects.filter(task=task).count() >= MAX_ATTACHMENTS_PER_TASK:
         raise ValidationError(
             _("At most %(max)d attachments for a task."), params={"max": MAX_ATTACHMENTS_PER_TASK}

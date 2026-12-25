@@ -18,7 +18,7 @@
   {% if setup_available %}
     <div class="alert alert-info" role="status">
       {% translate "This instance has no administrator yet." %}
-      <a href="{% url 'setup' %}">{% translate "Create the administrator with the code written in the log of HouseCairn." %}</a>
+      <a href="{% url 'setup' %}">{% translate "Create the administrator with the code from the server log." %}</a>
     </div>
   {% endif %}
   {% if not SOCIALACCOUNT_ONLY %}

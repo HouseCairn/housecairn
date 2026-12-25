@@ -179,7 +179,7 @@ class TestReporting:
         client.force_login(reader)
         refused = client.post(url("create", alice_home), {"title": "one more"})
         assert refused.status_code == 200
-        assert "open reports" in refused.content.decode()
+        assert "open problems" in refused.content.decode()
         assert Report.objects.filter(reporter=reader).count() == MAX_OPEN_PER_REPORTER
         client.force_login(alice)
         allowed = client.post(url("create", alice_home), {"title": "one more"})

@@ -73,7 +73,7 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                 icon="users",
             ),
             Entry(
-                _("Reports"),
+                _("Problems"),
                 reverse("reports:list", kwargs=kwargs),
                 _("Problems reported in this home"),
                 ("reports:*",),
@@ -152,7 +152,7 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                     Entry(
                         _("Instance administration"),
                         reverse("instance:overview"),
-                        _("Accounts, invitations, settings, audit log"),
+                        _("Accounts, invitations, settings, activity log"),
                         ("instance:*",),
                         icon="server",
                     )

@@ -88,20 +88,16 @@ def schedule_purge(**_kwargs: object) -> None:
 
 
 def _check_demo_exports(home: Home) -> None:
-    """On a demonstration instance, bound the archives kept on disk (docs/adr/0071).
+    """On a demo server, bound the archives kept on disk (docs/adr/0071).
 
     One archive at a time for a home, and a few for the whole instance, since anyone may
     create homes there: the archives are not part of the quota of the files (`quotas.usage`).
     """
     active = ExportJob.all_objects.exclude(status=ExportStatus.FAILED)
     if active.filter(home=home).exists():
-        mode.refuse(
-            _("This is a demonstration instance: one export at a time for a home. Try again later.")
-        )
+        mode.refuse(_("This is a demo server: one export at a time for a home. Try again later."))
     if active.count() >= mode.EXPORT_MAX_ACTIVE:
-        mode.refuse(
-            _("This is a demonstration instance: too many exports are being kept. Try again later.")
-        )
+        mode.refuse(_("This is a demo server: too many exports are being kept. Try again later."))
 
 
 def start_export(actor: Any, home: Home) -> ExportJob:

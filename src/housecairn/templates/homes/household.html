@@ -87,6 +87,6 @@
   {% else %}
     {% if home.requires_second_factor %}<p class="small">{% translate "Members open this home only with a second factor on their account." %}</p>{% endif %}
     {% if required_provider %}<p class="small">{% blocktranslate with provider=required_provider.name %}Members open this home by signing in through {{ provider }}.{% endblocktranslate %}</p>{% endif %}
-    <p class="small">{% translate "Only owners invite people and change roles." %}</p>
+    <p class="small">{% translate "Only managers invite people and change roles." %}</p>
   {% endif %}
 {% endblock content %}

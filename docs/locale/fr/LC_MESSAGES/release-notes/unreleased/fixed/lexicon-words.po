@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**One word for each thing.** The roles are **Manager**, **Member** and **View only**. The amounts of a budget are **Planned**, **Committed**, **Paid** and **Left**: the *Used*, *Spent* and *Gap* figures are gone, and the **Left** column carries the gauge. The envelope is the **Yearly budget**. A stock item at or below its threshold is marked **To buy**, the reports are the **Problems**, a task is skipped with **Skip this time**, and **Add common tasks** replaces the templates. In French, an item is an **équipement**, a budget line a **poste**, and an empty list says \"Pas encore de…\". The home page and the README say what HouseCairn is: your home's upkeep, remembered for you."
+msgstr "**Un mot pour chaque chose.** Les rôles sont **Gestionnaire**, **Membre** et **Consultation**. Les montants d'un budget sont **Prévu**, **Engagé**, **Payé** et **Reste** : les chiffres *consommé*, *dépensé* et *écart* disparaissent, et la colonne **Reste** porte la jauge. L'enveloppe devient le **Budget de l'année**. Un article au seuil ou en dessous est marqué **À racheter**, les signalements deviennent les **Problèmes**, une tâche se passe avec **Passer cette fois**, et **Ajouter des tâches courantes** remplace les modèles. En français, un élément devient un **équipement**, une ligne de budget un **poste**, et une liste vide dit « Pas encore de… ». La page d'accueil et le README disent ce qu'est HouseCairn : l'entretien de votre maison, sans rien avoir à retenir."
+

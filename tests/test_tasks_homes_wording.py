@@ -42,9 +42,9 @@ class TestTasks:
     ) -> None:
         html = get(signed_in, "tasks:create", home_id=alice_home.id)
         assert "Added to the home with the task." in html
-        assert "Added to the room above with the task. Complete its sheet later." in html
-        assert "Added to the home with the task. Complete its sheet later." in html
-        assert "Added to the stock with the task. Complete its sheet later." in html
+        assert "Added to the room above with the task. Fill in its details later." in html
+        assert "Added to the home with the task. Fill in its details later." in html
+        assert "Added to the stock with the task. Fill in its details later." in html
         assert "Only used with Add" not in html
         assert "changing one changes the other" not in html
 
@@ -52,7 +52,7 @@ class TestTasks:
         self, signed_in: Client, alice_home: Home
     ) -> None:
         html = get(signed_in, "rooms:item-add", home_id=alice_home.id)
-        assert "Added to the home with the item. Complete its sheet later." in html
+        assert "Added to the home with the item. Fill in its details later." in html
         assert "Only used with Add" not in html
 
     def test_add_from_a_template_says_what_to_do(self, signed_in: Client, alice_home: Home) -> None:
@@ -98,7 +98,7 @@ class TestHomes:
     ) -> None:
         home_services.archive_home(alice, alice_home)
         html = get(signed_in, "homes:detail", home_id=alice_home.id)
-        assert "This home is archived, so it is read only. An owner can bring it back." in html
+        assert "This home is archived, so it is read only. A manager can bring it back." in html
         assert "calendar feeds are empty" not in html
 
     def test_archiving_and_deleting_ask_in_two_sentences(
@@ -127,12 +127,12 @@ class TestHomes:
         assert "CSV files, as exported. You'll check every row before import." in html
         assert "separated by commas" not in html
         restore = get(signed_in, "homes:restore")
-        assert "The archive becomes a new home that you own." in restore
+        assert "The archive becomes a new home that you manage." in restore
         assert "new identifiers for everything it holds" not in restore
 
     def test_the_audit_log_opens_on_one_line(self, signed_in: Client, alice_home: Home) -> None:
         html = get(signed_in, "homes:audit", home_id=alice_home.id)
-        assert "Who did what in this home, and when. Only owners see it." in html
+        assert "Who did what in this home, and when. Only managers see it." in html
         assert "holds no note, cost, file or procedure" not in html
 
 

@@ -293,7 +293,7 @@ def set_required_provider(
     check_not_archived(home)  # who may open it waits until it is back (docs/adr/0089)
     if provider_id:
         if provider_id not in set(declared):
-            raise ValidationError(_("This sign-in provider is not offered by this instance."))
+            raise ValidationError(_("This sign-in provider is not offered by this server."))
         if provider_id not in signed_in_with:
             raise ValidationError(
                 _("Sign in through this provider first, then require it for the home.")
@@ -347,7 +347,7 @@ def lift_unavailable_requirement(actor: AnyUser, home: Home, *, declared: Iterab
     """
     _require_owner(actor, home)
     if not home.required_provider or home.required_provider in set(declared):
-        raise ValidationError(_("This home's sign-in provider is still offered by this instance."))
+        raise ValidationError(_("This home's sign-in provider is still offered by this server."))
     home.required_provider = ""
     sync_rows.save(home, update_fields=["required_provider", "updated_at"])
     audit.record("sso.lifted", actor=actor, home_id=home.id)
@@ -476,7 +476,9 @@ def _lock_memberships(home: Home) -> list[Membership]:
 
 def _check_an_owner_remains(memberships: list[Membership]) -> None:
     if not any(m.role == Role.OWNER for m in memberships):
-        raise ValidationError(_("A home always keeps at least one owner."))
+        raise ValidationError(
+            _("A home needs at least one manager: make another member manager first.")
+        )
 
 
 @transaction.atomic
@@ -605,7 +607,7 @@ def invite(
     (shown once). The answer does not depend on whether an account uses the
     address, so inviting cannot be used to find out who has an account. The
     email goes out after the invitation is saved: if it fails, the invitation
-    stays and `DeliveryFailedError` says so. A demonstration instance sends no email: there,
+    stays and `DeliveryFailedError` says so. A demo server sends no email: there,
     only an invitation by link is made (docs/adr/0071).
     """
     _require_owner(actor, home)

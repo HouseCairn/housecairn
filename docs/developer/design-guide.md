@@ -85,7 +85,7 @@ A signed-in person has one start screen, Today, and every way in leads to it.
   Today and Calendar (no list of all tasks across homes), and **must not** repeat a
   row of tabs per home: rows with the same name are the same landmark to a screen
   reader.
-- **Report a problem** **must** be on Today for every role, a read-only one included:
+- **Report a problem** **must** be on Today for every role, a view-only one included:
   signing a problem is often the only thing that person does, and it takes one tap to
   open the form instead of six. The count of the reports that wait **must** follow the
   entry Reports of More, for the members who may write, read once per request.

@@ -32,5 +32,5 @@ class PreferencesForm(LabelAboveMixin, forms.ModelForm[DisplayPreference]):
         self.fields["language"] = forms.ChoiceField(
             label=_("Language"),
             required=False,
-            choices=[("", _("Automatic (browser, then instance default)")), *settings.LANGUAGES],
+            choices=[("", _("Automatic (browser, then server default)")), *settings.LANGUAGES],
         )

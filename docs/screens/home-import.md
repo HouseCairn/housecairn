@@ -1,9 +1,9 @@
 # Import tables
 
 The page **Import tables** of a home, at `/h/<home id>/import/`, adds rows to the
-home from CSV files: rooms, items, tasks, stock and contractors. Owners and members
+home from CSV files: rooms, items, tasks, stock and contractors. Managers and members
 open it from the page of the home, at the end of **Tables for a spreadsheet**;
-read-only members do not see it. Its back link leads to the page of the home.
+view-only members do not see it. Its back link leads to the page of the home.
 
 ## The files
 

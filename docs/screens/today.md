@@ -35,9 +35,9 @@ A row opens the [task](task.md).
   [calendar](calendar.md) of the home). The current tab is marked; all three stay
   visible on a phone. Today is the root of its section: it has no back link.
 - **Report a problem**, under the title, opens the [form](report-form.md) for this
-  home. Every member has it, a read-only one included: it is often the only thing
+  home. Every member has it, a view-only one included: it is often the only thing
   they do here. When reports are open, a line next to it says how many, with **See
-  the reports**; the line is shown to the members who may write, never to read-only
+  the reports**; the line is shown to the members who may write, never to view-only
   members (see [Reports](reports.md)).
 - When the instance sends [notifications to devices](../guides/notifications.md#on-this-device)
   and this browser is not one of yours yet, a banner under the title asks **Receive the
@@ -50,7 +50,7 @@ A row opens the [task](task.md).
 - A task hidden until a few days before its date does not appear until then.
 - Each section shows at most 200 rows; the task list holds the rest.
 
-Read-only members see the same page and none of the **Done** buttons.
+View-only members see the same page and none of the **Done** buttons.
 
 ## Nothing to do yet
 

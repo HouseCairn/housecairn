@@ -280,7 +280,7 @@ class TestNewItem:
         assert field.rstrip().endswith('<option value="new">Add an item…</option>')
         assert 'data-shown-when="item=new"' in page
         page = signed_in.get(url("create", alice_home), HTTP_ACCEPT_LANGUAGE="fr").text
-        assert "Ajouter un élément…" in page
+        assert "Ajouter un équipement…" in page
 
 
 class TestReadOnly:

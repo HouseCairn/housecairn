@@ -28,7 +28,7 @@
       {% include "tasks/_field.html" with field=form.item %}
       <fieldset class="add-in-place" data-shown-when="item=new">
         <legend>{% translate "New item" %}</legend>
-        <p class="helptext">{% translate "Added to the room above with the task. Complete its sheet later." %}</p>
+        <p class="helptext">{% translate "Added to the room above with the task. Fill in its details later." %}</p>
         {% include "tasks/_field.html" with field=form.new_item_name %}
       </fieldset>
       {% include "tasks/_field.html" with field=form.due_on %}
@@ -71,7 +71,7 @@
         {# Added in place: shown with the choice "Add a contractor…"; without script always shown, and read only with that choice. #}
         <fieldset class="add-in-place" data-shown-when="contractor=new">
           <legend>{% translate "New contractor" %}</legend>
-          <p class="helptext">{% translate "Added to the home with the task. Complete its sheet later." %}</p>
+          <p class="helptext">{% translate "Added to the home with the task. Fill in its details later." %}</p>
           {% include "tasks/_field.html" with field=form.new_contractor_name %}
           {% include "tasks/_field.html" with field=form.new_contractor_trade %}
           <div data-shown-when="new_contractor_trade=other">
@@ -89,7 +89,7 @@
       </div>
     </details>
     <details class="form-section"{% if materials.is_open %} open{% endif %}>
-      <summary>{% translate "Materials" %}</summary>
+      <summary>{% translate "What you need" %}</summary>
       <div>
         {% include "tasks/_materials_form.html" %}
       </div>

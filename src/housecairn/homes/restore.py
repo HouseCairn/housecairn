@@ -7,13 +7,13 @@ written before every check has passed:
    encrypted entry, no duplicate, a cap on the number of entries and on the size once
    unpacked, read from the headers before anything is unpacked, and every entry read
    back no larger than its header says;
-2. the manifest: the format and a version this instance knows, and the SHA-256 digest
+2. the manifest: the format and a version this server knows, and the SHA-256 digest
    and size of every other entry, which must all be listed and all match;
 3. each object: every field present, those its version of the format may lack given the
    value of the migration that added them (`archive_versions`), every field parsed by its
    type and checked by the validators of its model, every reference to an object that the
    archive itself holds (never to a row of another home), and no identifier already used
-   on this instance;
+   on this server;
 4. each file: decoded again, its type the one the row says, as at upload.
 
 Then the home, its rows and its files are written in one transaction; a file already
@@ -25,7 +25,7 @@ person of the archive with an account (docs/adr/0048).
 A restore *as a copy* (docs/adr/0069) goes through the same checks, then gives every
 object of the archive a new identifier, the links between them following, so that it can
 sit next to the home it was made from. Only the person restoring is matched, and is its
-only member; when that home is on this instance, only one of its owners may copy it.
+only member; when that home is on this server, only one of its owners may copy it.
 """
 
 import contextlib
@@ -74,11 +74,11 @@ class ArchiveRefusedError(ValidationError):
 
 
 class CopyNotAllowedError(PermissionDenied):
-    """The home of the archive is on this instance and the person is not one of its owners."""
+    """The home of the archive is on this server and the person is not one of its owners."""
 
     def __init__(self) -> None:
         self.message = _(
-            "The home of this archive is on this instance: only one of its owners may copy it."
+            "This archive's home is on this server: only one of its managers may copy it."
         )
         super().__init__(self.message)
 
@@ -94,7 +94,7 @@ def _file_limit() -> int:
 
 
 def _document_limit() -> int:
-    """The largest data file of an archive; smaller on a demonstration instance (ADR 0071)."""
+    """The largest data file of an archive; smaller on a demo server (ADR 0071)."""
     from housecairn.demo import mode
 
     return mode.DOCUMENT_MAX_BYTES if mode.is_on() else DOCUMENT_MAX_BYTES
@@ -160,7 +160,7 @@ def _check_entries(zipped: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
             )
         if name.startswith(f"{exports.FILES_FOLDER}/") and info.file_size > _file_limit():
             raise _refuse(
-                _("A file of the archive is larger than this instance accepts: %(name)s."),
+                _("A file of the archive is larger than this server accepts: %(name)s."),
                 name=name,
             )
         if name in seen:
@@ -168,7 +168,7 @@ def _check_entries(zipped: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
         seen.add(name)
         total += info.file_size
     if total > max_unpacked_bytes():
-        raise _refuse(_("The archive is too large once unpacked for this instance."))
+        raise _refuse(_("The archive is too large once unpacked for this server."))
     return infos
 
 
@@ -209,7 +209,7 @@ def read_archive(source: IO[bytes]) -> Archive:
     if version not in SUPPORTED_VERSIONS:
         raise _refuse(
             _(
-                "This archive is in version %(version)s of the format, which this instance "
+                "This archive is in version %(version)s of the format, which this server "
                 "cannot restore (it restores version %(supported)s)."
             ),
             version=str(version)[:20],
@@ -238,7 +238,7 @@ def read_archive(source: IO[bytes]) -> Archive:
         if not isinstance(app, str) or app not in known:
             raise _refuse(
                 _(
-                    "The archive holds data this instance does not know (%(app)s): "
+                    "The archive holds data this server does not know (%(app)s): "
                     "update HouseCairn first."
                 ),
                 app=str(app)[:40],
@@ -365,7 +365,7 @@ def _objects(archive: Archive) -> dict[str, list[dict[str, Any]]]:
             if name not in known or not isinstance(rows, list):
                 raise _refuse(
                     _(
-                        "The archive holds data this instance does not know (%(app)s): "
+                        "The archive holds data this server does not know (%(app)s): "
                         "update HouseCairn first."
                     ),
                     app=f"{app}.{name}"[:60],
@@ -880,7 +880,7 @@ def _copy_name_value(actor: Any, name: str, archived: str) -> str:
 
 
 def _check_may_copy(actor: Any, archive: Archive) -> None:
-    """Only an owner of the home of the archive copies it, when that home is on this instance."""
+    """Only an owner of the home of the archive copies it, when that home is on this server."""
     original = Home.objects.filter(pk=_manifest_home(archive)).first()
     if original is not None and not services.is_owner(actor, original):
         raise CopyNotAllowedError
@@ -946,7 +946,7 @@ def restore_home(
     except IntegrityError:
         _remove(written)
         raise _refuse(
-            _("This archive conflicts with data already on this instance; nothing was restored.")
+            _("This archive conflicts with data already on this server; nothing was restored.")
         ) from None
     except BaseException:
         _remove(written)

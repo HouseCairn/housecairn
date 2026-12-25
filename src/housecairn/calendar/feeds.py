@@ -72,7 +72,7 @@ def create_feed(actor: AnyUser, home: Home | None = None) -> tuple[Feed, str]:
             feed = Feed.objects.create(user=user, home=home, digest=digest)
     except IntegrityError:
         raise ValidationError(
-            _("You already have a feed for this. Regenerate it to get a new address.")
+            _("You already have a feed for this. Give it a new address instead.")
         ) from None
     _record("calendar.feed_created", user, home, "home" if home else "combined")
     return feed, raw

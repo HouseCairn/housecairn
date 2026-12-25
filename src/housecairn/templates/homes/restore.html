@@ -5,7 +5,7 @@
 {% block content %}
   {% url 'homes:list' as parent %}{% back_link parent %}
   <h1>{% translate "Restore a home" %}</h1>
-  <p class="small">{% translate "The archive becomes a new home that you own. Invite its people again." %}</p>
+  <p class="small">{% translate "The archive becomes a new home that you manage. Invite its members again." %}</p>
   {# With script, the name of the copy shows with "Restore as a copy" only (static/js/task-form.js); without it, it always shows and a restore ignores it. #}
   <form method="post" enctype="multipart/form-data" class="card" data-in-place-form>
     {% csrf_token %}

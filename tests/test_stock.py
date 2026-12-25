@@ -343,7 +343,7 @@ class TestScreens:
         assert "pill-warning" in page
         entry(alice, article, "5")
         page = signed_in.get(url("list", alice_home)).content.decode()
-        assert "5 pieces" in page
+        assert "5 units" in page
         assert "pill-warning" not in page
 
     def test_the_list_searches_and_filters(

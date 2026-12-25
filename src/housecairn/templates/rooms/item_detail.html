@@ -62,7 +62,7 @@
   {% endif %}
 
   {% item_articles item as stock_rows %}
-  <h2 id="stock">{% translate "Materials" context "equipment section" %}</h2>
+  <h2 id="stock">{% translate "Stock items" context "equipment section" %}</h2>
   {% if stock_rows %}
     <ul class="card-list">
       {% for article in stock_rows %}
@@ -118,6 +118,6 @@
 
   {% comment %}Maintenance log and cost of ownership: shown once the tasks exist (`journal`).{% endcomment %}
   {% if journal %}
-    <h2>{% translate "Maintenance log" %}</h2>
+    <h2>{% translate "History" %}</h2>
   {% endif %}
 {% endblock content %}

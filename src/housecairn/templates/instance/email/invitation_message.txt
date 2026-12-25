@@ -1,4 +1,4 @@
-{% load i18n dates %}{% autoescape off %}{% translate "You are invited to create an account on HouseCairn, the planner for home maintenance and renovation." %}
+{% load i18n dates %}{% autoescape off %}{% translate "You are invited to create an account on HouseCairn, to keep track of your home's upkeep." %}
 
 {% translate "Open this link to create your account:" %}
 {{ link }}

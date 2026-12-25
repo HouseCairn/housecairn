@@ -249,7 +249,7 @@ class _Maker:
 def fill_example(actor: User, home: Home, *, up_to: int, language: str | None = None) -> list[str]:
     """Add what the scenarios before number `up_to` make and the home lacks.
 
-    "Add what the earlier scenarios make", for a person who opens scenario 3 without having done
+    "Do the earlier scenarios for me", for a person who opens scenario 3 without having done
     scenario 2. It adds the rows of the file whose `stage` is below `up_to` that are missing,
     through the ordinary services, in the language of the person: never a row of stage `up_to`
     or later, so that it ticks nothing ahead. Returns the steps ticked by what it made.

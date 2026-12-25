@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Examples"
 msgstr "Exemples"
@@ -42,8 +42,8 @@ msgstr "**La fourniture.** La tâche demande un *Filtre à eau*, un article en s
 msgid "**The cost.** The budget plans 7.90 each time, four times a year: the task shows **Cost a year** 31.60, and **Budget**, **Upkeep** lists it with the same figure."
 msgstr "**Le coût.** Le budget prévoit 7,90 à chaque fois, quatre fois par an : la tâche affiche **Coût par an** 31,60, et **Budget**, **Entretien** la liste avec le même chiffre."
 
-msgid "**The stock.** Two filters were bought; after one Done there is one left, the threshold of the item, and the stock list marks it **Low** before it runs out."
-msgstr "**Le stock.** Deux filtres ont été achetés ; après un Fait, il en reste un, le seuil de l'article, et la liste du matériel le marque **Basse** avant qu'il ne manque."
+msgid "**The stock.** Two filters were bought; after one Done there is one left, the threshold of the item, and the stock list marks it **To buy** before it runs out."
+msgstr "**Le stock.** Deux filtres ont été achetés ; après un Fait, il en reste un, le seuil de l'article, et la liste du stock le marque **À racheter** avant qu'il ne manque."
 
 msgid "The Descaling task after it was done once: due again in three months, in the kitchen, on the espresso machine. Cost section with 7.90 each time, all of it from the stock, and 31.60 a year. Materials section with one water filter needed and one left in stock."
 msgstr "La tâche Détartrage après un premier Fait : à refaire dans trois mois, dans la cuisine, sur la machine expresso. Section Coût avec 7,90 par fois, entièrement en articles du stock, et 31,60 par an. Section Fournitures avec un filtre à eau demandé et un seul encore en stock."
@@ -66,8 +66,8 @@ msgstr "**Deux devis comparés.** Deux plombiers ont envoyé un devis ; celui à
 msgid "**Inspiration links.** Two pages kept on the project, with their titles."
 msgstr "**Liens d'inspiration.** Deux pages gardées sur le projet, avec leur titre."
 
-msgid "**The envelope of the year.** 6,000 for all the projects and the upkeep of the year."
-msgstr "**L'enveloppe de l'année.** 6 000 pour tous les projets et l'entretien de l'année."
+msgid "**The yearly budget.** 6,000 for all the projects and the upkeep of the year."
+msgstr "**Le budget de l'année.** 6 000 pour tous les projets et l'entretien de l'année."
 
 msgid "**Planned, committed, paid.** The project plans 4,200 on two lines; the accepted quote commits 2,850 and 480 of tiles are paid."
 msgstr "**Prévu, engagé, payé.** Le projet prévoit 4 200 sur deux lignes ; le devis accepté engage 2 850 et 480 de carrelage sont payés."

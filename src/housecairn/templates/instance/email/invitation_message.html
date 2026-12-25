@@ -3,7 +3,7 @@
 <html lang="{{ LANGUAGE_CODE }}">
 <head><meta charset="utf-8"><title>{% instance_name %}</title></head>
 <body>
-  <p>{% translate "You are invited to create an account on HouseCairn, the planner for home maintenance and renovation." %}</p>
+  <p>{% translate "You are invited to create an account on HouseCairn, to keep track of your home's upkeep." %}</p>
   <p><a href="{{ link }}">{% translate "Create your account" %}</a></p>
   <p>{% blocktranslate with date=expires_at|moment %}The link works once and expires on {{ date }}.{% endblocktranslate %}<br>{% translate "If you did not expect this invitation, ignore this message." %}</p>
   <p>{% instance_name %}</p>

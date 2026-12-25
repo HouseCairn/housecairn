@@ -395,7 +395,8 @@ class _Context:
             found: models.Model | None = self.live(target).filter(pk=key).first()
             if found is None and key in self.refused.get(target.name, set()):
                 raise ValueError(
-                    _("It refers to a row of %(table)s that is refused.") % {"table": target.name}
+                    _("It points to a refused row of %(table)s: fix that row first.")
+                    % {"table": target.name}
                 )
             if found is None:
                 raise ValueError(
@@ -425,9 +426,9 @@ class _Context:
         found = self.people.get(name.casefold(), [])
         if len(found) == 1:
             return found[0], ""
-        return None, _("No single member of this home is named “%(name)s”: left unassigned.") % {
-            "name": name[:60]
-        }
+        return None, _(
+            "No member, or several, are named “%(name)s”: the task is assigned to nobody."
+        ) % {"name": name[:60]}
 
 
 def _row(

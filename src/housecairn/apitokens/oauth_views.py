@@ -36,7 +36,10 @@ def _refused(request: HttpRequest, *, page: bool) -> HttpResponse | None:
     if reason is not None:
         code = "insecure_transport"
     elif not connections.mobile_app_enabled():
-        reason, code = _("This instance does not allow the mobile app."), "mobile_app_disabled"
+        reason, code = (
+            _("This server does not allow the mobile app. Ask its administrator."),
+            "mobile_app_disabled",
+        )
     else:
         return None
     if page:

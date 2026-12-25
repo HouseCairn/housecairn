@@ -7,7 +7,7 @@ home from the archive of **Export all data** (see
 through a provider you did not use in this session is marked, for example
 "Company SSO required".
 
-A home that an owner [archived](home.md) is listed apart, under **Archived**, below the
+A home that a manager [archived](home.md) is listed apart, under **Archived**, below the
 others: it is hidden from Today and from the home selector, and sends no reminder. Open it
 to change it or to bring it back.
 

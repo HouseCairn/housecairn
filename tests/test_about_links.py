@@ -1,4 +1,4 @@
-"""Links of the About screen: real addresses from one module, stores without a link yet."""
+"""Links of the About screen: real addresses from one module, stores shown once they have one."""
 
 import re
 from html.parser import HTMLParser
@@ -83,13 +83,10 @@ def test_the_seven_real_links_are_present_with_a_safe_rel(client: Client) -> Non
 
 
 @pytest.mark.django_db
-def test_the_stores_are_not_links_while_their_address_is_empty(client: Client) -> None:
-    by_text = {(t["text"] or "").strip().removesuffix("Coming soon"): t for t in tiles(client)}
-    tile = by_text["Android"]
-    assert tile["tag"] == "span"
-    assert tile["href"] is None
-    assert "Coming soon" in (tile["text"] or "")
-    assert len([t for t in tiles(client) if t["href"] is None]) == 1
+def test_a_store_is_not_shown_while_its_address_is_empty(client: Client) -> None:
+    texts = [(t["text"] or "").strip() for t in tiles(client)]
+    assert "Android" not in texts
+    assert all(t["href"] for t in tiles(client))
 
 
 @pytest.mark.django_db
@@ -97,10 +94,9 @@ def test_a_store_becomes_a_link_when_its_address_is_set(
     client: Client, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setitem(about_links.STORE_URLS, "android", "https://apps.example.com/housecairn")
-    by_text = {(t["text"] or "").strip().removesuffix("Coming soon"): t for t in tiles(client)}
+    by_text = {(t["text"] or "").strip(): t for t in tiles(client)}
     assert by_text["Android"]["tag"] == "a"
     assert by_text["Android"]["href"] == "https://apps.example.com/housecairn"
-    assert "Coming soon" not in (by_text["Android"]["text"] or "")
     assert [t for t in tiles(client) if t["href"] is None] == []
 
 
@@ -114,7 +110,7 @@ def test_the_documentation_link_follows_the_setting(client: Client) -> None:
 @pytest.mark.django_db
 def test_the_labels_are_translated(client: Client) -> None:
     text = " ".join(t["text"] or "" for t in tiles(client, "fr"))
-    for label in ("Site web", "Code de l'application", "Module Home Assistant", "Bientôt"):
+    for label in ("Site web", "Code de l'application", "Module Home Assistant"):
         assert label in text.replace("&#x27;", "'")
 
 

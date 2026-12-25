@@ -554,7 +554,7 @@ def test_the_screen_offers_no_confirmation_while_a_row_is_refused(
     preview = client.post(url, {"rooms": upload})
     assert preview.status_code == 200
     assert b'name="confirm"' not in preview.content
-    assert b"nothing is imported while one is" in preview.content
+    assert b"so nothing is imported" in preview.content
     assert b"Attic" in preview.content
     assert not ImportPreview.objects.exists()
     assert not Room.objects.filter(home=alice_home).exists()

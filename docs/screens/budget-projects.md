@@ -13,7 +13,7 @@ labour: an estimate a line already holds is not counted twice
 ([A task in a project](../guides/budget.md#a-task-in-a-project)). An abandoned project plans nothing any more, from its lines or its tasks, so what was paid on
 it shows as spent without a plan. These rules are in **How it is counted**, under the table
 and closed by default. A row opens the project. With no project, the page says so and offers
-**Add a project** (owners and members).
+**Add a project** (managers and members).
 
 A project of the table opens its [page](project.md): Budget stays marked in the bar, and the
 link at the top of the project says **Budget** and comes back here.

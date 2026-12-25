@@ -16,19 +16,19 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-msgid "HouseCairn plans your home's maintenance and renovation work, room by room: what to do, where, when, with what and for how much. Free, self-hosted, works with Home Assistant."
-msgstr "HouseCairn planifie l'entretien et les travaux de votre maison, pièce par pièce : quoi faire, où, quand, avec quoi et pour combien. Libre, auto-hébergé, compatible avec Home Assistant."
+msgid "Your home's upkeep, remembered for you: tasks by room and appliance, reminders, what to buy. Self-hosted, works with Home Assistant."
+msgstr "L'entretien de votre maison, sans rien avoir à retenir : tâches par pièce et par appareil, rappels, ce qu'il faut racheter. Auto-hébergé, compatible Home Assistant."
 
 msgid "HouseCairn"
 msgstr "HouseCairn"
 
-msgid "**Plan your home's maintenance and renovation work, room by room.**"
-msgstr "**Planifiez l'entretien et les travaux de votre maison, pièce par pièce.**"
+msgid "**Your home's upkeep, remembered for you.**"
+msgstr "**L'entretien de votre maison, sans rien avoir à retenir.**"
 
-msgid "HouseCairn keeps the list of everything your house needs, from recurring upkeep such as the smoke detector battery to projects such as repainting the living room. For each job it knows the room, the date, the supplies and the planned cost, and anyone in the household marks it done in one tap. It is free software that you host yourself, works on its own, and connects to Home Assistant if you use it."
-msgstr "HouseCairn tient la liste de tout ce dont votre maison a besoin, de l'entretien récurrent comme la pile du détecteur de fumée aux projets comme repeindre le salon. Pour chaque tâche, il connaît la pièce, la date, le matériel et le coût prévu, et chaque membre du foyer la coche en un geste. C'est un logiciel libre que vous hébergez vous-même, qui fonctionne seul et se relie à Home Assistant si vous l'utilisez."
+msgid "HouseCairn is the upkeep logbook for your home: tasks by room and appliance, reminders, and what to buy. For each job it knows the room, the date and the supplies, and anyone in the household marks it done in one tap. Projects, quotes and budget come second. It is free software that you host yourself, works on its own, and connects to Home Assistant if you use it."
+msgstr "HouseCairn est le carnet d'entretien de votre maison : des tâches par pièce et par appareil, des rappels, ce qu'il faut racheter. Pour chaque tâche, il connaît la pièce, la date et ce qu'il faut, et chaque membre du foyer la coche en un geste. Les projets, les devis et le budget viennent ensuite. C'est un logiciel libre que vous hébergez vous-même, qui fonctionne seul et se relie à Home Assistant si vous l'utilisez."
 
 msgid "For example:"
 msgstr "Par exemple :"
@@ -104,4 +104,10 @@ msgstr "Le site, <https://housecairn.app/fr/>, présente le projet ; le code sou
 
 #~ msgid "Step-by-step pages, written as the planning screens arrive."
 #~ msgstr "Des pages pas à pas, écrites à mesure qu'arrivent les écrans de planification."
+
+#~ msgid "HouseCairn plans your home's maintenance and renovation work, room by room: what to do, where, when, with what and for how much. Free, self-hosted, works with Home Assistant."
+#~ msgstr "HouseCairn planifie l'entretien et les travaux de votre maison, pièce par pièce : quoi faire, où, quand, avec quoi et pour combien. Libre, auto-hébergé, compatible avec Home Assistant."
+
+#~ msgid "**Plan your home's maintenance and renovation work, room by room.**"
+#~ msgstr "**Planifiez l'entretien et les travaux de votre maison, pièce par pièce.**"
 

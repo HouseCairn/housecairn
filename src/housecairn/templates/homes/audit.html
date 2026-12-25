@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load i18n tabs navigation %}
-{% block head_title %}{% translate "Home audit log" %}{% endblock head_title %}
+{% block head_title %}{% translate "Home activity log" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% translate "Home audit log" %}</h1>
+  <h1>{% translate "Home activity log" %}</h1>
   {% tab_bar "home" %}
-  <p class="small">{% translate "Who did what in this home, and when. Only owners see it." %}</p>
+  <p class="small">{% translate "Who did what in this home, and when. Only managers see it." %}</p>
   {% translate "Nothing recorded yet." as empty_text %}
   {% include "audit/_entries.html" with entries=page empty_text=empty_text %}
   {% include "audit/_pager.html" %}

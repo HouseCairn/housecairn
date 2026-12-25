@@ -163,7 +163,7 @@ msgstr "Indiquez le nom du nouvel article."
 
 #, python-format
 msgid "%(name)s is already in the stock of this home: choose it in the list."
-msgstr "%(name)s est déjà dans le matériel de ce logement : choisissez-le dans la liste."
+msgstr "%(name)s est déjà dans le stock de ce logement : choisissez-le dans la liste."
 
 msgid "Say which unit."
 msgstr "Dites de quelle unité il s'agit."
@@ -184,14 +184,14 @@ msgstr "Note"
 msgid "Other costs (labour, purchases outside the stock)"
 msgstr "Autres coûts (main-d'œuvre, achats hors stock)"
 
-msgid "With nothing typed, the planned amounts count as paid. Do not include the stock."
-msgstr "Sans montant saisi, le prévu compte comme payé. N'incluez pas le stock."
+msgid "Empty: the estimate counts as paid. Don't include stock."
+msgstr "Vide : l'estimation compte comme payée. N'incluez pas le stock."
 
 msgid "Added to the stock used, shown above: do not type the stock again."
 msgstr "S'ajoute au stock utilisé, affiché plus haut : ne saisissez pas le stock une seconde fois."
 
-msgid "With nothing typed, the planned amounts count as paid; 0 is an amount."
-msgstr "Sans montant saisi, le prévu compte comme payé ; 0 est un montant."
+msgid "Empty: the estimate counts as paid. 0 means free."
+msgstr "Vide : l'estimation compte comme payée. 0 = gratuit."
 
 #, python-format
 msgid "Used: %(name)s"
@@ -212,8 +212,8 @@ msgstr "Choisissez au moins un fichier."
 msgid "Language"
 msgstr "Langue"
 
-msgid "Automatic (browser, then instance default)"
-msgstr "Automatique (navigateur, puis défaut de l'instance)"
+msgid "Automatic (browser, then server default)"
+msgstr "Automatique (navigateur, puis langue du serveur)"
 
 msgid "the due date"
 msgstr "la date prévue"
@@ -221,8 +221,8 @@ msgstr "la date prévue"
 msgid "the day it is done"
 msgstr "le jour où c'est fait"
 
-msgid "Assignee"
-msgstr "Responsable"
+msgid "Assigned to"
+msgstr "Confiée à"
 
 msgid "Room"
 msgstr "Pièce"
@@ -237,13 +237,13 @@ msgid "Type of room"
 msgstr "Type de pièce"
 
 msgid "Item"
-msgstr "Élément"
+msgstr "Équipement"
 
 msgid "Add an item…"
-msgstr "Ajouter un élément…"
+msgstr "Ajouter un équipement…"
 
 msgid "Name of the new item"
-msgstr "Nom du nouvel élément"
+msgstr "Nom du nouvel équipement"
 
 msgid "Due on"
 msgstr "Échéance"
@@ -287,14 +287,14 @@ msgstr "Ajouter un intervenant…"
 msgid "Labour budget"
 msgstr "Budget main d'œuvre"
 
-msgid "Material budget"
-msgstr "Budget matériel"
+msgid "Materials budget"
+msgstr "Budget fournitures"
 
-msgid "Only without priced stock items: with them, it is calculated from the stock."
-msgstr "Seulement sans article chiffré : avec, il est calculé à partir du stock."
+msgid "Calculated from the stock items when they have a price."
+msgstr "Calculé à partir des articles quand ils ont un prix."
 
-msgid "Markdown: how to do it, step by step. Links to web pages only."
-msgstr "Markdown : comment faire, pas à pas. Liens vers des pages web seulement."
+msgid "How to do it, step by step."
+msgstr "Comment faire, pas à pas."
 
 msgid "Give the first and the last month."
 msgstr "Indiquez le premier et le dernier mois."
@@ -307,17 +307,17 @@ msgid "%(name)s is already a room of this home: choose it in the list."
 msgstr "%(name)s est déjà une pièce de ce logement : choisissez-la dans la liste."
 
 msgid "This item is not in this room."
-msgstr "Cet élément n'est pas dans cette pièce."
+msgstr "Cet équipement n'est pas dans cette pièce."
 
 msgid "Give the name of the new item."
-msgstr "Indiquez le nom du nouvel élément."
+msgstr "Indiquez le nom du nouvel équipement."
 
 msgid "Choose the room of the new item."
-msgstr "Choisissez la pièce du nouvel élément."
+msgstr "Choisissez la pièce du nouvel équipement."
 
 #, python-format
 msgid "%(name)s is already an item of this room: choose it in the list."
-msgstr "%(name)s est déjà un élément de cette pièce : choisissez-le dans la liste."
+msgstr "%(name)s est déjà un équipement de cette pièce : choisissez-le dans la liste."
 
 msgid "Give how often the task comes back."
 msgstr "Indiquez tous les combien la tâche revient."
@@ -325,11 +325,11 @@ msgstr "Indiquez tous les combien la tâche revient."
 msgid "Give the same date as the due date."
 msgstr "Indiquez la même date que la date prévue."
 
-msgid "Templates"
-msgstr "Modèles"
+msgid "Common tasks"
+msgstr "Tâches courantes"
 
-msgid "Choose at least one template."
-msgstr "Choisissez au moins un modèle."
+msgid "Tick at least one task."
+msgstr "Cochez au moins une tâche."
 
 msgid "First date"
 msgstr "Première date"
@@ -409,7 +409,7 @@ msgid "Postponed"
 msgstr "Reportée"
 
 msgid "Skipped"
-msgstr "Ignorée"
+msgstr "Passée"
 
 msgid "Plumber"
 msgstr "Plombier"
@@ -490,7 +490,7 @@ msgid "labour budget"
 msgstr "budget main d'œuvre"
 
 msgid "material budget"
-msgstr "budget matériel"
+msgstr "budget fournitures"
 
 msgid "notes"
 msgstr "notes"
@@ -519,8 +519,8 @@ msgstr "la saison commence en"
 msgid "season ends in"
 msgstr "la saison finit en"
 
-msgid "hide until this many days before"
-msgstr "masquer jusqu'à ce nombre de jours avant"
+msgid "show from this many days before"
+msgstr "afficher à partir de ce nombre de jours avant"
 
 msgid "0 shows the task as soon as it exists."
 msgstr "0 affiche la tâche dès qu'elle existe."
@@ -535,7 +535,7 @@ msgid "This room is not in this home."
 msgstr "Cette pièce n'est pas dans ce logement."
 
 msgid "This item is not in this home."
-msgstr "Cet élément n'est pas dans ce logement."
+msgstr "Cet équipement n'est pas dans ce logement."
 
 msgid "This contractor is not in this home."
 msgstr "Cet intervenant n'est pas dans ce logement."
@@ -574,7 +574,7 @@ msgid "labour planned when done"
 msgstr "main-d'œuvre prévue à la réalisation"
 
 msgid "materials planned when done"
-msgstr "matériel prévu à la réalisation"
+msgstr "fournitures prévues à chaque fois faite"
 
 msgid "occurrence"
 msgstr "occurrence"
@@ -731,8 +731,8 @@ msgstr "Cette personne n'est pas membre de ce logement."
 msgid "A task that repeats on a fixed date needs a date."
 msgstr "Une tâche qui se répète à date fixe a besoin d'une date."
 
-msgid "This occurrence is already closed."
-msgstr "Cette occurrence est déjà clôturée."
+msgid "This time is already done or skipped."
+msgstr "Cette fois est déjà faite ou passée."
 
 msgid "The date cannot be in the future."
 msgstr "La date ne peut pas être dans le futur."
@@ -740,25 +740,25 @@ msgstr "La date ne peut pas être dans le futur."
 msgid "Choose a date that is not in the past."
 msgstr "Choisissez une date qui n'est pas passée."
 
-msgid "Only a task that was marked done or skipped can be undone."
-msgstr "Seule une tâche marquée comme faite ou ignorée peut être annulée."
+msgid "Only a task marked done or skipped can be undone."
+msgstr "Seule une tâche faite ou passée peut être annulée."
 
-msgid "The next occurrence has been changed since: it cannot be undone any more."
-msgstr "L'occurrence suivante a été modifiée depuis : l'annulation n'est plus possible."
+msgid "The next time was changed since: this can no longer be undone."
+msgstr "La fois suivante a été modifiée depuis : l'annulation n'est plus possible."
 
 msgid "The details can be filled in once the task is done."
 msgstr "Les détails se renseignent une fois la tâche faite."
 
-msgid "This occurrence is not one of this task."
-msgstr "Cette occurrence n'appartient pas à cette tâche."
+msgid "This time does not belong to this task."
+msgstr "Cette fois n'appartient pas à cette tâche."
 
 #, python-format
 msgid "At most %(max)d attachments for a task."
 msgstr "%(max)d pièces jointes au plus pour une tâche."
 
 #, python-format
-msgid "Material: %(list)s."
-msgstr "Matériel : %(list)s."
+msgid "What you need: %(list)s."
+msgstr "Il faut : %(list)s."
 
 #, python-format
 msgid "Interval from: %(title)s, %(url)s"
@@ -868,8 +868,8 @@ msgstr "Préférences enregistrées."
 msgid "This file is too large."
 msgstr "Ce fichier est trop volumineux."
 
-msgid "Some files were added."
-msgstr "Une partie des fichiers a été ajoutée."
+msgid "Some files could not be added; the others are saved."
+msgstr "Certains fichiers n'ont pas pu être ajoutés ; les autres sont enregistrés."
 
 msgid "Files added."
 msgstr "Fichiers ajoutés."
@@ -907,7 +907,7 @@ msgid "All rooms"
 msgstr "Toutes les pièces"
 
 msgid "All items"
-msgstr "Tous les éléments"
+msgstr "Tous les équipements"
 
 msgid "Everyone"
 msgstr "Tout le monde"
@@ -919,7 +919,7 @@ msgid "Outcome"
 msgstr "Résultat"
 
 msgid "Done or skipped"
-msgstr "Faites ou ignorées"
+msgstr "Faites ou passées"
 
 msgid "From"
 msgstr "Du"
@@ -971,15 +971,15 @@ msgstr "%(amount)s à chaque fois, calculé à partir des articles de la tâche.
 msgid "New stock item"
 msgstr "Nouvel article"
 
-msgid "Added to the stock with the task. Complete its sheet later."
-msgstr "Ajouté au matériel avec la tâche. Complétez sa fiche ensuite."
+msgid "Added to the stock with the task. Fill in its details later."
+msgstr "Ajouté au stock avec la tâche. Complétez sa fiche ensuite."
 
 msgid "Remove this line"
 msgstr "Retirer cette ligne"
 
 #, python-format
 msgid "needs %(needed)s · %(stocked)s in stock"
-msgstr "demande %(needed)s · %(stocked)s en stock"
+msgstr "il faut %(needed)s · %(stocked)s en stock"
 
 #, python-format
 msgid "%(price)s each"
@@ -998,8 +998,8 @@ msgstr "Enregistrer"
 msgid "Remove"
 msgstr "Retirer"
 
-msgid "No stock item needed."
-msgstr "Aucun article demandé."
+msgid "Nothing needed."
+msgstr "Rien à prévoir."
 
 msgid "Add the stock item"
 msgstr "Ajouter l'article"
@@ -1048,8 +1048,8 @@ msgstr[1] "tous les %(count)s ans"
 msgid "Marked done."
 msgstr "Marquée comme faite."
 
-msgid "Skipped."
-msgstr "Ignorée."
+msgid "Skipped this time."
+msgstr "Passée cette fois."
 
 msgid "Undo"
 msgstr "Annuler"
@@ -1076,14 +1076,14 @@ msgstr "Détails de ce qui a été fait"
 msgid "Delete %(name)s?"
 msgstr "Supprimer %(name)s ?"
 
-msgid "The task, its history and its files disappear from the screens."
-msgstr "La tâche, son historique et ses fichiers disparaissent des écrans."
+msgid "The task, its history and its files are deleted."
+msgstr "La tâche, son historique et ses fichiers sont supprimés."
 
 msgid "Cancel"
 msgstr "Annuler"
 
-msgid "The contractor disappears from the screens. The tasks that named them stay, without a contractor."
-msgstr "L'intervenant disparaît des écrans. Les tâches qui le nommaient restent, sans intervenant."
+msgid "The contractor is deleted. The tasks that named them stay, without a contractor."
+msgstr "L'intervenant est supprimé. Les tâches qui le nommaient restent, sans intervenant."
 
 msgid "Phone"
 msgstr "Téléphone"
@@ -1113,7 +1113,7 @@ msgid "Contractors"
 msgstr "Intervenants"
 
 msgid "No contractor yet."
-msgstr "Aucun intervenant pour l'instant."
+msgstr "Pas encore d'intervenant."
 
 msgid "Report a problem"
 msgstr "Signaler un problème"
@@ -1163,7 +1163,7 @@ msgid "assigned to %(person)s"
 msgstr "confiée à %(person)s"
 
 msgid "Skip this time"
-msgstr "Ignorer cette fois"
+msgstr "Passer cette fois"
 
 msgid "Edit the task"
 msgstr "Modifier la tâche"
@@ -1210,17 +1210,17 @@ msgstr "Détails"
 msgid "Notes"
 msgstr "Notes"
 
-msgid "Materials"
-msgstr "Fournitures"
+msgid "What you need"
+msgstr "Il faut"
 
 msgid "Photos of the item"
-msgstr "Photos de l'élément"
+msgstr "Photos de l'équipement"
 
 msgid "Photos of the room"
 msgstr "Photos de la pièce"
 
 msgid "All photos of the item"
-msgstr "Toutes les photos de l'élément"
+msgstr "Toutes les photos de l'équipement"
 
 msgid "All photos of the room"
 msgstr "Toutes les photos de la pièce"
@@ -1229,7 +1229,7 @@ msgid "Add photos or files"
 msgstr "Ajouter des photos ou des fichiers"
 
 msgid "No file yet."
-msgstr "Aucun fichier pour l'instant."
+msgstr "Pas encore de fichier."
 
 msgid "History"
 msgstr "Historique"
@@ -1254,9 +1254,9 @@ msgid "Added to the home with the task."
 msgstr "Ajoutée au logement avec la tâche."
 
 msgid "New item"
-msgstr "Nouvel élément"
+msgstr "Nouvel équipement"
 
-msgid "Added to the room above with the task. Complete its sheet later."
+msgid "Added to the room above with the task. Fill in its details later."
 msgstr "Ajouté à la pièce ci-dessus avec la tâche. Complétez sa fiche ensuite."
 
 msgid "In short:"
@@ -1268,7 +1268,7 @@ msgstr "Qui"
 msgid "New contractor"
 msgstr "Nouvel intervenant"
 
-msgid "Added to the home with the task. Complete its sheet later."
+msgid "Added to the home with the task. Fill in its details later."
 msgstr "Ajouté au logement avec la tâche. Complétez sa fiche ensuite."
 
 msgid "Time and budget"
@@ -1292,8 +1292,8 @@ msgstr[1] "%(counter)s tâches sont masquées jusqu'à ce que leur date approche
 msgid "Show them"
 msgstr "Les afficher"
 
-msgid "Add from a template"
-msgstr "Ajouter depuis un modèle"
+msgid "Add common tasks"
+msgstr "Ajouter des tâches courantes"
 
 msgid "Tick the tasks to add. You can edit them later."
 msgstr "Cochez les tâches à ajouter. Vous pourrez les modifier ensuite."
@@ -1328,8 +1328,8 @@ msgstr "Préparer le logement"
 msgid "Guide"
 msgstr "Guide"
 
-msgid "Not sure where to start? Try HouseCairn on an example home, in five short scenarios."
-msgstr "Vous ne savez pas par où commencer ? Essayez HouseCairn sur un logement d'exemple, en cinq courts scénarios."
+msgid "Not sure where to start? Try HouseCairn on an example home."
+msgstr "Par où commencer ? Essayez HouseCairn sur un logement d'exemple."
 
 msgid "Open the guide"
 msgstr "Ouvrir le guide"

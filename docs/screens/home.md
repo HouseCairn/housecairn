@@ -3,7 +3,7 @@
 The page of one home, at `/h/<home id>/`: its name, your role in it, its
 currency and its hemisphere. Its address stays the same as long as the home exists. The tabs above
 the page switch between **Home settings**, **Household and roles** (its members) and,
-for owners, the **Home audit log**; they are the same on those three pages.
+for managers, the **Activity log**; they are the same on those three pages.
 
 When the home requires signing in through a provider and your session did not,
 the page asks you to continue with that provider instead.
@@ -20,10 +20,10 @@ of its page has no **Archive this home** nor **Delete this home**.
 
 ## Name, currency and hemisphere
 
-Owners and members open **Name, currency and hemisphere** (`/h/<home id>/edit/`) to change
+Managers and members open **Name, currency and hemisphere** (`/h/<home id>/edit/`) to change
 them. The hemisphere, **Northern** by default, decides what spring, summer, autumn and
 winter mean for the [tasks](task-form.md): it is never guessed from a place.
-Changing it moves the window of the tasks that use a predefined season. Read-only members
+Changing it moves the window of the tasks that use a predefined season. View-only members
 do not see the row.
 
 Under **Settings**, two rows lead to the [QR labels](qr-labels.md) and to the
@@ -32,7 +32,7 @@ may write.
 
 ## Archive a home
 
-Owners see **Archive this home** above **Delete this home**. A page asks for a confirmation
+Managers see **Archive this home** above **Delete this home**. A page asks for a confirmation
 first. An archived home is not deleted: it is **listed apart** on
 [My homes](homes.md), under **Archived**; it leaves [Today](today.md), the
 [calendar](../guides/calendar.md) and the home selector; it **sends no reminder** and no
@@ -40,15 +40,15 @@ alert of a new report; and its [calendar feeds](../guides/calendar.md) keep thei
 but hold no event, and it gets no new feed. Opening it from the list shows its page, marked
 **Archived**, and every page of the home still opens, **read only**: each starts with the banner
 **Archived home: read only**, and the buttons that change something are gone, for every member,
-owners included. Nobody adds, edits, completes or reports anything in it, from the screens, the
-API, Home Assistant or the mobile app, until an owner brings it back. What stays possible:
+managers included. Nobody adds, edits, completes or reports anything in it, from the screens, the
+API, Home Assistant or the mobile app, until a manager brings it back. What stays possible:
 **Export all data**, **Delete this home**, leaving the home, and, on
 [Household and roles](household.md), removing a member and revoking an invitation (inviting and
 changing roles wait until the home is back).
 
-On an archived home, owners see **Bring this home back** instead, on its page and in the banner
+On an archived home, managers see **Bring this home back** instead, on its page and in the banner
 of each of its pages: after a confirmation the
-home is listed again and its reminders resume. Only owners archive or bring back a home,
+home is listed again and its reminders resume. Only managers archive or bring back a home,
 as only they delete it. Both actions are recorded in the [audit log](audit.md). After
 either, you go back to where you came from.
 
@@ -57,12 +57,12 @@ either, you go back to where you came from.
 Every member sees the list **Tables for a spreadsheet**: the rooms, items,
 tasks, history of the tasks, stock, contractors and reports, each as a CSV file
 to open in a spreadsheet (see [Export and deletion](../administration/data.md)).
-Owners and members also find **Import tables** at the end of the list, which adds
+Managers and members also find **Import tables** at the end of the list, which adds
 rooms, items, tasks, stock and contractors from CSV files ([Import tables](home-import.md)).
 
 ## Your data
 
-Owners see two more actions at the bottom of the page.
+Managers see two more actions at the bottom of the page.
 
 - **Export all data** downloads one archive with everything of the home, in an
   open format (see [Export and deletion](../administration/data.md)). The

@@ -174,15 +174,15 @@ class TestRateLimits:
         assert [client.get(address).status_code for _ in range(3)] == [404, 404, 429]
 
     def test_a_day_cannot_allow_fewer_than_a_minute(self, admin_user: User) -> None:
-        with pytest.raises(ValidationError, match="fewer than a minute") as raised:
+        with pytest.raises(ValidationError, match="lower than the per-minute limit") as raised:
             svc.update(admin_user, {"ratelimit_signup_day": 5})
         assert list(raised.value.message_dict) == ["ratelimit_signup_day"]
-        with pytest.raises(ValidationError, match="fewer than a minute"):
+        with pytest.raises(ValidationError, match="lower than the per-minute limit"):
             svc.update(admin_user, {"ratelimit_invitations": 60})
         svc.update(admin_user, {"ratelimit_invitations": 60, "ratelimit_invitations_day": 60})
         assert config.get_setting("ratelimit_invitations") == 60
         # Restoring the default of the day would leave 50 a day for 60 a minute.
-        with pytest.raises(ValidationError, match="fewer than a minute"):
+        with pytest.raises(ValidationError, match="lower than the per-minute limit"):
             svc.reset(admin_user, "ratelimit_invitations_day")
 
 

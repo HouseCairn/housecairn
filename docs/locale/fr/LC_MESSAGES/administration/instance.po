@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Instance administrator"
 msgstr "Administrateur de l'instance"
@@ -45,8 +45,8 @@ msgstr "Les **invitations à l'instance**, sur `/instance/` et dans l'API (`/api
 msgid "**Settings**: sign-up, invitations, outgoing email and the public address, at `/instance/settings/` and in the API (`/api/v1/instance/settings/`), each paired with an environment variable that locks it (see [Settings](settings.md)). **Providers** and the other variables are set in the environment (see [Environment variables](variables.md))."
 msgstr "Les **réglages** : inscription, invitations, e-mail sortant et adresse publique, sur `/instance/settings/` et dans l'API (`/api/v1/instance/settings/`), chacun associé à une variable d'environnement qui le verrouille (voir [Réglages](settings.md)). Les **fournisseurs** et les autres variables se posent dans l'environnement (voir [Variables d'environnement](variables.md))."
 
-msgid "**Unlocking homes**: when a provider is removed from the configuration, the homes that required it stay locked. **Remove these requirements** on the instance page (or `POST /api/v1/instance/unlock/`) clears the rule of all of them, without showing which. An owner can also lift the rule of their own home from its locked page."
-msgstr "Le **déverrouillage des logements** : quand un fournisseur est retiré de la configuration, les logements qui l'exigeaient restent verrouillés. **Retirer ces exigences** sur la page de l'instance (ou `POST /api/v1/instance/unlock/`) efface la règle de tous, sans montrer lesquels. Un propriétaire peut aussi lever la règle de son propre logement depuis sa page verrouillée."
+msgid "**Unlocking homes**: when a provider is removed from the configuration, the homes that required it stay locked. **Remove these requirements** on the instance page (or `POST /api/v1/instance/unlock/`) clears the rule of all of them, without showing which. A manager can also lift the rule of their own home from its locked page."
+msgstr "Le **déverrouillage des logements** : quand un fournisseur est retiré de la configuration, les logements qui l'exigeaient restent verrouillés. **Retirer ces exigences** sur la page de l'instance (ou `POST /api/v1/instance/unlock/`) efface la règle de tous, sans montrer lesquels. Un gestionnaire peut aussi lever la règle de son propre logement depuis sa page verrouillée."
 
 msgid "**Audit log of the instance**: `/instance/audit/` and `/api/v1/instance/audit/`."
 msgstr "Le **journal d'audit de l'instance** : `/instance/audit/` et `/api/v1/instance/audit/`."
@@ -60,8 +60,8 @@ msgstr "Lire un logement, ses membres, invitations, événements, fichiers ou jo
 msgid "The page of an account in the administration site does not list its memberships, and deleting an account does not either."
 msgstr "La page d'un compte dans le site d'administration ne liste pas ses appartenances, et la suppression d'un compte non plus."
 
-msgid "The administrator deletes an account by the same rules as the person: the only administrator, and the only owner of a home with other members, cannot be erased."
-msgstr "L'administrateur supprime un compte selon les mêmes règles que la personne : l'unique administrateur, et l'unique propriétaire d'un logement qui a d'autres membres, ne peuvent pas être effacés."
+msgid "The administrator deletes an account by the same rules as the person: the only administrator, and the only manager of a home with other members, cannot be erased."
+msgstr "L'administrateur supprime un compte selon les mêmes règles que la personne : l'unique administrateur, et l'unique gestionnaire d'un logement qui a d'autres membres, ne peuvent pas être effacés."
 
 msgid "The administrator cannot take over an account. The administration site has no page to set a password, shows the address of an account read-only, cannot add an account, and registers no model that holds a credential: email addresses, linked identities and provider keys, authenticator secrets and recovery codes, scheduled and finished background tasks. API tokens are listed and revoked, never read. A person who lost their access recovers it with the *Forgot your password?* link, which they trigger and which goes to their own address; the administrator can neither do it for them nor read the link. Without outgoing email there is no such link, and the operator of the machine sets a new password with `manage.py changepassword`."
 msgstr "L'administrateur ne peut pas prendre un compte. Le site d'administration n'a aucune page pour fixer un mot de passe, affiche l'adresse d'un compte en lecture seule, ne peut pas ajouter de compte et n'enregistre aucun modèle qui détient un identifiant : adresses e-mail, identités liées et clés de fournisseur, secrets d'authentification et codes de récupération, tâches de fond planifiées et terminées. Les jetons d'API sont listés et révoqués, jamais lus. Une personne qui a perdu son accès le récupère avec le lien *Mot de passe oublié ?*, qu'elle déclenche et qui part vers sa propre adresse ; l'administrateur ne peut ni le faire à sa place ni lire le lien. Sans e-mail sortant, il n'y a pas de tel lien, et l'exploitant de la machine définit un nouveau mot de passe avec `manage.py changepassword`."

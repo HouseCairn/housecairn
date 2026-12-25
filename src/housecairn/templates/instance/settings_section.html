@@ -17,7 +17,7 @@
   </section>
   {% else %}
     <section class="card">
-      {% if demo_mode %}<p class="small demo-read-only">{% translate "This is a demonstration instance: its settings can be read, not changed." %}</p>{% endif %}
+      {% if demo_mode %}<p class="small demo-read-only">{% translate "This is a demo server: its settings can be read, not changed." %}</p>{% endif %}
       <form method="post" action="">
         {% csrf_token %}
         {% if demo_mode %}<fieldset disabled>{% endif %}

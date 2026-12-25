@@ -143,7 +143,7 @@ web interface: every request only sees the homes of its user
   member lists, reads and prints; only a role that writes makes, revokes or regenerates.
   `GET /api/v1/labels/resolve/<code>/` says where a scanned code leads, and answers the
   same 404 for a code that does not exist, one that was revoked and one of a home the
-  caller (or the token) is not in. A report is created by any member, a read-only one
+  caller (or the token) is not in. A report is created by any member, a view-only one
   included, with `title` and optionally one of `room`, `item` or `article`, and `photo`
   (`multipart/form-data`); a read-only member lists and reads their own reports only.
   `POST .../reports/<id>/task/`, `.../close/` (body `{"resolution": "resolved"}` or

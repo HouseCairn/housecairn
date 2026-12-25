@@ -12,8 +12,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "Audit log"
-msgstr "Journal d'audit"
+msgid "Activity log"
+msgstr "Journal d'activité"
 
 msgid "Home created"
 msgstr "Logement créé"
@@ -28,8 +28,8 @@ msgstr "Membre retiré"
 msgid "Member left"
 msgstr "Membre parti"
 
-msgid "Ownership transferred"
-msgstr "Propriété transférée"
+msgid "Manager role handed over"
+msgstr "Rôle de gestionnaire transmis"
 
 #, python-format
 msgid "Invitation sent (%(role)s)"
@@ -90,15 +90,15 @@ msgstr "Pièce supprimée : %(title)s"
 
 #, python-format
 msgid "Item added: %(title)s"
-msgstr "Élément ajouté : %(title)s"
+msgstr "Équipement ajouté : %(title)s"
 
 #, python-format
 msgid "Item changed: %(title)s"
-msgstr "Élément modifié : %(title)s"
+msgstr "Équipement modifié : %(title)s"
 
 #, python-format
 msgid "Item deleted: %(title)s"
-msgstr "Élément supprimé : %(title)s"
+msgstr "Équipement supprimé : %(title)s"
 
 #, python-format
 msgid "Contractor added: %(title)s"
@@ -129,8 +129,8 @@ msgid "Task marked done from a phone: %(title)s"
 msgstr "Tâche marquée faite depuis un téléphone : %(title)s"
 
 #, python-format
-msgid "Task skipped from a phone: %(title)s"
-msgstr "Tâche ignorée depuis un téléphone : %(title)s"
+msgid "Task skipped this time from a phone: %(title)s"
+msgstr "Tâche passée cette fois depuis un téléphone : %(title)s"
 
 #, python-format
 msgid "Photo added to %(title)s"
@@ -170,12 +170,12 @@ msgid "Problem reported: %(title)s"
 msgstr "Problème signalé : %(title)s"
 
 #, python-format
-msgid "Report made into a task: %(title)s"
-msgstr "Signalement transformé en tâche : %(title)s"
+msgid "Problem made into a task: %(title)s"
+msgstr "Problème transformé en tâche : %(title)s"
 
 #, python-format
-msgid "Report closed: %(title)s"
-msgstr "Signalement classé : %(title)s"
+msgid "Problem closed: %(title)s"
+msgstr "Problème classé : %(title)s"
 
 #, python-format
 msgid "Project added: %(title)s"
@@ -199,15 +199,15 @@ msgstr "Tâche retirée du projet %(title)s"
 
 #, python-format
 msgid "Budget line added to the project %(title)s"
-msgstr "Ligne de budget ajoutée au projet %(title)s"
+msgstr "Poste ajouté au projet %(title)s"
 
 #, python-format
 msgid "Budget line changed in the project %(title)s"
-msgstr "Ligne de budget modifiée dans le projet %(title)s"
+msgstr "Poste modifié dans le projet %(title)s"
 
 #, python-format
 msgid "Budget line deleted from the project %(title)s"
-msgstr "Ligne de budget supprimée du projet %(title)s"
+msgstr "Poste supprimé du projet %(title)s"
 
 #, python-format
 msgid "Quote added to the project %(title)s"
@@ -242,16 +242,16 @@ msgid "Link to %(domain)s deleted from the project %(title)s"
 msgstr "Lien vers %(domain)s supprimé du projet %(title)s"
 
 #, python-format
-msgid "Stock article added: %(title)s"
-msgstr "Article de stock ajouté : %(title)s"
+msgid "Stock item added: %(title)s"
+msgstr "Article ajouté : %(title)s"
 
 #, python-format
-msgid "Stock article changed: %(title)s"
-msgstr "Article de stock modifié : %(title)s"
+msgid "Stock item changed: %(title)s"
+msgstr "Article modifié : %(title)s"
 
 #, python-format
-msgid "Stock article deleted: %(title)s"
-msgstr "Article de stock supprimé : %(title)s"
+msgid "Stock item deleted: %(title)s"
+msgstr "Article supprimé : %(title)s"
 
 #, python-format
 msgid "Supplier added: %(title)s"
@@ -266,8 +266,8 @@ msgid "Supplier deleted: %(title)s"
 msgstr "Fournisseur supprimé : %(title)s"
 
 #, python-format
-msgid "Annual envelope set for %(title)s"
-msgstr "Enveloppe annuelle fixée pour %(title)s"
+msgid "Yearly budget set for %(title)s"
+msgstr "Budget de l'année fixé pour %(title)s"
 
 msgid "Instance invitation sent"
 msgstr "Invitation à l'instance envoyée"
@@ -304,11 +304,11 @@ msgstr "Téléphone connecté révoqué : %(title)s"
 msgid "Account created"
 msgstr "Compte créé"
 
-msgid "Email address verified from the server"
-msgstr "Adresse e-mail vérifiée depuis le serveur"
+msgid "Email address verified by an administrator"
+msgstr "Adresse e-mail vérifiée par un administrateur"
 
-msgid "Primary email address changed from the server"
-msgstr "Adresse e-mail principale changée depuis le serveur"
+msgid "Primary email address changed by an administrator"
+msgstr "Adresse e-mail principale changée par un administrateur"
 
 msgid "Account deleted"
 msgstr "Compte supprimé"
@@ -362,8 +362,8 @@ msgid "Account deleted in the administration site"
 msgstr "Compte supprimé dans le site d'administration"
 
 #, python-format
-msgid "Sign-ins refused in an hour for addresses without an account: %(count)s"
-msgstr "Connexions refusées en une heure pour des adresses sans compte : %(count)s"
+msgid "%(count)s sign-ins refused in an hour: no account for the address"
+msgstr "%(count)s connexions refusées en une heure : adresse sans compte"
 
 msgid "Signed in with the password"
 msgstr "Connexion avec le mot de passe"

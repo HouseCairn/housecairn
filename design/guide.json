@@ -394,8 +394,8 @@
           "id": "project-budget.3",
           "title": { "en": "Enter two quotes", "fr": "Saisir deux devis" },
           "explain": {
-            "en": "Add the {{quotes}} you receive, one for each plumber, to compare them side by side.",
-            "fr": "Ajoutez les {{quotes}} reçus, un par plombier, pour les comparer côte à côte."
+            "en": "Add the {{quotes}} you receive, one for each plumber.",
+            "fr": "Ajoutez les {{quotes}} reçus, un par plombier."
           },
           "screen": "quote-form",
           "suggest": "quote.bath",
@@ -430,7 +430,7 @@
         },
         {
           "id": "project-budget.6",
-          "title": { "en": "Set the yearly envelope", "fr": "Fixer l'enveloppe de l'année" },
+          "title": { "en": "Set the yearly budget", "fr": "Fixer le budget de l'année" },
           "explain": {
             "en": "{{envelope}} is what you set aside for the year. {{budget}} compares it with the plan.",
             "fr": "{{envelope}} : la somme mise de côté pour l'année. {{budget}} la compare au prévu."

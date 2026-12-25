@@ -166,7 +166,7 @@ def _home(context: template.Context, request: HttpRequest, view: str) -> list[Ta
         tabs.append(
             Tab(
                 # Its own entry: the French label is shorter than the title of the page.
-                pgettext_lazy("tab", "Home audit log"),
+                pgettext_lazy("tab", "Activity log"),
                 reverse("homes:audit", kwargs=kwargs),
                 view == "homes:audit",
             )
@@ -189,7 +189,7 @@ def _instance(context: template.Context, request: HttpRequest, view: str) -> lis
             reverse("instance:providers"),
             view in ("instance:providers", "instance:provider"),
         ),
-        Tab(_("Instance audit log"), reverse("instance:audit"), view == "instance:audit"),
+        Tab(_("Instance activity log"), reverse("instance:audit"), view == "instance:audit"),
     ]
 
 

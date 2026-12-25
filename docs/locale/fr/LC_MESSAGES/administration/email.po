@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Email"
 msgstr "E-mail"
@@ -120,8 +120,8 @@ msgstr "Les **alertes de sécurité** : mot de passe changé ou défini, adresse
 msgid "Without email"
 msgstr "Sans e-mail"
 
-msgid "Without `EMAIL_HOST`, or with a console or dummy backend, nothing is delivered. What depends on it is hidden or falls back: the *Forgot your password?* link and its pages (404), the page of email addresses, invitations to the instance, security alerts (not recorded either), and open sign-up (refused at start-up). An invitation to a home shows its link once to the owner, who passes it on; such a link cannot create an account."
-msgstr "Sans `EMAIL_HOST`, ou avec un moteur d'envoi console ou factice, rien n'est livré. Ce qui en dépend est masqué ou se replie : le lien *Mot de passe oublié ?* et ses pages (404), la page des adresses e-mail, les invitations à l'instance, les alertes de sécurité (elles ne sont pas non plus enregistrées) et l'inscription libre (refusée au démarrage). Une invitation à un logement affiche une seule fois son lien au propriétaire, qui le transmet ; un tel lien ne peut pas créer de compte."
+msgid "Without `EMAIL_HOST`, or with a console or dummy backend, nothing is delivered. What depends on it is hidden or falls back: the *Forgot your password?* link and its pages (404), the page of email addresses, invitations to the instance, security alerts (not recorded either), and open sign-up (refused at start-up). An invitation to a home shows its link once to the manager, who passes it on; such a link cannot create an account."
+msgstr "Sans `EMAIL_HOST`, ou avec un moteur d'envoi console ou factice, rien n'est livré. Ce qui en dépend est masqué ou se replie : le lien *Mot de passe oublié ?* et ses pages (404), la page des adresses e-mail, les invitations à l'instance, les alertes de sécurité (elles ne sont pas non plus enregistrées) et l'inscription libre (refusée au démarrage). Une invitation à un logement affiche une seule fois son lien au gestionnaire, qui le transmet ; un tel lien ne peut pas créer de compte."
 
 msgid "If the mail server fails, nothing breaks: an invitation stays saved and the page says the email could not be sent, a sign-in goes through, and the failure is logged without the address."
 msgstr "Si le serveur de messagerie tombe en panne, rien ne casse : une invitation reste enregistrée et la page indique que l'e-mail n'a pas pu être envoyé, une connexion aboutit, et l'échec est journalisé sans l'adresse."
@@ -129,8 +129,8 @@ msgstr "Si le serveur de messagerie tombe en panne, rien ne casse : une invitati
 msgid "Verifying an address by hand"
 msgstr "Vérifier une adresse à la main"
 
-msgid "An invitation to a home that the owner handed over by hand is accepted only by an account that verified the invited address. Without outgoing email nobody can verify it: an account made by `createsuperuser`, or signed up while verification was off, is stuck. The administrator of the server verifies the address from the command line:"
-msgstr "Une invitation à un logement que le propriétaire a remise à la main n'est acceptée que par un compte qui a vérifié l'adresse invitée. Sans envoi d'e-mail, personne ne peut la vérifier : un compte créé par `createsuperuser`, ou inscrit quand la vérification était désactivée, est bloqué. L'administrateur du serveur vérifie l'adresse en ligne de commande :"
+msgid "An invitation to a home that the manager handed over by hand is accepted only by an account that verified the invited address. Without outgoing email nobody can verify it: an account made by `createsuperuser`, or signed up while verification was off, is stuck. The administrator of the server verifies the address from the command line:"
+msgstr "Une invitation à un logement que le gestionnaire a remise à la main n'est acceptée que par un compte qui a vérifié l'adresse invitée. Sans envoi d'e-mail, personne ne peut la vérifier : un compte créé par `createsuperuser`, ou inscrit quand la vérification était désactivée, est bloqué. L'administrateur du serveur vérifie l'adresse en ligne de commande :"
 
 msgid "The address is found whatever its case. With `--primary` it also becomes the primary address of its account, so the sign-in address. The command fails, changing nothing, when no account has the address, or when several do (it then lists their identifiers, never other addresses). Run again, it changes nothing and says so. A change is recorded in the audit log of the instance."
 msgstr "L'adresse est trouvée quelle que soit sa casse. Avec `--primary`, elle devient aussi l'adresse principale du compte, donc l'adresse de connexion. La commande échoue sans rien changer quand aucun compte n'a cette adresse, ou quand plusieurs l'ont (elle liste alors leurs identifiants, jamais d'autres adresses). Relancée, elle ne change rien et le dit. Un changement est inscrit au journal d'audit de l'instance."
@@ -143,3 +143,4 @@ msgstr "Liens"
 
 msgid "Links point to `HOUSECAIRN_SITE_URL`, including those of password reset and verification. Without it they take the `Host` of the request that triggered them, which `ALLOWED_HOSTS` limits but a permissive proxy can bend: `manage.py check --deploy` warns when `EMAIL_HOST` is set without it."
 msgstr "Les liens pointent vers `HOUSECAIRN_SITE_URL`, y compris ceux de la réinitialisation du mot de passe et de la vérification. Sans cette variable, ils prennent le `Host` de la requête qui les a déclenchés, que `ALLOWED_HOSTS` limite mais qu'un proxy permissif peut détourner : `manage.py check --deploy` avertit quand `EMAIL_HOST` est défini sans elle."
+

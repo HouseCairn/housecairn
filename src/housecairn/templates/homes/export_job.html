@@ -13,7 +13,7 @@
         <button type="submit" class="button-block">{% translate "Download the archive" %}</button>
       </form>
     {% elif job.status == "failed" %}
-      <p>{% translate "The archive could not be made. Try again later; the administrator of the instance finds the error in the log." %}</p>
+      <p>{% translate "The archive could not be made. Try again later; if it fails again, tell the server administrator." %}</p>
     {% else %}
       <p>{% translate "The archive is being made. Reload this page in a moment." %}</p>
     {% endif %}

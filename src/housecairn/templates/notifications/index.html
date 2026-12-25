@@ -6,7 +6,7 @@
   {% url 'more' as parent %}{% back_link parent %}
   <h1>{% translate "Notifications" %}</h1>
   {% if not enabled %}
-    <p class="card">{% translate "Notifications are turned off on this instance: its administrator can turn them on." %}</p>
+    <p class="card">{% translate "Notifications are turned off on this server: its administrator can turn them on." %}</p>
   {% endif %}
   <h2>{% translate "Channels" %}</h2>
   <p class="small">{% translate "Where your reminders go." %}</p>

@@ -22,5 +22,5 @@ and its brand, its next task and its manufacturer's warranty; a row opens the
   already chosen: `/h/<home id>/items/new/?room=<room id>`. Once saved, the new item opens.
   A home with no room shows **Add a room** instead, since an item lives in a room.
 
-Items can also be added from the page of their [room](room.md). Read-only members see the
+Items can also be added from the page of their [room](room.md). View-only members see the
 same list, without the button.

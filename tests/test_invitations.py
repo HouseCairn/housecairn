@@ -379,7 +379,7 @@ class TestWebOwner:
         message = mail.outbox[0]
         assert "\n" not in message.subject
         assert message.subject == "HouseCairn : vous êtes invité à Line Break"
-        assert "lecture seule" in message.body.lower()
+        assert "consultation" in message.body.lower()
 
     @override_settings(**EMAIL)
     def test_no_enumeration(

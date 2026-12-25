@@ -224,7 +224,7 @@ class TestUseTheProviderName:
         assert linked.display_name_source == "oidc"
         assert linked.display_name == "Jane Doe"
         page = client.get(reverse("profile")).content.decode()
-        assert "Taken from Company SSO." in page
+        assert "From Company SSO" in page
         # From now on the provider follows again.
         sign_in(name="Jane Smith")
         linked.refresh_from_db()
@@ -388,7 +388,7 @@ class TestTwoProviders:
         linked.refresh_from_db()
         assert (linked.display_name, linked.display_name_provider) == ("J. Doe", "school")
         client.force_login(linked)
-        assert "Taken from School SSO." in client.get(reverse("profile")).content.decode()
+        assert "From School SSO" in client.get(reverse("profile")).content.decode()
 
     def test_a_provider_whose_claims_are_refused_keeps_the_other_s(self, linked: User) -> None:
         link(linked, provider="school", sub="sub-2")

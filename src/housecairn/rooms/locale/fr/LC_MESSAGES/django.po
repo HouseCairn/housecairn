@@ -40,13 +40,13 @@ msgid "Shades vary between batches."
 msgstr "La teinte varie d'un lot à l'autre."
 
 msgid "Pick it from your stock."
-msgstr "Choisissez-le dans votre matériel."
+msgstr "Choisissez-le dans votre stock."
 
 msgid "Room"
 msgstr "Pièce"
 
-msgid "Maintenance contract: provider"
-msgstr "Contrat d'entretien : prestataire"
+msgid "Maintenance contract: contractor"
+msgstr "Contrat d'entretien : intervenant"
 
 msgid "Add a contractor…"
 msgstr "Ajouter un intervenant…"
@@ -175,11 +175,11 @@ msgstr "pièce"
 msgid "rooms"
 msgstr "pièces"
 
-msgid "Equipment"
-msgstr "Équipement"
+msgid "Appliance"
+msgstr "Appareil"
 
 msgid "Surface"
-msgstr "Surface"
+msgstr "Revêtement"
 
 msgid "months"
 msgstr "mois"
@@ -245,10 +245,10 @@ msgid "links"
 msgstr "liens"
 
 msgid "item"
-msgstr "élément"
+msgstr "équipement"
 
 msgid "items"
-msgstr "éléments"
+msgstr "équipements"
 
 msgid "This room is not in this home."
 msgstr "Cette pièce n'est pas dans ce logement."
@@ -301,7 +301,7 @@ msgstr "Ce fichier est vide."
 
 #, python-format
 msgid "At most %(max)d photos for a room or an item."
-msgstr "%(max)d photos au plus pour une pièce ou un élément."
+msgstr "%(max)d photos au plus pour une pièce ou un équipement."
 
 msgid "Room added"
 msgstr "Pièce ajoutée"
@@ -312,26 +312,26 @@ msgstr "Pièce ajoutée."
 msgid "Room saved."
 msgstr "Pièce enregistrée."
 
-msgid "The room, its items and their photos disappear from the screens."
-msgstr "La pièce, ses éléments et leurs photos disparaissent des écrans."
+msgid "The room, its items and their photos are deleted."
+msgstr "La pièce, ses équipements et leurs photos sont supprimés."
 
 msgid "Room deleted."
 msgstr "Pièce supprimée."
 
 msgid "Item added"
-msgstr "Élément ajouté"
+msgstr "Équipement ajouté"
 
 msgid "Item added."
-msgstr "Élément ajouté."
+msgstr "Équipement ajouté."
 
 msgid "Item saved."
-msgstr "Élément enregistré."
+msgstr "Équipement enregistré."
 
-msgid "The item and its photos disappear from the screens."
-msgstr "L'élément et ses photos disparaissent des écrans."
+msgid "The item and its photos are deleted."
+msgstr "L'équipement et ses photos sont supprimés."
 
 msgid "Item deleted."
-msgstr "Élément supprimé."
+msgstr "Équipement supprimé."
 
 msgid "This file is too large."
 msgstr "Ce fichier est trop volumineux."
@@ -353,7 +353,7 @@ msgid "this photo"
 msgstr "cette photo"
 
 msgid "Items"
-msgstr "Éléments"
+msgstr "Équipements"
 
 #, python-format
 msgid "Nothing matches “%(query)s”."
@@ -430,26 +430,26 @@ msgid "Notes"
 msgstr "Notes"
 
 msgid "Edit the item"
-msgstr "Modifier l'élément"
+msgstr "Modifier l'équipement"
 
 msgid "Photos"
 msgstr "Photos"
 
 msgid "No photo yet."
-msgstr "Aucune photo pour l'instant."
+msgstr "Pas encore de photo."
 
 msgid "Add a photo"
 msgstr "Ajouter une photo"
 
 msgctxt "equipment section"
-msgid "Materials"
-msgstr "Matériel"
+msgid "Stock items"
+msgstr "Articles"
 
 msgid "Remove"
 msgstr "Retirer"
 
 msgid "No stock item linked to this yet."
-msgstr "Aucun article lié pour l'instant."
+msgstr "Pas encore d'article lié."
 
 msgid "Link a stock item"
 msgstr "Lier un article"
@@ -464,16 +464,16 @@ msgid "No date"
 msgstr "Sans date"
 
 msgid "No task for this yet."
-msgstr "Aucune tâche pour l'instant."
+msgstr "Pas encore de tâche."
 
 msgid "Add a task"
 msgstr "Ajouter une tâche"
 
-msgid "Maintenance log"
-msgstr "Journal d'entretien"
+msgid "History"
+msgstr "Historique"
 
 msgid "Add an item"
-msgstr "Ajouter un élément"
+msgstr "Ajouter un équipement"
 
 msgid "Duration"
 msgstr "Durée"
@@ -488,8 +488,8 @@ msgstr "Se termine le %(date)s."
 msgid "New contractor"
 msgstr "Nouvel intervenant"
 
-msgid "Added to the home with the item. Complete its sheet later."
-msgstr "Ajouté au logement avec l'élément. Complétez sa fiche ensuite."
+msgid "Added to the home with the item. Fill in its details later."
+msgstr "Ajouté au logement avec l'équipement. Complétez sa fiche ensuite."
 
 msgid "Links and notes"
 msgstr "Liens et notes"
@@ -498,10 +498,10 @@ msgid "Save"
 msgstr "Enregistrer"
 
 msgid "Add the item"
-msgstr "Ajouter l'élément"
+msgstr "Ajouter l'équipement"
 
 msgid "Delete the item"
-msgstr "Supprimer l'élément"
+msgstr "Supprimer l'équipement"
 
 msgctxt "tab"
 msgid "Equipment"
@@ -531,10 +531,10 @@ msgid "warranty until %(date)s"
 msgstr "garantie jusqu'au %(date)s"
 
 msgid "No item yet."
-msgstr "Aucun élément pour l'instant."
+msgstr "Pas encore d'équipement."
 
 msgid "No item matches."
-msgstr "Aucun élément ne correspond."
+msgstr "Aucun équipement ne correspond."
 
 msgid "Add a room"
 msgstr "Ajouter une pièce"
@@ -548,8 +548,8 @@ msgstr "Type"
 msgid "Edit the room"
 msgstr "Modifier la pièce"
 
-msgid "Room memory"
-msgstr "Mémoire de la pièce"
+msgid "Paint and coverings"
+msgstr "Peintures et revêtements"
 
 msgid "Paint colour"
 msgstr "Couleur de la peinture"
@@ -572,23 +572,20 @@ msgstr "Revêtement de sol"
 msgid "Wall covering"
 msgstr "Revêtement de mur"
 
-msgid "Memory notes"
-msgstr "Notes de mémoire"
-
 msgid "Nothing noted yet."
 msgstr "Rien de noté pour l'instant."
 
-msgid "Edit the memory"
-msgstr "Modifier la mémoire"
+msgid "Edit paint and coverings"
+msgstr "Modifier peintures et revêtements"
 
 msgid "Stock"
-msgstr "Matériel"
+msgstr "Stock"
 
-msgid "Low stock"
-msgstr "Stock bas"
+msgid "To buy"
+msgstr "À racheter"
 
 msgid "No stock item for this room yet."
-msgstr "Aucun article pour cette pièce pour l'instant."
+msgstr "Pas encore d'article pour cette pièce."
 
 msgid "Photo categories"
 msgstr "Catégories de photos"
@@ -600,10 +597,10 @@ msgid "No photo in this category."
 msgstr "Aucune photo dans cette catégorie."
 
 msgid "No item in this room yet."
-msgstr "Aucun élément dans cette pièce pour l'instant."
+msgstr "Pas encore d'équipement dans cette pièce."
 
-msgid "Add from a template"
-msgstr "Ajouter depuis un modèle"
+msgid "Add common tasks"
+msgstr "Ajouter des tâches courantes"
 
 msgid "Add the room"
 msgstr "Ajouter la pièce"
@@ -612,7 +609,7 @@ msgid "Delete the room"
 msgstr "Supprimer la pièce"
 
 msgid "Search rooms and items"
-msgstr "Rechercher des pièces et des éléments"
+msgstr "Rechercher des pièces et des équipements"
 
 #, python-format
 msgid "Move %(name)s up"
@@ -625,11 +622,11 @@ msgstr "Descendre %(name)s"
 #, python-format
 msgid "%(counter)s item"
 msgid_plural "%(counter)s items"
-msgstr[0] "%(counter)s élément"
-msgstr[1] "%(counter)s éléments"
+msgstr[0] "%(counter)s équipement"
+msgstr[1] "%(counter)s équipements"
 
 msgid "No room yet."
-msgstr "Aucune pièce pour l'instant."
+msgstr "Pas encore de pièce."
 
 msgid "Done"
 msgstr "Terminé"

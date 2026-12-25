@@ -72,7 +72,7 @@ class DemoRefusedError(PermissionDenied):
     """Refused because the instance is a demonstration; the message says what is off."""
 
     def __init__(self, message: str | None = None) -> None:
-        self.message = message or _("Not available on the demonstration instance.")
+        self.message = message or _("Not available on the demo server.")
         super().__init__(self.message)
 
 
@@ -87,11 +87,11 @@ def refuse(message: str | None = None) -> None:
 
 
 def settings_read_only() -> str:
-    return _("This is a demonstration instance: its settings can be read, not changed.")
+    return _("This is a demo server: its settings can be read, not changed.")
 
 
 def nothing_sent() -> str:
-    return _("This is a demonstration instance: nothing is sent from it.")
+    return _("This is a demo server: no email or message is sent.")
 
 
 def is_demo_address(email: str | None) -> bool:

@@ -16,7 +16,7 @@
     </div>
   </section>
 
-  <h2>{% translate "Room memory" %}</h2>
+  <h2>{% translate "Paint and coverings" %}</h2>
   <section class="card">
     {% if room.has_memory %}
       <dl class="facts">
@@ -28,14 +28,14 @@
         {% if paint %}<div><dt>{% translate "Paint left in stock" %}</dt><dd><a href="{% url_with_next 'stock:detail' home_id=home.id article_id=paint.id %}">{{ paint.name }}</a> · {{ paint|amount:paint.quantity }}{% if paint.storage_location %} · {{ paint.storage_location }}{% endif %}</dd></div>{% endif %}
         {% if room.floor_covering %}<div><dt>{% translate "Floor covering" %}</dt><dd>{{ room.floor_covering }}</dd></div>{% endif %}
         {% if room.wall_covering %}<div><dt>{% translate "Wall covering" %}</dt><dd>{{ room.wall_covering }}</dd></div>{% endif %}
-        {% if room.memory_notes %}<div><dt>{% translate "Memory notes" %}</dt><dd class="prose">{{ room.memory_notes|linebreaksbr }}</dd></div>{% endif %}
+        {% if room.memory_notes %}<div><dt>{% translate "Notes" %}</dt><dd class="prose">{{ room.memory_notes|linebreaksbr }}</dd></div>{% endif %}
       </dl>
     {% else %}
       <p class="small">{% translate "Nothing noted yet." %}</p>
     {% endif %}
     {% if can_write %}
       <div class="button-row">
-        <a class="button button-secondary button-small" href="{% url_with_next 'rooms:memory' home_id=home.id room_id=room.id %}">{% translate "Edit the memory" %}</a>
+        <a class="button button-secondary button-small" href="{% url_with_next 'rooms:memory' home_id=home.id room_id=room.id %}">{% translate "Edit paint and coverings" %}</a>
       </div>
     {% endif %}
   </section>
@@ -49,7 +49,7 @@
           <a class="row" href="{% url_with_next 'stock:detail' home_id=home.id article_id=row.article.id %}">
             <span class="row-body">
               <span class="row-title">{{ row.article.name }}</span>
-              <span class="row-text">{{ row.article|amount:row.article.quantity }}{% if row.article.storage_location %} · {{ row.article.storage_location }}{% endif %}{% if row.low %} <span class="pill pill-warning">{% translate "Low stock" %}</span>{% endif %}</span>
+              <span class="row-text">{{ row.article|amount:row.article.quantity }}{% if row.article.storage_location %} · {{ row.article.storage_location }}{% endif %}{% if row.low %} <span class="pill pill-warning">{% translate "To buy" %}</span>{% endif %}</span>
             </span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
@@ -123,7 +123,7 @@
   {% endif %}
   {% if can_write %}
     <a class="button button-secondary button-block" href="{% url_with_next 'tasks:create' home_id=home.id q_room=room.id %}">{% translate "Add a task" %}</a>
-    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:templates' home_id=home.id q_room=room.id %}">{% translate "Add from a template" %}</a>
+    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:templates' home_id=home.id q_room=room.id %}">{% translate "Add common tasks" %}</a>
   {% endif %}
   {% load budget_extras %}{% room_budget room %}
 {% endblock content %}

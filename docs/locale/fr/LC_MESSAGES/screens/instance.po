@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Instance administration"
 msgstr "Administration de l'instance"
@@ -39,8 +39,8 @@ msgstr "**Inviter quelqu'un à l'instance** : une adresse e-mail ; la personne r
 msgid "**Homes locked by a removed provider**: when the instance stops offering a sign-in provider that some homes require, nobody can open those homes. **Remove these requirements** clears the rule of every such home at once, without showing which they are."
 msgstr "**Logements verrouillés par un fournisseur retiré** : quand l'instance cesse de proposer un fournisseur de connexion que certains logements exigent, personne ne peut ouvrir ces logements. **Retirer ces exigences** efface la règle de tous ces logements d'un coup, sans montrer lesquels ils sont."
 
-msgid "**Accounts** opens the administration site, where accounts are deactivated, deleted and made administrators (the address of an account and its password cannot be changed there, and no account is created there). Deleting an account follows the rules of erasure: the only administrator, and the only owner of a home with other members, cannot be deleted."
-msgstr "**Comptes** ouvre le site d'administration, où l'on désactive et supprime des comptes et où l'on nomme des administrateurs (l'adresse d'un compte et son mot de passe ne s'y modifient pas, et aucun compte n'y est créé). La suppression d'un compte suit les règles d'effacement : l'unique administrateur, et l'unique propriétaire d'un logement qui a d'autres membres, ne peuvent pas être supprimés."
+msgid "**Accounts** opens the administration site, where accounts are deactivated, deleted and made administrators (the address of an account and its password cannot be changed there, and no account is created there). Deleting an account follows the rules of erasure: the only administrator, and the only manager of a home with other members, cannot be deleted."
+msgstr "**Comptes** ouvre le site d'administration, où l'on désactive et supprime des comptes et où l'on nomme des administrateurs (l'adresse d'un compte et son mot de passe ne s'y modifient pas, et aucun compte n'y est créé). La suppression d'un compte suit les règles d'effacement : l'unique administrateur, et l'unique gestionnaire d'un logement qui a d'autres membres, ne peuvent pas être supprimés."
 
 msgid "**Files of the homes** (from the overview): the space and the number of files each home takes, against the quotas, by identifier only (see [Files of the homes](instance-usage.md))."
 msgstr "**Fichiers des logements** (depuis la vue d'ensemble) : l'espace et le nombre de fichiers qu'occupe chaque logement, au regard des quotas, par son seul identifiant (voir [Fichiers des logements](instance-usage.md))."

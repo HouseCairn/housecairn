@@ -27,7 +27,7 @@ from housecairn.notifications.models import Channel, Device, Preference
 
 
 class WriteTokenOnly(permissions.BasePermission):
-    message = "This token does not have the scope this request needs."
+    message = "This token lacks the right for this action: create one with Write."
 
     def has_permission(self, request: Request, view: Any) -> bool:
         if credential_of(request) is Credential.SESSION:

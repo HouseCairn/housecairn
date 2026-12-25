@@ -18,14 +18,14 @@ msgstr "Révoquer les jetons sélectionnés"
 msgid "API tokens"
 msgstr "Jetons d'API"
 
-msgid "An access token of a connected app opens the sync API only."
-msgstr "Le jeton d'accès d'une application connectée n'ouvre que l'API de synchronisation."
+msgid "This key only works for the mobile app. For another tool, create an API token."
+msgstr "Cette clé ne sert qu'à l'application mobile. Pour un autre outil, créez un jeton d'API."
 
 msgid "Invalid, expired or revoked token."
 msgstr "Jeton invalide, expiré ou révoqué."
 
-msgid "This instance does not allow the mobile app."
-msgstr "Cette instance n'autorise pas l'application mobile."
+msgid "This server does not allow the mobile app. Ask its administrator."
+msgstr "Ce serveur n'autorise pas l'application mobile. Demandez à son administrateur."
 
 msgid "Invalid token header."
 msgstr "En-tête de jeton invalide."
@@ -81,8 +81,8 @@ msgstr "Écriture : les modifier, marquer une tâche comme faite"
 msgid "Post events: receive events from another tool"
 msgstr "Envoi d'événements : recevoir les événements d'un autre outil"
 
-msgid "Write does not include read: tick both for an integration that does both."
-msgstr "L'écriture n'inclut pas la lecture : cochez les deux pour une intégration qui fait les deux."
+msgid "Write does not include Read: tick both if you need both."
+msgstr "Écriture n'inclut pas Lecture : cochez les deux si besoin."
 
 msgid "Homes"
 msgstr "Logements"
@@ -102,8 +102,8 @@ msgstr "Le téléphone voit et modifie ces logements, et aucun autre."
 msgid "May create homes"
 msgstr "Peut créer des logements"
 
-msgid "The phone may send its own homes to this server, which adds them here."
-msgstr "Le téléphone peut envoyer ses propres logements à ce serveur, qui les ajoute ici."
+msgid "Homes created on the phone are added to this server."
+msgstr "Les logements créés sur le téléphone sont ajoutés à ce serveur."
 
 msgid "How you recognise this phone in the list."
 msgstr "Ce qui vous permet de reconnaître ce téléphone dans la liste."
@@ -163,8 +163,8 @@ msgstr "%(home)s ne s'ouvre qu'après une connexion par %(provider)s."
 msgid "Too many attempts. Try again later."
 msgstr "Trop de tentatives. Réessayez plus tard."
 
-msgid "This token does not have the scope this request needs."
-msgstr "Ce jeton n'a pas la portée nécessaire à cette requête."
+msgid "This token lacks the right this action needs: create one that has it."
+msgstr "Ce jeton n'a pas le droit que cette action demande : créez-en un qui l'a."
 
 msgid "API tokens are managed by a person signed in, not by an API token."
 msgstr "Les jetons d'API sont gérés par une personne connectée, pas par un jeton d'API."
@@ -172,11 +172,8 @@ msgstr "Les jetons d'API sont gérés par une personne connectée, pas par un je
 msgid "The sync API takes an access token of a connected app only."
 msgstr "L'API de synchronisation n'accepte que le jeton d'accès d'une application connectée."
 
-msgid "A token needs at least one scope."
-msgstr "Un jeton a besoin d'au moins une portée."
-
-msgid "A token is bound to at least one home."
-msgstr "Un jeton est lié à au moins un logement."
+msgid "Tick at least one right."
+msgstr "Cochez au moins un droit."
 
 msgid "Choose one of the lifetimes offered."
 msgstr "Choisissez l'une des durées proposées."
@@ -223,8 +220,8 @@ msgstr "Révoquer l'application connectée"
 msgid "Revoke %(name)s?"
 msgstr "Révoquer %(name)s ?"
 
-msgid "The phone loses its access at its next request; its homes stay on it. This cannot be undone: you would connect it again."
-msgstr "Le téléphone perd son accès à sa prochaine requête ; ses logements y restent. C'est définitif : il faudrait le connecter de nouveau."
+msgid "The phone loses access the next time it connects; its homes stay on it. This cannot be undone: you would have to connect it again."
+msgstr "Le téléphone perd l'accès à sa prochaine connexion ; ses logements y restent. C'est définitif : il faudra le reconnecter."
 
 msgid "Revoke"
 msgstr "Révoquer"
@@ -291,8 +288,8 @@ msgstr "Un jeton n'ouvre ce logement que si vous le créez après vous être con
 msgid "Continue with %(provider)s"
 msgstr "Continuer avec %(provider)s"
 
-msgid "This home requires a sign-in provider this instance no longer offers: no token can open it until an owner removes the requirement."
-msgstr "Ce logement exige un fournisseur de connexion que cette instance ne propose plus : aucun jeton ne peut l'ouvrir tant qu'un propriétaire n'a pas retiré l'exigence."
+msgid "This home requires a sign-in provider this server no longer offers: no token can open it until a manager removes the requirement."
+msgstr "Ce logement exige un fournisseur de connexion que ce serveur ne propose plus : aucun jeton ne l'ouvre tant qu'un gestionnaire n'a pas retiré l'exigence."
 
 msgid "Create the token"
 msgstr "Créer le jeton"
@@ -332,7 +329,7 @@ msgid "Expired on %(day)s"
 msgstr "Expiré le %(day)s"
 
 msgid "No API token yet."
-msgstr "Aucun jeton d'API pour le moment."
+msgstr "Pas encore de jeton d'API."
 
 msgid "Connected apps"
 msgstr "Applications connectées"
@@ -361,5 +358,5 @@ msgstr "Aucun téléphone. Connectez-vous depuis l'app mobile."
 msgid "Revoke the token"
 msgstr "Révoquer le jeton"
 
-msgid "The tool that uses this token loses its access with its next request. This cannot be undone: you would create a new token."
-msgstr "L'outil qui utilise ce jeton perd son accès dès sa prochaine requête. Cette action est irréversible : vous devrez créer un nouveau jeton."
+msgid "The tool using this token loses access right away. This cannot be undone: you would need a new token."
+msgstr "L'outil qui utilise ce jeton perd l'accès aussitôt. C'est irréversible : il faudra un nouveau jeton."

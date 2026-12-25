@@ -164,7 +164,7 @@ class TestWeb:
         assert "alice@example.com" not in html
         assert "bob@example.com" not in html
         assert ">bob<" in html
-        assert "read only" in html
+        assert "view only" in html
         assert reverse("homes:invite", kwargs={"home_id": alice_home.id}) in html
 
     def test_member_sees_the_household_without_management(
@@ -175,7 +175,7 @@ class TestWeb:
         html = client.get(reverse("homes:household", kwargs={"home_id": alice_home.id})).text
         assert ">alice<" in html
         assert reverse("homes:invite", kwargs={"home_id": alice_home.id}) not in html
-        assert "Only owners invite" in html
+        assert "Only managers invite" in html
 
     def test_other_home_is_404(self, client: Client, alice: User, bob_home: Home) -> None:
         client.force_login(alice)
@@ -202,7 +202,7 @@ class TestWeb:
         client.force_login(alice)
         kwargs = {"home_id": alice_home.id, "member_id": bob_membership.id}
         page = client.get(reverse("homes:member", kwargs=kwargs)).text
-        assert "Make owner" in page
+        assert "Make manager" in page
         client.post(reverse("homes:member-role", kwargs=kwargs), {"role": "read_only"})
         assert services.role_of(bob, alice_home) == Role.READ_ONLY
         carol_kwargs = {"home_id": alice_home.id, "member_id": carol_membership.id}
@@ -220,7 +220,7 @@ class TestWeb:
             reverse("homes:leave", kwargs={"home_id": alice_home.id}), follow=True
         )
         assert response.status_code == 200
-        assert "at least one owner" in response.text
+        assert "at least one manager" in response.text
         assert services.role_of(alice, alice_home) == Role.OWNER
 
     def test_member_leaves(
@@ -349,7 +349,7 @@ class TestApi:
         api_client.force_authenticate(bob)
         response = api_client.post(leave)
         assert response.status_code == 400
-        assert "at least one owner" in str(response.json())
+        assert "at least one manager" in str(response.json())
 
     def test_tokens_read_the_household_but_never_change_it(
         self, api_client: APIClient, alice: User, bob: User, alice_home: Home, add_member: AddMember

@@ -79,7 +79,7 @@
           <th scope="col">{% translate "Planned" context "amount" %}</th>
           <th scope="col">{% translate "Committed" %}</th>
           <th scope="col">{% translate "Paid" %}</th>
-          <th scope="col">{% translate "Gap" %}</th>
+          <th scope="col">{% translate "Left" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -91,7 +91,7 @@
             <td data-label="{% translate 'Planned' context 'amount' %}">{{ summary.amounts.planned|money:home.currency }}</td>
             <td data-label="{% translate 'Committed' %}">{{ summary.amounts.committed|money:home.currency }}</td>
             <td data-label="{% translate 'Paid' %}">{{ summary.amounts.paid|money:home.currency }}</td>
-            <td data-label="{% translate 'Gap' %}">{% budget_gap summary.amounts home.currency %}</td>
+            <td data-label="{% translate 'Left' %}">{% budget_gap summary.amounts home.currency %}</td>
           </tr>
         {% endfor %}
       </tbody>
@@ -101,11 +101,11 @@
           <td data-label="{% translate 'Planned' context 'amount' %}">{{ total.planned|money:home.currency }}</td>
           <td data-label="{% translate 'Committed' %}">{{ total.committed|money:home.currency }}</td>
           <td data-label="{% translate 'Paid' %}">{{ total.paid|money:home.currency }}</td>
-          <td data-label="{% translate 'Gap' %}">{% budget_gap total home.currency %}</td>
+          <td data-label="{% translate 'Left' %}">{% budget_gap total home.currency %}</td>
         </tr>
       </tfoot>
     </table>
-    {% translate "Committed is the sum of the accepted quotes. The gap is the planned amount less the more of committed and paid." as counted %}{% include "components/how_counted.html" with text=counted only %}
+    {% translate "Committed = accepted quotes. Left = planned − the higher of committed and paid." as counted %}{% include "components/how_counted.html" with text=counted only %}
   {% else %}
     <p class="empty">{% translate "No budget line yet." %}</p>
   {% endif %}
@@ -124,7 +124,7 @@
             <span class="pill {% if quote.status == 'accepted' %}pill-success{% elif quote.status == 'rejected' %}pill-ghost{% else %}pill-info{% endif %}">{{ quote.get_status_display }}</span>
           </p>
           <dl class="facts">
-            {% if quote.budget_line %}<div><dt>{% translate "Committed on" %}</dt><dd>{{ quote.budget_line.label }}</dd></div>{% endif %}
+            {% if quote.budget_line %}<div><dt>{% translate "Budget line" %}</dt><dd>{{ quote.budget_line.label }}</dd></div>{% endif %}
             {% if quote.issued_on %}<div><dt>{% translate "Date" %}</dt><dd>{{ quote.issued_on|day }}</dd></div>{% endif %}
             {% if quote.valid_until %}<div><dt>{% translate "Valid until" %}</dt><dd>{{ quote.valid_until|day }}</dd></div>{% endif %}
             {% if quote.note %}<div><dt>{% translate "Note" %}</dt><dd>{{ quote.note }}</dd></div>{% endif %}

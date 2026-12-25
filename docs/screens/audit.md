@@ -1,14 +1,14 @@
-# Audit log of a home
+# Activity log of a home
 
-Who did what in a home, at `/h/<home id>/audit/`. Only owners see it, from the
-**Home audit log** tab of the home. Each line gives the operation, who did it and
+Who did what in a home, at `/h/<home id>/audit/`. Only managers see it, from the
+**Activity log** tab of the home. Each line gives the operation, who did it and
 when:
 
 - rooms, items and tasks added, changed or deleted;
 - stock articles and suppliers added, changed or deleted (movements and the stock taken
   when a task is done are in the ledger of the article, not here);
 - photos of a room or an item, and files of a task, added or deleted;
-- roles changed, members removed or leaving, ownership transferred;
+- roles changed, members removed or leaving, manager role handed over;
 - invitations sent, sent again, revoked or accepted, with the role, never the
   address;
 - the sign-in rule set or removed, with the provider;

@@ -25,17 +25,17 @@ msgstr "Engagé"
 msgid "Paid"
 msgstr "Payé"
 
-msgid "Used"
-msgstr "Consommé"
+msgid "Committed or paid"
+msgstr "Engagé ou payé"
 
-msgid "Gap"
-msgstr "Écart"
+msgid "Left"
+msgstr "Reste"
 
 msgid "Room"
 msgstr "Pièce"
 
-msgid "Projects used"
-msgstr "Projets : consommé"
+msgid "Projects: committed or paid"
+msgstr "Projets : engagé ou payé"
 
 msgid "Upkeep paid"
 msgstr "Entretien : payé"
@@ -79,8 +79,8 @@ msgstr "Payé au total"
 msgid "Of which stock used"
 msgstr "Dont stock utilisé"
 
-msgid "Of which planned, with nothing typed"
-msgstr "Dont prévu, sans montant saisi"
+msgid "Of which estimated (no amount entered)"
+msgstr "Dont estimé (aucun montant saisi)"
 
 msgid "Done without a cost"
 msgstr "Faites sans coût"
@@ -109,19 +109,16 @@ msgstr "Aucun budget fixé"
 msgid "Paid against planned"
 msgstr "Payé par rapport au prévu"
 
-msgid "Used against planned"
-msgstr "Consommé par rapport au prévu"
+msgid "Committed or paid against planned"
+msgstr "Engagé ou payé par rapport au prévu"
 
 #, python-format
 msgid "%(percent)s %% paid"
 msgstr "%(percent)s %% payé"
 
 #, python-format
-msgid "%(percent)s %% used"
-msgstr "%(percent)s %% consommé"
-
-msgid "Where it stands"
-msgstr "Où en est le budget"
+msgid "%(percent)s %% committed or paid"
+msgstr "%(percent)s %% engagé ou payé"
 
 #, python-format
 msgid "Estimated at %(amount)s each time."
@@ -131,14 +128,14 @@ msgstr "Estimé à %(amount)s à chaque fois."
 msgid "Stock used: %(amount)s"
 msgstr "Stock utilisé : %(amount)s"
 
-msgid "The stock taken, at the unit prices of when it was taken, is in the real cost already."
-msgstr "Le stock pris, aux prix unitaires du jour où il a été pris, est déjà dans le coût réel."
+msgid "Stock used is already in the real cost, at its price on the day."
+msgstr "Le stock utilisé est déjà dans le coût réel, au prix du jour."
 
 #, python-format
-msgid "%(counter)s stock item had no unit price when it was taken: it counts for nothing."
-msgid_plural "%(counter)s stock items had no unit price when they were taken: they count for nothing."
-msgstr[0] "%(counter)s article n'avait pas de prix unitaire quand il a été pris : il ne compte pour rien."
-msgstr[1] "%(counter)s articles n'avaient pas de prix unitaire quand ils ont été pris : ils ne comptent pour rien."
+msgid "%(counter)s stock item had no unit price when taken: it counts as zero."
+msgid_plural "%(counter)s stock items had no unit price when taken: they count as zero."
+msgstr[0] "%(counter)s article n'avait pas de prix unitaire : il compte pour zéro."
+msgstr[1] "%(counter)s articles n'avaient pas de prix unitaire : ils comptent pour zéro."
 
 #, python-format
 msgid "Labour planned: %(amount)s"
@@ -146,7 +143,7 @@ msgstr "Main-d'œuvre prévue : %(amount)s"
 
 #, python-format
 msgid "Materials planned: %(amount)s"
-msgstr "Matériel prévu : %(amount)s"
+msgstr "Fournitures prévues : %(amount)s"
 
 msgid "With nothing typed, the planned amounts count as paid."
 msgstr "Sans montant saisi, le prévu compte comme payé."
@@ -168,10 +165,10 @@ msgid "Cost"
 msgstr "Coût"
 
 msgid "Materials, from the stock"
-msgstr "Matériel, depuis le stock"
+msgstr "Fournitures, depuis le stock"
 
-msgid "The materials are calculated from the stock items of the task: quantity times unit price."
-msgstr "Le matériel est calculé à partir des articles de la tâche : quantité fois prix unitaire."
+msgid "Materials = quantity × unit price of the task's stock items."
+msgstr "Fournitures = quantité × prix unitaire des articles de la tâche."
 
 msgid "Real"
 msgstr "Réel"
@@ -179,17 +176,17 @@ msgstr "Réel"
 msgid "Paid so far"
 msgstr "Payé jusqu'ici"
 
-msgid "A time done with nothing typed counts what the task planned."
-msgstr "Chaque réalisation sans montant saisi compte ce que la tâche prévoyait."
+msgid "Each time done with no amount entered counts the task's estimate."
+msgstr "Chaque fois faite sans montant saisi compte l'estimation de la tâche."
 
-msgid "The stock taken when the task was done counts at the unit prices of that day; the amounts typed are added to it."
-msgstr "Le stock pris quand la tâche a été faite compte aux prix unitaires de ce jour-là ; les montants saisis s'y ajoutent."
+msgid "Stock used counts at its price on the day; amounts entered are added."
+msgstr "Le stock utilisé compte au prix du jour ; les montants saisis s'y ajoutent."
 
 #, python-format
-msgid "%(counter)s stock item was taken without a unit price: it counts for nothing in what was paid."
-msgid_plural "%(counter)s stock items were taken without a unit price: they count for nothing in what was paid."
-msgstr[0] "%(counter)s article a été pris sans prix unitaire : il ne compte pour rien dans ce qui a été payé."
-msgstr[1] "%(counter)s articles ont été pris sans prix unitaire : ils ne comptent pour rien dans ce qui a été payé."
+msgid "%(counter)s stock item was used without a unit price: it counts as zero."
+msgid_plural "%(counter)s stock items were used without a unit price: they count as zero."
+msgstr[0] "%(counter)s article a été pris sans prix unitaire : il compte pour zéro."
+msgstr[1] "%(counter)s articles ont été pris sans prix unitaire : ils comptent pour zéro."
 
 #, python-format
 msgid "%(counter)s stock item without a price is not counted: give it a unit price on its page."
@@ -206,11 +203,11 @@ msgstr[1] "%(counter)s fois faites sans coût : ajoutez-les dans les détails de
 msgid "Show"
 msgstr "Afficher"
 
-msgid "Homes are added by currency. Amounts in different currencies are never converted."
-msgstr "Les logements sont additionnés par devise. Les montants ne sont jamais convertis."
+msgid "Totals are per currency; amounts are never converted."
+msgstr "Totaux par devise ; les montants ne sont jamais convertis."
 
-msgid "Envelope"
-msgstr "Enveloppe"
+msgid "Yearly budget"
+msgstr "Budget de l'année"
 
 #, python-format
 msgid "Planned %(planned)s, paid %(paid)s"
@@ -223,32 +220,22 @@ msgid "Add a home"
 msgstr "Ajouter un logement"
 
 #, python-format
-msgid "Envelope %(year)s"
-msgstr "Enveloppe %(year)s"
+msgid "Budget %(year)s"
+msgstr "Budget %(year)s"
 
-msgid "No envelope set for this year."
-msgstr "Aucune enveloppe fixée pour cette année."
-
-msgid "Spent"
-msgstr "Dépensé"
-
-msgid "Left"
-msgstr "Reste"
+msgid "No yearly budget set."
+msgstr "Aucun budget fixé pour l'année."
 
 #, python-format
 msgid "Over by %(amount)s"
 msgstr "Dépassement de %(amount)s"
 
-msgid "Spent against the envelope or the plans"
-msgstr "Dépensé par rapport à l'enveloppe ou au prévu"
+msgid "Committed or paid against the yearly budget"
+msgstr "Engagé ou payé par rapport au budget de l'année"
 
 #, python-format
-msgid "%(percent)s %% spent: over budget"
-msgstr "%(percent)s %% dépensé : budget dépassé"
-
-#, python-format
-msgid "%(percent)s %% spent"
-msgstr "%(percent)s %% dépensé"
+msgid "%(percent)s %% committed or paid: over budget"
+msgstr "%(percent)s %% engagé ou payé : budget dépassé"
 
 msgid "Details of the year"
 msgstr "Détail de l'année"
@@ -260,8 +247,8 @@ msgid "Left to plan"
 msgstr "Reste à prévoir"
 
 #, python-format
-msgid "%(amount)s (the plans exceed the envelope)"
-msgstr "%(amount)s (le prévu dépasse l'enveloppe)"
+msgid "%(amount)s (planned exceeds the yearly budget)"
+msgstr "%(amount)s (le prévu dépasse le budget de l'année)"
 
 msgid "Projects"
 msgstr "Projets"
@@ -273,8 +260,8 @@ msgstr "prévu %(planned)s, payé %(paid)s"
 msgid "Upkeep"
 msgstr "Entretien"
 
-msgid "Set the envelope"
-msgstr "Fixer l'enveloppe"
+msgid "Set the yearly budget"
+msgstr "Fixer le budget de l'année"
 
 #, python-format
 msgid "By nature, %(year)s"
@@ -298,11 +285,11 @@ msgid_plural "%(counter)s tasks were done without a cost: their estimates are co
 msgstr[0] "%(counter)s tâche a été faite sans coût : son estimation est comptée, rien n'est payé."
 msgstr[1] "%(counter)s tâches ont été faites sans coût : leurs estimations sont comptées, rien n'est payé."
 
-msgid "Spent is the more of committed and paid, line by line."
-msgstr "Dépensé : le plus élevé de l'engagé et du payé, ligne par ligne."
+msgid "Left = planned − the higher of committed and paid, budget line by budget line."
+msgstr "Reste = prévu − le plus élevé de l'engagé et du payé, poste par poste."
 
-msgid "Under Materials: the stock a done task used, and its material budget when nothing was typed."
-msgstr "Dans Fournitures : le stock utilisé par une tâche faite, et son budget matériel si rien n'a été saisi."
+msgid "Under Materials: the stock a done task used, or its materials estimate if nothing was entered."
+msgstr "Dans Fournitures : le stock utilisé par une tâche faite, ou son estimation de fournitures si rien n'est saisi."
 
 msgid "Under Labour: its labour budget when nothing was typed."
 msgstr "Dans Main-d'œuvre : son budget de main-d'œuvre si rien n'a été saisi."
@@ -333,17 +320,17 @@ msgstr "Total"
 msgid "Each project counts in one year, the year it starts."
 msgstr "Chaque projet compte dans une seule année, celle où il commence."
 
-msgid "Planned is the budget lines, plus what the tasks plan beyond the lines of the same nature."
-msgstr "Le prévu, ce sont les lignes de budget, plus ce que les tâches prévoient au-delà des lignes de même nature."
+msgid "Planned = the budget lines, plus task estimates no line of the same kind covers."
+msgstr "Prévu = les postes, plus les estimations de tâches qu'aucun poste de même nature ne couvre."
 
 msgid "An estimate a line already holds is not counted twice."
-msgstr "Une estimation qu'une ligne couvre déjà n'est pas comptée deux fois."
+msgstr "Une estimation qu'un poste couvre déjà n'est pas comptée deux fois."
 
-msgid "An abandoned project plans nothing: what was paid on it shows as spent without a plan."
-msgstr "Un projet abandonné ne prévoit plus rien : ce qui a été payé dessus apparaît comme dépensé sans prévu."
+msgid "An abandoned project plans nothing: what was paid shows with nothing planned."
+msgstr "Un projet abandonné ne prévoit rien : ce qui a été payé s'affiche sans prévu."
 
 msgid "No project yet."
-msgstr "Aucun projet pour l'instant."
+msgstr "Pas encore de projet."
 
 msgid "Add a project"
 msgstr "Ajouter un projet"
@@ -386,7 +373,7 @@ msgstr "Estimation, coût par an et ce qui a été payé, tâche par tâche"
 
 #, python-format
 msgid "materials from the stock: %(amount)s"
-msgstr "matériel depuis le stock : %(amount)s"
+msgstr "fournitures depuis le stock : %(amount)s"
 
 #, python-format
 msgid "%(counter)s stock item without a price"
@@ -401,7 +388,7 @@ msgstr[0] "%(counter)s faite sans coût"
 msgstr[1] "%(counter)s faites sans coût"
 
 msgid "No task has an estimate or a cost yet."
-msgstr "Aucune tâche n'a encore d'estimation ni de coût."
+msgstr "Pas encore de tâche n'a encore d'estimation ni de coût."
 
 msgid "Add a task"
 msgstr "Ajouter une tâche"
@@ -412,8 +399,8 @@ msgid_plural "%(counter)s tasks without an estimate or a cost are not listed."
 msgstr[0] "%(counter)s tâche sans estimation ni coût n'est pas listée."
 msgstr[1] "%(counter)s tâches sans estimation ni coût ne sont pas listées."
 
-msgid "Planned counts the times done in the year, the one open, and those the repetition still brings before 31 December."
-msgstr "Le prévu compte les fois faites dans l'année, celle qui est ouverte et celles que la répétition amène encore avant le 31 décembre."
+msgid "Planned counts this year's times done, the one open, and those still due before 31 December."
+msgstr "Le prévu compte les fois faites cette année, celle en cours et celles prévues d'ici le 31 décembre."
 
 msgid "An open task with no date counts in the current year."
 msgstr "Une tâche ouverte sans date compte dans l'année en cours."
