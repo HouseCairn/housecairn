@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "What do you call your home?" %}{% endblock head_title %}
+{% block content %}
+  {% url 'homes:list' as parent %}{% back_link parent %}
+  {% include "homes/_onboarding_steps.html" %}
+  <h1>{% translate "What do you call your home?" %}</h1>
+  <form method="post" class="card onboarding">
+    {% csrf_token %}
+    {% include "components/form_errors.html" with form=form only %}
+    {{ form.home_id }}
+    {% include "tasks/_field.html" with field=form.name %}
+    <details class="form-section"{% if open_details %} open{% endif %}>
+      <summary>{% translate "Currency and seasons" %}</summary>
+      <div>
+        {% include "tasks/_field.html" with field=form.currency %}
+        {% include "tasks/_field.html" with field=form.hemisphere %}
+      </div>
+    </details>
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Continue" %}</button></div>
+  </form>
+{% endblock content %}

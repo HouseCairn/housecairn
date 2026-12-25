@@ -16,7 +16,8 @@ expires after one hour.
   account.
 
 **Create the administrator** creates the account, uses the code up, signs you in and opens
-the administration of the instance. The creation is in the audit log of the instance,
+the first step of [Add a home](new-home.md), as for everyone; the administration of the
+instance is in **More**. The creation is in the audit log of the instance,
 without the code. A code that was refused because of the address or the password stays
 usable until it expires.
 

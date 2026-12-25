@@ -128,6 +128,18 @@ msgstr "Le logement d'exemple ne peut pas être exporté."
 msgid "Sets when seasons start."
 msgstr "Détermine le début des saisons."
 
+msgid "Name of the home"
+msgstr "Nom du logement"
+
+msgid "House, flat…"
+msgstr "Maison, appartement…"
+
+msgid "Bedrooms"
+msgstr "Chambres"
+
+msgid "Equipment"
+msgstr "Équipement"
+
 msgid "Email address"
 msgstr "Adresse e-mail"
 
@@ -286,6 +298,26 @@ msgstr "aperçu d'un import"
 
 msgid "previews of imports"
 msgstr "aperçus d'imports"
+
+#, python-format
+msgid "Bedroom %(number)s"
+msgstr "Chambre %(number)s"
+
+#, python-format
+msgid "%(home)s is ready."
+msgstr "%(home)s est prêt."
+
+#, python-format
+msgid "Your plan is ready: %(count)s task."
+msgid_plural "Your plan is ready: %(count)s tasks."
+msgstr[0] "Votre plan est prêt : %(count)s tâche."
+msgstr[1] "Votre plan est prêt : %(count)s tâches."
+
+#, python-format
+msgid "Your plan is ready: %(count)s task. First, on %(day)s: %(title)s."
+msgid_plural "Your plan is ready: %(count)s tasks. First, on %(day)s: %(title)s."
+msgstr[0] "Votre plan est prêt : %(count)s tâche. D'abord, le %(day)s : %(title)s."
+msgstr[1] "Votre plan est prêt : %(count)s tâches. D'abord, le %(day)s : %(title)s."
 
 #, python-format
 msgid "This home already holds %(count)d files, its limit: delete some, or ask the administrator of the instance for more."
@@ -606,12 +638,8 @@ msgid "Second factor requirement saved."
 msgstr "Exigence de second facteur enregistrée."
 
 #, python-format
-msgid "Welcome to %(home)s."
-msgstr "Bienvenue dans %(home)s."
-
-#, python-format
-msgid "You joined %(home)s."
-msgstr "Vous avez rejoint %(home)s."
+msgid "Welcome to %(home)s. Here is what needs doing."
+msgstr "Bienvenue dans %(home)s. Voici ce qui est à faire."
 
 msgid "Archived home: read only"
 msgstr "Logement archivé : lecture seule"
@@ -624,6 +652,10 @@ msgstr "Un propriétaire peut le remettre en service."
 
 msgid "Bring this home back"
 msgstr "Remettre ce logement en service"
+
+#, python-format
+msgid "Step %(step)s of %(steps)s"
+msgstr "Étape %(step)s sur %(steps)s"
 
 msgid "owner · everything, the household included"
 msgstr "propriétaire · tout, foyer compris"
@@ -990,6 +1022,39 @@ msgstr "Retirer du logement"
 
 msgid "Leave this home"
 msgstr "Quitter ce logement"
+
+msgid "What do you have at home?"
+msgstr "Qu'avez-vous chez vous ?"
+
+msgid "Each one adds its usual upkeep, with dates."
+msgstr "Chacun ajoute son entretien habituel, avec des dates."
+
+msgid "Added"
+msgstr "Ajouté"
+
+#, python-format
+msgid "%(count)s task"
+msgid_plural "%(count)s tasks"
+msgstr[0] "%(count)s tâche"
+msgstr[1] "%(count)s tâches"
+
+msgid "Continue"
+msgstr "Continuer"
+
+msgid "Skip this step"
+msgstr "Passer cette étape"
+
+msgid "What do you call your home?"
+msgstr "Comment s'appelle votre logement ?"
+
+msgid "Currency and seasons"
+msgstr "Devise et saisons"
+
+msgid "Which rooms does it have?"
+msgstr "Quelles pièces y a-t-il ?"
+
+msgid "You can add or rename them later."
+msgstr "Vous pourrez en ajouter ou les renommer plus tard."
 
 msgid "The archive becomes a new home that you own. Invite its people again."
 msgstr "L'archive devient un nouveau logement dont vous êtes propriétaire. Invitez de nouveau ses membres."

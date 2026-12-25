@@ -40,6 +40,59 @@ class NewHomeForm(HomeForm):
         self.fields["equipment"] = equipment_field()
 
 
+class StartForm(HomeForm):
+    """Step 1 of the first use (docs/adr/0103): the name, with currency and seasons deduced.
+
+    `home_id` is drawn when the page opens: a second send of the same page finds the home the
+    first one made instead of making another.
+    """
+
+    home_id = forms.UUIDField(widget=forms.HiddenInput)
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["name"].label = _("Name of the home")
+        self.fields["name"].widget.attrs.update(
+            {"placeholder": _("House, flat…"), "autocomplete": "off"}
+        )
+
+
+class RoomsForm(LabelAboveMixin, forms.Form):
+    """Step 2 of the first use: the rooms, ticked in one go."""
+
+    kinds = forms.MultipleChoiceField(
+        label=_("Rooms"), widget=forms.CheckboxSelectMultiple, required=False
+    )
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        from housecairn.homes.onboarding import MAX_BEDROOMS, ROOM_KINDS
+        from housecairn.rooms.models import RoomKind
+
+        super().__init__(*args, **kwargs)
+        field = self.fields["kinds"]
+        assert isinstance(field, forms.ChoiceField)  # noqa: S101 - narrows the type
+        field.choices = [(kind, RoomKind(kind).label) for kind in ROOM_KINDS]
+        self.fields["bedrooms"] = forms.IntegerField(
+            label=_("Bedrooms"), min_value=0, max_value=MAX_BEDROOMS, required=False
+        )
+
+
+class EquipmentForm(LabelAboveMixin, forms.Form):
+    """Step 3 of the first use: the equipment of the home, each with its upkeep."""
+
+    equipment = forms.MultipleChoiceField(
+        label=_("Equipment"), widget=forms.CheckboxSelectMultiple, required=False
+    )
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        from housecairn.tasks import task_templates
+
+        super().__init__(*args, **kwargs)
+        field = self.fields["equipment"]
+        assert isinstance(field, forms.ChoiceField)  # noqa: S101 - narrows the type
+        field.choices = [(e.id, e.name.get()) for e in task_templates.library().equipment]
+
+
 class InviteForm(LabelAboveMixin, forms.Form):
     email = forms.EmailField(label=_("Email address"), max_length=254)
     role = forms.ChoiceField(label=_("Role"), choices=Role.choices, initial=Role.MEMBER)

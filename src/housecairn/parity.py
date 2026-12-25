@@ -13,6 +13,10 @@ from django.urls import URLPattern, URLResolver, get_resolver
 PARITY: dict[str, tuple[str, ...]] = {
     "homes:list": ("api-v1:home-list",),
     "homes:create": ("api-v1:home-list",),
+    # The first use (docs/adr/0103): a home, its rooms, its items and their tasks.
+    "homes:start": ("api-v1:home-list",),
+    "homes:start-rooms": ("api-v1:home-room-list",),
+    "homes:start-equipment": ("api-v1:home-item-list", "api-v1:home-task-from-templates"),
     "homes:detail": ("api-v1:home-detail",),
     "homes:edit": ("api-v1:home-detail",),
     "homes:household": ("api-v1:home-member-list", "api-v1:home-invitation-list"),

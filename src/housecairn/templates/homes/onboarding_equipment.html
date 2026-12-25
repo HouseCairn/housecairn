@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "What do you have at home?" %}{% endblock head_title %}
+{% block content %}
+  {% url 'homes:start-rooms' home_id=home.id as parent %}{% translate "Rooms" as parent_label %}{% back_link parent parent_label %}
+  {% include "homes/_onboarding_steps.html" %}
+  <h1>{% translate "What do you have at home?" %}</h1>
+  <p class="lead">{% translate "Each one adds its usual upkeep, with dates." %}</p>
+  <form method="post" class="card onboarding">
+    {% csrf_token %}
+    {% include "components/form_errors.html" with form=form only %}
+    <fieldset class="pick pick-tiles">
+      <legend class="sr-only">{% translate "Equipment" %}</legend>
+      {{ form.equipment.errors }}
+      {% for tile in tiles %}
+        <label class="pick-option" for="id_equipment_{{ forloop.counter0 }}">
+          <input type="checkbox" name="equipment" value="{{ tile.id }}" id="id_equipment_{{ forloop.counter0 }}"{% if tile.checked or tile.added %} checked{% endif %}{% if tile.added %} disabled{% endif %}{% if form.equipment.errors %} aria-invalid="true"{% endif %}>
+          <span>{{ tile.name }}<span class="small">{% if tile.added %}{% translate "Added" %}{% else %}{% blocktranslate count count=tile.tasks trimmed %}{{ count }} task{% plural %}{{ count }} tasks{% endblocktranslate %}{% endif %}</span></span>
+        </label>
+      {% endfor %}
+    </fieldset>
+    <div class="form-submit">
+      <button type="submit" class="button-block">{% translate "Continue" %}</button>
+      <button type="submit" name="skip" value="1" class="button-block button-secondary" formnovalidate>{% translate "Skip this step" %}</button>
+    </div>
+  </form>
+{% endblock content %}

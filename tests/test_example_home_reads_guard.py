@@ -45,6 +45,8 @@ AUDITED: dict[tuple[str, str], str] = {
     ("homes/views.py", "MemberRemoveView._is_me"): TAKES_ITS_HOME,
     ("homes/views.py", "MemberView.get_object"): TAKES_ITS_HOME,
     ("homes/services.py", "role_of"): TAKES_ITS_HOME + " (the role of a person in it)",
+    ("homes/onboarding.py", "add_rooms"): TAKES_ITS_HOME + " (a lock of it)",
+    ("homes/onboarding.py", "add_equipment"): TAKES_ITS_HOME + " (a lock of it)",
     ("homes/services.py", "members"): TAKES_ITS_HOME + " (its members)",
     ("homes/services.py", "_lock_memberships"): TAKES_ITS_HOME + " (a lock of its members)",
     ("homes/services.py", "leave_home"): TAKES_ITS_HOME + " (who leaves it)",
@@ -67,6 +69,8 @@ AUDITED: dict[tuple[str, str], str] = {
     ("homes/quotas.py", "by_home"): SEES_EVERY_HOME + " (the administrator's numbers)",
     ("homes/quotas.py", "room_for"): SEES_EVERY_HOME + " (a touch of the row of the home)",
     ("homes/restore.py", "_check_free"): SEES_EVERY_HOME + " (an identifier already taken)",
+    ("homes/onboarding_views.py", "StartView.post"): SEES_EVERY_HOME
+    + " (an identifier already taken)",
     ("homes/restore.py", "_check_may_copy"): SEES_EVERY_HOME + " (the home an archive came from)",
     ("homes/restore.py", "restore_home"): SEES_EVERY_HOME + " (dates of the home it makes)",
     ("homes/services.py", "erase_home"): SEES_EVERY_HOME + " (erasing a home)",
