@@ -12,8 +12,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "This is a demonstration instance: the administration site can be read, not changed."
-msgstr "Instance de démonstration : le site d'administration se lit mais ne se modifie pas."
+msgid "This is a demo server: the administration site can be read, not changed."
+msgstr "Serveur de démonstration : le site d'administration se lit mais ne se modifie pas."
 
 msgid "Demonstration"
 msgstr "Démonstration"
@@ -30,8 +30,8 @@ msgstr "Serveur de démonstration : le logement et les comptes de démonstration
 msgid "Not available on the demo server."
 msgstr "Indisponible sur le serveur de démonstration."
 
-msgid "This is a demonstration instance: its settings can be read, not changed."
-msgstr "Instance de démonstration : ses réglages se lisent mais ne se modifient pas."
+msgid "This is a demo server: its settings can be read, not changed."
+msgstr "Serveur de démonstration : ses réglages se lisent mais ne se modifient pas."
 
 msgid "This is a demo server: no email or message is sent."
 msgstr "Serveur de démonstration : aucun e-mail ni message n'est envoyé."

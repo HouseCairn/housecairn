@@ -809,8 +809,8 @@ msgstr[1] "%(counter)s comptes liés"
 msgid "No provider yet."
 msgstr "Pas encore de fournisseur."
 
-msgid "This is a demonstration instance: its settings can be read, not changed."
-msgstr "Instance de démonstration : ses réglages se lisent mais ne se modifient pas."
+msgid "This is a demo server: its settings can be read, not changed."
+msgstr "Serveur de démonstration : ses réglages se lisent mais ne se modifient pas."
 
 msgid "Add a provider"
 msgstr "Ajouter un fournisseur"

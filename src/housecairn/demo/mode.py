@@ -87,7 +87,7 @@ def refuse(message: str | None = None) -> None:
 
 
 def settings_read_only() -> str:
-    return _("This is a demonstration instance: its settings can be read, not changed.")
+    return _("This is a demo server: its settings can be read, not changed.")
 
 
 def nothing_sent() -> str:

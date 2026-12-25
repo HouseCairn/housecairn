@@ -840,7 +840,7 @@ class TestPublicAccountsStayWhole:
         return reverse("homes:household", kwargs={"home_id": home.id})
 
     def refused(self, answer: Any) -> None:
-        assert "demo server" in answer.content.decode()
+        assert "demo server" in answer.content.decode().lower()
 
     # --- the administration site ---
 
