@@ -481,10 +481,16 @@ same pattern.
   them for every HTMX request of a signed-in page, with no attribute on the form: it adds
   a message with `role="alert"` in `#undo-region`, beside the banner of a previous
   action (whose Undo stays), gives the focus back to the button HTMX had turned off,
-  swaps nothing, and removes the message at the next request. A write says that nothing
-  was saved and what to do ("Not saved. Try again."; after a refusal, such as the
-  CSRF check, to reload the page); after a timeout it never says that nothing was saved,
-  as the server may have done the work. A read (search, filter) says it could not update.
+  swaps nothing, and removes the message at the next request. A write says "Not saved"
+  only when the server refused before doing anything: a refusal (4xx, such as the CSRF
+  check) asks to reload the page and try again, and an ended session asks to sign in
+  again. When the server may have done the work before the answer was lost, the message
+  never says that nothing was saved, and asks to reload the page to see whether it was:
+  after a server error (5xx, including a 502 or 504 from a reverse proxy, as the action
+  is committed before the row is rendered), after a request that could not be completed
+  (network unreachable, connection reset) and after a timeout. A second try after an
+  action that did go through creates nothing twice: the server answers that the
+  occurrence is already closed. A read (search, filter) says it could not update.
   The texts are attributes of the script tag in `base.html`, so that they are translated.
   Nothing is queued for later (ADR 0065): the person sends the action again. A fragment
   that refuses a form on purpose answers 200 with the errors, as the autosave does, and

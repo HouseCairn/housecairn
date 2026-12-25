@@ -454,8 +454,11 @@ msgstr "La connexion par clé d'accès n'a pas abouti. Réessayez ou utilisez vo
 msgid "Continue with %(provider)s"
 msgstr "Continuer avec %(provider)s"
 
-msgid "Not saved. Try again."
-msgstr "Pas enregistré. Réessayez."
+msgid "Server error. Reload the page to see whether it was saved."
+msgstr "Erreur du serveur. Rechargez la page pour voir si c'est enregistré."
+
+msgid "Could not reach the server. Reload the page to see whether it was saved."
+msgstr "Serveur injoignable. Rechargez la page pour voir si c'est enregistré."
 
 msgid "Not saved. Reload the page, then try again."
 msgstr "Pas enregistré. Rechargez la page, puis réessayez."

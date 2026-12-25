@@ -6,8 +6,11 @@ the one of `upkeep_feedback_checks.py`:
     python tests/e2e/request_failure_checks.py --base http://localhost:8007
 
 - `failures`: on Today, Done with the network cut, a server error (500), a refusal (403, the CSRF
-  token), no answer in time, and a session that ended says in a live region that it was not saved
-  (or, after a timeout, that it may have been), without swapping anything into the row, gives the
+  token), no answer in time, and a session that ended says in a live region what happened: "Not
+  saved" only after a refusal or an ended session, and to reload to see whether it was saved
+  when the server may have acted (a cut connection, a 5xx, no answer, or the answer lost after
+  the work was done: 502, 504, 500, reset; a second try then does nothing twice), without
+  swapping anything into the row, gives the
   button back, never stacks a second message on a second try and keeps the Undo banner of a
   previous action; the message hides no button at 320, 360, 375 and 1280 px in French; the
   next try that succeeds clears it. Without script Done still posts.
@@ -22,8 +25,9 @@ import argparse
 import contextlib
 import re
 import sys
+from collections.abc import Callable
 
-from playwright.sync_api import Browser, Dialog, Page, expect, sync_playwright
+from playwright.sync_api import Browser, Dialog, Page, Route, expect, sync_playwright
 from playwright.sync_api import Error as PlaywrightError
 
 EMAIL = "feedback@example.com"
@@ -102,20 +106,29 @@ def tries(page: Page, label: str, wait: int = 1500) -> None:
 
 
 def failing(browser: Browser, base: str) -> None:
+    # Only a refusal before any action may say "Not saved": after a cut connection or a 5xx the
+    # server may have done the work, and the message says to reload to see whether it was saved.
     cases = [
-        ("network cut", lambda route: route.abort("connectionfailed"), "Not saved. Try again."),
+        (
+            "network cut",
+            lambda route: route.abort("connectionfailed"),
+            "Could not reach the server. Reload the page to see whether it was saved.",
+            False,
+        ),
         (
             "server error",
             lambda route: route.fulfill(status=500, body="<h1>Boom</h1>", content_type="text/html"),
-            "Not saved. Try again.",
+            "Server error. Reload the page to see whether it was saved.",
+            False,
         ),
         (
             "refused (CSRF)",
             lambda route: route.fulfill(status=403, body="<h1>CSRF</h1>", content_type="text/html"),
             "Not saved. Reload the page, then try again.",
+            True,
         ),
     ]
-    for label, handler, expected in cases:
+    for label, handler, expected, refused in cases:
         context = browser.new_context(viewport={"width": 390, "height": 900}, locale="en-GB")
         page = context.new_page()
         sign_in(page, base)
@@ -128,6 +141,10 @@ def failing(browser: Browser, base: str) -> None:
         expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
         shown = message(page)
         check(shown == expected, f"{label}: the message is {shown!r}")
+        check(
+            ("not saved" in shown.lower()) == refused,
+            f"{label}: says that nothing was saved only after a refusal: {shown!r}",
+        )
         alert = page.locator("#undo-region [data-request-error]").first
         check(alert.get_attribute("role") == "alert", f"{label}: announced as an alert")
         check(
@@ -141,7 +158,7 @@ def failing(browser: Browser, base: str) -> None:
         check(True, f"{label}: the focus is back on the button")
         tries(page, label)
         # The server is back: the same gesture works, and the message goes with it.
-        page.unroute("**/complete/")
+        page.unroute("**/complete/")  # the stub never reached the server: nothing was done
         page.locator(".task-row form button").first.click()
         expect(page.locator("#undo-region .undo-banner").first).to_contain_text(
             "Marked done", timeout=5000
@@ -229,7 +246,11 @@ def covers_nothing(browser: Browser, base: str) -> None:
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
         page.wait_for_timeout(300)
         shown = message(page)
-        check("session" in shown.lower(), f"{width} px: the long message in French: {shown!r}")
+        # A French word: "session" alone is also English, and passes on an uncompiled catalog.
+        check(
+            "enregistré" in shown and "session" in shown.lower(),
+            f"{width} px: the long message in French: {shown!r}",
+        )
         covered = page.evaluate(HIDDEN_BY_MESSAGE)
         check(
             covered == [],
@@ -393,6 +414,58 @@ def leaving(browser: Browser, base: str) -> None:
     context.close()
 
 
+def _reach_then_lose(status: int | None) -> Callable[[Route], None]:
+    """The request reaches the server and is done there; the answer is lost on the way back."""
+
+    def handler(route: Route) -> None:
+        route.fetch()
+        if status is None:
+            route.abort("connectionreset")
+        else:
+            route.fulfill(status=status, body="<h1>Gateway</h1>", content_type="text/html")
+
+    return handler
+
+
+def acted_then_lost(browser: Browser, base: str) -> None:
+    """The server did the work and the answer never came back (a 500 raised while the row is
+    rendered, a 502 or 504 of a proxy, a connection reset): the message must not say that nothing
+    was saved, and a second try must not do it twice."""
+    cases = [
+        ("502 after the work", 502),
+        ("504 after the work", 504),
+        ("500 after the work", 500),
+        ("connection reset after the work", None),
+    ]
+    for label, status in cases:
+        context = browser.new_context(viewport={"width": 390, "height": 900}, locale="en-GB")
+        page = context.new_page()
+        sign_in(page, base)
+        today(page, base)
+        rows = page.locator(".task-row").count()
+        page.route("**/complete/", _reach_then_lose(status))
+        page.locator(".task-row form button").first.click()
+        expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
+        shown = message(page)
+        check(
+            "not saved" not in shown.lower() and "reload" in shown.lower(),
+            f"{label}: does not say that nothing was saved: {shown!r}",
+        )
+        # The row is still there (nothing was swapped), but the server did close the occurrence.
+        page.unroute("**/complete/")
+        page.locator(".task-row form button").first.click()
+        page.wait_for_timeout(1500)
+        page.reload()
+        page.wait_for_load_state("load")
+        after = page.locator(".task-row").count()
+        check(
+            after == rows - 1,
+            f"{label}: reloading shows it was saved, and a second try did nothing twice "
+            f"({rows} rows, {after} after)",
+        )
+        context.close()
+
+
 def _all(browser: Browser, base: str) -> None:
     failing(browser, base)
     timeout(browser, base)
@@ -400,6 +473,7 @@ def _all(browser: Browser, base: str) -> None:
     keeps_undo(browser, base)
     covers_nothing(browser, base)
     without_script(browser, base)
+    acted_then_lost(browser, base)  # last: each case really closes one occurrence
 
 
 CHECKS = {"failures": _all, "leaving": leaving}

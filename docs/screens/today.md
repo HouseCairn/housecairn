@@ -24,8 +24,10 @@ move: the row shows the task as done, and a banner at the bottom of the screen,
 above the bar, offers **Undo**, which puts the row back as it was. The banner
 stays until the next action or page, and a screen reader announces it. If the
 action did not go through (connection lost, server error, session ended), the same
-place says so, for example **Not saved. Try again.**, and **Done** is usable again;
-after a delay with no answer, it says to reload the page to see whether it was saved.
+place says so, and **Done** is usable again. It says **Not saved** only when the server
+refused before doing anything (a refusal such as the security check, or a session that
+ended); after a server error, a lost connection or a delay with no answer, the server may
+have done the work, so it says to reload the page to see whether it was saved.
 A row opens the [task](task.md).
 
 - The **tabs** above the list switch between the three views of the Today section:

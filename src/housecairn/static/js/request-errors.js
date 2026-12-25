@@ -64,9 +64,11 @@
   // A new request: the old message is stale, and a second try never stacks a second one.
   document.addEventListener("htmx:beforeRequest", clear);
 
-  // The network is down, the server is not reachable, or the connection broke on the way.
+  // The network is down, the server is not reachable, or the connection broke on the way. The
+  // request may have reached the server and the answer been lost (Wi-Fi to 4G): a write never
+  // says that nothing was saved.
   document.addEventListener("htmx:sendError", function (event) {
-    failed(event, isWrite(event.detail) ? text.failed : text.failedRead);
+    failed(event, isWrite(event.detail) ? text.unreachable : text.failedRead);
   });
 
   // No answer in time: the server may have done the work. Never say that nothing was saved.
@@ -75,7 +77,9 @@
   });
 
   // The server answered 4xx or 5xx (HTMX swaps none of them). A refusal (403 of the CSRF check
-  // or of a role, 404, 400...) asks for a reload; a failure of the server, to try again.
+  // or of a role, 404, 400...) came before the action: nothing was saved. A 5xx can follow a
+  // successful write (the action is committed before the row is rendered, and a proxy answers
+  // 502 or 504 after the backend did the work): it never says that nothing was saved.
   document.addEventListener("htmx:responseError", function (event) {
     var xhr = event.detail && event.detail.xhr;
     var status = xhr ? xhr.status : 0;
@@ -84,7 +88,7 @@
     } else if (status >= 400 && status < 500) {
       failed(event, text.refused);
     } else {
-      failed(event, text.failed);
+      failed(event, text.serverError);
     }
   });
 

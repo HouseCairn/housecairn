@@ -27,7 +27,8 @@ SCRIPT = (STATIC / "js" / "request-errors.js").read_text()
 STYLE = (STATIC / "css" / "tasks.css").read_text()
 
 TEXTS = (
-    "failed",
+    "server-error",
+    "unreachable",
     "refused",
     "timeout",
     "session",
@@ -83,14 +84,21 @@ class TestThePage:
             .text
         )
         tag = _tag(html)
-        assert tag["data-failed"] == "Pas enregistré. Réessayez."
+        assert tag["data-server-error"] == (
+            "Erreur du serveur. Rechargez la page pour voir si c'est enregistré."
+        )
+        assert tag["data-unreachable"] == (
+            "Serveur injoignable. Rechargez la page pour voir si c'est enregistré."
+        )
         assert tag["data-failed-read"] == "Mise à jour impossible. Réessayez."
 
     @pytest.mark.parametrize("language", ["en", "fr"])
-    def test_a_timeout_never_says_that_nothing_was_saved(
-        self, alice: User, alice_home: Home, language: str
+    @pytest.mark.parametrize("name", ["timeout", "server-error", "unreachable"])
+    def test_a_failure_after_which_the_server_may_have_acted_never_says_not_saved(
+        self, alice: User, alice_home: Home, language: str, name: str
     ) -> None:
-        """The server may have done the work before the answer was lost."""
+        """A timeout, a 5xx (a 502 or 504 can follow a write) or a lost connection: the server
+        may have done the work before the answer was lost."""
         html = (
             _signed_in(alice)
             .get(
@@ -98,13 +106,14 @@ class TestThePage:
             )
             .text
         )
-        said = (_tag(html).get("data-timeout") or "").lower()
+        said = (_tag(html).get(f"data-{name}") or "").lower()
         assert said
         assert "not saved" not in said
         assert "pas enregistré" not in said
+        assert "reload" in said or "rechargez" in said
 
     @pytest.mark.parametrize("language", ["en", "fr"])
-    def test_a_failed_write_says_that_nothing_was_saved_and_what_to_do(
+    def test_a_refusal_before_any_action_says_that_nothing_was_saved(
         self, alice: User, alice_home: Home, language: str
     ) -> None:
         html = (
@@ -115,7 +124,7 @@ class TestThePage:
             .text
         )
         tag = _tag(html)
-        for name in ("failed", "refused", "session"):
+        for name in ("refused", "session"):
             said = (tag.get(f"data-{name}") or "").lower()
             assert "not saved" in said or "pas enregistré" in said, name
 
@@ -133,6 +142,19 @@ class TestTheScript:
     )
     def test_it_listens_to_the_event(self, event: str) -> None:
         assert f'"{event}"' in SCRIPT
+
+    def test_a_server_error_and_a_lost_connection_never_say_not_saved(self) -> None:
+        """The 5xx branch of `htmx:responseError` and `htmx:sendError` must not use the text of
+        a refusal or of an ended session: the server may have written before the answer was lost."""
+        assert "text.serverError" in SCRIPT
+        assert "text.unreachable" in SCRIPT
+        assert not re.search(r"text\.failed(?!Read)\b", SCRIPT)
+        # Only a 4xx says "Not saved" among the responses, and only once.
+        assert len(re.findall(r"text\.refused\b", SCRIPT)) == 1
+        refused_branch = re.search(
+            r"status >= 400 && status < 500\) \{\s*failed\(event, text\.refused\);", SCRIPT
+        )
+        assert refused_branch is not None
 
     def test_it_announces_the_message(self) -> None:
         assert 'setAttribute("role", "alert")' in SCRIPT

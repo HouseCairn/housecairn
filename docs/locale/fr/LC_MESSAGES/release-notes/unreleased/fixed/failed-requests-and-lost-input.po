@@ -3,7 +3,6 @@
 # This file is distributed under the same license as the HouseCairn package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: HouseCairn \n"
@@ -18,8 +17,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-msgid "**A failed action says so.** When the connection drops, the server fails or the session has ended, **Done** and the other one-tap actions no longer do nothing in silence: a message, announced by screen readers, says that it was not saved and what to do (for example **Not saved. Try again.**), and the button is usable again. After a delay with no answer, it says to reload the page to see whether it was saved."
-msgstr "**Une action qui échoue le dit.** Quand la connexion tombe, que le serveur échoue ou que la session est terminée, **Fait** et les autres actions en un geste ne restent plus muets : un message, annoncé par les lecteurs d'écran, dit que rien n'a été enregistré et quoi faire (par exemple **Pas enregistré. Réessayez.**), et le bouton redevient utilisable. Après un délai sans réponse, il dit de recharger la page pour voir si c'est enregistré."
+msgid "**A failed action says so.** When the connection drops, the server fails or the session has ended, **Done** and the other one-tap actions no longer do nothing in silence: a message, announced by screen readers, says what happened, and the button is usable again. It says that it was not saved only when the server refused before doing anything; after a server error, a lost connection or a delay with no answer, the server may have done the work, so it says to reload the page to see whether it was saved."
+msgstr "**Une action qui échoue le dit.** Quand la connexion tombe, que le serveur échoue ou que la session est terminée, **Fait** et les autres actions en un geste ne restent plus muets : un message, annoncé par les lecteurs d'écran, dit ce qui s'est passé, et le bouton redevient utilisable. Il dit que rien n'a été enregistré seulement quand le serveur a refusé avant d'agir ; après une erreur du serveur, une connexion perdue ou un délai sans réponse, le serveur a pu faire le travail, et il dit de recharger la page pour voir si c'est enregistré."
 
 msgid "**A form you filled in asks before you leave it.** A task, room or other creation form that you filled in and did not send now asks before a link or a reload takes it away, instead of losing what you typed in silence. It also asks on iPhone, where the browser alone does not. Nothing is stored on the device. The edit sheets, which save themselves, and **Cancel** never ask."
 msgstr "**Un formulaire rempli demande avant que vous le quittiez.** Une tâche, une pièce ou un autre formulaire de création que vous avez rempli sans l'envoyer demande maintenant avant qu'un lien ou un rechargement ne l'emporte, au lieu de perdre votre saisie en silence. Il demande aussi sur iPhone, où le navigateur seul ne le fait pas. Rien n'est stocké sur l'appareil. Les fiches de modification, qui s'enregistrent seules, et **Annuler** ne demandent jamais."
