@@ -114,6 +114,18 @@ def test_an_obligation_cites_an_official_source_of_its_country() -> None:
         assert template.read_on, template.id
 
 
+def test_the_law_is_not_overstated() -> None:
+    found = {t.id: t for t in task_templates.library().templates}
+    # The law requires the presence of a pool safety device, not a yearly check of it.
+    assert not found["pool-safety-device"].obligation
+    # The electrical and gas diagnostics are only due when the installation is over 15 years old.
+    for template_id in ("diag-electricity", "diag-gas"):
+        note = found[template_id].note
+        assert note is not None
+        assert "15 years" in note.en, template_id
+        assert "15 ans" in note.fr, template_id
+
+
 def test_the_library_holds_no_secret_and_no_personal_data() -> None:
     text = json.dumps(raw(), ensure_ascii=False)  # the values, not the comments
     assert "@" not in text

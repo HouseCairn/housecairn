@@ -855,7 +855,7 @@ templates:
     minutes: 15
     materials: []
     region: FR
-    obligation: true
+    obligation: false
     note:
       en: >-
         In France, an uncovered private in-ground pool must have one safety device (barrier,
@@ -1156,13 +1156,15 @@ templates:
     obligation: true
     note:
       en: >-
-        In France, valid 3 years for a sale and 6 years for a lease; a Consuel certificate
-        under 6 years old can replace it for a lease. Only needed when you sell or let (3 years
-        covers both). Elsewhere, follow the rules of your country.
+        In France, required to sell or let only when the installation is more than 15 years old;
+        valid 3 years for a sale and 6 years for a lease, and a Consuel certificate under 6 years
+        old can replace it for a lease. Only needed when you sell or let (3 years covers both).
+        Elsewhere, follow the rules of your country.
       fr: >-
-        En France, valable 3 ans pour une vente et 6 ans pour une location ; une attestation
-        Consuel de moins de 6 ans peut le remplacer pour une location. Seulement quand vous
-        vendez ou louez (3 ans couvre les deux). Ailleurs, suivez les règles de votre pays.
+        En France, exigé pour vendre ou louer seulement quand l'installation a plus de 15 ans ;
+        valable 3 ans pour une vente et 6 ans pour une location, et une attestation Consuel de
+        moins de 6 ans peut le remplacer pour une location. Seulement quand vous vendez ou louez
+        (3 ans couvre les deux). Ailleurs, suivez les règles de votre pays.
     source:
       title: Service-Public.fr, Diagnostic de l'installation intérieure d'électricité
       url: https://www.service-public.gouv.fr/particuliers/vosdroits/F18692
@@ -1179,13 +1181,15 @@ templates:
     obligation: true
     note:
       en: >-
-        In France, valid 3 years for a sale and 6 years for a lease; a conformity certificate
-        under 3 years old can replace it. Only needed when you sell or let (3 years covers
-        both). Elsewhere, follow the rules of your country.
+        In France, required to sell or let only when the installation is more than 15 years old;
+        valid 3 years for a sale and 6 years for a lease, and a conformity certificate under 3
+        years old can replace it. Only needed when you sell or let (3 years covers both).
+        Elsewhere, follow the rules of your country.
       fr: >-
-        En France, valable 3 ans pour une vente et 6 ans pour une location ; un certificat de
-        conformité de moins de 3 ans peut le remplacer. Seulement quand vous vendez ou louez
-        (3 ans couvre les deux). Ailleurs, suivez les règles de votre pays.
+        En France, exigé pour vendre ou louer seulement quand l'installation a plus de 15 ans ;
+        valable 3 ans pour une vente et 6 ans pour une location, et un certificat de conformité
+        de moins de 3 ans peut le remplacer. Seulement quand vous vendez ou louez (3 ans couvre
+        les deux). Ailleurs, suivez les règles de votre pays.
     source:
       title: Service-Public.fr, Diagnostic de l'installation intérieure de gaz
       url: https://www.service-public.gouv.fr/particuliers/vosdroits/F17337
