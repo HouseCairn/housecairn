@@ -52,6 +52,13 @@ HIDDEN_BY_MESSAGE = """(() => {
 })()"""
 
 
+# True once the page keeps the room the message takes (static/js/undo-region.js).
+SETTLED = (
+    "document.documentElement.style.getPropertyValue('--hc-undo-height') === "
+    "document.querySelector('#undo-region').offsetHeight + 'px'"
+)
+
+
 def check(condition: bool, message: str) -> None:
     print(("ok   " if condition else "FAIL ") + message)  # noqa: T201
     if not condition:
@@ -213,6 +220,12 @@ def covers_nothing(browser: Browser, base: str) -> None:
         context.clear_cookies(name="sessionid")
         page.locator(".task-row form button").first.click()
         expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
+        # The room kept at the end of the page follows the message by a measure taken a frame
+        # later: scroll to the end once it matches, or the page ends earlier than it will.
+        for _ in range(30):
+            if page.evaluate(SETTLED):
+                break
+            page.wait_for_timeout(100)
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
         page.wait_for_timeout(300)
         shown = message(page)
