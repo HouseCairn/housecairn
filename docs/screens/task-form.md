@@ -4,6 +4,12 @@ The form to add a task, at `/h/<home id>/tasks/new/`, and to edit it, at
 `/h/<home id>/tasks/<task id>/edit/`. Only the **title** is required. From a room
 or an item, **Add a task** fills the room and the item in.
 
+A form you filled in and did not send asks before a link or a reload takes it away:
+**You have unsaved changes. Leave this page and lose them?** Nothing is kept on the device;
+staying leaves what you typed as it is, and leaving drops it. The edit sheet saves itself field
+by field and never asks; **Cancel** leaves without asking. Closing the application or the
+browser's back gesture on an iPhone cannot be intercepted: finish or send the form first.
+
 The first block holds the title, the room, the item (listed with its room), the
 due date and, below, five sections that open when you need them. The last choice of the
 room list, **Add a room…**, and of the item list, **Add an item…**, adds one without

@@ -22,8 +22,13 @@ report that has a photo also carries a **Photo** label. **Done**, on the right
 of the row, closes it in one tap, for every task. The page does not reload nor
 move: the row shows the task as done, and a banner at the bottom of the screen,
 above the bar, offers **Undo**, which puts the row back as it was. The banner
-stays until the next action or page, and a screen reader announces it. A row
-opens the [task](task.md).
+stays until the next action or page, and a screen reader announces it. If the
+action did not go through (connection lost, server error, session ended), the same
+place says so, and **Done** is usable again. It says **Not saved** only when the server
+refused before doing anything (a refusal such as the security check, or a session that
+ended); after a server error, a lost connection or a delay with no answer, the server may
+have done the work, so it says to reload the page to see whether it was saved.
+A row opens the [task](task.md).
 
 - The **tabs** above the list switch between the three views of the Today section:
   **Today**, **All** (the [task list](tasks.md)) and **Calendar** (the

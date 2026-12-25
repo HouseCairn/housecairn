@@ -454,6 +454,30 @@ msgstr "La connexion par clé d'accès n'a pas abouti. Réessayez ou utilisez vo
 msgid "Continue with %(provider)s"
 msgstr "Continuer avec %(provider)s"
 
+msgid "Server error. Reload the page to see whether it was saved."
+msgstr "Erreur du serveur. Rechargez la page pour voir si c'est enregistré."
+
+msgid "Could not reach the server. Reload the page to see whether it was saved."
+msgstr "Serveur injoignable. Rechargez la page pour voir si c'est enregistré."
+
+msgid "Not saved. Reload the page, then try again."
+msgstr "Pas enregistré. Rechargez la page, puis réessayez."
+
+msgid "No answer from the server. Reload the page to see whether it was saved."
+msgstr "Pas de réponse du serveur. Rechargez la page pour voir si c'est enregistré."
+
+msgid "Not saved: your session has expired. Reload the page to sign in again."
+msgstr "Pas enregistré : votre session a expiré. Rechargez la page pour vous reconnecter."
+
+msgid "Your session has expired. Reload the page to sign in again."
+msgstr "Votre session a expiré. Rechargez la page pour vous reconnecter."
+
+msgid "Could not update. Try again."
+msgstr "Mise à jour impossible. Réessayez."
+
+msgid "You have unsaved changes. Leave this page and lose them?"
+msgstr "Vous avez des modifications non enregistrées. Quitter cette page et les perdre ?"
+
 msgid "Skip to content"
 msgstr "Aller au contenu"
 

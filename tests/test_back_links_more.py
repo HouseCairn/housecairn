@@ -78,7 +78,9 @@ def h1(html: str) -> str:
 
 
 def secondary_buttons(html: str) -> list[tuple[str, str]]:
-    found = re.findall(r'<a class="button button-secondary" href="([^"]*)">(.*?)</a>', html, re.S)
+    found = re.findall(
+        r'<a data-discard class="button button-secondary" href="([^"]*)">(.*?)</a>', html, re.S
+    )
     return [(href.replace("&amp;", "&"), text.strip()) for href, text in found]
 
 

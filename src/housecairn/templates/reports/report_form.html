@@ -14,7 +14,7 @@
     {% include "components/upload_help.html" with max_bytes=max_bytes only %}
     <div class="button-row form-submit">
       <button type="submit">{% translate "Report the problem" %}</button>
-      <a class="button button-secondary" href="{% back_href parent %}">{% translate "Cancel" %}</a>
+      <a data-discard class="button button-secondary" href="{% back_href parent %}">{% translate "Cancel" %}</a>
     </div>
   </form>
 {% endblock content %}
