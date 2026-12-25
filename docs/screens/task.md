@@ -11,7 +11,7 @@ date, postponed), the priority, how the task repeats, the title, the room and th
 item (both link to their page) and the person it is assigned to. Its buttons:
 
 - **Done**: the occurrence is closed today and, if the task repeats, the next one is
-  created. The stock items of **Materials** are taken from the stock; if it held less,
+  created. The stock items of **What you need** are taken from the stock; if it held less,
   the task is done anyway and a message says what was missing. A banner offers
   **Undo**, which brings back the occurrence, removes the one that was created and puts
   the stock back.
@@ -45,7 +45,7 @@ first six photos of the item or room the task is linked to, with a link to its s
 they are managed; the section is absent when there is none. Photos of another home are
 never shown.
 
-**Materials** lists the stock items the task needs, with the quantity, what is in
+**What you need** lists the stock items the task needs, with the quantity, what is in
 stock, the unit price of the stock item when it has one, and a label when it is not
 enough; **Remove** takes one off, the quantity field
 changes it and **Add the stock item** adds one. On a phone the quantity field moves

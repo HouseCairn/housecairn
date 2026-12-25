@@ -163,8 +163,8 @@ msgstr "%(home)s ne s'ouvre qu'après une connexion par %(provider)s."
 msgid "Too many attempts. Try again later."
 msgstr "Trop de tentatives. Réessayez plus tard."
 
-msgid "This token lacks the right for this action: create one with Read, Write or Post events."
-msgstr "Ce jeton n'a pas le droit nécessaire : créez-en un avec Lecture, Écriture ou Envoi d'événements."
+msgid "This token lacks the right this action needs: create one that has it."
+msgstr "Ce jeton n'a pas le droit que cette action demande : créez-en un qui l'a."
 
 msgid "API tokens are managed by a person signed in, not by an API token."
 msgstr "Les jetons d'API sont gérés par une personne connectée, pas par un jeton d'API."

@@ -48,14 +48,14 @@ msgstr "Priorité, la personne responsable (un membre du logement, affiché par 
 msgid "Time and budget"
 msgstr "Durée et budget"
 
-msgid "Estimated duration (a number and a unit: minutes, hours, days, weeks, months or years), labour and material budgets, in the currency of the home. With a priced stock item in **Materials**, the material budget is calculated from the stock and shown in place of its field."
-msgstr "Durée estimée (un nombre et une unité : minutes, heures, jours, semaines, mois ou années), budgets main-d'œuvre et matériel, dans la devise du logement. Avec un article chiffré dans **Matériel**, le budget matériel est calculé à partir du stock et affiché à la place de son champ."
+msgid "Estimated duration (a number and a unit: minutes, hours, days, weeks, months or years), labour and materials budgets, in the currency of the home. With a priced stock item in **What you need**, the materials budget is calculated from the stock and shown in place of its field."
+msgstr "Durée estimée (un nombre et une unité : minutes, heures, jours, semaines, mois ou années), budgets main-d'œuvre et fournitures, dans la devise du logement. Avec un article chiffré dans **Il faut**, le budget fournitures est calculé à partir du stock et affiché à la place de son champ."
 
-msgid "Materials"
-msgstr "Fournitures"
+msgid "What you need"
+msgstr "Il faut"
 
-msgid "The stock items the task needs, one line each: the stock item and the quantity; the last choice of the list, **Add a stock item…**, adds one. One empty line is offered; **+** adds a line and **−** removes one, up to 50 (see [Materials](#materials)). Marking the task done takes these quantities from the stock."
-msgstr "Les articles dont la tâche a besoin, une ligne chacun : l'article et la quantité ; le dernier choix de la liste, **Ajouter un article…**, en ajoute un. Une ligne vide est proposée ; **+** ajoute une ligne et **−** en retire une, jusqu'à 50 (voir [Matériel](#materials)). Marquer la tâche faite prend ces quantités dans le stock."
+msgid "The stock items the task needs, one line each: the stock item and the quantity; the last choice of the list, **Add a stock item…**, adds one. One empty line is offered; **+** adds a line and **−** removes one, up to 50 (see [What you need](#what-you-need)). Marking the task done takes these quantities from the stock."
+msgstr "Les articles dont la tâche a besoin, une ligne chacun : l'article et la quantité ; le dernier choix de la liste, **Ajouter un article…**, en ajoute un. Une ligne vide est proposée ; **+** ajoute une ligne et **−** en retire une, jusqu'à 50 (voir [Il faut](#what-you-need)). Marquer la tâche faite prend ces quantités dans le stock."
 
 msgid "How to do it"
 msgstr "Comment faire"
@@ -155,4 +155,7 @@ msgstr "Une étape du [guide](guide-scenario.md) ouvre ce formulaire dans le log
 
 #~ msgid "The field has no list to scroll through: start typing and the contractors of the home are suggested (with their trade); without script, type the name. A name that is already in the home, whatever its case, picks that contractor; a new name creates one, which you complete on its [sheet](contractor.md)."
 #~ msgstr "Le champ n'a pas de liste à faire défiler : commencez à saisir et les intervenants du logement sont suggérés (avec leur métier) ; sans script, saisissez le nom. Un nom que le logement connaît déjà, quelle que soit la casse, choisit cet intervenant ; un nouveau nom en crée un, que vous complétez sur sa [fiche](contractor.md)."
+
+#~ msgid "Materials"
+#~ msgstr "Fournitures"
 

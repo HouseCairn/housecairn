@@ -572,14 +572,11 @@ msgstr "Revêtement de sol"
 msgid "Wall covering"
 msgstr "Revêtement de mur"
 
-msgid "Memory notes"
-msgstr "Notes de mémoire"
-
 msgid "Nothing noted yet."
 msgstr "Rien de noté pour l'instant."
 
-msgid "Edit the memory"
-msgstr "Modifier la mémoire"
+msgid "Edit paint and coverings"
+msgstr "Modifier peintures et revêtements"
 
 msgid "Stock"
 msgstr "Stock"

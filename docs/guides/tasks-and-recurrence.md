@@ -71,7 +71,7 @@ real cost is entered when the task is done; the page of the task shows its cost,
 
 ## Materials and the stock
 
-In **Materials**, on the form and on the page of the task, list the stock items the task
+In **What you need**, on the form and on the page of the task, list the stock items the task
 needs and how many: three filters, two litres of paint. Only items of the
 [stock](stock.md) of the same home can be chosen; each is listed once. To remove a line
 from the form, set its stock item back to the dash; on the page, use **Remove**.

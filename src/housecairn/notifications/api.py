@@ -27,9 +27,7 @@ from housecairn.notifications.models import Channel, Device, Preference
 
 
 class WriteTokenOnly(permissions.BasePermission):
-    message = (
-        "This token lacks the right for this action: create one with Read, Write or Post events."
-    )
+    message = "This token lacks the right for this action: create one with Write."
 
     def has_permission(self, request: Request, view: Any) -> bool:
         if credential_of(request) is Credential.SESSION:

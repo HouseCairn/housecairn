@@ -8,9 +8,9 @@ The page has these parts:
 - the **type** and the **notes** of the room, then one row of actions, each button as wide
   as its text and the row going on to a second line when it must: **Edit the room**, the
   [QR label](qr-label.md) and **Report a problem**;
-- the **room memory**: paint (colour, brand, reference, batch, and the tin left over
+- **Paint and coverings**: paint (colour, brand, reference, batch, and the tin left over
   with its quantity and place, from the [stock](stock.md)), floor and wall coverings and
-  free notes, with **Edit the memory**. It is empty until you note something, and
+  free notes, with **Edit paint and coverings**. It is empty until you note something, and
   nothing in it is required;
 - the **stock** that concerns the room: the items listed on it, those compatible with
   one of its items and its paint left over, with their quantity, where they are kept and
