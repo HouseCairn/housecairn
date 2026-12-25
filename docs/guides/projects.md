@@ -79,7 +79,7 @@ the projects and the upkeep of the year together, room by room and project by pr
 
 ## Share
 
-Everyone in the home sees the same projects; members and managers change them, read-only
+Everyone in the home sees the same projects; members and managers change them, view-only
 members change nothing. The same data is available to scripts through the
 [API](../api/index.md) (`projects`, `budget-lines`, `quotes`, `project-files`,
 `project-links`, `project-tasks` and `envelope`), with the `read` and `write` scopes of an API token. The

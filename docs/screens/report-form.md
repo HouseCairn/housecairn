@@ -1,6 +1,6 @@
 # Report a problem
 
-The form at `/h/<home id>/reports/new/`. Every member of the home may use it, a read-only
+The form at `/h/<home id>/reports/new/`. Every member of the home may use it, a view-only
 one included; it is the only thing a view-only member writes. It is one tap from
 [Today](today.md), where **Report a problem** is under the title.
 

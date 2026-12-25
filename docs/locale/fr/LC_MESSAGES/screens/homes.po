@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "My homes"
 msgstr "Mes logements"
@@ -24,8 +24,8 @@ msgstr "Mes logements"
 msgid "The list of the homes you belong to, at `/h/`. Each name opens the page of that home; **Add a home** creates a new one, and **Restore a home** makes a new home from the archive of **Export all data** (see [Export and deletion](../administration/data.md)). A home that requires signing in through a provider you did not use in this session is marked, for example \"Company SSO required\"."
 msgstr "La liste des logements dont vous êtes membre, sur `/h/`. Chaque nom ouvre la page du logement ; **Ajouter un logement** en crée un, et **Restaurer un logement** crée un logement à partir de l'archive de **Exporter toutes les données** (voir [Export et suppression](../administration/data.md)). Un logement qui exige une connexion par un fournisseur que vous n'avez pas utilisé dans cette session est signalé, par exemple « Company SSO exigé »."
 
-msgid "A home that an owner [archived](home.md) is listed apart, under **Archived**, below the others: it is hidden from Today and from the home selector, and sends no reminder. Open it to change it or to bring it back."
-msgstr "Un logement qu'un propriétaire a [archivé](home.md) est listé à part, sous **Archivé**, sous les autres : il est masqué d'Aujourd'hui et du sélecteur de logement, et n'envoie aucun rappel. Ouvrez-le pour le modifier ou le remettre en service."
+msgid "A home that a manager [archived](home.md) is listed apart, under **Archived**, below the others: it is hidden from Today and from the home selector, and sends no reminder. Open it to change it or to bring it back."
+msgstr "Un logement qu'un gestionnaire a [archivé](home.md) est listé à part, sous **Archivé**, sous les autres : il est masqué d'Aujourd'hui et du sélecteur de logement, et n'envoie aucun rappel. Ouvrez-le pour le modifier ou le remettre en service."
 
 msgid "The example home of the [guide](guide.md), if you have one, comes after your other homes, marked **Example**. It is the only list of homes that shows it: the home selector, All homes of Today and the lists of the connected apps leave it out."
 msgstr "Le logement d'exemple du [guide](guide.md), si vous en avez un, vient après vos autres logements, marqué **Exemple**. C'est la seule liste de logements qui le montre : le sélecteur de logement, Tous les logements d'Aujourd'hui et les listes des applications connectées le laissent de côté."
@@ -41,3 +41,4 @@ msgstr "La liste est l'entrée **Mes logements** de [Plus](more.md), et son lien
 
 #~ msgid "The list of homes, on a computer."
 #~ msgstr "La liste des logements, sur ordinateur."
+

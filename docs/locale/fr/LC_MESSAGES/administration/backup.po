@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Data and backups"
 msgstr "Données et sauvegardes"
@@ -114,8 +114,8 @@ msgstr "(Le nom du volume est `<project>_housecairn-data` ; `docker volume ls` l
 msgid "**The database only**, with `python -m housecairn.entrypoint backup` (prints `/data/backups/db-<UTC date and time>.sqlite3`); then copy `/data/media/` as well, and keep the key apart."
 msgstr "**La base de données seule**, avec `python -m housecairn.entrypoint backup` (affiche `/data/backups/db-<date et heure UTC>.sqlite3`) ; copiez alors aussi `/data/media/`, et gardez la clé à part."
 
-msgid "The owners of a home can also keep their own copy of it: **Export all data**, which a restore makes a new home again ([Export and deletion](data.md))."
-msgstr "Les propriétaires d'un logement peuvent aussi en garder leur propre copie : **Exporter toutes les données**, qu'une restauration transforme de nouveau en logement ([Export et suppression](data.md))."
+msgid "The managers of a home can also keep their own copy of it: **Export all data**, which a restore makes a new home again ([Export and deletion](data.md))."
+msgstr "Les gestionnaires d'un logement peuvent aussi en garder leur propre copie : **Exporter toutes les données**, qu'une restauration transforme de nouveau en logement ([Export et suppression](data.md))."
 
 msgid "Restore"
 msgstr "Restaurer"

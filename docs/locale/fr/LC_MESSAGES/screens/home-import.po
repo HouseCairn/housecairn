@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Import tables"
 msgstr "Importer des tableaux"
 
-msgid "The page **Import tables** of a home, at `/h/<home id>/import/`, adds rows to the home from CSV files: rooms, items, tasks, stock and contractors. Owners and members open it from the page of the home, at the end of **Tables for a spreadsheet**; read-only members do not see it. Its back link leads to the page of the home."
-msgstr "La page **Importer des tableaux** d'un logement, à `/h/<home id>/import/`, ajoute au logement des lignes depuis des fichiers CSV : pièces, éléments, tâches, matériel et intervenants. Les propriétaires et les membres l'ouvrent depuis la page du logement, à la fin de **Tableaux pour un tableur** ; les membres en lecture seule ne la voient pas. Son lien de retour mène à la page du logement."
+msgid "The page **Import tables** of a home, at `/h/<home id>/import/`, adds rows to the home from CSV files: rooms, items, tasks, stock and contractors. Managers and members open it from the page of the home, at the end of **Tables for a spreadsheet**; view-only members do not see it. Its back link leads to the page of the home."
+msgstr "La page **Importer des tableaux** d'un logement, à `/h/<home id>/import/`, ajoute au logement des lignes depuis des fichiers CSV : pièces, éléments, tâches, matériel et intervenants. Les gestionnaires et les membres l'ouvrent depuis la page du logement, à la fin de **Tableaux pour un tableur** ; les membres en consultation ne la voient pas. Son lien de retour mène à la page du logement."
 
 msgid "The files"
 msgstr "Les fichiers"

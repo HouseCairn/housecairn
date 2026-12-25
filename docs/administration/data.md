@@ -91,7 +91,7 @@ of that name (case and extra spaces ignored) and, when the archive has none, add
 with the trade Other ([ADR 0058](../adr/0058-contract-provider-is-a-contractor.md)); an
 item with no provider has no contractor.
 
-Version 4 adds `archived_at` to the `home` of `data/homes.json`, the date and time an
+Version 4 adds `archived_at` to the `home` of `data/homes.json`, the date and time a
 manager archived the home or `null`
 ([ADR 0079](../adr/0079-lots-of-the-server-mode-of-the-mobile-app.md)). A version 3 or 2
 archive restores a home that is not archived; a version 4 archive of an archived home

@@ -91,7 +91,7 @@ item by the name of a supplier.
 
 ## Share
 
-Everyone in the home sees the same stock; members and managers change it, read-only
+Everyone in the home sees the same stock; members and managers change it, view-only
 members change nothing. The same data is available to scripts through the
 [API](../api/index.md) (`articles`, `suppliers` and `movements`), with the `read` and
 `write` scopes of an API token. The stock, the materials of the tasks and what each closing took are part of the

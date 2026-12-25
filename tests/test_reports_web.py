@@ -158,7 +158,7 @@ class TestLists:
         assert "Reported by me" in body
         assert "The tap drips" in body
         assert "Somebody else" not in body
-        assert "Reported by" not in body
+        assert "<dt>Reported by</dt>" not in body
 
     def test_a_writer_sees_the_open_ones_first_and_can_filter(
         self,

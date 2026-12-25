@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Stock and supplies"
 msgstr "Matériel et fournitures"
@@ -57,8 +57,8 @@ msgstr "La quantité ne se saisit jamais : c'est la somme des mouvements. Sur la
 msgid "A **count dated in the past** states what is on the shelf now: its difference is worked out against the whole stock at the moment you record it, wherever the date puts the line in the history. The date only places the line."
 msgstr "Un **compte daté dans le passé** dit ce qu'il y a sur l'étagère maintenant : son écart se calcule avec tout le stock au moment où vous l'enregistrez, quelle que soit la place que la date donne à la ligne dans l'historique. La date ne fait que placer la ligne."
 
-msgid "Set a **threshold** to see which items are running out: they carry a **Low** label, and **Low stock only** in the list keeps them."
-msgstr "Fixez un **seuil** pour voir quels articles s'épuisent : ils portent la mention **Bas**, et **Stock bas seulement** dans la liste les isole."
+msgid "Set a **threshold** to see which items are running out: they carry a **To buy** label, and **To buy** in the list keeps them."
+msgstr "Fixez un **seuil** pour voir quels articles s'épuisent : ils portent la mention **À racheter**, et **À racheter** dans la liste les isole."
 
 msgid "Let the tasks use the stock"
 msgstr "Laisser les tâches utiliser le matériel"
@@ -84,6 +84,6 @@ msgstr "Ajoutez un ou plusieurs fournisseurs à un article : le nom, leur réfé
 msgid "Share"
 msgstr "Partager"
 
-msgid "Everyone in the home sees the same stock; members and owners change it, read-only members change nothing. The same data is available to scripts through the [API](../api/index.md) (`articles`, `suppliers` and `movements`), with the `read` and `write` scopes of an API token. The stock, the materials of the tasks and what each closing took are part of the [export of the home](../administration/data.md), label photos included, and is erased with it."
-msgstr "Tout le monde dans le logement voit le même matériel ; les membres et les propriétaires le modifient, les membres en lecture seule ne modifient rien. Les mêmes données sont disponibles pour les scripts par l'[API](../api/index.md) (`articles`, `suppliers` et `movements`), avec les portées `read` et `write` d'un jeton d'API. Le matériel, les fournitures des tâches et ce que chaque clôture a pris font partie de l'[export du logement](../administration/data.md), photos d'étiquettes comprises, et sont effacés avec lui."
+msgid "Everyone in the home sees the same stock; members and managers change it, view-only members change nothing. The same data is available to scripts through the [API](../api/index.md) (`articles`, `suppliers` and `movements`), with the `read` and `write` scopes of an API token. The stock, the materials of the tasks and what each closing took are part of the [export of the home](../administration/data.md), label photos included, and is erased with it."
+msgstr "Tout le monde dans le logement voit le même matériel ; les membres et les gestionnaires le modifient, les membres en consultation ne modifient rien. Les mêmes données sont disponibles pour les scripts par l'[API](../api/index.md) (`articles`, `suppliers` et `movements`), avec les portées `read` et `write` d'un jeton d'API. Le matériel, les fournitures des tâches et ce que chaque clôture a pris font partie de l'[export du logement](../administration/data.md), photos d'étiquettes comprises, et sont effacés avec lui."
 

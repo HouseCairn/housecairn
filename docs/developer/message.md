@@ -7,16 +7,15 @@ then everywhere it is quoted, in the same round of pull requests.
 
 ## Headline
 
-Plan your home's maintenance and renovation work, room by room.
+Your home's upkeep, remembered for you.
 
 ## Paragraph
 
-HouseCairn keeps the list of everything your house needs, from recurring upkeep
-such as the smoke detector battery to projects such as repainting the living
-room. For each job it knows the room, the date, the supplies and the planned
-cost, and anyone in the household marks it done in one tap. It is free software
-that you host yourself, works on its own, and connects to Home Assistant if you
-use it.
+HouseCairn is the upkeep logbook for your home: tasks by room and appliance,
+reminders, and what to buy. For each job it knows the room, the date and the
+supplies, and anyone in the household marks it done in one tap. Projects, quotes
+and budget come second. It is free software that you host yourself, works on its
+own, and connects to Home Assistant if you use it.
 
 ## Examples
 

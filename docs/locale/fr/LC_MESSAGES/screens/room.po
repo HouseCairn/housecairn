@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Room"
 msgstr "Pièce"
@@ -33,8 +33,8 @@ msgstr "le **type** et les **notes** de la pièce, puis une rangée d'actions, c
 msgid "the **room memory**: paint (colour, brand, reference, batch, and the tin left over with its quantity and place, from the [stock](stock.md)), floor and wall coverings and free notes, with **Edit the memory**. It is empty until you note something, and nothing in it is required;"
 msgstr "la **mémoire de la pièce** : peinture (couleur, marque, référence, lot, et le pot restant avec sa quantité et son emplacement, tirés du [matériel](stock.md)), revêtements de sol et de mur et notes libres, avec **Modifier la mémoire**. Elle est vide tant que vous ne notez rien, et rien n'y est obligatoire ;"
 
-msgid "the **stock** that concerns the room: the items listed on it, those compatible with one of its items and its paint left over, with their quantity, where they are kept and a **Low stock** label;"
-msgstr "le **matériel** qui concerne la pièce : les articles rattachés à elle, ceux compatibles avec l'un de ses éléments et sa peinture restante, avec leur quantité, l'endroit où ils sont rangés et la mention **Stock bas** ;"
+msgid "the **stock** that concerns the room: the items listed on it, those compatible with one of its items and its paint left over, with their quantity, where they are kept and a **To buy** label;"
+msgstr "le **stock** qui concerne la pièce : les articles rattachés à elle, ceux compatibles avec l'un de ses équipements et sa peinture restante, avec leur quantité, l'endroit où ils sont rangés et la mention **À racheter** ;"
 
 msgid "**Photos** of the room in one list, with **Add a photo**, see [Add a photo](photo-form.md). Each photo shows its category (**General**, **Behind the walls**, **Before the work**, **After the work** or **Other**), and the chips above the list keep one category (`?category=`). **Behind the walls** are the photos of pipes and cables taken before a wall was closed, to know where not to drill;"
 msgstr "Les **photos** de la pièce en une seule liste, avec **Ajouter une photo**, voir [Ajouter une photo](photo-form.md). Chaque photo affiche sa catégorie (**Général**, **Derrière les murs**, **Avant les travaux**, **Après les travaux** ou **Autre**), et les pastilles au-dessus de la liste gardent une catégorie (`?category=`). **Derrière les murs** désigne les photos de tuyaux et de câbles prises avant la fermeture d'un mur, pour savoir où ne pas percer ;"
@@ -42,14 +42,14 @@ msgstr "Les **photos** de la pièce en une seule liste, avec **Ajouter une photo
 msgid "the **items** in the room, with **Add an item**;"
 msgstr "les **éléments** de la pièce, avec **Ajouter un élément** ;"
 
-msgid "the open **tasks** of the room, with **Add a task** and **Add from a template**, which opens the [library of templates](task-templates.md) with this room already chosen."
-msgstr "les **tâches** ouvertes de la pièce, avec **Ajouter une tâche** et **Ajouter depuis un modèle**, qui ouvre la [bibliothèque de modèles](task-templates.md) avec cette pièce déjà choisie."
+msgid "the open **tasks** of the room, with **Add a task** and **Add common tasks**, which opens the [library of templates](task-templates.md) with this room already chosen."
+msgstr "les **tâches** ouvertes de la pièce, avec **Ajouter une tâche** et **Ajouter des tâches courantes**, qui ouvre la [bibliothèque de tâches courantes](task-templates.md) avec cette pièce déjà choisie."
 
 msgid "**Delete the room** (in the edit form) asks for confirmation. Deleting a room also deletes its items and their photos; they disappear from every screen and from the API."
 msgstr "**Supprimer la pièce** (dans le formulaire de modification) demande confirmation. Supprimer une pièce supprime aussi ses éléments et leurs photos ; ils disparaissent de tous les écrans et de l'API."
 
-msgid "**QR label** opens the [label](qr-label.md) of this room; **Make a QR label** makes it when there is none, for members who may write. Read-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this room; every member sees it, read-only members included."
-msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cette pièce ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en lecture seule voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cette pièce ; chaque membre le voit, lecteurs compris."
+msgid "**QR label** opens the [label](qr-label.md) of this room; **Make a QR label** makes it when there is none, for members who may write. View-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this room; every member sees it, view-only members included."
+msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cette pièce ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en consultation voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cette pièce ; chaque membre le voit, membres en consultation compris."
 
 msgid "The link at the top leads back to the screen the room was opened from, and to the list of rooms otherwise. A task or an item added from this page comes back to it."
 msgstr "Le lien du haut ramène à l'écran d'où la pièce a été ouverte, et à la liste des pièces sinon. Une tâche ou un élément ajouté depuis cette page y revient."
@@ -57,8 +57,8 @@ msgstr "Le lien du haut ramène à l'écran d'où la pièce a été ouverte, et 
 msgid "**Budget of the room**, at the bottom of the page, shows what is planned for the room this year and what is used of it: its share of the projects counted this year, and the upkeep of its tasks. **See the budget detail** opens the [budget of the room](budget-rooms.md#budget-of-one-room), whose link at the top comes back here."
 msgstr "**Budget de la pièce**, en bas de la page, montre ce qui est prévu pour la pièce cette année et ce qui en est utilisé : sa part des projets comptés cette année, et l'entretien de ses tâches. **Voir le détail du budget** ouvre le [budget de la pièce](budget-rooms.md#budget-of-one-room), dont le lien du haut ramène ici."
 
-msgid "Members and owners change the room; read-only members see it all and change nothing. An address that does not exist, or that belongs to a home you are not a member of, answers the same \"Page not found\"."
-msgstr "Les membres et les propriétaires modifient la pièce ; les membres en lecture seule voient tout et ne modifient rien. Une adresse qui n'existe pas, ou qui appartient à un logement dont vous n'êtes pas membre, donne la même réponse « Page introuvable »."
+msgid "Members and managers change the room; view-only members see it all and change nothing. An address that does not exist, or that belongs to a home you are not a member of, answers the same \"Page not found\"."
+msgstr "Les membres et les gestionnaires modifient la pièce ; les membres en consultation voient tout et ne modifient rien. Une adresse qui n'existe pas, ou qui appartient à un logement dont vous n'êtes pas membre, donne la même réponse « Page introuvable »."
 
 #~ msgid "**Open walls**: photos taken before a wall or a duct was closed, to find where the cables and pipes run;"
 #~ msgstr "les **murs ouverts** : des photos prises avant la fermeture d'un mur ou d'une gaine, pour retrouver où passent câbles et tuyaux ;"

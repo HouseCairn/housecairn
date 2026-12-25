@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Rooms and items"
 msgstr "Pièces et éléments"
@@ -69,8 +69,9 @@ msgstr "La limite par défaut est de 10 Mo par photo. L'administrateur la modifi
 msgid "Search and share"
 msgstr "Rechercher et partager"
 
-msgid "The search field of the room list finds a room or an item by its name. Everyone in the home sees the same rooms; read-only members see everything and change nothing. The address of a room or of an item never changes, whatever you rename or move, and opens only for signed-in members of the home."
-msgstr "Le champ de recherche de la liste des pièces trouve une pièce ou un élément par son nom. Tout le monde dans le logement voit les mêmes pièces ; les membres en lecture seule voient tout et ne modifient rien. L'adresse d'une pièce ou d'un élément ne change jamais, quoi qu'on renomme ou déplace, et ne s'ouvre que pour les membres connectés du logement."
+msgid "The search field of the room list finds a room or an item by its name. Everyone in the home sees the same rooms; view-only members see everything and change nothing. The address of a room or of an item never changes, whatever you rename or move, and opens only for signed-in members of the home."
+msgstr "Le champ de recherche de la liste des pièces trouve une pièce ou un élément par son nom. Tout le monde dans le logement voit les mêmes pièces ; les membres en consultation voient tout et ne modifient rien. L'adresse d'une pièce ou d'un élément ne change jamais, quoi qu'on renomme ou déplace, et ne s'ouvre que pour les membres connectés du logement."
 
 msgid "The same data is available to scripts and integrations through the [API](../api/index.md): rooms, items and photos, with the `read` and `write` scopes of an API token."
 msgstr "Les mêmes données sont accessibles aux scripts et aux intégrations par l'[API](../api/index.md) : pièces, éléments et photos, avec les portées `read` et `write` d'un jeton d'API."
+

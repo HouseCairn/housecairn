@@ -32,7 +32,7 @@ from the API.
 **QR label** opens the [label](qr-label.md) of this room; **Make a QR label** makes it
 when there is none, for members who may write. View-only members see the label and
 print it. **Report a problem** opens the [report form](report-form.md) with the
-**Where?** list already filled in with this room; every member sees it, read-only
+**Where?** list already filled in with this room; every member sees it, view-only
 members included.
 
 The link at the top leads back to the screen the room was opened from, and to the

@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Stock item"
 msgstr "Article"
@@ -24,8 +24,8 @@ msgstr "Article"
 msgid "One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`."
 msgstr "Un article du [matériel](stock.md), à `/h/<id du logement>/stock/<id de l'article>/`."
 
-msgid "**The quantity** at the top is the sum of the movements below; it is stored nowhere else. A **Low stock** label shows when it is at or below the threshold. The **Unit price** is shown with the threshold when there is one."
-msgstr "**La quantité**, en haut, est la somme des mouvements ci-dessous ; elle n'est stockée nulle part ailleurs. La mention **Stock bas** s'affiche quand elle est au seuil ou en dessous. Le **Prix unitaire** est affiché avec le seuil quand il y en a un."
+msgid "**The quantity** at the top is the sum of the movements below; it is stored nowhere else. A **To buy** label shows when it is at or below the threshold. The **Unit price** is shown with the threshold when there is one."
+msgstr "**La quantité**, en haut, est la somme des mouvements ci-dessous ; elle n'est stockée nulle part ailleurs. La mention **À racheter** s'affiche quand elle est au seuil ou en dessous. Le **Prix unitaire** est affiché avec le seuil quand il y en a un."
 
 msgid "**Record a movement** takes a quantity, a date (today by default) and a note, then one button: **Add to stock** (an entry), **Take from stock** (an exit) or **Set the count** (an inventory: you state what you counted on the shelf and the stock is corrected to it). Taking more than what is in stock is refused (a task marked done is the exception: the stock stops at zero). A movement is never changed or deleted: a mistake is corrected by a new movement."
 msgstr "**Enregistrer un mouvement** prend une quantité, une date (aujourd'hui par défaut) et une note, puis un bouton : **Ajouter au stock** (une entrée), **Sortir du stock** (une sortie) ou **Fixer le compte** (un inventaire : vous dites ce que vous avez compté sur l'étagère et le stock est corrigé en conséquence). Sortir plus que ce qu'il y a en stock est refusé (une tâche marquée faite fait exception : le stock s'arrête à zéro). Un mouvement n'est jamais modifié ni supprimé : une erreur se corrige par un nouveau mouvement."
@@ -48,11 +48,11 @@ msgstr "**La photo de l'étiquette** s'affiche s'il y en a une. Son adresse, `/h
 msgid "**Edit the stock item** opens the [form](stock-item-form.md), where **Delete the stock item** asks for confirmation and removes the item, its suppliers and its movements from the screens and the API."
 msgstr "**Modifier l'article** ouvre le [formulaire](stock-item-form.md), où **Supprimer l'article** demande confirmation et retire l'article, ses fournisseurs et ses mouvements des écrans et de l'API."
 
-msgid "**QR label** opens the [label](qr-label.md) of this stock item; **Make a QR label** makes it when there is none, for members who may write. Read-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with this stock item as the place; every member sees it, read-only members included."
-msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet article ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en lecture seule voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec cet article comme lieu ; chaque membre le voit, lecteurs compris."
+msgid "**QR label** opens the [label](qr-label.md) of this stock item; **Make a QR label** makes it when there is none, for members who may write. View-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with this stock item as the place; every member sees it, view-only members included."
+msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet article ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en consultation voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec cet article comme lieu ; chaque membre le voit, membres en consultation compris."
 
-msgid "Read-only members see everything and none of the buttons that change it."
-msgstr "Les membres en lecture seule voient tout et aucun des boutons qui modifient."
+msgid "View-only members see everything and none of the buttons that change it."
+msgstr "Les membres en consultation voient tout et aucun des boutons qui modifient."
 
 msgid "The link at the top leads back to the screen the stock item was opened from (a room, an item, a task, the stock), and to the stock otherwise. Recording a movement brings you back to the same place on the page, and the link at the top still leads to that screen. Deleting the stock item leads back to that screen too, or to the stock when it was the stock item itself."
 msgstr "Le lien du haut ramène à l'écran d'où l'article a été ouvert (une pièce, un élément, une tâche, le stock), et au stock sinon. Enregistrer un mouvement vous ramène au même endroit de la page, et le lien du haut mène toujours à cet écran. Supprimer l'article ramène aussi à cet écran, ou au stock quand c'était l'article lui-même."

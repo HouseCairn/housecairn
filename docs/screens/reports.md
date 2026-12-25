@@ -12,5 +12,5 @@ name; two people of one name are told apart by their address in brackets). A row
 A view-only member opens the same address as **My reports**: they see the reports they
 made and no others.
 
-**Report a problem** opens the [form](report-form.md); every member has it, read-only
+**Report a problem** opens the [form](report-form.md); every member has it, view-only
 members included.

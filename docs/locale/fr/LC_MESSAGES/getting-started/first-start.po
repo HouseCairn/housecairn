@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "First start"
 msgstr "Premier démarrage"
@@ -69,8 +69,8 @@ msgstr "Se connecter"
 msgid "Open the address of your instance and sign in with the account you created."
 msgstr "Ouvrez l'adresse de votre instance et connectez-vous avec le compte que vous avez créé."
 
-msgid "After signing in, HouseCairn shows the list of your homes. A new instance has none, and there is no screen to create one yet."
-msgstr "Après la connexion, HouseCairn affiche la liste de vos logements. Une nouvelle instance n'en a aucun, et il n'existe pas encore d'écran pour en créer un."
+msgid "The first account opens the administration of the server. To create your first home, go to the start page and choose **Add a home**: a name, a currency, and the equipment to start from. See [Add a home](../screens/new-home.md)."
+msgstr "Le premier compte ouvre l'administration du serveur. Pour créer votre premier logement, allez à la page d'accueil et choisissez **Ajouter un logement** : un nom, une devise et les équipements de départ. Voir [Ajouter un logement](../screens/new-home.md)."
 
 #~ msgid "The sign-in page, on a computer."
 #~ msgstr "La page de connexion, sur ordinateur."
@@ -80,4 +80,7 @@ msgstr "Après la connexion, HouseCairn affiche la liste de vos logements. Une n
 
 #~ msgid "A local account"
 #~ msgstr "Un compte local"
+
+#~ msgid "After signing in, HouseCairn shows the list of your homes. A new instance has none, and there is no screen to create one yet."
+#~ msgstr "Après la connexion, HouseCairn affiche la liste de vos logements. Une nouvelle instance n'en a aucun, et il n'existe pas encore d'écran pour en créer un."
 

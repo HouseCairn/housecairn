@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Item"
 msgstr "Élément"
@@ -27,8 +27,8 @@ msgstr "Un équipement ou une surface (un mur, un sol), sur `/h/<home id>/items/
 msgid "The page shows what you noted: brand and model, serial number, purchase and installation dates, the manufacturer's warranty (a label with its end tells whether it is still running, then its duration, its start and who gives it), the maintenance contract (its provider is a link to the [sheet](contractor.md) of the contractor, then the number and the link of the contract), notes, then the links and the photos of the item; an item with no photo shows a dashed frame, *No photo yet.*, and **Add a photo** under it. Only what is filled in is shown. The actions are one row of buttons, each as wide as its text, going on to a second line when it must: **Edit the item**, which opens the [item form](item-form.md), the QR label and **Report a problem**."
 msgstr "La page montre ce que vous avez noté : marque et modèle, numéro de série, dates d'achat et de pose, la garantie constructeur (une étiquette avec sa fin indique si elle court encore, puis sa durée, son départ et qui la donne), le contrat d'entretien (son prestataire est un lien vers la [fiche](contractor.md) de l'intervenant, puis le numéro et le lien du contrat), les notes, puis les liens et les photos de l'élément ; un élément sans photo montre un cadre en pointillés, *Aucune photo pour l'instant.*, avec **Ajouter une photo** dessous. Seul ce qui est renseigné s'affiche. Les actions forment une rangée de boutons, chacun de la largeur de son texte, qui passe à une deuxième ligne quand il le faut : **Modifier l'élément**, qui ouvre le [formulaire de l'élément](item-form.md), l'étiquette QR et **Signaler un problème**."
 
-msgid "**Materials** lists the stock items that fit the item: the name, the quantity in stock with its unit and the unit price when there is one; each opens the [stock item](stock-item.md). It is the same link as the **Compatible items** of the stock item, seen from the equipment. Members and owners have three actions there:"
-msgstr "**Matériel** liste les articles du stock qui conviennent à l'élément : le nom, la quantité en stock avec son unité et le prix unitaire quand il y en a un ; chacun ouvre l'[article](stock-item.md). C'est le même lien que les **Éléments compatibles** de l'article, vu depuis l'équipement. Les membres et les propriétaires y ont trois actions :"
+msgid "**Stock items** lists the stock items that fit the item: the name, the quantity in stock with its unit and the unit price when there is one; each opens the [stock item](stock-item.md). It is the same link as the **Compatible items** of the stock item, seen from the equipment. Members and managers have three actions there:"
+msgstr "**Articles** liste les articles du stock qui conviennent à l'équipement : le nom, la quantité en stock avec son unité et le prix unitaire quand il y en a un ; chacun ouvre l'[article](stock-item.md). C'est le même lien que les **Équipements compatibles** de l'article, vu depuis l'équipement. Les membres et les gestionnaires y ont trois actions :"
 
 msgid "**Link a stock item** opens a page with the search field of the home's stock items that are not linked yet (without JavaScript, the list itself); pick one or several, then **Link**."
 msgstr "**Lier un article** ouvre une page avec le champ de recherche des articles du logement pas encore liés (sans JavaScript, la liste elle-même) ; choisissez-en un ou plusieurs, puis **Lier**."
@@ -39,17 +39,17 @@ msgstr "**Nouvel article** ouvre le [formulaire d'un article](stock-item-form.md
 msgid "**Remove**, under a stock item, takes the link away. The stock item, its quantity and its movements stay in the stock."
 msgstr "**Retirer**, sous un article, enlève le lien. L'article, sa quantité et ses mouvements restent dans le stock."
 
-msgid "Read-only members see the section and none of the buttons."
-msgstr "Les membres en lecture seule voient la section et aucun des boutons."
+msgid "View-only members see the section and none of the buttons."
+msgstr "Les membres en consultation voient la section et aucun des boutons."
 
 msgid "The maintenance log and the cost of ownership of an item arrive with the tasks: there is no tab for them yet."
 msgstr "Le journal d'entretien et le coût de possession d'un élément arrivent avec les tâches : il n'y a pas encore d'onglet pour eux."
 
-msgid "**QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it when there is none, for members who may write. Read-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this item; every member sees it, read-only members included."
-msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet élément ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en lecture seule voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cet élément ; chaque membre le voit, lecteurs compris."
+msgid "**QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it when there is none, for members who may write. View-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this item; every member sees it, view-only members included."
+msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet élément ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en consultation voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cet élément ; chaque membre le voit, membres en consultation compris."
 
-msgid "**Delete the item** (in the edit form) asks for confirmation, then leads to the room of the item. The link at the top leads back to the screen the item was opened from, and to its room otherwise. Members and owners change the item; read-only members see it all and change nothing."
-msgstr "**Supprimer l'élément** (dans le formulaire de modification) demande confirmation, puis mène à la pièce de l'élément. Le lien du haut ramène à l'écran d'où l'élément a été ouvert, et à sa pièce sinon. Les membres et les propriétaires modifient l'élément ; les membres en lecture seule voient tout et ne modifient rien."
+msgid "**Delete the item** (in the edit form) asks for confirmation, then leads to the room of the item. The link at the top leads back to the screen the item was opened from, and to its room otherwise. Members and managers change the item; view-only members see it all and change nothing."
+msgstr "**Supprimer l'élément** (dans le formulaire de modification) demande confirmation, puis mène à la pièce de l'élément. Le lien du haut ramène à l'écran d'où l'élément a été ouvert, et à sa pièce sinon. Les membres et les gestionnaires modifient l'élément ; les membres en consultation voient tout et ne modifient rien."
 
 #~ msgid "**QR label** and **Report a problem** sit under the facts. **QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it when there is none, for members who may write. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this item; every member sees it, read-only members included."
 #~ msgstr "**Étiquette QR** et **Signaler un problème** se trouvent sous les informations. **Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet élément ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cet élément ; tous les membres le voient, lecteurs compris."

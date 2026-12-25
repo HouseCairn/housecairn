@@ -17,12 +17,12 @@ planned when it was marked done
 ([ADR 0090](../adr/0090-real-cost-counts-the-stock-used.md),
 [ADR 0091](../adr/0091-a-task-done-with-nothing-typed-pays-its-plan.md)). A task done with
 no cost typed, no budget planned and no stock of value taken is counted in the plan with
-nothing paid, and flagged **done without a cost**, so the gap does not look better than it
+nothing paid, and flagged **done without a cost**, so what is left does not look better than it
 is. **Paid in all** is every cost, any year; the file adds **Of which stock used** and **Of
 which estimated (no amount entered)**. The table shows
 **Planned**, **Paid** with the gauge, and **Left** in words, but no **Committed**: a task
 has no quote, so nothing is committed on it. The gauge reads the share of the planned amount paid (**80 % paid**). The projects and
-the rooms keep both columns. Tasks without
+the rooms keep it. Tasks without
 an estimate or a cost are not listed; the page counts them. **How it is counted**, under the
 table and closed by default, holds these rules in short. With no task to list, the page says
 so and offers **Add a task** (managers and members). A row opens the task, whose page
