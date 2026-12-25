@@ -9,7 +9,7 @@ and four tabs: **Open** (the default), **Closed** (resolved or closed without ac
 Each row shows what is wrong, where, its state, its date and who reported it (by
 name; two people of one name are told apart by their address in brackets). A row opens the [report](report.md).
 
-A view-only member opens the same address as **My reports**: they see the reports they
+A view-only member opens the same address as **Reported by me**: they see the reports they
 made and no others.
 
 **Report a problem** opens the [form](report-form.md); every member has it, view-only

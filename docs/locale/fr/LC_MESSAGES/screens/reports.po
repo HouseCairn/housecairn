@@ -27,7 +27,7 @@ msgstr "Les problèmes signalés dans un logement, sur `/h/<id du logement>/repo
 msgid "For members who may write, the page lists every report of the home, the newest first, and four tabs: **Open** (the default), **Closed** (resolved or closed without action), **All** and **Mine**. A report that was made into a task is in **All**, not in **Open**. Each row shows what is wrong, where, its state, its date and who reported it (by name; two people of one name are told apart by their address in brackets). A row opens the [report](report.md)."
 msgstr "Pour les membres qui peuvent écrire, la page liste tous les signalements du logement, le plus récent d'abord, et quatre onglets : **Ouverts** (par défaut), **Classés** (résolus ou classés sans suite), **Tous** et **Les miens**. Un signalement transformé en tâche est dans **Tous**, pas dans **Ouverts**. Chaque ligne montre ce qui ne va pas, où, son état, sa date et qui l'a signalé (par son nom ; deux personnes de même nom se distinguent par leur adresse entre parenthèses). Une ligne ouvre le [signalement](report.md)."
 
-msgid "A view-only member opens the same address as **My reports**: they see the reports they made and no others."
+msgid "A view-only member opens the same address as **Reported by me**: they see the reports they made and no others."
 msgstr "Un membre en consultation ouvre la même adresse sous le titre **Signalés par moi** : il voit les problèmes qu'il a signalés et aucun autre."
 
 msgid "**Report a problem** opens the [form](report-form.md); every member has it, view-only members included."
