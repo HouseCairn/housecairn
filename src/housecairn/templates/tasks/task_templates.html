@@ -31,6 +31,6 @@
       <p>{{ form.due_on.label_tag }} {{ form.due_on }} <span class="small">{{ form.due_on.help_text }}</span> {{ form.due_on.errors }}</p>
     </section>
     <button type="submit" class="button-block">{% translate "Add the tasks" %}</button>
-    {% back_href parent as cancel %}<a class="button button-secondary button-block" href="{{ cancel }}">{% translate "Cancel" %}</a>
+    {% back_href parent as cancel %}<a data-discard class="button button-secondary button-block" href="{{ cancel }}">{% translate "Cancel" %}</a>
   </form>
 {% endblock content %}

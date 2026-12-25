@@ -74,7 +74,7 @@
     {% if compare %}
       <div class="button-row">
         <button type="submit">{% translate "Compare the ticked projects" %}</button>
-        <a class="button button-secondary" href="{{ done_url }}">{% translate "Cancel" %}</a>
+        <a data-discard class="button button-secondary" href="{{ done_url }}">{% translate "Cancel" %}</a>
       </div>
     </form>
     {% elif total > 1 %}

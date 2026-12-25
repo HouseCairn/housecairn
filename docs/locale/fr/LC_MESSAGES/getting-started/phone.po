@@ -3,7 +3,6 @@
 # This file is distributed under the same license as the HouseCairn package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: HouseCairn \n"
@@ -45,8 +44,8 @@ msgstr "[Rejoindre la bêta iOS via TestFlight](https://testflight.apple.com/joi
 msgid "Without a connection"
 msgstr "Sans connexion"
 
-msgid "Today and the task list of your home are kept on the phone each time you open them with a connection. Without one, they show as they were then, under the banner **Offline: data from** followed by the date and time; the buttons that change something, **Done** and the forms, are off until the connection is back. Nothing is saved for later. Any other page shows that it was not saved."
-msgstr "Aujourd'hui et la liste des tâches de votre logement sont gardées sur le téléphone chaque fois que vous les ouvrez avec une connexion. Sans connexion, elles s'affichent telles qu'elles étaient alors, sous le bandeau **Hors ligne : données du** suivi de la date et de l'heure ; les boutons qui modifient quelque chose, **Fait** et les formulaires, sont désactivés jusqu'au retour de la connexion. Rien n'est mis de côté pour plus tard. Toute autre page indique qu'elle n'a pas été enregistrée."
+msgid "Today and the task list of your home are kept on the phone each time you open them with a connection. Without one, they show as they were then, under the banner **Offline: data from** followed by the date and time; the buttons that change something, **Done** and the forms, are off until the connection is back. Nothing is saved for later. Any other page shows that it was not saved. If the connection drops just after a tap on **Done**, the page says **Could not reach the server. Reload the page to see whether it was saved.**: the server may have done the work before the answer was lost, so reload the page and tap again only if the task is still there."
+msgstr "Aujourd'hui et la liste des tâches de votre logement sont gardées sur le téléphone chaque fois que vous les ouvrez avec une connexion. Sans connexion, elles s'affichent telles qu'elles étaient alors, sous le bandeau **Hors ligne : données du** suivi de la date et de l'heure ; les boutons qui modifient quelque chose, **Fait** et les formulaires, sont désactivés jusqu'au retour de la connexion. Rien n'est mis de côté pour plus tard. Toute autre page indique qu'elle n'a pas été enregistrée. Si la connexion tombe juste après un appui sur **Fait**, la page affiche **Serveur injoignable. Rechargez la page pour voir si c'est enregistré.** : le serveur a pu faire le travail avant que la réponse ne se perde ; rechargez la page et n'appuyez de nouveau que si la tâche est toujours là."
 
 msgid "What is kept belongs to you alone: signing out deletes it, and so does another person signing in on the same phone. The other homes are never kept, only the one you opened last."
 msgstr "Ce qui est gardé n'appartient qu'à vous : la déconnexion le supprime, tout comme la connexion d'une autre personne sur le même téléphone. Les autres logements ne sont jamais gardés, seulement le dernier que vous avez ouvert."

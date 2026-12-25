@@ -60,7 +60,7 @@
         <input type="hidden" name="confirm" value="1">
         <button type="submit" class="button-block">{% blocktranslate trimmed count count=report.accepted %}Import {{ count }} row{% plural %}Import {{ count }} rows{% endblocktranslate %}</button>
       {% endif %}
-      {% back_href parent as cancel %}<a class="button button-secondary button-block" href="{{ cancel }}">{% translate "Cancel" %}</a>
+      {% back_href parent as cancel %}<a data-discard class="button button-secondary button-block" href="{{ cancel }}">{% translate "Cancel" %}</a>
     </form>
   {% endif %}
 {% endblock content %}

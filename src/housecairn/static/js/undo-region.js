@@ -11,8 +11,9 @@
   var root = document.documentElement;
 
   function measure() {
+    // The banner of an action and the message of a failed request may stand together.
     var banner = region.querySelector(".undo-banner");
-    root.style.setProperty("--hc-undo-height", (banner ? banner.offsetHeight : 0) + "px");
+    root.style.setProperty("--hc-undo-height", (banner ? region.offsetHeight : 0) + "px");
   }
 
   // The region changes size when its content is swapped and when the screen is resized.
