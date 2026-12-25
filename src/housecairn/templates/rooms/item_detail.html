@@ -35,33 +35,33 @@
     </div>
   </section>
 
-  {% if item.links %}
-    <h2>{% translate "Links" %}</h2>
+  {% open_occurrences_for item as task_rows %}
+  {% if task_rows or can_write %}
+  <h2>{% translate "To do here" %}</h2>
+  {% if task_rows %}
     <ul class="card-list">
-      {% for link in item.links %}
+      {% for occurrence in task_rows %}
         <li>
-          <a class="row" href="{{ link.url }}" rel="noopener noreferrer nofollow">
+          <a class="row" href="{% url_with_next 'tasks:detail' home_id=home.id task_id=occurrence.task_id %}">
             <span class="row-body">
-              <span class="row-title">{% firstof link.label link.url %}</span>
-              {% if link.label %}<span class="row-text">{{ link.url }}</span>{% endif %}
+              <span class="row-title">{{ occurrence.task.title }}</span>
+              <span class="row-text">{% if occurrence.due_on %}{{ occurrence.due_on|day }}{% else %}{% translate "No date" %}{% endif %}</span>
             </span>
+            {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
         </li>
       {% endfor %}
     </ul>
-  {% endif %}
-
-  <h2>{% translate "Photos" %}</h2>
-  {% if photos %}
-    {% include "rooms/_photos.html" with photos=photos label=item.name %}
   {% else %}
-    <p class="empty">{% translate "No photo yet." %}</p>
+    <p class="empty">{% translate "No task for this yet." %}</p>
   {% endif %}
   {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url 'rooms:item-photo-add' home_id=home.id item_id=item.id %}">{% translate "Add a photo" %}</a>
+    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:create' home_id=home.id q_item=item.id %}">{% translate "Add a task" %}</a>
+  {% endif %}
   {% endif %}
 
   {% item_articles item as stock_rows %}
+  {% if stock_rows or can_write %}
   <h2 id="stock">{% translate "Stock items" context "equipment section" %}</h2>
   {% if stock_rows %}
     <ul class="card-list">
@@ -92,32 +92,54 @@
       <a class="button button-secondary" href="{% url_with_next 'stock:item-create' home_id=home.id item_id=item.id %}">{% translate "New stock item" %}</a>
     </div>
   {% endif %}
+  {% endif %}
 
-  {% open_occurrences_for item as task_rows %}
-  <h2>{% translate "Tasks" %}</h2>
-  {% if task_rows %}
+  {% if item.links %}
+    <h2>{% translate "Links" %}</h2>
     <ul class="card-list">
-      {% for occurrence in task_rows %}
+      {% for link in item.links %}
+        <li>
+          <a class="row" href="{{ link.url }}" rel="noopener noreferrer nofollow">
+            <span class="row-body">
+              <span class="row-title">{% firstof link.label link.url %}</span>
+              {% if link.label %}<span class="row-text">{{ link.url }}</span>{% endif %}
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <h2>{% translate "Photos" %}</h2>
+  {% if photos %}
+    {% include "rooms/_photos.html" with photos=photos label=item.name %}
+  {% else %}
+    <p class="empty">{% translate "No photo yet." %}</p>
+  {% endif %}
+  {% if can_write %}
+    <a class="button button-secondary button-block" href="{% url 'rooms:item-photo-add' home_id=home.id item_id=item.id %}">{% translate "Add a photo" %}</a>
+  {% endif %}
+
+  {# Done on this item, most recent first, with the real cost of each (docs/adr/0050). #}
+  {% if journal %}
+    <h2>{% translate "History" %}</h2>
+    <p class="history-total">
+      {% blocktranslate count counter=journal_cost.count %}{{ counter }} entry{% plural %}{{ counter }} entries{% endblocktranslate %}
+      {% if journal_cost.with_cost %} · {% blocktranslate with total=journal_cost.total|money:home.currency %}real cost: {{ total }}{% endblocktranslate %}{% if journal_per_year is not None %} · {% blocktranslate with amount=journal_per_year|money:home.currency %}about {{ amount }} a year{% endblocktranslate %}{% endif %}{% endif %}
+    </p>
+    <ul class="card-list">
+      {% for occurrence in journal %}
         <li>
           <a class="row" href="{% url_with_next 'tasks:detail' home_id=home.id task_id=occurrence.task_id %}">
             <span class="row-body">
               <span class="row-title">{{ occurrence.task.title }}</span>
-              <span class="row-text">{% if occurrence.due_on %}{{ occurrence.due_on|day }}{% else %}{% translate "No date" %}{% endif %}</span>
+              <span class="pill {% if occurrence.status == 'done' %}pill-success{% else %}pill-ghost{% endif %}">{{ occurrence.get_status_display }} · {{ occurrence.closed_on|day }}</span>
+              {% if occurrence.cost.total is not None %}<span class="row-text">{{ occurrence.cost.total|money:home.currency }}</span>{% endif %}
             </span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No task for this yet." %}</p>
-  {% endif %}
-  {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:create' home_id=home.id q_item=item.id %}">{% translate "Add a task" %}</a>
-  {% endif %}
-
-  {% comment %}Maintenance log and cost of ownership: shown once the tasks exist (`journal`).{% endcomment %}
-  {% if journal %}
-    <h2>{% translate "History" %}</h2>
   {% endif %}
 {% endblock content %}

@@ -14,8 +14,8 @@
       {% if task.priority == "high" %}<span class="pill pill-warning">{% translate "High priority" %}</span>{% elif task.priority == "low" %}<span class="pill pill-ghost">{% translate "Low priority" %}</span>{% endif %}
       {% if task.repeats %}<span class="pill pill-info">{{ task|repeat_summary }}</span>{% endif %}
     </div>
-    <h1>{{ task.title }}</h1>
     {% task_project task home %}
+    <h1>{{ task.title }}</h1>
     <p class="small">
       {% if task.room %}<a href="{% url_with_next 'rooms:detail' home_id=home.id room_id=task.room_id %}">{{ task.room.name }}</a>{% endif %}{% if task.item %}{% if task.room %} · {% endif %}<a href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=task.item_id %}">{{ task.item.name }}</a>{% endif %}{% if task.assignee %}{% if task.room or task.item %} · {% endif %}{% blocktranslate with person=task.assignee|person %}assigned to {{ person }}{% endblocktranslate %}{% endif %}
     </p>
@@ -69,6 +69,9 @@
     </dl>
   </section>
 
+  <h2>{% translate "What you need" %}</h2>
+  {% include "tasks/_materials.html" %}
+
   {% if task.procedure %}
     <h2>{% translate "How to do it" %}</h2>
     <section class="card procedure">{{ task.procedure|markdown }}</section>
@@ -88,9 +91,6 @@
   {% endif %}
 
   {% task_cost task home %}
-
-  <h2>{% translate "What you need" %}</h2>
-  {% include "tasks/_materials.html" %}
 
   {% if place_photos %}
     {# Read only: the photos are those of the item (else of the room) and are managed on its sheet. #}

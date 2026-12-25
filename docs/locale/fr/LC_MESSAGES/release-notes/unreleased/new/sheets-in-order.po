@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Sheets in a better order.** The sheet of a room, of an item and of a task now shows what is to do first, then what describes it, then its photos and files, then its history. A block with nothing in it is not shown. The sheet of a room lists its projects, a task shows the project it belongs to above its title, and the sheet of an item gets a history: what was done on it, with the real cost and, after a year, the yearly average. See [Room](../../../screens/room.md), [Item](../../../screens/item.md) and [Task](../../../screens/task.md)."
+msgstr "**Des fiches mieux ordonnées.** La fiche d'une pièce, d'un équipement et d'une tâche montre d'abord ce qui est à faire, puis ce qui la décrit, puis ses photos et fichiers, puis son historique. Un bloc vide ne s'affiche pas. La fiche d'une pièce liste ses projets, une tâche montre le projet dont elle fait partie au-dessus de son titre, et la fiche d'un équipement gagne un historique : ce qui a été fait dessus, avec le coût réel et, au bout d'un an, la moyenne par an. Voir [Pièce](../../../screens/room.md), [Équipement](../../../screens/item.md) et [Tâche](../../../screens/task.md)."
+
