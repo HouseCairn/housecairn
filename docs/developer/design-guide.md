@@ -473,6 +473,22 @@ same pattern.
   back button cannot show it again. A row that left the list after Done (an open
   list no longer shows it) has no anchor to come back to: the page then opens at its
   top.
+- **When the request fails** the person is told, never left to guess. A request in place
+  can fail without a swap: the network is down while the browser still thinks it is
+  online, the server answers 4xx or 5xx (HTMX swaps none of them), the answer does not
+  come in time (`timeout` of `htmx-config`, 30 s), or the session ended and the server
+  redirected the request to the sign-in page. `static/js/request-errors.js` handles each of
+  them for every HTMX request of a signed-in page, with no attribute on the form: it adds
+  a message with `role="alert"` in `#undo-region`, beside the banner of a previous
+  action (whose Undo stays), gives the focus back to the button HTMX had turned off,
+  swaps nothing, and removes the message at the next request. A write says that nothing
+  was saved and what to do ("Not saved. Try again."; after a refusal, such as the
+  CSRF check, to reload the page); after a timeout it never says that nothing was saved,
+  as the server may have done the work. A read (search, filter) says it could not update.
+  The texts are attributes of the script tag in `base.html`, so that they are translated.
+  Nothing is queued for later (ADR 0065): the person sends the action again. A fragment
+  that refuses a form on purpose answers 200 with the errors, as the autosave does, and
+  keeps its behaviour. `tests/e2e/request_failure_checks.py` runs these cases in CI.
 - **The task page and the calendar** keep the post and its redirect, with or without
   script: an action there changes the whole card (state, history, materials), or an
   entry that is not an occurrence row. The banner comes from the session, as above,

@@ -7,7 +7,7 @@
   <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F7F5F1">
-  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false, "selfRequestsOnly": true}'>
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false, "selfRequestsOnly": true, "timeout": 30000}'>
   <title>{% block head_title %}{% endblock head_title %} · {% instance_name %}</title>
   <link rel="icon" href="{% static 'img/brand/favicon.svg' %}" type="image/svg+xml">
   <link rel="icon" href="{% static 'img/brand/favicon-32.png' %}" type="image/png" sizes="32x32">
@@ -21,7 +21,9 @@
   <noscript><link rel="stylesheet" href="{% static 'css/no-script.css' %}"></noscript>
   <script src="{% static 'vendor/htmx/htmx.min.js' %}" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg" defer></script>
   <script src="{% static 'js/form-errors.js' %}" defer></script>
-  {% if user.is_authenticated %}<script src="{% static 'js/undo-region.js' %}" defer></script>{% endif %}
+  {% if user.is_authenticated %}<script src="{% static 'js/undo-region.js' %}" defer></script>
+  {# What a request in place says when it fails: the texts here, so that the catalogs hold them (static/js/request-errors.js). #}
+  <script src="{% static 'js/request-errors.js' %}" data-login-path="{% url 'account_login' %}" data-failed="{% translate 'Not saved. Try again.' %}" data-refused="{% translate 'Not saved. Reload the page, then try again.' %}" data-timeout="{% translate 'No answer from the server. Reload the page to see whether it was saved.' %}" data-session="{% translate 'Not saved: your session has expired. Reload the page to sign in again.' %}" data-session-read="{% translate 'Your session has expired. Reload the page to sign in again.' %}" data-failed-read="{% translate 'Could not update. Try again.' %}" defer></script>{% endif %}
   {% block extra_head %}{% endblock extra_head %}
 </head>
 {# `subpage`: a page below the root of its section; on a phone it starts with its back link, not the brand (core/context_processors.py, SECTION_ROOTS). #}

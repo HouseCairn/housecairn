@@ -94,6 +94,18 @@
   pointer-events: auto;
 }
 
+/* The message of a request in place that failed (static/js/request-errors.js) stands under the
+   banner of a previous action, whose Undo stays reachable. */
+.undo-region .undo-banner + .undo-banner {
+  margin-top: var(--hc-space-2);
+}
+
+.undo-banner-error {
+  color: var(--hc-color-danger);
+  background: var(--hc-color-danger-soft);
+  border-color: var(--hc-color-danger);
+}
+
 /* The banner must not hide the element that has the focus (WCAG 2.2, 2.4.11). */
 html:has(.undo-region .undo-banner) {
   scroll-padding-bottom: calc(

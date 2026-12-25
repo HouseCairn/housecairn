@@ -26,7 +26,8 @@ Today and the task list of your home are kept on the phone each time you open th
 connection. Without one, they show as they were then, under the banner **Offline: data
 from** followed by the date and time; the buttons that change something, **Done** and the
 forms, are off until the connection is back. Nothing is saved for later. Any other page
-shows that it was not saved.
+shows that it was not saved. If the connection drops just after a tap on **Done**, the
+page says **Not saved. Try again.**; tap again once the connection is back.
 
 What is kept belongs to you alone: signing out deletes it, and so does another person
 signing in on the same phone. The other homes are never kept, only the one you opened last.

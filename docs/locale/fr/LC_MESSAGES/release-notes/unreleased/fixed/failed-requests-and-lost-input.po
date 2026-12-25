@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "**A failed action says so.** When the connection drops, the server fails or the session has ended, **Done** and the other one-tap actions no longer do nothing in silence: a message, announced by screen readers, says that it was not saved and what to do (for example **Not saved. Try again.**), and the button is usable again. After a delay with no answer, it says to reload the page to see whether it was saved."
+msgstr "**Une action qui échoue le dit.** Quand la connexion tombe, que le serveur échoue ou que la session est terminée, **Fait** et les autres actions en un geste ne restent plus muets : un message, annoncé par les lecteurs d'écran, dit que rien n'a été enregistré et quoi faire (par exemple **Pas enregistré. Réessayez.**), et le bouton redevient utilisable. Après un délai sans réponse, il dit de recharger la page pour voir si c'est enregistré."
