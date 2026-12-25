@@ -19,7 +19,7 @@
               <input type="checkbox" name="templates" value="{{ template.id }}" id="{% if forloop.first and forloop.parentloop.first %}{{ form.templates.auto_id }}_0{% else %}template-{{ template.id }}{% endif %}"{% if form.templates.errors %} aria-invalid="true"{% endif %}{% if template.id in form.templates.value %} checked{% endif %}>
               <span class="row-body">
                 <label class="row-title" for="{% if forloop.first and forloop.parentloop.first %}{{ form.templates.auto_id }}_0{% else %}template-{{ template.id }}{% endif %}">{{ template.title.get }}</label>
-                <span class="row-text">{% include "tasks/_template_interval.html" %}{% if template.region %} · {% blocktranslate trimmed with region=template.region %}rule of {{ region }}{% endblocktranslate %}{% endif %} · <a class="template-source" href="{{ template.source_url }}" rel="noopener noreferrer nofollow">{% translate "source" %}</a></span>
+                <span class="row-text">{% include "tasks/_template_interval.html" %}{% if template.region %} · {% if template.obligation %}{% blocktranslate trimmed with region=template.region %}legal obligation in {{ region }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with region=template.region %}rule of {{ region }}{% endblocktranslate %}{% endif %}{% endif %} · <a class="template-source" href="{{ template.source_url }}" rel="noopener noreferrer nofollow">{% translate "source" %}</a></span>
               </span>
             </div>
           {% endfor %}

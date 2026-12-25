@@ -17,10 +17,11 @@ import functools
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from django.db import transaction
-from django.utils import translation
+from django.utils import formats, translation
 from django.utils.translation import gettext as _
 
 from housecairn.homes.models import Home
@@ -29,6 +30,8 @@ from housecairn.tasks.models import RepeatMode, RepeatUnit, Season, Task
 
 LIBRARY = Path(__file__).with_name("task_templates.yaml")
 LANGUAGES = ("en", "fr")
+# The hosts an obligation may cite: the government of a country, or the European Union.
+OFFICIAL_HOSTS = (".gouv.fr", ".gov", ".gov.uk", ".europa.eu")
 
 
 @dataclass(frozen=True)
@@ -47,6 +50,8 @@ class Text:
 class Equipment:
     id: str
     name: Text
+    # Whether its tile is offered in the first use; the rest is found in Add from a template.
+    start: bool = False
 
 
 @dataclass(frozen=True)
@@ -66,6 +71,9 @@ class Template:
     procedure: Text | None = None
     region: str = ""
     note: Text | None = None
+    # A legal obligation of `region`, from an official source read on `read_on` (ADR 0105).
+    obligation: bool = False
+    read_on: str = ""
 
     def notes(self, language: str | None = None) -> str:
         """The notes of the task made from this template, in `language`."""
@@ -82,6 +90,9 @@ class Template:
                 _("Interval from: %(title)s, %(url)s")
                 % {"title": self.source_title, "url": self.source_url}
             )
+            if self.read_on:
+                day = formats.date_format(datetime.date.fromisoformat(self.read_on), "DATE_FORMAT")
+                lines.append(_("Source read on %(date)s.") % {"date": day})
         return "\n\n".join(lines)
 
     def task_fields(self, language: str | None = None) -> dict[str, Any]:
@@ -109,6 +120,11 @@ class Library:
     def of_equipment(self, equipment_id: str) -> list[Template]:
         return [t for t in self.templates if t.equipment == equipment_id]
 
+    @property
+    def starting(self) -> tuple[Equipment, ...]:
+        """The equipment whose tile the first use shows: a short list of the common ones."""
+        return tuple(e for e in self.equipment if e.start)
+
 
 def _text(raw: Any) -> Text:
     if not isinstance(raw, dict) or set(raw) != set(LANGUAGES):
@@ -120,7 +136,10 @@ def parse(raw: Any) -> Library:
     """The library from its YAML document; ValueError when it is not one this code reads."""
     if not isinstance(raw, dict) or raw.get("version") != 1:
         raise ValueError("The library of task templates is not of version 1.")
-    equipment = tuple(Equipment(id=str(e["id"]), name=_text(e["name"])) for e in raw["equipment"])
+    equipment = tuple(
+        Equipment(id=str(e["id"]), name=_text(e["name"]), start=bool(e.get("start", False)))
+        for e in raw["equipment"]
+    )
     known = {e.id for e in equipment}
     templates = []
     for entry in raw["templates"]:
@@ -141,6 +160,8 @@ def parse(raw: Any) -> Library:
             procedure=_text(entry["procedure"]) if "procedure" in entry else None,
             region=str(entry.get("region", "")),
             note=_text(entry["note"]) if "note" in entry else None,
+            obligation=bool(entry.get("obligation", False)),
+            read_on=str(entry["source"].get("read_on", "")),
         )
         if template.equipment not in known:
             raise ValueError(f"{template.id}: unknown equipment {template.equipment!r}.")
@@ -152,6 +173,19 @@ def parse(raw: Any) -> Library:
             raise ValueError(f"{template.id}: the source must be an https address.")
         if template.region and template.note is None:
             raise ValueError(f"{template.id}: a regional rule needs a note that says so.")
+        if template.read_on:
+            try:
+                datetime.date.fromisoformat(template.read_on)
+            except ValueError:
+                raise ValueError(f"{template.id}: read_on is not a date.") from None
+        if template.region and not template.read_on:
+            raise ValueError(f"{template.id}: a regional rule needs the date its source was read.")
+        if template.obligation:
+            if not template.region:
+                raise ValueError(f"{template.id}: an obligation belongs to one country.")
+            host = urlsplit(template.source_url).hostname or ""
+            if not host.endswith(OFFICIAL_HOSTS):
+                raise ValueError(f"{template.id}: an obligation needs an official source.")
         templates.append(template)
     ids = [t.id for t in templates]
     if len(set(ids)) != len(ids) or len(known) != len(equipment):

@@ -13,6 +13,7 @@ from typing import Any
 
 from babel.numbers import get_territory_currencies
 from django.db import transaction
+from django.db.models import Q
 from django.http import HttpRequest
 from django.utils import translation
 from django.utils.translation import gettext as _
@@ -152,13 +153,20 @@ def room_for(home: Home, equipment_id: str) -> Room | None:
     return rooms[0] if rooms else None
 
 
-def is_added(home: Home, equipment_id: str, language: str | None = None) -> bool:
-    """Whether the home already has this equipment: its item, or one of its tasks."""
+def is_added(home: Home, equipment_id: str) -> bool:
+    """Whether the home already has this equipment: its item, or one of its tasks.
+
+    Found by its name or titles in any language of the library: what was made in French is
+    still found when the page is sent again in English, and nothing is made twice.
+    """
     library = task_templates.library()
     equipment = next(e for e in library.equipment if e.id == equipment_id)
-    titles = [t.title.get(language) for t in library.of_equipment(equipment_id)]
+    named = Q(name__iexact=equipment.name.en) | Q(name__iexact=equipment.name.fr)
+    titles = {
+        title for t in library.of_equipment(equipment_id) for title in (t.title.en, t.title.fr)
+    }
     return (
-        Item.objects.filter(home=home, name__iexact=equipment.name.get(language)).exists()
+        Item.objects.filter(named, home=home).exists()
         or Task.objects.filter(home=home, title__in=titles).exists()
     )
 
@@ -223,7 +231,7 @@ def add_equipment(
         raise ValueError(unknown[0])
     Home.objects.select_for_update().filter(pk=home.pk).first()
     day = day or task_services.today()
-    chosen = [e for e in known if e in equipment_ids and not is_added(home, e, language)]
+    chosen = [e for e in known if e in equipment_ids and not is_added(home, e)]
     pairs: list[tuple[task_templates.Template, Item | None, Room | None]] = []
     for equipment_id in chosen:
         templates = library.of_equipment(equipment_id)

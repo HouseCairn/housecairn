@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**A library of 37 pieces of equipment.** [Add from a template](../../../screens/task-templates.md) now offers, besides the common equipment, a pool, a pellet stove, an air-to-water heat pump, a heat-recovery ventilation, a roof, a private well, a compact sewage plant, solar panels, a robot mower, an irrigation system and more: 62 templates in all, in English and in French, each with its source. A legal obligation of a country (the service of a boiler or a pellet stove, the clearing of brush near a forest, the validity of a property diagnostic in France) says whose rule it is, cites an official source, and gives the day it was read; the task it makes repeats it. The first use keeps its short list of tiles."
+msgstr "**Une bibliothèque de 37 équipements.** [Ajouter depuis un modèle](../../../screens/task-templates.md) propose désormais, en plus des équipements courants, une piscine, un poêle à granulés, une pompe à chaleur air-eau, une VMC double flux, une toiture, un puits privé, une microstation d'épuration, des panneaux solaires, une tondeuse robot, un arrosage automatique et d'autres : 62 modèles en tout, en anglais et en français, chacun avec sa source. Une obligation légale d'un pays (l'entretien d'une chaudière ou d'un poêle à granulés, le débroussaillement près d'une forêt, la validité d'un diagnostic immobilier en France) dit de qui est la règle, cite une source officielle et donne le jour où elle a été lue ; la tâche qu'elle crée le reprend. La première utilisation garde sa courte liste de tuiles."
+
