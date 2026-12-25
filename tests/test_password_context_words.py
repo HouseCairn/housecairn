@@ -42,7 +42,7 @@ pytestmark = pytest.mark.django_db
 
 SOUND = "violet-anvil-quietly-orbits-7"
 CODE = "password_context_word"
-MESSAGE = "word tied to this instance or to your account"
+MESSAGE = "word tied to this server or to your account"
 
 
 @pytest.fixture(autouse=True)
@@ -188,7 +188,7 @@ class TestMatching:
 
     def test_the_help_text_is_listed(self) -> None:
         assert any(
-            "name of a home or of the instance" in t for t in password_validators_help_texts()
+            "name of a home or of this server" in t for t in password_validators_help_texts()
         )
 
 
@@ -383,7 +383,7 @@ class TestEveryWayAPasswordIsSet:
         call_command(
             "createsuperuser", interactive=True, stdin=tty, stdout=out, stderr=err, verbosity=1
         )
-        assert "word tied to this instance" in err.getvalue() + out.getvalue()
+        assert "word tied to this server" in err.getvalue() + out.getvalue()
         assert User.objects.get(email="cmd.admin@example.org").check_password(SOUND)
 
     def test_the_password_command(self, alice: User, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -394,7 +394,7 @@ class TestEveryWayAPasswordIsSet:
         monkeypatch.setattr(getpass, "getpass", lambda *a, **k: next(passwords))
         out, err = io.StringIO(), io.StringIO()
         call_command("changepassword", alice.email, stdout=out, stderr=err)
-        assert "word tied to this instance" in err.getvalue() + out.getvalue()
+        assert "word tied to this server" in err.getvalue() + out.getvalue()
         alice.refresh_from_db()
         assert alice.check_password(SOUND)
 

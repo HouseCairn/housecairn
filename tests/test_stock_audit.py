@@ -77,7 +77,7 @@ class TestArticles:
         made = services.create_article(alice, alice_home, name="Roof tile")
         services.delete_article(alice, made)
         sentences = [e.label for e in stock_events(alice_home)]
-        assert sentences == ["Stock article added: Roof tile", "Stock article deleted: Roof tile"]
+        assert sentences == ["Stock item added: Roof tile", "Stock item deleted: Roof tile"]
 
     def test_a_refused_write_leaves_no_line(
         self, alice: User, reader: User, alice_home: Home, article: Article

@@ -107,7 +107,7 @@ class TestBrand:
         response = client.get(reverse("manifest"), headers={"Accept-Language": "fr"})
         data = json.loads(response.content)
         assert data["lang"] == "fr"
-        assert "dans la maison" in data["description"]
+        assert "entretien de votre maison" in data["description"]
 
     def test_manifest_varies_on_the_language_header(self, client: Client) -> None:
         """A shared cache must keep one manifest per language."""

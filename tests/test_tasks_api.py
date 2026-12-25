@@ -466,7 +466,7 @@ class TestOccurrences:
         assert client_of_alice.post(complete, {}, format="json").status_code == 200
         again = client_of_alice.post(complete, {}, format="json")
         assert again.status_code == 400
-        assert "already closed" in str(again.json())
+        assert "already done or skipped" in str(again.json())
 
     def test_skip_and_postpone(
         self,

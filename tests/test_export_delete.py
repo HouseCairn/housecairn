@@ -260,7 +260,7 @@ class TestEraseAccount:
 
         add_member(alice_home, bob, Role.MEMBER)
         assert account_services.homes_blocking_erasure(alice) == [alice_home]
-        with pytest.raises(ValidationError, match="only owner"):
+        with pytest.raises(ValidationError, match="only manager"):
             account_services.delete_account(alice)
         assert User.objects.filter(pk=alice.pk).exists()
         # Handing ownership over frees it.
@@ -444,7 +444,7 @@ class TestEraseAccount:
         refused = client.post(
             reverse("admin:accounts_user_delete", args=[alice.pk]), {"post": "yes"}, follow=True
         )
-        assert "only owner" in refused.text
+        assert "only manager" in refused.text
         assert "Main house" not in refused.text
         assert User.objects.filter(pk=alice.pk).exists()
         done = client.post(
