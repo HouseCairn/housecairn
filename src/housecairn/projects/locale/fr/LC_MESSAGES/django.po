@@ -79,17 +79,17 @@ msgstr "Choisissez ou saisissez un nom."
 msgid "Amount"
 msgstr "Montant"
 
-msgid "Committed on"
-msgstr "Engagé sur"
+msgid "Budget line"
+msgstr "Poste"
 
 msgid "Charged to this line once accepted."
-msgstr "Engagé sur cette ligne une fois accepté."
+msgstr "Engagé sur ce poste une fois accepté."
 
 msgid "File of the quote"
 msgstr "Fichier du devis"
 
 msgid "Choose the budget line the quote is committed on."
-msgstr "Choisissez la ligne de budget sur laquelle le devis est engagé."
+msgstr "Choisissez le poste sur lequel le devis est engagé."
 
 msgid "Commit on"
 msgstr "Engager sur"
@@ -130,8 +130,8 @@ msgstr "Facultatif."
 msgid "Year"
 msgstr "Année"
 
-msgid "Envelope"
-msgstr "Enveloppe"
+msgid "Yearly budget"
+msgstr "Budget de l'année"
 
 msgid "Your work budget for the year."
 msgstr "Votre budget travaux de l'année."
@@ -247,10 +247,10 @@ msgid "paid"
 msgstr "payé"
 
 msgid "budget line"
-msgstr "ligne de budget"
+msgstr "poste"
 
 msgid "budget lines"
-msgstr "lignes de budget"
+msgstr "postes"
 
 msgid "contractor"
 msgstr "intervenant"
@@ -286,7 +286,7 @@ msgid "This contractor is not in this home."
 msgstr "Cet intervenant n'est pas dans ce logement."
 
 msgid "This budget line is not in this project."
-msgstr "Cette ligne de budget n'est pas dans ce projet."
+msgstr "Ce poste n'est pas dans ce projet."
 
 msgid "name"
 msgstr "nom"
@@ -316,13 +316,13 @@ msgid "year"
 msgstr "année"
 
 msgid "envelope"
-msgstr "enveloppe"
+msgstr "budget de l'année"
 
 msgid "annual envelope"
-msgstr "enveloppe annuelle"
+msgstr "budget de l'année"
 
 msgid "annual envelopes"
-msgstr "enveloppes annuelles"
+msgstr "budgets de l'année"
 
 msgid "Give an amount of money, such as 1250.50."
 msgstr "Indiquez un montant, par exemple 1250,50."
@@ -363,8 +363,8 @@ msgstr "%(max)d fichiers au plus pour un devis."
 msgid "This file is too large."
 msgstr "Ce fichier est trop volumineux."
 
-msgid "Envelope saved."
-msgstr "Enveloppe enregistrée."
+msgid "Yearly budget saved."
+msgstr "Budget de l'année enregistré."
 
 msgid "Project added"
 msgstr "Projet ajouté"
@@ -376,7 +376,7 @@ msgid "Project saved."
 msgstr "Projet enregistré."
 
 msgid "The project, its budget lines, quotes and photos disappear. Its tasks stay: they are only taken out of the project."
-msgstr "Le projet, ses lignes de budget, ses devis et ses photos disparaissent. Ses tâches restent : elles sont seulement retirées du projet."
+msgstr "Le projet, ses postes, ses devis et ses photos disparaissent. Ses tâches restent : elles sont seulement retirées du projet."
 
 msgid "Project deleted."
 msgstr "Projet supprimé."
@@ -391,22 +391,22 @@ msgid "Task taken out of the project."
 msgstr "Tâche retirée du projet."
 
 msgid "Budget line added."
-msgstr "Ligne de budget ajoutée."
+msgstr "Poste ajouté."
 
 msgid "Budget line saved."
-msgstr "Ligne de budget enregistrée."
+msgstr "Poste enregistré."
 
-msgid "The budget line disappears. The quotes accepted on it go back to Received: they commit nothing any more."
-msgstr "La ligne de budget disparaît. Les devis acceptés sur elle repassent à Reçu : ils n'engagent plus rien."
+msgid "The budget line disappears. Quotes accepted on it go back to Received and commit nothing."
+msgstr "Le poste disparaît. Les devis acceptés dessus repassent à Reçu et n'engagent plus rien."
 
 msgid "Budget line deleted."
-msgstr "Ligne de budget supprimée."
+msgstr "Poste supprimé."
 
 msgid "Quote saved."
 msgstr "Devis enregistré."
 
 msgid "Quote accepted and committed on the budget line."
-msgstr "Devis accepté et engagé sur la ligne de budget."
+msgstr "Devis accepté et engagé sur le poste."
 
 msgid "Choose a status."
 msgstr "Choisissez un statut."
@@ -423,8 +423,8 @@ msgstr "Devis supprimé."
 msgid "Photo added."
 msgstr "Photo ajoutée."
 
-msgid "The file disappears from the project and from the disk."
-msgstr "Le fichier disparaît du projet et du disque."
+msgid "The file is deleted for good."
+msgstr "Le fichier est supprimé définitivement."
 
 msgid "File deleted."
 msgstr "Fichier supprimé."
@@ -435,8 +435,8 @@ msgstr "Trop de liens ajoutés en peu de temps. Réessayez dans une minute."
 msgid "Link added."
 msgstr "Lien ajouté."
 
-msgid "The link and its picture disappear from the project and from the disk."
-msgstr "Le lien et son image disparaissent du projet et du disque."
+msgid "The link and its picture are deleted for good."
+msgstr "Le lien et son image sont supprimés définitivement."
 
 msgid "Link deleted."
 msgstr "Lien supprimé."
@@ -516,20 +516,17 @@ msgstr "Supprimer %(name)s ?"
 msgid "Cancel"
 msgstr "Annuler"
 
-msgid "Annual envelope"
-msgstr "Enveloppe annuelle"
-
 msgid "Save"
 msgstr "Enregistrer"
 
 msgid "Edit the budget line"
-msgstr "Modifier la ligne de budget"
+msgstr "Modifier le poste"
 
 msgid "Add a budget line"
-msgstr "Ajouter une ligne de budget"
+msgstr "Ajouter un poste"
 
 msgid "Delete the budget line"
-msgstr "Supprimer la ligne de budget"
+msgstr "Supprimer le poste"
 
 msgid "High priority"
 msgstr "Priorité haute"
@@ -555,7 +552,7 @@ msgid "Done"
 msgstr "Fait"
 
 msgid "No task in this project yet."
-msgstr "Aucune tâche dans ce projet pour l'instant."
+msgstr "Pas encore de tâche dans ce projet."
 
 msgid "Add a task to the project"
 msgstr "Ajouter une tâche au projet"
@@ -571,22 +568,22 @@ msgstr "La mettre dans le projet"
 
 #, python-format
 msgid "Budget lines, in %(currency)s"
-msgstr "Lignes de budget, en %(currency)s"
+msgstr "Postes, en %(currency)s"
 
 msgid "Line"
-msgstr "Ligne"
+msgstr "Poste"
 
-msgid "Gap"
-msgstr "Écart"
+msgid "Left"
+msgstr "Reste"
 
 msgid "Total"
 msgstr "Total"
 
-msgid "Committed is the sum of the accepted quotes. The gap is the planned amount less the more of committed and paid."
-msgstr "L'engagé est la somme des devis acceptés. L'écart est le montant prévu moins le plus élevé de l'engagé et du payé."
+msgid "Committed = accepted quotes. Left = planned − the higher of committed and paid."
+msgstr "Engagé = devis acceptés. Reste = prévu − le plus élevé de l'engagé et du payé."
 
 msgid "No budget line yet."
-msgstr "Aucune ligne de budget pour l'instant."
+msgstr "Pas encore de poste."
 
 msgid "Quotes"
 msgstr "Devis"
@@ -622,10 +619,10 @@ msgid "Edit the quote"
 msgstr "Modifier le devis"
 
 msgid "Add a budget line to accept a quote."
-msgstr "Ajoutez une ligne de budget pour accepter un devis."
+msgstr "Ajoutez un poste pour accepter un devis."
 
 msgid "No quote yet."
-msgstr "Aucun devis pour l'instant."
+msgstr "Pas encore de devis."
 
 msgid "Add a quote"
 msgstr "Ajouter un devis"
@@ -634,7 +631,7 @@ msgid "Inspiration"
 msgstr "Inspiration"
 
 msgid "No link yet."
-msgstr "Aucun lien pour l'instant."
+msgstr "Pas encore de lien."
 
 msgid "The title and picture of the page appear in a few seconds."
 msgstr "Le titre et l'image de la page apparaissent en quelques secondes."
@@ -646,7 +643,7 @@ msgid "Photos"
 msgstr "Photos"
 
 msgid "No photo yet."
-msgstr "Aucune photo pour l'instant."
+msgstr "Pas encore de photo."
 
 msgid "Add the photo"
 msgstr "Ajouter la photo"
@@ -661,11 +658,11 @@ msgid "Delete the project"
 msgstr "Supprimer le projet"
 
 #, python-format
-msgid "Budget envelope %(year)s"
-msgstr "Enveloppe budgétaire %(year)s"
+msgid "Budget %(year)s"
+msgstr "Budget %(year)s"
 
-msgid "No envelope set for this year."
-msgstr "Aucune enveloppe fixée pour cette année."
+msgid "No yearly budget set."
+msgstr "Aucun budget fixé pour l'année."
 
 msgid "Planned for the projects going on"
 msgstr "Prévu pour les projets en cours"
@@ -673,15 +670,12 @@ msgstr "Prévu pour les projets en cours"
 msgid "Paid so far"
 msgstr "Payé jusqu'ici"
 
-msgid "Left in the envelope"
-msgstr "Reste dans l'enveloppe"
-
 #, python-format
-msgid "%(amount)s (over the envelope)"
-msgstr "%(amount)s (au-delà de l'enveloppe)"
+msgid "%(amount)s (over budget)"
+msgstr "%(amount)s (budget dépassé)"
 
-msgid "Set the envelope"
-msgstr "Fixer l'enveloppe"
+msgid "Set the yearly budget"
+msgstr "Fixer le budget de l'année"
 
 msgid "Search by title or goal"
 msgstr "Rechercher par titre ou objectif"
@@ -718,7 +712,7 @@ msgid "Compare the ticked projects"
 msgstr "Comparer les projets cochés"
 
 msgid "No project yet."
-msgstr "Aucun projet pour l'instant."
+msgstr "Pas encore de projet."
 
 msgid "No project in this tab."
 msgstr "Aucun projet dans cet onglet."

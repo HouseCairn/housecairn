@@ -16,7 +16,7 @@ going on to a second line when it must: **Edit the item**, which opens the
 **Materials** lists the stock items that fit the item: the name, the quantity in stock with its
 unit and the unit price when there is one; each opens the [stock item](stock-item.md). It is the
 same link as the **Compatible items** of the stock item, seen from the equipment. Members and
-owners have three actions there:
+managers have three actions there:
 
 - **Link a stock item** opens a page with the search field of the home's stock items that are not
   linked yet (without JavaScript, the list itself); pick one or several, then **Link**.
@@ -25,18 +25,18 @@ owners have three actions there:
 - **Remove**, under a stock item, takes the link away. The stock item, its quantity and its
   movements stay in the stock.
 
-Read-only members see the section and none of the buttons.
+View-only members see the section and none of the buttons.
 
 The maintenance log and the cost of ownership of an item arrive with the tasks:
 there is no tab for them yet.
 
 **QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it
-when there is none, for members who may write. Read-only members see the label and
+when there is none, for members who may write. View-only members see the label and
 print it. **Report a problem** opens the [report form](report-form.md) with the
 **Where?** list already filled in with this item; every member sees it, read-only
 members included.
 
 **Delete the item** (in the edit form) asks for confirmation, then leads to the room
 of the item. The link at the top leads back to the screen the item was opened from,
-and to its room otherwise. Members and owners
-change the item; read-only members see it all and change nothing.
+and to its room otherwise. Members and managers
+change the item; view-only members see it all and change nothing.

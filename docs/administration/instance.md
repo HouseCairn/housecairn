@@ -37,7 +37,7 @@ account that is not an administrator gets a 403 there.
 - **Unlocking homes**: when a provider is removed from the configuration, the
   homes that required it stay locked. **Remove these requirements** on the
   instance page (or `POST /api/v1/instance/unlock/`) clears the rule of all of
-  them, without showing which. An owner can also lift the rule of their own
+  them, without showing which. A manager can also lift the rule of their own
   home from its locked page.
 - **Audit log of the instance**: `/instance/audit/` and
   `/api/v1/instance/audit/`.
@@ -53,7 +53,7 @@ endpoints.
 - The page of an account in the administration site does not list its
   memberships, and deleting an account does not either.
 - The administrator deletes an account by the same rules as the person: the
-  only administrator, and the only owner of a home with other members, cannot be
+  only administrator, and the only manager of a home with other members, cannot be
   erased.
 - The administrator cannot take over an account. The administration site has no
   page to set a password, shows the address of an account read-only, cannot add

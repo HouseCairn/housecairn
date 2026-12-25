@@ -12,7 +12,7 @@ an item is printed with its room.
 - **Print the labels** downloads the PDF of what is ticked, in the order of the list,
   up to 200 labels at a time. Each label carries the QR code, the name of the object and
   where it is. Members who may write get a label made for every ticked object that has
-  none; a read-only member prints the labels that exist and is told so when a ticked
+  none; a view-only member prints the labels that exist and is told so when a ticked
   object has none.
 
 What a sticker opens, and how to set the address it holds, is in the

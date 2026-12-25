@@ -1,6 +1,6 @@
-# Reports
+# Problems
 
-The problems reported in a home, at `/h/<home id>/reports/`, opened from the **Reports**
+The problems reported in a home, at `/h/<home id>/reports/`, opened from the **Problems**
 row of the [home](home.md) page and from the line on [Today](today.md).
 
 For members who may write, the page lists every report of the home, the newest first,
@@ -9,7 +9,7 @@ and four tabs: **Open** (the default), **Closed** (resolved or closed without ac
 Each row shows what is wrong, where, its state, its date and who reported it (by
 name; two people of one name are told apart by their address in brackets). A row opens the [report](report.md).
 
-A read-only member opens the same address as **My reports**: they see the reports they
+A view-only member opens the same address as **My reports**: they see the reports they
 made and no others.
 
 **Report a problem** opens the [form](report-form.md); every member has it, read-only

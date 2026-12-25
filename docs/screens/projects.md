@@ -23,16 +23,16 @@ budget and, in words, where the budget stands: **... left**, **Over budget by ..
   boxes: tick a row anywhere to select it, then **Compare the ticked projects** opens the
   [comparison](project-compare.md); **Cancel** goes back to the plain list.
 - **Add a project** opens the [project form](project-form.md).
-- **The budget envelope** at the top is what the household wants to spend on work this year.
+- **The yearly budget** at the top is what the household wants to spend on work this year.
   It sets it against the planned budget of the projects that are neither finished nor
-  abandoned, shows what is paid so far and what is left, and says **over the envelope**
-  when the plans exceed it. **Set the envelope** (owners and members) asks for a year and
+  abandoned, shows what is paid so far and what is left, and says **over budget**
+  when the plans exceed it. **Set the yearly budget** (managers and members) asks for a year and
   an amount in the currency of the home, at `/h/<home id>/projects/envelope/`. The last
   step of the [guide](guide-scenario.md) opens it in the example home with **Fill in for me**,
   filled in with the current year and 6,000; the form checks both before it shows them, and
   saves nothing until you press its button.
 
-The [budget](budget.md) sets the envelope against the projects and the upkeep of the year
+The [budget](budget.md) sets the yearly budget against the projects and the upkeep of the year
 together.
 
-Read-only members see the same list and none of the buttons that change it.
+View-only members see the same list and none of the buttons that change it.

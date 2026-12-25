@@ -401,7 +401,7 @@ class TestFormBreadcrumbs:
     def test_the_annual_envelope(self, signed_in: Client, alice_home: Home) -> None:
         projects = url("projects:list", home_id=alice_home.id)
         html = signed_in.get(url("projects:envelope", home_id=alice_home.id)).text
-        assert trail(html) == [(projects, "Projects"), (None, "Annual envelope")]
+        assert trail(html) == [(projects, "Projects"), (None, "Yearly budget")]
         assert back_links(html) == [(projects, "Projects", False)]
 
     def test_contractor_forms(
@@ -441,7 +441,7 @@ class TestFormBreadcrumbs:
     def test_import_and_template_forms(self, signed_in: Client, alice_home: Home) -> None:
         for page, title in [
             (url("homes:import", home_id=alice_home.id), "Import tables"),
-            (url("tasks:templates", home_id=alice_home.id), "Add from a template"),
+            (url("tasks:templates", home_id=alice_home.id), "Add common tasks"),
         ]:
             html = signed_in.get(page).text
             assert trail(html)[-1] == (None, title)

@@ -80,10 +80,10 @@ HOW TO DO IT
 - An **amount** **must** go through the one formatter of the language of the reader, with the
   currency of the home: `1 250,50 €` in French, `€1,250.50` in English (web: the `money` filter,
   ADR 0054; app: the CLDR formatter). Never written by hand.
-- A **key figure** (the quantity of a stock item, what is left of an envelope) is the figure in
+- A **key figure** (the quantity of a stock item, what is left of a yearly budget) is the figure in
   32/800, its unit next to it in muted text, and its state pill on the right (Low stock,
   Over budget).
-- A **progress bar** (an envelope, a budget line) is 8 px high, fully rounded, primary on
+- A **progress bar** (a yearly budget, a budget line) is 8 px high, fully rounded, primary on
   `surface-muted`, `warning` beyond 100 %, with its percentage in text on the right. A bar
   without its figure says nothing to a screen reader.
 
@@ -262,18 +262,18 @@ state of one report (*Ouvert*).
 | `display-preferences` | Display preferences | Préférences d'affichage | Entry of Me |
 | `language` | Language | Langue | Language of the person |
 | `room` | Room | Pièce | A room of the home |
-| `item` | Item | Élément | Something in a room (its kind is Equipment or Surface) |
-| `equipment` | Equipment | Équipement | Kind of item |
-| `stock` | Stock | Matériel | Tab of Rooms: what is kept in the home |
+| `item` | Item | Équipement | Something in a room (its kind is Appliance or Surface) |
+| `equipment` | Appliance | Appareil | Kind of item |
+| `stock` | Stock | Stock | Tab of Rooms: what is kept in the home |
 | `stock-item` | Stock item | Article | One article of the stock |
-| `materials` | Materials | Fournitures | What a task or a project needs |
+| `materials` | What you need | Il faut | What a task or a project needs |
 | `suppliers` | Suppliers | Fournisseurs | Where a stock item is bought |
 | `paint-left` | Paint left in stock | Peinture restante en stock | Field of the memory of a room |
 | `upkeep` | Upkeep | Entretien | Recurring maintenance (tab of Budget) |
 | `done` | Done | Fait | Button: the task is done |
 | `done-filter` | Done | Faites | Filter of All: finished tasks |
 | `postpone` | Postpone | Reporter | Button: move the task to a later date |
-| `skip` | Skip this time | Ignorer cette fois | Button: not this time |
+| `skip` | Skip this time | Passer cette fois | Button: not this time |
 | `undo` | Undo | Annuler | Action of the undo bar |
 | `edit` | Edit | Modifier | Opens the form of a record |
 | `save` | Save | Enregistrer | Sends a form |
@@ -288,9 +288,9 @@ state of one report (*Ouvert*).
 | `priority` | Priority | Priorité | Field of a task or a project |
 | `add-task` | Add a task | Ajouter une tâche | Add button |
 | `add-room` | Add a room | Ajouter une pièce | Add button |
-| `add-item` | Add an item | Ajouter un élément | Add button |
+| `add-item` | Add an item | Ajouter un équipement | Add button |
 | `add-photo` | Add a photo | Ajouter une photo | Add button |
-| `reports` | Reports | Signalements | Problems reported in a home |
+| `reports` | Problems | Problèmes signalés | Problems reported in a home |
 | `report-a-problem` | Report a problem | Signaler un problème | Opens the report form |
 | `reports-open` | Open | Ouverts | Filter of the reports |
 | `reports-closed` | Closed | Classés | Filter of the reports |
@@ -298,9 +298,8 @@ state of one report (*Ouvert*).
 | `reports-mine` | Mine | Les miens | Filter of the reports |
 | `what-is-wrong` | What is wrong? | Qu'est-ce qui ne va pas ? | First field of the report form |
 | `where` | Where? | Où ? | Place field of the report form |
-| `send-report` | Send the report | Envoyer le signalement | Sends the report form |
-| `envelope` | Envelope | Enveloppe | Amount set aside for the year |
-| `spent` | Spent | Dépensé | Real spending |
+| `send-report` | Report the problem | Signaler le problème | Sends the report form |
+| `envelope` | Yearly budget | Budget de l'année | Amount set aside for the year |
 | `amount-planned` | Planned | Prévu | Amount: what is planned |
 | `committed` | Committed | Engagé | Amount: what is signed |
 | `paid` | Paid | Payé | Amount: what is paid |
@@ -312,7 +311,7 @@ state of one report (*Ouvert*).
 | `example-home` | Example home | Logement d'exemple | The disposable home of the guide: fictional values, never leaves the instance or the device |
 | `add-home` | Add a home | Ajouter un logement | Action: add a home; the guide's way to the example home |
 | `add-project` | Add a project | Ajouter un projet | Action: add a project |
-| `add-budget-line` | Add a budget line | Ajouter une ligne de budget | Action: add a budget line to a project |
+| `add-budget-line` | Add a budget line | Ajouter un poste | Action: add a budget line to a project |
 
 ## Platform adaptations
 

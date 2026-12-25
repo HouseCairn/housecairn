@@ -294,8 +294,8 @@ msgstr "Tout le monde peut créer un compte depuis la page d'inscription. Néces
 msgid "Sign-up through single sign-on"
 msgstr "Inscription par authentification unique"
 
-msgid "open: anyone the provider accepts; closed: invited people only."
-msgstr "open : toute personne acceptée par le fournisseur ; closed : invités seulement."
+msgid "Open: anyone the provider accepts. Closed: invited people only."
+msgstr "Ouverte : toute personne acceptée par le fournisseur. Fermée : invités seulement."
 
 msgid "Allowed domains"
 msgstr "Domaines autorisés"
@@ -529,8 +529,8 @@ msgstr "Un secret ne peut être vide : rétablissez le défaut pour l'effacer."
 msgid "Open sign-up verifies addresses by email: set the SMTP server first, or keep sign-up closed."
 msgstr "L'inscription ouverte vérifie les adresses par e-mail : renseignez d'abord le serveur SMTP, ou laissez l'inscription fermée."
 
-msgid "A day cannot allow fewer than a minute."
-msgstr "Une journée ne peut pas autoriser moins qu'une minute."
+msgid "The daily limit cannot be lower than the per-minute limit."
+msgstr "La limite par jour doit dépasser celle par minute."
 
 msgid "Connected to the mail server."
 msgstr "Connexion au serveur de messagerie établie."
@@ -626,14 +626,14 @@ msgstr "Fournisseur enregistré."
 msgid "(none)"
 msgstr "(aucun)"
 
-msgid "Instance audit log"
-msgstr "Journal d'audit de l'instance"
+msgid "Instance activity log"
+msgstr "Journal d'activité de l'instance"
 
-msgid "Operations on the instance. Homes' own operations are in each home's log, for its owners; no home content appears here."
-msgstr "Opérations sur l'instance. Les opérations propres aux logements figurent dans le journal de chaque logement, pour ses propriétaires ; aucun contenu de logement n'apparaît ici."
+msgid "Changes to the instance. Each home's changes are in its own activity log, for its managers."
+msgstr "Modifications de l'instance. Celles d'un logement sont dans son journal d'activité, pour ses gestionnaires."
 
-msgid "You are invited to create an account on HouseCairn, the planner for home maintenance and renovation."
-msgstr "Vous êtes invité à créer un compte sur HouseCairn, le planificateur d'entretien et de rénovation du logement."
+msgid "You are invited to create an account on HouseCairn, to keep track of your home's upkeep."
+msgstr "Vous êtes invité à créer un compte sur HouseCairn, pour suivre l'entretien de votre logement."
 
 msgid "Create your account"
 msgstr "Créer votre compte"
@@ -807,7 +807,7 @@ msgstr[0] "%(counter)s compte lié"
 msgstr[1] "%(counter)s comptes liés"
 
 msgid "No provider yet."
-msgstr "Aucun fournisseur pour l'instant."
+msgstr "Pas encore de fournisseur."
 
 msgid "This is a demonstration instance: its settings can be read, not changed."
 msgstr "Instance de démonstration : ses réglages se lisent mais ne se modifient pas."
@@ -895,7 +895,7 @@ msgid "%(space)s in %(files)s files, %(percent)s %% of the quota"
 msgstr "%(space)s en %(files)s fichiers, %(percent)s %% du quota"
 
 msgid "No home yet."
-msgstr "Aucun logement pour l'instant."
+msgstr "Pas encore de logement."
 
 msgid "Pages"
 msgstr "Pages"

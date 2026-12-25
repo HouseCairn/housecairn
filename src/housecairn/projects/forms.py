@@ -142,7 +142,7 @@ class QuoteForm(LabelAboveMixin, forms.ModelForm[Quote]):
     )
     amount = MoneyField(label=_("Amount"), initial=0)
     budget_line = forms.ModelChoiceField(
-        label=_("Committed on"),
+        label=_("Budget line"),
         queryset=BudgetLine.objects.none(),
         required=False,
         empty_label="—",
@@ -281,7 +281,7 @@ class EnvelopeForm(LabelAboveMixin, forms.Form):
         label=_("Year"), min_value=ENVELOPE_YEARS[0], max_value=ENVELOPE_YEARS[1]
     )
     amount = MoneyField(
-        label=_("Envelope"),
+        label=_("Yearly budget"),
         help_text=_("Your work budget for the year."),
     )
 

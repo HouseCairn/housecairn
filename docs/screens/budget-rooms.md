@@ -6,10 +6,10 @@ One row per room that has a figure, and **No room** for what belongs to none. A 
 the projects counted in the year that name it and the upkeep of its tasks in that year. A
 project in several rooms is shared evenly between them, in whole cents, the odd cents going
 to the first rooms, so the rooms always add up to the project. A row shows **Planned**,
-**Committed**, **Paid**, the gauge of **Used** against planned and, in words, where it
-stands. The total is at the foot of the table, and **How it is counted**, closed by default,
+**Committed**, **Paid**, and **Left**, in words, with the gauge of committed or paid
+against planned. The total is at the foot of the table, and **How it is counted**, closed by default,
 says how a project is shared. With nothing in the year, the page says so and offers **Add a
-project**, whose **Budget** becomes its first budget line (owners and members). Read-only
+project**, whose **Budget** becomes its first budget line (managers and members). Read-only
 members see the same page.
 
 A room of the table opens the budget of that room, in Budget.

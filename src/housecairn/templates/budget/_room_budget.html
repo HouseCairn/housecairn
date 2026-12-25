@@ -1,10 +1,11 @@
-{% load i18n l10n navigation money %}{# The block "Budget of the room" of a room page (budget_extras.room_budget). `room`, `home`, `year`, `detail`. #}
+{% load i18n l10n navigation money projects_extras %}{# The block "Budget of the room" of a room page (budget_extras.room_budget). `room`, `home`, `year`, `detail`. #}
 <h2>{% translate "Budget of the room" %}</h2>
 <section class="card">
   {% if detail.projects or detail.tasks %}
     <dl class="facts">
       <div><dt>{% blocktranslate with year=year|unlocalize %}Planned in {{ year }}{% endblocktranslate %}</dt><dd>{{ detail.total.planned|money:home.currency }}</dd></div>
-      <div><dt>{% translate "Used" %}</dt><dd>{{ detail.total.engaged|money:home.currency }}</dd></div>
+      <div><dt>{% translate "Paid" %}</dt><dd>{{ detail.total.paid|money:home.currency }}</dd></div>
+      <div><dt>{% translate "Left" %}</dt><dd>{% budget_gap detail.total home.currency %}</dd></div>
     </dl>
   {% else %}
     <p class="empty">{% translate "No budget for this room this year." %}</p>

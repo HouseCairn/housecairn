@@ -45,7 +45,7 @@ opens the [task](task.md).
 - A task hidden until a few days before its date does not appear until then.
 - Each section shows at most 200 rows; the task list holds the rest.
 
-Read-only members see the same page and none of the **Done** buttons.
+View-only members see the same page and none of the **Done** buttons.
 
 ## Nothing to do yet
 

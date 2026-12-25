@@ -208,9 +208,9 @@
     },
     {
       "id": "item",
-      "concept": "Something in a room (its kind is Equipment or Surface)",
+      "concept": "Something in a room (its kind is Appliance or Surface)",
       "en": "Item",
-      "fr": "Élément",
+      "fr": "Équipement",
       "web": [
         {
           "app": "tasks",
@@ -221,12 +221,12 @@
     {
       "id": "equipment",
       "concept": "Kind of item",
-      "en": "Equipment",
-      "fr": "Équipement",
+      "en": "Appliance",
+      "fr": "Appareil",
       "web": [
         {
           "app": "rooms",
-          "msgid": "Equipment"
+          "msgid": "Appliance"
         }
       ]
     },
@@ -234,7 +234,7 @@
       "id": "stock",
       "concept": "Tab of Rooms: what is kept in the home",
       "en": "Stock",
-      "fr": "Matériel",
+      "fr": "Stock",
       "web": [
         {
           "app": "core",
@@ -257,12 +257,12 @@
     {
       "id": "materials",
       "concept": "What a task or a project needs",
-      "en": "Materials",
-      "fr": "Fournitures",
+      "en": "What you need",
+      "fr": "Il faut",
       "web": [
         {
           "app": "tasks",
-          "msgid": "Materials"
+          "msgid": "What you need"
         }
       ]
     },
@@ -344,7 +344,7 @@
       "id": "skip",
       "concept": "Button: not this time",
       "en": "Skip this time",
-      "fr": "Ignorer cette fois",
+      "fr": "Passer cette fois",
       "web": [
         {
           "app": "tasks",
@@ -524,7 +524,7 @@
       "id": "add-item",
       "concept": "Add button",
       "en": "Add an item",
-      "fr": "Ajouter un élément",
+      "fr": "Ajouter un équipement",
       "web": [
         {
           "app": "rooms",
@@ -547,12 +547,12 @@
     {
       "id": "reports",
       "concept": "Problems reported in a home",
-      "en": "Reports",
-      "fr": "Signalements",
+      "en": "Problems",
+      "fr": "Problèmes signalés",
       "web": [
         {
           "app": "reports",
-          "msgid": "Reports"
+          "msgid": "Problems"
         }
       ]
     },
@@ -646,36 +646,24 @@
     {
       "id": "send-report",
       "concept": "Sends the report form",
-      "en": "Send the report",
-      "fr": "Envoyer le signalement",
+      "en": "Report the problem",
+      "fr": "Signaler le problème",
       "web": [
         {
           "app": "reports",
-          "msgid": "Send the report"
+          "msgid": "Report the problem"
         }
       ]
     },
     {
       "id": "envelope",
       "concept": "Amount set aside for the year",
-      "en": "Envelope",
-      "fr": "Enveloppe",
+      "en": "Yearly budget",
+      "fr": "Budget de l'année",
       "web": [
         {
           "app": "budget",
-          "msgid": "Envelope"
-        }
-      ]
-    },
-    {
-      "id": "spent",
-      "concept": "Real spending",
-      "en": "Spent",
-      "fr": "Dépensé",
-      "web": [
-        {
-          "app": "budget",
-          "msgid": "Spent"
+          "msgid": "Yearly budget"
         }
       ]
     },
@@ -817,7 +805,7 @@
       "id": "add-budget-line",
       "concept": "Action: add a budget line to a project",
       "en": "Add a budget line",
-      "fr": "Ajouter une ligne de budget",
+      "fr": "Ajouter un poste",
       "web": [
         {
           "app": "core",

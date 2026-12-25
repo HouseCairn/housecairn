@@ -251,7 +251,7 @@ _SETTINGS: tuple[Setting, ...] = (
         Kind.CHOICE,
         Section.SIGNUP,
         _("Sign-up through single sign-on"),
-        _("open: anyone the provider accepts; closed: invited people only."),
+        _("Open: anyone the provider accepts. Closed: invited people only."),
         "closed",
         choices=("closed", "open"),
     ),

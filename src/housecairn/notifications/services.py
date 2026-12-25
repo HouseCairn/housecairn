@@ -47,12 +47,12 @@ REFUSALS = {
         "This kind of channel is not offered. Use ntfy, Gotify, Telegram, Signal, Matrix, "
         "email, Discord, Slack, Pushover, Mattermost or Apprise API."
     ),
-    "options": gettext_lazy("These options make the instance read a file: remove them."),
+    "options": gettext_lazy("These options would let the server read a file: remove them."),
     "fields": gettext_lazy(
         "Options that add headers or fields to the request (+name, -name, :name) are not "
         "accepted: remove them."
     ),
-    "address": gettext_lazy("The instance does not send to this address."),
+    "address": gettext_lazy("This server does not send to this address. Use another address."),
     "private": gettext_lazy(
         "This address is on a private network. An administrator can allow it in Settings, "
         "Notifications."
@@ -91,7 +91,9 @@ def _require_owner(actor: AnyUser, channel: Channel) -> User:
 
 def _require_enabled() -> None:
     if not is_enabled():
-        raise ValidationError(_("Notifications are turned off on this instance."))
+        raise ValidationError(
+            _("Notifications are turned off on this server: ask its administrator.")
+        )
 
 
 def _clean_name(value: Any) -> str:

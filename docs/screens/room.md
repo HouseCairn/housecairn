@@ -14,7 +14,7 @@ The page has these parts:
   nothing in it is required;
 - the **stock** that concerns the room: the items listed on it, those compatible with
   one of its items and its paint left over, with their quantity, where they are kept and
-  a **Low stock** label;
+  a **To buy** label;
 - **Photos** of the room in one list, with **Add a photo**, see
   [Add a photo](photo-form.md). Each photo shows its category (**General**,
   **Behind the walls**, **Before the work**, **After the work** or **Other**), and the
@@ -22,7 +22,7 @@ The page has these parts:
   photos of pipes and cables taken before a wall was closed, to know where not to
   drill;
 - the **items** in the room, with **Add an item**;
-- the open **tasks** of the room, with **Add a task** and **Add from a template**, which
+- the open **tasks** of the room, with **Add a task** and **Add common tasks**, which
   opens the [library of templates](task-templates.md) with this room already chosen.
 
 **Delete the room** (in the edit form) asks for confirmation. Deleting a room
@@ -30,7 +30,7 @@ also deletes its items and their photos; they disappear from every screen and
 from the API.
 
 **QR label** opens the [label](qr-label.md) of this room; **Make a QR label** makes it
-when there is none, for members who may write. Read-only members see the label and
+when there is none, for members who may write. View-only members see the label and
 print it. **Report a problem** opens the [report form](report-form.md) with the
 **Where?** list already filled in with this room; every member sees it, read-only
 members included.
@@ -43,6 +43,6 @@ year and what is used of it: its share of the projects counted this year, and th
 of its tasks. **See the budget detail** opens the [budget of the room](budget-rooms.md#budget-of-one-room),
 whose link at the top comes back here.
 
-Members and owners change the room; read-only members see it all and change
+Members and managers change the room; view-only members see it all and change
 nothing. An address that does not exist, or that belongs to a home you are not
 a member of, answers the same "Page not found".

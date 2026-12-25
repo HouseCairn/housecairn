@@ -70,7 +70,7 @@ class User(AbstractUser):
         _("display name"),
         max_length=DISPLAY_NAME_MAX_LENGTH,
         blank=True,
-        help_text=_("How the other members of your homes see you. Optional."),
+        help_text=_("Shown to your household. Optional."),
     )
     # Where the display name comes from: the sign-in provider rewrites it at each sign-in
     # through it while this is `oidc`; a name typed by the person is `manual` and stays.

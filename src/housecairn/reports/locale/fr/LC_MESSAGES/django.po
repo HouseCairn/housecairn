@@ -12,17 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "Reports"
-msgstr "Signalements"
+msgid "Problems"
+msgstr "Problèmes signalés"
 
 msgid "Rooms"
 msgstr "Pièces"
 
 msgid "Items"
-msgstr "Éléments"
+msgstr "Équipements"
 
 msgid "Stock"
-msgstr "Matériel"
+msgstr "Stock"
 
 msgid "What is wrong?"
 msgstr "Qu'est-ce qui ne va pas ?"
@@ -55,17 +55,17 @@ msgid "where"
 msgstr "où"
 
 msgid "report"
-msgstr "signalement"
+msgstr "problème"
 
 msgid "reports"
-msgstr "signalements"
+msgstr "problèmes"
 
 msgid "a former member"
 msgstr "un ancien membre"
 
 #, python-format
 msgid "Stock · %(name)s"
-msgstr "Matériel · %(name)s"
+msgstr "Stock · %(name)s"
 
 msgid "Say what is wrong."
 msgstr "Dites ce qui ne va pas."
@@ -81,20 +81,20 @@ msgid "Nothing with this identifier in this home."
 msgstr "Rien avec cet identifiant dans ce logement."
 
 #, python-format
-msgid "You already have %(max)d open reports: they must be dealt with first."
-msgstr "Vous avez déjà %(max)d signalements ouverts : il faut d'abord les traiter."
+msgid "You already have %(max)d open problems: wait until some are dealt with."
+msgstr "Vous avez déjà %(max)d problèmes ouverts : attendez qu'ils soient traités."
 
-msgid "Only an open report can be made into a task."
-msgstr "Seul un signalement ouvert peut être transformé en tâche."
+msgid "Only an open problem can be made into a task."
+msgstr "Seul un problème ouvert peut devenir une tâche."
 
 msgid "Choose resolved or closed without action."
 msgstr "Choisissez résolu ou classé sans suite."
 
-msgid "This report is already closed."
-msgstr "Ce signalement est déjà classé."
+msgid "This problem is already closed."
+msgstr "Ce problème est déjà classé."
 
-msgid "Only a closed report can be reopened."
-msgstr "Seul un signalement classé peut être rouvert."
+msgid "Only a closed problem can be reopened."
+msgstr "Seul un problème classé peut être rouvert."
 
 msgctxt "reports filter"
 msgid "Open"
@@ -120,20 +120,20 @@ msgstr "Problème signalé"
 msgid "Thank you: the problem is reported."
 msgstr "Merci : le problème est signalé."
 
-msgid "Task added from the report."
-msgstr "Tâche créée à partir du signalement."
+msgid "Task added from the problem."
+msgstr "Tâche créée à partir du problème."
 
-msgid "Report closed."
-msgstr "Signalement classé."
+msgid "Problem closed."
+msgstr "Problème classé."
 
-msgid "Report reopened."
-msgstr "Signalement rouvert."
+msgid "Problem reopened."
+msgstr "Problème rouvert."
 
 #, python-format
-msgid "%(counter)s report waiting"
-msgid_plural "%(counter)s reports waiting"
-msgstr[0] "%(counter)s signalement en attente"
-msgstr[1] "%(counter)s signalements en attente"
+msgid "%(counter)s problem waiting"
+msgid_plural "%(counter)s problems waiting"
+msgstr[0] "%(counter)s problème en attente"
+msgstr[1] "%(counter)s problèmes en attente"
 
 msgid "Problems reported by the people of the home"
 msgstr "Les problèmes signalés par les personnes du logement"
@@ -144,14 +144,14 @@ msgid_plural "%(counter)s problems reported"
 msgstr[0] "%(counter)s problème signalé"
 msgstr[1] "%(counter)s problèmes signalés"
 
-msgid "See the reports"
-msgstr "Voir les signalements"
+msgid "See the problems"
+msgstr "Voir les problèmes"
 
 msgid "Report a problem"
 msgstr "Signaler un problème"
 
-msgid "My reports"
-msgstr "Mes signalements"
+msgid "Reported by me"
+msgstr "Signalés par moi"
 
 msgid "Where"
 msgstr "Où"
@@ -187,14 +187,14 @@ msgstr "Classer sans suite"
 msgid "Reopen"
 msgstr "Rouvrir"
 
-msgid "Send the report"
-msgstr "Envoyer le signalement"
+msgid "Report the problem"
+msgstr "Signaler le problème"
 
 msgid "Cancel"
 msgstr "Annuler"
 
-msgid "Filter the reports"
-msgstr "Filtrer les signalements"
+msgid "Filter the problems"
+msgstr "Filtrer les problèmes"
 
 msgid "Pages"
 msgstr "Pages"

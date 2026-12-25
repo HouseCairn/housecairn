@@ -73,7 +73,7 @@ data volume, in `media/photos/`, and are included in the backup of that volume
 ## Search and share
 
 The search field of the room list finds a room or an item by its name. Everyone in
-the home sees the same rooms; read-only members see everything and change nothing.
+the home sees the same rooms; view-only members see everything and change nothing.
 The address of a room or of an item never changes, whatever you rename or move, and
 opens only for signed-in members of the home.
 

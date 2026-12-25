@@ -1,4 +1,4 @@
-# Room memory
+# Paint and coverings
 
 What you can no longer see once the work is finished, at
 `/h/<home id>/rooms/<room id>/memory/`: the paint, the floor and wall coverings,

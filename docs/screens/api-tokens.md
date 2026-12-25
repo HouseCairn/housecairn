@@ -22,7 +22,7 @@ On a phone, each token is a card.
   through that provider: otherwise it is listed but cannot be ticked, with **Continue with**
   and the provider's name, which signs you in through it and brings you back to the form.
   The token then remembers the provider and opens the home as long as the home requires
-  that provider or none; if an owner requires another provider, the token stops opening
+  that provider or none; if a manager requires another provider, the token stops opening
   it. Homes that require two different providers take two tokens.
 - **Expires after**: 30 days, **90 days** (the default, the lifetime set for the instance) or
   1 year. There is no token without an expiry: a forgotten token is a standing key, and
@@ -61,7 +61,7 @@ address, says that the phone will see and change everything in the homes you cho
 can, and lists your homes with the same rules as the token form: a home that requires a sign-in
 provider can be ticked only after signing in through it. **May create homes** is shown, and
 ticked, only when the app asked for it, to send its own homes to the server; a home the phone
-creates is added to its homes, with you as its owner. Under **Name given
+creates is added to its homes, with you as its manager. Under **Name given
 by the app**, the page shows the name the phone sent: a label chosen by whoever started the
 sign-in, never the identity of the app. **Connect** sends you back to the app; **Cancel** tells
 the app you refused. On plain HTTP, which only a local address allows, the page says that the

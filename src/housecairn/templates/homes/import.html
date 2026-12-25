@@ -20,7 +20,7 @@
     {% if report.error %}
       <p class="small">{% translate "A file cannot be imported. Correct it, then try again." %}</p>
     {% elif report.refused %}
-      <p class="small">{% blocktranslate trimmed count count=report.refused %}{{ count }} row is refused: nothing is imported while one is. Correct it in the file, then choose the file again.{% plural %}{{ count }} rows are refused: nothing is imported while one is. Correct them in the file, then choose the files again.{% endblocktranslate %}</p>
+      <p class="small">{% blocktranslate trimmed count count=report.refused %}{{ count }} row is refused, so nothing is imported. Fix it in the file, then choose the file again.{% plural %}{{ count }} rows are refused, so nothing is imported. Fix them in the files, then choose the files again.{% endblocktranslate %}</p>
     {% elif report.can_confirm %}
       <p class="small">{% blocktranslate trimmed count count=report.accepted %}{{ count }} row will be added.{% plural %}{{ count }} rows will be added.{% endblocktranslate %}</p>
     {% else %}

@@ -29,7 +29,9 @@ def required_scope(request: Request, view: Any) -> Scope:
 
 
 class TokenScopePermission(permissions.BasePermission):
-    message = _("This token does not have the scope this request needs.")
+    message = _(
+        "This token lacks the right for this action: create one with Read, Write or Post events."
+    )
 
     def has_permission(self, request: Request, view: Any) -> bool:
         credential = credential_of(request)

@@ -220,7 +220,7 @@ class Task(HomeOwnedModel):
     )
     season_end_month = models.PositiveSmallIntegerField(_("season ends in"), null=True, blank=True)
     hide_days_before = models.PositiveSmallIntegerField(
-        _("hide until this many days before"),
+        _("show from this many days before"),
         default=0,
         validators=[MaxValueValidator(365)],
         help_text=_("0 shows the task as soon as it exists."),

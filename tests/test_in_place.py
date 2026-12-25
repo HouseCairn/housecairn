@@ -79,7 +79,7 @@ class TestDoneInPlace:
             **HTMX,
         )
         assert response.status_code == 200
-        assert "Skipped." in response.content.decode()
+        assert "Skipped this time." in response.content.decode()
         owner_occurrence.refresh_from_db()
         assert owner_occurrence.status == Status.SKIPPED
 
@@ -126,7 +126,7 @@ class TestDoneInPlace:
         signed_in.post(act("complete", alice_home, owner_occurrence), data, **HTMX)
         again = signed_in.post(act("complete", alice_home, owner_occurrence), data, **HTMX)
         assert again.status_code == 200
-        assert "already closed" in again.content.decode()
+        assert "already done or skipped" in again.content.decode()
 
 
 class TestUndo:

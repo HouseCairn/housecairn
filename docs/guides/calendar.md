@@ -32,7 +32,7 @@ the date it was first due, so your calendar application updates the event instea
 new one. One case makes a new event: a task that repeats a set time after the last one, done on
 a day other than its due date, gets a next date that was not the forecast one.
 
-The feed of a home that an owner [archived](../screens/home.md) keeps its address and stays
+The feed of a home that a manager [archived](../screens/home.md) keeps its address and stays
 valid, but holds no event; the combined feed leaves archived homes out. The events come back
 when the home is brought back. An archived home offers no **Create**, and a new feed of it is
 refused, from the page as from the API: bring the home back first. A feed it already has keeps

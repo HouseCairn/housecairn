@@ -89,7 +89,7 @@ def _validate_together(clean: dict[str, Any]) -> dict[str, list[str]]:
     ):
         if (minute in clean or day in clean) and effective(day) < effective(minute):
             key = day if day in clean else minute
-            errors[key] = [_("A day cannot allow fewer than a minute.")]
+            errors[key] = [_("The daily limit cannot be lower than the per-minute limit.")]
     return errors
 
 

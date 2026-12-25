@@ -27,7 +27,7 @@
     {% endfor %}
   </ul>
 {% elif not can_write %}
-  <p class="empty">{% translate "No stock item needed." %}</p>
+  <p class="empty">{% translate "Nothing needed." %}</p>
 {% endif %}
 {% if can_write %}
   <form method="post" action="{% url 'tasks:material-save' home_id=home.id task_id=task.id %}" class="card">

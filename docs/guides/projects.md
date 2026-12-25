@@ -72,14 +72,14 @@ again in a minute and the API answers 429; nothing is added and no page is read.
 ## Compare and plan the year
 
 Tick projects in the list and **Compare the ticked projects** to see their cost, duration,
-priority and season side by side. **Set the envelope** on the list gives the amount you
+priority and season side by side. **Set the yearly budget** on the list gives the amount you
 want to spend on work this year; the list sets it against the planned budget of the
-projects that are not finished nor abandoned. The [budget](budget.md) sets the envelope against
+projects that are not finished nor abandoned. The [budget](budget.md) sets the yearly budget against
 the projects and the upkeep of the year together, room by room and project by project.
 
 ## Share
 
-Everyone in the home sees the same projects; members and owners change them, read-only
+Everyone in the home sees the same projects; members and managers change them, read-only
 members change nothing. The same data is available to scripts through the
 [API](../api/index.md) (`projects`, `budget-lines`, `quotes`, `project-files`,
 `project-links`, `project-tasks` and `envelope`), with the `read` and `write` scopes of an API token. The

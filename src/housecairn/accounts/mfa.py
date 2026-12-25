@@ -66,9 +66,7 @@ class UnreadableFactorError(SecretUnreadableError):
     silent_variable_failure = True
 
 
-UNREADABLE_CODES = _(
-    "Your recovery codes were made with a key this instance no longer has. Generate new ones."
-)
+UNREADABLE_CODES = _("Your recovery codes no longer work on this server. Generate new ones.")
 
 
 class _UsedOnce:

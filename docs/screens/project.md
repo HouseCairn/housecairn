@@ -12,9 +12,9 @@ One [project](projects.md), at `/h/<home id>/projects/<project id>/`.
   is in no project yet, a task being in one project at most. **Take out** is on the page of the
   task, which names its project: it removes the task from the project and keeps the task.
 - **Budget** is a table of budget lines, in the currency of the home: **Planned** and
-  **Paid** are typed; **Committed** is the sum of the quotes accepted on the line; **Gap** is
-  the planned amount less the more of committed and paid, said in words (**... left**,
-  **Over budget by ...**, **On budget**), never by colour alone. The last row is the total, whose gap is the sum of the gaps of the
+  **Paid** are typed; **Committed** is the sum of the quotes accepted on the line; **Left** is
+  the planned amount less the higher of committed and paid, said in words (**... left**,
+  **Over budget by ...**, **On budget**), never by colour alone. The last row is the total, whose figure is the sum of the
   lines.
   **Add a budget line** and the name of a line (a row opens its form, for members who may write)
   open the [budget line form](budget-line-form.md).
@@ -38,7 +38,7 @@ One [project](projects.md), at `/h/<home id>/projects/<project id>/`.
   members of the home only. **Delete** asks for confirmation.
 
 Deleting the project (in its [form](project-form.md)) removes it, its budget lines, its
-quotes and its photos; its tasks stay. Read-only members see everything and none of the
+quotes and its photos; its tasks stay. View-only members see everything and none of the
 buttons that change it.
 
 The link at the top leads back to the screen the project was opened from (Budget, for

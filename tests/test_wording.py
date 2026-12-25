@@ -55,23 +55,23 @@ class TestHomeAndInstanceTabs:
         self, signed_in: Client, alice_home: Home
     ) -> None:
         html = signed_in.get(reverse("homes:detail", kwargs={"home_id": alice_home.id})).text
-        assert tab_labels(html) == ["Home settings", "Household and roles", "Home audit log"]
+        assert tab_labels(html) == ["Home settings", "Household and roles", "Activity log"]
         assert "Overview" not in tab_labels(html)
 
-    def test_in_french_the_two_audit_logs_say_what_they_are_about(
+    def test_in_french_the_two_activity_logs_say_what_they_are_about(
         self, signed_in: Client, alice_home: Home
     ) -> None:
         html = fr(reverse("homes:detail", kwargs={"home_id": alice_home.id}), signed_in)
         assert tab_labels(html) == [
             "Réglages du logement",
             "Foyer et rôles",
-            "Journal",
+            "Journal d'activité",
         ]
-        # The tab is short to fit in 320 px; the title of the page stays whole.
+        # The title of the page is longer than its tab: it names the home.
         page = fr(reverse("homes:audit", kwargs={"home_id": alice_home.id}), signed_in)
-        assert "<h1>Journal d'audit du logement</h1>" in page
+        assert "<h1>Journal d'activité du logement</h1>" in page
         with translation.override("fr"):
-            assert gettext("Instance audit log") == "Journal d'audit de l'instance"
+            assert gettext("Instance activity log") == "Journal d'activité de l'instance"
 
     def test_the_instance_has_four_tabs_and_the_files_are_reached_from_the_overview(
         self, make_user: Callable[..., User], client: Client
@@ -82,16 +82,16 @@ class TestHomeAndInstanceTabs:
             "Overview",
             "Settings",
             "Sign-in providers",
-            "Instance audit log",
+            "Instance activity log",
         ]
         assert f'href="{reverse("instance:usage")}"' in overview
-        assert "<h1>Instance audit log</h1>" in client.get(reverse("instance:audit")).text
+        assert "<h1>Instance activity log</h1>" in client.get(reverse("instance:audit")).text
 
     def test_the_home_audit_page_is_titled_like_its_tab(
         self, signed_in: Client, alice_home: Home
     ) -> None:
         html = signed_in.get(reverse("homes:audit", kwargs={"home_id": alice_home.id})).text
-        assert "<h1>Home audit log</h1>" in html
+        assert "<h1>Home activity log</h1>" in html
 
 
 class TestFrenchTerms:
@@ -101,5 +101,5 @@ class TestFrenchTerms:
 
     def test_materials_of_a_task_are_not_the_stock(self) -> None:
         with translation.override("fr"):
-            assert gettext("Materials") == "Fournitures"
-            assert gettext("Stock") == "Matériel"
+            assert gettext("What you need") == "Il faut"
+            assert gettext("Stock") == "Stock"

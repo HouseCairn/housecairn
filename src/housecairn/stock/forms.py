@@ -61,7 +61,7 @@ class ArticleForm(LabelAboveMixin, forms.ModelForm[Article]):
         widgets = {"notes": forms.Textarea(attrs={"rows": 4})}
         field_classes = {"threshold": QuantityField, "unit_price": MoneyField}
         # The help of the model is the description of the API field; the form says less.
-        help_texts = {"threshold": _("Alert at or below this quantity."), "unit_price": ""}
+        help_texts = {"threshold": _("Goes to To buy at or below this quantity."), "unit_price": ""}
 
     def __init__(self, *args: Any, items: Any, rooms: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)

@@ -15,9 +15,9 @@ _M = TypeVar("_M", bound=models.Model)
 
 
 class Role(models.TextChoices):
-    OWNER = "owner", _("Owner")
+    OWNER = "owner", _("Manager")
     MEMBER = "member", _("Member")
-    READ_ONLY = "read_only", _("Read only")
+    READ_ONLY = "read_only", _("View only")
 
 
 WRITE_ROLES = frozenset({Role.OWNER, Role.MEMBER})
@@ -34,8 +34,8 @@ class Home(BaseModel):
         _("currency"),
         max_length=3,
         default="EUR",
-        validators=[RegexValidator(r"^[A-Z]{3}$", _("Use an ISO 4217 code, such as EUR."))],
-        help_text=_("ISO 4217 code of the currency used for this home's budget."),
+        validators=[RegexValidator(r"^[A-Z]{3}$", _("Three letters, such as EUR."))],
+        help_text=_("Currency of this home's budget."),
     )
     # Which seasons the predefined ones mean (docs/adr/0045); never guessed from a place.
     hemisphere = models.CharField(

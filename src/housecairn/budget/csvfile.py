@@ -38,11 +38,17 @@ def _amounts(amounts: Amounts) -> list[Decimal]:
 
 
 def _amount_heads() -> list[str]:
-    return [pgettext("amount", "Planned"), _("Committed"), _("Paid"), _("Used"), _("Gap")]
+    return [
+        pgettext("amount", "Planned"),
+        _("Committed"),
+        _("Paid"),
+        _("Committed or paid"),
+        _("Left"),
+    ]
 
 
 def rooms(report: services.Report) -> tuple[list[str], list[list[Any]]]:
-    head = [_("Room"), *_amount_heads(), _("Projects used"), _("Upkeep paid")]
+    head = [_("Room"), *_amount_heads(), _("Projects: committed or paid"), _("Upkeep paid")]
     rows = [
         [
             line.label or _("No room"),
@@ -88,10 +94,10 @@ def tasks(report: services.Report) -> tuple[list[str], list[list[Any]]]:
         _("Stock items without a price"),
         pgettext("amount", "Planned"),
         _("Paid"),
-        _("Gap"),
+        _("Left"),
         _("Paid in all"),
         _("Of which stock used"),
-        _("Of which planned, with nothing typed"),
+        _("Of which estimated (no amount entered)"),
         _("Done without a cost"),
     ]
     rows = [

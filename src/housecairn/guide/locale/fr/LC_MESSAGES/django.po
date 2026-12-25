@@ -77,8 +77,8 @@ msgstr "Les scénarios précédents ne sont pas tous faits."
 msgid "No example home yet."
 msgstr "Pas encore de logement d'exemple."
 
-msgid "Add what the earlier scenarios make"
-msgstr "Ajouter ce que créent les scénarios précédents"
+msgid "Do the earlier scenarios for me"
+msgstr "Faire les scénarios précédents pour moi"
 
 msgctxt "guide step"
 msgid "Done"

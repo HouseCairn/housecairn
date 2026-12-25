@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load i18n tabs navigation %}
-{% block head_title %}{% translate "Instance audit log" %}{% endblock head_title %}
+{% block head_title %}{% translate "Instance activity log" %}{% endblock head_title %}
 {% block content %}
   {% url 'more' as parent %}{% back_link parent %}
-  <h1>{% translate "Instance audit log" %}</h1>
+  <h1>{% translate "Instance activity log" %}</h1>
   {% tab_bar "instance" %}
-  <p class="small">{% translate "Operations on the instance. Homes' own operations are in each home's log, for its owners; no home content appears here." %}</p>
+  <p class="small">{% translate "Changes to the instance. Each home's changes are in its own activity log, for its managers." %}</p>
   {% include "audit/_entries.html" with entries=page %}
   {% include "audit/_pager.html" %}
 {% endblock content %}

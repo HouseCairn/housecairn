@@ -820,7 +820,7 @@ class SyncFileView(SyncAPIView):
             )
         if not home_services.can_write(cast(User, request.user), home):
             raise CodedError(
-                status.HTTP_403_FORBIDDEN, _("A read-only member sends no file."), "forbidden"
+                status.HTTP_403_FORBIDDEN, _("A view-only member cannot send files."), "forbidden"
             )
         data, digest = _file_body(request)
         try:

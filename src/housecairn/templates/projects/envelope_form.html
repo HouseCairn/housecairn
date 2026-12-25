@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load i18n navigation money %}
-{% block head_title %}{% translate "Annual envelope" %}{% endblock head_title %}
+{% block head_title %}{% translate "Yearly budget" %}{% endblock head_title %}
 {% block content %}
   {% url 'projects:list' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{% translate "Annual envelope" %}</h1>
+  <h1>{% translate "Yearly budget" %}</h1>
   <form method="post" class="card" novalidate>
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}

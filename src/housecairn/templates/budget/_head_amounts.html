@@ -1,6 +1,5 @@
-{% load i18n %}{# The heads of `_row_amounts.html`. With `upkeep`, no Committed and no Used: see that file. #}
+{% load i18n %}{# The heads of `_row_amounts.html`. With `upkeep`, no Committed: see that file. #}
 <th scope="col">{% translate "Planned" context "amount" %}</th>
 {% if not upkeep %}<th scope="col">{% translate "Committed" %}</th>
 {% endif %}<th scope="col">{% translate "Paid" %}</th>
-{% if not upkeep %}<th scope="col">{% translate "Used" %}</th>
-{% endif %}<th scope="col">{% translate "Where it stands" %}</th>
+<th scope="col">{% translate "Left" %}</th>

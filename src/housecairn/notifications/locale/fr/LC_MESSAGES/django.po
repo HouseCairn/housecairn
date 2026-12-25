@@ -94,11 +94,11 @@ msgstr "Cet appareil ne reçoit plus vos notifications."
 msgid "A test notification is on its way to this device."
 msgstr "Une notification de test part vers cet appareil."
 
-msgid "Notifications on the device are turned off on this instance."
-msgstr "Les notifications sur l'appareil sont désactivées sur cette instance."
+msgid "Notifications on the device are turned off on this server."
+msgstr "Les notifications sur l'appareil sont désactivées sur ce serveur."
 
-msgid "The push service of this browser is not one this instance sends to: use Chrome, Edge, Firefox or Safari."
-msgstr "Cette instance n'envoie pas au service push de ce navigateur : utilisez Chrome, Edge, Firefox ou Safari."
+msgid "This server cannot send to this browser's push service: use Chrome, Edge, Firefox or Safari."
+msgstr "Ce serveur n'envoie pas au service push de ce navigateur : utilisez Chrome, Edge, Firefox ou Safari."
 
 msgid "This key is not valid."
 msgstr "Cette clé n'est pas valide."
@@ -253,14 +253,14 @@ msgstr "Ce n'est pas une adresse Apprise, comme ntfys://ntfy.sh/sujet."
 msgid "This kind of channel is not offered. Use ntfy, Gotify, Telegram, Signal, Matrix, email, Discord, Slack, Pushover, Mattermost or Apprise API."
 msgstr "Ce type de canal n'est pas proposé. Utilisez ntfy, Gotify, Telegram, Signal, Matrix, l'e-mail, Discord, Slack, Pushover, Mattermost ou l'API Apprise."
 
-msgid "These options make the instance read a file: remove them."
-msgstr "Ces options font lire un fichier à l'instance : retirez-les."
+msgid "These options would let the server read a file: remove them."
+msgstr "Ces options feraient lire un fichier au serveur : retirez-les."
 
 msgid "Options that add headers or fields to the request (+name, -name, :name) are not accepted: remove them."
 msgstr "Les options qui ajoutent des en-têtes ou des champs à la requête (+nom, -nom, :nom) ne sont pas acceptées : retirez-les."
 
-msgid "The instance does not send to this address."
-msgstr "L'instance n'envoie pas à cette adresse."
+msgid "This server does not send to this address. Use another address."
+msgstr "Ce serveur n'envoie pas à cette adresse. Utilisez-en une autre."
 
 msgid "This address is on a private network. An administrator can allow it in Settings, Notifications."
 msgstr "Cette adresse est sur un réseau privé. Un administrateur peut l'autoriser dans Réglages, Notifications."
@@ -289,8 +289,8 @@ msgstr "Le message de test n'a pas pu être envoyé : vérifiez l'adresse et le 
 msgid "The test message is being sent."
 msgstr "Le message de test est en cours d'envoi."
 
-msgid "Notifications are turned off on this instance."
-msgstr "Les notifications sont désactivées sur cette instance."
+msgid "Notifications are turned off on this server: ask its administrator."
+msgstr "Les notifications sont désactivées sur ce serveur : demandez à son administrateur."
 
 #, python-format
 msgid "At most %(n)d channels."
@@ -371,8 +371,8 @@ msgstr "Envoyer une notification de test"
 msgid "Stop notifications on this device"
 msgstr "Arrêter les notifications sur cet appareil"
 
-msgid "Notifications are turned off on this instance: its administrator can turn them on."
-msgstr "Les notifications sont désactivées sur cette instance : son administrateur peut les activer."
+msgid "Notifications are turned off on this server: its administrator can turn them on."
+msgstr "Les notifications sont désactivées sur ce serveur : son administrateur peut les activer."
 
 msgid "Channels"
 msgstr "Canaux"
@@ -385,7 +385,7 @@ msgid "off"
 msgstr "désactivé"
 
 msgid "No channel yet."
-msgstr "Aucun canal pour l'instant."
+msgstr "Pas encore de canal."
 
 msgid "Add a channel"
 msgstr "Ajouter un canal"

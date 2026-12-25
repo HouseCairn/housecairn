@@ -16,7 +16,7 @@ A small job that comes back every three months and uses a part each time.
 4. **The cost.** The budget plans 7.90 each time, four times a year: the task shows
    **Cost a year** 31.60, and **Budget**, **Upkeep** lists it with the same figure.
 5. **The stock.** Two filters were bought; after one Done there is one left, the
-   threshold of the item, and the stock list marks it **Low** before it runs out.
+   threshold of the item, and the stock list marks it **To buy** before it runs out.
 
 ```{image} ../assets/examples/descaling.png
 :alt: The Descaling task after it was done once: due again in three months, in the kitchen, on the espresso machine. Cost section with 7.90 each time, all of it from the stock, and 31.60 a year. Materials section with one water filter needed and one left in stock.
@@ -34,7 +34,7 @@ A project with an end, in the same home.
 - **Two quotes compared.** Two plumbers sent a quote; the one at 2,850 is accepted on the
   *Plumber (shower)* budget line, the other one, at 3,400, stays received.
 - **Inspiration links.** Two pages kept on the project, with their titles.
-- **The envelope of the year.** 6,000 for all the projects and the upkeep of the year.
+- **The yearly budget.** 6,000 for all the projects and the upkeep of the year.
 - **Planned, committed, paid.** The project plans 4,200 on two lines; the accepted quote
   commits 2,850 and 480 of tiles are paid.
 

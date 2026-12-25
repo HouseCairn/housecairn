@@ -296,7 +296,7 @@ class TestDoneAndUndo:
 
     def test_done_twice_is_refused(self, alice: User, owner_occurrence: Occurrence) -> None:
         services.complete(alice, owner_occurrence)
-        with pytest.raises(ValidationError, match="already closed"):
+        with pytest.raises(ValidationError, match="already done or skipped"):
             services.complete(alice, owner_occurrence)
         assert Occurrence.objects.filter(task=owner_occurrence.task).count() == 2
 
@@ -340,7 +340,7 @@ class TestDoneAndUndo:
         closing = services.complete(alice, owner_occurrence)
         assert closing.next is not None
         services.complete(alice, closing.next)
-        with pytest.raises(ValidationError, match="cannot be undone"):
+        with pytest.raises(ValidationError, match="can no longer be undone"):
             services.undo(alice, closing.occurrence)
 
     def test_undo_is_refused_once_the_next_occurrence_was_worked_on(
@@ -794,7 +794,7 @@ class TestScreens:
         )
         signed_in.post(address)
         again = signed_in.post(address, follow=True)
-        assert "already closed" in again.content.decode()
+        assert "already done or skipped" in again.content.decode()
 
     def test_skip_and_postpone(
         self, signed_in: Client, alice_home: Home, owner_task: Task, owner_occurrence: Occurrence

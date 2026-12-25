@@ -7,7 +7,7 @@
   <form method="post" class="card">
     {% csrf_token %}
     {% next_field %}
-    <p>{% translate "The tool that uses this token loses its access with its next request. This cannot be undone: you would create a new token." %}</p>
+    <p>{% translate "The tool using this token loses access right away. This cannot be undone: you would need a new token." %}</p>
     <div class="button-row">
       <button type="submit" class="button-danger">{% translate "Revoke" %}</button>
       <a class="button button-secondary" href="{{ cancel_url }}">{% translate "Cancel" %}</a>

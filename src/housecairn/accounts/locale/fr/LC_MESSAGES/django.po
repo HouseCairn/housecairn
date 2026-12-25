@@ -54,14 +54,11 @@ msgstr "La vérification anti-robot n'a pas abouti. Attendez quelques secondes, 
 msgid "Setup code"
 msgstr "Code d'installation"
 
-msgid "Written in the log of HouseCairn when it started."
-msgstr "Écrit dans le journal de HouseCairn au démarrage."
+msgid "Printed in the server log at startup."
+msgstr "Écrit dans le journal du serveur au démarrage."
 
 msgid "Your name"
 msgstr "Votre nom"
-
-msgid "How the members of your homes will see you."
-msgstr "Comment les membres de vos logements vous verront."
 
 msgid "Email address"
 msgstr "Adresse e-mail"
@@ -81,8 +78,8 @@ msgstr "Les deux mots de passe diffèrent."
 msgid "A home you belong to requires a second factor. Add another one before removing this one."
 msgstr "Un logement dont vous êtes membre exige un second facteur. Ajoutez-en un autre avant de retirer celui-ci."
 
-msgid "Your recovery codes were made with a key this instance no longer has. Generate new ones."
-msgstr "Vos codes de récupération ont été générés avec une clé que cette instance n'a plus. Générez-en de nouveaux."
+msgid "Your recovery codes no longer work on this server. Generate new ones."
+msgstr "Vos codes de récupération ne fonctionnent plus sur ce serveur. Générez-en de nouveaux."
 
 msgid "The email could not be sent. Try again later, or ask the administrator to check the outgoing mail settings."
 msgstr "L'e-mail n'a pas pu être envoyé. Réessayez plus tard, ou demandez à l'administrateur de vérifier les réglages du courrier sortant."
@@ -102,8 +99,8 @@ msgstr "modifié le"
 msgid "display name"
 msgstr "nom d'affichage"
 
-msgid "How the other members of your homes see you. Optional."
-msgstr "Comment les autres membres de vos logements vous voient. Facultatif."
+msgid "Shown to your household. Optional."
+msgstr "Visible par votre foyer. Facultatif."
 
 msgid "source of the display name"
 msgstr "source du nom d'affichage"
@@ -159,18 +156,18 @@ msgstr "dernier pas de code d'authentification"
 msgid "last authenticator code steps"
 msgstr "derniers pas de code d'authentification"
 
-msgid "This password contains a word tied to this instance or to your account, such as a home's name. Choose another."
-msgstr "Ce mot de passe contient un mot lié à cette instance ou à votre compte, comme le nom d'un logement. Choisissez-en un autre."
+msgid "This password contains a word tied to this server or to your account, such as a home's name. Choose another."
+msgstr "Ce mot de passe contient un mot lié à ce serveur ou à votre compte, comme le nom d'un logement. Choisissez-en un autre."
 
-msgid "Your password can't contain your name, your address, or the name of a home or of the instance."
-msgstr "Votre mot de passe ne peut contenir ni votre nom, ni votre adresse, ni le nom d'un logement ou de l'instance."
+msgid "Your password can't contain your name, your address, or the name of a home or of this server."
+msgstr "Votre mot de passe ne peut contenir ni votre nom, ni votre adresse, ni le nom d'un logement ou du serveur."
 
 msgid "This is the only administrator of the instance."
 msgstr "C'est le seul administrateur de l'instance."
 
 #, python-format
-msgid "This account is the only owner of %(count)s home(s) that have other members: hand ownership over or delete the home first."
-msgstr "Ce compte est le seul propriétaire de %(count)s logement(s) qui ont d'autres membres : transférez d'abord la propriété ou supprimez le logement."
+msgid "This account is the only manager of %(count)s home(s) with other members: make another member manager, or delete the home, first."
+msgstr "Ce compte est le seul gestionnaire de %(count)s logement(s) ayant d'autres membres : nommez d'abord un autre gestionnaire, ou supprimez le logement."
 
 msgid "A display name cannot contain “@”: it would pass for an address."
 msgstr "Un nom d'affichage ne peut pas contenir « @ » : il passerait pour une adresse."
@@ -229,8 +226,8 @@ msgstr "Cela efface votre compte, ses jetons d'API et les logements dont vous ê
 msgid "You are the only administrator of this instance. Make someone else an administrator first."
 msgstr "Vous êtes le seul administrateur de cette instance. Nommez d'abord un autre administrateur."
 
-msgid "You are the only owner of these homes, which have other members. Hand ownership over, or delete the home, first:"
-msgstr "Vous êtes le seul propriétaire de ces logements, qui ont d'autres membres. Transférez d'abord la propriété, ou supprimez le logement :"
+msgid "You are the only manager of these homes, which have other members. Make another member manager, or delete the home, first:"
+msgstr "Vous êtes le seul gestionnaire de ces logements, qui ont d'autres membres. Nommez d'abord un autre gestionnaire, ou supprimez le logement :"
 
 msgid "Delete my account for good"
 msgstr "Supprimer définitivement mon compte"
@@ -248,11 +245,11 @@ msgid "Profile"
 msgstr "Profil"
 
 #, python-format
-msgid "Taken from %(provider)s. It follows the name your provider gives at each sign-in through it, until you change it here."
-msgstr "Repris de %(provider)s. Il suit le nom que donne votre fournisseur à chaque connexion par celui-ci, jusqu'à ce que vous le modifiiez ici."
+msgid "From %(provider)s, updated at each sign-in until you change it here."
+msgstr "Repris de %(provider)s à chaque connexion, jusqu'à votre modification."
 
-msgid "Your provider will give your display name at your next sign-in through it, unless you type one here."
-msgstr "Votre fournisseur donnera votre nom d'affichage à votre prochaine connexion par celui-ci, sauf si vous en saisissez un ici."
+msgid "Leave empty to use your provider's name at your next sign-in."
+msgstr "Laissez vide pour reprendre le nom de votre fournisseur à la prochaine connexion."
 
 msgid "Save"
 msgstr "Enregistrer"
@@ -283,4 +280,4 @@ msgid "Create the administrator"
 msgstr "Créer l'administrateur"
 
 msgid "Enter the setup code from the server log, then create the admin account."
-msgstr "Saisissez le code de configuration du journal du serveur, puis créez le compte administrateur."
+msgstr "Saisissez le code d'installation du journal du serveur, puis créez le compte administrateur."

@@ -30,7 +30,7 @@ reported, the text of the report, which opens the [report](report.md), and its p
 thumbnail that opens the photo full size. A report without a photo has the same block
 without the thumbnail. The photo is served by the same protected address as on the report:
 a member of the home sees it, nobody else does. Members who may write see every report the
-task was made from; a read-only member sees their own only. The section is absent for a
+task was made from; a view-only member sees their own only. The section is absent for a
 task that does not come from a report.
 
 **When** gives the rule of repetition, the date, the masking delay and the next
@@ -80,4 +80,4 @@ the real cost of every time done, **Of which stock used** its part from the stoc
 which planned, with nothing typed** its part from the plan. A task of a project has no such
 block: its money is in the budget lines of the project, and its times done count no plan.
 
-Read-only members see everything and none of the buttons.
+View-only members see everything and none of the buttons.

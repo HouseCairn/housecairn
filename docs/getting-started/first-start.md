@@ -62,5 +62,6 @@ Local sign-up from the web page stays closed unless
 
 Open the address of your instance and sign in with the account you created.
 
-After signing in, HouseCairn shows the list of your homes. A new instance has
-none, and there is no screen to create one yet.
+The first account opens the administration of the server. To create your first home,
+go to the start page and choose **Add a home**: a name, a currency, and the equipment to
+start from. See [Add a home](../screens/new-home.md).

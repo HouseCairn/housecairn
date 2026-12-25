@@ -203,9 +203,9 @@ class TestScreensAndFiles:
         assert "Stock used: €151.00" in body
         assert "Labour planned: €80.00" in body
         assert "Materials planned" not in body
-        assert "With nothing typed, the planned amounts count as paid." in body
+        assert "Empty: the estimate counts as paid." in body
         # What an amount typed does is said once, under its field.
-        assert "Do not include the stock." in body
+        assert "Don't include stock." in body
 
     def test_the_form_without_stock(
         self, alice: User, alice_home: Home, with_labour: Task, owner_occurrence: Occurrence
@@ -216,7 +216,7 @@ class TestScreensAndFiles:
         body = edit_page(client, alice_home, owner_occurrence)
         assert "Labour planned: €120.00" in body
         assert "Stock used" not in body
-        assert "With nothing typed, the planned amounts count as paid; 0 is an amount." in body
+        assert "Empty: the estimate counts as paid. 0 means free." in body
 
     def test_zero_typed_in_the_form_stays_zero(
         self, alice: User, alice_home: Home, with_labour: Task, owner_occurrence: Occurrence

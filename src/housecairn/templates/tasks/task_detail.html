@@ -80,7 +80,7 @@
       <dl class="facts">
         {% if task.estimated_minutes %}<div><dt>{% translate "Estimated duration" %}</dt><dd>{{ task.estimated_minutes|duration }}</dd></div>{% endif %}
         {% if task.labour_budget is not None %}<div><dt>{% translate "Labour budget" %}</dt><dd>{{ task.labour_budget|money:home.currency }}</dd></div>{% endif %}
-        {% if task.material_budget is not None %}<div><dt>{% translate "Material budget" %}</dt><dd>{{ task.material_budget|money:home.currency }}</dd></div>{% endif %}
+        {% if task.material_budget is not None %}<div><dt>{% translate "Materials budget" %}</dt><dd>{{ task.material_budget|money:home.currency }}</dd></div>{% endif %}
         {% if task.contractor %}<div><dt>{% translate "Contractor" %}</dt><dd><a href="{% url_with_next 'tasks:contractor-detail' home_id=home.id contractor_id=task.contractor_id %}">{{ task.contractor.name }}</a>{% if task.contractor.trade_label %} · {{ task.contractor.trade_label }}{% endif %}</dd></div>{% endif %}
         {% if task.notes %}<div><dt>{% translate "Notes" %}</dt><dd class="prose">{{ task.notes|linebreaksbr }}</dd></div>{% endif %}
       </dl>
@@ -89,7 +89,7 @@
 
   {% task_cost task home %}
 
-  <h2>{% translate "Materials" %}</h2>
+  <h2>{% translate "What you need" %}</h2>
   {% include "tasks/_materials.html" %}
 
   {% if place_photos %}

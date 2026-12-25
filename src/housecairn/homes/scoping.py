@@ -234,7 +234,7 @@ class SsoRequiredApiError(exceptions.PermissionDenied):
 
 
 def archived_message() -> str:
-    return _("This home is archived, so it is read only. An owner can bring it back.")
+    return _("This home is archived, so it is read only. A manager can bring it back.")
 
 
 def api_exception_handler(exc: Exception, context: dict[str, Any]) -> Response | None:

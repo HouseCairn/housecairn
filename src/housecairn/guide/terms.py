@@ -19,7 +19,7 @@ TERMS: dict[str, tuple[str, str]] = {
     "budget": ("", "Budget"),
     "committed": ("", "Committed"),
     "done": ("task", "Done"),
-    "envelope": ("", "Envelope"),
+    "envelope": ("", "Yearly budget"),
     "paid": ("", "Paid"),
     "projects": ("", "Projects"),
     "quotes": ("", "Quotes"),

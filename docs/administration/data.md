@@ -1,13 +1,13 @@
 # Export and deletion
 
-The data of a home belongs to its owners, who can take it out and delete it;
+The data of a home belongs to its managers, who can take it out and delete it;
 the data of a person is erased with their account
 ([ADR 0023](../adr/0023-audit-log-export-erasure-and-email-alerts.md)). The
 administrator of the instance does neither for a home they do not own.
 
 ## Export of a home
 
-An owner downloads the archive from the page of the home (**Export all
+A manager downloads the archive from the page of the home (**Export all
 data**) or from the API (`POST /api/v1/homes/<id>/export/`, signed in; an API
 token cannot). The export is written to the audit log of the home
 ([ADR 0048](../adr/0048-export-format-and-restore.md)).
@@ -15,7 +15,7 @@ token cannot). The export is written to the audit log of the home
 When the files of the home take more than 50 MB, the archive is made in the
 background by the worker: the page of the export says when it is ready, and the
 API answers `202` with the job (`GET /api/v1/homes/<id>/export/<job id>/`).
-The archive is then downloaded by an owner, signed in, at most 3 times and
+The archive is then downloaded by a manager, signed in, at most 3 times and
 within 24 hours (`POST .../download/`, never a link that opens without
 signing in). After that, the worker removes it within the hour, with any
 partial archive left by an export the worker could not finish.
@@ -92,7 +92,7 @@ with the trade Other ([ADR 0058](../adr/0058-contract-provider-is-a-contractor.m
 item with no provider has no contractor.
 
 Version 4 adds `archived_at` to the `home` of `data/homes.json`, the date and time an
-owner archived the home or `null`
+manager archived the home or `null`
 ([ADR 0079](../adr/0079-lots-of-the-server-mode-of-the-mobile-app.md)). A version 3 or 2
 archive restores a home that is not archived; a version 4 archive of an archived home
 restores it archived, as a copy too.
@@ -180,7 +180,7 @@ the cell; leave it there, the import takes it off.
 
 ## Import of tables
 
-Owners and members add rows to a home from CSV files: on the page of the home,
+Managers and members add rows to a home from CSV files: on the page of the home,
 **Tables for a spreadsheet › Import tables** ([the screen](../screens/home-import.md)),
 or `POST /api/v1/homes/<id>/import/` (a token with the `write` scope on the
 home included). The tables are those of the exports, with the same columns:
@@ -286,7 +286,7 @@ of format 2 and 3 are accepted.
   (an assignee, who did a task) is left unattributed.
 - The copy is named after the home, followed by "(copy)" (then "(copy 2)"…),
   unless another name is given (`name`, or `--name`); it can be renamed later.
-- While the home of the archive is on this instance, only one of its owners may
+- While the home of the archive is on this instance, only one of its managers may
   copy it: anyone else is refused (403 from the page and the API). Once that home
   is gone, whoever holds the archive may restore it or copy it.
 
@@ -297,8 +297,8 @@ docker compose exec housecairn python -m housecairn.entrypoint manage \
 ```
 
 A home that required a sign-in provider still requires it once restored. On an
-instance that does not declare that provider, it stays locked, for its owner
-too, until the rule is lifted: the owner opens the locked page and chooses
+instance that does not declare that provider, it stays locked, for its manager
+too, until the rule is lifted: the manager opens the locked page and chooses
 **Remove the sign-in requirement**, or the administrator uses **Remove these
 requirements** on the instance page
 ([Requiring single sign-on for a home](oidc.md#requiring-single-sign-on-for-a-home)).
@@ -310,7 +310,7 @@ security** to open it ([Household](../screens/household.md#second-factor)).
 
 ## Deletion of a home
 
-An owner deletes the home from its page (**Delete this home**): type its exact
+A manager deletes the home from its page (**Delete this home**): type its exact
 name. The home and everything in it go for good, for all its members: members,
 invitations, events, calendar feeds, its audit log and its files; an API token left without a
 home is revoked. **There is no grace period and no way back**: export first.
@@ -345,8 +345,7 @@ its files, and with the account of the person who made it, which it never keeps 
 **Delete my account** (see [Account pages](../screens/account.md)) erases the
 account, its sign-in methods, devices, API tokens and calendar feeds, the homes where it is
 the only member (an example home is not counted: it goes with the account), the invitations to its address, and the log of its [account activity](../screens/account-activity.md). It is refused for the only
-administrator and for the only owner of a home with other members: hand
-ownership over, or delete the home, first. The audit log keeps that it happened
+administrator and for the only manager of a home with other members: make another member manager, or delete the home, first. The activity log keeps that it happened
 and no longer says who.
 
 ## Backups

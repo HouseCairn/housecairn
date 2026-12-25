@@ -139,7 +139,7 @@ class TestRoomPage:
     ) -> None:
         services.update_article(alice, tin, rooms=[owner_room], threshold=D("5"))
         page = signed_in.get(room_url("detail", alice_home, owner_room))
-        assert "Low stock" in page.text
+        assert "To buy" in page.text
 
     def test_a_reader_sees_it(
         self,

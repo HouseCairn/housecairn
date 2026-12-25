@@ -964,7 +964,9 @@ class AttachmentAddView(HomeTasksMixin, FormView[Any]):
                 form.add_error("uploads", f"{upload.name}: {' '.join(exc.messages)}")
         if form.errors:
             if added:
-                messages.success(self.request, _("Some files were added."))
+                messages.success(
+                    self.request, _("Some files could not be added; the others are saved.")
+                )
             return self.form_invalid(form)
         messages.success(self.request, _("Files added."))
         return redirect("tasks:detail", home_id=self.home.id, task_id=task.id)

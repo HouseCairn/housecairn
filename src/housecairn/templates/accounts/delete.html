@@ -11,7 +11,7 @@
     {% endif %}
     {% if blocking %}
       <div class="alert alert-warning" role="status">
-        <p>{% translate "You are the only owner of these homes, which have other members. Hand ownership over, or delete the home, first:" %}</p>
+        <p>{% translate "You are the only manager of these homes, which have other members. Make another member manager, or delete the home, first:" %}</p>
         <ul>
           {% for home in blocking %}
             <li><a href="{% url 'homes:household' home_id=home.id %}">{{ home.name }}</a></li>

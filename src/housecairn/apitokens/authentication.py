@@ -34,7 +34,7 @@ class CodedPermissionDenied(exceptions.PermissionDenied):
 
 def connection_outside_sync() -> CodedPermissionDenied:
     return CodedPermissionDenied(
-        _("An access token of a connected app opens the sync API only."),
+        _("This key only works for the mobile app. For another tool, create an API token."),
         "connection_outside_sync",
     )
 
@@ -88,7 +88,8 @@ class ConnectionAuthentication(OAuth2Authentication):  # type: ignore[misc]
             raise exceptions.AuthenticationFailed(_("Invalid, expired or revoked token."))
         if not connections.mobile_app_enabled():
             raise CodedPermissionDenied(
-                _("This instance does not allow the mobile app."), "mobile_app_disabled"
+                _("This server does not allow the mobile app. Ask its administrator."),
+                "mobile_app_disabled",
             )
         check_view((request.parser_context or {}).get("view"))
         access_token.housecairn_connection = link.connection

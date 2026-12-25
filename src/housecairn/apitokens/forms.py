@@ -65,7 +65,7 @@ class TokenForm(LabelAboveMixin, forms.Form):
         ],
         initial=[Scope.READ.value],
         widget=forms.CheckboxSelectMultiple,
-        help_text=_("Write does not include read: tick both for an integration that does both."),
+        help_text=_("Write does not include Read: tick both if you need both."),
     )
     homes = HomeChoiceField(
         label=_("Homes"),
@@ -139,7 +139,7 @@ class ConnectionHomesMixin(LabelAboveMixin, forms.Form):
     may_create_homes = forms.BooleanField(
         label=_("May create homes"),
         required=False,
-        help_text=_("The phone may send its own homes to this server, which adds them here."),
+        help_text=_("Homes created on the phone are added to this server."),
     )
 
     def setup_homes(

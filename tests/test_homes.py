@@ -37,7 +37,7 @@ class TestWeb:
         own = client.get(reverse("homes:detail", kwargs={"home_id": alice_home.id}))
         other = client.get(reverse("homes:detail", kwargs={"home_id": bob_home.id}))
         assert own.status_code == 200
-        assert "Owner" in own.text
+        assert "Manager" in own.text
         assert other.status_code == 404
 
     def test_empty_list(self, client: Client, alice: User) -> None:

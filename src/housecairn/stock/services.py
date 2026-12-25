@@ -534,7 +534,7 @@ def _append(
         if "delta" in errors:
             del errors["delta"]
             errors.setdefault("quantity", []).append(
-                _("The difference with the stock is too large to be recorded.")
+                _("This quantity is too large. Check it and try again.")
             )
         raise ValidationError(errors) from exc
     movement.save()

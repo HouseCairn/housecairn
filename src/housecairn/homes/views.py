@@ -46,7 +46,7 @@ CSV_LABELS: dict[str, Callable[[], str]] = {
     "history": lambda: _("History of the tasks"),
     "stock": lambda: _("Stock"),
     "contractors": lambda: _("Contractors"),
-    "reports": lambda: _("Reports"),
+    "reports": lambda: _("Problems"),
 }
 
 DELIVERY_FAILED = _lazy(
@@ -849,7 +849,7 @@ class TransferView(HomeActionView):
             home,
             self.membership(home),
         )
-        messages.success(self.request, _("Ownership transferred. You are now a member."))
+        messages.success(self.request, _("Manager role handed over. You are now a member."))
         return None
 
 

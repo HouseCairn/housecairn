@@ -229,7 +229,7 @@ class ConfirmDeleteView(HomeRoomsMixin, TemplateView):
 
 
 class RoomDeleteView(ConfirmDeleteView):
-    message = gettext_lazy("The room, its items and their photos disappear from the screens.")
+    message = gettext_lazy("The room, its items and their photos are deleted.")
 
     def target(self) -> Room:
         return self.get_room()
@@ -411,7 +411,7 @@ class ItemEditView(PrefillMixin, AutosaveMixin, ItemFormMixin):
 
 
 class ItemDeleteView(ConfirmDeleteView):
-    message = gettext_lazy("The item and its photos disappear from the screens.")
+    message = gettext_lazy("The item and its photos are deleted.")
 
     def target(self) -> Item:
         return self.get_item()

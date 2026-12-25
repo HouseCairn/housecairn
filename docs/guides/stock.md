@@ -55,8 +55,8 @@ A **count dated in the past** states what is on the shelf now: its difference is
 out against the whole stock at the moment you record it, wherever the date puts the line in
 the history. The date only places the line.
 
-Set a **threshold** to see which items are running out: they carry a **Low** label,
-and **Low stock only** in the list keeps them.
+Set a **threshold** to see which items are running out: they carry a **To buy** label,
+and **To buy** in the list keeps them.
 
 ## Let the tasks use the stock
 
@@ -91,7 +91,7 @@ item by the name of a supplier.
 
 ## Share
 
-Everyone in the home sees the same stock; members and owners change it, read-only
+Everyone in the home sees the same stock; members and managers change it, read-only
 members change nothing. The same data is available to scripts through the
 [API](../api/index.md) (`articles`, `suppliers` and `movements`), with the `read` and
 `write` scopes of an API token. The stock, the materials of the tasks and what each closing took are part of the

@@ -263,8 +263,8 @@ def delete_account(user: User, *, by_admin: User | None = None) -> None:
         if blocking:
             raise ValidationError(
                 _(
-                    "This account is the only owner of %(count)s home(s) that have other "
-                    "members: hand ownership over or delete the home first."
+                    "This account is the only manager of %(count)s home(s) with other "
+                    "members: make another member manager, or delete the home, first."
                 )
                 % {"count": len(blocking)}
             )
