@@ -69,8 +69,8 @@ msgstr "Se connecter"
 msgid "Open the address of your instance and sign in with the account you created."
 msgstr "Ouvrez l'adresse de votre instance et connectez-vous avec le compte que vous avez créé."
 
-msgid "After signing in, HouseCairn shows the list of your homes. A new instance has none, and there is no screen to create one yet."
-msgstr "Après la connexion, HouseCairn affiche la liste de vos logements. Une nouvelle instance n'en a aucun, et il n'existe pas encore d'écran pour en créer un."
+msgid "The first account made on the first-account screen goes straight to [Add a home](../screens/new-home.md): its name, its rooms and its equipment, in three steps that can be skipped. The home then opens on Today, with its upkeep tasks already dated. An account without a home sees the welcome page, with **Add a home**."
+msgstr "Le premier compte créé sur l'écran du premier compte va directement à [Ajouter un logement](../screens/new-home.md) : son nom, ses pièces et ses équipements, en trois étapes que l'on peut passer. Le logement s'ouvre ensuite sur Aujourd'hui, avec ses tâches d'entretien déjà datées. Un compte sans logement voit la page d'accueil, avec **Ajouter un logement**."
 
 #~ msgid "The sign-in page, on a computer."
 #~ msgstr "La page de connexion, sur ordinateur."
@@ -80,4 +80,7 @@ msgstr "Après la connexion, HouseCairn affiche la liste de vos logements. Une n
 
 #~ msgid "A local account"
 #~ msgstr "Un compte local"
+
+#~ msgid "After signing in, HouseCairn shows the list of your homes. A new instance has none, and there is no screen to create one yet."
+#~ msgstr "Après la connexion, HouseCairn affiche la liste de vos logements. Une nouvelle instance n'en a aucun, et il n'existe pas encore d'écran pour en créer un."
 

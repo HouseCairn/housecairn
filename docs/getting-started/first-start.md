@@ -62,5 +62,7 @@ Local sign-up from the web page stays closed unless
 
 Open the address of your instance and sign in with the account you created.
 
-After signing in, HouseCairn shows the list of your homes. A new instance has
-none, and there is no screen to create one yet.
+The first account made on the first-account screen goes straight to
+[Add a home](../screens/new-home.md): its name, its rooms and its equipment, in three steps
+that can be skipped. The home then opens on Today, with its upkeep tasks already dated. An
+account without a home sees the welcome page, with **Add a home**.

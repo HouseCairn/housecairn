@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**A new home in three steps.** [Add a home](../../../screens/new-home.md) asks for the name of the home, its rooms in one go, then its equipment: each piece becomes an item in its room, with its upkeep tasks already dated over the next eight weeks. The home then opens on Today with a sentence on the plan. The first administrator of a new instance starts the same way, and a person who joins a home lands on its Today. When Today is empty, it says how many tasks have no date."
+msgstr "**Un nouveau logement en trois étapes.** [Ajouter un logement](../../../screens/new-home.md) demande le nom du logement, ses pièces d'un coup, puis ses équipements : chacun devient un équipement de sa pièce, avec ses tâches d'entretien déjà datées sur les huit semaines à venir. Le logement s'ouvre ensuite sur Aujourd'hui, avec une phrase sur le plan. Le premier administrateur d'une nouvelle instance commence de la même façon, et une personne qui rejoint un logement arrive sur son Aujourd'hui. Quand Aujourd'hui est vide, la page dit combien de tâches n'ont pas de date."
+

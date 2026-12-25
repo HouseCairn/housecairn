@@ -94,7 +94,7 @@ class StartView(LoginRequiredMixin, View):
 
     def made_before(self, home_id: uuid.UUID) -> Home | None:
         """The home this page already made, by an earlier send of it."""
-        home = Home.objects.filter(pk=home_id).first()
+        home: Home | None = Home.objects.filter(pk=home_id).first()
         if home is not None and services.is_owner(self.request.user, home):
             return home
         return None
@@ -215,7 +215,7 @@ def summary(home: Home, plan: onboarding.Plan) -> str:
             count,
         ) % {"count": count}
     return ngettext(
-        "Your plan is ready: %(count)s task. The first one: %(title)s, %(day)s.",
-        "Your plan is ready: %(count)s tasks. The first one: %(title)s, %(day)s.",
+        "Your plan is ready: %(count)s task. First, on %(day)s: %(title)s.",
+        "Your plan is ready: %(count)s tasks. First, on %(day)s: %(title)s.",
         count,
     ) % {"count": count, "title": plan.first.title, "day": weekday_day(plan.first_on)}

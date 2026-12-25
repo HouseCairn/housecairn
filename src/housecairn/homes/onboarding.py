@@ -78,10 +78,8 @@ def defaults_for(request: HttpRequest) -> dict[str, str]:
     in the first step and changes them there or later.
     """
     for territory in _territories(request):
-        try:
-            currencies = get_territory_currencies(territory, tender=True)
-        except Exception:  # noqa: BLE001, S112 - an unknown region: try the next one
-            continue
+        # An unknown region, or one without a currency of its own, has none: try the next.
+        currencies = get_territory_currencies(territory, tender=True)
         if currencies:
             hemisphere = Hemisphere.SOUTH if territory in SOUTH else Hemisphere.NORTH
             return {"currency": currencies[0], "hemisphere": str(hemisphere)}
