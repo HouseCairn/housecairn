@@ -16,7 +16,9 @@ never made twice. The steps are plain forms and work without JavaScript.
    bedrooms or more are named **Bedroom 1**, **Bedroom 2** and so on.
 3. **What do you have at home?** The common equipment of the
    [templates](task-templates.md): smoke alarms, a boiler, a fireplace, mechanical
-   ventilation, a hot water tank, gutters and so on, each with its number of tasks. Each one
+   ventilation, a hot water tank, gutters and so on, each with its number of tasks. The rest
+   of the library (a pool, a pellet stove, a well, a robot mower...) is in
+   [Add from a template](task-templates.md), once the home exists. Each one
    ticked becomes an item in the room it belongs in (smoke alarms in the hallway, the boiler in
    the utility room), or in the first room of the home, with the usual upkeep tasks of its
    templates, in your language. Equipment the home already has shows **Added**.

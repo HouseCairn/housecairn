@@ -19,7 +19,9 @@ def library_data() -> dict[str, Any]:
     found = task_templates.library()
     return {
         "version": 1,
-        "equipment": [{"id": e.id, "name": _text(e.name)} for e in found.equipment],
+        "equipment": [
+            {"id": e.id, "name": _text(e.name), "start": e.start} for e in found.equipment
+        ],
         "templates": [
             {
                 "id": t.id,
@@ -34,7 +36,8 @@ def library_data() -> dict[str, Any]:
                 "procedure": _text(t.procedure),
                 "region": t.region,
                 "note": _text(t.note),
-                "source": {"title": t.source_title, "url": t.source_url},
+                "obligation": t.obligation,
+                "source": {"title": t.source_title, "url": t.source_url, "read_on": t.read_on},
             }
             for t in found.templates
         ],

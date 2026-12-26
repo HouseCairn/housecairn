@@ -50,7 +50,7 @@ def equipment_field() -> forms.MultipleChoiceField:
     return forms.MultipleChoiceField(
         label=_("What the home has"),
         help_text=_("Adds their usual upkeep tasks."),
-        choices=[(e.id, e.name.get()) for e in task_templates.library().equipment],
+        choices=[(e.id, e.name.get()) for e in task_templates.library().starting],
         widget=forms.CheckboxSelectMultiple,
         required=False,
     )
