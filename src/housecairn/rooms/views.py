@@ -25,10 +25,16 @@ from housecairn.homes import current
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
 from housecairn.homes.scoping import WebHomeScopedMixin
+from housecairn.projects import services as project_services
+from housecairn.projects.models import ACTIVE_STATUSES
 from housecairn.rooms import conf, forms, services
 from housecairn.rooms.files import photo_response
 from housecairn.rooms.models import BEHIND_WALLS_HELP, Item, Photo, PhotoCategory, Room
+from housecairn.tasks import agenda as tasks_agenda
+from housecairn.tasks import costs as tasks_costs
 from housecairn.tasks import services as tasks_services
+
+HISTORY_ROWS = 20
 
 
 class EntryView(LoginRequiredMixin, TemplateView):
@@ -159,6 +165,11 @@ class RoomDetailView(HomeRoomsMixin, TemplateView):
             **self.page(
                 room=room,
                 items=room.items.order_by("name", "id"),
+                projects=list(
+                    project_services.search_projects(self.home, room=room.id).filter(
+                        status__in=ACTIVE_STATUSES
+                    )[:20]
+                ),
                 photos=photos,
                 category=chosen,
                 categories=[
@@ -361,6 +372,20 @@ class ItemListView(HomeRoomsMixin, TemplateView):
 class ItemDetailView(HomeRoomsMixin, TemplateView):
     template_name = "rooms/item_detail.html"
 
+    def history_of(self, item: Item) -> dict[str, Any]:
+        """What was done on the item, with the real cost of each and the yearly average."""
+        rows = tasks_agenda.history(self.home, tasks_agenda.HistoryFilter(item=item.id))
+        journal = tasks_costs.attach(rows.select_related("task")[:HISTORY_ROWS])
+        total = tasks_agenda.cost_of(rows)
+        per_year = None
+        oldest = rows.last()
+        if total.with_cost and oldest is not None:
+            closed_on = oldest.closed_on  # type: ignore[attr-defined]
+            days = (timezone.localdate() - closed_on).days
+            if days >= 365:
+                per_year = (total.total * 365 / days).quantize(tasks_costs.CENT)
+        return {"journal": journal, "journal_cost": total, "journal_per_year": per_year}
+
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         item = self.get_item()
         today = timezone.localdate()
@@ -370,9 +395,7 @@ class ItemDetailView(HomeRoomsMixin, TemplateView):
                 photos=list(services.photos_for(item)),
                 warranty=item.warranty_state(today),
                 today=today,
-                # The maintenance log and the cost of ownership arrive with the
-                # tasks: nothing is shown until there are entries.
-                journal=[],
+                **self.history_of(item),
             ),
             **kwargs,
         )

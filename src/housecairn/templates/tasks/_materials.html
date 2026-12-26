@@ -26,7 +26,7 @@
       </li>
     {% endfor %}
   </ul>
-{% elif not can_write %}
+{% else %}
   <p class="empty">{% translate "Nothing needed." %}</p>
 {% endif %}
 {% if can_write %}

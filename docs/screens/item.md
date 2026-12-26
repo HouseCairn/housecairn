@@ -3,15 +3,30 @@
 One piece of equipment or one surface (a wall, a floor), at
 `/h/<home id>/items/<item id>/`.
 
-The page shows what you noted: brand and model, serial number, purchase and installation
+The page shows what is to do first, then what describes the item, then its photos, then
+what was done. A block with nothing in it is not shown; members and managers still see the
+actions that fill it.
+
+The card at the top shows what you noted: brand and model, serial number, purchase and installation
 dates, the manufacturer's warranty (a label with its end tells whether it is still running,
 then its duration, its start and who gives it), the maintenance
 contract (its provider is a link to the [sheet](contractor.md) of the contractor, then the
-number and the link of the contract), notes, then the links and the photos of the item; an item with no photo shows a dashed
-frame, *No photo yet.*, and **Add a photo** under it. Only
+number and the link of the contract) and notes. Only
 what is filled in is shown. The actions are one row of buttons, each as wide as its text,
 going on to a second line when it must: **Edit the item**, which opens the
 [item form](item-form.md), the QR label and **Report a problem**.
+
+Below the card, in this order:
+
+- **To do here**: the open tasks of the item, oldest date first, with **Add a task**;
+- **Stock items**, described below;
+- the **links** of the item;
+- **Photos**; an item with no photo shows a dashed frame, *No photo yet.*, and **Add a photo**
+  under it;
+- **History**: what was done on the item, the most recent first (up to twenty entries), each
+  with its date, its outcome and its real cost, under one line: the number of entries and the
+  real cost they add up to. Once the oldest entry is a year old or more, the line adds the
+  yearly average. It is the same real cost as in the [history of the tasks](history.md).
 
 **Stock items** lists the stock items that fit the item: the name, the quantity in stock with its
 unit and the unit price when there is one; each opens the [stock item](stock-item.md). It is the
@@ -26,9 +41,6 @@ managers have three actions there:
   movements stay in the stock.
 
 View-only members see the section and none of the buttons.
-
-The maintenance log and the cost of ownership of an item arrive with the tasks:
-there is no tab for them yet.
 
 **QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it
 when there is none, for members who may write. View-only members see the label and

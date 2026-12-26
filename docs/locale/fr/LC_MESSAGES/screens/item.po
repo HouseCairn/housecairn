@@ -24,8 +24,29 @@ msgstr "Élément"
 msgid "One piece of equipment or one surface (a wall, a floor), at `/h/<home id>/items/<item id>/`."
 msgstr "Un équipement ou une surface (un mur, un sol), sur `/h/<home id>/items/<item id>/`."
 
-msgid "The page shows what you noted: brand and model, serial number, purchase and installation dates, the manufacturer's warranty (a label with its end tells whether it is still running, then its duration, its start and who gives it), the maintenance contract (its provider is a link to the [sheet](contractor.md) of the contractor, then the number and the link of the contract), notes, then the links and the photos of the item; an item with no photo shows a dashed frame, *No photo yet.*, and **Add a photo** under it. Only what is filled in is shown. The actions are one row of buttons, each as wide as its text, going on to a second line when it must: **Edit the item**, which opens the [item form](item-form.md), the QR label and **Report a problem**."
-msgstr "La page montre ce que vous avez noté : marque et modèle, numéro de série, dates d'achat et de pose, la garantie constructeur (une étiquette avec sa fin indique si elle court encore, puis sa durée, son départ et qui la donne), le contrat d'entretien (son prestataire est un lien vers la [fiche](contractor.md) de l'intervenant, puis le numéro et le lien du contrat), les notes, puis les liens et les photos de l'élément ; un élément sans photo montre un cadre en pointillés, *Aucune photo pour l'instant.*, avec **Ajouter une photo** dessous. Seul ce qui est renseigné s'affiche. Les actions forment une rangée de boutons, chacun de la largeur de son texte, qui passe à une deuxième ligne quand il le faut : **Modifier l'élément**, qui ouvre le [formulaire de l'élément](item-form.md), l'étiquette QR et **Signaler un problème**."
+msgid "The page shows what is to do first, then what describes the item, then its photos, then what was done. A block with nothing in it is not shown; members and managers still see the actions that fill it."
+msgstr "La page montre d'abord ce qui est à faire, puis ce qui décrit l'équipement, puis ses photos, puis ce qui a été fait. Un bloc vide ne s'affiche pas ; les membres et les gestionnaires voient quand même les actions qui le remplissent."
+
+msgid "The card at the top shows what you noted: brand and model, serial number, purchase and installation dates, the manufacturer's warranty (a label with its end tells whether it is still running, then its duration, its start and who gives it), the maintenance contract (its provider is a link to the [sheet](contractor.md) of the contractor, then the number and the link of the contract) and notes. Only what is filled in is shown. The actions are one row of buttons, each as wide as its text, going on to a second line when it must: **Edit the item**, which opens the [item form](item-form.md), the QR label and **Report a problem**."
+msgstr "La carte du haut montre ce que vous avez noté : marque et modèle, numéro de série, dates d'achat et de pose, la garantie constructeur (une étiquette avec sa fin indique si elle court encore, puis sa durée, son départ et qui la donne), le contrat d'entretien (son prestataire est un lien vers la [fiche](contractor.md) de l'intervenant, puis le numéro et le lien du contrat) et les notes. Seul ce qui est renseigné s'affiche. Les actions forment une rangée de boutons, chacun de la largeur de son texte, qui passe à une deuxième ligne quand il le faut : **Modifier l'équipement**, qui ouvre le [formulaire de l'équipement](item-form.md), l'étiquette QR et **Signaler un problème**."
+
+msgid "Below the card, in this order:"
+msgstr "Sous la carte, dans cet ordre :"
+
+msgid "**To do here**: the open tasks of the item, oldest date first, with **Add a task**;"
+msgstr "**À faire ici** : les tâches ouvertes de l'équipement, la date la plus ancienne d'abord, avec **Ajouter une tâche** ;"
+
+msgid "**Stock items**, described below;"
+msgstr "**Articles**, décrits plus bas ;"
+
+msgid "the **links** of the item;"
+msgstr "les **liens** de l'équipement ;"
+
+msgid "**Photos**; an item with no photo shows a dashed frame, *No photo yet.*, and **Add a photo** under it;"
+msgstr "**Photos** ; un équipement sans photo montre un cadre en pointillés, *Aucune photo pour l'instant.*, avec **Ajouter une photo** dessous ;"
+
+msgid "**History**: what was done on the item, the most recent first (up to twenty entries), each with its date, its outcome and its real cost, under one line: the number of entries and the real cost they add up to. Once the oldest entry is a year old or more, the line adds the yearly average. It is the same real cost as in the [history of the tasks](history.md)."
+msgstr "**Historique** : ce qui a été fait sur l'équipement, le plus récent d'abord (vingt entrées au plus), chacune avec sa date, son issue et son coût réel, sous une ligne : le nombre d'entrées et le coût réel qu'elles totalisent. Dès que l'entrée la plus ancienne a un an ou plus, la ligne ajoute la moyenne par an. C'est le même coût réel que dans l'[historique des tâches](history.md)."
 
 msgid "**Stock items** lists the stock items that fit the item: the name, the quantity in stock with its unit and the unit price when there is one; each opens the [stock item](stock-item.md). It is the same link as the **Compatible items** of the stock item, seen from the equipment. Members and managers have three actions there:"
 msgstr "**Articles** liste les articles du stock qui conviennent à l'équipement : le nom, la quantité en stock avec son unité et le prix unitaire quand il y en a un ; chacun ouvre l'[article](stock-item.md). C'est le même lien que les **Équipements compatibles** de l'article, vu depuis l'équipement. Les membres et les gestionnaires y ont trois actions :"
@@ -42,9 +63,6 @@ msgstr "**Retirer**, sous un article, enlève le lien. L'article, sa quantité e
 msgid "View-only members see the section and none of the buttons."
 msgstr "Les membres en consultation voient la section et aucun des boutons."
 
-msgid "The maintenance log and the cost of ownership of an item arrive with the tasks: there is no tab for them yet."
-msgstr "Le journal d'entretien et le coût de possession d'un élément arrivent avec les tâches : il n'y a pas encore d'onglet pour eux."
-
 msgid "**QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it when there is none, for members who may write. View-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this item; every member sees it, view-only members included."
 msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet élément ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en consultation voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cet élément ; chaque membre le voit, membres en consultation compris."
 
@@ -53,4 +71,7 @@ msgstr "**Supprimer l'élément** (dans le formulaire de modification) demande c
 
 #~ msgid "**QR label** and **Report a problem** sit under the facts. **QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it when there is none, for members who may write. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this item; every member sees it, read-only members included."
 #~ msgstr "**Étiquette QR** et **Signaler un problème** se trouvent sous les informations. **Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet élément ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cet élément ; tous les membres le voient, lecteurs compris."
+
+#~ msgid "The maintenance log and the cost of ownership of an item arrive with the tasks: there is no tab for them yet."
+#~ msgstr "Le journal d'entretien et le coût de possession d'un élément arrivent avec les tâches : il n'y a pas encore d'onglet pour eux."
 
