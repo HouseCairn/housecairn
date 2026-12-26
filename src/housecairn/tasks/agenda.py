@@ -28,6 +28,7 @@ from housecairn.tasks import costs, recurrence, services
 from housecairn.tasks.models import (
     CLOSED_STATUSES,
     DisplayPreference,
+    Horizon,
     Occurrence,
     TodayGroup,
 )
@@ -50,10 +51,15 @@ _FAR = datetime.date.max
 # ---------- display preferences ----------
 
 
+# Until a person chooses, To do looks two months ahead (the mock-up): what is due this week,
+# then what comes later. The model's own default stays a week; the choice of the person wins.
+DEFAULT_HORIZON = Horizon.TWO_MONTHS
+
+
 def preferences_of(user: User) -> DisplayPreference:
     """The person's preferences; the defaults, not saved, if they never changed any."""
     found: DisplayPreference | None = DisplayPreference.objects.filter(user=user).first()
-    return found or DisplayPreference(user=user)
+    return found or DisplayPreference(user=user, horizon_days=DEFAULT_HORIZON)
 
 
 def update_preferences(actor: AnyUser, **changes: Any) -> DisplayPreference:
@@ -64,7 +70,9 @@ def update_preferences(actor: AnyUser, **changes: Any) -> DisplayPreference:
     if unknown:
         raise ValueError(f"Cannot change: {', '.join(sorted(unknown))}")
     prefs: DisplayPreference
-    prefs, _created = DisplayPreference.objects.get_or_create(user=actor)
+    prefs, _created = DisplayPreference.objects.get_or_create(
+        user=actor, defaults={"horizon_days": DEFAULT_HORIZON}
+    )
     for field, value in changes.items():
         setattr(prefs, field, value)
     # Only what is sent is validated: a value stored behind the model's back (a language the
@@ -159,6 +167,37 @@ def _grouped(rows: list[Occurrence], group: str, day: datetime.date) -> list[Sec
     return sections
 
 
+def by_week(sections: list[Section], day: datetime.date) -> list[Section]:
+    """The web layout of To do by urgency: Overdue, This week, Later (docs/screens/today.md).
+
+    The API keeps the two sections of `today_sections` (Today, Coming up); the web joins them
+    and cuts them a week from today, so that a task due in a month shows under Later.
+    """
+    joined = [
+        row for section in sections if section.key in ("today", "upcoming") for row in section.rows
+    ]
+    if not joined:
+        return sections
+    end = day + datetime.timedelta(days=SUMMARY_WEEK_DAYS)
+    week = [row for row in joined if row.due_on is not None and row.due_on <= end]
+    later = [row for row in joined if row.due_on is None or row.due_on > end]
+    rebuilt: list[Section] = []
+    if week:
+        rebuilt.append(Section("week", _("This week"), week))
+    if later:
+        rebuilt.append(Section("later", _("Later"), later))
+    out: list[Section] = []
+    placed = False
+    for section in sections:
+        if section.key in ("today", "upcoming"):
+            if not placed:
+                out += rebuilt
+                placed = True
+            continue
+        out.append(section)
+    return out
+
+
 def today_sections(
     home: Home, prefs: DisplayPreference, *, day: datetime.date | None = None
 ) -> list[Section]:
@@ -210,6 +249,33 @@ def restock_notice(home: Home, *, day: datetime.date | None = None) -> RestockNo
         (row.needs[0] for row in needing), key=lambda need: (need.due_on, need.title.casefold())
     )
     return RestockNotice(len(needing), first.title, first.due_on)
+
+
+@dataclass(frozen=True)
+class TodaySummary:
+    """The state of a home in a sentence: what is late and what comes this week (the banner)."""
+
+    late: int
+    week: int
+    open: int
+
+    @property
+    def share_on_time(self) -> float:
+        """The part of the open tasks that is not late, 0 to 1: the ring of the banner."""
+        return 1.0 if not self.open else max(0.0, 1 - self.late / self.open)
+
+
+SUMMARY_WEEK_DAYS = 7
+
+
+def today_summary(home: Home, *, day: datetime.date | None = None) -> TodaySummary:
+    """How many tasks are late, and how many fall from today to a week from now."""
+    day = day or services.today()
+    base = services.open_occurrences(home, day=day)
+    week = base.filter(
+        due_on__gte=day, due_on__lte=day + datetime.timedelta(days=SUMMARY_WEEK_DAYS)
+    ).count()
+    return TodaySummary(base.filter(due_on__lt=day).count(), week, base.count())
 
 
 # ---------- My home ----------

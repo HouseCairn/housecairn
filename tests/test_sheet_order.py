@@ -42,8 +42,9 @@ class TestRoomSheet:
         owner_task: Task,
     ) -> None:
         shown = headings(signed_in.get(room_page(alice_home, owner_room)).text)
-        assert shown.index("To do here") < shown.index("Items") < shown.index("Photos")
-        assert shown.index("Paint and coverings") < shown.index("Photos")
+        assert shown.index("To do here") < shown.index("Items")
+        # What is empty is not drawn: no photo, so no Photos block.
+        assert "Photos" not in shown
 
     def test_the_projects_of_the_room_are_listed(
         self, signed_in: Client, alice: User, alice_home: Home, owner_room: Room
@@ -55,13 +56,16 @@ class TestRoomSheet:
         page = signed_in.get(room_page(alice_home, owner_room)).text
         assert "Repaint the living room" in page
         assert "Elsewhere" not in page
-        shown = headings(page)
-        assert shown.index("To do here") < shown.index("Projects") < shown.index("Items")
+        assert (
+            page.index("To do here")
+            < page.index("Part of the project: Repaint")
+            < page.index('class="more-actions"')
+        )
 
     def test_a_room_without_project_has_no_projects_block(
         self, signed_in: Client, alice_home: Home, owner_room: Room
     ) -> None:
-        assert "Projects" not in headings(signed_in.get(room_page(alice_home, owner_room)).text)
+        assert "Part of the project" not in signed_in.get(room_page(alice_home, owner_room)).text
 
     def test_a_reader_sees_no_empty_block(
         self, client: Client, reader: User, alice_home: Home, owner_room: Room
@@ -72,13 +76,13 @@ class TestRoomSheet:
             assert gone not in headings(page)
         assert "No photo yet." not in page
 
-    def test_a_member_keeps_the_empty_photo_block(
+    def test_a_member_has_no_empty_photo_block_but_a_way_to_add_one(
         self, signed_in: Client, alice_home: Home, owner_room: Room
     ) -> None:
         page = signed_in.get(room_page(alice_home, owner_room)).text
-        assert "Photos" in headings(page)
-        assert "No photo yet." in page
-        assert "Add a photo" in page
+        assert "Photos" not in headings(page)
+        assert "No photo yet." not in page
+        assert "Add a photo" in page[page.index('class="more-actions"') :]
 
     def test_only_the_projects_still_to_do_are_listed(
         self, signed_in: Client, alice: User, alice_home: Home, owner_room: Room
@@ -192,7 +196,7 @@ class TestItemSheet:
 
 
 class TestTaskSheet:
-    def test_the_project_banner_comes_before_the_title(
+    def test_the_project_banner_is_a_band_under_the_card(
         self, signed_in: Client, alice: User, alice_home: Home, owner_task: Task
     ) -> None:
         project = project_services.create_project(
@@ -202,7 +206,8 @@ class TestTaskSheet:
         page = signed_in.get(
             reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
         ).text
-        assert page.index("Part of the project") < page.index("<h1>")
+        assert page.index("<h1>") < page.index('class="band"') < page.index('class="split-side"')
+        assert "Part of the project" in page
         assert "Repaint the living room" in page
 
     def test_a_reader_sees_no_empty_block(
@@ -218,27 +223,32 @@ class TestTaskSheet:
         assert "Nothing needed." not in page
         assert "No file yet." not in page
 
-    def test_a_member_keeps_the_empty_blocks_and_their_buttons(
+    def test_a_member_has_no_empty_block_but_keeps_the_ways_to_fill_it(
         self, signed_in: Client, alice_home: Home, owner_task: Task
     ) -> None:
         page = signed_in.get(
             reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
         ).text
         shown = headings(page)
-        assert "What you need" in shown
-        assert "Photos and files" in shown
-        assert "Nothing needed." in page
-        assert "No file yet." in page
+        assert "What you need" not in shown
+        assert "Photos and files" not in shown
+        assert "Nothing needed." not in page
+        assert "No file yet." not in page
+        assert "Add what you need" in page
         assert "Add photos or files" in page
 
     def test_what_you_need_comes_before_how_to_do_it(
         self, signed_in: Client, alice: User, alice_home: Home, owner_task: Task
     ) -> None:
+        from housecairn.stock import services as stock_services
+        from housecairn.tasks import materials
+
         task_services.update_task(alice, owner_task, procedure="Open the cover.")
+        article = stock_services.create_article(alice, alice_home, name="Gasket", unit="piece")
+        materials.add_material(alice, owner_task, article, Decimal("1"))
         shown = headings(
             signed_in.get(
                 reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
             ).text
         )
         assert shown.index("What you need") < shown.index("How to do it")
-        assert shown.index("How to do it") < shown.index("Photos and files")

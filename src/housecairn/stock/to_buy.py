@@ -17,6 +17,7 @@ from django.utils.translation import gettext as _
 
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
+from housecairn.rooms.models import Room
 from housecairn.stock import services
 from housecairn.stock.models import Article, Movement, MovementKind
 from housecairn.stock.templatetags.stock_extras import amount
@@ -62,6 +63,21 @@ class Row:
         if self.wanted is not None:
             parts.append(self.wanted)
         return max(parts)
+
+    @property
+    def rooms(self) -> list[Room]:
+        """The rooms the article belongs to: listed on it, or holding an item it fits."""
+        found = {room.pk: room for room in self.article.rooms.all()}
+        for item in self.article.compatible_items.all():
+            if getattr(item, "deleted_at", None) is None and item.room is not None:
+                found.setdefault(item.room.pk, item.room)
+        return sorted(found.values(), key=lambda room: room.name.casefold())
+
+    @property
+    def room_name(self) -> str:
+        """The first room by name, for the line of the list; empty if none."""
+        rooms = self.rooms
+        return rooms[0].name if rooms else ""
 
     @property
     def rank(self) -> int:
@@ -113,6 +129,7 @@ def rows_of(home: Home, *, day: datetime.date | None = None, days: int = HORIZON
             | models.Q(pk__in=list(needs))
         )
         .order_by("name", "created_at", "id")
+        .prefetch_related("rooms", "compatible_items__room")
     )
     rows = []
     for article in articles:

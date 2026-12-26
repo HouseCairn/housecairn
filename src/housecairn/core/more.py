@@ -200,6 +200,15 @@ def main(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Entry
     return [e for g in groups(user, home_id, reports_waiting) for e in g.entries if e.main]
 
 
+def main_groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Group]:
+    """The page of More as groups (the home, me, help): each with its main entries only."""
+    kept = [
+        Group(g.key, g.label, [e for e in g.entries if e.main])
+        for g in groups(user, home_id, reports_waiting)
+    ]
+    return [g for g in kept if g.entries]
+
+
 def advanced(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Group]:
     """The groups of Advanced settings: every entry that is not on the page of More."""
     rest = [

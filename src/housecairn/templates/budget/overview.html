@@ -1,8 +1,9 @@
 {% extends "base.html" %}
-{% load i18n navigation l10n projects_extras money budget_extras dates help %}
+{% load i18n tabs navigation l10n projects_extras money budget_extras dates help %}
 {% block head_title %}{% translate "Costs" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Costs" %}</h1>
+  {% tab_bar "rooms" %}
   {% include "budget/_year.html" %}
   <div id="results">
   {% include "budget/_csv.html" %}

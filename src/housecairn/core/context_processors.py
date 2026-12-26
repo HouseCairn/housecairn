@@ -183,6 +183,38 @@ def _stock_to_buy_count(request: HttpRequest) -> int:
     return to_buy.count(home) if home is not None else 0
 
 
+def todo_late_count(request: HttpRequest) -> Callable[[], int]:
+    """The number on the To do entry: the tasks that are late in the home of the page.
+
+    A callable, like `stock_to_buy_count`: worked out once per request, and only where the
+    navigation is drawn. Nothing at zero.
+    """
+    memo: list[int] = []
+
+    def count() -> int:
+        if not memo:
+            memo.append(_todo_late_count(request))
+        return memo[0]
+
+    return count
+
+
+def _todo_late_count(request: HttpRequest) -> int:
+    user = getattr(request, "user", None)
+    if user is None or not user.is_authenticated:
+        return 0
+    from housecairn.homes import current
+    from housecairn.tasks import services
+
+    found = current.for_request(request)
+    raw = _home_id(request)
+    home = found.find(raw) if raw else found.home
+    if home is None:
+        return 0
+    day = services.today()
+    return services.open_occurrences(home, day=day).filter(due_on__lt=day).count()
+
+
 def home_switcher(request: HttpRequest, section: str) -> dict[str, Any] | None:
     """The selector of the current home in the app bar: from two homes on, else None.
 
@@ -215,17 +247,37 @@ def home_switcher(request: HttpRequest, section: str) -> dict[str, Any] | None:
     }
 
 
+def lone_home_name(request: HttpRequest) -> str:
+    """The name of the home on a phone's app bar, when there is no selector (one home only).
+
+    From two homes on, the selector names the home; with none, nothing is named.
+    """
+    user = getattr(request, "user", None)
+    if user is None or not user.is_authenticated:
+        return ""
+    from housecairn.homes import current
+
+    found = current.for_request(request)
+    if found.has_selector:
+        return ""
+    raw = _home_id(request)
+    home = found.find(raw) if raw else found.home
+    return home.name if home is not None else ""
+
+
 def shell(request: HttpRequest) -> dict[str, Any]:
     """Context of the application shell: the entry marked as current and the addresses."""
     section = nav_section(request)
     return {
         "home_switcher": home_switcher(request, section),
+        "lone_home_name": lone_home_name(request),
         "nav_section": BAR_ENTRY.get(section, ""),
         "section_root": is_section_root(request),
         "today_url": today_url(request),
         "rooms_url": rooms_url(request),
         "stock_url": stock_url(request),
         "stock_to_buy_count": stock_to_buy_count(request),
+        "todo_late_count": todo_late_count(request),
         "add_menu": add_menu.for_request(
             request,
             with_next=getattr(request, "resolver_match", None) is not None

@@ -1,6 +1,7 @@
 """Tasks: services (create, done, undo, skip, postpone), web screens, roles and isolation."""
 
 import datetime
+import re
 import time
 import zipfile
 from decimal import Decimal
@@ -701,13 +702,17 @@ class TestScreens:
         assert "tasks/" in content
         assert "/complete/" in content
 
-    def test_the_done_button_has_its_own_48_px_class(
+    def test_the_done_button_is_a_round_check_the_size_of_a_touch_target(
         self, signed_in: Client, alice_home: Home, owner_occurrence: Occurrence
     ) -> None:
         content = signed_in.get(url("today", alice_home)).content.decode()
-        assert 'class="button-small button-done"' in content
+        assert re.search(r'<button type="submit" class="check[ "]', content)
+        assert '<span class="visually-hidden">Done Change the smoke detector' in content
         css = (settings.BASE_DIR / "static" / "css" / "tasks.css").read_text(encoding="utf-8")
-        assert ".button-done {\n  min-height: var(--hc-layout-touch-target-lg);" in css
+        assert ".check {" in css
+        assert (
+            "width: var(--hc-layout-touch-target);\n  height: var(--hc-layout-touch-target);" in css
+        )
 
     def test_a_material_row_wraps_so_the_name_keeps_its_width(self) -> None:
         css = (settings.BASE_DIR / "static" / "css" / "tasks.css").read_text(encoding="utf-8")

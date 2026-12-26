@@ -12,7 +12,7 @@ from django.utils.translation import ngettext
 from housecairn.accounts.names import person_name
 from housecairn.core import navigation
 from housecairn.rooms.models import Item, Room
-from housecairn.tasks import durations, in_place, markup, usage
+from housecairn.tasks import durations, in_place, markup, recurrence, usage
 from housecairn.tasks.models import (
     OPEN_STATUSES,
     Attachment,
@@ -73,6 +73,16 @@ def late_days(occurrence: Occurrence, today: datetime.date) -> int:
     if not occurrence.is_open or occurrence.due_on is None or occurrence.due_on >= today:
         return 0
     return (today - occurrence.due_on).days
+
+
+@register.filter
+def repeats(task: Task) -> dict[str, Any] | None:
+    """The unit and the interval of a repeated task, for the words of its pill; None if once."""
+    if task.repeat_mode == RepeatMode.ONCE or not task.repeat_interval:
+        return None
+    if task.repeat_unit not in recurrence.UNITS:
+        return None
+    return {"unit": task.repeat_unit, "interval": task.repeat_interval}
 
 
 @register.filter
@@ -146,7 +156,7 @@ def open_occurrences_for(target: Room | Item) -> list[Occurrence]:
         task__deleted_at__isnull=True,
         status__in=OPEN_STATUSES,
         **{field: target},
-    ).select_related("task")
+    ).select_related("task__room", "task__item", "task__assignee")
     return list(rows.order_by(F("due_on").asc(nulls_last=True), "created_at", "id")[:20])
 
 

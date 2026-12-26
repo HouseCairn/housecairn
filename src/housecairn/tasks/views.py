@@ -40,17 +40,20 @@ from housecairn.homes import current
 from housecairn.homes.models import Home
 from housecairn.homes.scoping import open_homes_for_request
 from housecairn.instance.middleware import asked_language
+from housecairn.projects import services as project_services
+from housecairn.projects.models import ProjectStatus, ProjectTask
 from housecairn.reports import services as report_services
-from housecairn.rooms import conf
+from housecairn.rooms import conf, overview
 from housecairn.rooms import services as room_services
 from housecairn.rooms.models import Item, Room
 from housecairn.rooms.views import HomeRoomsMixin
 from housecairn.stock import services as stock_services
+from housecairn.stock import to_buy
 from housecairn.tasks import agenda, costs, forms, in_place, services, usage
 from housecairn.tasks import materials as material_services
 from housecairn.tasks.files import attachment_response
 from housecairn.tasks.forms.materials import BaseMaterialFormSet, MaterialLineForm
-from housecairn.tasks.models import Attachment, Occurrence, PaperKind, Status, Task
+from housecairn.tasks.models import OPEN_STATUSES, Attachment, Occurrence, PaperKind, Status, Task
 
 PAGE_SIZE = 30
 # The button "Add a line" of the materials, for the form without script.
@@ -425,6 +428,9 @@ class TaskDetailView(HomeTasksMixin, TemplateView):
         reporters = report_services.reporter_labels(reports)
         for report in reports:
             report.reporter_label = reporters[report.id]
+        materials = list(material_services.materials_of(task))
+        # The lines the home lacks come with the row of To buy, to say "Bought" where it is read.
+        to_buy_by_article = {row.article.pk: row for row in to_buy.rows_of(self.home)}
         return super().get_context_data(
             **self.page(
                 task=task,
@@ -446,7 +452,10 @@ class TaskDetailView(HomeTasksMixin, TemplateView):
                 history=closed,
                 today=services.today(),
                 next_dates=services.upcoming_dates(task),
-                materials=material_services.materials_of(task),
+                materials=materials,
+                material_rows=[
+                    (line, to_buy_by_article.get(line.article_id)) for line in materials
+                ],
                 material_form=forms.MaterialSaveForm(
                     articles=stock_services.articles_of(self.home)
                 ),
@@ -850,6 +859,57 @@ class OccurrenceEditView(HomeTasksMixin, FormView[Any]):
 # ---------- Today, My home, History, display preferences ----------
 
 
+SIDE_PROJECTS = 3
+SIDE_ROOMS = 6
+
+
+def _side_projects(home: Home) -> list[dict[str, Any]]:
+    """The projects going on: room, tasks done out of all, planned amount (second column)."""
+    found = list(
+        project_services.search_projects(home)
+        .filter(status__in=(ProjectStatus.IN_PROGRESS, ProjectStatus.PLANNED))
+        .prefetch_related("rooms")[:SIDE_PROJECTS]
+    )
+    if not found:
+        return []
+    totals = project_services.amounts_by_project(found)
+    linked: dict[Any, int] = {}
+    for project_id in ProjectTask.objects.filter(
+        project__in=found, task__deleted_at__isnull=True
+    ).values_list("project_id", flat=True):
+        linked[project_id] = linked.get(project_id, 0) + 1
+    unfinished: dict[Any, set[Any]] = {}
+    for project_id, task_id in Occurrence.objects.filter(
+        task__project_link__project__in=found,
+        task__deleted_at__isnull=True,
+        status__in=OPEN_STATUSES,
+    ).values_list("task__project_link__project_id", "task_id"):
+        unfinished.setdefault(project_id, set()).add(task_id)
+    rows = []
+    for project in found:
+        total = linked.get(project.id, 0)
+        rooms = sorted(project.rooms.all(), key=lambda room: room.name.casefold())
+        rows.append(
+            {
+                "project": project,
+                "amounts": totals[project.id],
+                "room": rooms[0] if rooms else None,
+                "total": total,
+                "done": total - len(unfinished.get(project.id, ())),
+            }
+        )
+    return rows
+
+
+def _side_rooms(home: Home, day: datetime.date) -> list[tuple[Room, Any]]:
+    """The first rooms of the home with their state: the tiles of the second column."""
+    rooms = list(room_services.rooms_of(home)[:SIDE_ROOMS])
+    if not rooms:
+        return []
+    summary = overview.overview(home, day=day)
+    return [(room, summary.rooms.get(room.id, overview.RoomState())) for room in rooms]
+
+
 class TodayView(HomeTasksMixin, TemplateView):
     """What to do in a home, laid out as the person asked (docs/adr/0037)."""
 
@@ -859,6 +919,8 @@ class TodayView(HomeTasksMixin, TemplateView):
         day = services.today()
         prefs = agenda.preferences_of(self.request.user)  # type: ignore[arg-type]
         sections = agenda.today_sections(self.home, prefs, day=day)
+        if prefs.today_group == "urgency":
+            sections = agenda.by_week(sections, day)
         report_services.mark_photo_reports(
             self.home, self.request.user, [row for section in sections for row in section.rows]
         )
@@ -882,6 +944,9 @@ class TodayView(HomeTasksMixin, TemplateView):
                 show_person=prefs.today_group != "person",
                 today=day,
                 restock=agenda.restock_notice(self.home, day=day),
+                summary=agenda.today_summary(self.home, day=day),
+                side_projects=_side_projects(self.home),
+                side_rooms=_side_rooms(self.home, day),
                 row_next=navigation.current_path(self.request),
             ),
             **kwargs,

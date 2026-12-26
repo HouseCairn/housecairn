@@ -56,7 +56,7 @@ def items(browser: Browser, base: str) -> None:
         page.goto(f"{home}items/")
         label = f"items {width} px"
         tabs = page.locator(".tabs-list .tab").all_text_contents()
-        check(tabs == ["Rooms", "Equipment"], f"{label}: the tabs {tabs}")
+        check(tabs == ["Rooms", "Equipment", "Projects", "Costs"], f"{label}: the tabs {tabs}")
         rows = page.locator("[data-item-list] li").count()
         check(rows >= 2, f"{label}: items of several rooms ({rows})")
         scroll = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")

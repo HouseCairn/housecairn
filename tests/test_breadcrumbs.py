@@ -48,7 +48,7 @@ class TestThreeLevels:
             url("rooms:item-detail", home_id=alice_home.id, item_id=owner_item.id)
         ).content.decode()
         assert trail(html) == [
-            (url("rooms:list", home_id=alice_home.id), "Rooms"),
+            (url("rooms:list", home_id=alice_home.id), "Home"),
             (
                 url("rooms:detail", home_id=alice_home.id, room_id=owner_room.id),
                 owner_room.name,
@@ -71,7 +71,7 @@ class TestThreeLevels:
         html = signed_in.get(
             url("rooms:item-create", home_id=alice_home.id, room_id=owner_room.id)
         ).content.decode()
-        assert [label for _, label in trail(html)] == ["Rooms", owner_room.name, "Add an item"]
+        assert [label for _, label in trail(html)] == ["Home", owner_room.name, "Add an item"]
 
     def test_the_trail_does_not_follow_the_origin(
         self, signed_in: Client, alice_home: Home, owner_room: Room
@@ -79,7 +79,7 @@ class TestThreeLevels:
         room = url("rooms:detail", home_id=alice_home.id, room_id=owner_room.id)
         budget = url("budget:rooms", home_id=alice_home.id)
         html = signed_in.get(f"{room}?next={budget}").content.decode()
-        assert [label for _, label in trail(html)] == ["Rooms", owner_room.name]
+        assert [label for _, label in trail(html)] == ["Home", owner_room.name]
         # The origin is not the parent: the back link stays, and it is not phone-only.
         assert re.search(r'<a class="back-link" href="[^"]*">', html)
         assert "data-phone-only" not in html

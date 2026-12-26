@@ -36,8 +36,8 @@ msgstr "Faire la journée sur À faire"
 msgid "The arrears are on top; then what comes up in the next days; then what is in season. **Done** is on every row: one tap, and a banner offers **Undo** if it was a mistake."
 msgstr "L'arriéré est en tête ; puis ce qui arrive dans les prochains jours ; puis ce qui est de saison. **Fait** est sur chaque ligne : un geste, et un bandeau propose **Annuler** en cas d'erreur."
 
-msgid "By default the screen is ordered by urgency over one week. If you think by room (the bathroom first), by person (what is mine, what is hers) or by day, change it in the [display preferences](../screens/display-preferences.md): **Group by**, how far to look ahead, and which sections to show. Your choice is yours alone, in every home."
-msgstr "Par défaut, l'écran est ordonné par urgence sur une semaine. Si vous pensez par pièce (la salle de bain d'abord), par personne (ce qui est à moi, ce qui est à elle) ou par jour, changez-le dans les [préférences d'affichage](../screens/display-preferences.md) : **Regrouper par**, jusqu'où regarder, et quelles sections montrer. Votre choix n'est qu'à vous, dans tous les logements."
+msgid "By default the screen is ordered by urgency, looking two months ahead (This week, then Later). If you think by room (the bathroom first), by person (what is mine, what is hers) or by day, change it in the [display preferences](../screens/display-preferences.md): **Group by**, how far to look ahead, and which sections to show. Your choice is yours alone, in every home."
+msgstr "Par défaut, l'écran est ordonné par urgence, sur deux mois (Cette semaine, puis Plus tard). Si vous pensez par pièce (la salle de bain d'abord), par personne (ce qui est à moi, ce qui est à elle) ou par jour, changez-le dans les [préférences d'affichage](../screens/display-preferences.md) : **Regrouper par**, jusqu'où regarder, et quelles sections montrer. Votre choix n'est qu'à vous, dans tous les logements."
 
 msgid "Remember what was done"
 msgstr "Se souvenir de ce qui a été fait"

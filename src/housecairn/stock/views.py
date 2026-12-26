@@ -137,6 +137,9 @@ class ToBuyActionView(HomeStockMixin, View):
     http_method_names = ["post"]
 
     def back(self) -> HttpResponse:
+        asked = navigation.safe_return(self.request)
+        if asked is not None:
+            return redirect(asked)
         page = _url("list", home_id=self.home.id)
         return redirect(navigation.stay(self.request, page))
 
@@ -168,12 +171,14 @@ class ToBuyBoughtView(ToBuyActionView):
         except ValidationError as exc:
             messages.error(request, " ".join(exc.messages))
         else:
-            # The banner with Undo, shown once on the page that comes next.
-            request.session[UNDO_KEY] = {
-                "home": str(self.home.pk),
-                "movement": str(movement.pk),
-                "wanted": None if wanted is None else str(wanted),
-            }
+            # The banner with Undo, shown once on the page that comes next: Stock. A Bought
+            # said from a room or a task goes back there, where there is no banner.
+            if navigation.safe_return(request) is None:
+                request.session[UNDO_KEY] = {
+                    "home": str(self.home.pk),
+                    "movement": str(movement.pk),
+                    "wanted": None if wanted is None else str(wanted),
+                }
         return self.back()
 
 

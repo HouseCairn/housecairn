@@ -3,7 +3,13 @@
 {% block head_title %}{{ task.title }}{% endblock head_title %}
 {% block content %}
   {% url 'tasks:list' home_id=home.id as parent %}{% back_link parent %}
-  <section class="card">
+  <div class="split">
+  <div class="split-main">
+  <section class="card task-hero">
+    <p class="crumbs">
+      {% if task.room %}<a href="{% url_with_next 'rooms:detail' home_id=home.id room_id=task.room_id %}">{{ task.room.name }}</a>{% endif %}{% if task.item %}{% if task.room %} › {% endif %}<a href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=task.item_id %}">{{ task.item.name }}</a>{% endif %}{% if task.assignee %}{% if task.room or task.item %} · {% endif %}{% blocktranslate with person=task.assignee|person %}assigned to {{ person }}{% endblocktranslate %}{% endif %}
+    </p>
+    <h1>{{ task.title }}</h1>
     <div class="task-pills">
       {% if current %}
         {% include "tasks/_due.html" with occurrence=current %}
@@ -12,54 +18,59 @@
         <span class="pill {% if last_closed.status == 'done' %}pill-success{% else %}pill-ghost{% endif %}">{{ last_closed.get_status_display }}{% if last_closed.completed_on %} · {{ last_closed.completed_on|day }}{% endif %}</span>
       {% endif %}
       {% if task.priority == "high" %}<span class="pill pill-warning">{% translate "High priority" %}</span>{% elif task.priority == "low" %}<span class="pill pill-ghost">{% translate "Low priority" %}</span>{% endif %}
-      {% if task.repeats %}<span class="pill pill-info">{{ task|repeat_summary:"short" }}</span>{% endif %}
+      {% if task.repeats %}<span class="pill pill-success">{{ task|repeat_summary:"short" }}</span>{% endif %}
       {% if task.counts_use and task.repeat_mode != "once" %}<span class="pill pill-info">{% translate "By use" %}</span>{% endif %}
     </div>
-    {% task_project task home %}
-    <h1>{{ task.title }}</h1>
-    <p class="small">
-      {% if task.room %}<a href="{% url_with_next 'rooms:detail' home_id=home.id room_id=task.room_id %}">{{ task.room.name }}</a>{% endif %}{% if task.item %}{% if task.room %} · {% endif %}<a href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=task.item_id %}">{{ task.item.name }}</a>{% endif %}{% if task.assignee %}{% if task.room or task.item %} · {% endif %}{% blocktranslate with person=task.assignee|person %}assigned to {{ person }}{% endblocktranslate %}{% endif %}
-    </p>
     {% if current and current.taken_by %}<p class="small">{% blocktranslate with person=current.taken_by|person %}{{ person }} takes care of it.{% endblocktranslate %}</p>{% endif %}
     {% if can_write %}
-      <div class="task-actions">
-        {% if current %}
-          <form method="post" action="{% url 'tasks:complete' home_id=home.id task_id=task.id occurrence_id=current.id %}">
-            {% csrf_token %}
-            <input type="hidden" name="next" value="{{ request.path }}">
-            <button type="submit">{% translate "Done" context "task" %}</button>
-          </form>
-          {% if current.taken_by %}
-            <form method="post" action="{% url 'tasks:release' home_id=home.id task_id=task.id occurrence_id=current.id %}">
-              {% csrf_token %}
-              <input type="hidden" name="next" value="{{ request.path }}">
-              <button type="submit" class="button-secondary">{% if current.taken_by_id == request.user.id %}{% translate "Let go" %}{% else %}{% translate "Free the task" %}{% endif %}</button>
-            </form>
-          {% else %}
-            <form method="post" action="{% url 'tasks:take' home_id=home.id task_id=task.id occurrence_id=current.id %}">
-              {% csrf_token %}
-              <input type="hidden" name="next" value="{{ request.path }}">
-              <button type="submit" class="button-secondary">{% translate "I take care of it" %}</button>
-            </form>
-          {% endif %}
+      {# Done first and whole width, then the two ways to move it; every other gesture is in the fold (docs/screens/task.md). #}
+      {% if current %}
+        <form method="post" action="{% url 'tasks:complete' home_id=home.id task_id=task.id occurrence_id=current.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button type="submit" class="button-block">{% include "components/icon.html" with name="today" %}{% translate "Done" context "task" %}</button>
+        </form>
+        <div class="task-moves">
           <a class="button button-secondary" href="{% url_with_next 'tasks:postpone' home_id=home.id task_id=task.id occurrence_id=current.id %}">{% translate "Postpone" %}</a>
-          {% if task.contractor %}<a class="button button-secondary" href="{% url_with_next 'tasks:appointment' home_id=home.id task_id=task.id occurrence_id=current.id %}">{% translate "Appointment" %}</a>{% endif %}
           <form method="post" action="{% url 'tasks:skip' home_id=home.id task_id=task.id occurrence_id=current.id %}">
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ request.path }}">
             <button type="submit" class="button-secondary">{% translate "Skip this time" %}</button>
           </form>
-        {% elif last_closed %}
-          <form method="post" action="{% url 'tasks:undo' home_id=home.id task_id=task.id occurrence_id=last_closed.id %}">
-            {% csrf_token %}
-            <input type="hidden" name="next" value="{{ request.path }}">
-            <button type="submit" class="button-secondary">{% translate "Undo" %}</button>
-          </form>
-        {% endif %}
-        <a class="button button-secondary" href="{% url_with_next 'tasks:edit' home_id=home.id task_id=task.id %}">{% translate "Edit the task" %}</a>
-      </div>
+        </div>
+      {% elif last_closed %}
+        <form method="post" action="{% url 'tasks:undo' home_id=home.id task_id=task.id occurrence_id=last_closed.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button type="submit" class="button-secondary">{% translate "Undo" %}</button>
+        </form>
+      {% endif %}
+      <details class="more-actions">
+        <summary>{% translate "More actions" %}</summary>
+        <div class="task-actions">
+          {% if current %}
+            {% if current.taken_by %}
+              <form method="post" action="{% url 'tasks:release' home_id=home.id task_id=task.id occurrence_id=current.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="button-secondary">{% if current.taken_by_id == request.user.id %}{% translate "Let go" %}{% else %}{% translate "Free the task" %}{% endif %}</button>
+              </form>
+            {% else %}
+              <form method="post" action="{% url 'tasks:take' home_id=home.id task_id=task.id occurrence_id=current.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="button-secondary">{% translate "I take care of it" %}</button>
+              </form>
+            {% endif %}
+            {% if task.contractor %}<a class="button button-secondary" href="{% url_with_next 'tasks:appointment' home_id=home.id task_id=task.id occurrence_id=current.id %}">{% translate "Appointment" %}</a>{% endif %}
+          {% endif %}
+          <a class="button button-secondary" href="{% url_with_next 'tasks:attachment-add' home_id=home.id task_id=task.id %}">{% translate "Add photos or files" %}</a>
+          <a class="button button-secondary" href="{% url_with_next 'tasks:edit' home_id=home.id task_id=task.id %}">{% translate "Edit the task" %}</a>
+        </div>
+      </details>
     {% endif %}
   </section>
+  {% task_project task home %}
 
   {% if reports %}
     <h2>{% translate "Reported problem" context "task page" %}</h2>
@@ -74,6 +85,42 @@
     {% endfor %}
   {% endif %}
 
+  {# Nothing needed: no empty block, only the way to add (in the fold of the block). #}
+  {% if materials %}<h2>{% translate "What you need" %}</h2>{% endif %}
+  {% if materials or can_write %}{% include "tasks/_materials.html" %}{% endif %}
+
+  {% if task.procedure %}
+    <h2>{% translate "How to do it" %}</h2>
+    <section class="card procedure">{{ task.procedure|markdown }}</section>
+  {% endif %}
+
+  {% if task.estimated_minutes or task.labour_budget is not None or task.material_budget is not None or task.contractor or task.notes %}
+    <h2>{% translate "Details" %}</h2>
+    <section class="card">
+      <dl class="facts">
+        {% if task.estimated_minutes %}<div><dt>{% translate "Estimated duration" %}</dt><dd>{{ task.estimated_minutes|duration }}</dd></div>{% endif %}
+        {% if task.labour_budget is not None %}<div><dt>{% translate "Labour budget" %}</dt><dd>{{ task.labour_budget|money:home.currency }}</dd></div>{% endif %}
+        {% if task.material_budget is not None %}<div><dt>{% translate "Materials budget" %}</dt><dd>{{ task.material_budget|money:home.currency }}</dd></div>{% endif %}
+        {% if task.contractor %}<div><dt>{% translate "Contractor" %}</dt><dd><a href="{% url_with_next 'tasks:contractor-detail' home_id=home.id contractor_id=task.contractor_id %}">{{ task.contractor.name }}</a>{% if task.contractor.trade_label %} · {{ task.contractor.trade_label }}{% endif %}{% if task.contractor.standing %} <span class="pill {% if task.contractor.standing == 'avoid' %}pill-warning{% else %}pill-success{% endif %}">{{ task.contractor.get_standing_display }}</span>{% endif %}</dd></div>{% endif %}
+        {% if task.notes %}<div><dt>{% translate "Notes" %}</dt><dd class="prose">{{ task.notes|linebreaksbr }}</dd></div>{% endif %}
+      </dl>
+    </section>
+  {% endif %}
+
+  {% if place_photos %}
+    {# Read only: the photos are those of the item (else of the room) and are managed on its sheet. #}
+    <h2>{% if place_is_item %}{% translate "Photos of the item" %}{% else %}{% translate "Photos of the room" %}{% endif %}</h2>
+    {% include "rooms/_photos.html" with photos=place_photos label=place.name can_write=False %}
+    <p class="small"><a href="{% if place_is_item %}{% url_with_next 'rooms:item-detail' home_id=home.id item_id=place.id %}{% else %}{% url_with_next 'rooms:detail' home_id=home.id room_id=place.id %}{% endif %}">{% if place_is_item %}{% translate "All photos of the item" %}{% else %}{% translate "All photos of the room" %}{% endif %}</a></p>
+  {% endif %}
+
+  {% if images or documents %}
+    <h2>{% translate "Photos and files" %}</h2>
+    {% include "tasks/_attachments.html" %}
+  {% endif %}
+
+  </div>
+  <div class="split-side">
   <h2>{% translate "When" %}</h2>
   <section class="card">
     <dl class="facts">
@@ -98,48 +145,7 @@
     {% endif %}
   </section>
 
-  {% if materials or can_write %}
-    <h2>{% translate "What you need" %}</h2>
-    {% include "tasks/_materials.html" %}
-  {% endif %}
-
-  {% if task.procedure %}
-    <h2>{% translate "How to do it" %}</h2>
-    <section class="card procedure">{{ task.procedure|markdown }}</section>
-  {% endif %}
-
-  {% if task.estimated_minutes or task.labour_budget is not None or task.material_budget is not None or task.contractor or task.notes %}
-    <h2>{% translate "Details" %}</h2>
-    <section class="card">
-      <dl class="facts">
-        {% if task.estimated_minutes %}<div><dt>{% translate "Estimated duration" %}</dt><dd>{{ task.estimated_minutes|duration }}</dd></div>{% endif %}
-        {% if task.labour_budget is not None %}<div><dt>{% translate "Labour budget" %}</dt><dd>{{ task.labour_budget|money:home.currency }}</dd></div>{% endif %}
-        {% if task.material_budget is not None %}<div><dt>{% translate "Materials budget" %}</dt><dd>{{ task.material_budget|money:home.currency }}</dd></div>{% endif %}
-        {% if task.contractor %}<div><dt>{% translate "Contractor" %}</dt><dd><a href="{% url_with_next 'tasks:contractor-detail' home_id=home.id contractor_id=task.contractor_id %}">{{ task.contractor.name }}</a>{% if task.contractor.trade_label %} · {{ task.contractor.trade_label }}{% endif %}{% if task.contractor.standing %} <span class="pill {% if task.contractor.standing == 'avoid' %}pill-warning{% else %}pill-success{% endif %}">{{ task.contractor.get_standing_display }}</span>{% endif %}</dd></div>{% endif %}
-        {% if task.notes %}<div><dt>{% translate "Notes" %}</dt><dd class="prose">{{ task.notes|linebreaksbr }}</dd></div>{% endif %}
-      </dl>
-    </section>
-  {% endif %}
-
   {% task_cost task home %}
-
-  {% if place_photos %}
-    {# Read only: the photos are those of the item (else of the room) and are managed on its sheet. #}
-    <h2>{% if place_is_item %}{% translate "Photos of the item" %}{% else %}{% translate "Photos of the room" %}{% endif %}</h2>
-    {% include "rooms/_photos.html" with photos=place_photos label=place.name can_write=False %}
-    <p class="small"><a href="{% if place_is_item %}{% url_with_next 'rooms:item-detail' home_id=home.id item_id=place.id %}{% else %}{% url_with_next 'rooms:detail' home_id=home.id room_id=place.id %}{% endif %}">{% if place_is_item %}{% translate "All photos of the item" %}{% else %}{% translate "All photos of the room" %}{% endif %}</a></p>
-  {% endif %}
-
-  {% if images or documents or can_write %}
-    <h2>{% translate "Photos and files" %}</h2>
-    {% include "tasks/_attachments.html" %}
-    {% if not images and not documents %}
-      <p class="empty">{% translate "No file yet." %}</p>
-    {% endif %}
-    {% if can_write %}
-      <a class="button button-secondary button-block" href="{% url_with_next 'tasks:attachment-add' home_id=home.id task_id=task.id %}">{% translate "Add photos or files" %}</a>
-    {% endif %}
-  {% endif %}
 
   {% if history %}
     <h2>{% translate "History" %}</h2>
@@ -161,4 +167,6 @@
       {% endfor %}
     </ul>
   {% endif %}
+  </div>
+  </div>
 {% endblock content %}

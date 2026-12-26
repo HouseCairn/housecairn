@@ -2,6 +2,8 @@
 
 - Status: accepted
 - Date: 2026-11-08
+- Amended on 2026-12-26 (see the amendment at the end): the default horizon is two
+  months, and the web cuts the urgency layout into Overdue, This week and Later
 
 ## Context
 
@@ -63,8 +65,21 @@ filters `contractor`, `completed_by`, `q`, `closed_after`, `closed_before`, the 
 
 ## Consequences
 
-- A person who never opens the preferences gets the urgency layout over one week.
+- A person who never opens the preferences gets the urgency layout over two months (see
+  the amendment below; the first version of this decision said one week).
 - Changing the layout never moves or hides a task for someone else.
 - The sum in History is partial by construction and says so.
 - Today does not paginate; a home with more than 200 open tasks in one part sees the
   oldest 200 of that part and finds the rest in the task list.
+
+**Amendment, 2026-12-26: the default horizon is two months.** The decision above said
+that the urgency layout looks one week ahead until the person chooses. Without a saved
+choice, the horizon is now two months (`agenda.DEFAULT_HORIZON`, `Horizon.TWO_MONTHS`,
+60 days); the default of the `horizon_days` field in the model stays one week. A single
+call, `agenda.preferences_of`, serves the web and the API, so the API changes with the
+web: without a saved choice, `GET /api/v1/me/display-preferences/` returns
+`horizon_days` `60` instead of `7`, and `GET /api/v1/homes/<id>/today/` looks 60 days
+ahead. A person who saved a horizon keeps it, and one who wants a week saves `7`. The
+API keeps its two sections, *Today* and *Coming up*; only the web cuts the urgency
+layout into **Overdue**, **This week** (up to a week from today) and **Later**
+(`agenda.by_week`), so that a task due in a month does not crowd the week.

@@ -154,7 +154,7 @@ class TestCalendarFeeds:
     ) -> None:
         origin = url("rooms:list", home_id=alice_home.id)
         html = signed_in.get(url("calendar:feeds"), {"next": origin}).text
-        assert back_links(html) == [(origin, "Rooms", False)]
+        assert back_links(html) == [(origin, "Home", False)]
 
 
 @pytest.fixture
@@ -176,7 +176,7 @@ class TestNotificationChannel:
             html = client.get(page).text
             with_next = client.get(page, {"next": origin}).text
         assert back_links(html) == [(url("notifications:index"), "Notifications", False)]
-        assert back_links(with_next) == [(origin, "Rooms", False)]
+        assert back_links(with_next) == [(origin, "Home", False)]
 
 
 class TestDeleteAccount:
@@ -187,7 +187,7 @@ class TestDeleteAccount:
         assert back_links(html) == [(url("more-security"), "Security and sign-in", False)]
         origin = url("rooms:list", home_id=alice_home.id)
         html = signed_in.get(url("account_delete"), {"next": origin}).text
-        assert back_links(html) == [(origin, "Rooms", False)]
+        assert back_links(html) == [(origin, "Home", False)]
 
 
 # ---------- pages of More, Home and Help ----------
@@ -240,7 +240,7 @@ class TestAbout:
     ) -> None:
         origin = url("rooms:list", home_id=alice_home.id)
         html = signed_in.get(url("about"), {"next": origin}).text
-        assert back_links(html) == [(origin, "Rooms", False)]
+        assert back_links(html) == [(origin, "Home", False)]
 
 
 # ---------- the administration of the instance ----------
@@ -289,7 +289,7 @@ class TestPhotoForm:
         ).text
         assert back_links(html) == [(room, owner_room.name, False)]
         assert trail(html) == [
-            (url("rooms:list", home_id=alice_home.id), "Rooms"),
+            (url("rooms:list", home_id=alice_home.id), "Home"),
             (room, owner_room.name),
             (None, "Add a photo"),
         ]
@@ -303,7 +303,7 @@ class TestPhotoForm:
         ).text
         assert back_links(html) == [(item, owner_item.name, False)]
         assert [label for _, label in trail(html)] == [
-            "Rooms",
+            "Home",
             owner_room.name,
             owner_item.name,
             "Add a photo",

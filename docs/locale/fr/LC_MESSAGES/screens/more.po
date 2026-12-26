@@ -21,8 +21,8 @@ msgstr ""
 msgid "More"
 msgstr "Plus"
 
-msgid "The settings you look for most, at `/more/`, reached from the last entry of the navigation bar on a phone and of the column on a computer. Each entry has its icon, a title and a line that says what it opens. There are seven, in this order:"
-msgstr "Les réglages que l'on cherche le plus, sur `/more/`, atteints par la dernière entrée de la barre de navigation sur téléphone et de la colonne sur ordinateur. Chaque entrée a son icône, un titre et une ligne qui dit ce qu'elle ouvre. Il y en a sept, dans cet ordre :"
+msgid "The settings you look for most, at `/more/`, reached from the last entry of the navigation bar on a phone and of the column on a computer. Each entry has its icon, a title and a line that says what it opens. They stand in three groups, **The home**, **Me** and **Help**. There are seven entries, in this order:"
+msgstr "Les réglages que l'on cherche le plus, sur `/more/`, atteints par la dernière entrée de la barre de navigation sur téléphone et de la colonne sur ordinateur. Chaque entrée a son icône, un titre et une ligne qui dit ce qu'elle ouvre. Elles se rangent en trois groupes, **Le logement**, **Moi** et **Aide**. Il y a sept entrées, dans cet ordre :"
 
 msgid "**Home settings**: the [settings](home.md) of the home you are viewing (name, currency, hemisphere, export); the [current home](my-home.md#the-current-home), on this page."
 msgstr "**Réglages du logement** : les [réglages](home.md) du logement que vous consultez (nom, devise, hémisphère, export) ; le [logement courant](my-home.md#the-current-home), sur cette page."
@@ -45,8 +45,8 @@ msgstr "**Notifications** : vos [canaux et horaires de rappel](notifications.md)
 msgid "**Help**: this documentation."
 msgstr "**Aide** : cette documentation."
 
-msgid "The first four are about the home and are missing when you have no home to open. **Advanced settings** comes after them and opens a [page of its own](more-advanced.md) with everything technical: API tokens, calendar feeds, QR labels, the instance, the guide. **Sign out** comes last. The actions that cannot be taken back, deleting your account or a home, are not on More: they are at the bottom of their own page."
-msgstr "Les quatre premières concernent le logement et manquent quand vous n'avez aucun logement à ouvrir. Les **Réglages avancés** viennent ensuite et ouvrent une [page à part](more-advanced.md) avec tout ce qui est technique : jetons d'API, flux de calendrier, étiquettes QR, l'administration, le guide. **Se déconnecter** vient en dernier. Les actions irréversibles, supprimer votre compte ou un logement, ne sont pas dans Plus : elles sont en bas de leur propre page."
+msgid "The first four are about the home and are missing when you have no home to open. **Advanced settings** comes with the help and opens a [page of its own](more-advanced.md) with everything technical: API tokens, calendar feeds, QR labels, the instance, the guide. **Sign out** comes last. The actions that cannot be taken back, deleting your account or a home, are not on More: they are at the bottom of their own page."
+msgstr "Les quatre premières concernent le logement et manquent quand vous n'avez aucun logement à ouvrir. Les **Réglages avancés** viennent avec l'aide et ouvrent une [page à part](more-advanced.md) avec tout ce qui est technique : jetons d'API, flux de calendrier, étiquettes QR, l'instance, le guide. **Se déconnecter** vient en dernier. Les actions irréversibles, supprimer votre compte ou un logement, ne sont pas dans Plus : elles sont en bas de leur propre page."
 
 #~ msgid "The More page, on a phone."
 #~ msgstr "La page Plus, sur téléphone."

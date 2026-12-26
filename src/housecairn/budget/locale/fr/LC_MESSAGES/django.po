@@ -159,9 +159,6 @@ msgstr "Coûts de la pièce"
 msgid "Planned in %(year)s"
 msgstr "Prévu en %(year)s"
 
-msgid "No budget for this room this year."
-msgstr "Pas de budget pour cette pièce cette année."
-
 msgid "See the costs"
 msgstr "Voir les coûts"
 
@@ -383,6 +380,9 @@ msgstr "Projet ou tâche"
 #, python-format
 msgid "Projects counted in %(year)s, shared evenly between their rooms, and the upkeep of %(year)s."
 msgstr "Projets comptés en %(year)s, répartis également entre leurs pièces, et entretien de %(year)s."
+
+msgid "No budget for this room this year."
+msgstr "Pas de budget pour cette pièce cette année."
 
 msgid "Costs by room"
 msgstr "Coûts par pièce"
