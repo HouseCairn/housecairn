@@ -10,6 +10,7 @@ from housecairn.tasks import services
 from housecairn.tasks.forms.fields import NEW
 from housecairn.tasks.models import (
     Contractor,
+    Standing,
     Trade,
 )
 
@@ -19,7 +20,7 @@ class ContractorForm(LabelAboveMixin, forms.ModelForm[Contractor]):
 
     class Meta:
         model = Contractor
-        fields = ["name", "trade", "trade_other", "phone", "email", "address", "note"]
+        fields = ["name", "trade", "trade_other", "phone", "email", "address", "note", "standing"]
         widgets = {
             "address": forms.Textarea(attrs={"rows": 3}),
             "note": forms.Textarea(attrs={"rows": 3}),
@@ -32,6 +33,10 @@ class ContractorForm(LabelAboveMixin, forms.ModelForm[Contractor]):
         assert isinstance(trade, forms.ChoiceField)  # noqa: S101 - narrows the type
         trade.choices = [("", "—"), *Trade.choices]
         self.fields["trade"].required = False
+        standing = self.fields["standing"]
+        assert isinstance(standing, forms.ChoiceField)  # noqa: S101 - narrows the type
+        standing.choices = [("", "—"), *Standing.choices]
+        standing.required = False
 
 
 def new_contractor_fields() -> dict[str, forms.Field]:

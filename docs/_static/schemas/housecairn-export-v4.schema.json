@@ -857,6 +857,15 @@
                     },
                     "note": {
                       "type": "string"
+                    },
+                    "standing": {
+                      "type": "string",
+                      "maxLength": 10,
+                      "enum": [
+                        "",
+                        "avoid",
+                        "call_back"
+                      ]
                     }
                   },
                   "required": [
@@ -1178,6 +1187,21 @@
                     },
                     "completion_note": {
                       "type": "string"
+                    },
+                    "taken_by": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid",
+                      "description": "a person of `people`"
+                    },
+                    "appointment_on": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
                     },
                     "follows": {
                       "type": [

@@ -109,6 +109,10 @@ PARITY: dict[str, tuple[str, ...]] = {
     "tasks:undo": ("api-v1:home-occurrence-undo",),
     "tasks:skip": ("api-v1:home-occurrence-skip",),
     "tasks:postpone": ("api-v1:home-occurrence-postpone",),
+    # Taking a task in charge and the appointment of a contractor (docs/adr/0110).
+    "tasks:take": ("api-v1:home-occurrence-take",),
+    "tasks:release": ("api-v1:home-occurrence-release",),
+    "tasks:appointment": ("api-v1:home-occurrence-appointment",),
     "tasks:occurrence-edit": ("api-v1:home-occurrence-detail",),
     # Today, My home, History and the display preferences (docs/adr/0037).
     "tasks:today": ("api-v1:home-today",),

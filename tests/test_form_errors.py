@@ -174,6 +174,13 @@ CASES: list[Case] = [
         {"until": "not a date"},
     ),
     (
+        "task-appointment",
+        lambda c: reverse(
+            "tasks:appointment", args=[c["home"].id, c["task"].id, c["occurrence"].id]
+        ),
+        {"appointment_on": "not a date"},
+    ),
+    (
         "task-completion",
         lambda c: reverse(
             "tasks:occurrence-edit", args=[c["home"].id, c["task"].id, c["occurrence"].id]
@@ -602,6 +609,7 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     "tasks/completion_form.html": ["task-completion"],
     "tasks/contractor_form.html": ["contractor-create"],
     "tasks/postpone_form.html": ["task-postpone"],
+    "tasks/appointment_form.html": ["task-appointment"],
     "tasks/preferences.html": ["preferences"],
     "tasks/task_form.html": ["task-create", "task-edit"],
     "tasks/task_templates.html": ["task-templates"],

@@ -63,6 +63,21 @@ urlpatterns = [
         name="postpone",
     ),
     path(
+        "tasks/<uuid:task_id>/occurrences/<uuid:occurrence_id>/take/",
+        views.OccurrenceTakeView.as_view(),
+        name="take",
+    ),
+    path(
+        "tasks/<uuid:task_id>/occurrences/<uuid:occurrence_id>/release/",
+        views.OccurrenceReleaseView.as_view(),
+        name="release",
+    ),
+    path(
+        "tasks/<uuid:task_id>/occurrences/<uuid:occurrence_id>/appointment/",
+        views.OccurrenceAppointmentView.as_view(),
+        name="appointment",
+    ),
+    path(
         "tasks/<uuid:task_id>/occurrences/<uuid:occurrence_id>/edit/",
         views.OccurrenceEditView.as_view(),
         name="occurrence-edit",

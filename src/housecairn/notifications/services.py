@@ -31,7 +31,7 @@ logger = logging.getLogger("housecairn.notifications")
 AnyUser = User | AnonymousUser
 
 PREFERENCE_FIELDS = frozenset(
-    {"days_before", "send_at", "quiet_start", "quiet_end", "digest", "time_zone"}
+    {"days_before", "send_at", "quiet_start", "quiet_end", "digest", "overdue_recap", "time_zone"}
 )
 CHANNEL_FIELDS = frozenset({"name", "enabled"})
 TESTS_PER_MINUTE = 5

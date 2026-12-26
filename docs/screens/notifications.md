@@ -59,6 +59,8 @@ on this device**. The address of the device and its keys are kept encrypted and 
 - **Quiet hours from** and **until**: nothing is sent in between; what was due goes out at
   their end. They may run past midnight (22:00 to 07:00). Give both or neither.
 - **Daily summary**: one message a day for every task to remind, instead of one per task.
+- **Weekly recap of what is late**: on Monday, from the time of reminders, one message for the tasks
+  that are yours and more than 14 days late, until they are done or skipped. On by default.
 - **Time zone** of the times above (empty: the time zone of the instance).
 
 The messages are in the language of your [display preferences](display-preferences.md).

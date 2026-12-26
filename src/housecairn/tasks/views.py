@@ -437,6 +437,9 @@ class TaskDetailView(HomeTasksMixin, TemplateView):
                 if place is not None
                 else [],
                 current=current,
+                booking=current is not None
+                and task.contractor_id is not None
+                and services.needs_booking(current, services.today()),
                 last_closed=closed[0] if closed and current is None else None,
                 history=closed,
                 today=services.today(),
@@ -692,6 +695,49 @@ class OccurrenceUndoView(OccurrenceActionView):
     def act(self, occurrence: Occurrence) -> tuple[Occurrence | None, str]:
         services.undo(self.request.user, occurrence)
         return None, _("Undone.")
+
+
+class OccurrenceTakeView(OccurrenceActionView):
+    """The person who asks takes care of the task (docs/adr/0110)."""
+
+    def act(self, occurrence: Occurrence) -> tuple[Occurrence | None, str]:
+        services.take(self.request.user, occurrence)
+        return None, _("You take care of this task.")
+
+
+class OccurrenceReleaseView(OccurrenceActionView):
+    def act(self, occurrence: Occurrence) -> tuple[Occurrence | None, str]:
+        services.release(self.request.user, occurrence)
+        return None, _("Nobody takes care of this task now.")
+
+
+class OccurrenceAppointmentView(HomeTasksMixin, FormView[Any]):
+    """The day the contractor comes; an empty date takes it back (docs/adr/0110)."""
+
+    require_write = True
+    template_name = "tasks/appointment_form.html"
+    form_class = forms.AppointmentForm
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        occurrence = self.get_occurrence()
+        return super().get_context_data(
+            **self.page(task=occurrence.task, occurrence=occurrence), **kwargs
+        )
+
+    def get_initial(self) -> dict[str, Any]:
+        return {"appointment_on": self.get_occurrence().appointment_on}
+
+    def form_valid(self, form: forms.AppointmentForm) -> HttpResponse:
+        occurrence = self.get_occurrence()
+        try:
+            services.set_appointment(
+                self.request.user, occurrence, form.cleaned_data["appointment_on"]
+            )
+        except ValidationError as exc:
+            _errors(form, exc)
+            return self.form_invalid(form)
+        messages.success(self.request, _("Appointment saved."))
+        return redirect("tasks:detail", home_id=self.home.id, task_id=occurrence.task_id)
 
 
 class OccurrencePostponeView(HomeTasksMixin, FormView[Any]):

@@ -1,7 +1,10 @@
 # Contractor
 
 The sheet of a contractor, at `/h/<home id>/contractors/<contractor id>/`: name, trade,
-phone, email address, address, note, and the tasks that name them.
+phone, email address, address, note, the verdict (**Call again** or **Avoid**, when it has one),
+the **Last price** and the tasks that name them. The last price is the amount typed on the latest
+done time of a task of the contractor that has one, with its date and the task; nothing is shown
+until there is one. Neither the note nor the verdict is in the contact file.
 
 - **Download the contact (.vcf)** gives a contact file (vCard 3.0, `text/vcard`) that
   iOS, Android, Outlook and Thunderbird import as a new contact. Every member of the home

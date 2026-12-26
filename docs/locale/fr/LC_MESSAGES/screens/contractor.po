@@ -21,8 +21,8 @@ msgstr ""
 msgid "Contractor"
 msgstr "Intervenant"
 
-msgid "The sheet of a contractor, at `/h/<home id>/contractors/<contractor id>/`: name, trade, phone, email address, address, note, and the tasks that name them."
-msgstr "La fiche d'un intervenant, sur `/h/<home id>/contractors/<contractor id>/` : nom, métier, téléphone, adresse e-mail, adresse, note, et les tâches qui le nomment."
+msgid "The sheet of a contractor, at `/h/<home id>/contractors/<contractor id>/`: name, trade, phone, email address, address, note, the verdict (**Call again** or **Avoid**, when it has one), the **Last price** and the tasks that name them. The last price is the amount typed on the latest done time of a task of the contractor that has one, with its date and the task; nothing is shown until there is one. Neither the note nor the verdict is in the contact file."
+msgstr "La fiche d'un intervenant, sur `/h/<home id>/contractors/<contractor id>/` : nom, métier, téléphone, adresse e-mail, adresse, note, l'avis (**À rappeler** ou **À éviter**, quand il en a un), le **Dernier prix** et les tâches qui le nomment. Le dernier prix est le montant saisi sur la dernière fois faite d'une tâche de l'intervenant qui en a un, avec sa date et la tâche ; rien ne s'affiche tant qu'il n'y en a pas. Ni la note ni l'avis ne sont dans la fiche contact."
 
 msgid "**Download the contact (.vcf)** gives a contact file (vCard 3.0, `text/vcard`) that iOS, Android, Outlook and Thunderbird import as a new contact. Every member of the home can download it, view-only members included. The file name is the contractor's name without accents or punctuation, and everything typed in the sheet is escaped, so a note cannot add a field to the file."
 msgstr "**Télécharger la fiche contact (.vcf)** donne un fichier contact (vCard 3.0, `text/vcard`) qu'iOS, Android, Outlook et Thunderbird importent comme un nouveau contact. Tout membre du logement peut le télécharger, membres en consultation compris. Le nom du fichier est le nom de l'intervenant sans accents ni ponctuation, et tout ce qui est saisi dans la fiche est échappé : une note ne peut pas ajouter un champ au fichier."
@@ -32,4 +32,7 @@ msgstr "**Modifier** et **Supprimer** sont pour ceux qui peuvent écrire dans le
 
 msgid "The phone number and the email address are links (`tel:` and `mailto:`)."
 msgstr "Le numéro de téléphone et l'adresse e-mail sont des liens (`tel:` et `mailto:`)."
+
+#~ msgid "The sheet of a contractor, at `/h/<home id>/contractors/<contractor id>/`: name, trade, phone, email address, address, note, and the tasks that name them."
+#~ msgstr "La fiche d'un intervenant, sur `/h/<home id>/contractors/<contractor id>/` : nom, métier, téléphone, adresse e-mail, adresse, note, et les tâches qui le nomment."
 

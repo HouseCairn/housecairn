@@ -474,7 +474,8 @@ def test_no_reminder_push_apprise_webhook_event_or_alert_is_sent_for_it(
     assert outbox
     assert "Descaling" not in str(outbox)
     outbox.clear()
-    assert reminders.dispatch(noon + datetime.timedelta(days=30)) <= 1
+    # A follow-up and the weekly recap of the real task, none of the example home.
+    assert reminders.dispatch(noon + datetime.timedelta(days=30)) <= 2
     assert "Descaling" not in str(outbox)
     # A report in the example home alerts nobody, even a member who could be told.
     Membership.objects.create(home=example, user=bob, role=Role.MEMBER)

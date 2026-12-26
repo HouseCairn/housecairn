@@ -23,6 +23,7 @@ from housecairn.rooms.api import (
 from housecairn.tasks import services, vcard
 from housecairn.tasks.models import (
     Contractor,
+    Standing,
     Trade,
 )
 
@@ -32,6 +33,12 @@ class ContractorSerializer(serializers.ModelSerializer[Contractor]):
         choices=[("", "none"), *Trade.choices],
         required=False,
         help_text="A trade of the list, or `other` with `trade_other` saying which.",
+    )
+    standing = serializers.ChoiceField(
+        choices=[("", "none"), *Standing.choices],
+        required=False,
+        help_text="What the household thinks of the contractor, for itself only: `call_back`, "
+        "`avoid`, or empty. Never in the contact file.",
     )
     trade_label = serializers.SerializerMethodField(
         help_text="The trade as people read it, in the language of the request."
@@ -49,6 +56,7 @@ class ContractorSerializer(serializers.ModelSerializer[Contractor]):
             "email",
             "address",
             "note",
+            "standing",
             "created_at",
             "updated_at",
         ]
