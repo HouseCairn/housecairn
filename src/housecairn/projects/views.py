@@ -18,6 +18,7 @@ from django.utils.translation import gettext_lazy
 from django.views import View
 from django.views.generic import FormView, TemplateView
 
+from housecairn.budget import services as budget_services
 from housecairn.core import navigation
 from housecairn.core.templatetags.tabs import PROJECT_VIEWS
 from housecairn.guide.prefill import PrefillMixin
@@ -208,7 +209,7 @@ class ProjectListView(HomeProjectsMixin, TemplateView):
                 rooms=home_rooms(self.home),
                 statuses=[(v, label) for v, label in ProjectStatus.choices if v in allowed],
                 view=shown,
-                envelope=services.envelope_summary(self.home, year),
+                costs=budget_services.envelope(budget_services.load(self.home), year),
                 everything=not projects and not any(chosen.values()) and not shown,
             ),
             **kwargs,

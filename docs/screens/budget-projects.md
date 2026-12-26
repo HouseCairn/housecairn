@@ -1,4 +1,4 @@
-# Budget by project
+# Costs by project
 
 `/h/<home id>/budget/projects/`, with `?export=csv` for a file.
 

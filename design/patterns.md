@@ -250,7 +250,7 @@ state of one report (*Ouvert*).
 | `today` | To do | À faire | Section: what to do, and when |
 | `rooms` | Rooms | Pièces | Section: where, and with what |
 | `projects` | Projects | Projets | Section: the works |
-| `budget` | Budget | Budget | Section: for how much |
+| `costs` | Costs | Coûts | Section: for how much |
 | `more` | More | Plus | Section: everything else |
 | `home` | Home | Logement | Group of More about the home being viewed |
 | `me` | Me | Moi | Group of More about the person |

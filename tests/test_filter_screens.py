@@ -339,10 +339,13 @@ class TestRowsHaveOneTarget:
                 kwargs={"home_id": alice_home.id, "project_id": living_room_project.id},
             )
         ).content.decode()
-        rows = detail.split("<tbody>")[1].split("</tbody>")[0]
-        for row in re.findall(r"<tr>.*?</tr>", rows, re.S):
+        lines = detail.split("<h2>Budget</h2>", 1)[1].split("<h2>Quotes</h2>", 1)[0]
+        rows = re.findall(r"<li>.*?</li>", lines, re.S)
+        assert len(rows) == 3  # two budget lines, then the total, which opens nothing
+        for row in rows[:2]:
             assert row.count("<a ") == 1
-            assert 'class="row-link"' in row
+            assert 'class="row"' in row
+        assert "<a " not in rows[2]
         assert '<span class="visually-hidden"> Paint</span>' not in detail
 
     def test_a_read_only_member_gets_no_link_on_a_budget_line(

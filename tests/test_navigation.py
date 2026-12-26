@@ -439,9 +439,6 @@ class TestRoots:
             reverse("projects:list", kwargs=h) + "?view=ideas",
             reverse("projects:list", kwargs=h) + "?view=finished",
             reverse("budget:overview", kwargs=h),
-            reverse("budget:rooms", kwargs=h),
-            reverse("budget:projects", kwargs=h),
-            reverse("budget:tasks", kwargs=h),
             reverse("more"),
         ]
         for url in roots:

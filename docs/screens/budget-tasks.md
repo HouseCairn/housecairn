@@ -1,4 +1,4 @@
-# Budget of the upkeep
+# Costs of the upkeep
 
 `/h/<home id>/budget/tasks/`, with `?year=` for the year and `?export=csv` for a file.
 

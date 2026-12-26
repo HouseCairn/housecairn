@@ -107,16 +107,16 @@ flagged, so that what is left does not look better than it is.
 
 ## The yearly budget, years and the last 12 months
 
-The top of the overview is three figures and a gauge: what is set aside for the year (the
+The top of the costs page is a sentence for the year, then two figures and a gauge: what is set aside for the year (the
 yearly budget, or the plans when none is set) and what is **left** (planned less the higher of
 committed and paid, line by line, projects and upkeep together), with the share committed or
 paid in words next to the gauge. When it passes what is set aside, the figure says **Over by**
 and the gauge says *over budget*. The other figures (the plans against the yearly budget, what is
-paid, projects and upkeep apart) are under **Details of the year**. The overview also splits the year by nature (materials, labour, rental, other; the real cost of a
+paid, projects and upkeep apart) are under **Details of the year**. The page also splits the year by nature (materials, labour, rental, other; the real cost of a
 task is shared between materials and labour as its estimate is, or counts under Other if it
-has no estimate). **By year** lists every year with a figure.
+has no estimate). Natures with no figure are left out. **By year** appears once a second year has a figure.
 **Last 12 months** is the upkeep done since the same day last year; payments on projects have
-no date and are not in it. The yearly budget is set from **Projects**.
+no date and are not in it. The yearly budget is set from **Projects**, which shows the same **Left**.
 
 ## Several homes and currencies
 

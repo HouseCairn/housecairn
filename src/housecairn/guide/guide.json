@@ -432,8 +432,8 @@
           "id": "project-budget.6",
           "title": { "en": "Set the yearly budget", "fr": "Fixer le budget de l'année" },
           "explain": {
-            "en": "{{envelope}} is what you set aside for the year. {{budget}} compares it with the plan.",
-            "fr": "{{envelope}} : la somme mise de côté pour l'année. {{budget}} la compare au prévu."
+            "en": "{{envelope}} is what you set aside for the year. The {{costs}} page compares it with the plan.",
+            "fr": "{{envelope}} : la somme mise de côté pour l'année. La page {{costs}} la compare au prévu."
           },
           "screen": "projects",
           "suggest": "envelope",

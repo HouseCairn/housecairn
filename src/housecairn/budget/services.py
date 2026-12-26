@@ -544,6 +544,11 @@ class Report:
     note: dict[str, int] = field(default_factory=dict)
 
 
+def has_figures(amounts: Amounts) -> bool:
+    """Whether a line says anything: an empty nature, room or year is not shown."""
+    return bool(amounts.planned or amounts.committed or amounts.paid)
+
+
 def _sum(items: Iterable[Amounts]) -> Amounts:
     total = Amounts()
     for item in items:

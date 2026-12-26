@@ -86,7 +86,7 @@ class TestRoomBudget:
     ) -> None:
         room_url = url("rooms:detail", home_id=alice_home.id, room_id=owner_room.id)
         html = signed_in.get(room_url).content.decode()
-        assert "Budget of the room" in html
+        assert "Costs of the room" in html
         link = href_of(html, url("budget:room", home_id=alice_home.id, room_id=owner_room.id))
         assert query(link)["next"] == [room_url]
         page = signed_in.get(link)
@@ -103,7 +103,7 @@ class TestRoomBudget:
         page = signed_in.get(link)
         body = page.content.decode()
         assert page.context["nav_section"] == "home"
-        assert back_links(body) == [(listing, "Budget")]
+        assert back_links(body) == [(listing, "Costs")]
         project_url = url("projects:detail", home_id=alice_home.id, project_id=room_project.id)
         assert query(href_of(body, project_url))["next"] == [
             urlsplit(link).path + "?year=" + query(link)["year"][0]
@@ -120,7 +120,7 @@ class TestRoomBudget:
         assert query(link)["next"] == [detail]
         page = signed_in.get(link)
         assert page.context["nav_section"] == "home"
-        assert back_links(page.content.decode()) == [(detail, "Budget")]
+        assert back_links(page.content.decode()) == [(detail, "Costs")]
 
     def test_a_room_of_another_home_has_no_budget_page(
         self, signed_in: Client, alice_home: Home, bob: User, bob_home: Home
@@ -150,7 +150,7 @@ class TestProjectFromBudget:
         assert query(link)["next"] == [listing]
         page = signed_in.get(link)
         assert page.context["nav_section"] == "home"
-        assert back_links(page.content.decode()) == [(listing, "Budget")]
+        assert back_links(page.content.decode()) == [(listing, "Costs")]
 
     def test_an_action_in_place_keeps_the_origin_of_the_project(
         self, signed_in: Client, alice_home: Home, quote: Quote

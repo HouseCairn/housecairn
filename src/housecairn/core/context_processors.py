@@ -66,9 +66,6 @@ SECTION_ROOTS = frozenset(
         "projects:list",
         "budget",
         "budget:overview",
-        "budget:rooms",
-        "budget:projects",
-        "budget:tasks",
         "more",
     }
 )

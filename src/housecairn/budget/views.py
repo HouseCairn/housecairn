@@ -94,14 +94,32 @@ class OverviewView(BudgetPage):
         )
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        envelope = services.envelope(self.ledger, self.year)
+        yearly = services.by_year(self.ledger)
+        rolling = services.rolling(self.ledger)
+        # One page, one definition of Left (`EnvelopeReport.left`), and nothing empty on it: a
+        # nature, a room or a year with no figure is left out, a block with nothing to say too.
         return super().get_context_data(
-            envelope=services.envelope(self.ledger, self.year),
+            envelope=envelope,
+            empty=envelope.envelope is None and not services.has_figures(envelope.total),
             natures=[
                 (BudgetNature(line.label).label, line.amounts)
                 for line in services.by_nature(self.ledger, self.year)
+                if services.has_figures(line.amounts)
             ],
-            yearly=services.by_year(self.ledger),
-            rolling=services.rolling(self.ledger),
+            rooms=[
+                line
+                for line in services.by_room(self.ledger, self.year).lines
+                if line.id and services.has_figures(line.amounts)
+            ],
+            projects=[
+                line
+                for line in services.by_project(self.ledger).lines
+                if line.extra["year"] == self.year and services.has_figures(line.amounts)
+            ],
+            yearly=yearly if len(yearly) > 1 else [],
+            rolling=rolling,
+            show_rolling=services.has_figures(rolling.upkeep),
             **kwargs,
         )
 

@@ -1,4 +1,4 @@
-# Budget by room
+# Costs by room
 
 `/h/<home id>/budget/rooms/`, with `?year=` for the year and `?export=csv` for a file.
 
