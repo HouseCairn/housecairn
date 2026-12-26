@@ -3,10 +3,9 @@
 {% block head_title %}{% translate "Costs of the upkeep" %}{% endblock head_title %}
 {% block content %}
   {% url 'budget:overview' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{% translate "Costs of the upkeep" %}</h1>
+  {% translate "Costs of the upkeep" as title %}{% include "components/page_title.html" with icon="tasks" title=title %}
   {% include "budget/_year.html" %}
-  <div id="results">
-  {% include "budget/_csv.html" %}
+  <div id="results" class="wide">
   <p class="small">{% blocktranslate with year=year|unlocalize %}Tasks outside projects, for {{ year }}.{% endblocktranslate %}</p>
   {% if report.lines %}
     <table class="table-stack">
@@ -41,5 +40,6 @@
   {% endif %}
   {% if report.note.unlisted %}<p class="small">{% blocktranslate count counter=report.note.unlisted %}{{ counter }} task without an estimate or a cost is not listed.{% plural %}{{ counter }} tasks without an estimate or a cost are not listed.{% endblocktranslate %}</p>{% endif %}
   {% translate "Planned counts this year's times done, the one open, and those still due before 31 December." as a %}{% translate "An open task with no date counts in the current year." as b %}{% translate "A task of a project counts in its project." as c %}{% translate "The cost a year follows the repetition: a task every 3 years costs a third of its estimate a year." as d %}{% translate "A task that does not repeat on the calendar has none." as e %}{% translate "The gauge is the share of the planned amount paid." as f %}{% lines a b c d e f as counted %}{% include "components/how_counted.html" with text=counted help_url=help_url only %}
+  {% include "budget/_csv.html" %}
   </div>
 {% endblock content %}

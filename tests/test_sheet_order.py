@@ -173,12 +173,12 @@ class TestItemSheet:
         assert "Photos" not in headings(page)
         assert "No photo yet." not in page
 
-    def test_a_member_keeps_the_empty_photo_block(
+    def test_a_member_has_no_empty_photo_block_but_a_way_to_add_one(
         self, signed_in: Client, alice_home: Home, owner_item: Item
     ) -> None:
         page = signed_in.get(item_page(alice_home, owner_item)).text
         assert "Photos" in headings(page)
-        assert "No photo yet." in page
+        assert "No photo yet." not in page
         assert "Add a photo" in page
 
     def test_the_history_of_another_item_is_not_shown(

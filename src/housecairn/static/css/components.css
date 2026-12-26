@@ -1028,36 +1028,46 @@ input.setting-locked {
     clip-path: inset(50%);
   }
 
+  /* A row is a card: its name on top, then its figures two by two, the label small above the
+     figure. The gauge of a cell goes under its figure. */
   .table-stack tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hc-space-2) var(--hc-space-4);
     margin-bottom: var(--hc-space-3);
-    padding: var(--hc-space-3);
+    padding: var(--hc-space-3) var(--hc-space-4);
     background: var(--hc-color-surface);
     border: 1px solid var(--hc-color-border);
     border-radius: var(--hc-radius-lg);
+    box-shadow: var(--hc-shadow-sm);
   }
 
   .table-stack th[scope="row"] {
-    padding: 0 0 var(--hc-space-2);
-    font-size: var(--hc-font-size-sm);
+    grid-column: 1 / -1;
+    padding: 0;
+    font-size: var(--hc-font-size-base);
     font-weight: var(--hc-font-weight-bold);
     color: var(--hc-color-text);
     border-bottom: 0;
   }
 
   .table-stack td {
-    display: flow-root;
-    padding: var(--hc-space-1) 0;
-    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--hc-space-1);
+    min-width: 0;
+    padding: 0;
+    font-weight: var(--hc-font-weight-medium);
+    text-align: left;
     border-bottom: 0;
   }
 
   .table-stack td::before {
     content: attr(data-label);
-    float: left;
-    margin-right: var(--hc-space-3);
     font-size: var(--hc-font-size-xs);
+    font-weight: var(--hc-font-weight-regular);
     color: var(--hc-color-text-muted);
-    text-align: left;
   }
 
   .table-stack td:empty,
@@ -1072,6 +1082,19 @@ input.setting-locked {
 
   /* A pill is one line on a wide screen; in a card it wraps rather than widen the page. */
   .table-stack .pill {
+    white-space: normal;
+  }
+
+  /* The figure that carries a gauge takes the whole width of the card, the gauge under it. */
+  .table-stack td:has(.gauge) {
+    grid-column: 1 / -1;
+  }
+
+  .table-stack .gauge {
+    flex-wrap: wrap;
+  }
+
+  .table-stack .gauge-figure {
     white-space: normal;
   }
 }
@@ -1581,4 +1604,73 @@ progress.over::-moz-progress-bar {
 
 .more-actions[open] > summary {
   margin-bottom: var(--hc-space-2);
+}
+
+/* The figures that say where an amount stands (Costs, a project, a stock item): the label small,
+   the figure big, side by side as far as they fit. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--hc-space-4);
+  margin: 0;
+}
+
+.figures > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-1);
+  min-width: 0;
+}
+
+.figures dt {
+  color: var(--hc-color-text-muted);
+  font-size: var(--hc-font-size-sm);
+}
+
+.figures dd {
+  margin: 0;
+  font-size: var(--hc-font-size-lg);
+  font-weight: var(--hc-font-weight-heavy);
+  line-height: var(--hc-font-line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.figures + .gauge,
+.figures + progress {
+  margin-top: var(--hc-space-3);
+}
+
+/* A secondary add under a list: a plain link with a plus, not a second big button. The one
+   boxed button of a page is its main action. */
+.add-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hc-space-2);
+  min-height: var(--hc-layout-touch-target);
+  margin: var(--hc-space-1) 0;
+  color: var(--hc-color-primary);
+  font-weight: var(--hc-font-weight-medium);
+  text-decoration: none;
+}
+
+.add-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.add-link .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* A card that opens with its title (Budget 2026): the title sits at the top, not a section away. */
+.card > h2:first-child {
+  margin-top: 0;
+}
+
+/* A page of figures in columns (the tables of Costs) uses the width of a computer screen. */
+@media (min-width: 56rem) {
+  .has-nav .content > .wide {
+    max-width: 72rem;
+  }
 }

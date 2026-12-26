@@ -2,23 +2,17 @@
 {% load i18n l10n tabs projects_extras money navigation live %}
 {% block head_title %}{% translate "Projects" %}{% endblock head_title %}
 {% block content %}
-  <h1>{% translate "Projects" %}</h1>
+  {% translate "Projects" as title %}{% include "components/page_title.html" with icon="projects" title=title %}
   {% tab_bar "rooms" %}
   {% tab_bar "projects" %}
   {% if costs.envelope is not None %}
     <section class="card" aria-labelledby="envelope-title">
       <h2 id="envelope-title">{% blocktranslate with year=costs.year|unlocalize %}Budget {{ year }}{% endblocktranslate %}</h2>
-      <dl class="facts">
+      <dl class="figures">
         <div><dt>{% translate "Yearly budget" %}</dt><dd>{{ costs.envelope|money:home.currency }}</dd></div>
         <div><dt>{% translate "Left" %}</dt><dd>{% if costs.left < 0 %}{% blocktranslate with amount=costs.left_over|money:home.currency %}Over by {{ amount }}{% endblocktranslate %}{% else %}{{ costs.left|money:home.currency }}{% endif %}</dd></div>
       </dl>
-      <div class="button-row">
-        <a class="button button-secondary button-small" href="{% url 'budget:overview' home_id=home.id %}">{% translate "See the costs" %}</a>
-        {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the yearly budget" %}</a>{% endif %}
-      </div>
     </section>
-  {% elif can_write %}
-    <a class="button button-secondary button-small" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the yearly budget" %}</a>
   {% endif %}
   <form method="get" class="filter-bar" role="search" {% live_form %}>
     {% if view %}<input type="hidden" name="view" value="{{ view }}">{% endif %}
@@ -57,16 +51,20 @@
       {% for label, rows in groups %}
         <h2>{{ label }}</h2>
         <ul class="card-list">
-          {% for project, amounts in rows %}
+          {% for project, amounts, progress in rows %}
             <li>
               {% if compare %}<label class="row" for="compare-{{ project.id }}">{% else %}<a class="row" href="{% url_with_next 'projects:detail' home_id=home.id project_id=project.id %}">{% endif %}
+                {% include "components/icon.html" with name="projects" class="row-icon" %}
                 <span class="row-body">
                   <span class="row-title">{{ project.title }}</span>
                   <span class="row-text">
-                    {% if amounts.planned or amounts.committed or amounts.paid %}{% blocktranslate with planned=amounts.planned|money:home.currency %}Planned {{ planned }}{% endblocktranslate %}{% else %}{% translate "No budget yet" %}{% endif %}
-                    {% if project.priority == "high" %} · {% translate "High priority" %}{% endif %}
+                    {% for room in project.rooms.all|slice:":1" %}{{ room.name }} · {% endfor %}{% if progress.1 %}{{ progress.0 }}/{{ progress.1 }} · {% endif %}{% if amounts.planned or amounts.committed or amounts.paid %}{% blocktranslate with planned=amounts.planned|money:home.currency %}Planned {{ planned }}{% endblocktranslate %}{% else %}{% translate "No budget yet" %}{% endif %}
                   </span>
-                  {% budget_gap amounts home.currency %}
+                  {% if progress.1 %}<progress max="{{ progress.1 }}" value="{{ progress.0 }}" aria-label="{% translate 'Tasks done in this project' %}">{{ progress.0 }}/{{ progress.1 }}</progress>{% endif %}
+                  <span class="row-pills">
+                    {% if project.priority == "high" %}<span class="pill pill-warning">{% translate "High priority" %}</span>{% endif %}
+                    {% budget_gap amounts home.currency %}
+                  </span>
                 </span>
                 {% if compare %}<input id="compare-{{ project.id }}" type="checkbox" name="p" value="{{ project.id }}"></label>{% else %}{% include "components/icon.html" with name="chevron" class="chevron" %}</a>{% endif %}
             </li>
@@ -79,8 +77,6 @@
         <a data-discard class="button button-secondary" href="{{ done_url }}">{% translate "Cancel" %}</a>
       </div>
     </form>
-    {% elif total > 1 %}
-      <a class="button button-secondary button-block" href="{{ compare_url }}">{% translate "Compare projects" %}</a>
     {% endif %}
   {% elif everything %}
     <p class="empty">{% translate "No project yet." %}</p>
@@ -89,8 +85,18 @@
   {% else %}
     <p class="empty">{% translate "No project matches." %}</p>
   {% endif %}
-  </div>
-  {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'projects:create' home_id=home.id %}">{% translate "Add a project" %}</a>
+  {% if can_write and not compare %}
+    <a class="button button-secondary button-block" href="{% url_with_next 'projects:create' home_id=home.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a project" %}</a>
   {% endif %}
+  {% if not compare and total > 1 or not compare and costs.envelope is not None or not compare and can_write %}
+    <details class="more-actions">
+      <summary>{% translate "More actions" %}</summary>
+      <div class="button-row">
+        {% if total > 1 %}<a class="button button-secondary button-small" href="{{ compare_url }}">{% translate "Compare projects" %}</a>{% endif %}
+        {% if costs.envelope is not None %}<a class="button button-secondary button-small" href="{% url 'budget:overview' home_id=home.id %}">{% translate "See the costs" %}</a>{% endif %}
+        {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the yearly budget" %}</a>{% endif %}
+      </div>
+    </details>
+  {% endif %}
+  </div>
 {% endblock content %}

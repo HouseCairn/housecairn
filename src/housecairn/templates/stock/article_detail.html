@@ -3,7 +3,7 @@
 {% block head_title %}{{ article.name }}{% endblock head_title %}
 {% block content %}
   {% url 'stock:list' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{{ article.name }}</h1>
+  {% include "components/page_title.html" with icon="stock" title=article.name %}
   <section class="card">
     <p class="stock-quantity">
       <strong>{{ quantity|floatformat:"-2" }}</strong>{% with unit=article|unit_after:quantity %}{% if unit %} {{ unit }}{% endif %}{% endwith %}
@@ -22,23 +22,10 @@
       <p><img class="stock-label" src="{% url 'stock:label' home_id=home.id article_id=article.id %}" alt="{% blocktranslate with name=article.name %}Label of {{ name }}{% endblocktranslate %}" loading="lazy" decoding="async"></p>
       {% if article.label_attribution %}<p class="small photo-attribution">{% include "barcodes/_attribution.html" with source=article.label_attribution.source source_url=article.label_attribution.source_url license=article.label_attribution.license license_url=article.label_attribution.license_url author=article.label_attribution.author %}</p>{% endif %}
     {% endif %}
-    {% if can_write %}
-      <div class="button-row">
-        <a class="button button-secondary button-small" href="{% url_with_next 'stock:edit' home_id=home.id article_id=article.id %}">{% translate "Edit the stock item" %}</a>
-      </div>
-    {% endif %}
-    <div class="button-row">{% load labels_extras %}{% object_tools "article" article %}</div>
   </section>
 
-  {% if can_write and not low and article.wanted_quantity is None %}
-    <form method="post" action="{% url 'stock:want' home_id=home.id article_id=article.id %}" class="card">
-      {% csrf_token %}
-      {% next_field %}
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="button-secondary">{% translate "Add to To buy" %}</button>
-    </form>
-  {% endif %}
-
+  <div class="split">
+  <div class="split-main">
   {% if can_write %}
     <h2 id="movement">{% translate "Record a movement" %}</h2>
     <form method="post" action="{% url 'stock:movement-add' home_id=home.id article_id=article.id %}" class="card">
@@ -56,8 +43,25 @@
     </form>
   {% endif %}
 
-  <h2>{% translate "Compatible items" %}</h2>
+  <details class="more-actions">
+    <summary>{% translate "More actions" %}</summary>
+    <div class="button-row">
+      {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'stock:edit' home_id=home.id article_id=article.id %}">{% translate "Edit the stock item" %}</a>{% endif %}
+      {% load labels_extras %}{% object_tools "article" article %}
+    </div>
+    {% if can_write and not low and article.wanted_quantity is None %}
+      <form method="post" action="{% url 'stock:want' home_id=home.id article_id=article.id %}">
+        {% csrf_token %}
+        {% next_field %}
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="button-secondary">{% translate "Add to To buy" %}</button>
+      </form>
+    {% endif %}
+  </details>
+  </div>
+  <div class="split-side">
   {% if compatible_items %}
+  <h2>{% translate "Compatible items" %}</h2>
     <ul class="card-list">
       {% for item in compatible_items %}
         <li>
@@ -71,8 +75,6 @@
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No compatible item chosen." %}</p>
   {% endif %}
 
   {% if rooms %}
@@ -103,7 +105,9 @@
     </ul>
   {% endif %}
 
+  {% if suppliers or can_write %}
   <h2>{% translate "Suppliers" %}</h2>
+  {% endif %}
   {% if suppliers %}
     <ul class="card-list">
       {% for supplier in suppliers %}
@@ -120,15 +124,13 @@
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No supplier yet." %}</p>
   {% endif %}
   {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'stock:supplier-create' home_id=home.id article_id=article.id %}">{% translate "Add a supplier" %}</a>
+    <a class="add-link" href="{% url_with_next 'stock:supplier-create' home_id=home.id article_id=article.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a supplier" %}</a>
   {% endif %}
 
-  <h2>{% translate "Movements" %}</h2>
   {% if movements %}
+  <h2>{% translate "Movements" %}</h2>
     <ul class="card-list">
       {% for movement in movements %}
         <li class="row">
@@ -139,7 +141,7 @@
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No movement yet." %}</p>
   {% endif %}
+  </div>
+  </div>
 {% endblock content %}

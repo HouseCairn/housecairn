@@ -381,9 +381,6 @@ msgstr "Notes"
 msgid "Label of %(name)s"
 msgstr "Étiquette de %(name)s"
 
-msgid "Edit the stock item"
-msgstr "Modifier l'article"
-
 msgid "Record a movement"
 msgstr "Enregistrer un mouvement"
 
@@ -399,8 +396,11 @@ msgstr "Faire l'inventaire"
 msgid "Enter what's on the shelf."
 msgstr "Saisissez ce qu'il y a sur l'étagère."
 
-msgid "No compatible item chosen."
-msgstr "Aucun équipement compatible choisi."
+msgid "More actions"
+msgstr "Autres actions"
+
+msgid "Edit the stock item"
+msgstr "Modifier l'article"
 
 msgid "Needed for these tasks"
 msgstr "Il faut pour ces tâches"
@@ -420,9 +420,6 @@ msgstr "Lien d'achat"
 msgid "Edit the supplier"
 msgstr "Modifier le fournisseur"
 
-msgid "No supplier yet."
-msgstr "Pas encore de fournisseur."
-
 msgid "Add a supplier"
 msgstr "Ajouter un fournisseur"
 
@@ -432,9 +429,6 @@ msgstr "Mouvements"
 #, python-format
 msgid "counted %(count)s"
 msgstr "compté : %(count)s"
-
-msgid "No movement yet."
-msgstr "Pas encore de mouvement."
 
 msgid "Add a stock item"
 msgstr "Ajouter un article"

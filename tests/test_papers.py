@@ -150,7 +150,7 @@ class TestItemSheet:
         self, signed_in: Client, alice_home: Home, owner_item: Item
     ) -> None:
         page = signed_in.get(item_page(alice_home, owner_item)).content.decode()
-        assert "No paper yet." in page
+        assert "No paper yet." not in page
         assert url("paper-add", alice_home, item_id=owner_item.id) in page
         response = signed_in.post(
             url("paper-add", alice_home, item_id=owner_item.id),

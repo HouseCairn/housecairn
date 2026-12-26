@@ -41,7 +41,7 @@ from housecairn.homes.models import Home
 from housecairn.homes.scoping import open_homes_for_request
 from housecairn.instance.middleware import asked_language
 from housecairn.projects import services as project_services
-from housecairn.projects.models import ProjectStatus, ProjectTask
+from housecairn.projects.models import ProjectStatus
 from housecairn.reports import services as report_services
 from housecairn.rooms import conf, overview
 from housecairn.rooms import services as room_services
@@ -53,7 +53,7 @@ from housecairn.tasks import agenda, costs, forms, in_place, services, usage
 from housecairn.tasks import materials as material_services
 from housecairn.tasks.files import attachment_response
 from housecairn.tasks.forms.materials import BaseMaterialFormSet, MaterialLineForm
-from housecairn.tasks.models import OPEN_STATUSES, Attachment, Occurrence, PaperKind, Status, Task
+from housecairn.tasks.models import Attachment, Occurrence, PaperKind, Status, Task
 
 PAGE_SIZE = 30
 # The button "Add a line" of the materials, for the form without script.
@@ -873,21 +873,10 @@ def _side_projects(home: Home) -> list[dict[str, Any]]:
     if not found:
         return []
     totals = project_services.amounts_by_project(found)
-    linked: dict[Any, int] = {}
-    for project_id in ProjectTask.objects.filter(
-        project__in=found, task__deleted_at__isnull=True
-    ).values_list("project_id", flat=True):
-        linked[project_id] = linked.get(project_id, 0) + 1
-    unfinished: dict[Any, set[Any]] = {}
-    for project_id, task_id in Occurrence.objects.filter(
-        task__project_link__project__in=found,
-        task__deleted_at__isnull=True,
-        status__in=OPEN_STATUSES,
-    ).values_list("task__project_link__project_id", "task_id"):
-        unfinished.setdefault(project_id, set()).add(task_id)
+    progress = project_services.task_progress(found)
     rows = []
     for project in found:
-        total = linked.get(project.id, 0)
+        done, total = progress[project.id]
         rooms = sorted(project.rooms.all(), key=lambda room: room.name.casefold())
         rows.append(
             {
@@ -895,7 +884,7 @@ def _side_projects(home: Home) -> list[dict[str, Any]]:
                 "amounts": totals[project.id],
                 "room": rooms[0] if rooms else None,
                 "total": total,
-                "done": total - len(unfinished.get(project.id, ())),
+                "done": done,
             }
         )
     return rows
