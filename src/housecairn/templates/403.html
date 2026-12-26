@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n homes_extras %}
 {% block head_title %}{% translate "Access denied" %}{% endblock head_title %}
 {% block content %}
   <section class="card hero">
     <p class="error-code" aria-hidden="true">403</p>
     <h1>{% translate "Access denied" %}</h1>
-    <p class="lead">{% translate "You do not have permission to see this page." %}</p>
+    <p class="lead">{% refused_as_view_only as view_only %}{% if view_only %}{% translate "You can view this home but not change it. Ask a manager of the home." %}{% else %}{% translate "You do not have permission to see this page." %}{% endif %}</p>
     <a class="button" href="{% url 'index' %}">{% translate "Back to the home page" %}</a>
   </section>
 {% endblock content %}

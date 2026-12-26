@@ -18,7 +18,7 @@ from django.http import HttpRequest
 
 from housecairn.homes import services as home_services
 from housecairn.homes.scoping import open_homes_for_request
-from housecairn.tasks.models import CLOSED_STATUSES, Occurrence
+from housecairn.tasks.models import CLOSED_STATUSES, Occurrence, Status
 
 # The session key of the banner waiting for the next page.
 SESSION_KEY = "housecairn.undo"
@@ -44,12 +44,23 @@ def origin(request: HttpRequest) -> str | None:
     return sent if sent in ORIGINS else None
 
 
-def remember(request: HttpRequest, occurrence: Occurrence, back: str, notice: str = "") -> None:
-    """Keep the banner of `occurrence` for the next page, which `back` is."""
+def remember(
+    request: HttpRequest,
+    occurrence: Occurrence,
+    back: str,
+    notice: str = "",
+    restore: dict[str, str] | None = None,
+) -> None:
+    """Keep the banner of `occurrence` for the next page, which `back` is.
+
+    `restore` is for a postponement, which leaves the occurrence open: what it was before
+    (`due_on`, `status`, `postponed_from`, as text), so that Undo can put it back.
+    """
     request.session[SESSION_KEY] = {
         "occurrence": str(occurrence.pk),
         "next": back,
         "notice": notice,
+        "restore": restore or None,
     }
 
 
@@ -68,13 +79,19 @@ def take(request: HttpRequest) -> dict[str, Any] | None:
     kept = session.pop(SESSION_KEY)
     if not isinstance(kept, dict) or not _is_uuid(kept.get("occurrence")):
         return None
+    restore = kept.get("restore")
+    if restore is not None and not (
+        isinstance(restore, dict) and set(restore) == {"due_on", "status", "postponed_from"}
+    ):
+        return None
+    # A postponement leaves the occurrence open, postponed; the other actions closed it.
     found = (
         Occurrence.objects.filter(
             pk=kept["occurrence"],
             home__in=open_homes_for_request(request),
-            status__in=CLOSED_STATUSES,
+            status__in=[Status.POSTPONED] if restore else CLOSED_STATUSES,
         )
-        .select_related("home")
+        .select_related("home", "task")
         .first()
     )
     if found is None or not home_services.can_write(request.user, found.home):
@@ -84,6 +101,7 @@ def take(request: HttpRequest) -> dict[str, Any] | None:
         "home": found.home,
         "undo_return": str(kept.get("next") or ""),
         "notice": str(kept.get("notice") or ""),
+        "restore": restore,
         "in_place": False,
     }
 

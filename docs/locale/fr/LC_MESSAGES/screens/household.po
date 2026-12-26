@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Household and roles"
 msgstr "Foyer et rôles"
@@ -36,8 +36,8 @@ msgstr "Ce qu'il permet"
 msgid "Manager"
 msgstr "Gestionnaire"
 
-msgid "Everything, the household included: invite, change roles, remove members."
-msgstr "Tout, foyer compris : inviter, changer les rôles, retirer des membres."
+msgid "Everything, including inviting and removing members."
+msgstr "Tout, y compris inviter et retirer des membres."
 
 msgid "Member"
 msgstr "Membre"
@@ -48,8 +48,8 @@ msgstr "Tâches, projets, réalisation."
 msgid "View only"
 msgstr "Consultation"
 
-msgid "Sees the home and changes nothing: for a tenant or a contractor."
-msgstr "Voit le logement et ne modifie rien : pour un locataire ou un intervenant."
+msgid "Sees everything, changes nothing, can report a problem."
+msgstr "Voit tout, ne modifie rien, peut signaler un problème."
 
 msgid "A home always keeps at least one manager: the last manager can neither change their own role nor leave. Make someone else manager first."
 msgstr "Un logement garde toujours au moins un gestionnaire : le dernier gestionnaire ne peut ni changer son propre rôle ni partir. Nommez d'abord quelqu'un d'autre gestionnaire."
@@ -107,4 +107,7 @@ msgstr "La pose et le retrait de la règle sont inscrits dans le [journal d'audi
 
 #~ msgid "Owner"
 #~ msgstr "Propriétaire"
+
+#~ msgid "Sees the home and changes nothing: for a tenant or a contractor."
+#~ msgstr "Voit le logement et ne modifie rien : pour un locataire ou un intervenant."
 

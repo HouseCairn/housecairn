@@ -4,8 +4,7 @@ The tasks of a home, at `/h/<home id>/tasks/`: the **All** tab of **To do** in t
 navigation. `/tasks/` opens it directly, on the
 [current home](my-home.md#the-current-home) when you belong to several.
 
-Each row is one time a task has to be done (an occurrence): its title, the room
-and the item it concerns, and when. The oldest dates come first, so the arrears
+Each row is a task to do: its title, its room, its equipment and when. The oldest dates come first, so the arrears
 stay on top and are shown in red (**2 days late**); a task with no date comes
 last. A task made from a report that has a photo carries a **Photo** label next
 to its date (a view-only member sees it for their own reports only). A row opens

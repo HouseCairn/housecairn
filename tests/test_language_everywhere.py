@@ -136,7 +136,7 @@ class TestSigningIn:
         )
         content = response.content.decode()
         assert 'lang="fr"' in content
-        assert "Connexion avec" in content
+        assert "Bienvenue, " in content
         assert "Successfully signed in" not in content
 
 

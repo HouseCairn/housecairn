@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Budget"
 msgstr "Budget"
 
-msgid "The budget answers \"how much, where, and are we within it\" for the year, from what you already enter: the budget lines and quotes of [projects](projects.md), and the estimate and real cost of [tasks](tasks-and-recurrence.md). Nothing new is typed for it, and nothing is stored: the figures are worked out each time you open a page. Open **Tasks**, then **Budget**. Typing an amount is explained in [Entering an amount](amounts.md)."
-msgstr "Le budget répond à « combien, où, et sommes-nous dans les clous » pour l'année, à partir de ce que vous saisissez déjà : les lignes de budget et les devis des [projets](projects.md), et l'estimation et le coût réel des [tâches](tasks-and-recurrence.md). Rien de nouveau à saisir, et rien n'est stocké : les chiffres sont calculés à chaque ouverture d'une page. Ouvrez **Tâches**, puis **Budget**. La saisie d'un montant est expliquée dans [Saisir un montant](amounts.md)."
+msgid "The budget answers \"how much, where, and are we within it\" for the year, from what you already enter: the budget lines and quotes of [projects](projects.md), and the estimate and real cost of [tasks](tasks-and-recurrence.md). Nothing new is typed for it, and nothing is stored: the figures are worked out each time you open a page. Open **Home**, then **Costs**. Typing an amount is explained in [Entering an amount](amounts.md)."
+msgstr "Le budget répond à « combien, où, et sommes-nous dans les clous » pour l'année, à partir de ce que vous saisissez déjà : les postes et les devis des [projets](projects.md), et l'estimation et le coût réel des [tâches](tasks-and-recurrence.md). Rien de nouveau à saisir, et rien n'est stocké : les chiffres sont calculés à chaque ouverture d'une page. Ouvrez **Maison**, puis **Coûts**. La saisie d'un montant est expliquée dans [Saisir un montant](amounts.md)."
 
 msgid "What you enter"
 msgstr "Ce que vous saisissez"
@@ -75,8 +75,8 @@ msgstr "**Par pièce** : les projets (répartis également entre les pièces qu'
 msgid "**By project**: each project once, in **the year it starts**, whole, even if the work runs into the next year, with its budget lines and what its tasks plan beyond them. A year is chosen by the earliest date of its tasks and accepted quotes; with none, the year it was created. An abandoned project plans nothing any more; what was paid on it shows as spent without a plan."
 msgstr "**Par projet** : chaque projet une fois, **dans l'année où il commence**, en entier, même si le chantier se poursuit l'année suivante, avec ses lignes de budget et ce que ses tâches prévoient au-delà. L'année est celle de la première date de ses tâches et de ses devis acceptés ; sans date, l'année de sa création. Un projet abandonné ne prévoit plus rien ; ce qui a été payé dessus apparaît comme dépensé sans prévu."
 
-msgid "**By task**: the tasks that are in no project. The **cost a year** follows the repetition: a task every 3 years costs a third of its estimate a year, every 6 months twice, a weekly task 52 times, rounded once to the cent. A task that does not repeat has none, and a task that repeats by use, when there is one, will not be annualised either."
-msgstr "**Par tâche** : les tâches qui ne sont dans aucun projet. Le **coût par an** suit la répétition : une tâche tous les 3 ans coûte un tiers de son estimation par an, tous les 6 mois deux fois, une tâche hebdomadaire 52 fois, arrondi une seule fois au centime. Une tâche qui ne se répète pas n'en a pas, et une tâche qui se répète selon l'usage, quand il y en aura, ne sera pas annualisée non plus."
+msgid "**By task**: the tasks that are in no project. The **cost a year** follows the repetition: a task every 3 years costs a third of its estimate a year, every 6 months twice, a weekly task 52 times, rounded once to the cent. A task that does not repeat on the calendar, or that repeats by use, has none."
+msgstr "**Par tâche** : les tâches qui ne sont dans aucun projet. Le **coût par an** suit la répétition : une tâche tous les 3 ans coûte un tiers de son estimation par an, tous les 6 mois deux fois, une tâche hebdomadaire 52 fois, arrondi une seule fois au centime. Une tâche qui ne se répète pas selon le calendrier, ou qui se répète selon l'usage, n'en a pas."
 
 msgid "For a year, **Planned** counts what the task did that year (each time done, at its estimate), the occurrence that is open, and the times its repetition will still bring before 31 December. A task every month at 25, read in February after a first time in January, plans 12 times 25 for the year, not only the two rows that exist. A year that is over counts only what happened: an occurrence still open that fell due in it counts in the current year, as the calendar shows it late. An open task with no date is still to do: it counts in the current year, once, and in no other year. A year to come counts the whole repetition, however far it is, and a task that counts from the last time is followed from its open date, as the calendar does. The plan of a year can differ by one time from the cost a year, since a weekly task falls 52 or 53 times in a year and a daily one 365 or 366. Nothing is written: these times are worked out when you read the page."
 msgstr "Pour une année, le **prévu** compte ce que la tâche a fait cette année-là (chaque fois faite, à son estimation), l'occurrence ouverte, et les fois que sa répétition amènera encore avant le 31 décembre. Une tâche tous les mois à 25, lue en février après une première fois en janvier, prévoit 12 fois 25 pour l'année, et non les deux seules lignes qui existent. Une année révolue ne compte que ce qui s'est passé : une occurrence encore ouverte qui y était due compte dans l'année en cours, comme le calendrier la montre en retard. Une tâche ouverte sans date reste à faire : elle compte dans l'année en cours, une fois, et dans aucune autre année. Une année à venir compte toute la répétition, si lointaine soit-elle, et une tâche qui compte à partir de la dernière fois est suivie depuis sa date ouverte, comme le fait le calendrier. Le prévu d'une année peut différer d'une fois du coût par an, car une tâche hebdomadaire tombe 52 ou 53 fois dans l'année et une tâche quotidienne 365 ou 366. Rien n'est écrit : ces fois sont calculées quand vous lisez la page."
@@ -93,11 +93,12 @@ msgstr "Le haut de la page Coûts est une phrase pour l'année, puis deux chiffr
 msgid "Several homes and currencies"
 msgstr "Plusieurs logements et devises"
 
-msgid "**Budget**, linked from **Home** in the navigation, opens the budget of the current home. The API adds your homes up by currency; amounts in different currencies are never converted."
-msgstr "**Budget**, relié depuis **Maison** dans la navigation, ouvre le budget du logement courant. L'API additionne vos logements par devise ; les montants de devises différentes ne sont jamais convertis."
+msgid "**Costs**, in **Home**, opens the costs of the current home. The API adds your homes up by currency; amounts in different currencies are never converted."
+msgstr "**Coûts**, dans **Maison**, ouvre les coûts du logement courant. L'API additionne vos logements par devise ; les montants de devises différentes ne sont jamais convertis."
 
 msgid "Files and scripts"
 msgstr "Fichiers et scripts"
 
 msgid "Every page has **Download as CSV**: UTF-8, a comma, amounts with a dot. A text that would start a formula in a spreadsheet (`=`, `+`, `-`, `@`) is written with a leading quote so that it stays text. The same figures are in the [API](../api/index.md). View-only members read everything; nothing here changes data."
 msgstr "Chaque page a **Télécharger en CSV** : UTF-8, une virgule, des montants avec un point. Un texte qui commencerait une formule dans un tableur (`=`, `+`, `-`, `@`) est écrit avec une apostrophe devant pour qu'il reste du texte. Les mêmes chiffres sont dans l'[API](../api/index.md). Les membres en consultation lisent tout ; rien ici ne modifie de données."
+

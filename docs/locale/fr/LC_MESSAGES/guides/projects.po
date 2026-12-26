@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Projects and quotes"
 msgstr "Projets et devis"
@@ -51,8 +51,8 @@ msgstr "**Acceptez le devis** à côté de la ligne de budget qu'il finance. Son
 msgid "Follow the budget"
 msgstr "Suivre le budget"
 
-msgid "Each budget line has three amounts, in the currency of the home:"
-msgstr "Chaque ligne de budget a trois montants, dans la devise du logement :"
+msgid "Each budget line has three amounts:"
+msgstr "Chaque poste a trois montants :"
 
 msgid "Amount"
 msgstr "Montant"
@@ -78,8 +78,8 @@ msgstr "Payé"
 msgid "What has been paid so far; you type it."
 msgstr "Ce qui a été payé jusqu'ici ; vous le saisissez."
 
-msgid "The gap of a line is the planned amount less the more of committed and paid, and the gap of the project is the sum of the gaps of its lines, so that an overrun on one line is not hidden by room left on another. The page says it in words, never by colour alone: **... left**, **On budget** or **Over budget by ...**. For the living room painted with a plan of 800, a quote of 620 accepted and 120 paid, the gap is 180 and the page says \"€180.00 left\". Amounts have two decimals; how to type one is in [Entering an amount](amounts.md)."
-msgstr "L'écart d'une ligne est le montant prévu moins le plus grand de l'engagé et du payé, et l'écart du projet est la somme des écarts de ses lignes, pour qu'un dépassement sur une ligne ne soit pas masqué par la marge d'une autre. La page le dit en toutes lettres, jamais par la seule couleur : **... restants**, **Budget respecté** ou **Budget dépassé de ...**. Pour le salon peint avec un prévu de 800, un devis de 620 accepté et 120 payés, l'écart est de 180 et la page dit « 180,00 € restants ». Les montants ont deux décimales ; la façon de les saisir est dans [Saisir un montant](amounts.md)."
+msgid "Each line says what is left: the planned amount less the higher of committed and paid. The project adds up what is left on its lines, so that an overrun on one line is never hidden by room left on another. The page says it in words, never by colour alone: **... left**, **On budget** or **Over budget by ...**. For the living room painted with a plan of 800, a quote of 620 accepted and 120 paid, what is left is 180 and the page says \"€180.00 left\". Amounts have two decimals; how to type one is in [Entering an amount](amounts.md)."
+msgstr "Chaque poste dit ce qui reste : le montant prévu moins le plus grand de l'engagé et du payé. Le projet additionne ce qui reste sur ses postes, pour qu'un dépassement sur un poste ne soit jamais masqué par la marge d'un autre. La page le dit en toutes lettres, jamais par la seule couleur : **... restants**, **Budget respecté** ou **Budget dépassé de ...**. Pour le salon peint avec un prévu de 800, un devis de 620 accepté et 120 payés, il reste 180 et la page dit « 180,00 € restants ». Les montants ont deux décimales ; la façon de les saisir est dans [Saisir un montant](amounts.md)."
 
 msgid "Keep links of inspiration"
 msgstr "Garder des liens d'inspiration"

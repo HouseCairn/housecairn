@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Stock item"
 msgstr "Article"
@@ -39,8 +39,8 @@ msgstr "**Éléments compatibles** liste les équipements ou surfaces du logemen
 msgid "**Suppliers** lists where to buy it: name, supplier reference, purchase link and the last price paid, in the currency of the home. **Add a supplier** and **Edit the supplier** open the [supplier form](supplier-form.md). The purchase link is a plain link: HouseCairn never opens it and shows no preview."
 msgstr "**Fournisseurs** liste où l'acheter : nom, référence fournisseur, lien d'achat et dernier prix payé, dans la devise du logement. **Ajouter un fournisseur** et **Modifier le fournisseur** ouvrent le [formulaire de fournisseur](supplier-form.md). Le lien d'achat est un simple lien : HouseCairn ne l'ouvre jamais et n'affiche aucun aperçu."
 
-msgid "**The history** lists the movements, the most recent first."
-msgstr "**L'historique** liste les mouvements, le plus récent en premier."
+msgid "**Movements**: what came in and went out, newest first."
+msgstr "**Mouvements** : ce qui est entré et sorti, du plus récent au plus ancien."
 
 msgid "**The photo of the label** is shown when there is one. Its address, `/h/<home id>/stock/<item id>/label/`, opens for the members of the home only."
 msgstr "**La photo de l'étiquette** s'affiche s'il y en a une. Son adresse, `/h/<id du logement>/stock/<id de l'article>/label/`, ne s'ouvre que pour les membres du logement."
@@ -59,4 +59,7 @@ msgstr "Le lien du haut ramène à l'écran d'où l'article a été ouvert (une 
 
 #~ msgid "View-only members see everything and none of the buttons that change it."
 #~ msgstr "Les membres en consultation voient tout et aucun des boutons qui modifient."
+
+#~ msgid "**The history** lists the movements, the most recent first."
+#~ msgstr "**L'historique** liste les mouvements, le plus récent en premier."
 

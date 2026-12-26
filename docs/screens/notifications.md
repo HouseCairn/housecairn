@@ -47,7 +47,7 @@ using, with a name of its own; **Receive on this device** does the same with a n
 and asks the browser for its permission, and only then. When the browser blocks the
 notifications of the site, a line says how to allow them again in the settings of the
 browser. Opening a device lets you rename it, **Send a
-test notification** (sent by the background worker, five a minute), or **Stop notifications
+test notification** (five a minute at most), or **Stop notifications
 on this device**. The address of the device and its keys are kept encrypted and never shown.
 
 ## Reminders

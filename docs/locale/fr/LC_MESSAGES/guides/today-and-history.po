@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "To do and history"
 msgstr "À faire et historique"
@@ -48,8 +48,8 @@ msgstr "L'[historique](../screens/history.md), **Fait** dans l'onglet **Toutes**
 msgid "For scripts"
 msgstr "Pour les scripts"
 
-msgid "The [API](../api/index.md) has the same three views: `GET /api/v1/me/home/`, `GET /api/v1/homes/<home id>/today/` and the occurrences with `ordering=recent`. `GET`/`PATCH /api/v1/me/display-preferences/` reads and changes the layout."
-msgstr "L'[API](../api/index.md) a les mêmes trois vues : `GET /api/v1/me/home/`, `GET /api/v1/homes/<home id>/today/` et les occurrences avec `ordering=recent`. `GET`/`PATCH /api/v1/me/display-preferences/` lit et change la disposition."
+msgid "Scripts read the same three views through the [API](../api/index.md): `GET /api/v1/me/home/`, `GET /api/v1/homes/<home id>/today/` and the occurrences with `ordering=recent`. `GET`/`PATCH /api/v1/me/display-preferences/` reads and changes the layout."
+msgstr "Les scripts lisent les mêmes trois vues par l'[API](../api/index.md) : `GET /api/v1/me/home/`, `GET /api/v1/homes/<home id>/today/` et les occurrences avec `ordering=recent`. `GET`/`PATCH /api/v1/me/display-preferences/` lit et change la disposition."
 
 #~ msgid "Start the day on My home"
 #~ msgstr "Commencer la journée sur Mon accueil"

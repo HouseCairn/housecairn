@@ -1,6 +1,6 @@
 # Guides
 
-Step-by-step pages, written as the screens arrive. To install HouseCairn, see
+What you want to do, step by step. To install HouseCairn, see
 [Getting started](../getting-started/index.md).
 
 ```{toctree}

@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Task"
 msgstr "Tâche"
@@ -30,8 +30,8 @@ msgstr "Le lien du haut ramène à l'écran d'où la tâche a été ouverte, et 
 msgid "**The top card** starts with the room and the item (both link to their page, joined by ›) and the person it is assigned to, then the title, then the state of the occurrence to do now (late, today, the date, postponed), the priority and how the task repeats. **Done** takes the whole width, with **Postpone** and **Skip this time** side by side under it; **I take care of it**, **Appointment** and **Edit the task** are under **More actions**, a fold. On a computer a second column holds **When**, the cost and the **History**. Its buttons:"
 msgstr "**La carte du haut** commence par la pièce et l'équipement (tous deux mènent à leur page, reliés par ›) et la personne à qui la tâche est confiée, puis le titre, puis l'état de l'occurrence à faire maintenant (en retard, aujourd'hui, la date, reportée), la priorité et la répétition de la tâche. **Fait** prend toute la largeur, avec **Reporter** et **Passer cette fois** côte à côte dessous ; **Je m'en occupe**, **Rendez-vous** et **Modifier la tâche** sont sous **Autres actions**, un repli. Sur ordinateur, une seconde colonne contient **Quand**, le coût et l'**Historique**. Ses boutons :"
 
-msgid "**Done**: the occurrence is closed today and, if the task repeats, the next one is created. The stock items of **What you need** are taken from the stock; if it held less, the task is done anyway and a message says what was missing. A banner offers **Undo**, which brings back the occurrence, removes the one that was created and puts the stock back."
-msgstr "**Fait** : l'occurrence est close aujourd'hui et, si la tâche se répète, la suivante est créée. Les articles de **Il faut** sont pris dans le stock ; s'il en contenait moins, la tâche est faite quand même et un message dit ce qui manquait. Un bandeau propose **Annuler**, qui ramène l'occurrence, supprime celle qui a été créée et remet le stock."
+msgid "**Done**: done today; a repeating task comes back at its next date. The stock items of **What you need** are taken from the stock; if it held less, the task is done anyway and a message says what was missing. A banner offers **Undo**, which brings back the occurrence, removes the one that was created and puts the stock back."
+msgstr "**Fait** : fait aujourd'hui ; une tâche qui se répète revient à sa date suivante. Les articles de **Il faut** sont pris dans le stock ; s'il en contenait moins, la tâche est faite quand même et un message dit ce qui manquait. Un bandeau propose **Annuler**, qui ramène la tâche, supprime la fois suivante qui a été créée et remet le stock."
 
 msgid "**Postpone** asks for a new date, which cannot be in the past. The occurrence keeps the status *postponed* and the page shows the date it was moved from."
 msgstr "**Reporter** demande une nouvelle date, qui ne peut pas être passée. L'occurrence garde le statut *reportée* et la page indique la date d'où elle a été déplacée."

@@ -1,8 +1,7 @@
 # QR labels and reports
 
-Two things for the people who share a house: **stickers** that open the page of a boiler,
-a room or a shelf of the cellar when scanned, and a **report** that anyone, a tenant or a
-tradesman included, can send in two taps when something is wrong.
+Stick a label on the boiler: scanning it opens its page. Anyone in the household can report
+a problem in two taps.
 
 ## Print stickers
 
@@ -29,9 +28,6 @@ issued, so a code tells nothing to someone who is not in the home.
 
 A sticker that is lost, photographed or shared is replaced: open the label and press
 **Make a new label** (the old sticker stops opening anything) or **Revoke the label**.
-
-The address is built to work as a universal link of a future iOS application, which would
-claim `/l/*` through an `apple-app-site-association` file. That file is not served yet.
 
 ## Report a problem
 

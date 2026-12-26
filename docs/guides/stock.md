@@ -12,7 +12,7 @@ it is kept. A photo of the label saves typing the reference now and finding it a
 later: HouseCairn keeps the picture and nothing else (the location and every other
 piece of information hidden in the file are removed).
 
-The **unit** comes from a list (piece, litre, millilitre, metre, kilogram, roll, box) plus **Other**,
+The **unit** comes from a list (unit, litre, millilitre, metre, kilogram, roll, box) plus **Other**,
 where you write your own (bag, pallet). Quantities are then written with it: *1 litre*,
 *2 litres*, *250 mL*. There is no conversion between units: a quantity is always in the unit
 of its item.
@@ -51,9 +51,8 @@ stock** when you use some, or **Count what's left** after counting the shelf, wh
 corrects the stock to what you counted. A movement is never edited; a mistake is
 corrected by another one, so the history always explains the figure.
 
-A **count dated in the past** states what is on the shelf now: its difference is worked
-out against the whole stock at the moment you record it, wherever the date puts the line in
-the history. The date only places the line.
+A count always sets what is on the shelf now, whatever its date: the date only places the
+line in the history.
 
 Set a **threshold** to see which items are running out: they carry a **To buy** label and
 go to the top of the **Stock** screen, in its **To buy** section.

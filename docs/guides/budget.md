@@ -3,8 +3,7 @@
 The budget answers "how much, where, and are we within it" for the year, from what you
 already enter: the budget lines and quotes of [projects](projects.md), and the estimate and
 real cost of [tasks](tasks-and-recurrence.md). Nothing new is typed for it, and nothing is
-stored: the figures are worked out each time you open a page. Open **Tasks**, then
-**Budget**. Typing an amount is explained in [Entering an amount](amounts.md).
+stored: the figures are worked out each time you open a page. Open **Home**, then **Costs**. Typing an amount is explained in [Entering an amount](amounts.md).
 
 ## What you enter
 
@@ -87,8 +86,7 @@ in the room and shows in the upkeep, so the room reads 850 planned and 1050 comm
   paid on it shows as spent without a plan.
 - **By task**: the tasks that are in no project. The **cost a year** follows the repetition:
   a task every 3 years costs a third of its estimate a year, every 6 months twice, a weekly
-  task 52 times, rounded once to the cent. A task that does not repeat has none, and a task
-  that repeats by use, when there is one, will not be annualised either.
+  task 52 times, rounded once to the cent. A task that does not repeat on the calendar, or that repeats by use, has none.
 
 For a year, **Planned** counts what the task did that year (each time done, at its estimate),
 the occurrence that is open, and the times its repetition will still bring before 31
@@ -120,7 +118,7 @@ no date and are not in it. The yearly budget is set from **Projects**, which sho
 
 ## Several homes and currencies
 
-**Budget**, linked from **Home** in the navigation, opens the budget of the current home. The API adds your homes up
+**Costs**, in **Home**, opens the costs of the current home. The API adds your homes up
 by currency; amounts in different currencies are never converted.
 
 ## Files and scripts

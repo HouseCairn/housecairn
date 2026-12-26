@@ -460,7 +460,25 @@ same pattern.
   room and sticks above the bar (at the corner on a wide screen) while the end of the
   page is out of sight; no height is reserved, whatever the length of the message. Its
   Undo posts in place with `in_place=banner`: the answer is the content of the region
-  ("Undone."), and the row back as an out-of-band swap.
+  ("Undone: <task> is back to do."), and the row back as an out-of-band swap.
+- **What the banner says**: the object, and the date when there is one, never a bare
+  "Done." (`Done: <task>`, `Skipped this time: <task>`, `Postponed to <date>: <task>`,
+  `Undone: <task> is back to do.`). A deletion that cannot be taken back says what it
+  deleted (`Task deleted: <task>`) and is not offered an Undo: it goes through its
+  confirmation page.
+- **Postpone** from its form leaves the occurrence open, so the banner kept for the next
+  page carries what the postponement changed (`restore`: date, status, first date), and
+  its Undo posts to `tasks:unpostpone`, which puts them back only while the occurrence is
+  still postponed.
+- **The keyboard**: the banner is after the whole page, so a closed row answered in place
+  also holds its own Undo (`row-undo`), seen only while it has the focus and right after
+  the row in the tab order.
+- **Busy and Escape**: `static/js/busy.js` sets `aria-busy` on what asked and what will
+  change from the start of an HTMX request to its end, and turns the submit buttons of a
+  form sent the plain way off once the browser has taken the data; `static/js/escape-close.js`
+  closes the open panel (`details.home-switcher`, `.filters`, `.more-actions`) with Escape
+  and gives the focus back to its summary. A `details` that holds a form is never closed
+  that way.
 - **Focus**: the element that had it is replaced, so the answer gives it back with
   `autofocus`, which HTMX applies after a swap: the row's link after Done or Skip, the
   row's Done button after Undo. `scroll-padding-bottom` keeps a focused element clear

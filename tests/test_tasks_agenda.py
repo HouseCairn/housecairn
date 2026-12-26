@@ -361,7 +361,7 @@ class TestScreens:
         )
         back = signed_in.post(action, {"next": web("today", busy)}, follow=True)
         assert back.redirect_chain[-1][0].startswith(web("today", busy))
-        assert "Marked done." in back.content.decode()
+        assert "Done: " in back.content.decode()
         assert Occurrence.objects.get(id=occurrence.id).status == "done"
         undo = reverse(
             "tasks:undo",

@@ -2,7 +2,7 @@
 
 HouseCairn installs on a phone's home screen like an app: it opens in its own window,
 without the address bar, and To do and the task list of your home stay readable without
-a connection. The instance must be served over HTTPS.
+a connection. Your server must use HTTPS.
 
 ## Android
 
@@ -19,6 +19,11 @@ Home Screen**, then **Add**. The name under the icon is the name of the instance
 
 [Join the iOS beta via TestFlight](https://testflight.apple.com/join/eygTuxTT) (iPhone, TestFlight required). The
 installation above works without it.
+
+The app works on its own on the phone, with nothing to install on a server. To use it with
+your server, choose **My HouseCairn server** on the first screen, type the **Address of the
+server**, then sign in on the page of your server. The server must allow the mobile app
+([Mobile app](../administration/settings.md#mobile-app)); if it does not, the app says so.
 
 ## Without a connection
 

@@ -15,13 +15,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Install on a phone"
 msgstr "Installer sur un téléphone"
 
-msgid "HouseCairn installs on a phone's home screen like an app: it opens in its own window, without the address bar, and To do and the task list of your home stay readable without a connection. The instance must be served over HTTPS."
-msgstr "HouseCairn s'installe sur l'écran d'accueil d'un téléphone comme une application : il s'ouvre dans sa propre fenêtre, sans barre d'adresse, et À faire et la liste des tâches de votre logement restent lisibles sans connexion. L'instance doit être servie en HTTPS."
+msgid "HouseCairn installs on a phone's home screen like an app: it opens in its own window, without the address bar, and To do and the task list of your home stay readable without a connection. Your server must use HTTPS."
+msgstr "HouseCairn s'installe sur l'écran d'accueil d'un téléphone comme une application : il s'ouvre dans sa propre fenêtre, sans barre d'adresse, et À faire et la liste des tâches de votre logement restent lisibles sans connexion. Votre serveur doit utiliser HTTPS."
 
 msgid "Android"
 msgstr "Android"
@@ -40,6 +40,9 @@ msgstr "Application iOS (bêta TestFlight)"
 
 msgid "[Join the iOS beta via TestFlight](https://testflight.apple.com/join/eygTuxTT) (iPhone, TestFlight required). The installation above works without it."
 msgstr "[Rejoindre la bêta iOS via TestFlight](https://testflight.apple.com/join/eygTuxTT) (iPhone, TestFlight requis). L'installation ci-dessus fonctionne sans elle."
+
+msgid "The app works on its own on the phone, with nothing to install on a server. To use it with your server, choose **My HouseCairn server** on the first screen, type the **Address of the server**, then sign in on the page of your server. The server must allow the mobile app ([Mobile app](../administration/settings.md#mobile-app)); if it does not, the app says so."
+msgstr "L'appli fonctionne seule sur le téléphone, sans rien installer sur un serveur. Pour l'utiliser avec votre serveur, choisissez **Mon serveur HouseCairn** sur le premier écran, saisissez l'**Adresse du serveur**, puis connectez-vous sur la page de votre serveur. Le serveur doit autoriser l'appli mobile ([Appli mobile](../administration/settings.md#mobile-app)) ; sinon, l'appli le dit."
 
 msgid "Without a connection"
 msgstr "Sans connexion"

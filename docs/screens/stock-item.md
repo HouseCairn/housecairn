@@ -20,7 +20,7 @@ One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`.
   the last price paid, in the currency of the home. **Add a supplier** and **Edit
   the supplier** open the [supplier form](supplier-form.md). The purchase link is a
   plain link: HouseCairn never opens it and shows no preview.
-- **The history** lists the movements, the most recent first.
+- **Movements**: what came in and went out, newest first.
 - **The photo of the label** is shown when there is one. Its address,
   `/h/<home id>/stock/<item id>/label/`, opens for the members of the home only.
 - **Edit the stock item**, in the **More actions** fold, opens the [form](stock-item-form.md), where **Delete the stock item** asks

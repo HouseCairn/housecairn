@@ -1052,7 +1052,7 @@ class TestScreens:
         assert done.status_code == 302
         assert done["Location"].startswith(reverse("calendar:week"))
         back = signed_in.get(done["Location"]).content.decode()
-        assert "Marked done." in back
+        assert "Done: " in back
         assert "Undo" in back
         undo = signed_in.post(
             reverse(

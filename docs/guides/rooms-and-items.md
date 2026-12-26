@@ -1,8 +1,7 @@
 # Rooms and items
 
-A home is made of rooms, and a room holds items: the equipment (boiler, smoke
-detector, oven) and the surfaces (the north wall, the floor) that you will have to
-maintain, repair or replace one day. This guide shows how to describe them. Every
+A home has rooms; a room has its equipment (boiler, smoke detector, oven) and surfaces
+(the north wall, the floor) to look after. This guide shows how to describe them. Every
 field is optional except the name, so you can start with a name and complete the
 rest when you have the document in hand.
 

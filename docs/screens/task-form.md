@@ -65,10 +65,7 @@ June to August, autumn September to November and winter December to February; in
 southern one they are shifted by six months. Changing the hemisphere of the home moves the
 tasks on a predefined season; a custom season keeps its months.
 
-The heating season is no longer offered: for the heating, take **Custom months**, October to
-April in the north. A task or a project that had it was given those months when the
-application was updated, and an archive, a CSV file or an API client of before that sends
-it gets them too, so nothing changes for it.
+For the heating, choose **Custom months**, October to April in the north.
 
 ## Estimated duration
 
@@ -87,8 +84,8 @@ the name of a new item. The new item goes in the room chosen above, or in the ro
 the same send; with neither, the form asks you to **choose the room of the new item**. A
 known item cannot go with a room that is added: choose the room it is in.
 
-The room and the item are created when the task is saved, in the same transaction as the
-task: a form refused for another reason creates nothing. An empty name, or a name already
+The new room and item are added when you save the task; a form that is refused adds
+nothing. An empty name, or a name already
 in the home (for an item, already in that room), whatever the case, is refused with a
 message under the field: choose the existing one in the list. Complete them later on their
 [room](room.md) and [item](item.md) pages. Without script the fields of the new records are

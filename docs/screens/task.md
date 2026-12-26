@@ -13,8 +13,7 @@ width, with **Postpone** and **Skip this time** side by side under it; **I take 
 **Appointment** and **Edit the task** are under **More actions**, a fold. On a computer a second
 column holds **When**, the cost and the **History**. Its buttons:
 
-- **Done**: the occurrence is closed today and, if the task repeats, the next one is
-  created. The stock items of **What you need** are taken from the stock; if it held less,
+- **Done**: done today; a repeating task comes back at its next date. The stock items of **What you need** are taken from the stock; if it held less,
   the task is done anyway and a message says what was missing. A banner offers
   **Undo**, which brings back the occurrence, removes the one that was created and puts
   the stock back.

@@ -98,6 +98,7 @@ HELP_PAGES: dict[str, str] = {
     "tasks:delete": "screens/task/",
     "tasks:complete": "screens/task/",
     "tasks:undo": "screens/task/",
+    "tasks:unpostpone": "screens/task/",
     "tasks:skip": "screens/task/",
     "tasks:postpone": "screens/task/",
     "tasks:take": "screens/task/",

@@ -814,7 +814,9 @@ class InviteView(HomeActionView):
         _share_link(self.request, raw)
         messages.success(
             self.request,
-            _("Invitation sent.") if raw is None else _("Invitation created: share its link."),
+            _("Invitation sent.")
+            if raw is None
+            else _("This server sends no email: copy the link and send it yourself."),
         )
         return None
 

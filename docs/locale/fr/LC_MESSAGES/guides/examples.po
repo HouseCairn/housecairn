@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Examples"
 msgstr "Exemples"
 
-msgid "Two jobs from the fictional demo home, from start to end. You can follow them on the [public demo](../administration/demo.md) or on your own instance with `manage.py load_demo_data`."
-msgstr "Deux travaux du logement fictif de démonstration, du début à la fin. Vous pouvez les suivre sur la [démo publique](../administration/demo.md) ou sur votre propre instance avec `manage.py load_demo_data`."
+msgid "Two jobs from the fictional demo home, from start to end. Follow them on the [public demo](../administration/demo.md), or open the Guide from **More** to try them on an example home."
+msgstr "Deux travaux du logement fictif de démonstration, du début à la fin. Suivez-les sur la [démo publique](../administration/demo.md), ou ouvrez le Guide depuis **Plus** pour les essayer sur un logement d'exemple."
 
 msgid "Descale the espresso machine"
 msgstr "Détartrer la machine expresso"

@@ -43,4 +43,4 @@ A file opens at `/h/<home id>/task-files/<file id>/` for the members of the home
 only. **Delete** next to a file removes it from the screens and the API and erases the
 file from the disk; deleting the task does the same for all its files. The files are
 part of the [export of the home](../administration/data.md) and go with the home
-when it is deleted. A voice note cannot be recorded yet.
+when it is deleted.

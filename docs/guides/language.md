@@ -8,8 +8,7 @@ members of a home keep theirs.
 Open **More**, then **Display preferences** (also reached from **Profile**, **Change the
 language**), and pick **Language**:
 
-- **Automatic**: the language of your browser, if HouseCairn ships it, else the default
-  language of the instance, set by its administrator.
+- **Automatic**: the language of your browser, else that of the server.
 - **English** or **Français**: that language, whatever your browser says, on every device
   you sign in from.
 
