@@ -1,0 +1,3 @@
+{# The way to replace an item, in the actions of its sheet (docs/adr/0107). #}
+{% load i18n navigation %}
+{% if can_write and not item.retired_on %}<a class="button button-secondary button-small" href="{% url_with_next 'rooms:item-replace' home_id=home.id item_id=item.id %}">{% translate "Replace" %}</a>{% endif %}

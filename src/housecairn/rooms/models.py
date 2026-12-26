@@ -172,6 +172,17 @@ class Item(HomeOwnedModel):
     serial_number = models.CharField(_("serial number"), max_length=120, blank=True)
     ean = EanField()
     purchased_on = models.DateField(_("purchased on"), null=True, blank=True)
+    # What it cost and where it was bought (docs/adr/0107): read with the real cost of its
+    # tasks, for the cost of owning it and for a claim after a loss.
+    purchase_price = models.DecimalField(
+        _("purchase price"),
+        max_digits=12,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(0)],
+    )
+    purchase_place = models.CharField(_("purchased at"), max_length=120, blank=True)
     installed_on = models.DateField(_("installed on"), null=True, blank=True)
     # The warranty of the maker or of the shop, apart from the maintenance contract
     # (docs/adr/0080). With a duration, its end is worked out from its start, or from the
@@ -218,6 +229,17 @@ class Item(HomeOwnedModel):
     contract_url = WebUrlField(_("contract link"), max_length=500, blank=True)
     links = models.JSONField(_("links"), default=list, blank=True, validators=[validate_links])
     notes = notes_field(_("notes"))
+    # The end of its life (docs/adr/0107): a retired item keeps its record and its photos and
+    # leaves the lists; its tasks go to the item that replaces it.
+    retired_on = models.DateField(_("retired on"), null=True, blank=True)
+    replaced_by = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="replaces",
+        verbose_name=_("replaced by"),
+    )
 
     class Meta:
         verbose_name = _("item")
@@ -244,6 +266,28 @@ class Item(HomeOwnedModel):
             raise ValidationError(
                 {"contract_contractor": _("This contractor is not in this home.")}
             )
+        self._check_replacement()
+
+    def _check_replacement(self) -> None:
+        successor = self.replaced_by if self.replaced_by_id else None
+        if successor is None:
+            return
+        if self.retired_on is None:
+            raise ValidationError({"replaced_by": _("A replaced item is retired.")})
+        if successor.is_deleted or (self.home_id and successor.home_id != self.home_id):
+            raise ValidationError({"replaced_by": _("This item is not in this home.")})
+        # The chain of replacements never loops back: walk it from the successor.
+        seen: set[Any] = set()
+        step: Item | None = successor
+        while step is not None and step.pk not in seen:
+            if step.pk == self.pk:
+                raise ValidationError({"replaced_by": _("An item cannot replace itself.")})
+            seen.add(step.pk)
+            step = step.replaced_by if step.replaced_by_id else None
+
+    @property
+    def is_retired(self) -> bool:
+        return self.retired_on is not None
 
     @property
     def warranty_start(self) -> datetime.date | None:

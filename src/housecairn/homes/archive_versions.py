@@ -128,6 +128,11 @@ _ADDED_IN_4: dict[str, dict[str, Fill]] = {
         "warranty_provider": _constant(""),
         "warranty_provider_name": _constant(""),
         "warranty_starts_on": _constant(None),
+        # rooms 0009_item_life, after 0.7.0 (docs/adr/0107)
+        "purchase_price": _constant(None),
+        "purchase_place": _constant(""),
+        "retired_on": _constant(None),
+        "replaced_by": _constant(None),
     },
     # rooms 0007_ean, in 0.4.0
     "photos": {"attribution": _constant(dict)},

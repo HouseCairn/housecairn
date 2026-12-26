@@ -101,3 +101,4 @@ later record supersedes it.
 | [0102](0102-two-lists-of-notifications-stay-unpaginated.md) | Two lists of notifications stay unpaginated, each held by a ceiling | 2026-11-30 |
 | [0103](0103-first-use-in-three-steps-with-dated-tasks.md) | The first use of a home in three steps, with dated tasks | 2026-12-25 |
 | [0105](0105-library-of-about-forty-pieces-of-equipment-and-obligations-by-country.md) | A library of about forty pieces of equipment, and obligations by country | 2026-12-25 |
+| [0107](0107-the-life-of-an-item-its-price-and-its-replacement.md) | The life of an item: its price, and its replacement | 2026-12-26 |

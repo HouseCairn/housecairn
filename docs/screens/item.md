@@ -7,14 +7,19 @@ The page shows what is to do first, then what describes the item, then its photo
 what was done. A block with nothing in it is not shown; members and managers still see the
 actions that fill it.
 
-The card at the top shows what you noted: brand and model, serial number, purchase and installation
-dates, the manufacturer's warranty (a label with its end tells whether it is still running,
+The card at the top shows what you noted: brand and model, serial number, purchase date, price and
+place (with the sum of the price and of the real cost of everything done on the item, once
+there is both), installation date, the manufacturer's warranty (a label with its end tells whether it is still running,
 then its duration, its start and who gives it), the maintenance
 contract (its provider is a link to the [sheet](contractor.md) of the contractor, then the
 number and the link of the contract) and notes. Only
-what is filled in is shown. The actions are one row of buttons, each as wide as its text,
+what is filled in is shown. An item that was replaced shows the day it was retired and a link to
+the item that replaced it; the item that replaced it shows **Replaces** and a link back. The
+actions are one row of buttons, each as wide as its text,
 going on to a second line when it must: **Edit the item**, which opens the
-[item form](item-form.md), the QR label and **Report a problem**.
+[item form](item-form.md), the QR label, **Replace**, which opens the
+[replace form](item-replace.md) (members and managers, not for an item already retired),
+and **Report a problem**.
 
 Below the card, in this order:
 
@@ -26,7 +31,9 @@ Below the card, in this order:
 - **History**: what was done on the item, the most recent first (up to twenty entries), each
   with its date, its outcome and its real cost, under one line: the number of entries and the
   real cost they add up to. Once the oldest entry is a year old or more, the line adds the
-  yearly average. It is the same real cost as in the [history of the tasks](history.md).
+  yearly average. It is the same real cost as in the [history of the tasks](history.md). An
+  item that replaced another also lists what was done on the one it replaced, and an item that
+  was replaced lists what was done up to the day it was retired.
 
 **Stock items** lists the stock items that fit the item: the name, the quantity in stock with its
 unit and the unit price when there is one; each opens the [stock item](stock-item.md). It is the

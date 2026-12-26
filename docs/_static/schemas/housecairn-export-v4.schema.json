@@ -448,6 +448,17 @@
                       ],
                       "format": "date"
                     },
+                    "purchase_price": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^-?\\d+(\\.\\d+)?$"
+                    },
+                    "purchase_place": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
                     "installed_on": {
                       "type": [
                         "string",
@@ -515,6 +526,20 @@
                     "links": {},
                     "notes": {
                       "type": "string"
+                    },
+                    "retired_on": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
+                    },
+                    "replaced_by": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
                     }
                   },
                   "required": [

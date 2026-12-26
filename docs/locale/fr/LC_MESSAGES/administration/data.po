@@ -262,6 +262,15 @@ msgstr "`\"year\"`"
 msgid "`purchased_on`, `warranty_duration`, `warranty_starts_on`"
 msgstr "`purchased_on`, `warranty_duration`, `warranty_starts_on`"
 
+msgid "`purchase_price`, `retired_on`, `replaced_by`"
+msgstr "`purchase_price`, `retired_on`, `replaced_by`"
+
+msgid "every version, made by 0.7.0 or earlier"
+msgstr "toutes les versions, faites par la 0.7.0 ou avant"
+
+msgid "`purchase_place`"
+msgstr "`purchase_place`"
+
 msgid "`photos`"
 msgstr "`photos`"
 
