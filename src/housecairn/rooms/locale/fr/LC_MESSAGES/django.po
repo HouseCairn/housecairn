@@ -745,3 +745,27 @@ msgstr "Ce qu'on ne voit plus une fois les travaux finis."
 
 msgid "Add a stock item"
 msgstr "Ajouter un article"
+
+msgctxt "navigation"
+msgid "Home"
+msgstr "Maison"
+
+#, python-format
+msgid "%(counter)s task overdue"
+msgid_plural "%(counter)s tasks overdue"
+msgstr[0] "%(counter)s tâche en retard"
+msgstr[1] "%(counter)s tâches en retard"
+
+#, python-format
+msgid "%(count)s overdue"
+msgstr "%(count)s en retard"
+
+msgid "Soon"
+msgstr "Bientôt"
+
+msgid "Up to date"
+msgstr "À jour"
+
+#, python-format
+msgid "Next: %(title)s, %(day)s"
+msgstr "Prochaine : %(title)s, %(day)s"
