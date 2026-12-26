@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Contributing"
 msgstr "Contribuer"
@@ -78,6 +78,9 @@ msgstr "Réécrire le schéma de référence de l'API, depuis le code de la vers
 msgid "`docs/_static/schemas/openapi-v1.json` is the schema every later pull request is compared with ([Stability of the API](../api/index.md#stability-of-the-api), [ADR 0096](../adr/0096-contract-of-the-api-v1-checked-against-the-last-release.md)): it changes at each release and only then. Remove the lines of `scripts/api_contract/exceptions.txt` (the comment at its top stays): the reference now holds the changes they allowed. Run the command twice: the second run changes nothing."
 msgstr "`docs/_static/schemas/openapi-v1.json` est le schéma auquel chaque pull request suivante est comparée ([Stabilité de l'API](../api/index.md#stability-of-the-api), [ADR 0096](../adr/0096-contract-of-the-api-v1-checked-against-the-last-release.md)) : il change à chaque version, et seulement alors. Retirer les lignes de `scripts/api_contract/exceptions.txt` (le commentaire en tête reste) : la référence contient désormais les changements qu'elles autorisaient. Lancer la commande deux fois : la seconde ne change rien."
 
-msgid "Pin the new version and its digest in `compose.yaml` and in `deploy/coolify/docker-compose.yaml` in the same pull request: `tests/test_coolify_compose.py` fails while the two files differ."
-msgstr "Épinglez la nouvelle version et son condensat dans `compose.yaml` et dans `deploy/coolify/docker-compose.yaml` dans la même pull request : `tests/test_coolify_compose.py` échoue tant que les deux fichiers diffèrent."
+msgid "Pin the new version and its digest in `compose.yaml` in the same pull request. `deploy/coolify/docker-compose.yaml` stays on `edge` with `pull_policy: always` (the maintainer's choice: the Coolify file follows the development version); `tests/test_coolify_compose.py` fails if it is pinned on a release, or if `compose.yaml` is not."
+msgstr "Épinglez la nouvelle version et son condensat dans `compose.yaml` dans la même pull request. `deploy/coolify/docker-compose.yaml` reste sur `edge` avec `pull_policy: always` (choix du mainteneur : le fichier pour Coolify suit la version de développement) ; `tests/test_coolify_compose.py` échoue s'il est épinglé sur une version publiée, ou si `compose.yaml` ne l'est pas."
+
+#~ msgid "Pin the new version and its digest in `compose.yaml` and in `deploy/coolify/docker-compose.yaml` in the same pull request: `tests/test_coolify_compose.py` fails while the two files differ."
+#~ msgstr "Épinglez la nouvelle version et son condensat dans `compose.yaml` et dans `deploy/coolify/docker-compose.yaml` dans la même pull request : `tests/test_coolify_compose.py` échoue tant que les deux fichiers diffèrent."
 

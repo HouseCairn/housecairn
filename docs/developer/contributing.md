@@ -108,6 +108,8 @@ changes at each release and only then. Remove the lines of
 `scripts/api_contract/exceptions.txt` (the comment at its top stays): the reference now holds
 the changes they allowed. Run the command twice: the second run changes nothing.
 
-Pin the new version and its digest in `compose.yaml` and in
-`deploy/coolify/docker-compose.yaml` in the same pull request:
-`tests/test_coolify_compose.py` fails while the two files differ.
+Pin the new version and its digest in `compose.yaml` in the same pull request.
+`deploy/coolify/docker-compose.yaml` stays on `edge` with `pull_policy: always`
+(the maintainer's choice: the Coolify file follows the development version);
+`tests/test_coolify_compose.py` fails if it is pinned on a release, or if
+`compose.yaml` is not.
