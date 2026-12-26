@@ -9,7 +9,7 @@ from django import forms
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
-from housecairn.core.forms import LabelAboveMixin, MoneyField, QuantityField
+from housecairn.core.forms import DecimalMarkField, LabelAboveMixin, MoneyField, QuantityField
 from housecairn.tasks import costs, files
 from housecairn.tasks.forms.fields import (
     _DATE,
@@ -108,15 +108,13 @@ class CompletionForm(LabelAboveMixin, forms.ModelForm[Occurrence]):
 def reading_field(unit: str, *, required: bool = True) -> forms.DecimalField:
     """The value of a counter, in the unit of the task (docs/adr/0113)."""
     label = UsageUnit(unit).label if unit in UsageUnit.values else ""
-    return forms.DecimalField(
+    return DecimalMarkField(
         label=gettext("Counter (%(unit)s)") % {"unit": label} if label else gettext("Counter"),
         required=required,
         min_value=Decimal(0),
         max_value=USAGE_MAX,
         max_digits=12,
         decimal_places=2,
-        localize=True,
-        widget=forms.TextInput(attrs={"inputmode": "decimal", "autocomplete": "off"}),
         help_text=gettext("The value the counter shows now."),
     )
 

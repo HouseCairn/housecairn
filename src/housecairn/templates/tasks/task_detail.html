@@ -86,7 +86,7 @@
       {% if use %}
         {# By use (docs/adr/0113): the use of this time against the threshold, and the last reading. #}
         <div data-use><dt>{% translate "Use since last time" %}</dt><dd>{% blocktranslate with used=use.used|use_amount:use.unit threshold=use.threshold|use_amount:use.unit %}{{ used }} of {{ threshold }}{% endblocktranslate %}{% if use.reached %} <span class="pill pill-warning">{% translate "Reached" %}</span>{% endif %}</dd></div>
-        {% if use.last is not None %}<div><dt>{% translate "Last reading" %}</dt><dd>{{ use.last|use_amount:use.unit }} · {{ use.last_at|date:"SHORT_DATE_FORMAT" }}</dd></div>{% endif %}
+        {% if use.last is not None %}<div><dt>{% translate "Last reading" %}</dt><dd>{{ use.last|use_amount:use.unit }} · {{ use.last_at|moment }}</dd></div>{% endif %}
       {% endif %}
     </dl>
     {% if use and can_write and reading_form %}

@@ -8,6 +8,7 @@ the scan test makes a form added without the component fail (design guide, "Form
 import re
 import time
 from collections.abc import Callable
+from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -25,7 +26,7 @@ from housecairn.notifications.services import add_channel
 from housecairn.projects.models import BudgetLine, Project, Quote
 from housecairn.rooms.models import Item, Room
 from housecairn.stock.models import Article
-from housecairn.tasks.models import Occurrence, Task
+from housecairn.tasks.models import Occurrence, Task, UsageUnit
 
 pytest_plugins = (
     "tests.rooms_fixtures",
@@ -519,6 +520,14 @@ def test_nothing_is_drawn_for_a_form_without_error(signed_in: Client, alice_home
     assert "data-form-errors" not in html
 
 
+def _by_use(c: dict[str, Any]) -> list[Any]:
+    """The task of the context, made a task by use (docs/adr/0113): its counter is read."""
+    Task.objects.filter(pk=c["task"].pk).update(
+        usage_threshold=Decimal("500"), usage_unit=UsageUnit.HOUR
+    )
+    return [c["home"].id, c["task"].id]
+
+
 BANNER_CASES = [
     ("movement", "stock:movement-add", lambda c: [c["home"].id, c["article"].id], {"kind": "in"}),
     (
@@ -527,6 +536,7 @@ BANNER_CASES = [
         lambda c: [c["home"].id, c["task"].id],
         {"quantity": "1"},
     ),
+    ("reading", "tasks:reading-add", _by_use, {"value": "-1"}),
 ]
 
 
@@ -552,7 +562,7 @@ def test_a_banner_form_names_the_field_and_says_it_once(
 
 # The forms that report an error in the banner of the page they redirect to (an action in
 # place, on a page that already shows the record), by the name of the address they post to.
-BANNER_FORMS = {"stock:movement-add", "tasks:material-save"}
+BANNER_FORMS = {"stock:movement-add", "tasks:material-save", "tasks:reading-add"}
 
 FORM_RENDERING = re.compile(
     r"\.as_p\b|\{\{\s*field\b|_field\.html|label_tag|\{\{\s*\w*form\.\w+\s*\}\}"

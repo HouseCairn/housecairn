@@ -9,7 +9,7 @@ from django.utils.dates import MONTHS
 from django.utils.translation import gettext_lazy as _
 
 from housecairn.accounts.models import User
-from housecairn.core.forms import LabelAboveMixin, MoneyField
+from housecairn.core.forms import DecimalMarkField, LabelAboveMixin, MoneyField
 from housecairn.rooms.models import Item, Room, RoomKind
 from housecairn.tasks import durations, files, recurrence, repeat_text, services
 from housecairn.tasks.forms.contractor import clean_new_contractor, new_contractor_fields
@@ -144,15 +144,13 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
     # By use (docs/adr/0113): a counter and how far it goes before the task comes back; with
     # the repetition above as well, at the first of the two.
     by_use = forms.BooleanField(label=_("By use"), required=False)
-    usage_threshold = forms.DecimalField(
+    usage_threshold = DecimalMarkField(
         label=_("Comes back after"),
         required=False,
         min_value=Decimal("0.01"),
         max_value=USAGE_MAX,
         max_digits=12,
         decimal_places=2,
-        localize=True,
-        widget=forms.TextInput(attrs={"inputmode": "decimal"}),
     )
     usage_unit = forms.ChoiceField(
         label=_("Unit of use"),
