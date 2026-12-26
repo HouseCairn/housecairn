@@ -2,7 +2,7 @@
 {% load i18n navigation dates %}
 {% block head_title %}{% translate "API tokens" %}{% endblock head_title %}
 {% block content %}
-  {% url 'more' as parent %}{% back_link parent %}
+  {% url 'more-advanced' as parent %}{% back_link parent %}
   <h1>{% translate "API tokens" %}</h1>
   <p class="small">{% translate "Lets a tool like Home Assistant act for you. Keep it secret." %}</p>
   {% if has_homes %}

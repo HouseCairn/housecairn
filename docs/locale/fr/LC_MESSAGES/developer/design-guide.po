@@ -50,14 +50,14 @@ msgstr "La navigation décrite ici est construite : chaque constat de l'audit (N
 msgid "Information architecture"
 msgstr "Architecture de l'information"
 
-msgid "Five sections"
-msgstr "Cinq sections"
+msgid "Five entries"
+msgstr "Cinq entrées"
 
-msgid "The application answers one question: what to do in the home, where, when, with what and for how much. Each of the first four sections answers one part of it, and More holds the rest."
-msgstr "L'application répond à une question : quoi faire dans la maison, où, quand, avec quoi et pour combien. Chacune des quatre premières sections répond à une partie de la question, et Plus contient le reste."
+msgid "The application answers one question: what to do in the home, where, when, with what and for how much. The bar has five entries ([ADR 0104](../adr/0104-bar-with-a-plus-and-a-sheet-of-additions.md)): three open a section, the \"+\" adds, and More holds the rest."
+msgstr "L'application répond à une question : quoi faire dans la maison, où, quand, avec quoi et pour combien. La barre a cinq entrées ([ADR 0104](../adr/0104-bar-with-a-plus-and-a-sheet-of-additions.md)) : trois ouvrent une section, le « + » ajoute, et Plus contient le reste."
 
-msgid "Section"
-msgstr "Section"
+msgid "Entry"
+msgstr "Entrée"
 
 msgid "Question"
 msgstr "Question"
@@ -65,41 +65,41 @@ msgstr "Question"
 msgid "Tabs"
 msgstr "Onglets"
 
-msgid "Today"
-msgstr "Aujourd'hui"
+msgid "To do"
+msgstr "À faire"
 
 msgid "What to do, and when"
 msgstr "Quoi faire, et quand"
 
-msgid "Today · All · Calendar"
-msgstr "Aujourd'hui · Toutes · Calendrier"
+msgid "To do · All · Calendar"
+msgstr "À faire · Toutes · Calendrier"
 
-msgid "Rooms"
-msgstr "Pièces"
+msgid "Home"
+msgstr "Maison"
 
-msgid "Where, and with what"
-msgstr "Où, et avec quoi"
+msgid "Where, with what, for how much"
+msgstr "Où, avec quoi, pour combien"
 
-msgid "Rooms · Stock"
-msgstr "Pièces · Matériel"
+msgid "Rooms · Equipment; linked from it: Projects (In progress · Ideas · Finished) and Budget (Summary · Rooms · Projects · Upkeep)"
+msgstr "Pièces · Équipements ; reliés depuis elle : Projets (En cours · Idées · Terminés) et Budget (Synthèse · Pièces · Projets · Entretien)"
 
-msgid "Projects"
-msgstr "Projets"
+msgid "+"
+msgstr "+"
 
-msgid "Which works"
-msgstr "Quels travaux"
+msgid "Add something"
+msgstr "Ajouter quelque chose"
 
-msgid "In progress · Ideas · Finished"
-msgstr "En cours · Idées · Terminés"
+msgid "none: a sheet, and its page"
+msgstr "aucun : une feuille, et sa page"
 
-msgid "Budget"
-msgstr "Budget"
+msgid "Stock"
+msgstr "Stock"
 
-msgid "For how much"
-msgstr "Pour combien"
+msgid "What the home keeps"
+msgstr "Ce que garde la maison"
 
-msgid "Summary · Rooms · Projects · Upkeep"
-msgstr "Synthèse · Pièces · Projets · Entretien"
+msgid "none"
+msgstr "aucun"
 
 msgid "More"
 msgstr "Plus"
@@ -107,11 +107,17 @@ msgstr "Plus"
 msgid "Everything else"
 msgstr "Tout le reste"
 
-msgid "none: groups of links"
-msgstr "aucun : des groupes de liens"
+msgid "none: seven entries and Advanced settings"
+msgstr "aucun : sept entrées et les Réglages avancés"
 
 msgid "The main navigation **must** have these five entries, in this order. Material 3 and Apple's guidelines put three to five destinations in a bar; a sixth entry pushed Projects and Budget out of sight."
 msgstr "La navigation principale **doit** avoir ces cinq entrées, dans cet ordre. Material 3 et les recommandations d'Apple placent trois à cinq destinations dans une barre ; une sixième entrée avait fait disparaître Projets et Budget."
+
+msgid "Projects and Budget are pages of Home: they keep their addresses and their tabs, and the bar marks Home on them (`BAR_ENTRY` in `core/context_processors.py`)."
+msgstr "Projets et Budget sont des pages de Maison : ils gardent leurs adresses et leurs onglets, et la barre marque Maison sur eux (`BAR_ENTRY` dans `core/context_processors.py`)."
+
+msgid "The \"+\" **must** be a link to its page (`add`), so that it works without script; the dialog is an enhancement (`static/js/add-sheet.js`). Its entries are built in `core/add_menu.py`, by role, never in a template: a role that cannot write sees only the report of a problem."
+msgstr "Le « + » **doit** être un lien vers sa page (`add`), pour fonctionner sans script ; la boîte de dialogue est un enrichissement (`static/js/add-sheet.js`). Ses entrées sont construites dans `core/add_menu.py`, par rôle, jamais dans un gabarit : un rôle qui ne peut pas écrire ne voit que le signalement d'un problème."
 
 msgid "A new entry **must not** be added to the bar without a new decision record. The bar is the map of the product; every entry added makes the others harder to find."
 msgstr "Une nouvelle entrée **ne doit pas** être ajoutée à la barre sans un nouvel enregistrement de décision. La barre est la carte du produit ; chaque entrée ajoutée rend les autres plus difficiles à trouver."
@@ -128,8 +134,8 @@ msgstr "Une page **doit** afficher une seule rangée d'onglets au plus. Deux ran
 msgid "The history of the tasks is the **Done** filter of All, and each task shows its own history; it **must not** become a tab. A fourth tab of Today does not fit at 360 px."
 msgstr "L'historique des tâches est le filtre **Faites** de Toutes, et chaque tâche montre son propre historique ; il **ne doit pas** devenir un onglet. Un quatrième onglet d'Aujourd'hui ne tient pas à 360 px."
 
-msgid "The calendar is a tab of Today, and the stock a tab of Rooms. The calendar is another view of the same occurrences; the stock is what is in the home, like the items."
-msgstr "Le calendrier est un onglet d'Aujourd'hui, et le matériel un onglet de Pièces. Le calendrier est une autre vue des mêmes occurrences ; le matériel est ce qu'il y a dans la maison, comme les éléments."
+msgid "The calendar is a tab of To do, and the stock has its own entry in the bar. The calendar is another view of the same occurrences; the stock is what the home keeps, one tap from the bar for the person in front of a shelf or in a shop."
+msgstr "Le calendrier est un onglet d'À faire, et le stock a sa propre entrée dans la barre. Le calendrier est une autre vue des mêmes occurrences ; le stock est ce que garde la maison, à un geste de la barre pour la personne devant une étagère ou dans un magasin."
 
 msgid "One home page: Today"
 msgstr "Une seule page d'accueil : Aujourd'hui"
@@ -161,35 +167,36 @@ msgstr "Sous 56 rem, les sections forment une barre fixée en bas de l'écran. L
 msgid "Computer: the column on the left"
 msgstr "Ordinateur : la colonne de gauche"
 
-msgid "From 56 rem the same `nav` becomes a column on the left. It lists the first four sections, then the content of More unfolded under them, without a page in between, and Sign out last."
-msgstr "À partir de 56 rem, le même `nav` devient une colonne à gauche. Elle liste les quatre premières sections, puis le contenu de Plus déplié en dessous, sans page intermédiaire, et Se déconnecter en dernier."
-
-msgid "The diagram is indicative and does not show every entry; the entries are those of `housecairn/core/more.py`."
-msgstr "Le schéma est indicatif et ne montre pas toutes les entrées ; les entrées sont celles de `housecairn/core/more.py`."
+msgid "From 56 rem the same `nav` becomes a column on the left, with the same five entries in the same order; the \"+\" is labelled there, and opens the same sheet."
+msgstr "À partir de 56 rem, le même `nav` devient une colonne à gauche, avec les mêmes cinq entrées dans le même ordre ; le « + » y est libellé et ouvre la même feuille."
 
 msgid "The phone bar and the computer column **must** be one `nav`, laid out by CSS. Two navigations drift apart, and a screen reader would announce both."
 msgstr "La barre du téléphone et la colonne de l'ordinateur **doivent** être un seul `nav`, disposé par CSS. Deux navigations divergent, et un lecteur d'écran annoncerait les deux."
 
-msgid "On a computer, More **must not** have its own page: its content is in the column. The width is there; a page in between costs a click for nothing."
-msgstr "Sur ordinateur, Plus **ne doit pas** avoir sa propre page : son contenu est dans la colonne. La place est là ; une page intermédiaire coûte un clic pour rien."
+msgid "The column **must not** unfold More: a list of twenty links of the same weight hides the five that matter. More is a page on a computer as on a phone."
+msgstr "La colonne **ne doit pas** déplier Plus : une liste de vingt liens de même poids cache les cinq qui comptent. Plus est une page sur ordinateur comme sur téléphone."
 
 msgid "What goes in More"
 msgstr "Ce qui va dans Plus"
 
-msgid "More holds four groups, in this order: **Home** (about the home being viewed), **Me** (about the person), **Instance** (administrators only) and **Help**."
-msgstr "Plus contient quatre groupes, dans cet ordre : **Logement** (le logement consulté), **Moi** (la personne), **Instance** (administrateurs seulement) et **Aide**."
+msgid "More has seven entries and a row to **Advanced settings**, a page that holds the rest. Its entries come in four groups, in this order: **Home** (about the home being viewed), **Me** (about the person), **Instance** (administrators only) and **Help**."
+msgstr "Plus a sept entrées et une ligne vers les **Réglages avancés**, une page qui contient le reste. Ses entrées forment quatre groupes, dans cet ordre : **Logement** (le logement consulté), **Moi** (la personne), **Instance** (administrateurs seulement) et **Aide**."
 
-msgid "An entry of More **must** belong to one of these groups. A flat list of eleven entries does not read at a glance."
-msgstr "Une entrée de Plus **doit** appartenir à l'un de ces groupes. Une liste à plat de onze entrées ne se lit pas d'un coup d'œil."
+msgid "An entry of More **must** belong to one of these groups, and be flagged `main` in `core/more.py` only if it is one of the seven everyone looks for (settings of the home, household and roles, problems, contractors, account, notifications, help). The others are on Advanced settings; nothing is left without a way in."
+msgstr "Une entrée de Plus **doit** appartenir à l'un de ces groupes, et n'être marquée `main` dans `core/more.py` que si elle fait partie des sept que tout le monde cherche (réglages du logement, foyer et rôles, problèmes, intervenants, compte, notifications, aide). Les autres sont dans les Réglages avancés ; aucune n'est laissée sans accès."
 
 msgid "An action that cannot be taken back (deleting the account, a home) **must** be at the bottom of its own page, never on More. A dangerous action does not sit between two everyday settings."
 msgstr "Une action qui ne se rattrape pas (supprimer le compte, un logement) **doit** se trouver en bas de sa propre page, jamais dans Plus. Une action dangereuse ne se place pas entre deux réglages courants."
 
-msgid "An entry of More **must** be added in `housecairn/core/more.py`, in its group, with its routes for the marking of the current entry, never in a template. The page of More and the column both show it."
-msgstr "Une entrée de Plus **doit** être ajoutée dans `housecairn/core/more.py`, dans son groupe, avec ses routes pour le marquage de l'entrée courante, jamais dans un gabarit. La page de Plus et la colonne la montrent toutes deux."
+msgid "An entry of More **must** be added in `housecairn/core/more.py`, in its group, never in a template. The page of More and Advanced settings both read it."
+msgstr "Une entrée de Plus **doit** être ajoutée dans `housecairn/core/more.py`, dans son groupe, jamais dans un gabarit. La page de Plus et celle des Réglages avancés la lisent toutes deux."
 
-msgid "The bar marks More for every route outside the four sections (`section_of` in `core/context_processors.py`). A page of More whose route is in the namespace of a section (the contractors, in `tasks`; the calendar feeds, in `calendar`) **must** be listed in `_IN_MORE` there, or the bar marks that section."
-msgstr "La barre marque Plus pour toute route hors des quatre sections (`section_of` dans `core/context_processors.py`). Une page de Plus dont la route est dans l'espace de noms d'une section (les intervenants, dans `tasks` ; les flux de calendrier, dans `calendar`) **doit** figurer dans `_IN_MORE` de ce fichier, sinon la barre marque cette section."
+msgid "The bar marks More for every route outside the sections (`section_of` in `core/context_processors.py`). A page of More whose route is in the namespace of a section (the contractors, in `tasks`; the calendar feeds, in `calendar`) **must** be listed in `_IN_MORE` there, or the bar marks that section."
+msgstr "La barre marque Plus pour toute route hors des sections (`section_of` dans `core/context_processors.py`). Une page de Plus dont la route est dans l'espace de noms d'une section (les intervenants, dans `tasks` ; les flux de calendrier, dans `calendar`) **doit** figurer dans `_IN_MORE` de ce fichier, sinon la barre marque cette section."
+
+#, python-brace-format, python-format
+msgid "A page of Advanced settings **must** lead back to it (`{% url 'more-advanced' as parent %}`), the pages of the seven entries to More."
+msgstr "Une page des Réglages avancés **doit** y ramener (`{% url 'more-advanced' as parent %}`), les pages des sept entrées ramenant à Plus."
 
 msgid "Where a new screen goes"
 msgstr "Où ranger un nouvel écran"
@@ -209,11 +216,11 @@ msgstr "**Est-ce la liste de tous les enregistrements d'un nouveau type de donn�
 msgid "*The page of a parent*, when each record belongs to one parent and is read from it (the warranty of an item, on the page of the item). A list that is only read from its parent needs no screen of its own."
 msgstr "*La fiche d'un parent*, quand chaque enregistrement appartient à un seul parent et se lit depuis lui (la garantie d'un élément, sur la fiche de l'élément). Une liste que l'on ne lit que depuis son parent n'a pas besoin d'un écran à elle."
 
-msgid "*A tab of an existing section*, when the list is another view of what the section already shows, used often, and the section has fewer than four tabs. The stock is a tab of Rooms for this reason."
-msgstr "*Un onglet d'une section existante*, quand la liste est une autre vue de ce que la section montre déjà, qu'elle sert souvent et que la section a moins de quatre onglets. Le matériel est un onglet de Pièces pour cette raison."
+msgid "*A tab of an existing section*, when the list is another view of what the section already shows, used often, and the section has fewer than four tabs."
+msgstr "*Un onglet d'une section existante*, quand la liste est une autre vue de ce que la section montre déjà, qu'elle sert souvent et que la section a moins de quatre onglets."
 
-msgid "*More, group Home*, otherwise: the list is about the home but looked at now and then, not a daily view."
-msgstr "*Plus, groupe Logement*, sinon : la liste concerne le logement mais se consulte de temps en temps, ce n'est pas une vue quotidienne."
+msgid "*More*, otherwise: the list is about the home but looked at now and then, not a daily view. It goes on the page of More when it is one of the seven entries, else on [Advanced settings](../screens/more-advanced.md), in the group that fits."
+msgstr "*Plus*, sinon : la liste concerne le logement mais se consulte de temps en temps, ce n'est pas une vue quotidienne. Elle va sur la page Plus si c'est l'une des sept entrées, sinon sur les [Réglages avancés](../screens/more-advanced.md), dans le groupe qui convient."
 
 msgid "A section never gets a fifth tab: that needs a new decision record ([ADR 0053](../adr/0053-target-navigation-and-return-rule.md)). A record that belongs to a parent record (the warranty of its item) keeps that parent in the tree. The cross-home list of More is only an origin, and returns to it with `next`. Only records with no other parent are pages under the list."
 msgstr "Une section n'a jamais de cinquième onglet : il faudrait une nouvelle décision consignée ([ADR 0053](../adr/0053-target-navigation-and-return-rule.md)). Un enregistrement qui appartient à un enregistrement parent (la garantie de son élément) garde ce parent dans l'arbre. La liste transverse de Plus n'est qu'une origine, et y renvoie par `next`. Seuls les enregistrements sans autre parent sont des fiches sous la liste."
@@ -221,17 +228,17 @@ msgstr "Une section n'a jamais de cinquième onglet : il faudrait une nouvelle d
 msgid "**Is it a form that adds or changes a record?** It is opened from the page or the list it belongs to, with a `next` address (see the [return rule](#return-rule))."
 msgstr "**Est-ce un formulaire qui ajoute ou modifie une fiche ?** Il s'ouvre depuis la page ou la liste à laquelle il appartient, avec une adresse `next` (voir la [règle de retour](#return-rule))."
 
-msgid "**Is it about the home but not daily use** (household, reports, labels, contractors, settings of the home)? More, group Home."
-msgstr "**Cela concerne-t-il le logement, hors usage quotidien** (foyer, signalements, étiquettes, intervenants, réglages du logement) ? Plus, groupe Logement."
+msgid "**Is it about the home but not daily use** (household, reports, labels, contractors, settings of the home)? More when it is one of the seven entries (settings of the home, household, problems, contractors), else Advanced settings, group Home."
+msgstr "**Cela concerne-t-il le logement, hors usage quotidien** (foyer, signalements, étiquettes, intervenants, réglages du logement) ? Plus si c'est l'une des sept entrées (réglages du logement, foyer, problèmes, intervenants), sinon Réglages avancés, groupe Logement."
 
-msgid "**Is it about the person** (profile, notifications, preferences, security)? More, group Me."
-msgstr "**Cela concerne-t-il la personne** (profil, notifications, préférences, sécurité) ? Plus, groupe Moi."
+msgid "**Is it about the person** (profile, notifications, preferences, security)? More for the account and the notifications, else Advanced settings, group Me."
+msgstr "**Cela concerne-t-il la personne** (profil, notifications, préférences, sécurité) ? Plus pour le compte et les notifications, sinon Réglages avancés, groupe Moi."
 
-msgid "**Is it about the instance**? More, group Instance, shown to administrators only."
-msgstr "**Cela concerne-t-il l'instance** ? Plus, groupe Instance, montré aux seuls administrateurs."
+msgid "**Is it about the instance**? Advanced settings, group Instance, shown to administrators only."
+msgstr "**Cela concerne-t-il l'instance** ? Réglages avancés, groupe Instance, montré aux seuls administrateurs."
 
-msgid "**Is it help or information about the application**? More, group Help."
-msgstr "**Est-ce de l'aide ou une information sur l'application** ? Plus, groupe Aide."
+msgid "**Is it help or information about the application**? More for Help, else Advanced settings, group Help."
+msgstr "**Est-ce de l'aide ou une information sur l'application** ? Plus pour l'Aide, sinon Réglages avancés, groupe Aide."
 
 msgid "A screen of a signed-in person **must** be reachable from the navigation, never only from an address typed by hand or a link in an email. A page nobody can reach again is lost after the first visit. The screens of a visitor who is not signed in are outside the navigation, which they cannot see: they are reached from the sign-in page (sign-up, and the first administrator screen `/setup/` while it is open, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)) or from the link of an email (an invitation)."
 msgstr "Un écran d'une personne connectée **doit** être accessible depuis la navigation, jamais seulement par une adresse saisie à la main ou un lien dans un e-mail. Une page que personne ne peut retrouver est perdue après la première visite. Les écrans d'un visiteur non connecté sont hors de la navigation, qu'il ne voit pas : on y arrive depuis la page de connexion (l'inscription, et l'écran du premier administrateur `/setup/` tant qu'il est ouvert, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)) ou par le lien d'un e-mail (une invitation)."
@@ -306,8 +313,8 @@ msgstr "`page` de nouveau après une action sur place, en sachant toujours d'où
 msgid "`breadcrumbs(request, default, default_label)`"
 msgstr "`breadcrumbs(request, default, default_label)`"
 
-msgid "The tree from the section down to the page, as a list of `Crumb` (url, label; no url for the page itself). Built from `default`, the parent of the page, and the parents of that parent (`PARENTS`); the last crumb is the title of the page (a record of `LABELS`, or `FORM_TITLES` for a form). Empty when the page or an ancestor has no label, and when the parent is More."
-msgstr "L'arbre de la section jusqu'à la page, sous forme de liste de `Crumb` (adresse, libellé ; pas d'adresse pour la page elle-même). Construit depuis `default`, le parent de la page, et les parents de ce parent (`PARENTS`) ; le dernier élément est le titre de la page (un enregistrement de `LABELS`, ou `FORM_TITLES` pour un formulaire). Vide quand la page ou un ancêtre n'a pas de libellé, et quand le parent est Plus."
+msgid "The tree from the section down to the page, as a list of `Crumb` (url, label; no url for the page itself). Built from `default`, the parent of the page, and the parents of that parent (`PARENTS`); the last crumb is the title of the page (a record of `LABELS`, or `FORM_TITLES` for a form). Empty when the page or an ancestor has no label."
+msgstr "L'arbre de la section jusqu'à la page, sous forme de liste de `Crumb` (adresse, libellé ; pas d'adresse pour la page elle-même). Construit depuis `default`, le parent de la page, et les parents de ce parent (`PARENTS`) ; le dernier élément est le titre de la page (un enregistrement de `LABELS`, ou `FORM_TITLES` pour un formulaire). Vide quand la page ou un ancêtre n'a pas de libellé."
 
 msgid "`label_for(url, request)`"
 msgstr "`label_for(url, request)`"
@@ -325,8 +332,8 @@ msgstr "Usage"
 msgid "`{% back_link default %}`, `{% back_link default label %}`"
 msgstr "`{% back_link default %}`, `{% back_link default label %}`"
 
-msgid "The back link of the page. It leads to the safe `next` when its route has a label, named after it, else to `default`, named `label` or after the route of `default`. A link to More is shown on a phone only. On a computer it also draws the breadcrumbs of the page, and keeps the link only on a form or when the origin is not the parent."
-msgstr "Le lien retour de la page. Il mène au `next` sûr quand sa route a un libellé, et porte ce libellé ; sinon à `default`, nommé par `label` ou d'après la route de `default`. Un lien vers Plus ne s'affiche que sur téléphone. Sur ordinateur, la balise dessine aussi le fil d'Ariane de la page, et ne garde le lien que sur un formulaire ou quand l'origine n'est pas le parent."
+msgid "The back link of the page. It leads to the safe `next` when its route has a label, named after it, else to `default`, named `label` or after the route of `default`. On a computer it also draws the breadcrumbs of the page, and keeps the link only on a form or when the origin is not the parent."
+msgstr "Le lien retour de la page. Il mène au `next` sûr quand sa route a un libellé, et porte ce libellé ; sinon à `default`, nommé par `label` ou d'après la route de `default`. Sur ordinateur, la balise dessine aussi le fil d'Ariane de la page, et ne garde le lien que sur un formulaire ou quand l'origine n'est pas le parent."
 
 #, python-brace-format
 msgid "`{% back_href default %}`, `{% back_href default as cancel %}`"
@@ -395,8 +402,8 @@ msgstr "Téléphone"
 msgid "Computer (from 56 rem)"
 msgstr "Ordinateur (à partir de 56 rem)"
 
-msgid "Section root (Today, Rooms, Projects, Budget, More)"
-msgstr "Racine de section (Aujourd'hui, Pièces, Projets, Budget, Plus)"
+msgid "Section root (To do, Rooms, Projects, Budget, Stock, More)"
+msgstr "Racine de section (À faire, Pièces, Projets, Budget, Stock, Plus)"
 
 msgid "no back link"
 msgstr "pas de lien retour"
@@ -850,8 +857,8 @@ msgstr "Recopiez cette liste dans la pull request qui ajoute ou modifie un écra
 msgid "[ ] The screen has its place in the tree, found with [Where a new screen goes](#where-a-new-screen-goes), and is reachable from the navigation."
 msgstr "[ ] L'écran a sa place dans l'arbre, trouvée avec [Où ranger un nouvel écran](#where-a-new-screen-goes), et il est accessible depuis la navigation."
 
-msgid "[ ] A new entry of More is added in `housecairn/core/more.py`, in its group, with its routes for the marking, and in no template; a page of More in the namespace of a section is in `_IN_MORE`."
-msgstr "[ ] Une nouvelle entrée de Plus est ajoutée dans `housecairn/core/more.py`, dans son groupe, avec ses routes pour le marquage, et dans aucun gabarit ; une page de Plus dans l'espace de noms d'une section figure dans `_IN_MORE`."
+msgid "[ ] A new entry of More is added in `housecairn/core/more.py`, in its group (`main` only if it is one of the seven, else on Advanced settings), and in no template; a page of More in the namespace of a section is in `_IN_MORE`."
+msgstr "[ ] Une nouvelle entrée de Plus est ajoutée dans `housecairn/core/more.py`, dans son groupe (`main` seulement si elle fait partie des sept, sinon dans les Réglages avancés), et dans aucun gabarit ; une page de Plus dans l'espace de noms d'une section figure dans `_IN_MORE`."
 
 msgid "[ ] A record reachable from two places has one parent, named in its screen reference page; without `next`, its back link leads to it."
 msgstr "[ ] Une fiche accessible depuis deux endroits a un seul parent, nommé dans sa page de référence ; sans `next`, son lien de retour y mène."
@@ -975,8 +982,8 @@ msgstr "bloquant"
 msgid "Six entries in the bar; Projects and Budget were tabs of Tasks, off screen at 375 px."
 msgstr "Six entrées dans la barre ; Projets et Budget étaient des onglets de Tâches, hors de l'écran à 375 px."
 
-msgid "[Five sections](#five-sections)"
-msgstr "[Cinq sections](#five-sections)"
+msgid "[Five entries](#five-entries)"
+msgstr "[Cinq entrées](#five-entries)"
 
 msgid "NAV-02"
 msgstr "NAV-02"
@@ -1133,4 +1140,49 @@ msgstr "L'audit a comparé l'interface à Material 3, aux recommandations d'Appl
 
 #~ msgid "An address sent away (an invitation email, a QR label, a calendar feed) is `homes.scoping.site_url(request)` followed by `reverse(…)`: the scheme and the host come from `HOUSECAIRN_SITE_URL` when it is set, else from the request, and the path, prefix included, from `reverse`."
 #~ msgstr "Une adresse envoyée au-dehors (un e-mail d'invitation, une étiquette QR, un flux de calendrier) est `homes.scoping.site_url(request)` suivi de `reverse(…)` : le schéma et l'hôte viennent de `HOUSECAIRN_SITE_URL` quand il est défini, sinon de la requête, et le chemin, préfixe compris, de `reverse`."
+
+#~ msgid "Five sections"
+#~ msgstr "Cinq sections"
+
+#~ msgid "Section"
+#~ msgstr "Section"
+
+#~ msgid "Rooms"
+#~ msgstr "Pièces"
+
+#~ msgid "Rooms · Stock"
+#~ msgstr "Pièces · Matériel"
+
+#~ msgid "Projects"
+#~ msgstr "Projets"
+
+#~ msgid "Which works"
+#~ msgstr "Quels travaux"
+
+#~ msgid "In progress · Ideas · Finished"
+#~ msgstr "En cours · Idées · Terminés"
+
+#~ msgid "Budget"
+#~ msgstr "Budget"
+
+#~ msgid "For how much"
+#~ msgstr "Pour combien"
+
+#~ msgid "Summary · Rooms · Projects · Upkeep"
+#~ msgstr "Synthèse · Pièces · Projets · Entretien"
+
+#~ msgid "none: groups of links"
+#~ msgstr "aucun : des groupes de liens"
+
+#~ msgid "From 56 rem the same `nav` becomes a column on the left. It lists the first four sections, then the content of More unfolded under them, without a page in between, and Sign out last."
+#~ msgstr "À partir de 56 rem, le même `nav` devient une colonne à gauche. Elle liste les quatre premières sections, puis le contenu de Plus déplié en dessous, sans page intermédiaire, et Se déconnecter en dernier."
+
+#~ msgid "The diagram is indicative and does not show every entry; the entries are those of `housecairn/core/more.py`."
+#~ msgstr "Le schéma est indicatif et ne montre pas toutes les entrées ; les entrées sont celles de `housecairn/core/more.py`."
+
+#~ msgid "On a computer, More **must not** have its own page: its content is in the column. The width is there; a page in between costs a click for nothing."
+#~ msgstr "Sur ordinateur, Plus **ne doit pas** avoir sa propre page : son contenu est dans la colonne. La place est là ; une page intermédiaire coûte un clic pour rien."
+
+#~ msgid "An entry of More **must** belong to one of these groups. A flat list of eleven entries does not read at a glance."
+#~ msgstr "Une entrée de Plus **doit** appartenir à l'un de ces groupes. Une liste à plat de onze entrées ne se lit pas d'un coup d'œil."
 

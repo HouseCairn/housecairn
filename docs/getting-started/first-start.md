@@ -64,5 +64,5 @@ Open the address of your instance and sign in with the account you created.
 
 The first account made on the first-account screen goes straight to
 [Add a home](../screens/new-home.md): its name, its rooms and its equipment, in three steps
-that can be skipped. The home then opens on Today, with its upkeep tasks already dated. An
+that can be skipped. The home then opens on To do, with its upkeep tasks already dated. An
 account without a home sees the welcome page, with **Add a home**.

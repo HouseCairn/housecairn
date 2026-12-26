@@ -2,6 +2,7 @@
 
 - Status: accepted
 - Date: 2026-11-09
+- Amended by: [0104](0104-bar-with-a-plus-and-a-sheet-of-additions.md) (the bar of five entries, with the "+" and Stock, and More in two pages)
 - Extends: [0017](0017-visual-system-and-brand.md) (application shell),
   [0033](0033-done-with-undo.md) (Done with undo)
 

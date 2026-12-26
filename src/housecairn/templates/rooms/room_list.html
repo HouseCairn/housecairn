@@ -44,6 +44,7 @@
     {% endif %}
   {% endif %}
   </div>
+  {% if not query and not reorder %}{% include "rooms/_home_links.html" %}{% endif %}
   {% if can_write %}
     <div class="button-row">
       <a class="button button-secondary" href="{% url_with_next 'rooms:create' home_id=home.id %}">{% translate "Add a room" %}</a>

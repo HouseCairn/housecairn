@@ -16,28 +16,37 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "More"
 msgstr "Plus"
 
-msgid "Everything that is not a daily gesture, at `/more/`, reached from the last entry of the navigation bar on a phone. On a computer, More has no page of its own: the same entries are unfolded in the column on the left, under the four sections. Each entry has its icon, a title and a line that says what it opens. The entries come in four groups:"
-msgstr "Tout ce qui n'est pas un geste quotidien, sur `/more/`, atteint par la dernière entrée de la barre de navigation sur téléphone. Sur ordinateur, Plus n'a pas de page à lui : les mêmes entrées sont dépliées dans la colonne de gauche, sous les quatre sections. Chaque entrée a son icône, un titre et une ligne qui dit ce qu'elle ouvre. Les entrées forment quatre groupes :"
+msgid "The settings you look for most, at `/more/`, reached from the last entry of the navigation bar on a phone and of the column on a computer. Each entry has its icon, a title and a line that says what it opens. There are seven, in this order:"
+msgstr "Les réglages que l'on cherche le plus, sur `/more/`, atteints par la dernière entrée de la barre de navigation sur téléphone et de la colonne sur ordinateur. Chaque entrée a son icône, un titre et une ligne qui dit ce qu'elle ouvre. Il y en a sept, dans cet ordre :"
 
-msgid "**Home**, about the home you are viewing (the [current home](my-home.md#the-current-home), on the More page): its [settings](home.md) (name, currency, hemisphere, export), [Household and roles](household.md), [Reports](reports.md) (with the number of reports waiting, for the members who may write), [Contractors](contractors.md) and [QR labels](qr-labels.md). **My homes** lists your [homes](homes.md), to add one or open another."
-msgstr "**Logement**, à propos du logement affiché (le [logement courant](my-home.md#the-current-home), sur la page Plus) : ses [réglages](home.md) (nom, devise, hémisphère, export), [Foyer et rôles](household.md), [Signalements](reports.md) (avec le nombre de signalements en attente, pour les membres qui peuvent écrire), [Intervenants](contractors.md) et [Étiquettes QR](qr-labels.md). **Mes logements** liste vos [logements](homes.md), pour en ajouter un ou en ouvrir un autre."
+msgid "**Home settings**: the [settings](home.md) of the home you are viewing (name, currency, hemisphere, export); the [current home](my-home.md#the-current-home), on this page."
+msgstr "**Réglages du logement** : les [réglages](home.md) du logement que vous consultez (nom, devise, hémisphère, export) ; le [logement courant](my-home.md#the-current-home), sur cette page."
 
-msgid "**Me**: your [profile](profile.md) (the name other people see), your [notifications](notifications.md), your [display preferences](display-preferences.md), the [calendar in another application](calendar.md) (secret feeds), [API tokens](api-tokens.md) (for Home Assistant or another tool) and [Security and sign-in](security-and-sign-in.md)."
-msgstr "**Moi** : votre [profil](profile.md) (le nom que les autres voient), vos [notifications](notifications.md), vos [préférences d'affichage](display-preferences.md), le [calendrier dans une autre application](calendar.md) (flux secrets), les [jetons d'API](api-tokens.md) (pour Home Assistant ou un autre outil) et [Sécurité et connexion](security-and-sign-in.md)."
+msgid "**Household and roles**: [who belongs to the home](household.md) and their rights."
+msgstr "**Foyer et rôles** : [qui fait partie du logement](household.md) et ses droits."
 
-msgid "**Instance**, for an administrator only: [instance administration](instance.md)."
-msgstr "**Instance**, pour un administrateur seulement : l'[administration de l'instance](instance.md)."
+msgid "**Problems**: the [problems](reports.md) reported in the home, with the number that wait, for the members who may write."
+msgstr "**Problèmes signalés** : les [problèmes](reports.md) signalés dans le logement, avec le nombre de ceux qui attendent, pour les membres qui peuvent écrire."
 
-msgid "**Help**: this documentation, the interactive [Guide](guide.md) (five scenarios on an example home), the documentation of the API, **iOS app (TestFlight beta)** (opens the page to join the beta in a new tab; see [Install on a phone](../getting-started/phone.md)) and the [About](about.md) page."
-msgstr "**Aide** : cette documentation, le [Guide](guide.md) interactif (cinq scénarios sur un logement d'exemple), la documentation de l'API, **Application iOS (bêta TestFlight)** (ouvre la page pour rejoindre la bêta dans un nouvel onglet ; voir [Installer sur un téléphone](../getting-started/phone.md)) et la page [À propos](about.md)."
+msgid "**Contractors**: the [trades and companies](contractors.md) you call."
+msgstr "**Intervenants** : les [corps de métier et entreprises](contractors.md) que vous appelez."
 
-msgid "**Sign out** comes last. The actions that cannot be taken back, deleting your account or a home, are not on More: they are at the bottom of their own page."
-msgstr "**Se déconnecter** vient en dernier. Les actions sans retour, supprimer votre compte ou un logement, ne sont pas dans Plus : elles sont en bas de leur propre page."
+msgid "**My account**: your [profile](profile.md), the name other people see."
+msgstr "**Mon compte** : votre [profil](profile.md), le nom que voient les autres."
+
+msgid "**Notifications**: your [reminder channels and times](notifications.md)."
+msgstr "**Notifications** : vos [canaux et horaires de rappel](notifications.md)."
+
+msgid "**Help**: this documentation."
+msgstr "**Aide** : cette documentation."
+
+msgid "The first four are about the home and are missing when you have no home to open. **Advanced settings** comes after them and opens a [page of its own](more-advanced.md) with everything technical: API tokens, calendar feeds, QR labels, the instance, the guide. **Sign out** comes last. The actions that cannot be taken back, deleting your account or a home, are not on More: they are at the bottom of their own page."
+msgstr "Les quatre premières concernent le logement et manquent quand vous n'avez aucun logement à ouvrir. Les **Réglages avancés** viennent ensuite et ouvrent une [page à part](more-advanced.md) avec tout ce qui est technique : jetons d'API, flux de calendrier, étiquettes QR, l'administration, le guide. **Se déconnecter** vient en dernier. Les actions irréversibles, supprimer votre compte ou un logement, ne sont pas dans Plus : elles sont en bas de leur propre page."
 
 #~ msgid "The More page, on a phone."
 #~ msgstr "La page Plus, sur téléphone."
@@ -50,3 +59,19 @@ msgstr "**Se déconnecter** vient en dernier. Les actions sans retour, supprimer
 
 #~ msgid "**Help**: this documentation, the documentation of the API and the [About](about.md) page."
 #~ msgstr "**Aide** : cette documentation, la documentation de l'API et la page [À propos](about.md)."
+
+#~ msgid "**Home**, about the home you are viewing (the [current home](my-home.md#the-current-home), on the More page): its [settings](home.md) (name, currency, hemisphere, export), [Household and roles](household.md), [Reports](reports.md) (with the number of reports waiting, for the members who may write), [Contractors](contractors.md) and [QR labels](qr-labels.md). **My homes** lists your [homes](homes.md), to add one or open another."
+#~ msgstr "**Logement**, à propos du logement affiché (le [logement courant](my-home.md#the-current-home), sur la page Plus) : ses [réglages](home.md) (nom, devise, hémisphère, export), [Foyer et rôles](household.md), [Signalements](reports.md) (avec le nombre de signalements en attente, pour les membres qui peuvent écrire), [Intervenants](contractors.md) et [Étiquettes QR](qr-labels.md). **Mes logements** liste vos [logements](homes.md), pour en ajouter un ou en ouvrir un autre."
+
+#~ msgid "**Me**: your [profile](profile.md) (the name other people see), your [notifications](notifications.md), your [display preferences](display-preferences.md), the [calendar in another application](calendar.md) (secret feeds), [API tokens](api-tokens.md) (for Home Assistant or another tool) and [Security and sign-in](security-and-sign-in.md)."
+#~ msgstr "**Moi** : votre [profil](profile.md) (le nom que les autres voient), vos [notifications](notifications.md), vos [préférences d'affichage](display-preferences.md), le [calendrier dans une autre application](calendar.md) (flux secrets), les [jetons d'API](api-tokens.md) (pour Home Assistant ou un autre outil) et [Sécurité et connexion](security-and-sign-in.md)."
+
+#~ msgid "**Instance**, for an administrator only: [instance administration](instance.md)."
+#~ msgstr "**Instance**, pour un administrateur seulement : l'[administration de l'instance](instance.md)."
+
+#~ msgid "**Help**: this documentation, the interactive [Guide](guide.md) (five scenarios on an example home), the documentation of the API, **iOS app (TestFlight beta)** (opens the page to join the beta in a new tab; see [Install on a phone](../getting-started/phone.md)) and the [About](about.md) page."
+#~ msgstr "**Aide** : cette documentation, le [Guide](guide.md) interactif (cinq scénarios sur un logement d'exemple), la documentation de l'API, **Application iOS (bêta TestFlight)** (ouvre la page pour rejoindre la bêta dans un nouvel onglet ; voir [Installer sur un téléphone](../getting-started/phone.md)) et la page [À propos](about.md)."
+
+#~ msgid "**Sign out** comes last. The actions that cannot be taken back, deleting your account or a home, are not on More: they are at the bottom of their own page."
+#~ msgstr "**Se déconnecter** vient en dernier. Les actions sans retour, supprimer votre compte ou un logement, ne sont pas dans Plus : elles sont en bas de leur propre page."
+

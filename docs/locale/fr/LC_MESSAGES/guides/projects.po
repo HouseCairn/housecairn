@@ -27,8 +27,8 @@ msgstr "Un projet est un chantier qui a une fin : refaire la salle de bain, pein
 msgid "Start a project"
 msgstr "Démarrer un projet"
 
-msgid "Open **Projects** in the navigation, then **Add a project**. Say what it is, its status (idea, planned, in progress, finished, abandoned) and, if you already know it, the **budget**: for \"redo the bathroom, 5000 euros\", type 5000. The amount is in the currency of the home and becomes the first budget line."
-msgstr "Ouvrez **Projets** dans la navigation, puis **Ajouter un projet**. Dites ce que c'est, son statut (idée, planifié, en cours, terminé, abandonné) et, si vous le connaissez déjà, le **budget** : pour « refaire la salle de bain, 5000 euros », saisissez 5000. Le montant est dans la devise du logement et devient la première ligne de budget."
+msgid "Open **Home** in the navigation, then **Projects**, then **Add a project** (or tap **+** and choose **A project**). Say what it is, its status (idea, planned, in progress, finished, abandoned) and, if you already know it, the **budget**: for \"redo the bathroom, 5000 euros\", type 5000. The amount is in the currency of the home and becomes the first budget line."
+msgstr "Ouvrez **Maison** dans la navigation, puis **Projets**, puis **Ajouter un projet** (ou touchez **+** et choisissez **Un projet**). Dites ce que c'est, son statut (idée, planifié, en cours, terminé, abandonné) et, si vous le connaissez déjà, le **budget** : pour « refaire la salle de bain, 5000 euros », saisissez 5000. Le montant est dans la devise du logement et devient la première ligne de budget."
 
 msgid "The rooms concerned, the estimated duration and the preferred season are optional and help to compare projects later. The season follows the hemisphere of the home."
 msgstr "Les pièces concernées, la durée estimée et la saison souhaitée sont facultatives et aident à comparer les projets plus tard. La saison suit l'hémisphère du logement."
@@ -36,8 +36,8 @@ msgstr "Les pièces concernées, la durée estimée et la saison souhaitée sont
 msgid "List the steps as tasks"
 msgstr "Lister les étapes en tâches"
 
-msgid "On the page of the project, **Add a task to the project** makes a task with a title, an optional date and an optional room. It is a normal task: it shows in the task list and on Today, you tick it done like any other, and its page names the project. A task you already have can be put into a project with **Put an existing task in the project**; a task is in one project at most, and taking it out keeps it."
-msgstr "Sur la page du projet, **Ajouter une tâche au projet** crée une tâche avec un titre, une date facultative et une pièce facultative. C'est une tâche ordinaire : elle apparaît dans la liste des tâches et sur Aujourd'hui, vous la cochez comme les autres, et sa page nomme le projet. Une tâche que vous avez déjà peut être mise dans un projet avec **Mettre une tâche existante dans le projet** ; une tâche est dans un projet au plus, et la retirer du projet la conserve."
+msgid "On the page of the project, **Add a task to the project** makes a task with a title, an optional date and an optional room. It is a normal task: it shows in the task list and on To do, you tick it done like any other, and its page names the project. A task you already have can be put into a project with **Put an existing task in the project**; a task is in one project at most, and taking it out keeps it."
+msgstr "Sur la page du projet, **Ajouter une tâche au projet** crée une tâche avec un titre, une date facultative et une pièce facultative. C'est une tâche ordinaire : elle apparaît dans la liste des tâches et sur À faire, vous la cochez comme les autres, et sa page nomme le projet. Une tâche que vous avez déjà peut être mise dans un projet avec **Mettre une tâche existante dans le projet** ; une tâche est dans un projet au plus, et la retirer du projet la conserve."
 
 msgid "Collect quotes and commit one"
 msgstr "Collecter les devis et en engager un"

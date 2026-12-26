@@ -235,6 +235,8 @@ EXEMPT: dict[str, str] = {
     "offline": "page shown offline for a page that was not kept, holds no data",
     "set_language": "language cookie of the signed-out pages; the API reads the person's choice",
     "more": "navigation page that links to other screens",
+    "more-advanced": "navigation page that links to the technical settings",
+    "add": "sheet of the + as a page: links to the forms of the other screens",
     "homes:current": "choice of the home a section opens on, kept in the web session only",
     "more-security": "navigation page that links to the account security screens",
     # docs/adr/0097: like the security screens of allauth it sits with, which the API leaves

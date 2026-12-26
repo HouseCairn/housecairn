@@ -43,12 +43,14 @@ def test_no_other_file_of_the_code_repeats_the_address() -> None:
 
 @pytest.mark.django_db
 @pytest.mark.parametrize("language", ["en", "fr"])
-def test_more_leads_to_the_beta_in_a_new_tab_without_a_referrer(
+def test_advanced_settings_lead_to_the_beta_in_a_new_tab_without_a_referrer(
     signed_in: Client, language: str
 ) -> None:
-    html = signed_in.get(reverse("more"), headers={"accept-language": language}).content.decode()
+    html = signed_in.get(
+        reverse("more-advanced"), headers={"accept-language": language}
+    ).content.decode()
     tags = anchors(html)
-    assert len(tags) == 2  # the column of a computer and the page of a phone
+    assert len(tags) == 1
     for tag in tags:
         assert 'target="_blank"' in tag
         assert 'rel="noopener noreferrer"' in tag

@@ -260,7 +260,8 @@ class TestRetired:
             reverse("rooms:detail", kwargs={"home_id": alice_home.id, "room_id": owner_room.id})
         ).text
         assert "Shiny one" in page
-        assert "Boiler" not in page
+        # The text "Boiler" alone would match the hint of the + sheet on every page.
+        assert sheet(alice_home, owner_item) not in page
 
     def test_the_two_sheets_point_at_each_other(
         self, signed_in: Client, alice: User, alice_home: Home, owner_item: Item

@@ -1,7 +1,7 @@
 # Problems
 
 The problems reported in a home, at `/h/<home id>/reports/`, opened from the **Problems**
-row of the [home](home.md) page and from the line on [Today](today.md).
+row of the [home](home.md) page and from the line on [To do](today.md).
 
 For members who may write, the page lists every report of the home, the newest first,
 and four tabs: **Open** (the default), **Closed** (resolved or closed without action),

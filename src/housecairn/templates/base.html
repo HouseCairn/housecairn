@@ -22,6 +22,7 @@
   <script src="{% static 'vendor/htmx/htmx.min.js' %}" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg" defer></script>
   <script src="{% static 'js/form-errors.js' %}" defer></script>
   {% if user.is_authenticated %}<script src="{% static 'js/undo-region.js' %}" defer></script>
+  <script src="{% static 'js/add-sheet.js' %}" defer></script>
   {# What a request in place says when it fails: the texts here, so that the catalogs hold them (static/js/request-errors.js). #}
   <script src="{% static 'js/request-errors.js' %}" data-login-path="{% url 'account_login' %}" data-server-error="{% translate 'Server error. Reload the page to see whether it was saved.' %}" data-unreachable="{% translate 'Could not reach the server. Reload the page to see whether it was saved.' %}" data-refused="{% translate 'Not saved. Reload the page, then try again.' %}" data-timeout="{% translate 'No answer from the server. Reload the page to see whether it was saved.' %}" data-session="{% translate 'Not saved: your session has expired. Reload the page to sign in again.' %}" data-session-read="{% translate 'Your session has expired. Reload the page to sign in again.' %}" data-failed-read="{% translate 'Could not update. Try again.' %}" defer></script>
   {# A form filled in and not sent asks before a link or a reload takes it away (static/js/leave-warning.js). #}

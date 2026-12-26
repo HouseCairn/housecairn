@@ -1,13 +1,13 @@
 # Calendar
 
-The tasks of your homes by week, month or year, at `/calendar/` (the **Calendar** tab of **Today**).
+The tasks of your homes by week, month or year, at `/calendar/` (the **Calendar** tab of **To do**).
 It shows what is planned, done, postponed and skipped, with the status written in words, and
 what is still to come for a task that repeats.
 
 - **Home**: the calendar shows the [current home](my-home.md#the-current-home), or all
   your homes together when you chose **All homes** in the selector of the app bar.
-- **Today, All, Calendar**: the tabs of the Today section, which lead back to the Today
-  and the task list of the home shown. With all homes: **Today** (the page of all
+- **To do, All, Calendar**: the tabs of the To do section, which lead back to To do
+  and the task list of the home shown. With all homes: **To do** (the page of all
   homes) and **Calendar**.
 - **Week, Month, Year**: the three views switch from the segmented control under the
   tabs. The week lists
@@ -17,7 +17,7 @@ what is still to come for a task that repeats.
 - **Previous, Next, Today** move by one period. With the focus inside the calendar, the left and
   right arrows do the same and `T` goes to today; the shortcuts work nowhere else on the page.
 - **Done** marks a task done in one tap; the calendar comes back to the same task, with the
-  **Undo** banner at the bottom, as on [Today](today.md). A reader of a home sees its tasks but has no **Done** button.
+  **Undo** banner at the bottom, as on [To do](today.md). A reader of a home sees its tasks but has no **Done** button.
 - **Forecast**: the dates after the open occurrence of a task that repeats are computed from its
   rule and marked as forecast. They are not created until the task is done; they have no button.
 

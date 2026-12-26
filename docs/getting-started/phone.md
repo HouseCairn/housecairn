@@ -1,7 +1,7 @@
 # Install on a phone
 
 HouseCairn installs on a phone's home screen like an app: it opens in its own window,
-without the address bar, and Today and the task list of your home stay readable without
+without the address bar, and To do and the task list of your home stay readable without
 a connection. The instance must be served over HTTPS.
 
 ## Android
@@ -22,7 +22,7 @@ installation above works without it.
 
 ## Without a connection
 
-Today and the task list of your home are kept on the phone each time you open them with a
+To do and the task list of your home are kept on the phone each time you open them with a
 connection. Without one, they show as they were then, under the banner **Offline: data
 from** followed by the date and time; the buttons that change something, **Done** and the
 forms, are off until the connection is back. Nothing is saved for later. Any other page

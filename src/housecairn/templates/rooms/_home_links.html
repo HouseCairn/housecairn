@@ -1,0 +1,36 @@
+{% load i18n %}{# What else describes the home, one tap from Home: its equipment, its projects and its budget (docs/adr/0104). #}
+<section aria-labelledby="home-links">
+  <h2 id="home-links">{% translate "Also in this home" %}</h2>
+  <ul class="card-list">
+    <li>
+      <a class="row" href="{% url 'rooms:items' home_id=home.id %}">
+        {% include "components/icon.html" with name="item" class="row-icon" %}
+        <span class="row-body">
+          <span class="row-title">{% translate "Equipment" context "tab" %}</span>
+          <span class="row-text">{% translate "Appliances and surfaces, with their warranty and tasks" %}</span>
+        </span>
+        {% include "components/icon.html" with name="chevron" class="chevron" %}
+      </a>
+    </li>
+    <li>
+      <a class="row" href="{% url 'projects:list' home_id=home.id %}">
+        {% include "components/icon.html" with name="projects" class="row-icon" %}
+        <span class="row-body">
+          <span class="row-title">{% translate "Projects" %}</span>
+          <span class="row-text">{% translate "Several tasks and a budget" %}</span>
+        </span>
+        {% include "components/icon.html" with name="chevron" class="chevron" %}
+      </a>
+    </li>
+    <li>
+      <a class="row" href="{% url 'budget:overview' home_id=home.id %}">
+        {% include "components/icon.html" with name="budget" class="row-icon" %}
+        <span class="row-body">
+          <span class="row-title">{% translate "Budget" %}</span>
+          <span class="row-text">{% translate "Planned, committed and paid" %}</span>
+        </span>
+        {% include "components/icon.html" with name="chevron" class="chevron" %}
+      </a>
+    </li>
+  </ul>
+</section>

@@ -69,7 +69,9 @@ budget
 budget-rooms
 budget-projects
 budget-tasks
+add
 more
+more-advanced
 security-and-sign-in
 sessions
 account-activity

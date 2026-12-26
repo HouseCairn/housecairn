@@ -1,7 +1,7 @@
 # Equipment
 
 Every item of a home, all rooms together, at `/h/<home id>/items/`. It is the **Equipment**
-tab of **Rooms** in the navigation, between **Rooms** and **Stock**. The items are listed by
+tab of **Home** in the navigation, next to **Rooms**, and it is linked from the rooms page. The items are listed by
 room, in the order of the rooms, then by name. Each row shows the name of the item, its room
 and its brand, its next task and its manufacturer's warranty; a row opens the
 [item](item.md).

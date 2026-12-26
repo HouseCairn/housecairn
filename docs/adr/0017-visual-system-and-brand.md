@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-11-07
 - Supersedes: the font and colour clauses of [0009](0009-design-tokens.md)
+- Amended by: [0104](0104-bar-with-a-plus-and-a-sheet-of-additions.md) (the bar of five entries, with the "+" and Stock, and More in two pages)
 
 ## Context
 

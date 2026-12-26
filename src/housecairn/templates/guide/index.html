@@ -2,7 +2,7 @@
 {% load i18n navigation %}
 {% block head_title %}{% translate "Guide" %}{% endblock head_title %}
 {% block content %}
-  {% url 'more' as parent %}{% back_link parent %}
+  {% url 'more-advanced' as parent %}{% back_link parent %}
   <h1>{% translate "Guide" %}</h1>
   <p class="lead">{% translate "Five short scenarios on an example home." %}</p>
   <ol class="list guide-scenarios">

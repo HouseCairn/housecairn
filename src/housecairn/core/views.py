@@ -52,26 +52,66 @@ class IndexView(TemplateView):
         return super().get(request, *args, **kwargs)
 
 
+def _current_home_id(request: HttpRequest) -> Any:
+    """The home the Home group of More is about: the current home, if any."""
+    from housecairn.homes import current
+
+    home = current.for_request(request).home
+    return home.pk if home else None
+
+
 class MoreView(LoginRequiredMixin, TemplateView):
-    """Everything that is not a daily gesture, kept out of the navigation bar."""
+    """The seven things people look for in the settings; the rest is in Advanced settings."""
 
     template_name = "core/more.html"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
-        from housecairn.homes import current
-
-        # The Home group is about the home being viewed; More has none in its address,
+        # The Home entries are about the home being viewed; More has none in its address,
         # so it is the current home (docs/developer/design-guide.md, "Current home").
-        home = current.for_request(self.request).home
-        home_id = home.pk if home else None
         from housecairn.reports.services import waiting_for
 
+        home_id = _current_home_id(self.request)
         return super().get_context_data(
-            groups=more.for_page(
-                self.request.user, home_id, "more", waiting_for(self.request, home_id)
-            ),
+            entries=more.main(self.request.user, home_id, waiting_for(self.request, home_id)),
             **kwargs,
         )
+
+
+class MoreAdvancedView(LoginRequiredMixin, TemplateView):
+    """Advanced settings: API tokens, calendar feeds, QR labels, the instance, the guide."""
+
+    template_name = "core/more_advanced.html"
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        from housecairn.reports.services import waiting_for
+
+        home_id = _current_home_id(self.request)
+        return super().get_context_data(
+            groups=more.advanced(self.request.user, home_id, waiting_for(self.request, home_id)),
+            **kwargs,
+        )
+
+
+class AddView(LoginRequiredMixin, TemplateView):
+    """The sheet of the "+" as a page: what can be added to this home (docs/adr/0104).
+
+    It is what the "+" opens without script. A home that is not the person's is a 404, as
+    for every page of a home.
+    """
+
+    template_name = "core/add.html"
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        from django.http import Http404
+
+        from housecairn.homes import current
+
+        found = current.for_request(self.request).find(self.kwargs["home_id"])
+        if found is None:
+            raise Http404
+        current.remember(self.request, found)
+        # The entries come from the shell context (`add_menu`), the same as the dialog's.
+        return super().get_context_data(home=found, **kwargs)
 
 
 class SecurityView(LoginRequiredMixin, TemplateView):

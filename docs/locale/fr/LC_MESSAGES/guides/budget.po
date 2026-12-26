@@ -93,8 +93,8 @@ msgstr "Le haut de la vue d'ensemble tient en deux chiffres et une jauge : ce qu
 msgid "Several homes and currencies"
 msgstr "Plusieurs logements et devises"
 
-msgid "**Budget** in the navigation opens the budget of the current home. The API adds your homes up by currency; amounts in different currencies are never converted."
-msgstr "**Budget**, dans la navigation, ouvre le budget du logement courant. L'API additionne vos logements par devise ; les montants de devises différentes ne sont jamais convertis."
+msgid "**Budget**, linked from **Home** in the navigation, opens the budget of the current home. The API adds your homes up by currency; amounts in different currencies are never converted."
+msgstr "**Budget**, relié depuis **Maison** dans la navigation, ouvre le budget du logement courant. L'API additionne vos logements par devise ; les montants de devises différentes ne sont jamais convertis."
 
 msgid "Files and scripts"
 msgstr "Fichiers et scripts"

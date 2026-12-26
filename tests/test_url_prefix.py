@@ -315,7 +315,7 @@ class TestCreateAndDelete:
         html = signed_in.get(f"{detail}?next={quote(today)}").content.decode()
         found = re.findall(r'<a class="back-link" href="([^"]*)"[^>]*>(.*?)</a>', html, re.S)
         links = [(href, re.sub(r"<[^>]+>", "", text).strip()) for href, text in found]
-        assert links == [(today, "Today")]
+        assert links == [(today, "To do")]
 
 
 class TestReturnRule:

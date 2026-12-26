@@ -89,6 +89,11 @@ def more() -> str:
     return url("more")
 
 
+@pytest.fixture
+def advanced() -> str:
+    return url("more-advanced")
+
+
 # ---------- the confirmation pages of the household ----------
 
 
@@ -138,9 +143,11 @@ class TestConfirmationOfTheHousehold:
 
 
 class TestCalendarFeeds:
-    def test_the_feeds_lead_back_to_more_on_a_phone(self, signed_in: Client, more: str) -> None:
+    def test_the_feeds_lead_back_to_advanced_settings(
+        self, signed_in: Client, advanced: str
+    ) -> None:
         html = signed_in.get(url("calendar:feeds")).text
-        assert back_links(html) == [(more, "More", True)]
+        assert back_links(html) == [(advanced, "Advanced settings", False)]
 
     def test_with_next_they_lead_back_to_the_origin(
         self, signed_in: Client, alice_home: Home
@@ -187,11 +194,13 @@ class TestDeleteAccount:
 
 
 class TestMyHomes:
-    def test_the_list_is_titled_like_its_entry_of_more(self, signed_in: Client, more: str) -> None:
+    def test_the_list_is_titled_like_its_entry_of_more(
+        self, signed_in: Client, advanced: str
+    ) -> None:
         html = signed_in.get(url("homes:list")).text
         assert h1(html) == "My homes"
         assert "<title>My homes" in html
-        assert back_links(html) == [(more, "More", True)]
+        assert back_links(html) == [(advanced, "Advanced settings", False)]
 
     def test_a_home_locked_by_a_provider_leads_back_to_my_homes(
         self, client: Client, alice: User, alice_home: Home, settings: object
@@ -213,18 +222,18 @@ class TestMyHomes:
         signed_in_through(client, alice, None)
         origin = url("more")
         response = client.get(url("homes:detail", home_id=alice_home.id), {"next": origin})
-        assert back_links(response.text) == [(origin, "More", True)]
+        assert back_links(response.text) == [(origin, "More", False)]
 
 
 class TestAbout:
-    def test_about_leads_back_to_more_on_a_phone_for_a_signed_in_person_only(
-        self, client: Client, alice: User, more: str
+    def test_about_leads_back_to_advanced_settings_for_a_signed_in_person_only(
+        self, client: Client, alice: User, advanced: str
     ) -> None:
-        # More needs an account: a visitor reading About has nowhere to go back to.
+        # Advanced settings need an account: a visitor reading About has nowhere to go back to.
         assert back_links(client.get(url("about")).text) == []
         client.force_login(alice)
         html = client.get(url("about")).text
-        assert back_links(html) == [(more, "More", True)]
+        assert back_links(html) == [(advanced, "Advanced settings", False)]
 
     def test_with_next_it_leads_back_to_the_origin(
         self, signed_in: Client, alice_home: Home
@@ -251,7 +260,7 @@ class TestInstanceAdministration:
         page = url("instance:provider", slug="company")
         providers = url("instance:providers")
         assert back_links(admin.get(page).text) == [(providers, "Sign-in providers", False)]
-        assert back_links(admin.get(page, {"next": more}).text) == [(more, "More", True)]
+        assert back_links(admin.get(page, {"next": more}).text) == [(more, "More", False)]
         # An origin without a label keeps the default, named.
         overview = url("instance:overview")
         html = admin.get(page, {"next": overview}).text
@@ -264,7 +273,7 @@ class TestInstanceAdministration:
         settings_page = url("instance:settings")
         html = admin.get(page).text
         assert back_links(html) == [(settings_page, "Instance settings", False)]
-        assert back_links(admin.get(page, {"next": more}).text) == [(more, "More", True)]
+        assert back_links(admin.get(page, {"next": more}).text) == [(more, "More", False)]
 
 
 # ---------- the photo form ----------
@@ -438,7 +447,7 @@ class TestFormBreadcrumbs:
         ]:
             html = signed_in.get(page).text
             assert trail(html)[-2:] == [(detail, article.name), (None, title)]
-            assert [label for _, label in trail(html)][:2] == ["Rooms", "Stock"]
+            assert [label for _, label in trail(html)][:2] == ["Stock", article.name]
 
     def test_import_and_template_forms(self, signed_in: Client, alice_home: Home) -> None:
         for page, title in [

@@ -4,12 +4,13 @@
     {
       "id": "today",
       "concept": "Section: what to do, and when",
-      "en": "Today",
-      "fr": "Aujourd'hui",
+      "en": "To do",
+      "fr": "À faire",
       "web": [
         {
           "app": "core",
-          "msgid": "Today"
+          "msgctxt": "section",
+          "msgid": "To do"
         }
       ]
     },

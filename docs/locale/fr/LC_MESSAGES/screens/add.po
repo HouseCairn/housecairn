@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "What can be added to a home, at `/h/<home id>/add/`. The **+** in the middle of the navigation bar opens it. With JavaScript it is a sheet over the page you are on; without, or with a click that opens a link in a new tab, it is this page. The entries are the same."
+msgstr "Ce que l'on peut ajouter à un logement, sur `/h/<id du logement>/add/`. Le **+** au milieu de la barre de navigation l'ouvre. Avec JavaScript, c'est une feuille par-dessus la page où vous êtes ; sans, ou avec un clic qui ouvre un lien dans un nouvel onglet, c'est cette page. Les entrées sont les mêmes."
+
+msgid "Each entry opens a form that has its own page:"
+msgstr "Chaque entrée ouvre un formulaire qui a sa propre page :"
+
+msgid "**A task** opens the [task form](task-form.md)."
+msgstr "**Une tâche** ouvre le [formulaire de tâche](task-form.md)."
+
+msgid "**A problem to report** opens the [report form](report-form.md)."
+msgstr "**Un problème à signaler** ouvre le [formulaire de signalement](report-form.md)."
+
+msgid "**A piece of equipment** opens the [item form](item-form.md); the room is a choice of the form."
+msgstr "**Un équipement** ouvre le [formulaire d'équipement](item-form.md) ; la pièce est un choix du formulaire."
+
+msgid "**A project** opens the [project form](project-form.md)."
+msgstr "**Un projet** ouvre le [formulaire de projet](project-form.md)."
+
+msgid "**Something to restock** opens the [stock item form](stock-item-form.md)."
+msgstr "**Un article à racheter** ouvre le [formulaire d'article de stock](stock-item-form.md)."
+
+msgid "The home is the one in the address of the page you were on, else the [current home](my-home.md#the-current-home). A form opened from the sheet of the root of a section (To do, Home, Stock) comes back to that page once it is sent; opened from any other page (a sheet, a form, this page), the new record opens instead."
+msgstr "Le logement est celui de l'adresse de la page où vous étiez, sinon le [logement courant](my-home.md#the-current-home). Un formulaire ouvert depuis la feuille de la racine d'une section (À faire, Maison, Stock) revient à cette page une fois envoyé ; ouvert depuis toute autre page (une fiche, un formulaire, cette page), c'est le nouvel enregistrement qui s'ouvre."
+
+msgid "The sheet lists what your [role](household.md) allows. A **Manager** or a **Member** sees the five entries. **View only** sees **A problem to report** alone. Without a home to open there is no **+**. An [archived home](home.md) has none either."
+msgstr "La feuille liste ce que votre [rôle](household.md) permet. Un **Gestionnaire** ou un **Membre** voit les cinq entrées. **Consultation** ne voit que **Un problème à signaler**. Sans logement à ouvrir, il n'y a pas de **+**. Un [logement archivé](home.md) n'en a pas non plus."
+

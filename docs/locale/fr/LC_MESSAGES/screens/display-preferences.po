@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Display preferences"
 msgstr "Préférences d'affichage"
 
-msgid "How the [Today](today.md) screen is laid out for you, at `/me/preferences/` (**More**, then **Display preferences**, in the **Me** group). They belong to you, for all your homes: the other people of a home keep their own."
-msgstr "La disposition de l'écran [Aujourd'hui](today.md) pour vous, sur `/me/preferences/` (**Plus**, puis **Préférences d'affichage**, dans le groupe **Moi**). Elles sont à vous, pour tous vos logements : les autres personnes d'un logement gardent les leurs."
+msgid "How the [To do](today.md) screen is laid out for you, at `/me/preferences/` (**More**, then **Display preferences**, in the **Me** group). They belong to you, for all your homes: the other people of a home keep their own."
+msgstr "La disposition de l'écran [À faire](today.md) pour vous, sur `/me/preferences/` (**Plus**, puis **Préférences d'affichage**, dans le groupe **Moi**). Elles sont à vous, pour tous vos logements : les autres personnes d'un logement gardent les leurs."
 
 msgid "**Group by**: **Urgency** (today, then coming up), **Room**, **Person** or **Calendar** (one section per day)."
 msgstr "**Regrouper par** : **Urgence** (aujourd'hui, puis à venir), **Pièce**, **Personne** ou **Calendrier** (une section par jour)."

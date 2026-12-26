@@ -29,10 +29,10 @@ seasonal task starts in its season. A task that comes back less often than once 
 replacement of the smoke alarms, ten years after they were made) has no date: you give it one
 when you know it. Without any room, the tasks are made without an item.
 
-The last step opens [Today](today.md) of the home, with a sentence on the plan: "Your
+The last step opens [To do](today.md) of the home, with a sentence on the plan: "Your
 plan is ready: 9 tasks. First, on Sat, Jan 2: Test the smoke alarms." You change
 or delete these tasks like any other, and add more later with **Add common tasks**. A home
-that has neither a room nor a task offers **Set up the home** on Today, which opens the second
+that has neither a room nor a task offers **Set up the home** on To do, which opens the second
 step again.
 
 The old address `/h/new/` leads to the first step. Opened from the first step of the

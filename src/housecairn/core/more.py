@@ -1,9 +1,9 @@
-"""The content of More, in four groups: Home, Me, Instance and Help (docs/adr/0017).
+"""The content of More, in four groups: Home, Me, Instance and Help (docs/adr/0017, 0104).
 
-One list for the More page of a phone and for the column of a computer, which shows it
-unfolded: both always offer the same destinations. The actions that cannot be taken
-back (delete an account, delete or export a home) are not here: they are at the bottom
-of their own page.
+Seven entries are the page of More (`main`); everything else, the technical settings,
+is on the page "Advanced settings" it links to. Nothing is left without a way in. The
+actions that cannot be taken back (delete an account, delete or export a home) are not
+here: they are at the bottom of their own page.
 """
 
 from dataclasses import dataclass, field
@@ -25,16 +25,14 @@ class Entry:
     label: Any
     url: str
     text: Any = ""
-    # Route names whose pages are this entry, to mark it as current in the column; a
-    # name ending in "*" is a prefix.
-    routes: tuple[str, ...] = ()
-    # A count shown next to the label, "Reports (2)"; 0 shows nothing.
+    # A count shown next to the label, "Problems (2)"; 0 shows nothing.
     badge: int = 0
-    # The icon of the page of More (`templates/components/icon.html`); the column of a
-    # computer shows the label alone.
+    # The icon of the page of More (`templates/components/icon.html`).
     icon: str = ""
     # The page is another site, opened in a new tab.
     external: bool = False
+    # One of the seven entries of the page of More; the others are in Advanced settings.
+    main: bool = False
 
 
 @dataclass(frozen=True)
@@ -50,9 +48,10 @@ def is_administrator(user: Any) -> bool:
 
 
 def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Group]:
-    """The groups of More for this person; the Home group is about `home_id`, if any.
+    """Every group of More for this person; the Home group is about `home_id`, if any.
 
-    `reports_waiting` is the number of reports waiting for them in that home.
+    `reports_waiting` is the number of reports waiting for them in that home. `main` and
+    `advanced` split the result between the page of More and Advanced settings.
     """
     home: list[Entry] = []
     if home_id:
@@ -62,36 +61,35 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                 _("Home settings"),
                 reverse("homes:detail", kwargs=kwargs),
                 _("Name, currency, hemisphere, export"),
-                ("homes:detail", "homes:edit", "homes:export", "homes:delete", "homes:audit"),
                 icon="home",
+                main=True,
             ),
             Entry(
                 _("Household and roles"),
                 reverse("homes:household", kwargs=kwargs),
                 _("Members and rights"),
-                ("homes:household", "homes:member", "homes:invite"),
                 icon="users",
+                main=True,
             ),
             Entry(
                 _("Problems"),
                 reverse("reports:list", kwargs=kwargs),
                 _("Problems reported in this home"),
-                ("reports:*",),
                 reports_waiting,
                 icon="flag",
+                main=True,
             ),
             Entry(
                 _("Contractors"),
                 reverse("tasks:contractors", kwargs=kwargs),
                 _("Trades and companies"),
-                ("tasks:contractor*",),
                 icon="hardhat",
+                main=True,
             ),
             Entry(
                 _("QR labels"),
                 reverse("labels:list", kwargs=kwargs),
                 _("Print stickers"),
-                ("labels:*",),
                 icon="qr",
             ),
         ]
@@ -100,45 +98,46 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
             _("My homes"),
             reverse("homes:list"),
             _("Switch or add a home"),
-            ("homes:list", "homes:create"),
             icon="homes",
         )
     )
     me = [
-        Entry(_("Profile"), reverse("profile"), _("Your display name"), ("profile",), icon="user"),
+        Entry(
+            _("My account"),
+            reverse("profile"),
+            _("Your display name"),
+            icon="user",
+            main=True,
+        ),
         Entry(
             _("Notifications"),
             reverse("notifications:index"),
             _("Reminder channels and times"),
-            ("notifications:*",),
             icon="bell",
+            main=True,
         ),
         Entry(
             _("Display preferences"),
             reverse("display-preferences"),
             _("Language and layout"),
-            ("display-preferences",),
             icon="sliders",
         ),
         Entry(
             _("Calendar in another application"),
             reverse("calendar:feeds"),
             _("Secret calendar feeds"),
-            ("calendar:feeds", "calendar:regenerate", "calendar:revoke"),
             icon="calendar",
         ),
         Entry(
             _("API tokens"),
             reverse("api-tokens:list"),
             _("Home Assistant and other tools"),
-            ("api-tokens:*",),
             icon="key",
         ),
         Entry(
             _("Security and sign-in"),
             reverse("more-security"),
             _("Password, passkeys, account"),
-            ("more-security", "mfa_*", "account_*", "usersessions_*"),
             icon="shield",
         ),
     ]
@@ -153,7 +152,6 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                         _("Instance administration"),
                         reverse("instance:overview"),
                         _("Accounts, invitations, settings, activity log"),
-                        ("instance:*",),
                         icon="server",
                     )
                 ],
@@ -169,12 +167,12 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                     docs_page_url("", translation.get_language()),
                     _("A guide to every screen"),
                     icon="help",
+                    main=True,
                 ),
                 Entry(
                     _("Guide"),
                     reverse("guide:index"),
                     _("Try an example home"),
-                    ("guide:*",),
                     icon="book",
                 ),
                 Entry(
@@ -190,41 +188,22 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                     icon="phone-download",
                     external=True,
                 ),
-                Entry(_("About"), reverse("about"), "", ("about",), icon="info"),
+                Entry(_("About"), reverse("about"), "", icon="info"),
             ],
         )
     )
     return result
 
 
-def current(entry: Entry, view_name: str) -> bool:
-    """Whether the page `view_name` is that of the entry."""
-    return bool(view_name) and any(
-        view_name.startswith(route[:-1]) if route.endswith("*") else view_name == route
-        for route in entry.routes
-    )
+def main(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Entry]:
+    """The seven entries of the page of More, in the order of the groups."""
+    return [e for g in groups(user, home_id, reports_waiting) for e in g.entries if e.main]
 
 
-def for_page(
-    user: Any, home_id: Any, view_name: str, reports_waiting: int = 0
-) -> list[dict[str, Any]]:
-    """The groups as templates show them, each entry with whether it is the current page."""
-    return [
-        {
-            "key": group.key,
-            "label": group.label,
-            "entries": [
-                {
-                    "label": e.label,
-                    "url": e.url,
-                    "text": e.text,
-                    "badge": e.badge,
-                    "icon": e.icon,
-                    "external": e.external,
-                    "current": current(e, view_name),
-                }
-                for e in group.entries
-            ],
-        }
-        for group in groups(user, home_id, reports_waiting)
+def advanced(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Group]:
+    """The groups of Advanced settings: every entry that is not on the page of More."""
+    rest = [
+        Group(g.key, g.label, [e for e in g.entries if not e.main])
+        for g in groups(user, home_id, reports_waiting)
     ]
+    return [g for g in rest if g.entries]

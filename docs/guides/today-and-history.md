@@ -1,17 +1,17 @@
-# Today and history
+# To do and history
 
 Three screens to look at your tasks without setting anything up, and one setting to
 make them yours.
 
-## Start the day on Today
+## Start the day on To do
 
-The application opens on [Today](../screens/today.md), whichever way you come in: the
-logo, **Today** in the navigation, the installed application and signing in lead to
+The application opens on [To do](../screens/today.md), whichever way you come in: the
+logo, **To do** in the navigation, the installed application and signing in lead to
 it. With several homes, [one page](../screens/my-home.md) shows what is assigned to
 you, what is late in each home, what nobody has taken yet and the warranties that end
-soon; pick a home there to open its Today.
+soon; pick a home there to open its To do.
 
-## Do the day on Today
+## Do the day on To do
 
 The
 arrears are on top; then what comes up in the next days; then what is in season.

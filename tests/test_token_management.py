@@ -303,8 +303,8 @@ class TestScreen:
     def test_the_list_needs_a_sign_in(self, client: Client) -> None:
         assert client.get(reverse("api-tokens:list")).status_code == 302
 
-    def test_it_is_in_more_next_to_security(self, web: Client) -> None:
-        page = web.get(reverse("more")).content.decode()
+    def test_it_is_in_advanced_settings_next_to_security(self, web: Client) -> None:
+        page = web.get(reverse("more-advanced")).content.decode()
         assert reverse("api-tokens:list") in page
         assert page.index(reverse("api-tokens:list")) < page.index(reverse("more-security"))
 

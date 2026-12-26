@@ -7,7 +7,7 @@ One [project](projects.md), at `/h/<home id>/projects/<project id>/`.
   **Edit the project** opens the [form](project-form.md).
 - **Tasks** lists the tasks of the project with their date; a row opens the task, from anywhere
   on the row. **Add a task to the project** opens a small form and makes a new task, which is a
-  task like any other (it also shows in **Tasks** and **Today**) and whose page names its
+  task like any other (it also shows in **Tasks** and **To do**) and whose page names its
   project. **Put an existing task in the project** opens another: it takes a task that
   is in no project yet, a task being in one project at most. **Take out** is on the page of the
   task, which names its project: it removes the task from the project and keeps the task.

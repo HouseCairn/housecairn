@@ -21,8 +21,8 @@ msgstr ""
 msgid "Stock"
 msgstr "Matériel"
 
-msgid "The stock of a home, at `/h/<home id>/stock/`. It is the **Stock** tab of **Rooms** in the navigation; `/stock/` opens it directly, on the [current home](my-home.md#the-current-home) when you belong to several. Each row shows the name of the item, its current quantity with its unit and where it is stored; a **To buy** label appears when the quantity has fallen to the threshold or below. A row opens the [stock item](stock-item.md)."
-msgstr "Le stock d'un logement, à `/h/<id du logement>/stock/`. C'est l'onglet **Stock** de **Pièces** dans la navigation ; `/stock/` l'ouvre directement, sur le [logement courant](my-home.md#the-current-home) quand vous appartenez à plusieurs. Chaque ligne indique le nom de l'article, sa quantité actuelle avec son unité et son lieu de rangement ; la mention **À racheter** apparaît quand la quantité est descendue au seuil ou en dessous. Une ligne ouvre l'[article](stock-item.md)."
+msgid "The stock of a home, at `/h/<home id>/stock/`. **Stock** in the navigation opens it; `/stock/` opens it directly, on the [current home](my-home.md#the-current-home) when you belong to several. Each row shows the name of the item, its current quantity with its unit and where it is stored; a **To buy** label appears when the quantity has fallen to the threshold or below. A row opens the [stock item](stock-item.md)."
+msgstr "Le stock d'un logement, à `/h/<id du logement>/stock/`. **Stock** dans la navigation l'ouvre ; `/stock/` l'ouvre directement, sur le [logement courant](my-home.md#the-current-home) quand vous appartenez à plusieurs. Chaque ligne indique le nom de l'article, sa quantité actuelle avec son unité et son lieu de rangement ; la mention **À racheter** apparaît quand la quantité est descendue au seuil ou en dessous. Une ligne ouvre l'[article](stock-item.md)."
 
 msgid "**Add a stock item** opens the [stock item form](stock-item-form.md). Only the name is required."
 msgstr "**Ajouter un article** ouvre le [formulaire d'article](stock-item-form.md). Seul le nom est requis."

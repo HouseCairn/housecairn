@@ -174,7 +174,10 @@ class TaskListView(HomeTasksMixin, TemplateView):
 
 def _status_choices() -> list[tuple[str, str]]:
     """The tabs of All: what is to do, what was done (design/patterns.md, "Filters and search")."""
-    return [("open", _("To do")), ("done", pgettext("task filter", "Done"))]
+    return [
+        ("open", pgettext("task filter", "Not done")),
+        ("done", pgettext("task filter", "Done")),
+    ]
 
 
 def _is_uuid(raw: str) -> bool:

@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**A new bar, and a \"+\" to add anything.** The bar is now **To do**, **Home**, **+**, **Stock** and **More**, on a phone and in the column of a computer. [To do](../../../screens/today.md) is Today under its new name, with [All and the calendar](../../../screens/tasks.md) still one tab away. Projects, Budget and Equipment are linked from [Home](../../../screens/rooms.md). The [stock](../../../screens/stock.md) has its own entry. The [**+**](../../../screens/add.md) opens a sheet of what can be added, in the home you are viewing: a task, a problem to report, a piece of equipment, a project, something to restock. It lists only what your role may do, and works without JavaScript. [More](../../../screens/more.md) is down to seven entries and **Advanced settings** ([page](../../../screens/more-advanced.md)), which holds the technical ones: API tokens, calendar feeds, QR labels, the instance. Nothing was removed and every address is unchanged."
+msgstr "**Une nouvelle barre, et un « + » pour tout ajouter.** La barre est maintenant **À faire**, **Maison**, **+**, **Stock** et **Plus**, sur téléphone comme dans la colonne d'un ordinateur. [À faire](../../../screens/today.md) est Aujourd'hui sous son nouveau nom, avec [Toutes et le calendrier](../../../screens/tasks.md) toujours à un onglet. Les projets, le budget et les équipements sont reliés depuis [Maison](../../../screens/rooms.md). Le [stock](../../../screens/stock.md) a sa propre entrée. Le [**+**](../../../screens/add.md) ouvre une feuille de ce que l'on peut ajouter, dans le logement que vous consultez : une tâche, un problème à signaler, un équipement, un projet, un article à racheter. Il ne liste que ce que votre rôle permet, et fonctionne sans JavaScript. [Plus](../../../screens/more.md) est ramené à sept entrées et aux **Réglages avancés** ([page](../../../screens/more-advanced.md)), qui contiennent les entrées techniques : jetons d'API, flux de calendrier, étiquettes QR, l'administration. Rien n'a été retiré et toutes les adresses sont inchangées."
+

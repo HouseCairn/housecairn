@@ -16,19 +16,19 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Calendar"
 msgstr "Calendrier"
 
-msgid "The tasks of your homes by week, month or year, at `/calendar/` (the **Calendar** tab of **Today**). It shows what is planned, done, postponed and skipped, with the status written in words, and what is still to come for a task that repeats."
-msgstr "Les tâches de vos logements par semaine, par mois ou par année, sur `/calendar/` (l'onglet **Calendrier** d'**Aujourd'hui**). Il montre ce qui est prévu, fait, reporté et ignoré, avec le statut écrit en toutes lettres, et ce qui reste à venir pour une tâche récurrente."
+msgid "The tasks of your homes by week, month or year, at `/calendar/` (the **Calendar** tab of **To do**). It shows what is planned, done, postponed and skipped, with the status written in words, and what is still to come for a task that repeats."
+msgstr "Les tâches de vos logements par semaine, par mois ou par année, sur `/calendar/` (l'onglet **Calendrier** d'**À faire**). Il montre ce qui est prévu, fait, reporté et ignoré, avec le statut écrit en toutes lettres, et ce qui reste à venir pour une tâche récurrente."
 
 msgid "**Home**: the calendar shows the [current home](my-home.md#the-current-home), or all your homes together when you chose **All homes** in the selector of the app bar."
 msgstr "**Logement** : le calendrier montre le [logement courant](my-home.md#the-current-home), ou tous vos logements ensemble quand vous avez choisi **Tous les logements** dans le sélecteur de la barre d'application."
 
-msgid "**Today, All, Calendar**: the tabs of the Today section, which lead back to the Today and the task list of the home shown. With all homes: **Today** (the page of all homes) and **Calendar**."
-msgstr "**Aujourd'hui, Toutes, Calendrier** : les onglets de la section Aujourd'hui, qui ramènent à l'Aujourd'hui et à la liste des tâches du logement affiché. Avec tous les logements : **Aujourd'hui** (la page de tous les logements) et **Calendrier**."
+msgid "**To do, All, Calendar**: the tabs of the To do section, which lead back to To do and the task list of the home shown. With all homes: **To do** (the page of all homes) and **Calendar**."
+msgstr "**À faire, Toutes, Calendrier** : les onglets de la section À faire, qui ramènent à l'écran À faire et à la liste des tâches du logement affiché. Avec tous les logements : **À faire** (la page de tous les logements) et **Calendrier**."
 
 msgid "**Week, Month, Year**: the three views switch from the segmented control under the tabs. The week lists each day with its tasks; the month adds a grid in which every day links to its week and says how many tasks it holds; the year counts the tasks of each month by status and links to it."
 msgstr "**Semaine, Mois, Année** : les trois vues se changent depuis le sélecteur segmenté sous les onglets. La semaine liste chaque jour avec ses tâches ; le mois ajoute une grille où chaque jour renvoie vers sa semaine et dit combien de tâches il contient ; l'année compte les tâches de chaque mois par statut et renvoie vers lui."
@@ -39,8 +39,8 @@ msgstr "**Filtres** : pièce, personne, priorité. Une personne est affichée pa
 msgid "**Previous, Next, Today** move by one period. With the focus inside the calendar, the left and right arrows do the same and `T` goes to today; the shortcuts work nowhere else on the page."
 msgstr "**Précédent, Suivant, Aujourd'hui** avancent d'une période. Quand le focus est dans le calendrier, les flèches gauche et droite font de même et `T` va à aujourd'hui ; les raccourcis ne fonctionnent nulle part ailleurs sur la page."
 
-msgid "**Done** marks a task done in one tap; the calendar comes back to the same task, with the **Undo** banner at the bottom, as on [Today](today.md). A reader of a home sees its tasks but has no **Done** button."
-msgstr "**Fait** marque une tâche faite en un geste ; le calendrier revient à la même tâche, avec le bandeau **Annuler** en bas, comme sur [Aujourd'hui](today.md). Un lecteur d'un logement voit ses tâches mais n'a pas de bouton **Fait**."
+msgid "**Done** marks a task done in one tap; the calendar comes back to the same task, with the **Undo** banner at the bottom, as on [To do](today.md). A reader of a home sees its tasks but has no **Done** button."
+msgstr "**Fait** marque une tâche faite en un geste ; le calendrier revient à la même tâche, avec le bandeau **Annuler** en bas, comme sur [À faire](today.md). Un lecteur d'un logement voit ses tâches mais n'a pas de bouton **Fait**."
 
 msgid "**Forecast**: the dates after the open occurrence of a task that repeats are computed from its rule and marked as forecast. They are not created until the task is done; they have no button."
 msgstr "**Prévision** : les dates qui suivent l'occurrence ouverte d'une tâche récurrente sont calculées d'après sa règle et marquées comme prévisions. Elles ne sont créées qu'une fois la tâche faite ; elles n'ont pas de bouton."

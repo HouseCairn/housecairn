@@ -2,8 +2,7 @@
 
 - `{% back_link default %}` or `{% back_link default label %}`: the back link of a page.
   It leads to the safe `next` of the request, named after its route, else to `default`,
-  named by `label` or by the route of `default`. A link back to More is shown on a phone
-  only: on a computer the column already holds More. On a computer the tag also draws the
+  named by `label` or by the route of `default`. On a computer the tag also draws the
   breadcrumbs of the page, and the back link stays only on a form or when the origin is
   not the parent.
 - `{% back_href default %}` (or `as name`): the same address, for Cancel.
@@ -45,7 +44,7 @@ def back_link(context: template.Context, default: str, label: Any = None) -> Saf
         (render_to_string("components/breadcrumbs.html", {"crumbs": crumbs}) if crumbs else "")
         + render_to_string(
             "components/back_link.html",
-            {"link": link, "phone_only": link.route == "more" or covered},
+            {"link": link, "phone_only": covered},
         )
     )
 

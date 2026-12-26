@@ -6,7 +6,7 @@ its espresso machine, descaled every 3 months with one filter at 7.90.
 
     python tests/e2e/upkeep_feedback_checks.py --base http://localhost:8007
 
-- `items`: the tab **Equipment** of Rooms lists the items of every room, at 390 and 1280 px, with
+- `items`: the tab **Equipment** of Home lists the items of every room, at 390 and 1280 px, with
   no sideways scroll; the room and the text filter it; the espresso machine shows its next task.
 - `budget`: the descaling task plans 7.90 each time and 31.60 a year, under **Planned**, apart from
   **Real**; its form shows the materials calculated, with no field of the material budget.
@@ -56,7 +56,7 @@ def items(browser: Browser, base: str) -> None:
         page.goto(f"{home}items/")
         label = f"items {width} px"
         tabs = page.locator(".tabs-list .tab").all_text_contents()
-        check(tabs == ["Rooms", "Equipment", "Stock"], f"{label}: the tabs {tabs}")
+        check(tabs == ["Rooms", "Equipment"], f"{label}: the tabs {tabs}")
         rows = page.locator("[data-item-list] li").count()
         check(rows >= 2, f"{label}: items of several rooms ({rows})")
         scroll = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
