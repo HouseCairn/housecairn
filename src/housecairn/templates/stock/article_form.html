@@ -19,7 +19,7 @@
     {% next_field %}
     {% include "components/form_errors.html" with form=form only %}
     {# The unit "Other" asks for its name: shown with that choice only (static/js/task-form.js), always shown without script. #}
-    {% form_fields form folded="manufacturer_reference,ean,dimensions,storage_location,compatible_items,rooms,notes,label,clear_label" legend=_("More details") %}
+    {% form_fields form folded="dimensions,storage_location,label,clear_label" legend=_("More details") %}
     {% include "components/upload_help.html" with max_bytes=max_bytes only %}
     <div class="form-submit"><button type="submit" class="button-block">{% if article %}{% translate "Save" %}{% else %}{% translate "Add the stock item" %}{% endif %}</button></div>
     {% if autosave %}{% include "components/autosave_status.html" %}{% endif %}

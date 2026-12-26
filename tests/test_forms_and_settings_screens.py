@@ -89,7 +89,9 @@ class TestFoldedFields:
         before, fold = html.split('<details class="form-section"', 1)
         assert 'name="name"' in before
         assert 'name="unit"' in before
-        assert 'name="ean"' in fold
+        assert 'name="ean"' in before
+        assert 'name="compatible_items"' in before
+        assert 'name="dimensions"' in fold
         assert 'name="storage_location"' in fold
 
     def test_the_notification_reminders_fold_the_quiet_hours(self, signed_in: Client) -> None:
