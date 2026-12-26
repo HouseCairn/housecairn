@@ -20,6 +20,128 @@ The notes of each version are also published with it on the project's
 ```{release-fragments} upgrade
 ```
 
+## 1.0.0-beta.1
+
+HouseCairn 1.0.0-beta.1 is the first beta of version 1.0: a pre-release, to try before the release, published as the `1.0.0-beta.1` and `beta` images, while `latest` stays on 0.7.0 ([Pre-releases](administration/update.md#pre-releases)). Since 0.7.0, the screens follow a new design: a bar of To do, Home, **+**, Stock and More, To do and Home redrawn with a tile per room, sheets in a better order, and the costs on one page with one meaning of Left. The home gets its sheet and its diagnostics, a new home starts in three steps, and the library offers 37 pieces of equipment. An item keeps its papers, its price and its successor, a task its proof, the person who takes care of it and its appointment, and it can come back by use. A project records the reception of the works and its warranties, the logbook is made as a PDF, Paperless-ngx can push its documents, and Stock opens on what to buy. Read the upgrade notes before updating: fourteen migrations run, no setting is new, back up before, and going back to 0.7.0 means restoring that backup.
+
+### New
+
+- **A new bar, and a "+" to add anything.** The bar is now **To do**, **Home**, **+**, **Stock** and **More**, on a phone and in the column of a computer. [To do](screens/today.md) is Today under its new name, with [All and the calendar](screens/tasks.md) still one tab away. Projects, Budget and Equipment are linked from [Home](screens/rooms.md). The [stock](screens/stock.md) has its own entry. The [**+**](screens/add.md) opens a sheet of what can be added, in the home you are viewing: a task, a problem to report, a piece of equipment, a project, something to restock. It lists only what your role may do, and works without JavaScript. [More](screens/more.md) is down to seven entries and **Advanced settings** ([page](screens/more-advanced.md)), which holds the technical ones: API tokens, calendar feeds, QR labels, the instance. Nothing was removed and every address is unchanged.
+
+- **Beta images.** A beta of the next version is published as `X.Y.Z-beta.N`, signed like a release, and the `beta` tag names the newest beta, or the newest release once it is newer. A beta never moves `latest` nor `X.Y`, and the About screen shows its number as the image names it (`1.0.0-beta.1`). See [Pre-releases](administration/update.md#pre-releases).
+
+- **Costs on one page, with one meaning of Left.** The budget is now called Costs and opens with a sentence for the year: what the upkeep plans, what is committed or paid on projects, what is paid. The four tabs are gone: rooms, projects and tasks are short folded lists on the page, each with a button to its full table, and the back link of those tables leads to Costs. **Left** is the yearly budget less what is committed or paid, on the Costs page and on the projects screen alike, which used to show two different figures for the same year. Natures, years and blocks with no figure are no longer shown. On a phone, the budget of a project is a list of lines instead of a table. Nothing was removed, every address is unchanged and the CSV files are the same; see [Costs](screens/budget.md).
+
+- **A new home in three steps.** [Add a home](screens/new-home.md) asks for the name
+  of the home, its rooms in one go, then its equipment: each piece becomes an item in its room,
+  with its upkeep tasks already dated over the next eight weeks. The home then opens on Today
+  with a sentence on the plan. The first administrator of a new instance starts the same way,
+  and a person who joins a home lands on its Today. When Today is empty, it says how many tasks
+  have no date.
+
+- **Home shows a tile per room.** Each room tells at a glance whether something is overdue, due soon or up to date, and which task comes next, with the number of overdue tasks of the home under the title. Equipment, projects and the budget stay one tap away, under the tiles. Tasks of a retired item are not counted. Nothing was removed and every address is unchanged; see [Rooms](screens/rooms.md).
+
+- **The sheet of the home.** [The page of the home](screens/home.md) now says what the
+  home is: the type, the year built, the floor area, the heating, the hot water, the sewage, a
+  pool, and where to cut the water, the gas and the power ([Details of the
+  home](screens/home-details.md)). What you say becomes **suggested tasks** (a pellet
+  stove, a septic tank, a pool), added in one press. The property diagnostics (DPE, electrical and
+  gas installation) are listed with the day each runs out and an optional reminder
+  ([Diagnostics](screens/home-diagnostics.md)), and the papers of the home itself, such as
+  a report, now have a place on the page. The archive, the restore and the API carry the new
+  fields; nothing is asked on a first use.
+
+- **Who takes care of a task, and the contractors.** **I take care of it**, on the page of a task, tells the household who is on it: the row on **To do** says so, and the reminders go to that person. A task done by a contractor takes an **Appointment**: the day replaces the date on its row, and from six weeks before its date a message reminds you to book it while there is none. A contractor keeps a verdict, **Call again** or **Avoid**, and their sheet shows the last price you paid. Once a week, on Monday, a recap lists what has been late for more than 14 days; it is on by default and **Weekly recap of what is late** turns it off in your reminders. The web, the API and the export carry it; the phone does not show it yet. See [Task](screens/task.md) and [ADR 0110](adr/0110-household-and-contractors.md).
+
+- **A library of 37 pieces of equipment.** [Add from a template](screens/task-templates.md)
+  now offers, besides the common equipment, a pool, a pellet stove, an air-to-water heat pump,
+  a heat-recovery ventilation, a roof, a private well, a compact sewage plant, solar panels,
+  a robot mower, an irrigation system and more: 62 templates in all, in English and in French,
+  each with its source. A legal obligation of a country (the service of a boiler or a pellet
+  stove, the clearing of brush near a forest, the validity of a property diagnostic in France)
+  says whose rule it is, cites an official source, and gives the day it was read; the task it
+  makes repeats it. The first use keeps its short list of tiles.
+
+- **Price of an item, and replacing it.** An item keeps what it cost and where it was bought (under **Purchase** in its form), and its sheet adds the price to the real cost of the tasks done on it. **Replace** retires an item and makes its successor in the same room: the open tasks move to the new item, the old sheet keeps its record and links to the new one, and the history of the new item includes what was done on the old one. A retired item leaves the lists, the room sheet and the warranty reminders, and can be brought back by taking its date off. The archive, the restore and the API carry the new fields. See [Item](screens/item.md), [Replace an item](screens/item-replace.md) and [Add or edit an item](screens/item-form.md).
+
+- **The logbook as a PDF.** One file to hand over, made from the home: for a **sale** (the home,
+  its diagnostics, the works received, the equipment, the upkeep done, the papers), an
+  **insurer**, a **tenant**, a **year in review**, an **emergency sheet** (where to cut the
+  water, the gas and the power) or a **claim file** that starts with the deadline to declare the
+  damage. Names, contacts, amounts, notes and photos are left out unless you tick the box. Open
+  it from **Logbook (PDF)** on the page of the home, or **Prepare a claim file** on a room or an
+  item ([Logbook](screens/logbook.md)).
+
+- **Paperless-ngx.** A workflow of Paperless can send each document to HouseCairn, which shows it
+  in the Papers block of a piece of equipment or of the home, with a link to Paperless; only its
+  number and title are kept, never the file, and HouseCairn holds no Paperless token. Off by
+  default: a manager turns it on in More › Advanced settings › Paperless-ngx
+  ([Integrations](integrations/index.md)). The phone app does not show these papers yet.
+
+- **Papers with the equipment, proof with the task.** A piece of equipment keeps its invoice, its manual and its warranty under **Papers**, on its sheet; the details of a time that is done offer **Attach a proof**, shown under that time in the task's history. Each paper may say what it is (invoice, manual, warranty, proof, other). The files are the ones a task already held, with the same checks, limits and erasure; the API gets a `papers` route for them, and the export holds them. See [Papers](screens/task-files.md) and [ADR 0106](adr/0106-papers-are-attachments-with-a-target-and-a-type.md).
+
+- **Reception of the works, and projects to start from.** Once a quote is accepted, a project offers **Record the reception of the works**: the day, the insurer of the contractor and the attestation of insurance, kept as a paper of the home. Each warranty that follows (one, two and ten years, the rules of France) becomes a task of the project, due a month before it ends; open it again to correct the date and the reminders follow. A new project can **Start from a template**: **Moving in** or **Preparing the sale**, with their first steps already planned. The web and the API carry it; the export holds it; the phone does not show it yet. See [Reception of the works](screens/project-reception.md) and [ADR 0111](adr/0111-reception-of-the-works-and-projects-to-start-from.md).
+
+- **The other screens look as designed too.** [Projects](screens/projects.md) show each project with its room, the tasks done out of all and what is planned, with one **Add a project** and the other gestures in a fold. A [project](screens/project.md) has no empty block any more: what is empty is not drawn, adding is a plain link, and on a computer the page has two columns. [Costs](screens/budget.md) open on two figures, a row of a table is a card on a phone and the pages use the width of a computer. [Equipment](screens/equipment.md) and an [item](screens/item.md) show their tasks as the rows of To do, with the actions in one fold. A [stock item](screens/stock-item.md) has an icon and a fold for the gestures that are not the first thing to do. The page of the [home](screens/home.md) puts its data tools and archive in folds. A [contractor](screens/contractor.md) and a [problem](screens/report.md) keep one button and a fold, and the lists of [contractors](screens/contractors.md), [problems](screens/reports.md) and the search, the [logbook](screens/logbook.md) and the pages of [More](screens/more.md) have their icon.
+
+- **To do and Home look as designed.** [To do](screens/today.md) opens on the state of the home in one sentence (what is overdue, what falls this week), then one line for what is to buy, then the tasks. **Done** is a round button with a tick, and a repeated task says how often it comes back. On a computer a second column shows the projects going on and the rooms. [Home](screens/rooms.md) shows each room as a tile with its icon, its state and its next task, and its views (Rooms, Equipment, Projects, Costs) as round buttons. The column of a computer puts **Add** first and counts what is overdue and what is to buy, under the logo and its tagline. The **Add a task** button of To do is gone, the **+** adds it; the tabs and **Report a problem** moved below the tasks, and the search of Home below the tiles. To do now reads **Overdue**, **This week** and **Later**, two months ahead until you choose another horizon. A [room](screens/room.md) puts its tasks first, with the project it belongs to and one **Add a task here**, what is to buy for it with **Bought**, and the other actions in one fold; what is empty is not drawn, and on a computer the paint and the costs are in a second column. The [task](screens/task.md) opens on a card with the whole-width **Done**, then what it needs with **Bought**, and on a computer its cost and history in a second column. [More](screens/more.md) has three groups, **The home**, **Me** and **Help**. [Stock](screens/stock.md) has **To buy** and all the stock side by side, and the [welcome](screens/start-page.md) of a person without a home takes the whole screen, with the promise, three lines and two ways in.
+
+- **Sheets in a better order.** The sheet of a room, of an item and of a task now shows what is to do first, then what describes it, then its photos and files, then its history. A block with nothing in it is not shown. The sheet of a room lists its projects, a task shows the project it belongs to above its title, and the sheet of an item gets a history: what was done on it, with the real cost and, after a year, the yearly average. See [Room](screens/room.md), [Item](screens/item.md) and [Task](screens/task.md).
+
+- **Stock opens on what to buy.** The [stock](screens/stock.md) screen starts with a
+  **To buy** section: the items at or below their threshold, those that a task due in the next
+  30 days needs more of than you have, and those you add by hand with **Something to restock**
+  or **Add to To buy**. **Bought** puts the quantity into the stock and takes the item off the
+  list (**Undo** takes it back; sent twice, it writes once). **Share the list** gives it as
+  text to copy, and the **+** of a row in **All stock** adds the item. [Today](screens/today.md) says when a task due this week lacks stock. It is
+  not a shopping list: only stock items can be added. The **Stock** entry of the navigation shows
+  how many items are to buy. The API gives `wanted_quantity`, and the
+  update runs one migration.
+
+- **Tasks by use.** A task can come back once a counter has gone far enough (500 hours of a heat
+  pump, 200 cycles of a coffee machine), alone or with a date: the first of the two wins. The counter
+  is read on the page of the task, on the sheet of a time done, or sent by Home Assistant with a token
+  of the `events` scope ([Tasks and recurrence](guides/tasks-and-recurrence.md#by-use)). The
+  phone app shows these tasks by their date and does not take readings yet.
+
+### Fixed
+
+- **A failed action says so.** When the connection drops, the server fails or the session has ended, **Done** and the other one-tap actions no longer do nothing in silence: a message, announced by screen readers, says what happened, and the button is usable again. It says that it was not saved only when the server refused before doing anything; after a server error, a lost connection or a delay with no answer, the server may have done the work, so it says to reload the page to see whether it was saved.
+- **A form you filled in asks before you leave it.** A task, room or other creation form that you filled in and did not send now asks before a link or a reload takes it away, instead of losing what you typed in silence. It also asks on iPhone, where the browser alone does not. Nothing is stored on the device. The edit sheets, which save themselves, and **Cancel** never ask.
+
+- **Equipment is no longer added twice when the language changes.** In the first use, sending
+  the equipment step again in another language than the first time made the same equipment a
+  second time. It is now recognised in either language.
+
+- **Container image security fix.** The image carries the Debian security fix of shadow (`login.defs` and `passwd` 1:4.17.5-0+deb13u1), on amd64 and arm64. Update to the new image to get it.
+
+- **One word for each thing.** The roles are **Manager**, **Member** and **View only**. The amounts of a budget are **Planned**, **Committed**, **Paid** and **Left**: the *Used*, *Spent* and *Gap* figures are gone, and the **Left** column carries the gauge. The envelope is the **Yearly budget**. A stock item at or below its threshold is marked **To buy**, the reports are the **Problems**, a task is skipped with **Skip this time**, and **Add common tasks** replaces the templates. In French, an item is an **équipement**, a budget line a **poste**, and an empty list says "Pas encore de…". The home page and the README say what HouseCairn is: your home's upkeep, remembered for you.
+
+### Upgrade notes
+
+- **Fourteen migrations, and no new setting.** `accounts.0009`, `homes.0010`, `rooms.0008`, `stock.0008` and
+  `tasks.0015` change only the labels and help texts of fields: the stored values, those of the roles included,
+  do not change. `homes.0011` adds the details and the diagnostics of a home, `notifications.0005` the weekly
+  recap, `projects.0006` the reception of the works, `rooms.0009` the price and the replacement of an item,
+  `stock.0009` the quantity to buy, `tasks.0016` the papers of items and homes, `tasks.0017` the appointment and
+  the person who takes care of a task, `tasks.0018` the counters of use and `tasks.0019` Paperless-ngx. No
+  environment variable and no dependency is new, and the export format stays version 4. The weekly recap of
+  what is late is on for every account after the update: each person turns it off in their reminders.
+
+- **Default horizon of Today: two months.** For a person who never saved a display preference, `GET /api/v1/me/display-preferences/` now returns `horizon_days` `60` instead of `7`, and `GET /api/v1/homes/<id>/today/` looks 60 days ahead instead of 7. A client that expected a week must read `horizon_days`, or ask the person to save `7`. Saved choices are unchanged. See the [API](api/index.md).
+
+- **Apprise 2.3.0.** The notification library moves from 2.2.0 to 2.3.0. It adds six services (Azure Communication Services, AWS WhatsApp, Bale, Instagram, Notify! and OpsiMate); none is offered on the **Notifications** screen yet, each waits for a review of its code. The services already offered are unchanged.
+
+- **Apprise 2.4.0.** The notification library moves from 2.3.0 to 2.4.0. Revolt is now called Stoat: the **Notifications** screen lists it as Stoat (formerly Revolt), accepts `stoat://` addresses and a Stoat server of your own (`stoats://stoat.example.com/bot-token/channel`), and its messages go to `api.stoat.chat`. A channel saved with a `revolt://` address keeps working and keeps its name; there is nothing to change. Telegram accepts `telegram://` as well as `tgram://`. Apprise 2.4.0 adds seventeen services; none is offered yet, each waits for a review of its code.
+
+- **Budget CSV files.** The column **Gap** is now **Left**, and **Used** is now **Committed or paid**; the figures are unchanged. A script that reads the headers of the budget exports must follow.
+
+- **The Coolify file follows `edge`.** `deploy/coolify/docker-compose.yaml` now runs `ghcr.io/housecairn/housecairn:edge` with `pull_policy: always`, instead of the latest release pinned by its digest: a Coolify resource created from the repository takes, at each deployment, the image of the latest commit on `main`, the development version, migrations included. This image is not published nor signed as a version: no release notes, a tag that moves at every merge, and a provenance that names the `main` branch, not a release. `compose.yaml` stays on the release. To keep a Coolify instance on releases, pin the version and its digest as described in [Version of the image](administration/coolify.md#version-of-the-image), before its next deployment.
+
+- **Going back to 0.7.0 needs the backup made before the update.** Version 0.7.0 does not know the fourteen
+  migrations. [Back up](administration/backup.md) `/data` before updating, as each update asks, and to go back,
+  restore that backup on 0.7.0 ([Update](administration/update.md)): what was done since the backup is lost.
+
 ## 0.7.0
 
 HouseCairn is still alpha software. This version strengthens the accounts: sessions with an idle and an absolute limit, which you can list and end, a log of the sign-ins and changes of your own account, a second factor that an owner can require for a home, the secrets of the authenticator apps encrypted in the database, cookies named with the `__Host-` prefix, phones of the mobile app that sign in again after 90 days, and passwords made of the name of the instance or of the person refused. The texts of the interface are shorter, in English and in French, and the image carries Debian security fixes of OpenSSL and glibc. Read the upgrade notes before updating: everyone signs in again once, five migrations run, one of which encrypts the authenticator secrets with a key derived from `SECRET_KEY`, and going back to 0.6.0 needs the backup made before.
