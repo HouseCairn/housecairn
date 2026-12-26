@@ -28,6 +28,7 @@ from housecairn.tasks import costs, recurrence, services
 from housecairn.tasks.models import (
     CLOSED_STATUSES,
     DisplayPreference,
+    Horizon,
     Occurrence,
     TodayGroup,
 )
@@ -50,10 +51,15 @@ _FAR = datetime.date.max
 # ---------- display preferences ----------
 
 
+# Until a person chooses, To do looks two months ahead (the mock-up): what is due this week,
+# then what comes later. The model's own default stays a week; the choice of the person wins.
+DEFAULT_HORIZON = Horizon.TWO_MONTHS
+
+
 def preferences_of(user: User) -> DisplayPreference:
     """The person's preferences; the defaults, not saved, if they never changed any."""
     found: DisplayPreference | None = DisplayPreference.objects.filter(user=user).first()
-    return found or DisplayPreference(user=user)
+    return found or DisplayPreference(user=user, horizon_days=DEFAULT_HORIZON)
 
 
 def update_preferences(actor: AnyUser, **changes: Any) -> DisplayPreference:
@@ -64,7 +70,9 @@ def update_preferences(actor: AnyUser, **changes: Any) -> DisplayPreference:
     if unknown:
         raise ValueError(f"Cannot change: {', '.join(sorted(unknown))}")
     prefs: DisplayPreference
-    prefs, _created = DisplayPreference.objects.get_or_create(user=actor)
+    prefs, _created = DisplayPreference.objects.get_or_create(
+        user=actor, defaults={"horizon_days": DEFAULT_HORIZON}
+    )
     for field, value in changes.items():
         setattr(prefs, field, value)
     # Only what is sent is validated: a value stored behind the model's back (a language the
@@ -157,6 +165,37 @@ def _grouped(rows: list[Occurrence], group: str, day: datetime.date) -> list[Sec
     if later:
         sections.append(Section("upcoming", _("Coming up"), later))
     return sections
+
+
+def by_week(sections: list[Section], day: datetime.date) -> list[Section]:
+    """The web layout of To do by urgency: Overdue, This week, Later (docs/screens/today.md).
+
+    The API keeps the two sections of `today_sections` (Today, Coming up); the web joins them
+    and cuts them a week from today, so that a task due in a month shows under Later.
+    """
+    joined = [
+        row for section in sections if section.key in ("today", "upcoming") for row in section.rows
+    ]
+    if not joined:
+        return sections
+    end = day + datetime.timedelta(days=SUMMARY_WEEK_DAYS)
+    week = [row for row in joined if row.due_on is not None and row.due_on <= end]
+    later = [row for row in joined if row.due_on is None or row.due_on > end]
+    rebuilt: list[Section] = []
+    if week:
+        rebuilt.append(Section("week", _("This week"), week))
+    if later:
+        rebuilt.append(Section("later", _("Later"), later))
+    out: list[Section] = []
+    placed = False
+    for section in sections:
+        if section.key in ("today", "upcoming"):
+            if not placed:
+                out += rebuilt
+                placed = True
+            continue
+        out.append(section)
+    return out
 
 
 def today_sections(

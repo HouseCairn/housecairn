@@ -2,11 +2,11 @@
 {% load i18n tabs navigation live dates %}
 {% block head_title %}{% translate "Home" context "navigation" %}{% endblock head_title %}
 {% block content %}
-  <h1>{% translate "Home" context "navigation" %}</h1>
+  <h1>{{ home.name }}</h1>
   {% if rooms and not query and not reorder %}<p class="lead">{% blocktranslate count counter=rooms|length %}{{ counter }} room{% plural %}{{ counter }} rooms{% endblocktranslate %} · {% if late %}{% blocktranslate with count=late %}{{ count }} overdue{% endblocktranslate %}{% else %}{% translate "nothing overdue" %}{% endif %}</p>{% endif %}
   {% tab_bar "rooms" %}
   {% if query %}{% include "components/results_status.html" with count=results.count %}{% else %}{% include "components/results_status.html" with count=rooms|length %}{% endif %}
-  <div id="results">
+  <div id="results" class="home-tiles">
   {% if query %}
     {% include "rooms/_search_results.html" %}
   {% else %}

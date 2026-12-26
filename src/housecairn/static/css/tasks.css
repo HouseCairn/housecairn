@@ -36,9 +36,7 @@
   flex: none;
 }
 
-.task-row-overdue {
-  background: var(--hc-color-danger-soft);
-}
+/* A late row stays white: the red pill says it, and stands out on white (not on pink). */
 
 .task-pills {
   display: flex;

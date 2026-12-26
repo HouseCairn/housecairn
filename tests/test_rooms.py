@@ -224,7 +224,9 @@ class TestScreens:
         assert "Nothing planned" in listing.text
         detail = signed_in.get(url("detail", alice_home, room_id=owner_room.id))
         assert "Boiler" in detail.text
-        assert "Nothing noted yet" in detail.text
+        # What is empty is not drawn: no "nothing noted", no empty photos or items block.
+        assert "Nothing noted yet" not in detail.text
+        assert "No photo yet." not in detail.text
 
     def test_empty_list(self, signed_in: Client, alice_home: Home) -> None:
         assert "No room yet." in signed_in.get(url("list", alice_home)).text

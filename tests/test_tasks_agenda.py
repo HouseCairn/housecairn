@@ -100,7 +100,7 @@ def busy(alice: User, member: User, alice_home: Home, owner_room: Room, bathroom
 class TestPreferences:
     def test_defaults_until_a_change(self, alice: User) -> None:
         prefs = agenda.preferences_of(alice)
-        assert (prefs.today_group, prefs.horizon_days) == ("urgency", 7)
+        assert (prefs.today_group, prefs.horizon_days) == ("urgency", 60)
         assert (prefs.show_overdue, prefs.show_upcoming, prefs.show_season) == (True,) * 3
         assert DisplayPreference.objects.count() == 0
 
@@ -139,8 +139,16 @@ class TestToday:
         assert titles(sections) == {
             "overdue:Overdue": ["Late and urgent", "Late one"],
             "today:Today": ["Due today"],
-            "upcoming:Coming up": ["Due soon"],
-            "season:In season": ["Mow the lawn"],
+            "upcoming:Coming up": ["Due soon", "Due in a month", "Mow the lawn", "Heat the pipes"],
+        }
+
+    def test_the_web_cuts_the_coming_tasks_a_week_from_today(self, busy: Home, alice: User) -> None:
+        day = agenda.services.today()
+        sections = agenda.by_week(agenda.today_sections(busy, agenda.preferences_of(alice)), day)
+        assert titles(sections) == {
+            "overdue:Overdue": ["Late and urgent", "Late one"],
+            "week:This week": ["Due today", "Due soon"],
+            "later:Later": ["Due in a month", "Mow the lawn", "Heat the pipes"],
         }
 
     def test_hidden_tasks_stay_hidden_until_their_day(self, busy: Home, alice: User) -> None:
@@ -157,7 +165,11 @@ class TestToday:
         ]
         assert "Hidden for now" not in today
 
-    def test_the_horizon_widens_the_coming_section(self, busy: Home, alice: User) -> None:
+    def test_the_horizon_narrows_the_coming_section(self, busy: Home, alice: User) -> None:
+        agenda.update_preferences(alice, horizon_days=7)
+        sections = titles(agenda.today_sections(busy, agenda.preferences_of(alice)))
+        assert sections["upcoming:Coming up"] == ["Due soon"]
+        assert sections["season:In season"] == ["Mow the lawn"]
         agenda.update_preferences(alice, horizon_days=30)
         sections = titles(agenda.today_sections(busy, agenda.preferences_of(alice)))
         assert sections["upcoming:Coming up"] == ["Due soon", "Due in a month"]
@@ -183,7 +195,7 @@ class TestToday:
         assert list(sections)[-3:-1] == ["person:alice", "person:Nobody yet"]
 
     def test_by_calendar(self, busy: Home, alice: User) -> None:
-        agenda.update_preferences(alice, today_group="calendar")
+        agenda.update_preferences(alice, today_group="calendar", horizon_days=7)
         sections = agenda.today_sections(busy, agenda.preferences_of(alice))
         days = [s.day for s in sections if s.key == "day"]
         assert days == [TODAY, TODAY + 3 * DAY]
@@ -569,20 +581,24 @@ class TestApi:
         body = alice_api.get(api("home-today", busy)).json()
         assert body["preferences"] == {
             "today_group": "urgency",
-            "horizon_days": 7,
+            "horizon_days": 60,
             "show_overdue": True,
             "show_upcoming": True,
             "show_season": True,
             "language": "",
         }
-        assert [s["key"] for s in body["sections"]] == ["overdue", "today", "upcoming", "season"]
+        assert [s["key"] for s in body["sections"]] == ["overdue", "today", "upcoming"]
         overdue = body["sections"][0]
         assert overdue["title"] == "Overdue"
         assert [o["task_title"] for o in overdue["occurrences"]] == [
             "Late and urgent",
             "Late one",
         ]
-        alice_api.patch(api("display-preferences"), {"today_group": "calendar"}, format="json")
+        alice_api.patch(
+            api("display-preferences"),
+            {"today_group": "calendar", "horizon_days": 7},
+            format="json",
+        )
         days = alice_api.get(api("home-today", busy)).json()["sections"]
         assert [s["day"] for s in days if s["key"] == "day"] == [
             TODAY.isoformat(),
@@ -590,16 +606,16 @@ class TestApi:
         ]
 
     def test_preferences(self, alice_api: APIClient, api_client: APIClient, bob: User) -> None:
-        assert alice_api.get(api("display-preferences")).json()["horizon_days"] == 7
+        assert alice_api.get(api("display-preferences")).json()["horizon_days"] == 60
         changed = alice_api.patch(
             api("display-preferences"),
-            {"horizon_days": 60, "show_season": False},
+            {"horizon_days": 14, "show_season": False},
             format="json",
         )
         assert changed.status_code == 200
-        assert changed.json()["horizon_days"] == 60
+        assert changed.json()["horizon_days"] == 14
         assert changed.json()["show_season"] is False
-        assert alice_api.get(api("display-preferences")).json()["horizon_days"] == 60
+        assert alice_api.get(api("display-preferences")).json()["horizon_days"] == 14
         assert (
             alice_api.patch(
                 api("display-preferences"), {"horizon_days": 5}, format="json"
@@ -607,8 +623,8 @@ class TestApi:
             == 400
         )
         api_client.force_authenticate(bob)
-        assert api_client.get(api("display-preferences")).json()["horizon_days"] == 7
-        assert agenda.preferences_of(bob).horizon_days == 7
+        assert api_client.get(api("display-preferences")).json()["horizon_days"] == 60
+        assert agenda.preferences_of(bob).horizon_days == 60
 
     def test_a_token_reads_the_preferences_and_cannot_change_them(
         self, api_client: APIClient, alice: User, alice_home: Home
@@ -624,7 +640,7 @@ class TestApi:
         assert api_client.get(api("display-preferences")).status_code == 200
         changed = api_client.patch(api("display-preferences"), {"horizon_days": 60}, format="json")
         assert changed.status_code == 403
-        assert agenda.preferences_of(alice).horizon_days == 7
+        assert agenda.preferences_of(alice).horizon_days == 60
 
     def test_preferences_need_a_person(self, api_client: APIClient) -> None:
         assert api_client.get(api("display-preferences")).status_code in (401, 403)

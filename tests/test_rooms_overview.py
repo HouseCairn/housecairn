@@ -121,7 +121,7 @@ class TestScreen:
             due_on=task_services.today() + datetime.timedelta(days=30),
         )
         page = signed_in.get(listing(alice_home), HTTP_ACCEPT_LANGUAGE="fr").text
-        assert "<h1>Maison</h1>" in page
+        assert f"<h1>{alice_home.name}</h1>" in page
         assert "À jour" in page
         assert "Prochaine : Purger" in page
 

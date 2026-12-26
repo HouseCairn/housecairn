@@ -3,7 +3,7 @@
   <ul class="nav-list">
     <li>
       <a class="nav-link" href="{{ today_url }}"{% if nav_section == "todo" %} aria-current="page"{% endif %}{% with late=todo_late_count %}{% if late %} aria-label="{% blocktranslate count number=late %}To do, {{ number }} overdue{% plural %}To do, {{ number }} overdue{% endblocktranslate %}"{% endif %}{% endwith %}>
-        {% include "components/icon.html" with name="today" %}{% translate "To do" context "section" %}{% with late=todo_late_count %}{% if late %}<span class="nav-count" aria-hidden="true">{% if late > 99 %}99+{% else %}{{ late }}{% endif %}</span>{% endif %}{% endwith %}
+        {% include "components/icon.html" with name="tasks" %}{% translate "To do" context "section" %}{% with late=todo_late_count %}{% if late %}<span class="nav-count" aria-hidden="true">{% if late > 99 %}99+{% else %}{{ late }}{% endif %}</span>{% endif %}{% endwith %}
       </a>
     </li>
     <li>

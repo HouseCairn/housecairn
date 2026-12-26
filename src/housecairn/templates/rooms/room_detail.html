@@ -9,17 +9,15 @@
   </div>
   <div class="split">
   <div class="split-main">
-  {# What is to do first, then what describes the room, then its photos (docs/screens/room.md). #}
+  {# What is to do first (the rows of To do, the project of the room, one add), then what describes the room. Nothing empty is drawn: the other adds are in one fold (docs/screens/room.md). #}
   {% open_occurrences_for room as task_rows %}
-  {% if task_rows or can_write %}
-    <h2>{% translate "To do here" %}</h2>
-    {% if task_rows %}
-      <ul class="task-list">
-        {% for occurrence in task_rows %}{% include "tasks/_occurrence_row.html" %}{% endfor %}
-      </ul>
-    {% else %}
-      <p class="empty">{% translate "No task for this yet." %}</p>
-    {% endif %}
+  <h2>{% translate "To do here" %}</h2>
+  {% if task_rows %}
+    <ul class="task-list">
+      {% for occurrence in task_rows %}{% include "tasks/_occurrence_row.html" %}{% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">{% translate "No task for this yet." %}</p>
   {% endif %}
   {% for project, amounts in project_rows %}
     <a class="band" href="{% url_with_next 'projects:detail' home_id=home.id project_id=project.id %}">
@@ -31,66 +29,103 @@
       {% include "components/icon.html" with name="chevron" class="chevron" %}
     </a>
   {% endfor %}
-  {% if task_rows or can_write %}
-    {% if can_write %}
-      <a class="button button-secondary button-block" href="{% url_with_next 'tasks:create' home_id=home.id q_room=room.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a task" %}</a>
-      <a class="button button-secondary button-block" href="{% url_with_next 'tasks:templates' home_id=home.id q_room=room.id %}">{% translate "Add common tasks" %}</a>
-    {% endif %}
-  {% endif %}
-
-  {% if items or can_write %}
-    <h2>{% translate "Items" %}</h2>
-    {% if items %}
-      <ul class="card-list">
-        {% for item in items %}
-          <li>
-            <a class="row" href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=item.id %}">
-              <span class="row-body">
-                <span class="row-title">{{ item.name }}</span>
-                <span class="row-text">{{ item.get_kind_display }}{% if item.brand %} · {{ item.brand }}{% endif %}{% if item.warranty_ends_on %} · {% blocktranslate with date=item.warranty_ends_on|day %}warranty until {{ date }}{% endblocktranslate %}{% endif %}</span>
-              </span>
-              {% include "components/icon.html" with name="chevron" class="chevron" %}
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p class="empty">{% translate "No item in this room yet." %}</p>
-    {% endif %}
-    {% if can_write %}
-      <a class="button button-secondary button-block" href="{% url_with_next 'rooms:item-create' home_id=home.id room_id=room.id %}">{% translate "Add an item" %}</a>
-    {% endif %}
-  {% endif %}
-
-  {% if photos or categories or can_write %}
-  <h2>{% translate "Photos" %}</h2>
-  {% if categories %}
-    <nav class="chips" aria-label="{% translate 'Photo categories' %}">
-      <a class="chip" href="{% url 'rooms:detail' home_id=home.id room_id=room.id %}"{% if not category %} aria-current="page"{% endif %}>{% translate "All" %}</a>
-      {% for value, name in categories %}
-        <a class="chip" href="?category={{ value }}"{% if category == value %} aria-current="page"{% endif %}>{{ name }}</a>
-      {% endfor %}
-    </nav>
-  {% endif %}
-  {% if category == "behind_walls" %}<p class="small">{{ behind_walls_help }}</p>{% endif %}
-  {% if photos %}
-    {% include "rooms/_photos.html" with photos=photos label=room.name %}
-  {% elif category %}
-    <p class="empty">{% translate "No photo in this category." %}</p>
-  {% endif %}
-  {% if not photos and not categories %}
-    <p class="empty">{% translate "No photo yet." %}</p>
-  {% endif %}
   {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url 'rooms:room-photo-add' home_id=home.id room_id=room.id %}">{% translate "Add a photo" %}</a>
+    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:create' home_id=home.id q_room=room.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a task here" %}</a>
   {% endif %}
+
+  {% if items %}
+    <h2>{% translate "Items" %}</h2>
+    <ul class="card-list">
+      {% for item in items %}
+        <li>
+          <a class="row" href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=item.id %}">
+            <span class="row-body">
+              <span class="row-title">{{ item.name }}</span>
+              <span class="row-text">{{ item.get_kind_display }}{% if item.brand %} · {{ item.brand }}{% endif %}{% if item.warranty_ends_on %} · {% blocktranslate with date=item.warranty_ends_on|day %}warranty until {{ date }}{% endblocktranslate %}{% endif %}</span>
+            </span>
+            {% include "components/icon.html" with name="chevron" class="chevron" %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
   {% endif %}
+
+  {% if photos or categories %}
+    <h2>{% translate "Photos" %}</h2>
+    {% if categories %}
+      <nav class="chips" aria-label="{% translate 'Photo categories' %}">
+        <a class="chip" href="{% url 'rooms:detail' home_id=home.id room_id=room.id %}"{% if not category %} aria-current="page"{% endif %}>{% translate "All" %}</a>
+        {% for value, name in categories %}
+          <a class="chip" href="?category={{ value }}"{% if category == value %} aria-current="page"{% endif %}>{{ name }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    {% if category == "behind_walls" %}<p class="small">{{ behind_walls_help }}</p>{% endif %}
+    {% if photos %}
+      {% include "rooms/_photos.html" with photos=photos label=room.name %}
+    {% elif category %}
+      <p class="empty">{% translate "No photo in this category." %}</p>
+    {% endif %}
+  {% endif %}
+
+  {# Every other gesture, in one fold: none of them is the first thing to do in a room. #}
+  <details class="more-actions">
+    <summary>{% translate "More actions" %}</summary>
+    <div class="button-row">
+      {% if can_write %}
+        <a class="button button-secondary button-small" href="{% url_with_next 'tasks:templates' home_id=home.id q_room=room.id %}">{% translate "Add common tasks" %}</a>
+        <a class="button button-secondary button-small" href="{% url_with_next 'rooms:item-create' home_id=home.id room_id=room.id %}">{% translate "Add an item" %}</a>
+        <a class="button button-secondary button-small" href="{% url 'rooms:room-photo-add' home_id=home.id room_id=room.id %}">{% translate "Add a photo" %}</a>
+        <a class="button button-secondary button-small" href="{% url_with_next 'rooms:memory' home_id=home.id room_id=room.id %}">{% translate "Edit paint and coverings" %}</a>
+        <a class="button button-secondary button-small" href="{% url_with_next 'rooms:edit' home_id=home.id room_id=room.id %}">{% translate "Edit the room" %}</a>
+      {% endif %}
+      <a class="button button-secondary button-small" href="{% url_with_next 'budget:room' home_id=home.id room_id=room.id %}">{% translate "See the costs" %}</a>
+      {% load labels_extras %}{% object_tools "room" room %}
+      {% load logbook_extras %}{% claim_action "room" room %}
+    </div>
+  </details>
 
   </div>
   <div class="split-side">
+  {% if to_buy_rows %}
+    <h2>{% translate "To buy for this room" %}</h2>
+    <ul class="card-list">
+      {% for row in to_buy_rows %}
+        <li class="row to-buy-row">
+          <span class="row-body">
+            <a class="row-title" href="{% url_with_next 'stock:detail' home_id=home.id article_id=row.article.id %}">{{ row.article.name }}</a>
+            <span class="row-text">{% blocktranslate with stocked=row.article|amount:row.stock %}{{ stocked }} in stock{% endblocktranslate %}</span>
+            <span class="row-pills"><span class="pill pill-warning">{% blocktranslate with quantity=row.proposed|floatformat:"-2" %}get {{ quantity }}{% endblocktranslate %}</span></span>
+          </span>
+          {% if can_write %}{% include "stock/_bought_form.html" %}{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if room.has_memory %}
+  <h2>{% translate "Paint and coverings" %}</h2>
+  <section class="card">
+    <dl class="facts">
+      {% if room.paint_colour %}<div><dt>{% translate "Paint colour" %}</dt><dd>{{ room.paint_colour }}</dd></div>{% endif %}
+      {% if room.paint_brand %}<div><dt>{% translate "Paint brand" %}</dt><dd>{{ room.paint_brand }}</dd></div>{% endif %}
+      {% if room.paint_reference %}<div><dt>{% translate "Paint reference" %}</dt><dd>{{ room.paint_reference }}</dd></div>{% endif %}
+      {% if room.paint_batch %}<div><dt>{% translate "Paint batch" %}</dt><dd>{{ room.paint_batch }}</dd></div>{% endif %}
+      {% paint_article_of room as paint %}
+      {% if paint %}<div><dt>{% translate "Paint left in stock" %}</dt><dd><a href="{% url_with_next 'stock:detail' home_id=home.id article_id=paint.id %}">{{ paint.name }}</a> · {{ paint|amount:paint.quantity }}{% if paint.storage_location %} · {{ paint.storage_location }}{% endif %}</dd></div>{% endif %}
+      {% if room.floor_covering %}<div><dt>{% translate "Floor covering" %}</dt><dd>{{ room.floor_covering }}</dd></div>{% endif %}
+      {% if room.wall_covering %}<div><dt>{% translate "Wall covering" %}</dt><dd>{{ room.wall_covering }}</dd></div>{% endif %}
+      {% if room.memory_notes %}<div><dt>{% translate "Notes" %}</dt><dd class="prose">{{ room.memory_notes|linebreaksbr }}</dd></div>{% endif %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% load budget_extras %}{% room_budget room %}
+
   {% room_articles room as stock_rows %}
   {% if stock_rows %}
-  <h2>{% translate "Stock" %}</h2>
+  <details class="more-actions">
+    <summary>{% translate "Stock" %} ({{ stock_rows|length }})</summary>
     <ul class="card-list">
       {% for row in stock_rows %}
         <li>
@@ -104,48 +139,14 @@
         </li>
       {% endfor %}
     </ul>
+  </details>
   {% endif %}
-
-  {% if room.has_memory or can_write %}
-  <h2>{% translate "Paint and coverings" %}</h2>
-  <section class="card">
-    {% if room.has_memory %}
-      <dl class="facts">
-        {% if room.paint_colour %}<div><dt>{% translate "Paint colour" %}</dt><dd>{{ room.paint_colour }}</dd></div>{% endif %}
-        {% if room.paint_brand %}<div><dt>{% translate "Paint brand" %}</dt><dd>{{ room.paint_brand }}</dd></div>{% endif %}
-        {% if room.paint_reference %}<div><dt>{% translate "Paint reference" %}</dt><dd>{{ room.paint_reference }}</dd></div>{% endif %}
-        {% if room.paint_batch %}<div><dt>{% translate "Paint batch" %}</dt><dd>{{ room.paint_batch }}</dd></div>{% endif %}
-        {% paint_article_of room as paint %}
-        {% if paint %}<div><dt>{% translate "Paint left in stock" %}</dt><dd><a href="{% url_with_next 'stock:detail' home_id=home.id article_id=paint.id %}">{{ paint.name }}</a> · {{ paint|amount:paint.quantity }}{% if paint.storage_location %} · {{ paint.storage_location }}{% endif %}</dd></div>{% endif %}
-        {% if room.floor_covering %}<div><dt>{% translate "Floor covering" %}</dt><dd>{{ room.floor_covering }}</dd></div>{% endif %}
-        {% if room.wall_covering %}<div><dt>{% translate "Wall covering" %}</dt><dd>{{ room.wall_covering }}</dd></div>{% endif %}
-        {% if room.memory_notes %}<div><dt>{% translate "Notes" %}</dt><dd class="prose">{{ room.memory_notes|linebreaksbr }}</dd></div>{% endif %}
-      </dl>
-    {% else %}
-      <p class="small">{% translate "Nothing noted yet." %}</p>
-    {% endif %}
-    {% if can_write %}
-      <div class="button-row">
-        <a class="button button-secondary button-small" href="{% url_with_next 'rooms:memory' home_id=home.id room_id=room.id %}">{% translate "Edit paint and coverings" %}</a>
-      </div>
-    {% endif %}
-  </section>
-  {% endif %}
-
-    {% load budget_extras %}{% room_budget room %}
-
 
   <section class="card">
     <dl class="facts">
       <div><dt>{% translate "Type" %}</dt><dd>{{ room.get_kind_display }}</dd></div>
       {% if room.notes %}<div><dt>{% translate "Notes" %}</dt><dd class="prose">{{ room.notes|linebreaksbr }}</dd></div>{% endif %}
     </dl>
-    {% load labels_extras %}
-    <div class="button-row">
-      {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'rooms:edit' home_id=home.id room_id=room.id %}">{% translate "Edit the room" %}</a>{% endif %}
-      {% object_tools "room" room %}
-      {% load logbook_extras %}{% claim_action "room" room %}
-    </div>
   </section>
 
   </div>

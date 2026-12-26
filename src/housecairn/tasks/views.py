@@ -41,7 +41,7 @@ from housecairn.homes.models import Home
 from housecairn.homes.scoping import open_homes_for_request
 from housecairn.instance.middleware import asked_language
 from housecairn.projects import services as project_services
-from housecairn.projects.models import ProjectStatus
+from housecairn.projects.models import ProjectStatus, ProjectTask
 from housecairn.reports import services as report_services
 from housecairn.rooms import conf, overview
 from housecairn.rooms import services as room_services
@@ -52,7 +52,7 @@ from housecairn.tasks import agenda, costs, forms, in_place, services
 from housecairn.tasks import materials as material_services
 from housecairn.tasks.files import attachment_response
 from housecairn.tasks.forms.materials import BaseMaterialFormSet, MaterialLineForm
-from housecairn.tasks.models import Attachment, Occurrence, PaperKind, Status, Task
+from housecairn.tasks.models import OPEN_STATUSES, Attachment, Occurrence, PaperKind, Status, Task
 
 PAGE_SIZE = 30
 # The button "Add a line" of the materials, for the form without script.
@@ -822,15 +822,42 @@ SIDE_PROJECTS = 3
 SIDE_ROOMS = 6
 
 
-def _side_projects(home: Home) -> list[tuple[Any, Any]]:
-    """The projects going on, with their amounts: the second column of To do on a computer."""
+def _side_projects(home: Home) -> list[dict[str, Any]]:
+    """The projects going on: room, tasks done out of all, planned amount (second column)."""
     found = list(
-        project_services.search_projects(home).filter(
-            status__in=(ProjectStatus.IN_PROGRESS, ProjectStatus.PLANNED)
-        )[:SIDE_PROJECTS]
+        project_services.search_projects(home)
+        .filter(status__in=(ProjectStatus.IN_PROGRESS, ProjectStatus.PLANNED))
+        .prefetch_related("rooms")[:SIDE_PROJECTS]
     )
+    if not found:
+        return []
     totals = project_services.amounts_by_project(found)
-    return [(project, totals[project.id]) for project in found]
+    linked: dict[Any, int] = {}
+    for project_id in ProjectTask.objects.filter(
+        project__in=found, task__deleted_at__isnull=True
+    ).values_list("project_id", flat=True):
+        linked[project_id] = linked.get(project_id, 0) + 1
+    unfinished: dict[Any, set[Any]] = {}
+    for project_id, task_id in Occurrence.objects.filter(
+        task__project_link__project__in=found,
+        task__deleted_at__isnull=True,
+        status__in=OPEN_STATUSES,
+    ).values_list("task__project_link__project_id", "task_id"):
+        unfinished.setdefault(project_id, set()).add(task_id)
+    rows = []
+    for project in found:
+        total = linked.get(project.id, 0)
+        rooms = sorted(project.rooms.all(), key=lambda room: room.name.casefold())
+        rows.append(
+            {
+                "project": project,
+                "amounts": totals[project.id],
+                "room": rooms[0] if rooms else None,
+                "total": total,
+                "done": total - len(unfinished.get(project.id, ())),
+            }
+        )
+    return rows
 
 
 def _side_rooms(home: Home, day: datetime.date) -> list[tuple[Room, Any]]:
@@ -851,6 +878,8 @@ class TodayView(HomeTasksMixin, TemplateView):
         day = services.today()
         prefs = agenda.preferences_of(self.request.user)  # type: ignore[arg-type]
         sections = agenda.today_sections(self.home, prefs, day=day)
+        if prefs.today_group == "urgency":
+            sections = agenda.by_week(sections, day)
         report_services.mark_photo_reports(
             self.home, self.request.user, [row for section in sections for row in section.rows]
         )

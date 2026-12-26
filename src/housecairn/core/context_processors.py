@@ -247,11 +247,30 @@ def home_switcher(request: HttpRequest, section: str) -> dict[str, Any] | None:
     }
 
 
+def lone_home_name(request: HttpRequest) -> str:
+    """The name of the home on a phone's app bar, when there is no selector (one home only).
+
+    From two homes on, the selector names the home; with none, nothing is named.
+    """
+    user = getattr(request, "user", None)
+    if user is None or not user.is_authenticated:
+        return ""
+    from housecairn.homes import current
+
+    found = current.for_request(request)
+    if found.has_selector:
+        return ""
+    raw = _home_id(request)
+    home = found.find(raw) if raw else found.home
+    return home.name if home is not None else ""
+
+
 def shell(request: HttpRequest) -> dict[str, Any]:
     """Context of the application shell: the entry marked as current and the addresses."""
     section = nav_section(request)
     return {
         "home_switcher": home_switcher(request, section),
+        "lone_home_name": lone_home_name(request),
         "nav_section": BAR_ENTRY.get(section, ""),
         "section_root": is_section_root(request),
         "today_url": today_url(request),

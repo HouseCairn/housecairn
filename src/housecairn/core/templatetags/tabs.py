@@ -110,8 +110,8 @@ def _rooms(context: template.Context, request: HttpRequest, view: str) -> list[T
             reverse("rooms:items", kwargs=kwargs),
             view == "rooms:items",
         ),
-        Tab(_("Projects"), reverse("projects:list", kwargs=kwargs), False),
-        Tab(_("Costs"), reverse("budget:overview", kwargs=kwargs), False),
+        Tab(_("Projects"), reverse("projects:list", kwargs=kwargs), view == "projects:list"),
+        Tab(_("Costs"), reverse("budget:overview", kwargs=kwargs), view == "budget:overview"),
     ]
 
 
@@ -179,7 +179,7 @@ def _instance(context: template.Context, request: HttpRequest, view: str) -> lis
 
 _GROUPS = {
     "today": (pgettext_lazy("section", "To do"), _today),
-    "rooms": (_("Rooms"), _rooms),
+    "rooms": (pgettext_lazy("navigation", "Home"), _rooms),
     "projects": (_("Projects"), _projects),
     "home": (_("Home"), _home),
     "instance": (_("Instance administration"), _instance),

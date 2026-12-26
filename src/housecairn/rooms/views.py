@@ -30,6 +30,7 @@ from housecairn.projects.models import ACTIVE_STATUSES
 from housecairn.rooms import conf, forms, overview, services
 from housecairn.rooms.files import photo_response
 from housecairn.rooms.models import BEHIND_WALLS_HELP, Item, Photo, PhotoCategory, Room
+from housecairn.stock import to_buy
 from housecairn.tasks import agenda as tasks_agenda
 from housecairn.tasks import costs as tasks_costs
 from housecairn.tasks import services as tasks_services
@@ -182,6 +183,11 @@ class RoomDetailView(HomeRoomsMixin, TemplateView):
                 project_rows=[(project, totals[project.id]) for project in projects],
                 today=tasks_services.today(),
                 row_next=navigation.current_path(self.request),
+                to_buy_rows=[
+                    row
+                    for row in to_buy.rows_of(self.home)
+                    if any(each.pk == room.pk for each in row.rooms)
+                ],
                 photos=photos,
                 category=chosen,
                 categories=[

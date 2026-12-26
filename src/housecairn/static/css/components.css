@@ -1514,9 +1514,14 @@ progress.over::-moz-progress-bar {
   }
 }
 
-/* Home gives its tiles the width of a computer screen: five or six a row. */
+/* Home gives its tiles the width of a computer screen: five or six a row. The grid is in the
+   block the search swaps, so it is that block that takes the width. */
 @media (min-width: 56rem) {
-  .has-nav .content > .tile-grid {
+  .has-nav .content > .home-tiles {
+    max-width: none;
+  }
+
+  .has-nav .content > .home-tiles > .tile-grid {
     max-width: none;
     grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   }
@@ -1525,4 +1530,24 @@ progress.over::-moz-progress-bar {
 /* The second column of To do shows two tiles a row. */
 .tile-grid-side {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The gestures that are not the first thing to do on a page, in one fold. */
+.more-actions {
+  margin: var(--hc-space-4) 0;
+}
+
+.more-actions > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--hc-layout-touch-target);
+  cursor: pointer;
+  color: var(--hc-color-primary);
+  font-weight: var(--hc-font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more-actions[open] > summary {
+  margin-bottom: var(--hc-space-2);
 }
