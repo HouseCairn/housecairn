@@ -484,7 +484,7 @@ class TestTodayBanner:
         html = signed_in.get(
             reverse("tasks:today", kwargs={"home_id": alice_home.id})
         ).content.decode()
-        assert "1 stock item to buy before “Repaint”" in html
+        assert "1 item to buy for “Repaint”" in html
         assert url("list", alice_home) in html
 
 

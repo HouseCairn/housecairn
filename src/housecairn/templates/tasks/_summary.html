@@ -1,0 +1,11 @@
+{% load i18n %}{# The state of the home in one sentence (`summary`, agenda.today_summary): the ring says how much of what is open is not late. Presentation attributes, not a style: the CSP forbids inline style. #}
+<section class="summary{% if summary.late %} summary-late{% endif %}" aria-label="{% translate 'State of the home' %}">
+  <svg class="summary-ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+    <circle cx="18" cy="18" r="15" fill="none" stroke-width="4" class="summary-ring-track"/>
+    <circle cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" class="summary-ring-value" stroke-dasharray="{% widthratio summary.share_on_time 1 100 %} 100" transform="rotate(-90 18 18)" pathLength="100"/>
+  </svg>
+  <p class="summary-text">
+    <strong class="summary-title">{% if summary.late %}{% blocktranslate count counter=summary.late %}{{ counter }} thing overdue{% plural %}{{ counter }} things overdue{% endblocktranslate %}{% else %}{% translate "Everything is up to date" %}{% endif %}</strong>
+    <span class="summary-sub">{% blocktranslate count counter=summary.week %}{{ counter }} to do this week{% plural %}{{ counter }} to do this week{% endblocktranslate %}</span>
+  </p>
+</section>

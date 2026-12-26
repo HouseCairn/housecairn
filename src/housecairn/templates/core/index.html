@@ -2,22 +2,32 @@
 {% load i18n static %}
 {% block head_title %}{% translate "Welcome" %}{% endblock head_title %}
 {% block content %}
-  <section class="card hero">
-    <img src="{% static 'img/brand/housecairn-icon.svg' %}" alt="" width="80" height="80">
-    <h1>HouseCairn</h1>
-    <p class="lead">{% translate "Your home's upkeep, remembered for you." %}</p>
-    {% if user.is_authenticated %}
-      <a class="button" href="{% url 'homes:create' %}">{% translate "Add a home" %}</a>
-      <a class="button button-secondary" href="{% url 'homes:list' %}">{% translate "My homes" %}</a>
-    {% else %}
-      <a class="button" href="{% url 'account_login' %}">{% translate "Sign in" %}</a>
-    {% endif %}
-  </section>
   {% if user.is_authenticated %}
-    <section class="card" aria-labelledby="guide-card-title">
-      <h2 id="guide-card-title">{% translate "Guide" %}</h2>
-      <p>{% translate "New to HouseCairn? Try it on an example home, then delete it." %}</p>
-      <a class="button button-secondary" href="{% url 'guide:index' %}">{% translate "Open the guide" %}</a>
+    {# First use, and a person without a home: the promise, three lines, and the two ways in. #}
+    <section class="welcome" aria-labelledby="welcome-title">
+      <img class="welcome-art" src="{% static 'img/brand/housecairn-icon.svg' %}" alt="" width="120" height="120">
+      <p class="welcome-eyebrow">{% translate "Welcome" %}</p>
+      <h1 id="welcome-title" class="welcome-promise">{% translate "Your home's upkeep, remembered for you." %}</h1>
+      <ul class="welcome-points">
+        <li>{% include "components/icon.html" with name="today" %}<span>{% translate "What to do, room by room, at the right time" %}</span></li>
+        <li>{% include "components/icon.html" with name="today" %}<span>{% translate "Done in one tap, the next time plans itself" %}</span></li>
+        <li>{% include "components/icon.html" with name="today" %}<span>{% translate "What to buy before you run out" %}</span></li>
+      </ul>
+      <div class="welcome-actions">
+        <a class="button button-block" href="{% url 'homes:create' %}">{% translate "Add a home" %}</a>
+        <section aria-labelledby="guide-card-title">
+          <h2 id="guide-card-title" class="visually-hidden">{% translate "Guide" %}</h2>
+          <a class="button button-secondary button-block" href="{% url 'guide:index' %}">{% translate "See an example home" %}</a>
+        </section>
+        <a class="welcome-link" href="{% url 'homes:list' %}">{% translate "My homes" %}</a>
+      </div>
+    </section>
+  {% else %}
+    <section class="card hero">
+      <img src="{% static 'img/brand/housecairn-icon.svg' %}" alt="" width="80" height="80">
+      <h1>HouseCairn</h1>
+      <p class="lead">{% translate "Your home's upkeep, remembered for you." %}</p>
+      <a class="button" href="{% url 'account_login' %}">{% translate "Sign in" %}</a>
     </section>
   {% endif %}
 {% endblock content %}

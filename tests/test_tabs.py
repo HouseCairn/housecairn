@@ -67,8 +67,9 @@ class TestSectionTabs:
             ("rooms:items", "Equipment"),
         ]:
             html = signed_in.get(reverse(view, kwargs={"home_id": alice_home.id})).text
-            assert [t for t, _ in tabs_of(html)] == ["Rooms", "Equipment"]
+            assert [t for t, _ in tabs_of(html)] == ["Rooms", "Equipment", "Projects", "Costs"]
             assert current(html) == [label]
+            assert "tabs-chips" in html
 
     def test_the_stock_has_no_tabs(self, signed_in: Client, alice_home: Home) -> None:
         # It is an entry of the bar, not a tab of Home (docs/adr/0104).
@@ -116,6 +117,8 @@ class TestSectionTabs:
         ] == [
             "Pièces",
             "Équipements",
+            "Projets",
+            "Coûts",
         ]
         projects = signed_in.get(reverse("projects:list", kwargs=kwargs), headers=fr).text
         assert [t for t, _ in tabs_of(projects)] == ["En cours", "Idées", "Terminés"]

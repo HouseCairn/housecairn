@@ -221,7 +221,7 @@ class TestScreens:
     ) -> None:
         listing = signed_in.get(url("list", alice_home))
         assert "Living room" in listing.text
-        assert "1 item" in listing.text
+        assert "Nothing planned" in listing.text
         detail = signed_in.get(url("detail", alice_home, room_id=owner_room.id))
         assert "Boiler" in detail.text
         assert "Nothing noted yet" in detail.text

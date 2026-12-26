@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**To do and Home look as designed.** [To do](../../../screens/today.md) opens on the state of the home in one sentence (what is overdue, what falls this week), then one line for what is to buy, then the tasks. **Done** is a round button with a tick, and a repeated task says how often it comes back. On a computer a second column shows the projects going on and the rooms. [Home](../../../screens/rooms.md) shows each room as a tile with its icon, its state and its next task, and its views (Rooms, Equipment, Projects, Costs) as round buttons. The column of a computer puts **Add** first and counts what is overdue and what is to buy, under the logo and its tagline. The **Add a task** button of To do is gone, the **+** adds it; the tabs and **Report a problem** moved below the tasks, and the search of Home below the tiles. A [room](../../../screens/room.md) puts its tasks first, with the project it belongs to, and on a computer the paint, the stock and the costs in a second column. [Stock](../../../screens/stock.md) has **To buy** and all the stock side by side, and the [welcome](../../../screens/start-page.md) of a person without a home shows the promise, three lines and two ways in."
+msgstr "**À faire et Maison suivent la maquette.** [À faire](../../../screens/today.md) s'ouvre sur l'état du logement en une phrase (ce qui est en retard, ce qui tombe cette semaine), puis une ligne pour ce qu'il faut racheter, puis les tâches. **Fait** est un bouton rond avec une coche, et une tâche répétée dit à quelle fréquence elle revient. Sur ordinateur, une seconde colonne montre les projets en cours et les pièces. [Maison](../../../screens/rooms.md) montre chaque pièce en tuile avec son icône, son état et sa prochaine tâche, et ses vues (Pièces, Équipements, Projets, Coûts) en boutons ronds. La colonne d'un ordinateur met **Ajouter** en tête et compte ce qui est en retard et ce qu'il faut racheter, sous le logo et son accroche. Le bouton **Ajouter une tâche** d'À faire a disparu, le **+** l'ajoute ; les onglets et **Signaler un problème** passent sous les tâches, et la recherche de Maison sous les tuiles. Une [pièce](../../../screens/room.md) met ses tâches d'abord, avec le projet dont elle fait partie, et sur ordinateur la peinture, le stock et les coûts dans une seconde colonne. Le [stock](../../../screens/stock.md) montre **À racheter** et tout le stock côte à côte, et l'[accueil](../../../screens/start-page.md) d'une personne sans logement montre la promesse, trois lignes et deux entrées."
+

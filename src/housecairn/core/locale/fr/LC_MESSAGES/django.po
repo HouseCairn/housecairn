@@ -212,8 +212,9 @@ msgstr "Tâches"
 msgid "History"
 msgstr "Historique"
 
-msgid "Rooms"
-msgstr "Pièces"
+msgctxt "navigation"
+msgid "Home"
+msgstr "Maison"
 
 msgctxt "tab"
 msgid "Equipment"
@@ -350,6 +351,9 @@ msgstr "Calendrier"
 msgctxt "tasks"
 msgid "All"
 msgstr "Toutes"
+
+msgid "Rooms"
+msgstr "Pièces"
 
 msgid "In progress"
 msgstr "En cours"
@@ -616,14 +620,20 @@ msgstr "Liens"
 msgid "(opens in a new tab)"
 msgstr "(s'ouvre dans un nouvel onglet)"
 
+msgid "What to do, room by room, at the right time"
+msgstr "Ce qu'il faut faire, pièce par pièce, au bon moment"
+
+msgid "Done in one tap, the next time plans itself"
+msgstr "Fait en un geste, la prochaine fois se planifie seule"
+
+msgid "What to buy before you run out"
+msgstr "Ce qu'il faut racheter avant d'en manquer"
+
 msgid "Add a home"
 msgstr "Ajouter un logement"
 
-msgid "New to HouseCairn? Try it on an example home, then delete it."
-msgstr "Vous découvrez HouseCairn ? Essayez-le sur un logement d'exemple, puis supprimez-le."
-
-msgid "Open the guide"
-msgstr "Ouvrir le guide"
+msgid "See an example home"
+msgstr "Voir une maison d'exemple"
 
 msgid "API, external calendar, QR labels, administration"
 msgstr "API, calendrier externe, étiquettes QR, administration"
@@ -676,6 +686,9 @@ msgstr "Supprimer mon compte"
 msgid "Erase your account and your data. You confirm on the next page."
 msgstr "Effacer votre compte et vos données. Vous confirmez à la page suivante."
 
+msgid "The upkeep logbook for your home"
+msgstr "Le carnet d'entretien de la maison"
+
 msgid "Help for this page"
 msgstr "Aide sur cette page"
 
@@ -694,9 +707,11 @@ msgstr "Langue"
 msgid "Main navigation"
 msgstr "Navigation principale"
 
-msgctxt "navigation"
-msgid "Home"
-msgstr "Maison"
+#, python-format
+msgid "To do, %(number)s overdue"
+msgid_plural "To do, %(number)s overdue"
+msgstr[0] "À faire, %(number)s en retard"
+msgstr[1] "À faire, %(number)s en retard"
 
 #, python-format
 msgid "Stock, %(number)s to buy"

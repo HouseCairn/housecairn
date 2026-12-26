@@ -148,7 +148,7 @@ class TestUndo:
         body = response.content.decode()
         assert body.lstrip().startswith('<div class="undo-banner"><span>Undone.</span></div>')
         assert f'<li id="occ-{owner_occurrence.id}" hx-swap-oob="true"' in body
-        assert 'class="button-small button-done" autofocus' in body
+        assert re.search(r'<button type="submit" class="check[^"]*" autofocus', body)
         owner_occurrence.refresh_from_db()
         assert owner_occurrence.status == Status.PLANNED
         assert services.open_occurrence_of(owner_task) == owner_occurrence

@@ -143,7 +143,7 @@ LABELS: dict[str, Any] = {
     "tasks:detail": Record("tasks.Task", "task_id", "title"),
     "tasks:contractors": _("Contractors"),
     "tasks:contractor-detail": Record("tasks.Contractor", "contractor_id", "name"),
-    "rooms:list": _("Rooms"),
+    "rooms:list": pgettext_lazy("navigation", "Home"),
     "rooms:items": pgettext_lazy("tab", "Equipment"),
     "rooms:search": pgettext_lazy("screen", "Search"),
     "rooms:detail": Record("rooms.Room", "room_id", "name"),

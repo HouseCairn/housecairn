@@ -7,14 +7,14 @@ back and how to close it.
 
 ## Add a task
 
-**To do** in the navigation, then **Add a task**. From the page of a room or of an
+The **+** of the navigation, then **A task**. From the page of a room or of an
 item, **Add a task** already knows where the task belongs. Everything else is in the
 sections of the [form](../screens/task-form.md), opened only when needed. Photos and
 files (a photo of the label, the manual in PDF) can be added right away.
 
 ## Done, in one tap
 
-**Done** is on every row of the list and on the page of every task, one-time or
+**Done**, a round button with a tick, is on every row of the list and on the page of every task, one-time or
 repeating. The occurrence is closed today and, if the task repeats, the next one
 appears at once. A banner offers **Undo**: it brings the task back exactly as it was
 and removes the occurrence that was created. Once you have worked on that next

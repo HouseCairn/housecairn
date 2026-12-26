@@ -390,28 +390,6 @@ msgstr "Photo ajoutée."
 msgid "Photo deleted."
 msgstr "Photo supprimée."
 
-msgid "Also in this home"
-msgstr "Dans ce logement aussi"
-
-msgctxt "tab"
-msgid "Equipment"
-msgstr "Équipements"
-
-msgid "Appliances and surfaces, with their warranty and tasks"
-msgstr "Appareils et revêtements, avec leur garantie et leurs tâches"
-
-msgid "Projects"
-msgstr "Projets"
-
-msgid "Several tasks and a budget"
-msgstr "Plusieurs tâches et un budget"
-
-msgid "Costs"
-msgstr "Coûts"
-
-msgid "Planned, committed and paid"
-msgstr "Prévu, engagé et payé"
-
 msgid "Purchase price"
 msgstr "Prix d'achat"
 
@@ -447,6 +425,23 @@ msgstr "Équipements"
 #, python-format
 msgid "Nothing matches “%(query)s”."
 msgstr "Rien ne correspond à « %(query)s »."
+
+#, python-format
+msgid "%(count)s overdue"
+msgstr "%(count)s en retard"
+
+msgid "Soon"
+msgstr "Bientôt"
+
+msgid "Up to date"
+msgstr "À jour"
+
+#, python-format
+msgid "Next: %(title)s, %(day)s"
+msgstr "Prochaine : %(title)s, %(day)s"
+
+msgid "Nothing planned"
+msgstr "Rien de prévu"
 
 #, python-format
 msgid "ended on %(date)s"
@@ -609,6 +604,10 @@ msgstr "Ajouter l'équipement"
 msgid "Delete the item"
 msgstr "Supprimer l'équipement"
 
+msgctxt "tab"
+msgid "Equipment"
+msgstr "Équipements"
+
 msgid "Search by name, brand, model or serial number"
 msgstr "Rechercher par nom, marque, modèle ou numéro de série"
 
@@ -651,17 +650,30 @@ msgstr "%(name)s est retiré et garde sa fiche. Ses tâches ouvertes passent au 
 msgid "Upload"
 msgstr "Envoyer"
 
-msgid "Type"
-msgstr "Type"
-
-msgid "Edit the room"
-msgstr "Modifier la pièce"
+#, python-format
+msgid "Part of the project: %(title)s"
+msgstr "Fait partie du projet : %(title)s"
 
 msgid "Add common tasks"
 msgstr "Ajouter des tâches courantes"
 
 msgid "No item in this room yet."
 msgstr "Pas encore d'équipement dans cette pièce."
+
+msgid "Photo categories"
+msgstr "Catégories de photos"
+
+msgid "All"
+msgstr "Toutes"
+
+msgid "No photo in this category."
+msgstr "Aucune photo dans cette catégorie."
+
+msgid "Stock"
+msgstr "Stock"
+
+msgid "To buy"
+msgstr "À racheter"
 
 msgid "Paint and coverings"
 msgstr "Peintures et revêtements"
@@ -693,20 +705,11 @@ msgstr "Rien de noté pour l'instant."
 msgid "Edit paint and coverings"
 msgstr "Modifier peintures et revêtements"
 
-msgid "Stock"
-msgstr "Stock"
+msgid "Type"
+msgstr "Type"
 
-msgid "To buy"
-msgstr "À racheter"
-
-msgid "Photo categories"
-msgstr "Catégories de photos"
-
-msgid "All"
-msgstr "Toutes"
-
-msgid "No photo in this category."
-msgstr "Aucune photo dans cette catégorie."
+msgid "Edit the room"
+msgstr "Modifier la pièce"
 
 msgid "Add the room"
 msgstr "Ajouter la pièce"
@@ -719,13 +722,13 @@ msgid "Home"
 msgstr "Maison"
 
 #, python-format
-msgid "%(counter)s task overdue"
-msgid_plural "%(counter)s tasks overdue"
-msgstr[0] "%(counter)s tâche en retard"
-msgstr[1] "%(counter)s tâches en retard"
+msgid "%(counter)s room"
+msgid_plural "%(counter)s rooms"
+msgstr[0] "%(counter)s pièce"
+msgstr[1] "%(counter)s pièces"
 
-msgid "Search rooms and items"
-msgstr "Rechercher des pièces et des équipements"
+msgid "nothing overdue"
+msgstr "rien en retard"
 
 #, python-format
 msgid "Move %(name)s up"
@@ -735,26 +738,6 @@ msgstr "Monter %(name)s"
 msgid "Move %(name)s down"
 msgstr "Descendre %(name)s"
 
-#, python-format
-msgid "%(count)s overdue"
-msgstr "%(count)s en retard"
-
-msgid "Soon"
-msgstr "Bientôt"
-
-msgid "Up to date"
-msgstr "À jour"
-
-#, python-format
-msgid "%(counter)s item"
-msgid_plural "%(counter)s items"
-msgstr[0] "%(counter)s équipement"
-msgstr[1] "%(counter)s équipements"
-
-#, python-format
-msgid "Next: %(title)s, %(day)s"
-msgstr "Prochaine : %(title)s, %(day)s"
-
 msgid "No room yet."
 msgstr "Pas encore de pièce."
 
@@ -763,6 +746,9 @@ msgstr "Terminé"
 
 msgid "Change the order"
 msgstr "Changer l'ordre"
+
+msgid "Search rooms and items"
+msgstr "Rechercher des pièces et des équipements"
 
 msgid "What you won't see once the work is done."
 msgstr "Ce qu'on ne voit plus une fois les travaux finis."

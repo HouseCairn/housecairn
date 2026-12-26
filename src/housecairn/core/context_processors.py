@@ -183,6 +183,38 @@ def _stock_to_buy_count(request: HttpRequest) -> int:
     return to_buy.count(home) if home is not None else 0
 
 
+def todo_late_count(request: HttpRequest) -> Callable[[], int]:
+    """The number on the To do entry: the tasks that are late in the home of the page.
+
+    A callable, like `stock_to_buy_count`: worked out once per request, and only where the
+    navigation is drawn. Nothing at zero.
+    """
+    memo: list[int] = []
+
+    def count() -> int:
+        if not memo:
+            memo.append(_todo_late_count(request))
+        return memo[0]
+
+    return count
+
+
+def _todo_late_count(request: HttpRequest) -> int:
+    user = getattr(request, "user", None)
+    if user is None or not user.is_authenticated:
+        return 0
+    from housecairn.homes import current
+    from housecairn.tasks import services
+
+    found = current.for_request(request)
+    raw = _home_id(request)
+    home = found.find(raw) if raw else found.home
+    if home is None:
+        return 0
+    day = services.today()
+    return services.open_occurrences(home, day=day).filter(due_on__lt=day).count()
+
+
 def home_switcher(request: HttpRequest, section: str) -> dict[str, Any] | None:
     """The selector of the current home in the app bar: from two homes on, else None.
 
@@ -226,6 +258,7 @@ def shell(request: HttpRequest) -> dict[str, Any]:
         "rooms_url": rooms_url(request),
         "stock_url": stock_url(request),
         "stock_to_buy_count": stock_to_buy_count(request),
+        "todo_late_count": todo_late_count(request),
         "add_menu": add_menu.for_request(
             request,
             with_next=getattr(request, "resolver_match", None) is not None

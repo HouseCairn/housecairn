@@ -1,0 +1,13 @@
+{% load i18n navigation dates %}{# A room as a tile: its icon, its name, its state in a pill and its next task. `room`, `state` (rooms.overview.RoomState), `home`. A room with nothing dated says so and counts as up to date. #}
+<li class="tile tile-{% firstof state.state "ok" %}">
+  <a class="tile-link" href="{% url_with_next 'rooms:detail' home_id=home.id room_id=room.id %}">
+    {% with icon="room-"|add:room.kind %}<span class="tile-icon">{% include "components/icon.html" with name=icon %}</span>{% endwith %}
+    <span class="tile-name">{{ room.name }}</span>
+    <span class="tile-state">
+      {% if state.state == "late" %}<span class="pill pill-danger">{% blocktranslate with count=state.late %}{{ count }} overdue{% endblocktranslate %}</span>
+      {% elif state.state == "soon" %}<span class="pill pill-warning">{% translate "Soon" %}</span>
+      {% else %}<span class="pill pill-success">{% translate "Up to date" %}</span>{% endif %}
+    </span>
+    <span class="row-text tile-next">{% if state.next %}{% blocktranslate with title=state.next.task.title day=state.next.due_on|day %}Next: {{ title }}, {{ day }}{% endblocktranslate %}{% else %}{% translate "Nothing planned" %}{% endif %}</span>
+  </a>
+</li>

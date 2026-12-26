@@ -43,7 +43,8 @@ class TestRoomSheet:
     ) -> None:
         shown = headings(signed_in.get(room_page(alice_home, owner_room)).text)
         assert shown.index("To do here") < shown.index("Items") < shown.index("Photos")
-        assert shown.index("Paint and coverings") < shown.index("Photos")
+        # The paint, the stock and the costs stand in the side column, after the main one.
+        assert shown.index("Photos") < shown.index("Paint and coverings")
 
     def test_the_projects_of_the_room_are_listed(
         self, signed_in: Client, alice: User, alice_home: Home, owner_room: Room
@@ -55,13 +56,16 @@ class TestRoomSheet:
         page = signed_in.get(room_page(alice_home, owner_room)).text
         assert "Repaint the living room" in page
         assert "Elsewhere" not in page
-        shown = headings(page)
-        assert shown.index("To do here") < shown.index("Projects") < shown.index("Items")
+        assert (
+            page.index("To do here")
+            < page.index("Part of the project: Repaint")
+            < page.index("<h2>Items</h2>")
+        )
 
     def test_a_room_without_project_has_no_projects_block(
         self, signed_in: Client, alice_home: Home, owner_room: Room
     ) -> None:
-        assert "Projects" not in headings(signed_in.get(room_page(alice_home, owner_room)).text)
+        assert "Part of the project" not in signed_in.get(room_page(alice_home, owner_room)).text
 
     def test_a_reader_sees_no_empty_block(
         self, client: Client, reader: User, alice_home: Home, owner_room: Room

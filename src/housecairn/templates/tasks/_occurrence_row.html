@@ -7,7 +7,7 @@
       <span class="row-text">
         {% if occurrence.task.room %}{{ occurrence.task.room.name }}{% if occurrence.task.item %} · {{ occurrence.task.item.name }}{% endif %}{% elif occurrence.task.item %}{{ occurrence.task.item.name }}{% endif %}{% if show_person and occurrence.task.assignee %}{% if occurrence.task.room or occurrence.task.item %} · {% endif %}{{ occurrence.task.assignee|person }}{% endif %}
       </span>
-      {% if occurrence.is_open %}{% include "tasks/_due.html" %}{% if occurrence.taken_by %} <span class="pill pill-info">{% blocktranslate with person=occurrence.taken_by|person %}{{ person }} is on it{% endblocktranslate %}</span>{% endif %}{% if occurrence.task.has_report_photo %} <span class="pill pill-ghost">{% translate "Photo" context "reported problem" %}</span>{% endif %}{% else %}<span class="pill {% if occurrence.status == 'done' %}pill-success{% else %}pill-ghost{% endif %}">{{ occurrence.get_status_display }}</span>{% endif %}
+      {% if occurrence.is_open %}<span class="row-pills">{% include "tasks/_due.html" %}{% with repeat=occurrence.task|repeats %}{% if repeat %} <span class="pill pill-success">{% include "tasks/_template_interval.html" with template=repeat %}</span>{% endif %}{% endwith %}{% if occurrence.taken_by %} <span class="pill pill-info">{% blocktranslate with person=occurrence.taken_by|person %}{{ person }} is on it{% endblocktranslate %}</span>{% endif %}{% if occurrence.task.has_report_photo %} <span class="pill pill-ghost">{% translate "Photo" context "reported problem" %}</span>{% endif %}</span>{% else %}<span class="pill {% if occurrence.status == 'done' %}pill-success{% else %}pill-ghost{% endif %}">{{ occurrence.get_status_display }}</span>{% endif %}
     </span>
   </a>
   {% if can_write and occurrence.is_open %}
@@ -16,7 +16,7 @@
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ row_next }}">
       <input type="hidden" name="in_place" value="row">
-      <button type="submit" class="button-small button-done"{% if focus == "done" %} autofocus{% endif %}>{% translate "Done" context "task" %}<span class="visually-hidden"> {{ occurrence.task.title }}</span></button>
+      <button type="submit" class="check{% if occurrence.due_on and occurrence.due_on <= today %} check-urgent{% endif %}"{% if focus == "done" %} autofocus{% endif %}>{% include "components/icon.html" with name="today" %}<span class="visually-hidden">{% translate "Done" context "task" %} {{ occurrence.task.title }}</span></button>
     </form>
   {% endif %}
 </li>

@@ -40,8 +40,10 @@ from housecairn.homes import current
 from housecairn.homes.models import Home
 from housecairn.homes.scoping import open_homes_for_request
 from housecairn.instance.middleware import asked_language
+from housecairn.projects import services as project_services
+from housecairn.projects.models import ProjectStatus
 from housecairn.reports import services as report_services
-from housecairn.rooms import conf
+from housecairn.rooms import conf, overview
 from housecairn.rooms import services as room_services
 from housecairn.rooms.models import Item, Room
 from housecairn.rooms.views import HomeRoomsMixin
@@ -816,6 +818,30 @@ class OccurrenceEditView(HomeTasksMixin, FormView[Any]):
 # ---------- Today, My home, History, display preferences ----------
 
 
+SIDE_PROJECTS = 3
+SIDE_ROOMS = 6
+
+
+def _side_projects(home: Home) -> list[tuple[Any, Any]]:
+    """The projects going on, with their amounts: the second column of To do on a computer."""
+    found = list(
+        project_services.search_projects(home).filter(
+            status__in=(ProjectStatus.IN_PROGRESS, ProjectStatus.PLANNED)
+        )[:SIDE_PROJECTS]
+    )
+    totals = project_services.amounts_by_project(found)
+    return [(project, totals[project.id]) for project in found]
+
+
+def _side_rooms(home: Home, day: datetime.date) -> list[tuple[Room, Any]]:
+    """The first rooms of the home with their state: the tiles of the second column."""
+    rooms = list(room_services.rooms_of(home)[:SIDE_ROOMS])
+    if not rooms:
+        return []
+    summary = overview.overview(home, day=day)
+    return [(room, summary.rooms.get(room.id, overview.RoomState())) for room in rooms]
+
+
 class TodayView(HomeTasksMixin, TemplateView):
     """What to do in a home, laid out as the person asked (docs/adr/0037)."""
 
@@ -848,6 +874,9 @@ class TodayView(HomeTasksMixin, TemplateView):
                 show_person=prefs.today_group != "person",
                 today=day,
                 restock=agenda.restock_notice(self.home, day=day),
+                summary=agenda.today_summary(self.home, day=day),
+                side_projects=_side_projects(self.home),
+                side_rooms=_side_rooms(self.home, day),
                 row_next=navigation.current_path(self.request),
             ),
             **kwargs,
