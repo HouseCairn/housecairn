@@ -1,6 +1,0 @@
----
-orphan: true
-nosearch: true
----
-
-- **The other screens look as designed too.** [Projects](../../../screens/projects.md) show each project with its room, the tasks done out of all and what is planned, with one **Add a project** and the other gestures in a fold. A [project](../../../screens/project.md) has no empty block any more: what is empty is not drawn, adding is a plain link, and on a computer the page has two columns. [Costs](../../../screens/budget.md) open on two figures, a row of a table is a card on a phone and the pages use the width of a computer. [Equipment](../../../screens/equipment.md) and an [item](../../../screens/item.md) show their tasks as the rows of To do, with the actions in one fold. A [stock item](../../../screens/stock-item.md) has an icon and a fold for the gestures that are not the first thing to do. The page of the [home](../../../screens/home.md) puts its data tools and archive in folds. A [contractor](../../../screens/contractor.md) and a [problem](../../../screens/report.md) keep one button and a fold, and the lists of [contractors](../../../screens/contractors.md), [problems](../../../screens/reports.md) and the search, the [logbook](../../../screens/logbook.md) and the pages of [More](../../../screens/more.md) have their icon.

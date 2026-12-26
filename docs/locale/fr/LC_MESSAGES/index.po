@@ -45,11 +45,11 @@ msgstr "prévoir l'entretien annuel de la chaudière, avec son modèle et sa gar
 msgid "repaint the living room, with its quotes and its budget, planned, committed and paid."
 msgstr "repeindre le salon, avec ses devis et son budget, prévu, engagé et payé."
 
-msgid "**Alpha**"
-msgstr "**Alpha**"
+msgid "**Beta**"
+msgstr "**Bêta**"
 
-msgid "HouseCairn is released as 0.x versions and has not been used in a real home for any length of time yet: what it stores can still change between versions. Try it, and keep a backup of what you enter. These pages describe only what exists today."
-msgstr "HouseCairn est publié en versions 0.x et n'a pas encore servi longtemps dans une vraie maison : ce qu'il enregistre peut encore changer d'une version à l'autre. Essayez-le, et gardez une sauvegarde de ce que vous saisissez. Ces pages décrivent seulement ce qui existe aujourd'hui."
+msgid "HouseCairn is released as betas of version 1.0 and has not been used in a real home for any length of time yet: what it stores can still change between versions. Try it, and keep a backup of what you enter. These pages describe only what exists today."
+msgstr "HouseCairn est publié en versions bêta de la 1.0 et n'a pas encore servi longtemps dans une vraie maison : ce qu'il enregistre peut encore changer d'une version à l'autre. Essayez-le, et gardez une sauvegarde de ce que vous saisissez. Ces pages décrivent seulement ce qui existe aujourd'hui."
 
 msgid "[Get started](getting-started/index.md)"
 msgstr "[Démarrer](getting-started/index.md)"
@@ -110,4 +110,7 @@ msgstr "Le site, <https://housecairn.app/fr/>, présente le projet ; le code sou
 
 #~ msgid "**Plan your home's maintenance and renovation work, room by room.**"
 #~ msgstr "**Planifiez l'entretien et les travaux de votre maison, pièce par pièce.**"
+
+#~ msgid "**Alpha**"
+#~ msgstr "**Alpha**"
 

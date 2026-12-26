@@ -11,7 +11,7 @@ reminders, and what to buy. Projects and budget come second.
 [![Image](https://github.com/HouseCairn/housecairn/actions/workflows/image.yml/badge.svg?branch=main)](https://github.com/HouseCairn/housecairn/actions/workflows/image.yml?query=branch%3Amain)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HouseCairn/housecairn/badge)](https://securityscorecards.dev/viewer/?uri=github.com/HouseCairn/housecairn)
 [![License: AGPL-3.0-only](docs/assets/license-badge.svg)](LICENSE)
-![status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
+![status: beta](https://img.shields.io/badge/status-beta-orange.svg)
 [![Release](https://img.shields.io/github/v/release/HouseCairn/housecairn)](https://github.com/HouseCairn/housecairn/releases)
 [![Container image](https://img.shields.io/badge/image-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/HouseCairn/housecairn/pkgs/container/housecairn)
 [![Docs](https://img.shields.io/badge/docs-docs.housecairn.app-41BDF5)](https://docs.housecairn.app/)
@@ -21,7 +21,7 @@ reminders, and what to buy. Projects and budget come second.
 [![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/HouseCairn/home-assistant-housecairn)
 
 > [!WARNING]
-> HouseCairn is alpha software. Expect bugs and breaking changes between versions.
+> HouseCairn is beta software. Expect bugs and breaking changes between versions.
 > Back up your data before every upgrade.
 
 <p align="center">
@@ -113,10 +113,10 @@ reference, floor and wall).
 | Planned cost per task, and a budget for renovation projects | Yes | Manual | No | Partly |
 | Shared by a household, with roles | Yes | Partly | Partly | Yes |
 | Runs on your own server, with no tracking | Yes | Depends on the tool | Depends on the tool | Depends on the tool |
-| Made for a home, and simple to use | Yes (alpha) | Partly | Yes | No |
+| Made for a home, and simple to use | Yes (beta) | Partly | Yes | No |
 
 This describes each kind of tool in general: products differ. HouseCairn is
-alpha software and has not been used in a real home for long.
+beta software and has not been used in a real home for long.
 
 ## One example: descaling the espresso machine
 
@@ -227,9 +227,10 @@ default.
 
 ## Project status
 
-**Alpha: [v0.7.0](https://github.com/HouseCairn/housecairn/releases/tag/v0.7.0).**
+**Beta: [v1.0.0-beta.1](https://github.com/HouseCairn/housecairn/releases/tag/v1.0.0-beta.1);
+latest release: [v0.7.0](https://github.com/HouseCairn/housecairn/releases/tag/v0.7.0).**
 It has not been used in a real home for any length of time yet, and what it
-stores can still change shape between 0.x versions: try it, and keep a backup
+stores can still change shape between versions: try it, and keep a backup
 of what you enter. Released images are tagged `X.Y.Z`, `X.Y` and `latest`;
 beta pre-releases `X.Y.Z-beta.N` and `beta`, which never move `latest`;
 `edge` and `sha-<commit>` follow the `main` branch and are for testing only.
