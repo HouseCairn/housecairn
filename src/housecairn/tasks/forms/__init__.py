@@ -7,6 +7,7 @@ from housecairn.tasks.forms.occurrence import (
     AttachmentForm,
     CompletionForm,
     PostponeForm,
+    ReadingForm,
 )
 from housecairn.tasks.forms.preferences import PreferencesForm
 from housecairn.tasks.forms.task import TaskForm, repeat_summary
@@ -20,6 +21,7 @@ __all__ = [
     "MaterialSaveForm",
     "PostponeForm",
     "PreferencesForm",
+    "ReadingForm",
     "TaskForm",
     "repeat_summary",
 ]

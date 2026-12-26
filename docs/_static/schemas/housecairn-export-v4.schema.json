@@ -1023,6 +1023,39 @@
                         "null"
                       ],
                       "format": "date"
+                    },
+                    "usage_threshold": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^-?\\d+(\\.\\d+)?$"
+                    },
+                    "usage_unit": {
+                      "type": "string",
+                      "maxLength": 12,
+                      "enum": [
+                        "",
+                        "cubic_metre",
+                        "cycle",
+                        "hour",
+                        "litre",
+                        "use"
+                      ]
+                    },
+                    "usage_last": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^-?\\d+(\\.\\d+)?$"
+                    },
+                    "usage_last_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
                     }
                   },
                   "required": [
@@ -1047,7 +1080,11 @@
                     "season_start_month",
                     "series_start",
                     "title",
-                    "updated_at"
+                    "updated_at",
+                    "usage_last",
+                    "usage_last_at",
+                    "usage_threshold",
+                    "usage_unit"
                   ],
                   "additionalProperties": false
                 }
@@ -1203,6 +1240,10 @@
                       ],
                       "format": "date"
                     },
+                    "usage_used": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(\\.\\d+)?$"
+                    },
                     "follows": {
                       "type": [
                         "string",
@@ -1225,6 +1266,7 @@
                     "status_before",
                     "task",
                     "updated_at",
+                    "usage_used",
                     "visible_from"
                   ],
                   "additionalProperties": false
@@ -1279,6 +1321,83 @@
                     "occurrence",
                     "updated_at",
                     "wanted"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "usage_readings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "task": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "occurrence": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "value": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(\\.\\d+)?$"
+                    },
+                    "taken_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "counted": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(\\.\\d+)?$"
+                    },
+                    "source": {
+                      "type": "string",
+                      "maxLength": 4,
+                      "enum": [
+                        "api",
+                        "web"
+                      ]
+                    },
+                    "key": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "taken_by": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid",
+                      "description": "a person of `people`"
+                    }
+                  },
+                  "required": [
+                    "counted",
+                    "created_at",
+                    "id",
+                    "key",
+                    "occurrence",
+                    "source",
+                    "taken_at",
+                    "taken_by",
+                    "task",
+                    "updated_at",
+                    "value"
                   ],
                   "additionalProperties": false
                 }

@@ -329,6 +329,15 @@ def parse(f: models.Field[Any, Any], cell: str) -> Any:
     text = text.strip()
     if f.choices:
         return _choice(f, text)
+    if isinstance(f, models.DateTimeField):
+        # An instant, as the export writes it (ISO 8601 with its offset).
+        try:
+            instant = datetime.datetime.fromisoformat(text)
+        except ValueError:
+            raise ValueError(_("Give the date and time as YYYY-MM-DDTHH:MM+HH:MM.")) from None
+        if instant.tzinfo is None:
+            raise ValueError(_("Give the date and time as YYYY-MM-DDTHH:MM+HH:MM."))
+        return instant
     if isinstance(f, models.DateField):
         try:
             return datetime.date.fromisoformat(text)
@@ -658,9 +667,15 @@ def _create_contractor(actor: Any, home: Home, values: dict[str, Any]) -> models
 def _create_task(actor: Any, home: Home, values: dict[str, Any]) -> models.Model:
     from housecairn.tasks import services as tasks
 
+    from housecairn.tasks import usage
+
     # The date the series starts on is the date of its first occurrence.
     due_on = values.pop("series_start", None)
-    return tasks.create_task(actor, home, due_on=due_on, **values)
+    # The last reading of a task by use: the next one counts from it (docs/adr/0113).
+    last, last_at = values.pop("usage_last", None), values.pop("usage_last_at", None)
+    task = tasks.create_task(actor, home, due_on=due_on, **values)
+    usage.start_from(task, last, last_at)
+    return task
 
 
 # The heating season, no longer offered (docs/adr/0045, change of 2026-11-11), as an export
@@ -775,7 +790,7 @@ def _register() -> None:
             "tasks",
             Task,
             "title",
-            tasks.TASK_FIELDS | {"series_start"},
+            tasks.TASK_FIELDS | {"series_start", "usage_last", "usage_last_at"},
             _create_task,
             references={"room": "rooms", "item": "items", "contractor": "contractors"},
             label=gettext_lazy("Tasks"),

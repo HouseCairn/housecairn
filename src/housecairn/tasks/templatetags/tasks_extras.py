@@ -1,4 +1,5 @@
 import datetime
+from decimal import Decimal
 from typing import Any
 
 from django import template
@@ -11,7 +12,7 @@ from django.utils.translation import ngettext
 from housecairn.accounts.names import person_name
 from housecairn.core import navigation
 from housecairn.rooms.models import Item, Room
-from housecairn.tasks import durations, in_place, markup
+from housecairn.tasks import durations, in_place, markup, usage
 from housecairn.tasks.models import (
     OPEN_STATUSES,
     Attachment,
@@ -86,7 +87,10 @@ def repeat_summary(task: Task) -> str:
     """The rule of a task in a sentence, in the language of the interface."""
     n = task.repeat_interval
     unit = task.repeat_unit
+    threshold = task.usage_threshold
     if task.repeat_mode == RepeatMode.ONCE:
+        if threshold is not None:
+            return usage.rule_text(threshold, task.usage_unit, with_calendar=False)
         return _("Once")
     if task.repeat_mode == RepeatMode.FIXED:
         text = {
@@ -109,7 +113,21 @@ def repeat_summary(task: Task) -> str:
             "start": MONTHS[task.season_start_month],
             "end": MONTHS[task.season_end_month],
         }
+    if threshold is not None:
+        text += ". " + usage.rule_text(threshold, task.usage_unit, with_calendar=True)
     return text
+
+
+@register.simple_tag
+def use_of(task: Task, occurrence: Occurrence | None) -> usage.Progress | None:
+    """Where a task by use stands, for its page; None for a task that does not count use."""
+    return usage.progress(task, occurrence)
+
+
+@register.filter
+def use_amount(value: Decimal, unit: str) -> str:
+    """A quantity of use with its unit: "500 hours"."""
+    return usage.amount(value, unit)
 
 
 @register.simple_tag

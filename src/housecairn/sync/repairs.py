@@ -215,6 +215,7 @@ class Session:
         self._settle_open()
         self._done_when_marked()
         self._successor_dates()
+        self._usage_successors()
         if self.hemisphere:
             home = Home.objects.get(pk=self.home.pk)
             task_services.resync_seasons(home)
@@ -436,6 +437,32 @@ class Session:
             )
             if due is not None and row.due_on != due:
                 self._repair(row, {"due_on": due})
+
+    def _usage_successors(self) -> None:
+        """A task by use with no rule of the calendar, closed by a phone: its next time.
+
+        The phone reads such a task as done once (the threshold is the server's, docs/adr/0113)
+        and makes no successor; the web would, without a date. The server makes it here, with
+        the id of a successor (ADR 0077, need 2), as a change of its own.
+        """
+        for row in (
+            Occurrence.objects.filter(
+                pk__in=self._occurrences(),
+                status__in=CLOSED_STATUSES,
+                task__usage_threshold__isnull=False,
+                task__deleted_at__isnull=True,
+            )
+            .exclude(status_before="")
+            .select_related("task", "home")
+            .order_by("pk")
+        ):
+            task = row.task
+            if task.rule.repeats or Occurrence.objects.filter(follows=row).exists():
+                continue
+            if Occurrence.objects.filter(task=task, status__in=OPEN_STATUSES).exists():
+                continue
+            done_on = row.completed_on or day_of(clock.format_clock(self._stamp(row, "status")[0]))
+            task_services.spawn_next(row, done_on=done_on)
 
     # ---------- what the web derives ----------
 

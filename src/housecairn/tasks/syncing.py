@@ -4,7 +4,7 @@
 from typing import Any
 
 from housecairn.sync import files, rows
-from housecairn.tasks.models import Attachment, Contractor, MaterialDraw, Occurrence
+from housecairn.tasks.models import Attachment, Contractor, MaterialDraw, Occurrence, Task
 
 
 def attachment_file(attachment: Attachment) -> dict[str, Any]:
@@ -34,12 +34,19 @@ def register() -> None:
     # by the phone as well (docs/adr/0092).
     # Who takes a task in charge and the day of its appointment are kept by the server and
     # shown by the web and the API only; the protocol is unchanged (docs/adr/0110).
+    # The use counted for a time of a task by use is the server's as well (docs/adr/0113).
     rows.register(
         Occurrence,
         rows.Spec(
-            skip=frozenset({"taken_by", "appointment_on"}),
+            skip=frozenset({"taken_by", "appointment_on", "usage_used"}),
             read_only=frozenset({"planned_labour", "planned_material"}),
         ),
     )
     # The verdict on a contractor stays on the server as well.
     rows.register(Contractor, rows.Spec(skip=frozenset({"standing"})))
+    # A task by use, its threshold and its counter: shown by the web and the API only until the
+    # phone learns them; the protocol is unchanged (docs/adr/0113).
+    rows.register(
+        Task,
+        rows.Spec(skip=frozenset({"usage_threshold", "usage_unit", "usage_last", "usage_last_at"})),
+    )

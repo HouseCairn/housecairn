@@ -82,7 +82,19 @@
       {% if current and current.postponed_from %}<div><dt>{% translate "Postponed from" %}</dt><dd>{{ current.postponed_from|day }}</dd></div>{% endif %}
       {% if task.hide_days_before %}<div><dt>{% translate "Hidden until" %}</dt><dd>{% blocktranslate count counter=task.hide_days_before %}{{ counter }} day before the date{% plural %}{{ counter }} days before the date{% endblocktranslate %}</dd></div>{% endif %}
       {% if next_dates %}<div><dt>{% translate "Then" %}</dt><dd>{% for day in next_dates %}{{ day|day }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+      {% if use %}
+        {# By use (docs/adr/0113): the use of this time against the threshold, and the last reading. #}
+        <div data-use><dt>{% translate "Use since the last time" %}</dt><dd>{% blocktranslate with used=use.used|use_amount:use.unit threshold=use.threshold|use_amount:use.unit %}{{ used }} of {{ threshold }}{% endblocktranslate %}{% if use.reached %} <span class="pill pill-warning">{% translate "Reached" %}</span>{% endif %}</dd></div>
+        {% if use.last is not None %}<div><dt>{% translate "Last reading" %}</dt><dd>{{ use.last|use_amount:use.unit }} · {{ use.last_at|date:"SHORT_DATE_FORMAT" }}</dd></div>{% endif %}
+      {% endif %}
     </dl>
+    {% if use and can_write and reading_form %}
+      <form method="post" action="{% url 'tasks:reading-add' home_id=home.id task_id=task.id %}" class="reading-form">
+        {% csrf_token %}
+        {% include "tasks/_field.html" with field=reading_form.value %}
+        <button type="submit" class="button-secondary">{% translate "Save the reading" %}</button>
+      </form>
+    {% endif %}
   </section>
 
   {% if materials or can_write %}

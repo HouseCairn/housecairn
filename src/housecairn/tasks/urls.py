@@ -27,6 +27,11 @@ urlpatterns = [
         name="material-remove",
     ),
     path(
+        "tasks/<uuid:task_id>/readings/new/",
+        views.ReadingAddView.as_view(),
+        name="reading-add",
+    ),
+    path(
         "tasks/<uuid:task_id>/attachments/new/",
         views.AttachmentAddView.as_view(),
         name="attachment-add",
