@@ -1507,6 +1507,97 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "paperless_connections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "url": {
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "created_at",
+                    "enabled",
+                    "id",
+                    "updated_at",
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "paperless_documents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "item": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "document": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 128
+                    },
+                    "kind": {
+                      "type": "string",
+                      "maxLength": 10,
+                      "enum": [
+                        "",
+                        "invoice",
+                        "manual",
+                        "other",
+                        "proof",
+                        "warranty"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "created_at",
+                    "document",
+                    "id",
+                    "item",
+                    "kind",
+                    "title",
+                    "updated_at"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "additionalProperties": false

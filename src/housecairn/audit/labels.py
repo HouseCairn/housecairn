@@ -51,6 +51,8 @@ LABELS: dict[str, Promise] = {
     "photo.deleted": _("Photo deleted from %(title)s"),
     "attachment.added": _("File added to the task %(title)s"),
     "attachment.deleted": _("File deleted from the task %(title)s"),
+    "paperless.turned_on": _("Documents from Paperless-ngx turned on"),
+    "paperless.turned_off": _("Documents from Paperless-ngx turned off"),
     "calendar.feed_created": _("Calendar feed created"),
     "calendar.feed_regenerated": _("Calendar feed given a new address"),
     "calendar.feed_revoked": _("Calendar feed revoked"),

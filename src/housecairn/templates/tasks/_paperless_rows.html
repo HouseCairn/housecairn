@@ -1,0 +1,17 @@
+{% load i18n dates navigation %}{# The rows of the documents of Paperless-ngx kept as papers (docs/adr/0114), inside the list of a Papers block. `documents` (paper, link), `home`, `can_write`. #}
+{% for document, link in documents %}
+  <li>
+    {% if link %}<a class="row" href="{{ link }}" rel="noopener noreferrer nofollow" target="_blank">{% else %}<span class="row">{% endif %}
+      <span class="row-body">
+        <span class="row-title">{% if document.title %}{{ document.title }}{% else %}{% blocktranslate with number=document.document %}Document {{ number }}{% endblocktranslate %}{% endif %}</span>
+        <span class="row-text">{% if document.kind %}{{ document.get_kind_display }} · {% endif %}Paperless-ngx · {{ document.created_at|day }}</span>
+      </span>
+    {% if link %}</a>{% else %}</span>{% endif %}
+    {% if can_write %}
+      <form method="post" class="row-actions" action="{% url_with_next 'tasks:paperless-document-delete' home_id=home.id document_id=document.id %}">
+        {% csrf_token %}
+        <button type="submit" class="button-secondary button-small">{% translate "Take away" %}<span class="visually-hidden"> {% if document.title %}{{ document.title }}{% else %}{{ document.document }}{% endif %}</span></button>
+      </form>
+    {% endif %}
+  </li>
+{% endfor %}

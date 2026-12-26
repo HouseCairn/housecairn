@@ -4,7 +4,8 @@ The settings that are not a daily gesture, at `/more/advanced/`, from the last r
 [More](more.md). Each entry has its icon, a title and a line that says what it opens. The entries
 come in four groups, and the page leads back to More:
 
-- **Home**, about the home you are viewing: [QR labels](qr-labels.md), and **My homes**, which
+- **Home**, about the home you are viewing: [QR labels](qr-labels.md),
+  [Paperless-ngx](paperless.md) (documents kept in Paperless, off by default), and **My homes**, which
   lists your [homes](homes.md), to add one or open another.
 - **Me**: your [display preferences](display-preferences.md), the
   [calendar in another application](calendar.md) (secret feeds), [API tokens](api-tokens.md)

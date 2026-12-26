@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n navigation %}{# The connection of a home to Paperless-ngx (docs/adr/0114): off by default; a manager turns it on. What to set in Paperless shows once it is on. #}
+{% block head_title %}Paperless-ngx{% endblock head_title %}
+{% block content %}
+  {% url 'more-advanced' as parent %}{% back_link parent %}
+  <h1>Paperless-ngx</h1>
+  <p class="small">{% translate "Your documents in Paperless become papers of your equipment, never copied." %}</p>
+  {% if may_change %}
+    <form method="post" class="card">
+      {% csrf_token %}
+      {% include "components/form_errors.html" with form=form only %}
+      {{ form.as_p }}
+      <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
+    </form>
+  {% else %}
+    <p>{% if on %}{% translate "On: documents from Paperless-ngx arrive as papers." %}{% else %}{% translate "Off. A manager of the home can turn it on." %}{% endif %}</p>
+  {% endif %}
+  {% if on and may_change %}
+    <section class="card" aria-labelledby="paperless-setup">
+      <h2 id="paperless-setup">{% translate "In Paperless-ngx" %}</h2>
+      <ol class="small">
+        <li>{% url 'api-tokens:list' as tokens %}{% blocktranslate %}Create an <a href="{{ tokens }}">API token</a> for this home, with Post events only.{% endblocktranslate %}</li>
+        <li>{% translate "Add a custom field HouseCairn, of type URL, to each document." %} {% translate "Paste the address of the sheet of the equipment, or of the home:" %} <code>{{ example_target }}</code></li>
+        <li>{% translate "Add a workflow: triggers Document added and Document updated, action Webhook." %}</li>
+      </ol>
+      <p class="small"><strong>{% translate "Webhook address" %}</strong></p>
+      <p class="small"><code>{{ webhook }}</code></p>
+      <p class="small"><strong>{% translate "Parameters, sent as JSON" %}</strong></p>
+      <ul class="small">
+        <li><code>document</code> = <code>{% templatetag openvariable %} doc_id {% templatetag closevariable %}</code></li>
+        <li><code>title</code> = <code>{% templatetag openvariable %} doc_title {% templatetag closevariable %}</code></li>
+        <li><code>target</code> = <code>{% templatetag openvariable %} custom_fields | get_cf_value("HouseCairn", "") {% templatetag closevariable %}</code></li>
+      </ul>
+      <p class="small"><strong>{% translate "Header" %}</strong></p>
+      <p class="small"><code>Authorization</code> = <code>Bearer &lt;token&gt;</code></p>
+      {% translate "What Paperless-ngx sends" as summary %}{% translate "The number, the title and the place of the document; never the file. Leave Include document off." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
+    </section>
+  {% endif %}
+{% endblock content %}

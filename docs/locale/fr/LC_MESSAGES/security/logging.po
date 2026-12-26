@@ -508,6 +508,18 @@ msgstr "`attachment.deleted`"
 msgid "A file was deleted from a task: the title of the task."
 msgstr "Un fichier a été supprimé d'une tâche : le titre de la tâche."
 
+msgid "`paperless.turned_on`"
+msgstr "`paperless.turned_on`"
+
+msgid "A manager turned on the documents from Paperless-ngx. The address of Paperless is not kept in the log."
+msgstr "Un gestionnaire a activé les documents de Paperless-ngx. L'adresse de Paperless n'est pas gardée dans le journal."
+
+msgid "`paperless.turned_off`"
+msgstr "`paperless.turned_off`"
+
+msgid "A manager turned them off."
+msgstr "Un gestionnaire les a désactivés."
+
 msgid "`calendar.feed_created`"
 msgstr "`calendar.feed_created`"
 

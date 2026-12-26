@@ -245,6 +245,9 @@ PARITY: dict[str, tuple[str, ...]] = {
     "tasks:attachment": ("api-v1:home-attachment-content",),
     "tasks:attachment-thumbnail": ("api-v1:home-attachment-thumbnail",),
     "tasks:attachment-delete": ("api-v1:home-attachment-detail",),
+    # Documents of Paperless-ngx (docs/adr/0114): the setting, and taking a paper away.
+    "tasks:paperless": ("api-v1:home-paperless",),
+    "tasks:paperless-document-delete": ("api-v1:home-paperless-document-detail",),
 }
 
 # Web routes without business function, with the reason.

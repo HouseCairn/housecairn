@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Paperless-ngx"
+msgstr "Paperless-ngx"
+
+msgid "Whether a home receives its documents from [Paperless-ngx](https://docs.paperless-ngx.com/), at `/h/<home id>/paperless/`, from the **Paperless-ngx** row of the Home group of [Advanced settings](more-advanced.md). It is off until a manager turns it on."
+msgstr "Si un logement reçoit ses documents de [Paperless-ngx](https://docs.paperless-ngx.com/), à `/h/<home id>/paperless/`, depuis la ligne **Paperless-ngx** du groupe Logement des [réglages avancés](more-advanced.md). Désactivé tant qu'un gestionnaire ne l'active pas."
+
+msgid "**Receive documents from Paperless-ngx** turns the connection on or off."
+msgstr "**Recevoir les documents de Paperless-ngx** active ou désactive la connexion."
+
+msgid "**Address of Paperless-ngx** is where Paperless is, for example `https://paperless.example.com`; it is needed to turn on, since each paper links to its document there."
+msgstr "**Adresse de Paperless-ngx** dit où se trouve Paperless, par exemple `https://paperless.example.com` ; elle est nécessaire pour activer, puisque chaque papier renvoie à son document là-bas."
+
+msgid "**Save** keeps both. A member or a view-only member sees whether it is on, and changes nothing."
+msgstr "**Enregistrer** garde les deux. Un membre ou un membre en consultation voit si c'est activé, et ne change rien."
+
+msgid "Once it is on, **In Paperless-ngx** gives a manager what to set there: the address the webhook sends to, its parameters and its header. The steps are in the [Integrations](../integrations/index.md) page, under *Paperless-ngx*."
+msgstr "Une fois activé, **Dans Paperless-ngx** donne au gestionnaire ce qu'il faut y régler : l'adresse où envoie le webhook, ses paramètres et son en-tête. Les étapes sont sur la page [Intégrations](../integrations/index.md), sous *Paperless-ngx*."
+
+msgid "A document received shows in the **Papers** block of the [equipment](item.md) it was sent for, or of the [home](home.md), with its title, its type when one was sent, *Paperless-ngx* and the day it came. It opens in Paperless, in a new tab; HouseCairn keeps its number, never the file. **Take away** removes the paper; the document stays in Paperless, and the paper comes back the next time Paperless sends the document, at its next change; to keep it out, empty the `HouseCairn` field of the document in Paperless. While the connection is off, the papers already received stay, and nothing new comes in."
+msgstr "Un document reçu s'affiche dans le bloc **Papiers** de l'[équipement](item.md) pour lequel il a été envoyé, ou du [logement](home.md), avec son titre, son type quand il a été envoyé, *Paperless-ngx* et le jour de son arrivée. Il s'ouvre dans Paperless, dans un nouvel onglet ; HouseCairn garde son numéro, jamais le fichier. **Retirer** enlève le papier ; le document reste dans Paperless, et le papier revient la prochaine fois que Paperless envoie le document, à sa prochaine modification ; pour l'écarter, videz le champ `HouseCairn` du document dans Paperless. Tant que la connexion est désactivée, les papiers déjà reçus restent, et rien de nouveau n'arrive."
+
