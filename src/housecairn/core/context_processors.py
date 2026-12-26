@@ -6,6 +6,7 @@ The entry marked as current follows the tree of the application: a page belongs 
 entry whose root leads to it. Projects and Budget are pages of Home.
 """
 
+from collections.abc import Callable
 from typing import Any
 
 from django.http import HttpRequest
@@ -154,6 +155,37 @@ def stock_url(request: HttpRequest) -> str:
     return _entry(request, "stock:list", "stock")
 
 
+def stock_to_buy_count(request: HttpRequest) -> Callable[[], int]:
+    """The number on the Stock entry: what is to buy in the home of the page (docs/adr/0108).
+
+    A callable, which the template calls only where the navigation is drawn, and which works
+    the count out once per request: a page without the bar (sign-in, an error page) pays
+    nothing. The home is the one in the address, else the current home, among the open homes
+    of the person only; a role that only reads sees the same number.
+    """
+    memo: list[int] = []
+
+    def count() -> int:
+        if not memo:
+            memo.append(_stock_to_buy_count(request))
+        return memo[0]
+
+    return count
+
+
+def _stock_to_buy_count(request: HttpRequest) -> int:
+    user = getattr(request, "user", None)
+    if user is None or not user.is_authenticated:
+        return 0
+    from housecairn.homes import current
+    from housecairn.stock import to_buy
+
+    found = current.for_request(request)
+    raw = _home_id(request)
+    home = found.find(raw) if raw else found.home
+    return to_buy.count(home) if home is not None else 0
+
+
 def home_switcher(request: HttpRequest, section: str) -> dict[str, Any] | None:
     """The selector of the current home in the app bar: from two homes on, else None.
 
@@ -196,6 +228,7 @@ def shell(request: HttpRequest) -> dict[str, Any]:
         "today_url": today_url(request),
         "rooms_url": rooms_url(request),
         "stock_url": stock_url(request),
+        "stock_to_buy_count": stock_to_buy_count(request),
         "add_menu": add_menu.for_request(
             request,
             with_next=getattr(request, "resolver_match", None) is not None

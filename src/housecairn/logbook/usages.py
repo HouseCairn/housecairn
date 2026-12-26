@@ -1,4 +1,4 @@
-"""What each logbook is for, and the blocks it holds (docs/adr/0108).
+"""What each logbook is for, and the blocks it holds (docs/adr/0116).
 
 One generator, one PDF, several uses. A use chooses its blocks and their order; what is
 personal is left out of every use unless the person ticks the box (`content.Options`).
@@ -60,7 +60,7 @@ class Damage(models.TextChoices):
 
 
 # The deadline to declare each damage to the insurer in France, as Service-Public states it
-# (read on 2026-12-26; docs/adr/0108 has the pages). The contract may give longer, never less.
+# (read on 2026-12-26; docs/adr/0116 has the pages). The contract may give longer, never less.
 DEADLINES: dict[str, object] = {
     Damage.WATER: _(
         "In France, declare it to your insurer within 5 working days of finding it, "

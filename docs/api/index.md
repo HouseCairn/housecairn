@@ -177,7 +177,7 @@ web interface: every request only sees the homes of its user
   `"no_action"`) and `.../reopen/` need a role that writes. Reports are filtered with
   `status` (`open`, `task`, `resolved`, `no_action`, `closed`) and `mine=true`. A token needs `write` for every `POST`, printing
   included, and `read` for the rest.
-- **Logbook** ([ADR 0108](../adr/0108-one-logbook-pdf-with-uses-and-personal-data-left-out.md)):
+- **Logbook** ([ADR 0116](../adr/0116-one-logbook-pdf-with-uses-and-personal-data-left-out.md)):
   `POST /api/v1/homes/<home id>/logbook/` with `usage` (`sale`, `insurance`, `rental`, `year`,
   `emergency` or `claim`) answers the same PDF as the [screen](../screens/logbook.md).
   `personal` (`false` by default) includes the names, contacts, amounts, notes and photos;
@@ -187,7 +187,8 @@ web interface: every request only sees the homes of its user
 - **Stock** of a home: `/api/v1/homes/<home id>/articles/`, `.../suppliers/` and
   `.../movements/` ([ADR 0038](../adr/0038-stock-suppliers-and-movements.md)). Only
   `name` is required to create an article; its `quantity` is read-only, the sum of its
-  movements, `unit_price` is optional (a string with two decimals, or `null`), and `low` tells whether it is at or below its `threshold`. A movement is
+  movements, `unit_price` is optional (a string with two decimals, or `null`), `wanted_quantity` is the
+  quantity put on To buy by hand (`null` without one; any entry in stock clears it), and `low` tells whether it is at or below its `threshold`. A movement is
   created with `POST` (`kind` is `entry`, `exit` or `inventory`, with a `quantity`) and
   never changed or deleted. `compatible_items` takes item identifiers of the same home;
   `label` (multipart) sets the photo of the label and `GET .../articles/<id>/label/`

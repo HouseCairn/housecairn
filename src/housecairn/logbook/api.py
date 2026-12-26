@@ -1,4 +1,4 @@
-"""API v1 of the logbook: the same PDF as the screen (docs/adr/0108)."""
+"""API v1 of the logbook: the same PDF as the screen (docs/adr/0116)."""
 
 from typing import Any
 

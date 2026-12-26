@@ -113,6 +113,7 @@ class ArticleSerializer(serializers.ModelSerializer[Article]):
             "unit_label",
             "threshold",
             "unit_price",
+            "wanted_quantity",
             "quantity",
             "low",
             "compatible_items",

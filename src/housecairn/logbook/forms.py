@@ -1,4 +1,4 @@
-"""The choices of one logbook (docs/adr/0108)."""
+"""The choices of one logbook (docs/adr/0116)."""
 
 from typing import Any
 

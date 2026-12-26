@@ -99,6 +99,15 @@ class Article(HomeOwnedModel):
         validators=[NON_NEGATIVE],
         help_text=_("Goes to To buy at or below this quantity."),
     )
+    # The quantity someone asked to buy by hand: it puts the article in To buy whatever its
+    # stock, and an entry in stock clears it. Not a list: one number on the article.
+    wanted_quantity = quantity_field(
+        _("quantity to buy"),
+        null=True,
+        blank=True,
+        validators=[NON_NEGATIVE],
+        help_text=_("What was asked to buy, until it comes into stock."),
+    )
     # What one unit costs, in the currency of the home: the planned cost of a task that
     # lists the article is worked out from it (docs/adr/0062). The real price paid stays in
     # Sure; a supplier keeps its own last price.

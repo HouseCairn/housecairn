@@ -256,6 +256,12 @@ msgstr "`unit_price`"
 msgid "versions 2 and 3 made before 0.3.0"
 msgstr "versions 2 et 3 faites avant la 0.3.0"
 
+msgid "`wanted_quantity`"
+msgstr "`wanted_quantity`"
+
+msgid "every version, made before the release that adds it"
+msgstr "toutes les versions, faites avant la version qui l'ajoute"
+
 msgid "`items`"
 msgstr "`items`"
 

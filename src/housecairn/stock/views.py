@@ -26,7 +26,7 @@ from housecairn.homes.scoping import WebHomeScopedMixin
 from housecairn.rooms import conf
 from housecairn.rooms.models import Item
 from housecairn.rooms.services import items_of, rooms_of
-from housecairn.stock import forms, services
+from housecairn.stock import forms, services, to_buy
 from housecairn.stock.files import label_response
 from housecairn.stock.models import Article, Supplier
 from housecairn.tasks import materials as task_materials
@@ -102,20 +102,141 @@ class ArticleListView(HomeStockMixin, TemplateView):
             for article in services.search_articles(self.home, query, low=low)
         ]
         everything = not query and not low
+        on_the_list = to_buy.rows_of(self.home)
+        to_buy_rows = on_the_list if everything else []
+        undo = self.request.session.pop(UNDO_KEY, None) if everything else None
+        if undo is not None and undo.get("home") != str(self.home.pk):
+            undo = None
         return super().get_context_data(
             **self.page(
+                to_buy_rows=to_buy_rows,
+                to_buy_ids={row.article.pk for row in on_the_list},
+                to_buy_text=to_buy.as_text(to_buy_rows),
+                undo=undo,
                 rows=rows,
                 query=query,
                 low=low,
                 low_key="1" if low else "",
                 low_choices=[
                     ("", pgettext("stock filter", "All")),
-                    ("1", pgettext("stock filter", "To buy")),
+                    ("1", pgettext("stock filter", "Running low")),
                 ],
                 everything=everything,
             ),
             **kwargs,
         )
+
+
+# ---------- to buy ----------
+
+
+class ToBuyActionView(HomeStockMixin, View):
+    """An action of the To buy section: a POST from a row, then back to the section."""
+
+    require_write = True
+    http_method_names = ["post"]
+
+    def back(self) -> HttpResponse:
+        page = _url("list", home_id=self.home.id)
+        return redirect(navigation.stay(self.request, page))
+
+    def refuse(self, form: Any) -> HttpResponse:
+        for message in banner_messages(form):
+            messages.error(self.request, message)
+        return self.back()
+
+
+UNDO_KEY = "stock_to_buy_undo"
+
+
+class ToBuyBoughtView(ToBuyActionView):
+    """Bought: the quantity comes into the stock, which takes the item off the list."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        article = self.get_article()
+        form = forms.BoughtForm(request.POST)
+        if not form.is_valid():
+            return self.refuse(form)
+        wanted = article.wanted_quantity
+        try:
+            movement = to_buy.bought(
+                request.user,
+                article,
+                form.cleaned_data["quantity"],
+                seen=form.cleaned_data["seen"],
+            )
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            # The banner with Undo, shown once on the page that comes next.
+            request.session[UNDO_KEY] = {
+                "home": str(self.home.pk),
+                "movement": str(movement.pk),
+                "wanted": None if wanted is None else str(wanted),
+            }
+        return self.back()
+
+
+class ToBuyUndoView(ToBuyActionView):
+    """Undo: what a Bought wrote is taken back by an exit."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        movement = get_object_or_404(
+            services.movements_of(self.home).select_related("article"),
+            pk=kwargs["movement_id"],
+        )
+        form = forms.UndoBoughtForm(request.POST)
+        if not form.is_valid():
+            return self.refuse(form)
+        try:
+            done = to_buy.undo_bought(request.user, movement, wanted=form.cleaned_data["wanted"])
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            messages.success(request, _("Taken back.") if done else _("Already taken back."))
+        return self.back()
+
+
+class ToBuyWantView(ToBuyActionView):
+    """Put a stock item on To buy, from its page."""
+
+    def back(self) -> HttpResponse:
+        if self.request.POST.get("from") == "list":
+            page = _url("list", home_id=self.home.id)
+        else:
+            page = _url("detail", home_id=self.home.id, article_id=self.kwargs["article_id"])
+        return redirect(navigation.stay(self.request, page))
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        article = self.get_article()
+        form = forms.QuantityToBuyForm(request.POST)
+        if not form.is_valid():
+            return self.refuse(form)
+        try:
+            to_buy.want(request.user, article, form.cleaned_data["quantity"])
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            messages.success(request, _("Added to To buy."))
+        return self.back()
+
+
+class ToBuyAddView(ToBuyActionView):
+    """Something to restock: a stock item by its name, created when it does not exist."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        form = forms.RestockNameForm(request.POST)
+        if not form.is_valid():
+            return self.refuse(form)
+        try:
+            to_buy.want_by_name(
+                request.user, self.home, form.cleaned_data["name"], form.cleaned_data["quantity"]
+            )
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            messages.success(request, _("Added to To buy."))
+        return self.back()
 
 
 class ArticleFormMixin(HomeStockMixin, FormView[Any]):

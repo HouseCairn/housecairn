@@ -1,4 +1,4 @@
-"""The logbook set on A4 paper (docs/adr/0108).
+"""The logbook set on A4 paper (docs/adr/0116).
 
 The text is set in Bitstream Vera, the font that ships inside reportlab itself: embedded in
 the file (as a subset), so that every reader shows the accents of French, and nothing is
