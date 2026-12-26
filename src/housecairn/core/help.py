@@ -171,6 +171,8 @@ HELP_PAGES: dict[str, str] = {
     "tasks:attachment": "screens/task-files/",
     "tasks:attachment-thumbnail": "screens/task-files/",
     "tasks:attachment-delete": "screens/task-files/",
+    "tasks:paperless": "screens/paperless/",
+    "tasks:paperless-document-delete": "screens/paperless/",
     "tasks:material-save": "screens/task/",
     "tasks:material-remove": "screens/task/",
     "tasks:reading-add": "screens/task/",

@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from housecairn.tasks import contractor_views, views
+from housecairn.tasks import contractor_views, paperless_views, views
 
 app_name = "tasks"
 
@@ -37,6 +37,12 @@ urlpatterns = [
         name="attachment-add",
     ),
     path("papers/new/", views.AttachmentAddView.as_view(), name="home-paper-add"),
+    path("paperless/", paperless_views.PaperlessSettingsView.as_view(), name="paperless"),
+    path(
+        "paperless/documents/<uuid:document_id>/delete/",
+        paperless_views.PaperlessDocumentDeleteView.as_view(),
+        name="paperless-document-delete",
+    ),
     path(
         "items/<uuid:item_id>/papers/new/",
         views.AttachmentAddView.as_view(),

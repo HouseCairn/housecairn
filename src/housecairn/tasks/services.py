@@ -35,7 +35,7 @@ from housecairn.rooms.models import Item, Room
 from housecairn.rooms.services import _read_upload
 from housecairn.sync import ids
 from housecairn.sync import rows as changelog
-from housecairn.tasks import costs, durations, files, materials, recurrence, usage
+from housecairn.tasks import costs, durations, files, materials, paperless, recurrence, usage
 from housecairn.tasks.models import (
     MAX_ATTACHMENTS_PER_TASK,
     OPEN_STATUSES,
@@ -43,6 +43,7 @@ from housecairn.tasks.models import (
     Contractor,
     Occurrence,
     PaperKind,
+    PaperlessDocument,
     RepeatMode,
     Season,
     Status,
@@ -928,9 +929,11 @@ def add_attachment(
         raise ValidationError({"occurrence": _("This time does not belong to this task.")})
     if kind and kind not in PaperKind.values:
         raise ValidationError({"kind": _("This type of paper is not offered.")})
-    if Attachment.objects.filter(home=owner, task=task, item=item).count() >= (
-        MAX_ATTACHMENTS_PER_TASK
-    ):
+    kept = Attachment.objects.filter(home=owner, task=task, item=item).count()
+    if task is None:
+        # A document of Paperless is a paper of the equipment or of the home too (ADR 0114).
+        kept += PaperlessDocument.objects.filter(home=owner, item=item).count()
+    if kept >= MAX_ATTACHMENTS_PER_TASK:
         raise ValidationError(
             _("At most %(max)d papers for one task, one piece of equipment or the home."),
             params={"max": MAX_ATTACHMENTS_PER_TASK},
@@ -1042,6 +1045,8 @@ def erase_papers_of_items(items: models.QuerySet[Item]) -> None:
     doomed = list(papers)
     changelog.soft_delete(papers)
     _erase_files(doomed)
+    # Its documents in Paperless-ngx stay there; only their papers go (docs/adr/0114).
+    paperless.forget_documents_of_items(items)
 
 
 def _erase_files(attachments: list[Attachment]) -> None:

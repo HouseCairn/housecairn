@@ -92,6 +92,13 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                 _("Print stickers"),
                 icon="qr",
             ),
+            # Off by default; documents of Paperless become papers (docs/adr/0114).
+            Entry(
+                "Paperless-ngx",
+                reverse("tasks:paperless", kwargs=kwargs),
+                _("Documents kept in Paperless"),
+                icon="plug",
+            ),
         ]
     home.append(
         Entry(

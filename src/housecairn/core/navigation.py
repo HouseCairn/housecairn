@@ -177,6 +177,7 @@ LABELS: dict[str, Any] = {
     "reports:detail": Record("reports.Report", "report_id", "title"),
     "labels:list": _("QR labels"),
     "labels:detail": _("QR label"),
+    "tasks:paperless": "Paperless-ngx",
     "logbook:make": _("Logbook (PDF)"),
     "index": pgettext_lazy("section", "To do"),
     "more": _("More"),
@@ -334,6 +335,7 @@ PARENTS: dict[str, Callable[[dict[str, Any]], tuple[str, dict[str, Any]] | None]
     "budget:tasks": lambda kw: ("budget:overview", _home(kw)),
     "guide:scenario": lambda kw: ("guide:index", {}),
     "more-advanced": lambda kw: ("more", {}),
+    "tasks:paperless": lambda kw: ("more-advanced", {}),
     "api-tokens:new": lambda kw: ("api-tokens:list", {}),
     "api-tokens:revoke": lambda kw: ("api-tokens:list", {}),
 }

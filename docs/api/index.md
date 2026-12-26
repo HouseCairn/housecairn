@@ -115,6 +115,16 @@ web interface: every request only sees the homes of its user
   `other` or empty); `.../papers/` is the same files seen whole, with `item` (a piece of
   equipment) and a `task` that may be null: a paper of the home has neither. It takes
   `task`, `item` or neither at upload, and lists with `?task=`, `?item=` and `?occurrence=`.
+  Documents of **Paperless-ngx** ([ADR 0114](../adr/0114-documents-of-paperless-ngx-pushed-by-a-workflow.md)):
+  `POST .../paperless/webhook/` is what the workflow of Paperless sends (`document`, `target`,
+  optional `title` and `kind`, as JSON or as a form, never a file), for which a token with the
+  `events` scope is enough; `201` for a new paper, `200` for a document already received, with
+  the paper only (`id`, `document`, `created`); a target that is not the sheet of a piece of
+  equipment or of the home, of this home, is a 400, and a home that does not receive documents
+  answers 403 with the code `paperless_off`. `GET .../paperless/` says whether the home receives
+  them (`enabled`, `url`, `webhook`); `PUT` and `PATCH` are for a manager signed in, never a
+  token. `.../paperless-documents/` lists (`?item=`, `?home=true`), reads and deletes the papers
+  that are such documents (`item`, `document`, `title`, `kind`, `link`).
   Only `title` is required to create
   a task; `due_on` is the date of its open occurrence. `season` is `spring`, `summer`,
   `autumn`, `winter` (the months follow the `hemisphere` of the home), `custom`

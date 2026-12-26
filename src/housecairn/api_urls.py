@@ -35,6 +35,7 @@ from housecairn.reports import api as reports_api
 from housecairn.rooms import api as rooms_api
 from housecairn.stock import api as stock_api
 from housecairn.tasks import api as tasks_api
+from housecairn.tasks.api import paperless as paperless_api
 from housecairn.tasks.api.readings import ReadingCreateView
 from housecairn.tasks.api.templates import TemplateLibraryView
 
@@ -69,6 +70,7 @@ for prefix, viewset, basename in (
     ("movements", stock_api.MovementViewSet, "home-movement"),
     ("attachments", tasks_api.AttachmentViewSet, "home-attachment"),
     ("papers", tasks_api.PaperViewSet, "home-paper"),
+    ("paperless-documents", paperless_api.PaperlessDocumentViewSet, "home-paperless-document"),
     ("task-materials", tasks_api.MaterialViewSet, "home-task-material"),
     ("labels", labels_api.LabelViewSet, "home-label"),
     ("reports", reports_api.ReportViewSet, "home-report"),
@@ -161,6 +163,17 @@ urlpatterns = [
         "homes/<uuid:home_id>/readings/",
         ReadingCreateView.as_view(),
         name="home-reading-list",
+    ),
+    # Documents of Paperless-ngx (docs/adr/0114): the connection, and what its workflow sends.
+    path(
+        "homes/<uuid:home_id>/paperless/",
+        paperless_api.PaperlessConnectionView.as_view(),
+        name="home-paperless",
+    ),
+    path(
+        "homes/<uuid:home_id>/paperless/webhook/",
+        paperless_api.PaperlessWebhookView.as_view(),
+        name="home-paperless-webhook",
     ),
     path("homes/<uuid:home_id>/search/", rooms_api.SearchView.as_view(), name="home-search"),
     path("invitations/accept/", AcceptInvitationView.as_view(), name="invitation-accept"),

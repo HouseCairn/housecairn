@@ -1,8 +1,8 @@
 {% load i18n tasks_extras dates navigation %}{# The papers of the home itself: diagnostic reports, deeds, insurance (docs/adr/0106, 0109). `home`, `can_write`. A reader sees nothing when there are none. #}
-{% home_papers home as papers %}
-{% if papers or can_write %}
+{% home_papers home as papers %}{% paperless_papers home as documents %}
+{% if papers or documents or can_write %}
   <h2 id="papers">{% translate "Papers" %}</h2>
-  {% if papers %}
+  {% if papers or documents %}
     <ul class="card-list">
       {% for paper in papers %}
         <li>
@@ -20,6 +20,7 @@
           {% endif %}
         </li>
       {% endfor %}
+      {% include "tasks/_paperless_rows.html" %}
     </ul>
   {% endif %}
   {% if can_write %}
