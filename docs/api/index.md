@@ -198,7 +198,8 @@ web interface: every request only sees the homes of its user
   `.../thumbnail/` return the file. `received_on`, `warranty_insurer` and `attestation` (the id of
   a paper of the home) are read-only on a project; `POST .../projects/<id>/reception/` records or
   corrects the reception of the works (`received_on`, optional `insurer`, `terms` among 1, 2 and 10
-  years, optional `attestation` file, multipart) and `DELETE` takes it back
+  years, all three when left out; an empty list, in JSON only, asks for none, and multipart cannot send one;
+  optional `attestation` file, multipart) and `DELETE` takes it back
   ([ADR 0111](../adr/0111-reception-of-the-works-and-projects-to-start-from.md)).
   `project-links` takes a `url` (http or https) and an
   optional `title`; when the instance reads previews, the page is read once, by the background worker,

@@ -2,7 +2,7 @@
 
 The three terms are those of French law: the guarantee of completion (one year), the
 guarantee of good working order of the removable equipment (two years) and the ten-year
-guarantee of the builder. Nothing here says a home is in France: a person who lives
+guarantee of the contractor. Nothing here says a home is in France: a person who lives
 elsewhere unticks the terms that do not apply, and the reminder of each says whose rule it
 is and when its source was read.
 """
@@ -55,26 +55,35 @@ def reminder_day(end: datetime.date, today: datetime.date) -> datetime.date:
 
 
 def title(years: int, end: datetime.date, project: str) -> str:
-    """The title of a reminder; cut to the length a task allows, the project name first."""
-    head = _("%(warranty)s ends on %(day)s") % {
+    """The title of a reminder; cut to the length a task allows, the project name first.
+
+    The whole title is one translatable string, so a language puts its own punctuation
+    and word order around the project name.
+    """
+    text = _("%(warranty)s ends on %(day)s: %(project)s")
+    values = {
         "warranty": label(years),
         "day": date_format(end, "DATE_FORMAT"),
+        "project": "",
     }
-    room = MAX_TITLE - len(head) - 2
-    return f"{head}: {project[: max(room, 0)]}" if room > 0 else head[:MAX_TITLE]
+    room = MAX_TITLE - len(text % values)
+    if room <= 0:
+        return (text % values).rstrip(" :")[:MAX_TITLE]
+    values["project"] = project[:room]
+    return text % values
 
 
 def notes(years: int, end: datetime.date) -> str:
     """What the reminder says: the end, what to do, and whose rule it is."""
     what = {
-        1: _("Every defect that appeared during the first year is repaired by the builder."),
-        2: _("The builder repairs or replaces the removable equipment that fails in two years."),
-        10: _("The builder repairs the damage to the structure that appears in ten years."),
+        1: _("Every defect that appeared during the first year is repaired by the contractor."),
+        2: _("The contractor repairs or replaces the removable equipment that fails in two years."),
+        10: _("The contractor repairs the damage to the structure that appears in ten years."),
     }[years]
     day = date_format(end, "DATE_FORMAT")
     claim = _(
         "The warranty ends on %(day)s. %(what)s "
-        "To claim it, write to the builder by registered letter."
+        "To claim it, write to the contractor by registered letter."
     )
     source = _(
         "Rule of France, from Service-Public.fr (F2958, F2034), read on %(read)s. "

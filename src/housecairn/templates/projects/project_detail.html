@@ -170,7 +170,7 @@
       <section class="card">
         <dl class="facts">
           <div><dt>{% translate "Received on" %}</dt><dd>{{ reception.project.received_on|day }}</dd></div>
-          {% if reception.project.warranty_insurer %}<div><dt>{% translate "Insurer of the builder" %}</dt><dd>{{ reception.project.warranty_insurer }}</dd></div>{% endif %}
+          {% if reception.project.warranty_insurer %}<div><dt>{% translate "Insurer of the contractor" %}</dt><dd>{{ reception.project.warranty_insurer }}</dd></div>{% endif %}
           {% if reception.attestation %}<div><dt>{% translate "Attestation of insurance" %}</dt><dd><a href="{% url 'tasks:attachment' home_id=home.id attachment_id=reception.attestation.id %}" rel="noopener noreferrer">{{ reception.attestation.name }}</a></dd></div>{% endif %}
           {% for name, end in reception.ends %}<div><dt>{{ name }}</dt><dd>{% blocktranslate with day=end|day %}Ends {{ day }}{% endblocktranslate %}</dd></div>{% endfor %}
         </dl>

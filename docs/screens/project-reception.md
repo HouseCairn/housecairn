@@ -5,14 +5,14 @@ Records the day the works of a [project](project.md) were received
 project once a quote is accepted; open it again to correct it.
 
 - **Received on** is the day of the report of reception. It cannot be in the future.
-- **Insurer of the builder** is optional: the one written on the attestation.
+- **Insurer of the contractor** is optional: the one written on the attestation.
 - **Attestation of insurance** is optional: an image or a document, kept as a **warranty paper
   of the home** like any [paper](task-files.md); a new file replaces the old one, and the old
   one is erased.
 - **Remind me before the end of** ticks the warranties to be reminded of: one year (completion),
   two years (equipment) and ten years (structure). Each makes a task of the project, due a
   month before the warranty ends (today, if that day is past), whose notes say what the
-  warranty covers and to write to the builder by registered letter. A warranty that has already
+  warranty covers and to write to the contractor by registered letter. A warranty that has already
   ended gets none. These are the rules of France, from Service-Public.fr (pages F2958 and F2034,
   read on 26 December 2026); elsewhere, untick the terms that do not apply.
 

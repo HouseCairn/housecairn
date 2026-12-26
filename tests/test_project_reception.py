@@ -19,6 +19,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.test import Client
 from django.urls import reverse
+from django.utils import translation
 from rest_framework.test import APIClient
 
 from housecairn.accounts.models import User
@@ -92,7 +93,10 @@ class TestReceiving:
             assert link.task.title.endswith(f": {received.title}")
             assert "Service-Public.fr" in link.task.notes
             assert "Dec. 26, 2026" in link.task.notes
-        assert "Ten-year warranty (structure) ends on June 1, 2036" in found[10].task.title
+        assert (
+            found[10].task.title
+            == f"Ten-year warranty (structure) ends on June 1, 2036: {received.title}"
+        )
 
     def test_a_warranty_already_ended_has_no_reminder_and_one_near_its_end_is_due_today(
         self, alice: User, living_room_project: Project
@@ -123,6 +127,18 @@ class TestReceiving:
         project = services.create_project(alice, alice_home, title="x" * 200)
         services.receive_works(alice, project, received_on=RECEIVED)
         assert all(len(link.task.title) <= 200 for link in reminders(project).values())
+
+    def test_the_title_of_a_reminder_in_french_is_one_sentence_with_one_colon(
+        self, alice: User, alice_home: Home
+    ) -> None:
+        project = services.create_project(alice, alice_home, title="Rénovation du salon")
+        with translation.override("fr"):
+            title = warranties.title(1, datetime.date(2027, 6, 1), project.title)
+        assert (
+            title
+            == "Garantie de parfait achèvement (1 an), fin le 1 juin 2027 : Rénovation du salon"
+        )
+        assert title.count(":") == 1
 
     def test_a_date_in_the_future_or_a_term_not_offered_is_refused(
         self, alice: User, living_room_project: Project
@@ -188,6 +204,24 @@ class TestCorrecting:
         assert not Task.objects.filter(pk=found[2].task_id).exists()
         assert Task.objects.filter(pk=found[1].task_id).exists()
         assert not ProjectTask.objects.filter(task=found[1].task).exists()
+
+    def test_a_reminder_deleted_from_the_to_do_list_is_made_again_when_its_term_is_ticked(
+        self, alice: User, received: Project
+    ) -> None:
+        found = reminders(received)
+        task_services.delete_task(alice, found[2].task)
+        # The form no longer offers the term of a reminder that is gone.
+        assert sorted(
+            ProjectTask.objects.filter(
+                project=received, warranty_years__isnull=False, task__deleted_at__isnull=True
+            ).values_list("warranty_years", flat=True)
+        ) == [1, 10]
+        services.receive_works(alice, received, received_on=RECEIVED, terms=[1, 2, 10])
+        again = reminders(received)
+        assert sorted(again) == [1, 2, 10]
+        assert again[2].task.deleted_at is None
+        assert again[2].pk != found[2].pk
+        assert due_of(again[2].task) == datetime.date(2028, 6, 1) - datetime.timedelta(days=30)
 
     def test_a_new_attestation_replaces_the_old_one_and_erases_its_file(
         self, alice: User, received: Project, django_capture_on_commit_callbacks: Callable[..., Any]
@@ -305,7 +339,7 @@ class TestScreens:
         assert "Reception of the works" in html
         assert "Mutual A" in html
         assert "attestation.pdf" not in html  # the paper has a generic name
-        assert "Attestation of the builder&#x27;s insurance" in html
+        assert "Attestation of the contractor&#x27;s insurance" in html
         assert "June 1, 2036" in html
         assert "Edit the reception" not in html
         assert "Take the reception back" not in html
@@ -472,6 +506,14 @@ class TestApi:
         assert sorted(reminders(living_room_project)) == [1, 2, 10]
         assert client_of_alice.delete(address).json()["received_on"] is None
         assert not reminders(living_room_project)
+
+    def test_taking_back_a_reception_that_was_never_made_is_a_404_and_leaves_no_trace(
+        self, client_of_alice: APIClient, alice_home: Home, living_room_project: Project
+    ) -> None:
+        address = api("project-reception", alice_home, project_id=living_room_project.id)
+        before = AuditEvent.objects.count()
+        assert client_of_alice.delete(address).status_code == 404
+        assert AuditEvent.objects.count() == before
 
     def test_a_bad_body_is_a_400(
         self, client_of_alice: APIClient, alice_home: Home, living_room_project: Project

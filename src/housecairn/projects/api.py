@@ -11,6 +11,7 @@ from uuid import UUID
 from django.core.exceptions import PermissionDenied
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import models, transaction
+from django.http import Http404
 from django.http.response import HttpResponseBase
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import (
@@ -176,7 +177,7 @@ class ProjectSerializer(AmountsMixin, serializers.ModelSerializer[Project]):
         help_text="First and last month of the preferred season in the hemisphere of the home."
     )
     attestation = serializers.SerializerMethodField(
-        help_text="The id of the attestation of the builder's insurance, a paper of the home "
+        help_text="The id of the attestation of the contractor's insurance, a paper of the home "
         "(`papers`), or null: set by the reception of the works."
     )
 
@@ -245,15 +246,16 @@ class ReceptionSerializer(serializers.Serializer[Any]):
         required=False,
         allow_blank=True,
         default="",
-        help_text="The insurer of the builder, for the ten-year warranty.",
+        help_text="The insurer of the contractor, for the ten-year warranty.",
     )
     terms = serializers.ListField(
         child=serializers.ChoiceField(choices=list(WARRANTY_YEARS)),
         required=False,
         default=list(WARRANTY_YEARS),
         help_text="The warranties to be reminded of, in years: 1, 2 and 10 (the rules of France). "
-        "Each makes a task of the project, a month before the warranty ends; an empty list "
-        "makes none. The default is all three.",
+        "Each makes a task of the project, a month before the warranty ends. The default is all "
+        "three; an empty list makes none, in JSON only (multipart cannot send an empty list, "
+        "so a form that leaves it out gets all three).",
     )
     attestation = serializers.FileField(
         write_only=True,
@@ -364,6 +366,8 @@ class ProjectViewSet(
             raise PermissionDenied
         try:
             if request.method == "DELETE":
+                if project.received_on is None:
+                    raise Http404
                 project = services.clear_reception(request.user, project)
             else:
                 _check_size(request)

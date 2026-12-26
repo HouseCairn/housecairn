@@ -496,7 +496,9 @@ class ReceptionView(HomeProjectsMixin, FormView[forms.ReceptionForm]):
                 "insurer": project.warranty_insurer,
                 "terms": list(
                     ProjectTask.objects.filter(
-                        project=project, warranty_years__isnull=False
+                        project=project,
+                        warranty_years__isnull=False,
+                        task__deleted_at__isnull=True,
                     ).values_list("warranty_years", flat=True)
                 ),
             }

@@ -541,12 +541,17 @@ def _sync_warranty_reminders(
         for years in terms
         if warranties.ends_on(received_on, years) > today
     }
-    links = {
-        link.warranty_years: link
-        for link in ProjectTask.objects.filter(project=project, warranty_years__isnull=False)
+    found = list(
+        ProjectTask.objects.filter(project=project, warranty_years__isnull=False)
         .select_related("task")
         .order_by("created_at")
-    }
+    )
+    # A reminder deleted from the to-do list leaves its link behind: that link counts as
+    # no reminder at all, so a term still ticked makes a new one.
+    for link in found:
+        if link.task.deleted_at is not None:
+            detach_task(actor, link)
+    links = {link.warranty_years: link for link in found if link.task.deleted_at is None}
     for years, link in links.items():
         if years in wanted:
             continue
@@ -609,7 +614,7 @@ def receive_works(
             upload=attestation,
             home=project.home,
             kind=PaperKind.WARRANTY,
-            name=_("Attestation of the builder's insurance"),
+            name=_("Attestation of the contractor's insurance"),
         )
     project.save()
     changelog.saved(project, before)

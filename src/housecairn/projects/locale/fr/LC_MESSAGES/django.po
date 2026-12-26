@@ -118,8 +118,8 @@ msgstr "Choisissez une photo."
 msgid "Received on"
 msgstr "Reçu le"
 
-msgid "Insurer of the builder"
-msgstr "Assureur de l'entreprise"
+msgid "Insurer of the contractor"
+msgstr "Assureur de l'intervenant"
 
 msgid "Written on the attestation, for the ten-year warranty."
 msgstr "Inscrit sur l'attestation, pour la garantie décennale."
@@ -243,8 +243,8 @@ msgstr "la saison finit en"
 msgid "works received on"
 msgstr "travaux reçus le"
 
-msgid "insurer of the builder"
-msgstr "assureur de l'entreprise"
+msgid "insurer of the contractor"
+msgstr "assureur de l'intervenant"
 
 msgid "project"
 msgstr "projet"
@@ -369,8 +369,8 @@ msgstr "Cette garantie n'est pas proposée."
 msgid "The reception cannot be in the future."
 msgstr "La réception ne peut pas être à une date future."
 
-msgid "Attestation of the builder's insurance"
-msgstr "Attestation d'assurance de l'entreprise"
+msgid "Attestation of the contractor's insurance"
+msgstr "Attestation d'assurance de l'intervenant"
 
 msgid "This task is not in this home."
 msgstr "Cette tâche n'est pas dans ce logement."
@@ -529,21 +529,21 @@ msgid "Ten-year warranty (structure)"
 msgstr "Garantie décennale (10 ans)"
 
 #, python-format
-msgid "%(warranty)s ends on %(day)s"
-msgstr "%(warranty)s : fin le %(day)s"
+msgid "%(warranty)s ends on %(day)s: %(project)s"
+msgstr "%(warranty)s, fin le %(day)s : %(project)s"
 
-msgid "Every defect that appeared during the first year is repaired by the builder."
-msgstr "L'entreprise répare tous les défauts apparus pendant la première année."
+msgid "Every defect that appeared during the first year is repaired by the contractor."
+msgstr "L'intervenant répare tous les défauts apparus pendant la première année."
 
-msgid "The builder repairs or replaces the removable equipment that fails in two years."
-msgstr "L'entreprise répare ou remplace les équipements dissociables qui tombent en panne en deux ans."
+msgid "The contractor repairs or replaces the removable equipment that fails in two years."
+msgstr "L'intervenant répare ou remplace les équipements dissociables qui tombent en panne en deux ans."
 
-msgid "The builder repairs the damage to the structure that appears in ten years."
-msgstr "L'entreprise répare les dommages à la structure qui apparaissent en dix ans."
+msgid "The contractor repairs the damage to the structure that appears in ten years."
+msgstr "L'intervenant répare les dommages à la structure qui apparaissent en dix ans."
 
 #, python-format
-msgid "The warranty ends on %(day)s. %(what)s To claim it, write to the builder by registered letter."
-msgstr "La garantie prend fin le %(day)s. %(what)s Pour la faire jouer, écrivez à l'entreprise par courrier recommandé."
+msgid "The warranty ends on %(day)s. %(what)s To claim it, write to the contractor by registered letter."
+msgstr "La garantie prend fin le %(day)s. %(what)s Pour la faire jouer, écrivez à l'intervenant par courrier recommandé."
 
 #, python-format
 msgid "Rule of France, from Service-Public.fr (F2958, F2034), read on %(read)s. Elsewhere the terms differ."

@@ -260,11 +260,11 @@ class PhotoForm(LabelAboveMixin, forms.Form):
 
 
 class ReceptionForm(LabelAboveMixin, forms.Form):
-    """The reception of the works: the day, who insures the builder, and the reminders."""
+    """The reception of the works: the day, who insures the contractor, and the reminders."""
 
     received_on = forms.DateField(label=_("Received on"), widget=_DATE)
     insurer = forms.CharField(
-        label=_("Insurer of the builder"),
+        label=_("Insurer of the contractor"),
         max_length=120,
         required=False,
         help_text=_("Written on the attestation, for the ten-year warranty."),

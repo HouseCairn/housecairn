@@ -127,10 +127,10 @@ class Project(HomeOwnedModel):
     )
     season_end_month = models.PositiveSmallIntegerField(_("season ends in"), null=True, blank=True)
     # The reception of the works: the day the client accepted them, which starts the legal
-    # warranties of the builder, the insurer of the ten-year one, and the attestation of that
+    # warranties of the contractor, the insurer of the ten-year one, and the attestation of that
     # insurance, kept as a paper of the home (docs/adr/0111).
     received_on = models.DateField(_("works received on"), null=True, blank=True)
-    warranty_insurer = models.CharField(_("insurer of the builder"), max_length=120, blank=True)
+    warranty_insurer = models.CharField(_("insurer of the contractor"), max_length=120, blank=True)
     attestation = models.ForeignKey(
         Attachment,
         null=True,

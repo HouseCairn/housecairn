@@ -26,7 +26,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='project',
             name='warranty_insurer',
-            field=models.CharField(blank=True, max_length=120, verbose_name='insurer of the builder'),
+            field=models.CharField(blank=True, max_length=120, verbose_name='insurer of the contractor'),
         ),
         migrations.AddField(
             model_name='projecttask',
