@@ -388,6 +388,35 @@ class TestEntries:
         assert form.status_code == 200
         assert "Boiler" in form.content.decode()
 
+    def test_the_back_links_follow_the_return_rule(
+        self, alice: User, alice_home: Home, owner_item: Item
+    ) -> None:
+        client = logged(alice)
+        item_page = reverse(
+            "rooms:item-detail", kwargs={"home_id": alice_home.id, "item_id": owner_item.id}
+        )
+        # From an item, the claim form leads back to the item, and names it.
+        claim = re.search(r'href="([^"]*usage=claim[^"]*)"', client.get(item_page).content.decode())
+        assert claim is not None
+        address = claim.group(1).replace("&amp;", "&")
+        back = re.search(
+            r'class="back-link" href="([^"]*)"[^>]*>.*?</svg>([^<]*)</a>',
+            client.get(address).content.decode(),
+            re.S,
+        )
+        assert back is not None
+        assert back.group(1) == item_page
+        assert owner_item.name in back.group(2)
+        # Without `next`, a form leads to the list of the uses, and the list to the home.
+        form = client.get(url(alice_home, usage="sale")).content.decode()
+        back = re.search(r'class="back-link" href="([^"]*)"[^>]*>.*?</svg>([^<]*)</a>', form, re.S)
+        assert back is not None
+        assert back.group(1) == url(alice_home)
+        assert "Logbook (PDF)" in back.group(2)
+        listing = client.get(url(alice_home)).content.decode()
+        home_page = reverse("homes:detail", kwargs={"home_id": alice_home.id})
+        assert f'class="back-link" href="{home_page}"' in listing
+
     def test_the_page_lists_the_uses(self, alice: User, alice_home: Home) -> None:
         page = logged(alice).get(url(alice_home)).content.decode()
         for usage in Usage:
@@ -432,6 +461,7 @@ class TestSafety:
             "Équipement, chaudière, œuvre, 12 €, « oui »"
         )
         assert pdf.markup("A ✓ B") == "A ? B"
+        assert pdf.markup("1\u202f890,00\u00a0€") == "1\u00a0890,00\u00a0€"
 
     def test_the_font_is_embedded(self, full_home: Home) -> None:
         with translation.override("fr"):

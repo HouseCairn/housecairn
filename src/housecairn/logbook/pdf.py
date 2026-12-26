@@ -10,6 +10,7 @@ typed and does nothing. The file carries no link, no script and no form.
 import functools
 import io
 import os
+import unicodedata
 from xml.sax.saxutils import escape
 
 import reportlab
@@ -63,8 +64,17 @@ def _fonts() -> frozenset[int]:
 def markup(text: str) -> str:
     """Plain text as reportlab's paragraph markup: escaped, with "?" for a missing glyph."""
     drawable = _fonts()
-    shown = "".join(c if ord(c) in drawable or c == " " else "?" for c in text)
-    return escape(shown)
+    return escape("".join(_glyph(c, drawable) for c in text))
+
+
+def _glyph(char: str, drawable: frozenset[int]) -> str:
+    if char == " " or ord(char) in drawable:
+        return char
+    # A space the font does not have (the narrow no-break space of French amounts) is printed
+    # as the no-break space it has, not as a "?".
+    if unicodedata.category(char) == "Zs":
+        return "\u00a0"
+    return "?"
 
 
 @functools.cache

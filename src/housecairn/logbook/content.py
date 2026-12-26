@@ -38,13 +38,15 @@ MAX_PHOTO_BYTES = 2 * 1024 * 1024
 MAX_TEXT = 200
 MAX_NOTE = 500
 TEN_YEARS = 10
+_BREAKS = re.compile(r"[\t\n\v\f\r\x85\u2028\u2029]")
 
 
 def clean(value: object, limit: int = MAX_TEXT) -> str:
     """Text fit for one cell: no control character, one line of spaces, cut at `limit`."""
-    # A line break or a tab is a space; any other control character goes.
-    text = without_control_characters(re.sub(r"\s", " ", str(value or "")))
-    text = " ".join(text.split())
+    # A line break or a tab is a space; any other control character goes. A no-break space (in
+    # an amount, before a French colon) stays.
+    text = without_control_characters(_BREAKS.sub(" ", str(value or "")))
+    text = re.sub(" {2,}", " ", text).strip()
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
