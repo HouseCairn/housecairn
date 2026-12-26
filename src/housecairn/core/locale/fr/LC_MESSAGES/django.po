@@ -231,6 +231,9 @@ msgstr "Ajouter un équipement"
 msgid "Edit the item"
 msgstr "Modifier l'équipement"
 
+msgid "Replace the item"
+msgstr "Remplacer l'équipement"
+
 msgid "Add a stock item"
 msgstr "Ajouter un article"
 

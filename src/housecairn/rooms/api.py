@@ -255,6 +255,13 @@ class ItemSerializer(serializers.ModelSerializer[Item]):
         help_text="The contractor of the home who services it (the provider of its "
         "maintenance contract), or null.",
     )
+    replaced_by = serializers.PrimaryKeyRelatedField(
+        queryset=Item.objects.none(),
+        allow_null=True,
+        required=False,
+        help_text="The item that replaced this one, or null. It needs `retired_on`; "
+        "`POST .../items/<id>/replace/` makes both and moves the open tasks.",
+    )
     links = LinkSerializer(many=True, required=False)
 
     class Meta:
@@ -269,6 +276,8 @@ class ItemSerializer(serializers.ModelSerializer[Item]):
             "serial_number",
             "ean",
             "purchased_on",
+            "purchase_price",
+            "purchase_place",
             "installed_on",
             "warranty_duration",
             "warranty_duration_unit",
@@ -281,6 +290,8 @@ class ItemSerializer(serializers.ModelSerializer[Item]):
             "contract_url",
             "links",
             "notes",
+            "retired_on",
+            "replaced_by",
             "created_at",
             "updated_at",
         ]
@@ -291,6 +302,7 @@ class ItemSerializer(serializers.ModelSerializer[Item]):
         home: Home | None = self.context.get("home")
         if home is not None:
             self.fields["room"].queryset = Room.objects.filter(home=home)  # type: ignore[attr-defined]
+            self.fields["replaced_by"].queryset = Item.objects.filter(home=home)  # type: ignore[attr-defined]
             self.fields["contract_contractor"].queryset = Contractor.objects.filter(  # type: ignore[attr-defined]
                 home=home
             )
@@ -301,6 +313,18 @@ class ItemSerializer(serializers.ModelSerializer[Item]):
         except DjangoValidationError as exc:
             raise serializers.ValidationError(exc.messages) from exc
         return value
+
+
+class ItemReplaceSerializer(serializers.Serializer[Any]):
+    name = serializers.CharField(max_length=120, help_text="The name of the new item.")
+    brand = serializers.CharField(max_length=120, required=False, allow_blank=True)
+    model = serializers.CharField(max_length=120, required=False, allow_blank=True)
+    purchased_on = serializers.DateField(required=False, allow_null=True)
+    retired_on = serializers.DateField(
+        required=False,
+        allow_null=True,
+        help_text="The day the old item is retired; today if empty.",
+    )
 
 
 class ItemViewSet(
@@ -363,6 +387,24 @@ class ItemViewSet(
     def destroy(self, request: Request, *args: Any, **kwargs: Any) -> Response:
         services.delete_item(request.user, self.get_object())
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @extend_schema(request=ItemReplaceSerializer, responses={201: ItemSerializer})
+    @action(detail=True, methods=["post"])
+    def replace(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        """Replace the item by a new one in the same room.
+
+        The old item is retired (`retired_on`, today by default) and names the new one
+        (`replaced_by`); its tasks that still have something to do move to the new item, with
+        their history. The new item is returned.
+        """
+        item = self.get_object()
+        serializer = ItemReplaceSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            new = services.replace_item(request.user, item, **serializer.validated_data)
+        except DjangoValidationError as exc:
+            raise _validation(exc) from exc
+        return Response(self.get_serializer(new).data, status=status.HTTP_201_CREATED)
 
 
 # ---------- photos ----------

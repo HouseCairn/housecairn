@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "Replace the item" %}{% endblock head_title %}
+{% block content %}
+  {% url 'rooms:item-detail' home_id=home.id item_id=item.id as parent %}{% back_link parent item.name %}
+  <h1>{% translate "Replace the item" %}</h1>
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% next_field %}
+    {% include "components/form_errors.html" with form=form only %}
+    <p class="small">{% blocktranslate with name=item.name %}{{ name }} is retired and keeps its record. Its open tasks move to the new item, in the same room.{% endblocktranslate %}</p>
+    {% for field in form %}{% include "tasks/_field.html" %}{% endfor %}
+    <datalist id="brand-suggestions">{% for brand in form.brands %}<option value="{{ brand }}">{% endfor %}</datalist>
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Replace" %}</button></div>
+  </form>
+{% endblock content %}

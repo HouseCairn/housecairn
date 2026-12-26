@@ -75,6 +75,7 @@ PARITY: dict[str, tuple[str, ...]] = {
     "rooms:item-detail": ("api-v1:home-item-detail",),
     "rooms:item-edit": ("api-v1:home-item-detail",),
     "rooms:item-delete": ("api-v1:home-item-detail",),
+    "rooms:item-replace": ("api-v1:home-item-replace",),
     "rooms:room-photo-add": ("api-v1:home-photo-list",),
     "rooms:item-photo-add": ("api-v1:home-photo-list",),
     "rooms:photo": ("api-v1:home-photo-content",),

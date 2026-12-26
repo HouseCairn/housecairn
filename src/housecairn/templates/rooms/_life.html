@@ -1,0 +1,7 @@
+{# The purchase and the replacement of an item, in the facts of its sheet; nothing when there is nothing to say (docs/adr/0107). #}
+{% load i18n dates money rooms_extras navigation %}
+{% item_life item journal_cost as life %}
+{% if item.purchase_price is not None %}<div><dt>{% translate "Purchase price" %}</dt><dd>{{ item.purchase_price|money:home.currency }}{% if life.owned is not None %} · {% blocktranslate with total=life.owned|money:home.currency %}{{ total }} with the real cost of the tasks{% endblocktranslate %}{% endif %}</dd></div>{% endif %}
+{% if item.purchase_place %}<div><dt>{% translate "Purchased at" %}</dt><dd>{{ item.purchase_place }}</dd></div>{% endif %}
+{% if item.retired_on %}<div><dt>{% translate "Retired on" %}</dt><dd>{{ item.retired_on|day }}{% if life.replaced_by %} · {% translate "replaced by" %} <a href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=life.replaced_by.id %}">{{ life.replaced_by.name }}</a>{% endif %}</dd></div>{% endif %}
+{% if life.replaces %}<div><dt>{% translate "Replaces" %}</dt><dd><a href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=life.replaces.id %}">{{ life.replaces.name }}</a></dd></div>{% endif %}
