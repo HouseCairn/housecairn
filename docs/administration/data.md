@@ -62,7 +62,7 @@ published with this documentation (the ones of [version 3](../_static/schemas/ho
 | `events` | `events` received, without the token they came with. |
 | `rooms` | `rooms` (with the room memory), `items`, `photos`. |
 | `stock` | `stock_items`, `stock_suppliers`, `stock_movements`. The quantity in stock is the sum of the movements. |
-| `tasks` | `contractors`, `tasks`, `task_materials`, `occurrences` (the history: done, skipped, planned), `stock_draws`, `attachments`. |
+| `tasks` | `contractors`, `tasks`, `task_materials`, `occurrences` (the history: done, skipped, planned), `stock_draws`, `usage_readings` (the readings of the counter of a task by use, the 1 000 latest of each task), `attachments`. |
 | `projects` | `projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes. A project holds the reception of its works (`received_on`, `warranty_insurer`, `attestation`: a paper of the home, in `attachments`), and a task of a project the term of the warranty it reminds of (`warranty_years`). |
 | `calendar` | `calendar_feeds`: that a feed exists and when; never its address or the digest of its secret. |
 | `labels` | `labels`: the `code` an active QR label carries, so that the stickers still open the right page after a restore; `null` for a revoked one. |
@@ -121,6 +121,9 @@ instance that is upgraded, so that a restored archive holds what that instance w
 | `occurrences` | `planned_labour`, `planned_material` | the same | a done occurrence: the labour budget of its task, and its material budget unless a stock item with a unit price works the materials out; `null` for a task of a project, or an occurrence that is not done |
 | `occurrences` | `taken_by`, `appointment_on` | every version, made by 0.7.0 or earlier | `null` |
 | `contractors` | `standing` | the same | empty |
+| `tasks` | `usage_threshold`, `usage_last`, `usage_last_at` | the same | `null` (the task does not come back by use) |
+| `tasks` | `usage_unit` | the same | empty |
+| `occurrences` | `usage_used` | the same | `"0.00"` |
 
 The `stock_draws` row and the plan of the `occurrences` row are the approximation of the upgrade to 0.6.0, said in its release notes:
 the price of today and the budget of today, nothing having kept those of the day.

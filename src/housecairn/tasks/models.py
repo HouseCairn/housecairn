@@ -58,6 +58,23 @@ class RepeatUnit(models.TextChoices):
     YEAR = recurrence.YEAR, _("years")
 
 
+class UsageUnit(models.TextChoices):
+    """What the counter of a task by use counts (docs/adr/0113)."""
+
+    HOUR = "hour", _("hours")
+    CYCLE = "cycle", _("cycles")
+    USE = "use", _("uses")
+    LITRE = "litre", _("litres")
+    CUBIC_METRE = "cubic_metre", _("cubic metres")
+
+
+# The largest counter value and threshold: 10 digits before the point (docs/adr/0113).
+USAGE_MAX = Decimal("9999999999.99")
+# The largest use counted for one time of a task: far above any threshold, so that reaching
+# it is refused with a message rather than stored wrong.
+USAGE_COUNT_MAX = Decimal("999999999999.99")
+
+
 class Season(models.TextChoices):
     """Predefined seasons follow the hemisphere of the home; Custom takes its own months.
 
@@ -239,6 +256,25 @@ class Task(HomeOwnedModel):
     )
     # First due date of a fixed series: it carries the day of the month (docs/adr/0031).
     series_start = models.DateField(null=True, blank=True, editable=False)
+    # By use (docs/adr/0113): the task comes back once its counter has gone this far since
+    # the last time; with a rule of the calendar as well, at the first of the two. Empty: the
+    # task does not count use. The server's alone: the protocol of the phone is unchanged.
+    usage_threshold = models.DecimalField(
+        _("comes back after"),
+        max_digits=12,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(Decimal("0.01")), MaxValueValidator(USAGE_MAX)],
+    )
+    usage_unit = models.CharField(
+        _("unit of use"), max_length=12, choices=UsageUnit.choices, blank=True, default=""
+    )
+    # The last value read on the counter, and when: the next reading counts from it.
+    usage_last = models.DecimalField(
+        max_digits=12, decimal_places=2, null=True, blank=True, editable=False
+    )
+    usage_last_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         verbose_name = _("task")
@@ -269,8 +305,14 @@ class Task(HomeOwnedModel):
         )
 
     @property
+    def counts_use(self) -> bool:
+        """The task comes back by use (docs/adr/0113)."""
+        return self.usage_threshold is not None
+
+    @property
     def repeats(self) -> bool:
-        return self.repeat_mode != RepeatMode.ONCE
+        """The task comes back: by the calendar, by use, or both."""
+        return self.repeat_mode != RepeatMode.ONCE or self.counts_use
 
     def clean(self) -> None:
         super().clean()
@@ -289,6 +331,8 @@ class Task(HomeOwnedModel):
             errors["repeat_interval"] = _("This interval is out of range.")
         if "season" in found or (self.season == Season.CUSTOM and self.season_start_month is None):
             errors["season_start_month"] = _("Give the first and the last month of the season.")
+        if self.usage_threshold is not None and not self.usage_unit:
+            errors["usage_unit"] = _("Choose what the counter counts.")
         if errors:
             raise ValidationError(errors)
 
@@ -388,6 +432,11 @@ class Occurrence(HomeOwnedModel):
     )
     # The day the contractor comes, once it is booked (docs/adr/0110).
     appointment_on = models.DateField(_("appointment on"), null=True, blank=True)
+    # The use counted for this time of a task by use (docs/adr/0113): what the readings
+    # added since the time before. The server's alone, never a phone's.
+    usage_used = models.DecimalField(
+        max_digits=14, decimal_places=2, default=Decimal(0), editable=False
+    )
     # The occurrence whose closing created this one.
     follows = models.OneToOneField(
         "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="next_occurrence"
@@ -525,6 +574,59 @@ class DisplayPreference(BaseModel):
     class Meta:
         verbose_name = _("display preference")
         verbose_name_plural = _("display preferences")
+
+
+class ReadingSource(models.TextChoices):
+    WEB = "web", _("Entered")
+    API = "api", _("Sent by an application")
+
+
+READING_KEY_MAX_LENGTH = 64
+
+
+class UsageReading(HomeOwnedModel):
+    """A value read on the counter of a task by use (docs/adr/0113).
+
+    The counter only goes up, or starts again from zero: `counted` is what the reading adds
+    to the use of the time it was counted on (the open one, or the one just done). A reading
+    sent twice with the same `key`, or the same value again, adds nothing.
+    """
+
+    task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="readings")
+    occurrence = models.ForeignKey(
+        Occurrence, null=True, blank=True, on_delete=models.SET_NULL, related_name="readings"
+    )
+    value = models.DecimalField(
+        _("counter"),
+        max_digits=12,
+        decimal_places=2,
+        validators=[MinValueValidator(0), MaxValueValidator(USAGE_MAX)],
+    )
+    taken_at = models.DateTimeField(_("read at"))
+    counted = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal(0))
+    source = models.CharField(max_length=4, choices=ReadingSource.choices)
+    # Chosen by the sender to say "this reading, once": a second one with the key is the same.
+    key = models.CharField(max_length=READING_KEY_MAX_LENGTH, blank=True, default="")
+    taken_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta:
+        verbose_name = _("reading")
+        verbose_name_plural = _("readings")
+        ordering = ["taken_at", "created_at", "id"]
+        indexes = [models.Index(fields=["task", "taken_at"], name="reading_task_taken")]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["task", "key"],
+                condition=models.Q(deleted_at__isnull=True) & ~models.Q(key=""),
+                name="one_reading_per_key",
+            ),
+            models.CheckConstraint(condition=models.Q(value__gte=0), name="reading_not_negative"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.task_id} {self.value}"
 
 
 def attachment_path(attachment: "Attachment", filename: str) -> str:

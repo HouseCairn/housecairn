@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Task form"
 msgstr "Formulaire de tâche"
@@ -39,8 +39,8 @@ msgstr "Contenu"
 msgid "Repeat (open when the task is added from an item, or when it repeats)"
 msgstr "Répéter (ouvert quand la tâche est ajoutée depuis un élément, ou quand elle se répète)"
 
-msgid "One sentence: **Repeat this task**, **Repeat every** N days, weeks, months or years, **Count from** the due date or the day it is done (see below). A **season** outside of which nothing falls (see below), the number of days before the date from which the task shows, and the repetition said in plain words."
-msgstr "Une phrase : **Répéter cette tâche**, **Répéter tous les** N jours, semaines, mois ou ans, **Compter depuis** la date prévue ou le jour où c'est fait (voir plus bas). Une **saison** hors de laquelle rien ne tombe (voir plus bas), le nombre de jours avant la date à partir duquel la tâche s'affiche, et la répétition dite en clair."
+msgid "One sentence: **Repeat this task**, **Repeat every** N days, weeks, months or years, **Count from** the due date or the day it is done (see below). **By use**: a threshold of a counter. A **season** outside of which nothing falls (see below), the number of days before the date from which the task shows, and the repetition said in plain words."
+msgstr "Une phrase : **Répéter cette tâche**, **Répéter tous les** N jours, semaines, mois ou ans, **Compter depuis** la date prévue ou le jour où c'est fait (voir plus bas). **Selon l'usage** : un seuil d'un compteur. Une **saison** hors de laquelle rien ne tombe (voir plus bas), le nombre de jours avant la date à partir duquel la tâche s'affiche, et la répétition dite en clair."
 
 msgid "Who"
 msgstr "Qui"
@@ -80,6 +80,9 @@ msgstr "**le jour où c'est fait** : la période est le nombre de jours, de sema
 
 msgid "Under the fields, **In short** says the repetition in plain words and follows what you type: \"Next time: 3 months after the last time\", \"Day 15 of every quarter, from 01/15/2027\", with the months of the season if there is one. A task set on the 31st falls on the last day of shorter months, one set on 29 February on 28 February in other years: the sentence says so."
 msgstr "Sous les champs, **En bref** dit la répétition en clair et suit ce que vous saisissez : « Prochaine fois : 3 mois après la dernière fois », « Le 15 de chaque trimestre à partir du 15/01/2027 », avec les mois de la saison s'il y en a une. Une tâche fixée au 31 tombe le dernier jour des mois plus courts, une tâche fixée au 29 février le 28 février les autres années : la phrase le dit."
+
+msgid "**By use**, folded under the repetition, brings the task back once a counter has gone a given way: **Comes back after** a number, in hours, cycles, uses, litres or cubic metres. Alone, the task has no date until its use reaches the threshold; with **Repeat this task**, the first of the two wins, and **In short** says so: \"Or after 500 hours, whichever comes first.\" Unticked, the threshold is not kept ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md))."
+msgstr "**Selon l'usage**, replié sous la répétition, ramène la tâche quand un compteur a avancé d'une valeur donnée : **Revient après** un nombre, en heures, cycles, utilisations, litres ou mètres cubes. Seule, la tâche n'a pas de date tant que son usage n'atteint pas le seuil ; avec **Répéter cette tâche**, le premier des deux l'emporte, et **En bref** le dit : « Ou après 500 heures, au premier atteint. » Décoché, le seuil n'est pas gardé ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md))."
 
 msgid "Without script, every field stays visible and nothing is lost: the server ignores what the choices do not use (the interval of a task done once, the date field when counting from the day it is done). If both date fields were changed to two different dates, the form asks for one."
 msgstr "Sans script, tous les champs restent visibles et rien n'est perdu : le serveur ignore ce que les choix n'utilisent pas (l'intervalle d'une tâche faite une fois, le champ de date quand on compte depuis le jour où c'est fait). Si les deux champs de date ont été changés pour deux dates différentes, le formulaire en demande une seule."

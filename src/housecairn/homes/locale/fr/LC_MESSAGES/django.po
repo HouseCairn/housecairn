@@ -50,6 +50,9 @@ msgstr "« %(value)s » ne fait pas partie des choix."
 msgid "This value is required."
 msgstr "Cette valeur est obligatoire."
 
+msgid "Give the date and time as YYYY-MM-DDTHH:MM+HH:MM."
+msgstr "Indiquez la date et l'heure au format AAAA-MM-JJTHH:MM+HH:MM."
+
 msgid "Give the date as YYYY-MM-DD."
 msgstr "Indiquez la date au format AAAA-MM-JJ."
 

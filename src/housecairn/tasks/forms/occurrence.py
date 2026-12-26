@@ -9,14 +9,14 @@ from django import forms
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
-from housecairn.core.forms import LabelAboveMixin, MoneyField, QuantityField
+from housecairn.core.forms import DecimalMarkField, LabelAboveMixin, MoneyField, QuantityField
 from housecairn.tasks import costs, files
 from housecairn.tasks.forms.fields import (
     _DATE,
     MultipleFileField,
     MultipleFileInput,
 )
-from housecairn.tasks.models import MaterialDraw, Occurrence, PaperKind
+from housecairn.tasks.models import USAGE_MAX, MaterialDraw, Occurrence, PaperKind, UsageUnit
 
 
 class CompletionForm(LabelAboveMixin, forms.ModelForm[Occurrence]):
@@ -34,9 +34,19 @@ class CompletionForm(LabelAboveMixin, forms.ModelForm[Occurrence]):
         labels = {"completion_note": _("Note")}
 
     USED_PREFIX = "used_"
+    READING = "reading"
 
-    def __init__(self, *args: Any, draws: Iterable[MaterialDraw] = (), **kwargs: Any) -> None:
+    def __init__(
+        self,
+        *args: Any,
+        draws: Iterable[MaterialDraw] = (),
+        unit: str = "",
+        **kwargs: Any,
+    ) -> None:
         super().__init__(*args, **kwargs)
+        if unit:
+            # A task by use (docs/adr/0113): the counter when it was done starts the next time.
+            self.fields[self.READING] = reading_field(unit, required=False)
         draws = list(draws)
         # With nothing typed, the plan kept at the closing counts (docs/adr/0091): what is
         # typed here replaces it; an empty field and 0 are not the same.
@@ -85,8 +95,36 @@ class CompletionForm(LabelAboveMixin, forms.ModelForm[Occurrence]):
         return found
 
     def completion(self) -> dict[str, Any]:
-        """The details of the occurrence itself, without the stock items."""
-        return {k: v for k, v in self.cleaned_data.items() if k not in self.used_fields()}
+        """The details of the occurrence itself, without the stock items and the counter."""
+        skipped = {*self.used_fields(), self.READING}
+        return {k: v for k, v in self.cleaned_data.items() if k not in skipped}
+
+    def reading(self) -> Decimal | None:
+        """The counter typed for a task by use; None when there is none."""
+        value: Decimal | None = self.cleaned_data.get(self.READING)
+        return value
+
+
+def reading_field(unit: str, *, required: bool = True) -> forms.DecimalField:
+    """The value of a counter, in the unit of the task (docs/adr/0113)."""
+    label = UsageUnit(unit).label if unit in UsageUnit.values else ""
+    return DecimalMarkField(
+        label=gettext("Counter (%(unit)s)") % {"unit": label} if label else gettext("Counter"),
+        required=required,
+        min_value=Decimal(0),
+        max_value=USAGE_MAX,
+        max_digits=12,
+        decimal_places=2,
+        help_text=gettext("The value the counter shows now."),
+    )
+
+
+class ReadingForm(LabelAboveMixin, forms.Form):
+    """A reading of the counter of a task by use, on its page (docs/adr/0113)."""
+
+    def __init__(self, *args: Any, unit: str, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["value"] = reading_field(unit)
 
 
 class PostponeForm(LabelAboveMixin, forms.Form):

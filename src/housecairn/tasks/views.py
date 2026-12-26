@@ -46,7 +46,7 @@ from housecairn.rooms import services as room_services
 from housecairn.rooms.models import Item, Room
 from housecairn.rooms.views import HomeRoomsMixin
 from housecairn.stock import services as stock_services
-from housecairn.tasks import agenda, costs, forms, in_place, services
+from housecairn.tasks import agenda, costs, forms, in_place, services, usage
 from housecairn.tasks import materials as material_services
 from housecairn.tasks.files import attachment_response
 from housecairn.tasks.forms.materials import BaseMaterialFormSet, MaterialLineForm
@@ -437,6 +437,8 @@ class TaskDetailView(HomeTasksMixin, TemplateView):
                 if place is not None
                 else [],
                 current=current,
+                use=usage.progress(task, current),
+                reading_form=forms.ReadingForm(unit=task.usage_unit) if task.counts_use else None,
                 booking=current is not None
                 and task.contractor_id is not None
                 and services.needs_booking(current, services.today()),
@@ -571,6 +573,32 @@ class MaterialSaveView(HomeTasksMixin, View):
             messages.error(request, " ".join(exc.messages))
             return target
         messages.success(request, _("Stock item saved on the task."))
+        return target
+
+
+class ReadingAddView(HomeTasksMixin, View):
+    """A value read on the counter of a task by use, from its page (docs/adr/0113)."""
+
+    require_write = True
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        task = self.get_task()
+        target = redirect("tasks:detail", home_id=self.home.id, task_id=task.id)
+        if not task.counts_use:
+            messages.error(request, _("This task does not come back by use."))
+            return target
+        form = forms.ReadingForm(request.POST, unit=task.usage_unit)
+        if not form.is_valid():
+            for message in banner_messages(form):
+                messages.error(request, message)
+            return target
+        try:
+            usage.record_reading(request.user, task, value=form.cleaned_data["value"])
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+            return target
+        messages.success(request, _("Reading saved."))
         return target
 
 
@@ -784,6 +812,8 @@ class OccurrenceEditView(HomeTasksMixin, FormView[Any]):
         kwargs = super().get_form_kwargs()
         occurrence = self.get_occurrence()
         kwargs.update(instance=occurrence, draws=material_services.draws_of(occurrence))
+        if usage.takes_closing_reading(occurrence):
+            kwargs["unit"] = occurrence.task.usage_unit
         return kwargs
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -804,7 +834,11 @@ class OccurrenceEditView(HomeTasksMixin, FormView[Any]):
         occurrence = self.get_occurrence()
         try:
             services.update_occurrence(
-                self.request.user, occurrence, used=form.used(), **form.completion()
+                self.request.user,
+                occurrence,
+                used=form.used(),
+                reading=form.reading(),
+                **form.completion(),
             )
         except ValidationError as exc:
             _errors(form, exc)

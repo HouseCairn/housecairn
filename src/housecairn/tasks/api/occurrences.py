@@ -27,6 +27,7 @@ from housecairn.rooms.api import (
 )
 from housecairn.tasks import agenda, costs, materials, services
 from housecairn.tasks.api.common import _FAR, DATE_PARAMS, _date_param
+from housecairn.tasks.api.readings import READING_FIELD
 from housecairn.tasks.models import (
     CLOSED_STATUSES,
     OPEN_STATUSES,
@@ -167,6 +168,18 @@ class OccurrenceSerializer(serializers.ModelSerializer[Occurrence]):
         help_text="With `PATCH`: the quantity really used of the stock items taken; the stock "
         "follows by entries or exits.",
     )
+    usage_used = serializers.DecimalField(
+        max_digits=14,
+        decimal_places=2,
+        read_only=True,
+        help_text="For a task by use: the use its readings counted for this time "
+        "(docs/adr/0113); 0.00 otherwise.",
+    )
+    reading = READING_FIELD(
+        write_only=True,
+        help_text="With `PATCH`, for a task by use: the counter when this time was done. The "
+        "next time starts from it. Refused once readings came in for the next time.",
+    )
 
     class Meta:
         model = Occurrence
@@ -196,6 +209,8 @@ class OccurrenceSerializer(serializers.ModelSerializer[Occurrence]):
             "is_overdue",
             "stock",
             "used",
+            "usage_used",
+            "reading",
             "created_at",
             "updated_at",
         ]
@@ -257,6 +272,10 @@ class CompleteSerializer(serializers.Serializer[Any]):
         max_digits=12, decimal_places=2, required=False, allow_null=True, min_value=0
     )
     note = serializers.CharField(max_length=4000, required=False, allow_blank=True, default="")
+    reading = READING_FIELD(
+        help_text="For a task by use: the counter now. Counted on this time; the next one "
+        "starts from it (docs/adr/0113)."
+    )
 
 
 class PostponeSerializer(serializers.Serializer[Any]):
@@ -438,11 +457,13 @@ class OccurrenceViewSet(
         serializer.is_valid(raise_exception=True)
         data = dict(serializer.validated_data)
         used = data.pop("used", None)
+        reading = data.pop("reading", None)
         try:
             services.update_occurrence(
                 request.user,
                 occurrence,
                 used=None if used is None else {u["article"]: u["quantity"] for u in used},
+                reading=reading,
                 **data,
             )
         except DjangoValidationError as exc:
@@ -478,6 +499,7 @@ class OccurrenceViewSet(
                 on=data.get("completed_on"),
                 actual_cost=data.get("actual_cost"),
                 note=data["note"],
+                reading=data.get("reading"),
             )
         except DjangoValidationError as exc:
             raise _validation(exc) from exc

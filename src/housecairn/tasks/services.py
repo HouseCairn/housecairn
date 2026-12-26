@@ -35,7 +35,7 @@ from housecairn.rooms.models import Item, Room
 from housecairn.rooms.services import _read_upload
 from housecairn.sync import ids
 from housecairn.sync import rows as changelog
-from housecairn.tasks import costs, durations, files, materials, recurrence
+from housecairn.tasks import costs, durations, files, materials, recurrence, usage
 from housecairn.tasks.models import (
     MAX_ATTACHMENTS_PER_TASK,
     OPEN_STATUSES,
@@ -75,6 +75,8 @@ TASK_FIELDS = frozenset(
         "season_start_month",
         "season_end_month",
         "hide_days_before",
+        "usage_threshold",
+        "usage_unit",
     }
 )
 RULE_FIELDS = frozenset(
@@ -443,6 +445,12 @@ def _visible_from(task: Task, due_on: datetime.date | None) -> datetime.date | N
 visible_from_of = _visible_from
 
 
+def _tidy_usage(task: Task) -> None:
+    """Without a threshold, a task does not count use and keeps no unit (docs/adr/0113)."""
+    if task.usage_threshold is None:
+        task.usage_unit = ""
+
+
 def _check_due(task: Task, due_on: datetime.date | None) -> None:
     if due_on is None and task.repeat_mode == RepeatMode.FIXED:
         raise ValidationError({"due_on": _("A task that repeats on a fixed date needs a date.")})
@@ -456,6 +464,7 @@ def create_task(
     _require_write(actor, home)
     task = Task(home=home)
     _apply(task, TASK_FIELDS, fields)
+    _tidy_usage(task)
     _sync_season(task, fields)
     _check_estimate(task)
     _check_links(home, task)
@@ -481,7 +490,9 @@ def update_task(
     _require_write(actor, task.home)
     before = changelog.before(task)
     estimate_before = task.estimated_minutes
+    threshold_before = task.usage_threshold
     _apply(task, TASK_FIELDS, changes)
+    _tidy_usage(task)
     if _SEASON_FIELDS & set(changes):
         _sync_season(task, changes)
     _check_estimate(task, before=estimate_before, creating=False)
@@ -517,6 +528,8 @@ def update_task(
             update_fields=["due_on", "visible_from", "status", "postponed_from", "updated_at"]
         )
         changelog.record_saved(current, current_before)
+    if "usage_threshold" in changes:
+        usage.threshold_changed(task, threshold_before)
     changed = sorted([*changes, *([] if due_on is _UNSET else ["due_on"])])
     audit.record_object(
         "task.updated", actor=actor, home_id=task.home_id, title=task.title, fields=changed
@@ -603,7 +616,9 @@ def _spawn_next(occurrence: Occurrence, *, done_on: datetime.date) -> Occurrence
     due = recurrence.next_due(
         task.rule, anchor=task.series_start, due_on=occurrence.due_on, done_on=done_on
     )
-    if due is None:  # a task done once, or a date beyond what a calendar holds
+    if due is None and (task.rule.repeats or not task.counts_use):
+        # A task done once, or a date beyond what a calendar holds. A task by use with no rule
+        # of the calendar comes back without a date, until its use reaches the threshold.
         return None
     # The id of ADR 0077 (need 2): a phone that closes the same occurrence makes the same one.
     # Closing again after an undo brings back the successor the undo deleted.
@@ -618,6 +633,10 @@ def _spawn_next(occurrence: Occurrence, *, done_on: datetime.date) -> Occurrence
         )
     )
     return created
+
+
+# The next time of a closing, for the repairs of a push (a task by use closed by a phone).
+spawn_next = _spawn_next
 
 
 @dataclass(frozen=True)
@@ -674,12 +693,18 @@ def complete(
     on: datetime.date | None = None,
     actual_cost: Decimal | None = None,
     note: str = "",
+    reading: Decimal | None = None,
 ) -> Closing:
     """Mark the occurrence done (today unless `on`), and create the next one.
 
     One gesture for every task. Cost and note can be given now or later
-    (`update_occurrence`). `undo` reverses it (docs/adr/0033).
+    (`update_occurrence`). `undo` reverses it (docs/adr/0033). `reading`, for a task by use,
+    is the counter now: counted on this time, the next one starts from it (docs/adr/0113).
     """
+    if reading is not None:
+        _require_write(actor, occurrence.home)
+        _require_open(_lock(occurrence))
+        usage.record_reading(actor, occurrence.task, value=reading)
     return _close(
         actor, occurrence, Status.DONE, on=on, actual_cost=actual_cost, completion_note=note
     )
@@ -740,6 +765,8 @@ def undo(actor: AnyUser, occurrence: Occurrence) -> Occurrence:
             raise ValidationError(
                 _("The next time was changed since: this can no longer be undone.")
             )
+        # The readings counted on the next time are not work to lose: they come back here.
+        usage.carry_back(locked, following)
         _withdraw(following)
     materials.return_draws(actor, locked, on=today())
     before = changelog.before(locked)
@@ -835,17 +862,22 @@ def update_occurrence(
     occurrence: Occurrence,
     *,
     used: Mapping[UUID, Decimal] | None = None,
+    reading: Decimal | None = None,
     **changes: Any,
 ) -> Occurrence:
     """Complete what is known of a task that is done: the date, the real cost, a note.
 
     `used` gives the quantity really used of the stock items the closing took (by article
-    identifier): the stock follows, by entries or exits (docs/adr/0046).
+    identifier): the stock follows, by entries or exits (docs/adr/0046). `reading`, for a
+    task by use, is the counter when it was done (docs/adr/0113).
     """
     _require_write(actor, occurrence.home)
     locked = _lock(occurrence)
     if locked.status != Status.DONE:
         raise ValidationError(_("The details can be filled in once the task is done."))
+    if reading is not None:
+        usage.record_reading(actor, locked.task, value=reading, closing=locked)
+        locked = _lock(occurrence)
     before = changelog.before(locked)
     _apply(locked, COMPLETION_FIELDS, changes)
     if locked.completed_on and locked.completed_on > today():
