@@ -14,6 +14,7 @@ from django.test import Client, override_settings
 from django.urls import reverse
 
 from housecairn.accounts.models import User
+from housecairn.core.version import tag_form
 from scripts import image_tags
 
 REPO = Path(__file__).resolve().parents[1]
@@ -55,9 +56,137 @@ def test_short_sha_is_refused() -> None:
         image_tags.image_tags("refs/heads/main", "0123456")
 
 
+# The `beta` tag: the newest of the releases and beta pre-releases of the repository.
+TAGS_BEFORE_1_0 = ["refs/tags/v0.6.0", "refs/tags/v0.7.0", "refs/tags/v0.7.1-rc.1"]
+
+
+@pytest.mark.parametrize(
+    ("ref", "known", "tags"),
+    [
+        # The first beta of 1.0.0: `beta` moves, `latest`, `0.7` and `0` do not.
+        (
+            "refs/tags/v1.0.0-beta.1",
+            [*TAGS_BEFORE_1_0, "refs/tags/v1.0.0-beta.1"],
+            ["1.0.0-beta.1", "beta", "sha-0123456"],
+        ),
+        # Numbers, not text: beta.10 comes after beta.9.
+        (
+            "refs/tags/v1.0.0-beta.10",
+            [*TAGS_BEFORE_1_0, "refs/tags/v1.0.0-beta.9", "refs/tags/v1.0.0-beta.10"],
+            ["1.0.0-beta.10", "beta", "sha-0123456"],
+        ),
+        # The final release after its betas moves `beta` too.
+        (
+            "refs/tags/v1.0.0",
+            [*TAGS_BEFORE_1_0, "refs/tags/v1.0.0-beta.2", "refs/tags/v1.0.0"],
+            ["1.0.0", "1.0", "latest", "beta", "sha-0123456"],
+        ),
+        # A release with no beta before it: `beta` is never older than `latest`.
+        (
+            "refs/tags/v0.7.1",
+            [*TAGS_BEFORE_1_0, "refs/tags/v0.7.1"],
+            ["0.7.1", "0.7", "latest", "beta", "sha-0123456"],
+        ),
+        # A patch of the current line while the beta of the next one is out: `beta` stays.
+        (
+            "refs/tags/v0.7.1",
+            [*TAGS_BEFORE_1_0, "refs/tags/v1.0.0-beta.1", "refs/tags/v0.7.1"],
+            ["0.7.1", "0.7", "latest", "sha-0123456"],
+        ),
+        # A beta tagged after its final release (a mistake): `beta` stays on the release.
+        (
+            "refs/tags/v1.0.0-beta.3",
+            [*TAGS_BEFORE_1_0, "refs/tags/v1.0.0", "refs/tags/v1.0.0-beta.3"],
+            ["1.0.0-beta.3", "sha-0123456"],
+        ),
+        # Another pre-release never moves `beta`, even the newest.
+        (
+            "refs/tags/v1.0.0-rc.1",
+            [*TAGS_BEFORE_1_0, "refs/tags/v1.0.0-beta.1", "refs/tags/v1.0.0-rc.1"],
+            ["1.0.0-rc.1", "sha-0123456"],
+        ),
+        # ... nor a pre-release that only looks like a beta.
+        (
+            "refs/tags/v1.0.0-beta",
+            [*TAGS_BEFORE_1_0, "refs/tags/v1.0.0-beta"],
+            ["1.0.0-beta", "sha-0123456"],
+        ),
+        (
+            "refs/tags/v1.0.0-beta.01",
+            [*TAGS_BEFORE_1_0, "refs/tags/v1.0.0-beta.01"],
+            ["1.0.0-beta.01", "sha-0123456"],
+        ),
+        # `main` keeps `edge`.
+        ("refs/heads/main", TAGS_BEFORE_1_0, ["edge", "sha-0123456"]),
+    ],
+)
+def test_beta(ref: str, known: list[str], tags: list[str]) -> None:
+    assert image_tags.image_tags(ref, SHA, known)[1] == tags
+
+
+def test_beta_needs_a_list_that_holds_the_tag() -> None:
+    # An empty or truncated list (a failed `git ls-remote`) must not move `beta`.
+    for known in ([], TAGS_BEFORE_1_0):
+        with pytest.raises(ValueError, match="lacks"):
+            image_tags.image_tags("refs/tags/v1.0.0-beta.1", SHA, known)
+
+
+@pytest.mark.parametrize(
+    ("tag", "written"),
+    [
+        ("1.2.3", "1.2.3"),
+        ("1.0.0-beta.1", "1.0.0b1"),
+        ("1.0.0-alpha.2", "1.0.0a2"),
+        ("1.0.0-rc.3", "1.0.0rc3"),
+    ],
+)
+def test_version_of_tag(tag: str, written: str) -> None:
+    assert image_tags.version_of_tag(tag) == written
+
+
+@pytest.mark.parametrize("tag", ["1.0.0-beta", "1.0.0-preview.1", "1.0.0-beta.1.2", "1.0"])
+def test_a_tag_without_pep_440_form_is_refused(tag: str) -> None:
+    with pytest.raises(ValueError, match="PEP 440"):
+        image_tags.version_of_tag(tag)
+
+
 def test_main_prints_github_outputs(capsys: pytest.CaptureFixture[str]) -> None:
     assert image_tags.main(["refs/tags/v2.0.1", SHA]) == 0
     assert capsys.readouterr().out == "version=2.0.1\ntags=2.0.1 2.0 latest sha-0123456\n"
+
+
+def test_main_reads_the_tags_and_checks_pyproject(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tags = tmp_path / "tags.txt"
+    tags.write_text("refs/tags/v0.7.0\nrefs/tags/v1.0.0-beta.1\n\n")
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text('[project]\nname = "housecairn"\nversion = "1.0.0b1"\n')
+    ref = "refs/tags/v1.0.0-beta.1"
+    args = [ref, SHA, "--tags-file", str(tags), "--pyproject", str(pyproject)]
+    assert image_tags.main(args) == 0
+    assert capsys.readouterr().out == "version=1.0.0-beta.1\ntags=1.0.0-beta.1 beta sha-0123456\n"
+    # `main` is not a tag: pyproject.toml is not compared.
+    assert image_tags.main(["refs/heads/main", SHA, "--pyproject", str(pyproject)]) == 0
+
+
+def test_main_refuses_a_tag_that_is_not_the_version_of_pyproject(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text('[project]\nname = "housecairn"\nversion = "1.0.0-beta.1"\n')
+    # The non-canonical form is refused too: pyproject.toml writes `1.0.0b1`.
+    assert image_tags.main(["refs/tags/v1.0.0-beta.1", SHA, "--pyproject", str(pyproject)]) == 1
+    pyproject.write_text('[project]\nname = "housecairn"\nversion = "0.7.0"\n')
+    assert image_tags.main(["refs/tags/v1.0.0", SHA, "--pyproject", str(pyproject)]) == 1
+    assert "pyproject.toml says '0.7.0'" in capsys.readouterr().err
+    assert image_tags.main(["refs/tags/v0.7.0", SHA, "--pyproject", str(tmp_path / "x")]) == 1
+
+
+def test_the_repository_publishes_its_own_version() -> None:
+    # The version of pyproject.toml has a tag that `--pyproject` accepts.
+    written = image_tags.pyproject_version(REPO / "pyproject.toml")
+    assert image_tags.version_of_tag(tag_form(written)) == written
 
 
 def test_main_errors(capsys: pytest.CaptureFixture[str]) -> None:

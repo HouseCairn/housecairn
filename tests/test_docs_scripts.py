@@ -461,6 +461,41 @@ def test_the_fold_writes_the_fragments_where_their_directive_was() -> None:
     assert rest.index("**A.**") < rest.index("**Older.**") < rest.index("## 0.0.1")
 
 
+def test_a_pre_release_folds_into_its_own_section() -> None:
+    texts = {"new": ["- **A.** One.\n\n"]}
+    beta = release_notes.folded(NOTES_PAGE, texts, "1.0.0-beta.1")
+    unreleased, rest = beta.split("## 1.0.0-beta.1\n", 1)
+    assert unreleased.count("{release-fragments}") == 3
+    assert rest.index("**A.**") < rest.index("## 0.0.1")
+    # The release after it: a section of its own, above the pre-release.
+    final = release_notes.folded(beta, {"fixed": ["- **B.** Two.\n\n"]}, "1.0.0")
+    assert final.index("## 1.0.0\n") < final.index("**B.**") < final.index("## 1.0.0-beta.1\n")
+
+
+@pytest.mark.parametrize("version", ["v1.0.0", "1.0.0b1", "1.0", "1.0.0-beta", "1.0.0-preview.1"])
+def test_the_fold_takes_the_version_of_a_tag(
+    version: str, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Refused before anything is written: the PEP 440 form or a `v` would name the section.
+    # The fold itself is replaced, so that a regression cannot fold the fragments of the
+    # working copy that runs the tests.
+    folds: list[str | None] = []
+
+    def fold(version: str | None) -> int:
+        folds.append(version)
+        return 0
+
+    monkeypatch.setattr(release_notes, "fold", fold)
+    assert release_notes.main(["fold", "--version", version]) == 2
+    assert "not the version of a tag" in capsys.readouterr().err
+    assert folds == []
+
+
+@pytest.mark.parametrize("version", ["1.0.0", "1.0.0-beta.1", "1.0.0-rc.12", "0.10.0-alpha.0"])
+def test_the_versions_of_tags_are_accepted(version: str) -> None:
+    assert release_notes.VERSION.fullmatch(version)
+
+
 def test_the_fold_needs_the_directive_of_a_category() -> None:
     with pytest.raises(ValueError, match="release-fragments upgrade"):
         release_notes.folded(

@@ -158,10 +158,38 @@ def test_release_tags(version: tuple[int, int, int], sha: str) -> None:
 def test_prereleases_never_move_latest(
     version: tuple[int, int, int], suffix: str, sha: str
 ) -> None:
-    """A pre-release publishes only its own version and `sha-<short>`."""
+    """Without the list of tags, a pre-release publishes only its version and `sha-<short>`."""
     major, minor, patch = version
     published, tags = image_tags.image_tags(f"refs/tags/v{major}.{minor}.{patch}-{suffix}", sha)
     assert tags == [published, f"sha-{sha[:7]}"]
+    assert all(oci_tag.fullmatch(tag) for tag in tags)
+
+
+tag_refs = st.builds(
+    lambda v, pre: f"refs/tags/v{v[0]}.{v[1]}.{v[2]}{pre}",
+    st.tuples(*[st.integers(0, 3)] * 3),
+    st.sampled_from(["", "-beta.0", "-beta.1", "-beta.2", "-beta.10", "-rc.1", "-alpha.1"]),
+)
+
+
+def _semver(ref: str) -> tuple[int, int, int, int, int]:
+    core, _, beta = ref.removeprefix("refs/tags/v").partition("-beta.")
+    major, minor, patch = (int(n) for n in core.split("."))
+    return (major, minor, patch, 0, int(beta)) if beta else (major, minor, patch, 1, 0)
+
+
+@given(ref=tag_refs, others=st.lists(tag_refs, max_size=8), sha=shas)
+def test_beta_follows_the_newest_beta_or_release(ref: str, others: list[str], sha: str) -> None:
+    """With the tags of the repository: `latest` and `X.Y` only on a release, never on a
+    pre-release; `beta` exactly on the newest of the betas and releases, in SemVer order."""
+    known = [*others, ref]
+    _, tags = image_tags.image_tags(ref, sha, known)
+    final = "-" not in ref
+    assert ("latest" in tags) is final
+    assert any(re.fullmatch(r"\d+\.\d+", tag) for tag in tags) is final
+    channel = [r for r in known if "-" not in r or "-beta." in r]
+    newest = ref in channel and all(_semver(ref) >= _semver(r) for r in channel)
+    assert ("beta" in tags) is newest
     assert all(oci_tag.fullmatch(tag) for tag in tags)
 
 

@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Update"
 msgstr "Mise à jour"
@@ -63,6 +63,18 @@ msgstr "`latest`"
 msgid "The most recently published release (never a pre-release)."
 msgstr "La dernière version publiée (jamais une préversion)."
 
+msgid "`beta`"
+msgstr "`beta`"
+
+msgid "The newest beta pre-release, or the newest release once it is newer."
+msgstr "La dernière préversion bêta, ou la dernière version publiée dès qu'elle est plus récente."
+
+msgid "`X.Y.Z-beta.N`"
+msgstr "`X.Y.Z-beta.N`"
+
+msgid "A beta pre-release."
+msgstr "Une préversion bêta."
+
 msgid "`X.Y.Z-rc.N`"
 msgstr "`X.Y.Z-rc.N`"
 
@@ -83,4 +95,16 @@ msgstr "L'image construite à partir de ce commit."
 
 msgid "Pin a version and its digest in production; a tag can move, a digest cannot."
 msgstr "En production, fixez une version et son condensat ; une étiquette peut bouger, un condensat jamais."
+
+msgid "Pre-releases"
+msgstr "Préversions"
+
+msgid "A beta pre-release, such as `1.0.0-beta.1`, lets you try the next version before it is released. It is signed and published like a release, but it never moves `latest` nor `X.Y`: an instance on `latest` or `X.Y` stays on the release. The About screen shows the number of the image, `1.0.0-beta.1`."
+msgstr "Une préversion bêta, comme `1.0.0-beta.1`, permet d'essayer la prochaine version avant sa sortie. Elle est signée et publiée comme une version, mais ne déplace jamais `latest` ni `X.Y` : une instance sur `latest` ou `X.Y` reste sur la version publiée. L'écran À propos affiche le numéro de l'image, `1.0.0-beta.1`."
+
+msgid "To follow the betas, pin `X.Y.Z-beta.N` and its digest, as for a release, and read the release notes of each one. `beta` names the newest of them; when the release comes, `beta` moves to it, and then to each newer release, until the next beta. So an instance on `beta` is not older than one on `latest`, except after a version tag whose publication failed: its number is skipped, and `beta` waits for the next greater version."
+msgstr "Pour suivre les bêtas, fixez `X.Y.Z-beta.N` et son condensat, comme pour une version, et lisez les notes de version de chacune. `beta` désigne la plus récente ; à la sortie de la version, `beta` passe sur elle, puis sur chaque version plus récente, jusqu'à la bêta suivante. Une instance sur `beta` n'est donc pas plus ancienne qu'une instance sur `latest`, sauf après une étiquette de version dont la publication a échoué : son numéro est sauté, et `beta` attend la version supérieure suivante."
+
+msgid "A pre-release can change what the previous one stored, and its migrations run like those of a release: back up `/data` before each one. Going back from a pre-release to the release before it needs that backup."
+msgstr "Une préversion peut modifier ce que la précédente a enregistré, et ses migrations s'exécutent comme celles d'une version : sauvegardez `/data` avant chacune. Revenir d'une préversion à la version qui la précède demande cette sauvegarde."
 

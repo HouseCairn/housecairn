@@ -113,3 +113,32 @@ Pin the new version and its digest in `compose.yaml` in the same pull request.
 (the maintainer's choice: the Coolify file follows the development version);
 `tests/test_coolify_compose.py` fails if it is pinned on a release, or if
 `compose.yaml` is not.
+
+### Pre-releases
+
+A beta of the next version is tagged `vX.Y.Z-beta.N`, `N` counting from 1. The
+image workflow publishes it as `X.Y.Z-beta.N`, moves `beta` when it is the
+newest beta or release, and never moves `latest` nor `X.Y`
+([ADR 0015](../adr/0015-container-image-and-publication.md)). The pull request
+of a pre-release differs from the one of a release in three places:
+
+- `version` in `pyproject.toml` is written in its PEP 440 form, `1.0.0b1` for
+  `v1.0.0-beta.1` (`rc` for `-rc.N`, `a` for `-alpha.N`), then `uv lock`. The
+  publication fails if the tag does not name that version.
+- The release notes take the version as the tag names it:
+  `python scripts/release_notes.py fold --version 1.0.0-beta.1`. Each
+  pre-release gets its own section; the release that follows gets the fragments
+  merged since the last pre-release, and its introduction points to the sections
+  of its pre-releases.
+- The reference schema of the API and `scripts/api_contract/exceptions.txt` do
+  not change: a pull request is compared with the schema of the last release,
+  not of a pre-release. `compose.yaml` stays pinned on the last release, and the
+  Coolify file stays on `edge`.
+
+Push one version tag at a time: wait until the Image run of a tag has finished
+before pushing the next one, otherwise an older run can move `beta` back.
+
+Before pushing the tag, check that `version` in `pyproject.toml` on the tagged
+commit names the version of the tag. A version tag can be neither deleted nor
+moved, so a tag whose publication failed burns its number: publish the next one
+(`v1.0.0-beta.2` after a failed `v1.0.0-beta.1`).

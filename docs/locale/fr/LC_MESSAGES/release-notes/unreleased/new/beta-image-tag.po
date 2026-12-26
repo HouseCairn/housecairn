@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Beta images.** A beta of the next version is published as `X.Y.Z-beta.N`, signed like a release, and the `beta` tag names the newest beta, or the newest release once it is newer. A beta never moves `latest` nor `X.Y`, and the About screen shows its number as the image names it (`1.0.0-beta.1`). See [Pre-releases](../../../administration/update.md#pre-releases)."
+msgstr "**Images bêta.** Une bêta de la prochaine version est publiée sous `X.Y.Z-beta.N`, signée comme une version, et l'étiquette `beta` désigne la bêta la plus récente, ou la dernière version publiée dès qu'elle est plus récente. Une bêta ne déplace jamais `latest` ni `X.Y`, et l'écran À propos affiche son numéro tel que l'image le nomme (`1.0.0-beta.1`). Voir [Préversions](../../../administration/update.md#pre-releases)."
+

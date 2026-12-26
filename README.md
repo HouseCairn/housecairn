@@ -231,6 +231,7 @@ default.
 It has not been used in a real home for any length of time yet, and what it
 stores can still change shape between 0.x versions: try it, and keep a backup
 of what you enter. Released images are tagged `X.Y.Z`, `X.Y` and `latest`;
+beta pre-releases `X.Y.Z-beta.N` and `beta`, which never move `latest`;
 `edge` and `sha-<commit>` follow the `main` branch and are for testing only.
 
 ## Privacy and security
