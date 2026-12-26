@@ -70,6 +70,7 @@ HELP_PAGES: dict[str, str] = {
     "rooms:items": "screens/equipment/",
     "rooms:item-detail": "screens/item/",
     "rooms:item-edit": "screens/item-form/",
+    "rooms:item-replace": "screens/item-replace/",
     "rooms:item-delete": "screens/item/",
     "rooms:room-photo-add": "screens/photo-form/",
     "rooms:item-photo-add": "screens/photo-form/",
