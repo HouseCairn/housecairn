@@ -1663,6 +1663,24 @@ progress.over::-moz-progress-bar {
   height: 1.25rem;
 }
 
+/* An add that opens its form in place (a link, a photo): the summary reads as any other add-link. */
+.add-details {
+  margin: var(--hc-space-1) 0;
+}
+
+.add-details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.add-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.add-details[open] > summary {
+  margin-bottom: var(--hc-space-2);
+}
+
 /* A card that opens with its title (Budget 2026): the title sits at the top, not a section away. */
 .card > h2:first-child {
   margin-top: 0;

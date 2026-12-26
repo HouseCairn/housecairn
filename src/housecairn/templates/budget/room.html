@@ -4,7 +4,7 @@
 {% block content %}
   {% url 'budget:rooms' home_id=home.id as parent %}{% back_link parent %}
   {% blocktranslate with room=room.name asvar title %}Costs of {{ room }}{% endblocktranslate %}{% with icon="room-"|add:room.kind %}{% include "components/page_title.html" with icon=icon title=title %}{% endwith %}
-  <p><a class="add-link" href="{% url_with_next 'rooms:detail' home_id=home.id room_id=room.id %}">{% translate "Open the room" %}</a></p>
+  <p><a class="add-link" href="{% url_with_next 'rooms:detail' home_id=home.id room_id=room.id %}">{% include "components/icon.html" with name="chevron" %}{% translate "Open the room" %}</a></p>
   {% include "budget/_year.html" %}
   <div id="results" class="wide">
   {% if detail.projects or detail.tasks %}

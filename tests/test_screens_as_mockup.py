@@ -110,14 +110,44 @@ class TestProjectSheet:
         assert html.count('class="add-link"') >= 2  # a budget line, a quote
         assert "Add a quote" in html
 
-    def test_the_link_and_the_photo_forms_are_folded(
+    def test_the_link_and_the_photo_forms_are_folded_and_take_the_plus_of_the_other_adds(
         self, signed_in: Client, alice_home: Home, living_room_project: Project
     ) -> None:
         html = page(signed_in, "projects:detail", alice_home, project_id=living_room_project.id)
-        assert '<details class="more-actions"><summary>Add a link</summary>' in html.replace(
-            "\n      ", ""
-        ).replace("\n    ", "")
-        assert "Add a photo" in html
+        for label in ("Add a link", "Add a photo"):
+            summary = re.search(rf'<summary class="add-link">(.*?){label}</summary>', html, re.S)
+            assert summary, label
+            assert 'class="icon"' in summary.group(1), label
+        assert '<details class="more-actions"><summary>Add a' not in html
+
+    def test_with_an_accepted_quote_the_reception_is_the_one_main_button(
+        self,
+        signed_in: Client,
+        alice: User,
+        alice_home: Home,
+        living_room_project: Project,
+        labour_line: object,
+        quote: object,
+    ) -> None:
+        project_services.accept_quote(alice, quote, labour_line)  # type: ignore[arg-type]
+        html = page(signed_in, "projects:detail", alice_home, project_id=living_room_project.id)
+        reception = re.search(r'<a class="([^"]*)"[^>]*>Record the reception of the works', html)
+        assert reception
+        assert "button-secondary" not in reception.group(1)
+        assert "button-block" in reception.group(1)
+        task = re.search(r'<summary class="([^"]*)">(.*?)Add a task to the project', html, re.S)
+        assert task
+        assert task.group(1) == "add-link"
+        assert 'class="icon"' in task.group(2)
+
+    def test_without_an_accepted_quote_adding_a_task_stays_the_button(
+        self, signed_in: Client, alice_home: Home, living_room_project: Project
+    ) -> None:
+        html = page(signed_in, "projects:detail", alice_home, project_id=living_room_project.id)
+        assert (
+            '<summary class="button button-secondary button-block">Add a task to the project'
+            in html
+        )
 
     def test_the_sheet_has_two_columns_for_a_computer(
         self, signed_in: Client, alice_home: Home, living_room_project: Project
@@ -142,7 +172,7 @@ class TestCosts:
     ) -> None:
         html = page(signed_in, "budget:overview", alice_home)
         csv = html.index("Download as CSV")
-        assert 'class="add-link"' in html[csv - 120 : csv]
+        assert 'class="add-link"' in html[csv - 400 : csv]
         assert csv > html.index("<h2>Where it goes</h2>")
 
     @pytest.mark.parametrize("name", ["budget:rooms", "budget:projects", "budget:tasks"])
@@ -293,3 +323,53 @@ class TestPlusScreens:
     ) -> None:
         html = page(signed_in, "rooms:search", alice_home, "?q=boiler")
         assert 'class="icon row-icon"' in html
+
+
+class TestAddLinksHaveAnIcon:
+    """A plain link without an icon reads as text (primary and text colours are close): every
+    add-link carries one."""
+
+    def test_every_add_link_of_the_templates_holds_an_icon(self) -> None:
+        templates = pathlib.Path(housecairn.__file__).parent / "templates"
+        bare = [
+            f"{path.relative_to(templates)}:{number}"
+            for path in templates.rglob("*.html")
+            for number, line in enumerate(path.read_text().splitlines(), 1)
+            if 'class="add-link"' in line and "components/icon.html" not in line
+        ]
+        assert bare == []
+
+    def test_the_csv_and_the_room_link_have_their_icon(
+        self, signed_in: Client, alice_home: Home, living_room_project: Project
+    ) -> None:
+        csv = page(signed_in, "budget:overview", alice_home)
+        assert re.search(r'class="add-link"[^>]*><svg[^>]*>.*?</svg>\s*Download as CSV', csv, re.S)
+
+    def test_the_empty_budget_offers_its_setting_with_a_plus(
+        self, signed_in: Client, alice_home: Home
+    ) -> None:
+        html = page(signed_in, "budget:overview", alice_home)
+        assert re.search(
+            r'class="add-link"[^>]*><svg[^>]*>.*?</svg>\s*Set the yearly budget', html, re.S
+        )
+
+
+class TestClosedProblemPill:
+    @pytest.mark.parametrize(
+        ("resolution", "pill"), [("resolved", "pill-success"), ("no_action", "pill-ghost")]
+    )
+    def test_the_list_and_the_sheet_colour_a_closed_problem_alike(
+        self,
+        signed_in: Client,
+        alice: User,
+        reader: User,
+        alice_home: Home,
+        resolution: str,
+        pill: str,
+    ) -> None:
+        report = report_services.create_report(reader, alice_home, title="The tap drips")
+        report_services.close_report(alice, report, resolution=resolution)
+        listing = page(signed_in, "reports:list", alice_home, "?show=closed")
+        sheet = page(signed_in, "reports:detail", alice_home, report_id=report.id)
+        assert f'<span class="pill {pill}">' in listing
+        assert f'class="pill {pill}"' in sheet

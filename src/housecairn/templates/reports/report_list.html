@@ -14,7 +14,7 @@
             <span class="row-body">
               <span class="row-title">{{ report.title }}</span>
               <span class="row-text">{% if report.place %}{{ report.place }} · {% endif %}{{ report.created_at|day }}{% if sees_all %} · {{ report.reporter_label }}{% endif %}</span>
-              <span class="row-pills"><span class="pill {% if report.status == 'open' %}pill-warning{% elif report.status == 'task' %}pill-info{% else %}pill-success{% endif %}">{{ report.get_status_display }}</span></span>
+              <span class="row-pills"><span class="pill {% if report.status == 'open' %}pill-warning{% elif report.status == 'task' %}pill-info{% elif report.status == 'resolved' %}pill-success{% else %}pill-ghost{% endif %}">{{ report.get_status_display }}</span></span>
             </span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>

@@ -41,8 +41,14 @@
     </ul>
   {% endif %}
   {% if can_write %}
+    {% if reception.accepted and not reception.project.received_on %}
+    {# An accepted quote: recording the reception is the one main action, adding a task is a plain add. #}
+    <details class="add-details"{% if task_form.is_bound %} open{% endif %}>
+      <summary class="add-link">{% include "components/icon.html" with name="plus" %}{% translate "Add a task to the project" %}</summary>
+    {% else %}
     <details class="button-details"{% if task_form.is_bound %} open{% endif %}>
       <summary class="button button-secondary button-block">{% translate "Add a task to the project" %}</summary>
+    {% endif %}
       <form method="post" action="{% url 'projects:task-add' home_id=home.id project_id=project.id %}" class="card">
         {% csrf_token %}
         {% next_field %}
@@ -158,7 +164,7 @@
         {% endif %}
       </section>
     {% else %}
-      <a class="button button-secondary button-block" href="{% url_with_next 'projects:reception' home_id=home.id project_id=project.id %}">{% translate "Record the reception of the works" %}</a>
+      <a class="button button-block" href="{% url_with_next 'projects:reception' home_id=home.id project_id=project.id %}">{% translate "Record the reception of the works" %}</a>
     {% endif %}
   {% endif %}
 
@@ -173,8 +179,8 @@
     </ul>
   {% endif %}
   {% if can_write %}
-    <details class="more-actions"{% if link_form.is_bound %} open{% endif %}>
-      <summary>{% translate "Add a link" %}</summary>
+    <details class="add-details"{% if link_form.is_bound %} open{% endif %}>
+      <summary class="add-link">{% include "components/icon.html" with name="plus" %}{% translate "Add a link" %}</summary>
       <form method="post" action="{% url 'projects:link-add' home_id=home.id project_id=project.id %}" class="card">
         {% csrf_token %}
         {% next_field %}
@@ -200,8 +206,8 @@
     </ul>
   {% endif %}
   {% if can_write %}
-    <details class="more-actions"{% if photo_form.is_bound %} open{% endif %}>
-      <summary>{% translate "Add a photo" %}</summary>
+    <details class="add-details"{% if photo_form.is_bound %} open{% endif %}>
+      <summary class="add-link">{% include "components/icon.html" with name="plus" %}{% translate "Add a photo" %}</summary>
       <form method="post" action="{% url 'projects:file-add' home_id=home.id project_id=project.id %}" enctype="multipart/form-data" class="card">
         {% csrf_token %}
         {% next_field %}

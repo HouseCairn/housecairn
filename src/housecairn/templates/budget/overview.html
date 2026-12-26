@@ -11,7 +11,7 @@
     <p class="empty">{% translate "Nothing to count in this year yet." %}</p>
     {% if can_write %}
       <a class="button button-secondary button-block" href="{% url_with_next 'projects:create' home_id=home.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a project" %}</a>
-      <a class="add-link" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the yearly budget" %}</a>
+      <a class="add-link" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Set the yearly budget" %}</a>
     {% endif %}
   {% else %}
   <section class="card" aria-labelledby="envelope-title">
