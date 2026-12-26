@@ -24,6 +24,12 @@ msgstr "Aujourd'hui"
 msgid "Coming up"
 msgstr "À venir"
 
+msgid "This week"
+msgstr "Cette semaine"
+
+msgid "Later"
+msgstr "Plus tard"
+
 msgid "Overdue"
 msgstr "En retard"
 
@@ -1232,8 +1238,12 @@ msgid "Remove this line"
 msgstr "Retirer cette ligne"
 
 #, python-format
-msgid "needs %(needed)s · %(stocked)s in stock"
-msgstr "il faut %(needed)s · %(stocked)s en stock"
+msgid "%(needed)s × %(name)s"
+msgstr "%(needed)s × %(name)s"
+
+#, python-format
+msgid "%(stocked)s in stock"
+msgstr "%(stocked)s en stock"
 
 #, python-format
 msgid "%(price)s each"
@@ -1241,6 +1251,12 @@ msgstr "%(price)s l'unité"
 
 msgid "Not enough in stock"
 msgstr "Stock insuffisant"
+
+msgid "Change what you need"
+msgstr "Modifier ce qu'il faut"
+
+msgid "Add what you need"
+msgstr "Ajouter ce qu'il faut"
 
 #, python-format
 msgid "Quantity of %(name)s"
@@ -1251,9 +1267,6 @@ msgstr "Enregistrer"
 
 msgid "Remove"
 msgstr "Retirer"
-
-msgid "Nothing needed."
-msgstr "Rien à prévoir."
 
 msgid "Add the stock item"
 msgstr "Ajouter l'article"
@@ -1295,6 +1308,24 @@ msgstr "Aucun papier pour l'instant."
 msgid "Add a paper"
 msgstr "Ajouter un papier"
 
+msgid "State of the home"
+msgstr "État du logement"
+
+#, python-format
+msgid "%(counter)s thing overdue"
+msgid_plural "%(counter)s things overdue"
+msgstr[0] "%(counter)s chose en retard"
+msgstr[1] "%(counter)s choses en retard"
+
+msgid "Everything is up to date"
+msgstr "Tout est à jour"
+
+#, python-format
+msgid "%(counter)s to do this week"
+msgid_plural "%(counter)s to do this week"
+msgstr[0] "%(counter)s à faire cette semaine"
+msgstr[1] "%(counter)s à faire cette semaine"
+
 #, python-format
 msgid "every day"
 msgid_plural "every %(count)s days"
@@ -1318,6 +1349,44 @@ msgid "every year"
 msgid_plural "every %(count)s years"
 msgstr[0] "tous les ans"
 msgstr[1] "tous les %(count)s ans"
+
+#, python-format
+msgid "1 item to buy for “%(title)s”"
+msgstr "1 article à racheter pour « %(title)s »"
+
+#, python-format
+msgid "%(total)s items to buy, one of them for “%(title)s”"
+msgstr "%(total)s articles à racheter, dont un pour « %(title)s »"
+
+#, python-format
+msgid "%(total)s items to buy, %(count)s of them before “%(title)s”"
+msgstr "%(total)s articles à racheter, dont %(count)s avant « %(title)s »"
+
+#, python-format
+msgid "%(counter)s item to buy"
+msgid_plural "%(counter)s items to buy"
+msgstr[0] "%(counter)s article à racheter"
+msgstr[1] "%(counter)s articles à racheter"
+
+msgid "The home at a glance"
+msgstr "La maison en un coup d'œil"
+
+msgid "Projects in progress"
+msgstr "Projets en cours"
+
+#, python-format
+msgid "Planned %(planned)s"
+msgstr "Prévu : %(planned)s"
+
+msgid "No budget yet"
+msgstr "Pas encore de budget"
+
+msgid "Tasks done in this project"
+msgstr "Tâches faites dans ce projet"
+
+msgctxt "navigation"
+msgid "Home"
+msgstr "Maison"
 
 msgid "Marked done."
 msgstr "Marquée comme faite."
@@ -1485,6 +1554,10 @@ msgstr "Regrouper par"
 msgid "Sections"
 msgstr "Sections"
 
+#, python-format
+msgid "assigned to %(person)s"
+msgstr "confiée à %(person)s"
+
 msgid "High priority"
 msgstr "Priorité haute"
 
@@ -1492,12 +1565,14 @@ msgid "Low priority"
 msgstr "Priorité basse"
 
 #, python-format
-msgid "assigned to %(person)s"
-msgstr "confiée à %(person)s"
-
-#, python-format
 msgid "%(person)s takes care of it."
 msgstr "%(person)s s'en occupe."
+
+msgid "Skip this time"
+msgstr "Passer cette fois"
+
+msgid "More actions"
+msgstr "Autres actions"
 
 msgid "Let go"
 msgstr "Je ne m'en occupe plus"
@@ -1508,8 +1583,8 @@ msgstr "Libérer la tâche"
 msgid "I take care of it"
 msgstr "Je m'en occupe"
 
-msgid "Skip this time"
-msgstr "Passer cette fois"
+msgid "Add photos or files"
+msgstr "Ajouter des photos ou des fichiers"
 
 msgid "Edit the task"
 msgstr "Modifier la tâche"
@@ -1525,6 +1600,30 @@ msgstr "Signalé le %(day)s par %(person)s"
 #, python-format
 msgid "Photo of the problem: %(title)s"
 msgstr "Photo du problème : %(title)s"
+
+msgid "What you need"
+msgstr "Il faut"
+
+msgid "How to do it"
+msgstr "Comment faire"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Photos of the item"
+msgstr "Photos de l'équipement"
+
+msgid "Photos of the room"
+msgstr "Photos de la pièce"
+
+msgid "All photos of the item"
+msgstr "Toutes les photos de l'équipement"
+
+msgid "All photos of the room"
+msgstr "Toutes les photos de la pièce"
 
 msgid "When"
 msgstr "Quand"
@@ -1566,36 +1665,6 @@ msgstr "Dernier relevé"
 
 msgid "Save the reading"
 msgstr "Enregistrer le relevé"
-
-msgid "What you need"
-msgstr "Il faut"
-
-msgid "How to do it"
-msgstr "Comment faire"
-
-msgid "Details"
-msgstr "Détails"
-
-msgid "Notes"
-msgstr "Notes"
-
-msgid "Photos of the item"
-msgstr "Photos de l'équipement"
-
-msgid "Photos of the room"
-msgstr "Photos de la pièce"
-
-msgid "All photos of the item"
-msgstr "Toutes les photos de l'équipement"
-
-msgid "All photos of the room"
-msgstr "Toutes les photos de la pièce"
-
-msgid "No file yet."
-msgstr "Pas encore de fichier."
-
-msgid "Add photos or files"
-msgstr "Ajouter des photos ou des fichiers"
 
 msgid "History"
 msgstr "Historique"
@@ -1681,15 +1750,6 @@ msgstr "source"
 
 msgid "Add the tasks"
 msgstr "Ajouter les tâches"
-
-#, python-format
-msgid "%(counter)s stock item to buy before “%(title)s”"
-msgid_plural "%(counter)s stock items to buy before “%(title)s”"
-msgstr[0] "%(counter)s article à racheter avant « %(title)s »"
-msgstr[1] "%(counter)s articles à racheter avant « %(title)s »"
-
-msgid "To buy"
-msgstr "À racheter"
 
 #, python-format
 msgid "Nothing planned soon: %(count)s task has no date."

@@ -291,7 +291,7 @@ class TestHostileNext:
         expected = (
             rooms("list", home_id=alice_home.id) + "?label=Pay-here&title=%3Cb%3EPay-here%3C%2Fb%3E"
         )
-        assert back_links(html) == [(expected, "Rooms")]
+        assert back_links(html) == [(expected, "Home")]
         assert "Pay-here</a>" not in html
         assert "<b>Pay-here" not in html
 
@@ -303,14 +303,14 @@ class TestHostileNext:
         foreign = rooms("detail", home_id=bob_home.id, room_id=secret.id)
         html = signed_in.get(room_url, {"next": foreign}).content.decode()
         assert "Bob's safe room" not in html
-        assert back_links(html) == [(rooms("list", home_id=alice_home.id), "Rooms")]
+        assert back_links(html) == [(rooms("list", home_id=alice_home.id), "Home")]
 
     def test_an_unnamed_route_falls_back_to_the_parent(
         self, signed_in: Client, alice_home: Home, owner_room: Room
     ) -> None:
         room_url = rooms("detail", home_id=alice_home.id, room_id=owner_room.id)
         html = signed_in.get(room_url, {"next": "/no/such/page/"}).content.decode()
-        assert back_links(html) == [(rooms("list", home_id=alice_home.id), "Rooms")]
+        assert back_links(html) == [(rooms("list", home_id=alice_home.id), "Home")]
 
 
 # ---------- deletions ----------

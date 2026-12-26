@@ -301,6 +301,13 @@ msgstr "Le fournisseur disparaît de l'article."
 msgid "Supplier deleted."
 msgstr "Fournisseur supprimé."
 
+#, python-format
+msgid "Quantity of %(name)s bought"
+msgstr "Quantité achetée : %(name)s"
+
+msgid "Bought"
+msgstr "Acheté"
+
 msgid "To buy"
 msgstr "À racheter"
 
@@ -325,11 +332,8 @@ msgid "Added by hand"
 msgstr "Ajouté à la main"
 
 #, python-format
-msgid "Quantity of %(name)s bought"
-msgstr "Quantité achetée : %(name)s"
-
-msgid "Bought"
-msgstr "Acheté"
+msgid "get %(quantity)s"
+msgstr "à prendre : %(quantity)s"
 
 msgid "Share the list"
 msgstr "Partager la liste"
@@ -447,6 +451,9 @@ msgstr "Ajouter l'article"
 
 msgid "Delete the stock item"
 msgstr "Supprimer l'article"
+
+msgid "What the home keeps for its upkeep: filters, batteries, bulbs, products."
+msgstr "Ce que la maison garde pour son entretien : filtres, piles, ampoules, produits."
 
 msgid "All stock"
 msgstr "Tout le stock"

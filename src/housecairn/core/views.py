@@ -72,7 +72,7 @@ class MoreView(LoginRequiredMixin, TemplateView):
 
         home_id = _current_home_id(self.request)
         return super().get_context_data(
-            entries=more.main(self.request.user, home_id, waiting_for(self.request, home_id)),
+            groups=more.main_groups(self.request.user, home_id, waiting_for(self.request, home_id)),
             **kwargs,
         )
 

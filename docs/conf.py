@@ -112,4 +112,7 @@ linkcheck_ignore = [
     # Placeholders of the examples.
     r"https?://([a-z0-9-]+\.)*example\.com(/.*)?$",
     r"http://(localhost|127\.0\.0\.1)(:\d+)?(/.*)?$",
+    # A site whose TLS certificate the checker refuses (SSL error in CI), so that a page cited as
+    # a source in developer/message.md fails the check for a reason outside the documentation.
+    r"https://clea\.qualitel\.org(/.*)?$",
 ]

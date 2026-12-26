@@ -15,9 +15,10 @@ pytest_plugins = ("tests.rooms_fixtures",)
 pytestmark = pytest.mark.django_db
 
 
-def tabs_of(html: str) -> list[tuple[str, bool]]:
-    """(label, current) of the links of the tab list, in order."""
-    block = re.search(r'<nav class="tabs[^"]*".*?</nav>', html, re.S)
+def tabs_of(html: str, label: str = "") -> list[tuple[str, bool]]:
+    """(label, current) of the links of the tab list, in order (the one named `label`, if given)."""
+    named = rf'aria-label="{label}"' if label else ""
+    block = re.search(rf'<nav class="tabs[^"]*"[^>]*{named}[^>]*>.*?</nav>', html, re.S)
     assert block, "no tab bar"
     return [
         (label, "aria-current" in attrs)
@@ -25,8 +26,8 @@ def tabs_of(html: str) -> list[tuple[str, bool]]:
     ]
 
 
-def current(html: str) -> list[str]:
-    return [label for label, here in tabs_of(html) if here]
+def current(html: str, label: str = "") -> list[str]:
+    return [name for name, here in tabs_of(html, label) if here]
 
 
 class TestSectionTabs:
@@ -67,8 +68,9 @@ class TestSectionTabs:
             ("rooms:items", "Equipment"),
         ]:
             html = signed_in.get(reverse(view, kwargs={"home_id": alice_home.id})).text
-            assert [t for t, _ in tabs_of(html)] == ["Rooms", "Equipment"]
+            assert [t for t, _ in tabs_of(html)] == ["Rooms", "Equipment", "Projects", "Costs"]
             assert current(html) == [label]
+            assert "tabs-chips" in html
 
     def test_the_stock_has_no_tabs(self, signed_in: Client, alice_home: Home) -> None:
         # It is an entry of the bar, not a tab of Home (docs/adr/0104).
@@ -83,11 +85,24 @@ class TestSectionTabs:
             ("?view=finished", "Finished"),
         ]:
             html = signed_in.get(base + query).text
-            assert [t for t, _ in tabs_of(html)] == ["In progress", "Ideas", "Finished"]
-            assert current(html) == [label]
+            assert [t for t, _ in tabs_of(html, "Projects")] == ["In progress", "Ideas", "Finished"]
+            assert current(html, "Projects") == [label]
+            # The row of the views of Home heads the page, Projects marked.
+            assert [t for t, _ in tabs_of(html, "Home")] == [
+                "Rooms",
+                "Equipment",
+                "Projects",
+                "Costs",
+            ]
+            assert current(html, "Home") == ["Projects"]
 
-    def test_costs_are_one_page_without_tabs(self, signed_in: Client, alice_home: Home) -> None:
-        for view in ("budget:overview", "budget:rooms", "budget:projects", "budget:tasks"):
+    def test_costs_are_a_view_of_home(self, signed_in: Client, alice_home: Home) -> None:
+        html = signed_in.get(reverse("budget:overview", kwargs={"home_id": alice_home.id})).text
+        assert [t for t, _ in tabs_of(html, "Home")] == ["Rooms", "Equipment", "Projects", "Costs"]
+        assert current(html, "Home") == ["Costs"]
+
+    def test_the_detail_of_costs_has_no_tabs(self, signed_in: Client, alice_home: Home) -> None:
+        for view in ("budget:rooms", "budget:projects", "budget:tasks"):
             html = signed_in.get(reverse(view, kwargs={"home_id": alice_home.id})).text
             assert '<nav class="tabs' not in html, view
 
@@ -116,9 +131,11 @@ class TestSectionTabs:
         ] == [
             "Pièces",
             "Équipements",
+            "Projets",
+            "Coûts",
         ]
         projects = signed_in.get(reverse("projects:list", kwargs=kwargs), headers=fr).text
-        assert [t for t, _ in tabs_of(projects)] == ["En cours", "Idées", "Terminés"]
+        assert [t for t, _ in tabs_of(projects, "Projets")] == ["En cours", "Idées", "Terminés"]
 
     def test_contractors_and_preferences_have_no_section_tabs(
         self, signed_in: Client, alice_home: Home

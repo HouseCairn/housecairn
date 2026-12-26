@@ -3,6 +3,7 @@
 {% block head_title %}{% translate "Projects" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Projects" %}</h1>
+  {% tab_bar "rooms" %}
   {% tab_bar "projects" %}
   {% if costs.envelope is not None %}
     <section class="card" aria-labelledby="envelope-title">

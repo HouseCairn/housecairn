@@ -617,8 +617,9 @@ The application already has one way to remind and one way to alert; a new screen
 them and does not add a third.
 
 - A date that someone must act on **must** be a task with a due date. The task is then
-  shown on Today: overdue, today, and up to the person's horizon, 7 days by default
-  (the `horizon_days` preference, `Horizon.WEEK`). It is also shown on the Calendar and
+  shown on Today: overdue, today, and up to the person's horizon, two months until the
+  person chooses (`agenda.DEFAULT_HORIZON`, `Horizon.TWO_MONTHS`; the default of the
+  `horizon_days` field in the model stays one week, `Horizon.WEEK`). It is also shown on the Calendar and
   in the calendar feeds, and its reminders go out through the channels of the person
   ([ADR 0043](../adr/0043-notifications-through-apprise.md)), with the rules of
   postponing, Done and Skip that every task has. A reminder written again for one
