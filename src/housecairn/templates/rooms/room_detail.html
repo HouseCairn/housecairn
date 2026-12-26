@@ -16,6 +16,75 @@
     </div>
   </section>
 
+  {# What is to do first, then what describes the room, then its photos (docs/screens/room.md). #}
+  {% open_occurrences_for room as task_rows %}
+  {% if task_rows or can_write %}
+    <h2>{% translate "To do here" %}</h2>
+    {% if task_rows %}
+      <ul class="card-list">
+        {% for occurrence in task_rows %}
+          <li>
+            <a class="row" href="{% url_with_next 'tasks:detail' home_id=home.id task_id=occurrence.task_id %}">
+              <span class="row-body">
+                <span class="row-title">{{ occurrence.task.title }}</span>
+                <span class="row-text">{% if occurrence.due_on %}{{ occurrence.due_on|day }}{% else %}{% translate "No date" %}{% endif %}</span>
+              </span>
+              {% include "components/icon.html" with name="chevron" class="chevron" %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">{% translate "No task for this yet." %}</p>
+    {% endif %}
+    {% if can_write %}
+      <a class="button button-secondary button-block" href="{% url_with_next 'tasks:create' home_id=home.id q_room=room.id %}">{% translate "Add a task" %}</a>
+      <a class="button button-secondary button-block" href="{% url_with_next 'tasks:templates' home_id=home.id q_room=room.id %}">{% translate "Add common tasks" %}</a>
+    {% endif %}
+  {% endif %}
+
+  {% if projects %}
+    <h2>{% translate "Projects" %}</h2>
+    <ul class="card-list">
+      {% for project in projects %}
+        <li>
+          <a class="row" href="{% url_with_next 'projects:detail' home_id=home.id project_id=project.id %}">
+            <span class="row-body">
+              <span class="row-title">{{ project.title }}</span>
+              <span class="row-text">{{ project.get_status_display }}</span>
+            </span>
+            {% include "components/icon.html" with name="chevron" class="chevron" %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if items or can_write %}
+    <h2>{% translate "Items" %}</h2>
+    {% if items %}
+      <ul class="card-list">
+        {% for item in items %}
+          <li>
+            <a class="row" href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=item.id %}">
+              <span class="row-body">
+                <span class="row-title">{{ item.name }}</span>
+                <span class="row-text">{{ item.get_kind_display }}{% if item.brand %} · {{ item.brand }}{% endif %}{% if item.warranty_ends_on %} · {% blocktranslate with date=item.warranty_ends_on|day %}warranty until {{ date }}{% endblocktranslate %}{% endif %}</span>
+              </span>
+              {% include "components/icon.html" with name="chevron" class="chevron" %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">{% translate "No item in this room yet." %}</p>
+    {% endif %}
+    {% if can_write %}
+      <a class="button button-secondary button-block" href="{% url_with_next 'rooms:item-create' home_id=home.id room_id=room.id %}">{% translate "Add an item" %}</a>
+    {% endif %}
+  {% endif %}
+
+  {% if room.has_memory or can_write %}
   <h2>{% translate "Paint and coverings" %}</h2>
   <section class="card">
     {% if room.has_memory %}
@@ -39,10 +108,11 @@
       </div>
     {% endif %}
   </section>
+  {% endif %}
 
   {% room_articles room as stock_rows %}
-  <h2>{% translate "Stock" %}</h2>
   {% if stock_rows %}
+  <h2>{% translate "Stock" %}</h2>
     <ul class="card-list">
       {% for row in stock_rows %}
         <li>
@@ -56,10 +126,9 @@
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No stock item for this room yet." %}</p>
   {% endif %}
 
+  {% if photos or categories or can_write %}
   <h2>{% translate "Photos" %}</h2>
   {% if categories %}
     <nav class="chips" aria-label="{% translate 'Photo categories' %}">
@@ -75,55 +144,13 @@
   {% elif category %}
     <p class="empty">{% translate "No photo in this category." %}</p>
   {% endif %}
-  {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url 'rooms:room-photo-add' home_id=home.id room_id=room.id %}">{% translate "Add a photo" %}</a>
-  {% elif not categories %}
+  {% if not photos and not categories %}
     <p class="empty">{% translate "No photo yet." %}</p>
   {% endif %}
+  {% if can_write %}
+    <a class="button button-secondary button-block" href="{% url 'rooms:room-photo-add' home_id=home.id room_id=room.id %}">{% translate "Add a photo" %}</a>
+  {% endif %}
+  {% endif %}
 
-  <h2>{% translate "Items" %}</h2>
-  {% if items %}
-    <ul class="card-list">
-      {% for item in items %}
-        <li>
-          <a class="row" href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=item.id %}">
-            <span class="row-body">
-              <span class="row-title">{{ item.name }}</span>
-              <span class="row-text">{{ item.get_kind_display }}{% if item.brand %} · {{ item.brand }}{% endif %}{% if item.warranty_ends_on %} · {% blocktranslate with date=item.warranty_ends_on|day %}warranty until {{ date }}{% endblocktranslate %}{% endif %}</span>
-            </span>
-            {% include "components/icon.html" with name="chevron" class="chevron" %}
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty">{% translate "No item in this room yet." %}</p>
-  {% endif %}
-  {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'rooms:item-create' home_id=home.id room_id=room.id %}">{% translate "Add an item" %}</a>
-  {% endif %}
-  {% open_occurrences_for room as task_rows %}
-  <h2>{% translate "Tasks" %}</h2>
-  {% if task_rows %}
-    <ul class="card-list">
-      {% for occurrence in task_rows %}
-        <li>
-          <a class="row" href="{% url_with_next 'tasks:detail' home_id=home.id task_id=occurrence.task_id %}">
-            <span class="row-body">
-              <span class="row-title">{{ occurrence.task.title }}</span>
-              <span class="row-text">{% if occurrence.due_on %}{{ occurrence.due_on|day }}{% else %}{% translate "No date" %}{% endif %}</span>
-            </span>
-            {% include "components/icon.html" with name="chevron" class="chevron" %}
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty">{% translate "No task for this yet." %}</p>
-  {% endif %}
-  {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:create' home_id=home.id q_room=room.id %}">{% translate "Add a task" %}</a>
-    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:templates' home_id=home.id q_room=room.id %}">{% translate "Add common tasks" %}</a>
-  {% endif %}
   {% load budget_extras %}{% room_budget room %}
 {% endblock content %}

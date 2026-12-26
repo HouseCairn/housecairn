@@ -24,26 +24,29 @@ msgstr "Pièce"
 msgid "One room, at `/h/<home id>/rooms/<room id>/`. The address stays the same when the room is renamed or reordered, so it can be printed on a label."
 msgstr "Une pièce, sur `/h/<home id>/rooms/<room id>/`. L'adresse reste la même quand la pièce est renommée ou déplacée dans la liste : on peut donc l'imprimer sur une étiquette."
 
-msgid "The page has these parts:"
-msgstr "La page comporte ces parties :"
+msgid "The page shows what is to do first, then what describes the room, then its photos. A block with nothing in it is not shown; members and managers still see the actions that fill it. The parts, in this order:"
+msgstr "La page montre d'abord ce qui est à faire, puis ce qui décrit la pièce, puis ses photos. Un bloc vide ne s'affiche pas ; les membres et les gestionnaires voient quand même les actions qui le remplissent. Les parties, dans cet ordre :"
 
 msgid "the **type** and the **notes** of the room, then one row of actions, each button as wide as its text and the row going on to a second line when it must: **Edit the room**, the [QR label](qr-label.md) and **Report a problem**;"
 msgstr "le **type** et les **notes** de la pièce, puis une rangée d'actions, chaque bouton de la largeur de son texte, la rangée passant à une deuxième ligne quand il le faut : **Modifier la pièce**, l'[étiquette QR](qr-label.md) et **Signaler un problème** ;"
 
-msgid "**Paint and coverings**: paint (colour, brand, reference, batch, and the tin left over with its quantity and place, from the [stock](stock.md)), floor and wall coverings and free notes, with **Edit paint and coverings**. It is empty until you note something, and nothing in it is required;"
-msgstr "**Peintures et revêtements** : peinture (couleur, marque, référence, lot, et le pot restant avec sa quantité et son emplacement, tirés du [matériel](stock.md)), revêtements de sol et de mur et notes libres, avec **Modifier peintures et revêtements**. Elle est vide tant que vous ne notez rien, et rien n'y est obligatoire ;"
+msgid "**To do here**: the open tasks of the room, oldest date first, with **Add a task** and **Add common tasks**, which opens the [library of templates](task-templates.md) with this room already chosen;"
+msgstr "**À faire ici** : les tâches ouvertes de la pièce, la date la plus ancienne d'abord, avec **Ajouter une tâche** et **Ajouter des tâches courantes**, qui ouvre la [bibliothèque de tâches courantes](task-templates.md) avec cette pièce déjà choisie ;"
+
+msgid "**Projects**: the [projects](project.md) that concern the room and are still to do (going on, planned or an idea; the finished and the abandoned ones are left out), the ones going on first, each with its status;"
+msgstr "**Projets** : les [projets](project.md) qui concernent la pièce et restent à faire (en cours, prévus ou à l'état d'idée ; les terminés et les abandonnés n'y figurent pas), ceux en cours d'abord, chacun avec son état ;"
+
+msgid "**Items** in the room, with **Add an item**;"
+msgstr "les **équipements** de la pièce, avec **Ajouter un équipement** ;"
+
+msgid "**Paint and coverings**: paint (colour, brand, reference, batch, and the tin left over with its quantity and place, from the [stock](stock.md)), floor and wall coverings and free notes, with **Edit paint and coverings**. Nothing in it is required;"
+msgstr "**Peintures et revêtements** : peinture (couleur, marque, référence, lot, et le pot restant avec sa quantité et son emplacement, tirés du [stock](stock.md)), revêtements de sol et de mur et notes libres, avec **Modifier peintures et revêtements**. Rien n'y est obligatoire ;"
 
 msgid "the **stock** that concerns the room: the items listed on it, those compatible with one of its items and its paint left over, with their quantity, where they are kept and a **To buy** label;"
 msgstr "le **stock** qui concerne la pièce : les articles rattachés à elle, ceux compatibles avec l'un de ses équipements et sa peinture restante, avec leur quantité, l'endroit où ils sont rangés et la mention **À racheter** ;"
 
-msgid "**Photos** of the room in one list, with **Add a photo**, see [Add a photo](photo-form.md). Each photo shows its category (**General**, **Behind the walls**, **Before the work**, **After the work** or **Other**), and the chips above the list keep one category (`?category=`). **Behind the walls** are the photos of pipes and cables taken before a wall was closed, to know where not to drill;"
-msgstr "Les **photos** de la pièce en une seule liste, avec **Ajouter une photo**, voir [Ajouter une photo](photo-form.md). Chaque photo affiche sa catégorie (**Général**, **Derrière les murs**, **Avant les travaux**, **Après les travaux** ou **Autre**), et les pastilles au-dessus de la liste gardent une catégorie (`?category=`). **Derrière les murs** désigne les photos de tuyaux et de câbles prises avant la fermeture d'un mur, pour savoir où ne pas percer ;"
-
-msgid "the **items** in the room, with **Add an item**;"
-msgstr "les **éléments** de la pièce, avec **Ajouter un élément** ;"
-
-msgid "the open **tasks** of the room, with **Add a task** and **Add common tasks**, which opens the [library of templates](task-templates.md) with this room already chosen."
-msgstr "les **tâches** ouvertes de la pièce, avec **Ajouter une tâche** et **Ajouter des tâches courantes**, qui ouvre la [bibliothèque de tâches courantes](task-templates.md) avec cette pièce déjà choisie."
+msgid "**Photos** of the room in one list, with **Add a photo**, see [Add a photo](photo-form.md). Each photo shows its category (**General**, **Behind the walls**, **Before the work**, **After the work** or **Other**), and the chips above the list keep one category (`?category=`). **Behind the walls** are the photos of pipes and cables taken before a wall was closed, to know where not to drill."
+msgstr "Les **photos** de la pièce en une seule liste, avec **Ajouter une photo**, voir [Ajouter une photo](photo-form.md). Chaque photo affiche sa catégorie (**Général**, **Derrière les murs**, **Avant les travaux**, **Après les travaux** ou **Autre**), et les pastilles au-dessus de la liste gardent une catégorie (`?category=`). **Derrière les murs** désigne les photos de tuyaux et de câbles prises avant la fermeture d'un mur, pour savoir où ne pas percer."
 
 msgid "**Delete the room** (in the edit form) asks for confirmation. Deleting a room also deletes its items and their photos; they disappear from every screen and from the API."
 msgstr "**Supprimer la pièce** (dans le formulaire de modification) demande confirmation. Supprimer une pièce supprime aussi ses éléments et leurs photos ; ils disparaissent de tous les écrans et de l'API."
@@ -77,4 +80,7 @@ msgstr "Les membres et les gestionnaires modifient la pièce ; les membres en co
 
 #~ msgid "the **type** and the **notes** of the room, with **Edit the room**;"
 #~ msgstr "le **type** et les **notes** de la pièce, avec **Modifier la pièce** ;"
+
+#~ msgid "The page has these parts:"
+#~ msgstr "La page comporte ces parties :"
 

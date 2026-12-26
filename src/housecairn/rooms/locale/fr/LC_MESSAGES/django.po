@@ -454,14 +454,17 @@ msgstr "Notes"
 msgid "Edit the item"
 msgstr "Modifier l'équipement"
 
-msgid "Photos"
-msgstr "Photos"
+msgid "To do here"
+msgstr "À faire ici"
 
-msgid "No photo yet."
-msgstr "Pas encore de photo."
+msgid "No date"
+msgstr "Sans date"
 
-msgid "Add a photo"
-msgstr "Ajouter une photo"
+msgid "No task for this yet."
+msgstr "Pas encore de tâche."
+
+msgid "Add a task"
+msgstr "Ajouter une tâche"
 
 msgctxt "equipment section"
 msgid "Stock items"
@@ -479,20 +482,31 @@ msgstr "Lier un article"
 msgid "New stock item"
 msgstr "Nouvel article"
 
-msgid "Tasks"
-msgstr "Tâches"
+msgid "Photos"
+msgstr "Photos"
 
-msgid "No date"
-msgstr "Sans date"
+msgid "No photo yet."
+msgstr "Pas encore de photo."
 
-msgid "No task for this yet."
-msgstr "Pas encore de tâche."
-
-msgid "Add a task"
-msgstr "Ajouter une tâche"
+msgid "Add a photo"
+msgstr "Ajouter une photo"
 
 msgid "History"
 msgstr "Historique"
+
+#, python-format
+msgid "%(counter)s entry"
+msgid_plural "%(counter)s entries"
+msgstr[0] "%(counter)s entrée"
+msgstr[1] "%(counter)s entrées"
+
+#, python-format
+msgid "real cost: %(total)s"
+msgstr "coût réel : %(total)s"
+
+#, python-format
+msgid "about %(amount)s a year"
+msgstr "environ %(amount)s par an"
 
 msgid "Add an item"
 msgstr "Ajouter un équipement"
@@ -566,6 +580,12 @@ msgstr "Type"
 msgid "Edit the room"
 msgstr "Modifier la pièce"
 
+msgid "Add common tasks"
+msgstr "Ajouter des tâches courantes"
+
+msgid "No item in this room yet."
+msgstr "Pas encore d'équipement dans cette pièce."
+
 msgid "Paint and coverings"
 msgstr "Peintures et revêtements"
 
@@ -602,9 +622,6 @@ msgstr "Stock"
 msgid "To buy"
 msgstr "À racheter"
 
-msgid "No stock item for this room yet."
-msgstr "Pas encore d'article pour cette pièce."
-
 msgid "Photo categories"
 msgstr "Catégories de photos"
 
@@ -613,12 +630,6 @@ msgstr "Toutes"
 
 msgid "No photo in this category."
 msgstr "Aucune photo dans cette catégorie."
-
-msgid "No item in this room yet."
-msgstr "Pas encore d'équipement dans cette pièce."
-
-msgid "Add common tasks"
-msgstr "Ajouter des tâches courantes"
 
 msgid "Add the room"
 msgstr "Ajouter la pièce"

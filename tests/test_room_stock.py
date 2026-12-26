@@ -128,11 +128,12 @@ class TestRoomPage:
         assert "2.5" in page.text
         assert "Garage, top shelf" in page.text
 
-    def test_it_says_when_there_is_none(
+    def test_the_block_is_hidden_when_there_is_none(
         self, signed_in: Client, alice_home: Home, owner_room: Room
     ) -> None:
         page = signed_in.get(room_url("detail", alice_home, owner_room))
-        assert "No stock item for this room yet." in page.text
+        assert "<h2>Stock</h2>" not in page.text
+        assert "No stock item for this room yet." not in page.text
 
     def test_it_flags_a_low_article(
         self, signed_in: Client, alice: User, alice_home: Home, owner_room: Room, tin: Article

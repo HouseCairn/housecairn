@@ -817,8 +817,8 @@ msgstr "%(provider)s exigé"
 msgid "You are not a member of any home yet."
 msgstr "Vous n'êtes membre d'aucun logement pour l'instant."
 
-msgid "Hidden from Today and the home selector, with no reminder. Open one to change it or bring it back."
-msgstr "Masqués d'Aujourd'hui et du sélecteur de logement, sans rappel. Ouvrez-en un pour le modifier ou le remettre en service."
+msgid "Hidden from To do and the home selector, with no reminder. Open one to change it or bring it back."
+msgstr "Masqués d'À faire et du sélecteur de logement, sans rappel. Ouvrez-en un pour le modifier ou le remettre en service."
 
 msgid "Restore a home"
 msgstr "Restaurer un logement"

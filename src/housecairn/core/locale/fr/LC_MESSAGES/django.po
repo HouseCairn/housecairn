@@ -633,8 +633,8 @@ msgstr "Se déconnecter"
 msgid "Offline"
 msgstr "Hors ligne"
 
-msgid "This page isn't available offline. Open Today and your tasks online to read them offline."
-msgstr "Page non disponible hors ligne. Ouvrez Aujourd'hui et vos tâches en ligne pour les lire hors ligne."
+msgid "This page isn't available offline. Open To do and your tasks online to read them offline."
+msgstr "Page non disponible hors ligne. Ouvrez À faire et vos tâches en ligne pour les lire hors ligne."
 
 msgid "Try again"
 msgstr "Réessayer"
