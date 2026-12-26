@@ -87,6 +87,7 @@ jobs:
           tests/test_budget.py tests/test_rooms_api.py tests/test_tasks_api.py
           tests/test_account_screens.py tests/test_accounts.py tests/test_proxy.py
           tests/test_redirects.py tests/test_security.py tests/test_export_jobs.py
+          tests/test_stock_to_buy.py
           tests/test_restore_security.py tests/test_csv_export.py tests/test_ingress_app.py
           tests/test_back_links_more.py tests/test_item_life.py tests/test_home_sheet.py
           tests/test_csv_import.py

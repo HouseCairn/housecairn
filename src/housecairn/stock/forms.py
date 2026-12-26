@@ -125,3 +125,27 @@ class MovementForm(LabelAboveMixin, forms.Form):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.fields["occurred_on"].initial = timezone.localdate()
+
+
+class QuantityToBuyForm(forms.Form):
+    """The quantity bought, or to buy, from a row of To buy (a plain field in the row)."""
+
+    quantity = QuantityField(min_value=0)
+
+
+class BoughtForm(QuantityToBuyForm):
+    """Bought: the quantity, and the stock the person saw, which tells a second sending."""
+
+    seen = QuantityField(max_digits=12)
+
+
+class UndoBoughtForm(forms.Form):
+    """Undo a Bought: the request by hand it had settled, if any, to put back."""
+
+    wanted = QuantityField(required=False, min_value=0)
+
+
+class RestockNameForm(QuantityToBuyForm):
+    """Something to restock: the name of a stock item, which is created if there is none."""
+
+    name = forms.CharField(max_length=120)

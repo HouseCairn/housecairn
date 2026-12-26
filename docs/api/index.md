@@ -180,7 +180,8 @@ web interface: every request only sees the homes of its user
 - **Stock** of a home: `/api/v1/homes/<home id>/articles/`, `.../suppliers/` and
   `.../movements/` ([ADR 0038](../adr/0038-stock-suppliers-and-movements.md)). Only
   `name` is required to create an article; its `quantity` is read-only, the sum of its
-  movements, `unit_price` is optional (a string with two decimals, or `null`), and `low` tells whether it is at or below its `threshold`. A movement is
+  movements, `unit_price` is optional (a string with two decimals, or `null`), `wanted_quantity` is the
+  quantity put on To buy by hand (`null` without one; any entry in stock clears it), and `low` tells whether it is at or below its `threshold`. A movement is
   created with `POST` (`kind` is `entry`, `exit` or `inventory`, with a `quantity`) and
   never changed or deleted. `compatible_items` takes item identifiers of the same home;
   `label` (multipart) sets the photo of the label and `GET .../articles/<id>/label/`

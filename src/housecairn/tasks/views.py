@@ -801,6 +801,7 @@ class TodayView(HomeTasksMixin, TemplateView):
                 prefs=prefs,
                 show_person=prefs.today_group != "person",
                 today=day,
+                restock=agenda.restock_notice(self.home, day=day),
                 row_next=navigation.current_path(self.request),
             ),
             **kwargs,

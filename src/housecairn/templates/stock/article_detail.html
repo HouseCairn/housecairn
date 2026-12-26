@@ -7,7 +7,7 @@
   <section class="card">
     <p class="stock-quantity">
       <strong>{{ quantity|floatformat:"-2" }}</strong>{% with unit=article|unit_after:quantity %}{% if unit %} {{ unit }}{% endif %}{% endwith %}
-      {% if low %}<span class="pill pill-warning">{% translate "To buy" %}</span>{% endif %}
+      {% if low or article.wanted_quantity is not None %}<span class="pill pill-warning">{% translate "To buy" %}</span>{% endif %}
     </p>
     <dl class="facts">
       {% if article.threshold is not None %}<div><dt>{% translate "Threshold" %}</dt><dd>{{ article.threshold|floatformat:"-2" }}</dd></div>{% endif %}
@@ -29,6 +29,15 @@
     {% endif %}
     <div class="button-row">{% load labels_extras %}{% object_tools "article" article %}</div>
   </section>
+
+  {% if can_write and not low and article.wanted_quantity is None %}
+    <form method="post" action="{% url 'stock:want' home_id=home.id article_id=article.id %}" class="card">
+      {% csrf_token %}
+      {% next_field %}
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="button-secondary">{% translate "Add to To buy" %}</button>
+    </form>
+  {% endif %}
 
   {% if can_write %}
     <h2 id="movement">{% translate "Record a movement" %}</h2>

@@ -136,8 +136,12 @@ _ADDED_IN_4: dict[str, dict[str, Fill]] = {
     },
     # rooms 0007_ean, in 0.4.0
     "photos": {"attribution": _constant(dict)},
-    # stock 0007_ean, in 0.4.0
-    "stock_items": {"ean": _constant(""), "label_attribution": _constant(dict)},
+    # stock 0007_ean, in 0.4.0; stock 0009_article_wanted_quantity, after 0.5.2
+    "stock_items": {
+        "ean": _constant(""),
+        "label_attribution": _constant(dict),
+        "wanted_quantity": _constant(None),
+    },
     # tasks 0013_unit_price_of_draws, after 0.5.2
     "stock_draws": {"unit_price": _draw_price},
     # tasks 0014_plan_kept_when_done, after 0.5.2

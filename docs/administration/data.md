@@ -109,6 +109,7 @@ instance that is upgraded, so that a restored archive holds what that instance w
 | `home` | `built_year`, `floor_area` | the same | `null` |
 | `home` | `has_pool` | the same | `false` |
 | `stock_items` | `unit_price` | versions 2 and 3 made before 0.3.0 | `null` |
+| `stock_items` | `wanted_quantity` | every version, made before the release that adds it | `null` |
 | `items` | `ean`, `warranty_provider`, `warranty_provider_name` | versions 2 and 3; optional in every version (an archive of 0.4.0 or later always has them) | empty |
 | `items` | `warranty_duration_unit` | the same | `"year"` |
 | `items` | `purchased_on`, `warranty_duration`, `warranty_starts_on` | the same | `null` |
