@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Home shows a tile per room.** Each room tells at a glance whether something is overdue, due soon or up to date, and which task comes next, with the number of overdue tasks of the home under the title. Equipment, projects and the budget stay one tap away, under the tiles. Tasks of a retired item are not counted. Nothing was removed and every address is unchanged; see [Rooms](../../../screens/rooms.md)."
+msgstr "**Maison montre une tuile par pièce.** Chaque pièce dit d'un coup d'œil si quelque chose est en retard, proche ou à jour, et quelle tâche vient ensuite, avec le nombre de tâches en retard du logement sous le titre. Les équipements, les projets et le budget restent à un geste, sous les tuiles. Les tâches d'un équipement retiré ne sont pas comptées. Rien n'a été retiré et toutes les adresses sont inchangées ; voir [Pièces](../../../screens/rooms.md)."
