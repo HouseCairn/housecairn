@@ -17,6 +17,6 @@
   </form>
   <form method="post" action="{% url 'notifications:device-delete' device_id=device.id %}">
     {% csrf_token %}
-    <button type="submit" class="button-danger button-block">{% translate "Stop notifications on this device" %}</button>
+    <button type="submit" class="danger-link">{% include "components/icon.html" with name="trash" %}{% translate "Stop notifications on this device" %}</button>
   </form>
 {% endblock content %}

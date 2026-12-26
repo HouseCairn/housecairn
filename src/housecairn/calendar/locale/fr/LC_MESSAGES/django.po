@@ -68,6 +68,9 @@ msgstr "Fait"
 msgid "Calendar views"
 msgstr "Vues du calendrier"
 
+msgid "Filter"
+msgstr "Filtrer"
+
 msgid "Filter the calendar"
 msgstr "Filtrer le calendrier"
 
@@ -88,9 +91,6 @@ msgstr "Priorité"
 
 msgid "Any priority"
 msgstr "Toutes les priorités"
-
-msgid "Filter"
-msgstr "Filtrer"
 
 msgid "Period"
 msgstr "Période"

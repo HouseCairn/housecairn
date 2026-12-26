@@ -382,3 +382,18 @@ form .errorlist.nonfield {
     display: none;
   }
 }
+
+/* The same line as a button: a deletion that posts (a channel, a device, a provider). */
+button.danger-link {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: var(--hc-font-weight-medium);
+  cursor: pointer;
+}
+
+button.danger-link:hover {
+  background: none;
+}

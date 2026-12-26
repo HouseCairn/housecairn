@@ -845,6 +845,19 @@ msgstr "Une page **doit** avoir une action principale, un bouton encadré ; les 
 msgid "The danger button **must** be kept for the action that destroys, on its confirmation page. Red everywhere means nothing."
 msgstr "Le bouton danger **doit** être réservé à l'action qui détruit, sur sa page de confirmation. Du rouge partout ne signifie plus rien."
 
+#, python-brace-format, python-format
+msgid "A form **must** show its main fields and fold the rest. The fields most people fill in are in the card; the others are in a fold (`form-section` in a form of several parts, `fold` in a settings page) whose title says what it holds. `{% form_fields form folded=\"a,b\" legend=_(\"...\") %}` draws the fields of a form with the folded ones in a fold; the fold opens by itself when a folded field is refused or, on an edit form, already filled in, so that a value is never hidden from the person who edits it. A deletion offered under an edit form is a `danger-link` (a line with an icon), not a second big button."
+msgstr "Un formulaire **doit** montrer ses champs principaux et replier le reste. Les champs que la plupart des gens remplissent sont dans la carte ; les autres sont dans un repli (`form-section` dans un formulaire de plusieurs parties, `fold` dans une page de réglages) dont le titre dit ce qu'il contient. `{% form_fields form folded=\"a,b\" legend=_(\"...\") %}` dessine les champs d'un formulaire avec ceux qui sont repliés dans un repli ; le repli s'ouvre de lui-même quand un champ replié est refusé ou, sur un formulaire de modification, déjà rempli, de sorte qu'une valeur n'est jamais cachée à la personne qui la modifie. Une suppression proposée sous un formulaire de modification est un `danger-link` (une ligne avec une icône), pas un second gros bouton."
+
+msgid "A confirmation page (`confirm`) says the consequence in one sentence, then offers one danger button and **Cancel** as a plain link under it. Its title takes the warning icon on a danger ground (`tile-danger`)."
+msgstr "Une page de confirmation (`confirm`) dit la conséquence en une phrase, puis propose un bouton de danger et **Annuler** en simple lien dessous. Son titre prend l'icône d'avertissement sur un fond de danger (`tile-danger`)."
+
+msgid "A list of people, devices, tokens, invitations or sessions is a list of rows, never a table: an `avatar` (an initial or an icon) at the start, the name and one line under it, the state in pills, and the gestures at the end (`row-actions`). An empty state is a sentence on a soft ground (`empty`), never a dashed frame."
+msgstr "Une liste de personnes, d'appareils, de jetons, d'invitations ou de sessions est une liste de lignes, jamais un tableau : un `avatar` (une initiale ou une icône) au début, le nom et une ligne dessous, l'état en pastilles, et les gestes à la fin (`row-actions`). Un état vide est une phrase sur un fond doux (`empty`), jamais un cadre en pointillé."
+
+msgid "The calendar moves through time with a bar (a round button each way, the period, **Today**), the filters are folded, a task of a day is a row of To do with its round **Done** button, and a month is a grid of soft cells with the day of today filled in."
+msgstr "Le calendrier avance dans le temps par une barre (un bouton rond dans chaque sens, la période, **Aujourd'hui**), les filtres sont repliés, une tâche d'un jour est une ligne d'À faire avec son bouton rond **Fait**, et un mois est une grille de cases douces où le jour d'aujourd'hui est plein."
+
 msgid "Icons **must** come from `templates/components/icon.html`, as inline SVG. One set, one look, nothing loaded from elsewhere."
 msgstr "Les icônes **doivent** venir de `templates/components/icon.html`, en SVG en ligne. Un seul jeu, une seule apparence, rien de chargé d'ailleurs."
 

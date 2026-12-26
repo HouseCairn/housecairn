@@ -18,6 +18,6 @@
   {% include "notifications/_test_status.html" %}
   <form method="post" action="{% url 'notifications:delete' channel_id=channel.id %}">
     {% csrf_token %}
-    <button type="submit" class="button-danger button-block">{% translate "Delete the channel" %}</button>
+    <button type="submit" class="danger-link">{% include "components/icon.html" with name="trash" %}{% translate "Delete the channel" %}</button>
   </form>
 {% endblock content %}

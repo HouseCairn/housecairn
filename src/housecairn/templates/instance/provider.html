@@ -30,6 +30,6 @@
   <form method="post" action="{% url 'instance:provider' slug=provider.slug %}" class="card">
     {% csrf_token %}
     <p class="small">{% translate "People can no longer sign in with it. A provider a home requires can only be disabled." %}</p>
-    <button type="submit" name="delete" value="1" class="button-danger button-block">{% translate "Delete" %}</button>
+    <button type="submit" name="delete" value="1" class="danger-link">{% include "components/icon.html" with name="trash" %}{% translate "Delete" %}</button>
   </form>
 {% endblock content %}

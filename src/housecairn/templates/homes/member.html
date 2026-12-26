@@ -25,19 +25,20 @@
     </form>
     {% endif %}
     {% if not is_me %}
-      <div class="button-row">
+      <details class="more-actions">
+        <summary>{% translate "More actions" %}</summary>
         {% if membership.role != "owner" and not home.is_archived %}
           <form method="post" action="{% url 'homes:transfer' home_id=home.id member_id=membership.id %}">
             {% csrf_token %}
             {% next_field %}
-            <button type="submit" class="button-secondary">{% translate "Make manager, and become a member myself" %}</button>
+            <button type="submit" class="button-secondary button-block">{% translate "Make manager, and become a member myself" %}</button>
           </form>
         {% endif %}
-        <a class="button button-danger" href="{% url 'homes:member-remove' home_id=home.id member_id=membership.id %}">{% translate "Remove from the home" %}</a>
-      </div>
+        <a class="danger-link" href="{% url 'homes:member-remove' home_id=home.id member_id=membership.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Remove from the home" %}</a>
+      </details>
     {% endif %}
   {% endif %}
   {% if is_me %}
-    <a class="button button-danger button-block" href="{% url 'homes:leave' home_id=home.id %}">{% translate "Leave this home" %}</a>
+    <a class="danger-link" href="{% url 'homes:leave' home_id=home.id %}">{% include "components/icon.html" with name="logout" %}{% translate "Leave this home" %}</a>
   {% endif %}
 {% endblock content %}
