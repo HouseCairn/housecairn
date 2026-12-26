@@ -63,8 +63,8 @@ msgstr "Nom, devise et hémisphère"
 msgid "Managers and members open **Name, currency and hemisphere** (`/h/<home id>/edit/`) to change them. The hemisphere, **Northern** by default, decides what spring, summer, autumn and winter mean for the [tasks](task-form.md): it is never guessed from a place. Changing it moves the window of the tasks that use a predefined season. View-only members do not see the row."
 msgstr "Les gestionnaires et les membres ouvrent **Nom, devise et hémisphère** (`/h/<home id>/edit/`) pour les changer. L'hémisphère, **Nord** par défaut, décide de ce que veulent dire le printemps, l'été, l'automne et l'hiver pour les [tâches](task-form.md) : il n'est jamais deviné à partir d'un lieu. Le changer déplace la fenêtre des tâches qui utilisent une saison prédéfinie. Les membres en consultation ne voient pas la ligne."
 
-msgid "Under **Settings**, two rows lead to the [QR labels](qr-labels.md) and to the [reports](reports.md) of the home; the second shows how many reports wait when you may write."
-msgstr "Sous **Réglages**, deux lignes mènent aux [étiquettes QR](qr-labels.md) et aux [signalements](reports.md) du logement ; la seconde indique combien de signalements attendent quand vous pouvez écrire."
+msgid "Under **Settings**, three rows lead to the [QR labels](qr-labels.md), to the [reports](reports.md) of the home and to its [logbook as a PDF](logbook.md); the second shows how many reports wait when you may write. Every member sees the third, view-only members included; the example home has none."
+msgstr "Sous **Réglages**, trois lignes mènent aux [étiquettes QR](qr-labels.md), aux [signalements](reports.md) du logement et à son [carnet PDF](logbook.md) ; la deuxième indique combien de signalements attendent quand vous pouvez écrire. Chaque membre voit la troisième, membres en consultation compris ; le logement d'exemple n'en a pas."
 
 msgid "Archive a home"
 msgstr "Archiver un logement"

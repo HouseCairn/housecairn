@@ -97,6 +97,7 @@ jobs:
           tests/test_onboarding.py
           tests/test_papers.py
           tests/test_project_reception.py tests/test_household_and_contractors.py
+          tests/test_logbook.py
           tests/test_task_usage.py
 
   tests-postgresql:

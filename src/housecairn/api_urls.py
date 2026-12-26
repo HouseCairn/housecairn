@@ -29,6 +29,7 @@ from housecairn.instance.api import (
     UnlockHomesView,
 )
 from housecairn.labels import api as labels_api
+from housecairn.logbook import api as logbook_api
 from housecairn.projects import api as projects_api
 from housecairn.reports import api as reports_api
 from housecairn.rooms import api as rooms_api
@@ -117,6 +118,7 @@ urlpatterns = [
     ),
     path("labels/resolve/<str:code>/", labels_api.LabelResolveView.as_view(), name="label-resolve"),
     path("homes/<uuid:home_id>/today/", tasks_api.TodayView.as_view(), name="home-today"),
+    path("homes/<uuid:home_id>/logbook/", logbook_api.LogbookView.as_view(), name="home-logbook"),
     path(
         "homes/<uuid:home_id>/barcodes/lookup/",
         barcodes_api.LookupView.as_view(),

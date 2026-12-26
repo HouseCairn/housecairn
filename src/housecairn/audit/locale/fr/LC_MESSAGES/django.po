@@ -61,6 +61,9 @@ msgstr "Exigence de second facteur retirée"
 msgid "Home exported"
 msgstr "Logement exporté"
 
+msgid "Logbook made"
+msgstr "Carnet PDF fait"
+
 msgid "Home archived"
 msgstr "Logement archivé"
 

@@ -263,6 +263,11 @@ CASES: list[Case] = [
         {"kind": "other", "done_on": "2026-01-01"},
     ),
     (
+        "logbook",
+        lambda c: reverse("logbook:make", args=[c["home"].id]),
+        {"usage": "year", "year": "1200"},
+    ),
+    (
         "home-start",
         lambda c: reverse("homes:start"),
         {"name": "", "currency": "EUR", "home_id": "00000000-0000-4000-8000-000000000001"},
@@ -581,6 +586,7 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     "homes/home_form.html": ["home-create", "home-edit"],
     "homes/details_form.html": ["home-details"],
     "homes/diagnostic_form.html": ["diagnostic-create"],
+    "logbook/logbook.html": ["logbook"],
     "homes/onboarding_name.html": ["home-start"],
     "homes/onboarding_rooms.html": ["home-start-rooms"],
     "homes/onboarding_equipment.html": ["home-start-equipment"],

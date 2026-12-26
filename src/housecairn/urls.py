@@ -84,6 +84,8 @@ urlpatterns = [
     # Problem reports of a home (docs/adr/0047): every member reports, a writer follows up.
     path("h/<uuid:home_id>/", include("housecairn.reports.urls")),
     path("l/<str:code>/", label_views.OpenView.as_view(), name="label-open"),
+    # The logbook of a home as one PDF, for a sale, an insurer, a tenant (docs/adr/0112).
+    path("h/<uuid:home_id>/", include("housecairn.logbook.urls")),
     # Projects, budget lines and quotes of a home (docs/adr/0050); /projects/ is the entry.
     path("h/<uuid:home_id>/", include("housecairn.projects.urls")),
     path("projects/", project_views.EntryView.as_view(), name="projects"),

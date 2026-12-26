@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**The logbook as a PDF.** One file to hand over, made from the home: for a **sale** (the home, its diagnostics, the works received, the equipment, the upkeep done, the papers), an **insurer**, a **tenant**, a **year in review**, an **emergency sheet** (where to cut the water, the gas and the power) or a **claim file** that starts with the deadline to declare the damage. Names, contacts, amounts, notes and photos are left out unless you tick the box. Open it from **Logbook (PDF)** on the page of the home, or **Prepare a claim file** on a room or an item ([Logbook](../../../screens/logbook.md))."
+msgstr "**Le carnet en PDF.** Un seul fichier à remettre, fait à partir du logement : pour une **vente** (le logement, ses diagnostics, les travaux réceptionnés, les équipements, l'entretien fait, les papiers), un **assureur**, un **locataire**, un **bilan de l'année**, une **fiche d'urgence** (où couper l'eau, le gaz et l'électricité) ou un **dossier sinistre** qui commence par le délai pour déclarer le sinistre. Noms, coordonnées, montants, notes et photos sont retirés sauf si vous cochez la case. Ouvrez-le par **Carnet PDF** sur la page du logement, ou **Préparer un dossier sinistre** sur une pièce ou un équipement ([Carnet](../../../screens/logbook.md))."
+

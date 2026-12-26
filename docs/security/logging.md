@@ -80,6 +80,7 @@ The sentence shown for an entry is the one of `labels.py`. A sign-in with a seco
 | `second_factor.required` | home | A second factor was required of the members. |
 | `second_factor.lifted` | home | The second-factor requirement was removed. |
 | `home.exported` | home | The home was exported: the version of the archive, and whether the worker made it in the background. |
+| `home.logbook` | home | A [logbook](../screens/logbook.md) was made as a PDF: its use, and whether it holds the names, contacts, amounts, notes and photos (`personal`) or leaves them out (`masked`). |
 | `home.archived` | home | The home was archived. |
 | `home.unarchived` | home | The home was brought back from the archive. |
 | `home.restored` | home | The home was restored from an archive: the version of the archive. |

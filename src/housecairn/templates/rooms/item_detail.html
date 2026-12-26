@@ -34,6 +34,7 @@
       {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'rooms:item-edit' home_id=home.id item_id=item.id %}">{% translate "Edit the item" %}</a>{% endif %}
       {% object_tools "item" item %}
       {% include "rooms/_replace_action.html" %}
+      {% load logbook_extras %}{% claim_action "item" item %}
     </div>
   </section>
 
