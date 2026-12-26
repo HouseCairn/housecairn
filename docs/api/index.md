@@ -130,7 +130,14 @@ web interface: every request only sees the homes of its user
   `.../release/` (who takes care of the time: `taken_by`, `taken_by_name`; a second person is
   refused with a 400) and `.../appointment/` (body `{"appointment_on": "YYYY-MM-DD" | null}`, for a
   task that names a contractor; ADR 0110), and `PATCH`
-  fills in the date, real cost and note of what was done. Tasks are filtered with
+  fills in the date, real cost and note of what was done. A task **by use** has
+  `usage_threshold` and `usage_unit` (`hour`, `cycle`, `use`, `litre`, `cubic_metre`), and reads
+  `usage_used`, `usage_last` and `usage_last_at`; `complete` and `PATCH` of a time done take
+  `reading`, the counter. `POST /api/v1/homes/<id>/readings/` (`task`, `value`, optional
+  `taken_at` and `key`) sends a reading of the counter, for Home Assistant: a token with the
+  `events` scope is enough; `201` for a new reading, `200` for one already received (same `key`);
+  a reading older than the last one, a value out of range or a task that does not count use is a
+  400 ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md)). Tasks are filtered with
   `status` (`open`, `closed`), `room`, `item`, `assignee`, `due_before`, `due_after`
   `contractor` and `q`, and with `due=none` only the active tasks without a due date
   (an open occurrence with no date; closed tasks are left out, and the filter combines with

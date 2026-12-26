@@ -290,8 +290,13 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
         if task.repeat_mode != RepeatMode.ONCE:
             self.initial.setdefault("repeat_from", task.repeat_mode)
         self.initial.setdefault("by_use", task.counts_use)
-        if task.counts_use:
-            self.initial.setdefault("usage_threshold", task.usage_threshold)
+        if task.usage_threshold is not None:
+            threshold = task.usage_threshold
+            # "500", not "500,00": a whole threshold is shown whole.
+            whole = threshold == threshold.to_integral_value()
+            self.initial.setdefault(
+                "usage_threshold", Decimal(int(threshold)) if whole else threshold
+            )
             self.initial.setdefault("usage_unit", task.usage_unit)
         if task.pk:
             current = services.open_occurrence_of(task)

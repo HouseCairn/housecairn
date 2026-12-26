@@ -83,8 +83,12 @@ def days_until(occurrence: Occurrence, today: datetime.date) -> int | None:
 
 
 @register.filter
-def repeat_summary(task: Task) -> str:
-    """The rule of a task in a sentence, in the language of the interface."""
+def repeat_summary(task: Task, short: str = "") -> str:
+    """The rule of a task in a sentence, in the language of the interface.
+
+    `short` (the pill at the top of the page) leaves the use out of a rule of the calendar:
+    the pill **By use** says it, and the block *When* gives the whole sentence.
+    """
     n = task.repeat_interval
     unit = task.repeat_unit
     threshold = task.usage_threshold
@@ -113,7 +117,7 @@ def repeat_summary(task: Task) -> str:
             "start": MONTHS[task.season_start_month],
             "end": MONTHS[task.season_end_month],
         }
-    if threshold is not None:
+    if threshold is not None and not short:
         text += ". " + usage.rule_text(threshold, task.usage_unit, with_calendar=True)
     return text
 

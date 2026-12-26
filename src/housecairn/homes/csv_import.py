@@ -666,7 +666,6 @@ def _create_contractor(actor: Any, home: Home, values: dict[str, Any]) -> models
 
 def _create_task(actor: Any, home: Home, values: dict[str, Any]) -> models.Model:
     from housecairn.tasks import services as tasks
-
     from housecairn.tasks import usage
 
     # The date the series starts on is the date of its first occurrence.

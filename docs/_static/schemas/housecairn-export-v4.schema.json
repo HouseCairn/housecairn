@@ -1080,11 +1080,7 @@
                     "season_start_month",
                     "series_start",
                     "title",
-                    "updated_at",
-                    "usage_last",
-                    "usage_last_at",
-                    "usage_threshold",
-                    "usage_unit"
+                    "updated_at"
                   ],
                   "additionalProperties": false
                 }
@@ -1266,7 +1262,6 @@
                     "status_before",
                     "task",
                     "updated_at",
-                    "usage_used",
                     "visible_from"
                   ],
                   "additionalProperties": false

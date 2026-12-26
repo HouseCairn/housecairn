@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Integrations"
 msgstr "Intégrations"
@@ -24,11 +24,12 @@ msgstr "Intégrations"
 msgid "HouseCairn works fully without any integration. Each one is optional and off by default. Wherever possible, the other tool pushes to HouseCairn (webhooks) rather than HouseCairn holding its token."
 msgstr "HouseCairn fonctionne entièrement sans intégration. Chacune est optionnelle et désactivée par défaut. Chaque fois que possible, c'est l'autre outil qui pousse vers HouseCairn (webhooks), plutôt que HouseCairn ne détienne son jeton."
 
-msgid "**Home Assistant**: the [Home Assistant app](https://github.com/HouseCairn/home-assistant-addons) runs HouseCairn inside Home Assistant and opens it in the sidebar (ingress). The [integration](https://github.com/HouseCairn/home-assistant-housecairn), installed with HACS, shows the tasks of a home as sensors and a to-do list and marks a task done. It uses a HouseCairn API token; HouseCairn never holds a Home Assistant token."
-msgstr "**Home Assistant** : l'[application Home Assistant](https://github.com/HouseCairn/home-assistant-addons) fait tourner HouseCairn dans Home Assistant et l'ouvre dans la barre latérale (ingress). L'[intégration](https://github.com/HouseCairn/home-assistant-housecairn), installée avec HACS, affiche les tâches d'un logement sous forme de capteurs et de liste de tâches, et marque une tâche comme faite. Elle utilise un jeton d'API HouseCairn ; HouseCairn ne détient jamais de jeton Home Assistant."
+msgid "**Home Assistant**: the [Home Assistant app](https://github.com/HouseCairn/home-assistant-addons) runs HouseCairn inside Home Assistant and opens it in the sidebar (ingress). The [integration](https://github.com/HouseCairn/home-assistant-housecairn), installed with HACS, shows the tasks of a home as sensors and a to-do list and marks a task done. It uses a HouseCairn API token; HouseCairn never holds a Home Assistant token. An automation of Home Assistant can send the counter of a device (hours of a heat pump, cycles of a machine) to a task by use, with a token that has the `events` scope only ([API](../api/index.md), [ADR 0113](../adr/0113-tasks-that-come-back-by-use.md))."
+msgstr "**Home Assistant** : l'[application Home Assistant](https://github.com/HouseCairn/home-assistant-addons) fait tourner HouseCairn dans Home Assistant et l'ouvre dans la barre latérale (ingress). L'[intégration](https://github.com/HouseCairn/home-assistant-housecairn), installée avec HACS, affiche les tâches d'un logement sous forme de capteurs et de liste de tâches, et marque une tâche comme faite. Elle utilise un jeton d'API HouseCairn ; HouseCairn ne détient jamais de jeton Home Assistant. Une automatisation de Home Assistant peut envoyer le compteur d'un appareil (heures d'une pompe à chaleur, cycles d'une machine) à une tâche selon l'usage, avec un jeton de la seule portée `events` ([API](../api/index.md), [ADR 0113](../adr/0113-tasks-that-come-back-by-use.md))."
 
 msgid "**Notifications**: reminders go to the services people already read, through [Apprise](https://github.com/caronc/apprise): more than a hundred services, each one reviewed, from Telegram, Signal and Matrix to ntfy, SMS gateways and email (see [Notifications](../guides/notifications.md)). Home Assistant is not one of them: it would need a Home Assistant token."
 msgstr "**Notifications** : les rappels vont aux services que chacun lit déjà, par [Apprise](https://github.com/caronc/apprise) : plus d'une centaine de services, chacun examiné, de Telegram, Signal et Matrix à ntfy, aux passerelles SMS et à l'e-mail (voir [Notifications](../guides/notifications.md)). Home Assistant n'en fait pas partie : il demanderait un jeton Home Assistant."
 
 msgid "**Paperless-ngx** (documents) and **Sure** (actual spending): planned."
 msgstr "**Paperless-ngx** (documents) et **Sure** (dépenses réelles) : prévus."
+

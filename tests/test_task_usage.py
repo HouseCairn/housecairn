@@ -148,7 +148,8 @@ class TestSentTwice:
         read(alice, task, "100")
         first = read(alice, task, "150", key="ha-42")
         again = read(alice, task, "150", key="ha-42")
-        assert first.created and not again.created
+        assert first.created
+        assert not again.created
         assert again.reading.pk == first.reading.pk
         assert open_of(task).usage_used == Decimal("50")
         assert UsageReading.objects.filter(task=task).count() == 2
@@ -170,7 +171,8 @@ class TestSentTwice:
         read(alice, task, "10", taken_at=at - datetime.timedelta(hours=1))
         first = read(alice, task, "40", taken_at=at)
         again = read(alice, task, "40", taken_at=at)
-        assert not again.created and again.reading.pk == first.reading.pk
+        assert not again.created
+        assert again.reading.pk == first.reading.pk
         assert open_of(task).usage_used == Decimal("30")
 
     def test_the_same_value_later_adds_nothing(self, alice: User, alice_home: Home) -> None:
@@ -297,7 +299,8 @@ class TestClosingAndUndo:
         closing = services.complete(alice, done, reading=Decimal("1400"))
         done.refresh_from_db()
         assert done.usage_used == Decimal("400")
-        assert closing.next is not None and closing.next.usage_used == 0
+        assert closing.next is not None
+        assert closing.next.usage_used == 0
         assert read(alice, task, "1450").reading.counted == Decimal("50")
 
     def test_the_counter_given_after_done_starts_the_next_time(
@@ -353,7 +356,8 @@ class TestClosingAndUndo:
         session.touched = {repairs.OCCURRENCE: {current.pk}}
         session._usage_successors()
         following = Occurrence.objects.get(follows=current)
-        assert following.is_open and following.due_on is None
+        assert following.is_open
+        assert following.due_on is None
 
 
 class TestRolesAndIsolation:
@@ -468,7 +472,8 @@ class TestScreens:
             },
         )
         task = Task.objects.get(title="Water the plants")
-        assert task.usage_threshold is None and task.usage_unit == ""
+        assert task.usage_threshold is None
+        assert task.usage_unit == ""
 
     def test_a_task_that_does_not_count_use_shows_no_block(
         self, signed_in: Client, alice_home: Home, owner_task: Task
@@ -514,7 +519,8 @@ class TestScreens:
         assert client.post(url, {"value": "5"}).status_code == 403
         assert not UsageReading.objects.exists()
         page = client.get(self.detail(alice_home, task)).content.decode()
-        assert "data-use" in page and url not in page
+        assert "data-use" in page
+        assert url not in page
 
     def test_the_sheet_of_a_time_done_asks_for_the_counter_of_a_task_by_use_only(
         self, signed_in: Client, alice: User, alice_home: Home, owner_occurrence: Occurrence
@@ -573,8 +579,10 @@ class TestDataAndPhones:
         before = Change.objects.filter(row_id=current.pk).count()
         read(alice, task, "6")
         changed = Change.objects.filter(row_id=current.pk).order_by("-pk").first()
-        assert changed is not None and Change.objects.filter(row_id=current.pk).count() > before
-        assert "due_on" in changed.fields and "usage_used" not in changed.fields
+        assert changed is not None
+        assert Change.objects.filter(row_id=current.pk).count() > before
+        assert "due_on" in changed.fields
+        assert "usage_used" not in changed.fields
 
     def test_the_api_of_a_task_says_where_its_use_stands(
         self, api_client: APIClient, alice: User, alice_home: Home

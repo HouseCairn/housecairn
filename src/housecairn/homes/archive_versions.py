@@ -152,6 +152,15 @@ _ADDED_IN_4: dict[str, dict[str, Fill]] = {
         # no appointment
         "taken_by": _constant(None),
         "appointment_on": _constant(None),
+        # tasks 0018_usage (docs/adr/0113): no use counted
+        "usage_used": _constant("0.00"),
+    },
+    # tasks 0018_usage (docs/adr/0113): a task of before does not come back by use
+    "tasks": {
+        "usage_threshold": _constant(None),
+        "usage_unit": _constant(""),
+        "usage_last": _constant(None),
+        "usage_last_at": _constant(None),
     },
     # tasks 0017_foyer_and_contractors (docs/adr/0110): no verdict on a contractor
     "contractors": {"standing": _constant("")},
@@ -189,6 +198,7 @@ _ORDER = (
     "stock_items",
     "stock_draws",
     "contractors",
+    "tasks",
     "occurrences",
     "attachments",
     "projects",

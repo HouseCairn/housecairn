@@ -121,8 +121,8 @@ msgstr "`stock_items`, `stock_suppliers`, `stock_movements`. La quantité en sto
 msgid "`tasks`"
 msgstr "`tasks`"
 
-msgid "`contractors`, `tasks`, `task_materials`, `occurrences` (the history: done, skipped, planned), `stock_draws`, `attachments`."
-msgstr "`contractors`, `tasks`, `task_materials`, `occurrences` (l'historique : faites, passées, prévues), `stock_draws`, `attachments`."
+msgid "`contractors`, `tasks`, `task_materials`, `occurrences` (the history: done, skipped, planned), `stock_draws`, `usage_readings` (the readings of the counter of a task by use, the 1 000 latest of each task), `attachments`."
+msgstr "`contractors`, `tasks`, `task_materials`, `occurrences` (l'historique : faites, passées, prévues), `stock_draws`, `usage_readings` (les relevés du compteur d'une tâche selon l'usage, les 1 000 derniers de chaque tâche), `attachments`."
 
 msgid "`projects`"
 msgstr "`projects`"
@@ -329,6 +329,21 @@ msgstr "`contractors`"
 
 msgid "`standing`"
 msgstr "`standing`"
+
+msgid "`usage_threshold`, `usage_last`, `usage_last_at`"
+msgstr "`usage_threshold`, `usage_last`, `usage_last_at`"
+
+msgid "`null` (the task does not come back by use)"
+msgstr "`null` (la tâche ne revient pas selon l'usage)"
+
+msgid "`usage_unit`"
+msgstr "`usage_unit`"
+
+msgid "`usage_used`"
+msgstr "`usage_used`"
+
+msgid "`\"0.00\"`"
+msgstr "`\"0.00\"`"
 
 msgid "The `stock_draws` row and the plan of the `occurrences` row are the approximation of the upgrade to 0.6.0, said in its release notes: the price of today and the budget of today, nothing having kept those of the day. `tests/test_restore_versions.py` restores a real archive of every release on an empty instance (`scripts/archive_fixtures.py` makes them, from the tree of each tag)."
 msgstr "La ligne de `stock_draws` et le plan de la ligne d'`occurrences` sont l'approximation de la mise à jour vers la 0.6.0, dite dans ses notes de version : le prix d'aujourd'hui et le budget d'aujourd'hui, rien n'ayant gardé ceux du jour. `tests/test_restore_versions.py` restaure une vraie archive de chaque version sur une instance vide (`scripts/archive_fixtures.py` les fabrique, depuis l'arbre de chaque tag)."

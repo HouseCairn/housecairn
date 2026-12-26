@@ -279,9 +279,7 @@ def _target(task: Task, closing: Occurrence | None) -> Occurrence | None:
     return done
 
 
-def start_from(
-    task: Task, value: Decimal | None, taken_at: datetime.datetime | None
-) -> None:
+def start_from(task: Task, value: Decimal | None, taken_at: datetime.datetime | None) -> None:
     """The last reading of a task brought by an import: the next one counts from it.
 
     No reading row is made and no use is counted; a value out of range is refused.
