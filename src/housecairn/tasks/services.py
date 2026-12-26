@@ -42,6 +42,7 @@ from housecairn.tasks.models import (
     Attachment,
     Contractor,
     Occurrence,
+    PaperKind,
     RepeatMode,
     Season,
     Status,
@@ -155,7 +156,15 @@ def occurrences_of(home: Home) -> models.QuerySet[Occurrence]:
 
 
 def attachments_of(home: Home) -> models.QuerySet[Attachment]:
-    return Attachment.objects.filter(home=home, task__deleted_at__isnull=True)
+    """The papers of the home: those of its tasks, its equipment and the home itself."""
+    return Attachment.objects.filter(
+        home=home, task__deleted_at__isnull=True, item__deleted_at__isnull=True
+    )
+
+
+def papers_of_item(item: Item) -> list[Attachment]:
+    """The papers kept with a piece of equipment, oldest first."""
+    return list(attachments_of(item.home).filter(item=item))
 
 
 def order_open(rows: models.QuerySet[Occurrence]) -> models.QuerySet[Occurrence]:
@@ -744,49 +753,67 @@ def update_occurrence(
 
 def add_attachment(
     actor: AnyUser,
-    task: Task,
+    task: Task | None,
     *,
     upload: UploadedFile,
     occurrence: Occurrence | None = None,
     name: str = "",
+    kind: str = "",
+    item: Item | None = None,
+    home: Home | None = None,
 ) -> Attachment:
-    """Attach a photo or a file to a task (or to one of its occurrences).
+    """Keep a photo or a file with a task (or one of its occurrences), a piece of equipment
+    or, with neither, the home (docs/adr/0034, 0106).
 
     The content decides the type: an image is decoded and written again as a photo
     is (`rooms.images.process`), a document must be on the allow-list
     (`files.detect`). The name sent with it is only kept, cleaned, to be shown.
     """
-    _require_write(actor, task.home)
-    if occurrence is not None and occurrence.task_id != task.id:
+    if task is not None and item is not None:
+        raise ValidationError(_("A paper belongs to a task or to a piece of equipment, not both."))
+    owner = task.home if task is not None else item.home if item is not None else home
+    if owner is None:
+        raise ValueError("A paper needs a task, an item or a home.")  # a programming error
+    if home is not None and home.pk != owner.pk:
+        raise ValidationError(_("This paper does not belong to this home."))
+    _require_write(actor, owner)
+    if occurrence is not None and (task is None or occurrence.task_id != task.id):
         raise ValidationError({"occurrence": _("This time does not belong to this task.")})
-    if Attachment.objects.filter(task=task).count() >= MAX_ATTACHMENTS_PER_TASK:
+    if kind and kind not in PaperKind.values:
+        raise ValidationError({"kind": _("This type of paper is not offered.")})
+    if Attachment.objects.filter(home=owner, task=task, item=item).count() >= (
+        MAX_ATTACHMENTS_PER_TASK
+    ):
         raise ValidationError(
-            _("At most %(max)d attachments for a task."), params={"max": MAX_ATTACHMENTS_PER_TASK}
+            _("At most %(max)d papers for one task, one piece of equipment or the home."),
+            params={"max": MAX_ATTACHMENTS_PER_TASK},
         )
     data = _read_upload(upload)
     display = files.clean_name(name or upload.name)
+    target = {
+        "home": owner,
+        "task": task,
+        "item": item,
+        "occurrence": occurrence,
+        "name": display,
+        "kind": kind,
+    }
     try:
         processed = images.process(data)
     except ValidationError as image_error:
         if _looks_like_image(data):
             raise image_error from None
-        kind = files.detect(data)
+        detected = files.detect(data)
         attachment = Attachment(
-            home=task.home,
-            task=task,
-            occurrence=occurrence,
-            name=display,
-            content_type=kind.content_type,
+            **target,
+            content_type=detected.content_type,
             is_image=False,
             size_bytes=len(data),
         )
-        stored, thumbnail, extension = data, None, kind.extension
+        stored, thumbnail, extension = data, None, detected.extension
     else:
         attachment = Attachment(
-            home=task.home,
-            task=task,
-            occurrence=occurrence,
-            name=display,
+            **target,
             content_type=processed.content_type,
             is_image=True,
             size_bytes=len(processed.data),
@@ -795,7 +822,7 @@ def add_attachment(
         )
         stored, thumbnail, extension = processed.data, processed.thumbnail, processed.extension
     attachment.full_clean(exclude=["file", "thumbnail"])
-    with quotas.room_for(task.home, size=len(stored) + len(thumbnail or b"")):
+    with quotas.room_for(owner, size=len(stored) + len(thumbnail or b"")):
         attachment.file.save(extension, ContentFile(stored), save=False)
         if thumbnail is not None:
             attachment.thumbnail.save("-thumb.jpg", ContentFile(thumbnail), save=False)
@@ -807,8 +834,19 @@ def add_attachment(
             attachment.file.delete(save=False)
             attachment.thumbnail.delete(save=False)
             raise
-    audit.record_object("attachment.added", actor=actor, home_id=task.home_id, title=task.title)
+    audit.record_object(
+        "attachment.added", actor=actor, home_id=owner.pk, title=_paper_title(attachment)
+    )
     return attachment
+
+
+def _paper_title(attachment: Attachment) -> str:
+    """What the audit log names a paper by: its task, else its equipment, else its home."""
+    if attachment.task_id is not None:
+        return attachment.task.title if attachment.task else ""
+    if attachment.item_id is not None:
+        return attachment.item.name if attachment.item else ""
+    return attachment.home.name
 
 
 def _looks_like_image(data: bytes) -> bool:
@@ -819,10 +857,14 @@ def _looks_like_image(data: bytes) -> bool:
 
 
 @transaction.atomic
-def update_attachment(actor: AnyUser, attachment: Attachment, *, name: str) -> Attachment:
+def update_attachment(
+    actor: AnyUser, attachment: Attachment, *, name: str, kind: str | None = None
+) -> Attachment:
     _require_write(actor, attachment.home)
     before = changelog.before(attachment)
     attachment.name = files.clean_name(name)
+    if kind is not None:
+        attachment.kind = kind
     attachment.full_clean(exclude=["file", "thumbnail"])
     attachment.save()
     changelog.record_saved(attachment, before)
@@ -839,8 +881,20 @@ def delete_attachment(actor: AnyUser, attachment: Attachment) -> None:
         "attachment.deleted",
         actor=actor,
         home_id=attachment.home_id,
-        title=attachment.task.title,
+        title=_paper_title(attachment),
     )
+
+
+def erase_papers_of_items(items: models.QuerySet[Item]) -> None:
+    """Soft-delete the papers of equipment that goes, and erase their files once committed.
+
+    Called by `rooms.services` when an item, or the room that holds it, is deleted: the
+    files must not outlive the equipment they belong to (docs/adr/0036, 0106).
+    """
+    papers = Attachment.objects.filter(item__in=items)
+    doomed = list(papers)
+    changelog.soft_delete(papers)
+    _erase_files(doomed)
 
 
 def _erase_files(attachments: list[Attachment]) -> None:

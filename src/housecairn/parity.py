@@ -219,6 +219,8 @@ PARITY: dict[str, tuple[str, ...]] = {
     "calendar:regenerate": ("api-v1:calendar-feed-regenerate",),
     "calendar:revoke": ("api-v1:calendar-feed-detail",),
     "tasks:attachment-add": ("api-v1:home-attachment-list",),
+    "tasks:paper-add": ("api-v1:home-paper-list",),
+    "tasks:proof-add": ("api-v1:home-paper-list",),
     "tasks:attachment": ("api-v1:home-attachment-content",),
     "tasks:attachment-thumbnail": ("api-v1:home-attachment-thumbnail",),
     "tasks:attachment-delete": ("api-v1:home-attachment-detail",),

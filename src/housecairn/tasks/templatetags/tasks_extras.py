@@ -12,9 +12,22 @@ from housecairn.accounts.names import person_name
 from housecairn.core import navigation
 from housecairn.rooms.models import Item, Room
 from housecairn.tasks import durations, in_place, markup
-from housecairn.tasks.models import OPEN_STATUSES, Occurrence, RepeatMode, Season, Task
+from housecairn.tasks.models import (
+    OPEN_STATUSES,
+    Attachment,
+    Occurrence,
+    RepeatMode,
+    Season,
+    Task,
+)
 
 register = template.Library()
+
+
+@register.simple_tag
+def item_papers(item: Item) -> list[Attachment]:
+    """The papers kept with a piece of equipment (docs/adr/0106), oldest first."""
+    return list(Attachment.objects.filter(home_id=item.home_id, item=item)[:50])
 
 
 @register.filter

@@ -145,6 +145,13 @@ _ADDED_IN_4: dict[str, dict[str, Fill]] = {
         "planned_labour": _planned("planned_labour"),
         "planned_material": _planned("planned_material"),
     },
+    # tasks 0016_papers_of_items_and_homes (docs/adr/0106): a file of before is the paper of
+    # its task, of no particular type
+    "attachments": {
+        "item": _constant(None),
+        "kind": _constant(""),
+        "paperless_id": _constant(None),
+    },
 }
 
 _ADDED_IN_3: dict[str, dict[str, Fill]] = {
@@ -159,7 +166,7 @@ _ADDED_IN_2: dict[str, dict[str, Fill]] = {
 }
 
 # The order of the fills: the stock items before the tasks, whose fills read their price.
-_ORDER = ("items", "photos", "stock_items", "stock_draws", "occurrences")
+_ORDER = ("items", "photos", "stock_items", "stock_draws", "occurrences", "attachments")
 
 
 def _merge(*tables: dict[str, dict[str, Fill]]) -> dict[str, dict[str, Fill]]:

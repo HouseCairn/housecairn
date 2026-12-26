@@ -122,6 +122,7 @@
               <span class="row-title">{{ done.get_status_display }}{% if done.completed_on %} · {{ done.completed_on|day }}{% endif %}</span>
               {% if done.cost.total is not None %}<span class="row-text" data-real-cost>{{ done.cost.total|money:home.currency }}{% if done.cost.stock.amount %} · {% blocktranslate with amount=done.cost.stock.amount|money:home.currency %}of which stock used {{ amount }}{% endblocktranslate %}{% endif %}{% if done.cost.from_plan.known %} · <span data-from-plan>{% translate "as planned, nothing typed" %}</span>{% endif %}</span>{% endif %}
               {% if done.completion_note %}<span class="history-note">{{ done.completion_note }}</span>{% endif %}
+              {% for proof in done.proofs %}<span class="row-text"><a href="{% url 'tasks:attachment' home_id=home.id attachment_id=proof.id %}" rel="noopener noreferrer">{% blocktranslate with name=proof.name %}Proof: {{ name }}{% endblocktranslate %}</a></span>{% endfor %}
             </span>
             {% if can_write and done.status == "done" %}
               <a class="button button-secondary button-small" href="{% url 'tasks:occurrence-edit' home_id=home.id task_id=task.id occurrence_id=done.id %}">{% translate "Details" %}<span class="visually-hidden"> {{ done.completed_on|day }}</span></a>

@@ -6,7 +6,7 @@
         <a href="{% url 'tasks:attachment' home_id=home.id attachment_id=attachment.id %}">
           <img src="{% url 'tasks:attachment-thumbnail' home_id=home.id attachment_id=attachment.id %}" alt="{% blocktranslate with name=attachment.name %}Photo: {{ name }}{% endblocktranslate %}" loading="lazy" decoding="async">
         </a>
-        <span class="photo-caption">{{ attachment.name }}</span>
+        <span class="photo-caption">{{ attachment.name }}{% if attachment.kind %} · {{ attachment.get_kind_display }}{% endif %}</span>
         {% if can_write %}
           <form method="post" action="{% url 'tasks:attachment-delete' home_id=home.id attachment_id=attachment.id %}">
             {% csrf_token %}
@@ -22,6 +22,7 @@
     {% for attachment in documents %}
       <li>
         <a href="{% url 'tasks:attachment' home_id=home.id attachment_id=attachment.id %}" rel="noopener noreferrer">{{ attachment.name }}</a>
+        {% if attachment.kind %}<span class="pill pill-ghost">{{ attachment.get_kind_display }}</span>{% endif %}
         <span class="small">{{ attachment.size_bytes|filesizeformat }}</span>
         {% if can_write %}
           <form method="post" action="{% url 'tasks:attachment-delete' home_id=home.id attachment_id=attachment.id %}">

@@ -384,8 +384,8 @@ A push to a home that was erased answers `410` with `"code": "home_gone"`, and a
 
 ## Files
 
-A photo of a room or an item (`rooms.photo`, field `image`), an attachment of a task
-(`tasks.attachment`, field `file`), a file of a project (`projects.projectfile`, field
+A photo of a room or an item (`rooms.photo`, field `image`), an attachment of a task, of an item or of a home
+(`tasks.attachment`, field `file`; the row has `task` and `item`, one at most, and `kind`), a file of a project (`projects.projectfile`, field
 `file`), the photo of a report (`reports.report`, field `photo`) and the photo of the label of
 an article (`stock.article`, field `label`) hold a **file reference**:
 

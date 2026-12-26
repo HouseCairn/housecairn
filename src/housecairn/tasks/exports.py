@@ -8,7 +8,7 @@ not exported; a restore makes them again from the image.
 from typing import Any
 
 from housecairn.homes import csv_export, exports
-from housecairn.tasks import costs, recurrence
+from housecairn.tasks import costs, recurrence, services
 from housecairn.tasks.models import (
     Attachment,
     Contractor,
@@ -67,6 +67,10 @@ def register() -> None:
         exports.Section(
             "attachments",
             Attachment,
+            # Only the papers whose task and piece of equipment are still there: the file of a
+            # task or an item deleted from a phone (the sync deletes the row only) must not come
+            # back as a paper of the home, which `task` and `item` being null would make of it.
+            rows=services.attachments_of,
             files=(exports.FileSpec("file", "attachments", thumbnail="thumbnail", documents=True),),
         ),
     )

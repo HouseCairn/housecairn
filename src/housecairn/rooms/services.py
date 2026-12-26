@@ -316,10 +316,18 @@ def update_room(actor: AnyUser, room: Room, **changes: Any) -> Room:
     return room
 
 
+def _erase_papers(items: models.QuerySet[Item]) -> None:
+    """The papers of the equipment that goes go with it, files included (docs/adr/0106)."""
+    from housecairn.tasks import services as tasks_services
+
+    tasks_services.erase_papers_of_items(items)
+
+
 @transaction.atomic
 def delete_room(actor: AnyUser, room: Room) -> None:
     """Soft-delete the room with its items and photos."""
     _require_write(actor, room.home)
+    _erase_papers(Item.objects.filter(room=room))
     _soft_delete(Photo.objects.filter(models.Q(room=room) | models.Q(item__room=room)))
     _soft_delete(Item.objects.filter(room=room))
     sync_rows.soft_delete(room)
@@ -412,6 +420,7 @@ def update_item(actor: AnyUser, item: Item, *, room: Room | None = None, **chang
 @transaction.atomic
 def delete_item(actor: AnyUser, item: Item) -> None:
     _require_write(actor, item.home)
+    _erase_papers(Item.objects.filter(pk=item.pk))
     _soft_delete(Photo.objects.filter(item=item))
     # An item that was replaced by this one keeps its retirement and loses the link.
     sync_rows.update_queryset(Item.objects.filter(replaced_by=item), replaced_by=None)

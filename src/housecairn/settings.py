@@ -555,6 +555,7 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "LabelKindEnum": "housecairn.labels.models.LabelKind",
         "OccurrenceStatusEnum": "housecairn.tasks.models.Status",
+        "PaperKindEnum": "housecairn.tasks.models.PaperKind",
     },
     # Under a prefix, `servers` says where the API is (core.prefix, docs/adr/0055).
     "POSTPROCESSING_HOOKS": [
