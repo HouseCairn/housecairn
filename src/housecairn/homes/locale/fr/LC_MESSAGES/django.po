@@ -891,9 +891,6 @@ msgstr "Papiers"
 msgid "Delete"
 msgstr "Supprimer"
 
-msgid "No paper yet."
-msgstr "Aucun papier pour l'instant."
-
 msgid "Add a paper"
 msgstr "Ajouter un papier"
 
@@ -1065,6 +1062,9 @@ msgstr "Importer des tableaux"
 
 msgid "Rooms, items, tasks, stock and contractors, from CSV files"
 msgstr "Pièces, équipements, tâches, stock et intervenants, depuis des fichiers CSV"
+
+msgid "More actions"
+msgstr "Autres actions"
 
 msgid "Archive this home"
 msgstr "Archiver ce logement"

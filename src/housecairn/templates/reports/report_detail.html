@@ -7,7 +7,7 @@
     <div class="task-pills">
       <span class="pill {% if report.is_open %}pill-warning{% elif report.status == 'task' %}pill-info{% else %}pill-ghost{% endif %}">{{ report.get_status_display }}</span>
     </div>
-    <h1>{{ report.title }}</h1>
+    {% include "components/page_title.html" with icon="flag" title=report.title %}
     <dl class="facts">
       {% if report.place %}<div><dt>{% translate "Where" %}</dt><dd>{% if where %}<a href="{{ where_url }}">{{ report.place }}</a>{% else %}{{ report.place }}{% endif %}</dd></div>{% endif %}
       <div><dt>{% translate "Reported by" %}</dt><dd>{% if mine %}{% translate "you" %}{% else %}{{ reporter }}{% endif %}</dd></div>
@@ -20,11 +20,13 @@
     {% endif %}
   </section>
   {% if can_write %}
-    <div class="card">
+    {# The one thing to do first; closing it, or taking it back, is in the fold. #}
+    {% if report.is_open %}
+      <form method="post" action="{% url 'reports:to-task' home_id=home.id report_id=report.id %}">{% csrf_token %}{% next_field %}<button type="submit" class="button-block">{% translate "Make it a task" %}</button></form>
+    {% endif %}
+    <details class="more-actions">
+      <summary>{% translate "More actions" %}</summary>
       <div class="button-row">
-        {% if report.is_open %}
-          <form method="post" action="{% url 'reports:to-task' home_id=home.id report_id=report.id %}">{% csrf_token %}{% next_field %}<button type="submit">{% translate "Make it a task" %}</button></form>
-        {% endif %}
         {% if report.is_open or report.status == "task" %}
           <form method="post" action="{% url 'reports:close' home_id=home.id report_id=report.id %}">{% csrf_token %}{% next_field %}<button type="submit" name="resolution" value="resolved" class="button-secondary">{% translate "Mark as resolved" %}</button></form>
           <form method="post" action="{% url 'reports:close' home_id=home.id report_id=report.id %}">{% csrf_token %}{% next_field %}<button type="submit" name="resolution" value="no_action" class="button-secondary">{% translate "Close without action" %}</button></form>
@@ -32,6 +34,6 @@
           <form method="post" action="{% url 'reports:reopen' home_id=home.id report_id=report.id %}">{% csrf_token %}{% next_field %}<button type="submit" class="button-secondary">{% translate "Reopen" %}</button></form>
         {% endif %}
       </div>
-    </div>
+    </details>
   {% endif %}
 {% endblock content %}

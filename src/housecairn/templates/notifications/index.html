@@ -4,7 +4,7 @@
 {% block extra_head %}<script src="{% static 'js/webpush.js' %}" defer></script>{% endblock extra_head %}
 {% block content %}
   {% url 'more' as parent %}{% back_link parent %}
-  <h1>{% translate "Notifications" %}</h1>
+  {% translate "Notifications" as title %}{% include "components/page_title.html" with icon="bell" title=title %}
   {% if not enabled %}
     <p class="card">{% translate "Notifications are turned off on this server: its administrator can turn them on." %}</p>
   {% endif %}

@@ -23,7 +23,7 @@ One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`.
 - **The history** lists the movements, the most recent first.
 - **The photo of the label** is shown when there is one. Its address,
   `/h/<home id>/stock/<item id>/label/`, opens for the members of the home only.
-- **Edit the stock item** opens the [form](stock-item-form.md), where **Delete the stock item** asks
+- **Edit the stock item**, in the **More actions** fold, opens the [form](stock-item-form.md), where **Delete the stock item** asks
   for confirmation and removes the item, its suppliers and its movements from the
   screens and the API.
 
@@ -32,6 +32,8 @@ One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`.
   print it. **Report a problem** opens the [report form](report-form.md) with this stock
   item as the place; every member sees it, view-only members included.
 
+A block with nothing in it (compatible items, suppliers, movements) is not drawn; **Add a supplier**
+is a plain link. On a computer the quantity and the movement are the left column, the rest the right one.
 View-only members see everything and none of the buttons that change it.
 
 The link at the top leads back to the screen the stock item was opened from (a room, an

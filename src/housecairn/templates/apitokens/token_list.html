@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "API tokens" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <h1>{% translate "API tokens" %}</h1>
+  {% translate "API tokens" as title %}{% include "components/page_title.html" with icon="key" title=title %}
   <p class="small">{% translate "Lets a tool like Home Assistant act for you. Keep it secret." %}</p>
   {% if has_homes %}
     <a class="button button-block" href="{% url_with_next 'api-tokens:new' %}">{% translate "Create a token" %}</a>

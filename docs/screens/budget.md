@@ -9,9 +9,9 @@ reads it, view-only members included. How the figures are worked out is in the
 [budget guide](../guides/budget.md).
 
 - **Year** picks the year of the figures: the page follows the choice, with no button (without
-  JavaScript, a **Show** button appears). **Download as CSV** gives the same figures as a
-  file, for the year shown, with every nature.
-- **The sentence at the top** gives the year in one line: what the upkeep plans, what is
+  JavaScript, a **Show** button appears). **Download as CSV**, a plain link at the end of the page,
+  gives the same figures as a file, for the year shown, with every nature.
+- **The sentence under the figures** gives the year in one line: what the upkeep plans, what is
   committed or paid on projects, what is paid.
 - **The yearly budget** is two figures and a gauge: what is set aside (the
   **yearly budget**, or **Planned** when none is set) and what is **Left**: the amount set
@@ -47,7 +47,9 @@ short: what *Left* is, what goes under each nature, and why payments on projects
 the last 12 months. Each full table has its own, with a link to its page of this
 documentation.
 
-Every row says where the costs stand in words (**... left**, **On budget** or **Over budget
+On a phone a row of a table is a card: its name, then its figures two by two, the gauge under the
+figure it goes with; from the width of a computer it is a table, and the pages of tables and the
+**Where it goes** blocks use the width of the screen. Every row says where the costs stand in words (**... left**, **On budget** or **Over budget
 by ...**) and a gauge shows its percentage: colour is never the only signal. A row of the
 full tables opens its room, project or task, from anywhere on the row, and their back link
 leads to this page.

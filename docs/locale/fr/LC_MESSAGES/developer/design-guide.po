@@ -811,7 +811,8 @@ msgstr "Tableaux sur téléphone"
 msgid "A table of 5 or 7 columns is 650 to 850 px wide: on a phone it would make the whole page scroll sideways. The rule has two renderings, chosen by how the table is read."
 msgstr "Un tableau de 5 ou 7 colonnes fait de 650 à 850 px de large : sur un téléphone, il ferait défiler toute la page de côté. La règle a deux rendus, choisis selon la façon dont le tableau se lit."
 
-msgid "**Read row by row** (a room, a project, a task, a budget line): the table takes the class `table-stack`. Under 56 rem each row becomes a card: the row head is the title, every value shows its label in front of it and is aligned to the right, as a formatted amount. From 56 rem it is the plain table. Every `td` with content **must** carry a `data-label` with the translated name of its column; an empty cell is not drawn."
+#, fuzzy
+msgid "**Read row by row** (a room, a project, a task, a budget line): the table takes the class `table-stack`. Under 56 rem each row becomes a card: the row head is the title, every value shows its label small above it, two values to a line, and a value that carries a gauge takes the whole line. From 56 rem it is the plain table. Every `td` with content **must** carry a `data-label` with the translated name of its column; an empty cell is not drawn."
 msgstr "**Lu ligne par ligne** (une pièce, un projet, une tâche, une ligne de budget) : le tableau prend la classe `table-stack`. Sous 56 rem, chaque ligne devient une carte : l'en-tête de ligne en est le titre, chaque valeur montre son libellé devant elle et est alignée à droite, comme un montant formaté. À partir de 56 rem, c'est le tableau ordinaire. Chaque `td` qui a un contenu **doit** porter un `data-label` avec le nom traduit de sa colonne ; une cellule vide n'est pas dessinée."
 
 msgid "**Read column by column** (a comparison of projects side by side): the table stays a table, in a `table-scroll` container with `role=\"region\"`, `tabindex=\"0\"` and an `aria-labelledby` that points to the caption of the table, so the page keeps its width and a keyboard user can scroll the container."
@@ -838,6 +839,9 @@ msgstr "Un écran **doit** utiliser les composants de `static/css/components.css
 
 msgid "A new component **must** go in `components.css`, built on the tokens, and be usable by every screen. A style local to one page becomes the next inconsistency."
 msgstr "Un nouveau composant **doit** aller dans `components.css`, construit sur les jetons, et être utilisable par tous les écrans. Un style propre à une page devient la prochaine incohérence."
+
+msgid "A page **must** have one main action, a boxed button; the other adds under a list are plain links (`add-link`), the rest is in one fold (`more-actions`, \"More actions\"), and a section with nothing in it **must** not draw an empty block: a reader sees no heading, a member who may write sees the plain link. A form that takes room (a link, a photo) is a fold that opens by itself when it comes back with an error. A page title takes its icon on a soft ground (`components/page_title.html`), the figures that say where an amount stands are a `figures` list, and a page that has a second column on a computer uses `split`, `split-main` and `split-side`; a page of tables takes `wide`."
+msgstr ""
 
 msgid "The danger button **must** be kept for the action that destroys, on its confirmation page. Red everywhere means nothing."
 msgstr "Le bouton danger **doit** être réservé à l'action qui détruit, sur sa page de confirmation. Du rouge partout ne signifie plus rien."

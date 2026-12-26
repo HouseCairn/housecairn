@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Display preferences" %}{% endblock head_title %}
 {% block content %}
   {% url 'index' as parent %}{% back_link parent %}
-  <h1>{% translate "Display preferences" %}</h1>
+  {% translate "Display preferences" as title %}{% include "components/page_title.html" with icon="sliders" title=title %}
   <p class="small">{% translate "Only for you." %}</p>
   <form method="post" novalidate>
     {% csrf_token %}

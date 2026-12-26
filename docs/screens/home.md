@@ -60,7 +60,7 @@ included; the example home has none.
 
 ## Archive a home
 
-Managers see **Archive this home** above **Delete this home**. A page asks for a confirmation
+Managers see **Archive this home** above **Delete this home**, in the **More actions** fold at the end of the page. A page asks for a confirmation
 first. An archived home is not deleted: it is **listed apart** on
 [My homes](homes.md), under **Archived**; it leaves [To do](today.md), the
 [calendar](../guides/calendar.md) and the home selector; it **sends no reminder** and no
@@ -82,7 +82,7 @@ either, you go back to where you came from.
 
 ## Tables for a spreadsheet
 
-Every member sees the list **Tables for a spreadsheet**: the rooms, items,
+Every member sees the fold **Tables for a spreadsheet**, closed until opened, with: the rooms, items,
 tasks, history of the tasks, stock, contractors and reports, each as a CSV file
 to open in a spreadsheet (see [Export and deletion](../administration/data.md)).
 Managers and members also find **Import tables** at the end of the list, which adds

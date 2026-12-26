@@ -6,6 +6,7 @@
       {% for room in results.rooms %}
         <li>
           <a class="row" href="{% url_with_next 'rooms:detail' home_id=home.id room_id=room.id %}">
+            {% with icon="room-"|add:room.kind %}{% include "components/icon.html" with name=icon class="row-icon" %}{% endwith %}
             <span class="row-body"><span class="row-title">{{ room.name }}</span><span class="row-text">{{ room.get_kind_display }}</span></span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
@@ -19,6 +20,7 @@
       {% for item in results.items %}
         <li>
           <a class="row" href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=item.id %}">
+            {% include "components/icon.html" with name="item" class="row-icon" %}
             <span class="row-body"><span class="row-title">{{ item.name }}</span><span class="row-text">{{ item.room.name }}</span></span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>

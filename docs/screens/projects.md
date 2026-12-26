@@ -7,9 +7,9 @@ several.
 A project is a piece of work with an end, such as redoing the bathroom. Three tabs split the
 projects by status: **In progress** (in progress and planned, the root of the section, at
 `/h/<home id>/projects/`), **Ideas** (`?view=ideas`) and **Finished** (finished and
-abandoned, `?view=finished`). Within a tab the list groups the projects by status. It is a plain list, not a board. A row shows the title, the planned
-budget and, in words, where the budget stands: **... left**, **Over budget by ...** or
-**On budget**. A row opens the [project](project.md).
+abandoned, `?view=finished`). Within a tab the list groups the projects by status. It is a plain list, not a board. A row shows an icon, the title, its first room, the tasks done out of all with a small bar, the
+planned budget and, in words, where the budget stands: **... left**, **Over budget by ...** or
+**On budget** (and **High priority** when it is). A row opens the [project](project.md).
 
 - **The search field** at the head looks in the title and the goal. It has a magnifier and no
   button: the list follows what you type, after a short pause, and the address keeps the
@@ -19,11 +19,13 @@ budget and, in words, where the budget stands: **... left**, **Over budget by ..
   **Filters (2)**: `/h/<home id>/projects/?status=in_progress&room=<room id>`. The list follows
   each choice; without JavaScript, a **Filter** button appears in the sheet. A filter that is
   not valid is ignored.
-- **Compare projects** (shown when the list has two projects or more) turns the rows into
+- **Compare projects**, in the **More actions** fold under the list (shown when the list has two
+  projects or more), turns the rows into
   boxes: tick a row anywhere to select it, then **Compare the ticked projects** opens the
   [comparison](project-compare.md); **Cancel** goes back to the plain list.
-- **Add a project** opens the [project form](project-form.md).
-- **The yearly budget** at the top, shown once it is set, is what the household wants to spend
+- **Add a project**, the one button of the screen, opens the [project form](project-form.md). The other
+  gestures are in the **More actions** fold under it.
+- **The yearly budget** at the top, shown once it is set as two figures, is what the household wants to spend
   this year. Its **Left** is the one of the [costs](budget.md): the yearly budget less what is
   committed or paid, projects and upkeep together, and **Over by ...** when it is passed. **See the
   costs** opens the page. **Set the yearly budget** (managers and members) asks for a year and

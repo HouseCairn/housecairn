@@ -3,7 +3,7 @@
 {% block head_title %}{{ home.name }}{% endblock head_title %}
 {% block content %}
   {% url 'homes:list' as parent %}{% back_link parent %}
-  <h1>{{ home.name }}{% if home.is_archived %} <span class="pill">{% translate "Archived" %}</span>{% endif %}{% if home.is_example %} <span class="pill pill-info">{% translate "Example" context "home" %}</span>{% endif %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="home" %}</span><h1>{{ home.name }}{% if home.is_archived %} <span class="pill">{% translate "Archived" %}</span>{% endif %}{% if home.is_example %} <span class="pill pill-info">{% translate "Example" context "home" %}</span>{% endif %}</h1></div>
   {% tab_bar "home" %}
   {% if home.is_archived %}
     <div class="alert alert-info" role="status">{% translate "This home is archived, so it is read only. A manager can bring it back." %}</div>
@@ -50,12 +50,14 @@
   <div class="list">
     {% if can_write %}
     <a class="row" href="{% url_with_next 'homes:edit' home_id=home.id %}">
+      {% include "components/icon.html" with name="sliders" class="row-icon" %}
       <span class="row-body">
         <span class="row-title">{% translate "Name, currency and hemisphere" %}</span>
       </span>
       {% include "components/icon.html" with name="chevron" class="chevron" %}
     </a>
     <a class="row" href="{% url_with_next 'homes:details' home_id=home.id %}">
+      {% include "components/icon.html" with name="home" class="row-icon" %}
       <span class="row-body">
         <span class="row-title">{% translate "Details of the home" %}</span>
         <span class="row-text">{% translate "Year, heating, water shut-off" %}</span>
@@ -64,6 +66,7 @@
     </a>
     {% endif %}
     <a class="row" href="{% url_with_next 'homes:household' home_id=home.id %}">
+      {% include "components/icon.html" with name="users" class="row-icon" %}
       <span class="row-body">
         <span class="row-title">{% translate "Household and roles" %}</span>
         <span class="row-text">{% blocktranslate count counter=member_count %}{{ counter }} person{% plural %}{{ counter }} people{% endblocktranslate %}</span>
@@ -72,8 +75,10 @@
     </a>
     {% load labels_extras reports_extras logbook_extras %}{% labels_row home %}{% reports_row home %}{% logbook_row home %}
   </div>
-  {% if role == "owner" %}
+  {% if role %}
     <h2>{% translate "Your data" %}</h2>
+  {% endif %}
+  {% if role == "owner" %}
     <div class="card">
       <form method="post" action="{% url 'homes:export' home_id=home.id %}">
         {% csrf_token %}
@@ -84,24 +89,29 @@
     </div>
   {% endif %}
   {% if role %}
-    <h2>{% translate "Tables for a spreadsheet" %}</h2>
-    <ul class="card-list">
-      {% for entity, label in csv_tables %}
-        <li><a class="row" href="{% url 'homes:export-csv' home_id=home.id entity=entity %}" download><span class="row-body"><span class="row-title">{{ label }}</span><span class="row-text">CSV</span></span></a></li>
-      {% endfor %}
-      {% if can_write %}
-        <li><a class="row" href="{% url_with_next 'homes:import' home_id=home.id %}"><span class="row-body"><span class="row-title">{% translate "Import tables" %}</span><span class="row-text">{% translate "Rooms, items, tasks, stock and contractors, from CSV files" %}</span></span>{% include "components/icon.html" with name="chevron" class="chevron" %}</a></li>
-      {% endif %}
-    </ul>
+    <details class="more-actions">
+      <summary>{% translate "Tables for a spreadsheet" %}</summary>
+      <ul class="card-list">
+        {% for entity, label in csv_tables %}
+          <li><a class="row" href="{% url 'homes:export-csv' home_id=home.id entity=entity %}" download><span class="row-body"><span class="row-title">{{ label }}</span><span class="row-text">CSV</span></span></a></li>
+        {% endfor %}
+        {% if can_write %}
+          <li><a class="row" href="{% url_with_next 'homes:import' home_id=home.id %}"><span class="row-body"><span class="row-title">{% translate "Import tables" %}</span><span class="row-text">{% translate "Rooms, items, tasks, stock and contractors, from CSV files" %}</span></span>{% include "components/icon.html" with name="chevron" class="chevron" %}</a></li>
+        {% endif %}
+      </ul>
+    </details>
   {% endif %}
   {% if role == "owner" and home.is_example %}
     {# The example home goes in one press and one confirmation, from the banner at the top of the page (docs/adr/0084). #}
   {% elif role == "owner" %}
-    {% if home.is_archived %}
-      <a class="button button-secondary button-block" href="{% url_with_next 'homes:unarchive' home_id=home.id %}">{% translate "Bring this home back" %}</a>
-    {% else %}
-      <a class="button button-secondary button-block" href="{% url_with_next 'homes:archive' home_id=home.id %}">{% translate "Archive this home" %}</a>
-    {% endif %}
-    <a class="button button-danger button-block" href="{% url_with_next 'homes:delete' home_id=home.id %}">{% translate "Delete this home" %}</a>
+    <details class="more-actions">
+      <summary>{% translate "More actions" %}</summary>
+      {% if home.is_archived %}
+        <a class="button button-secondary button-block" href="{% url_with_next 'homes:unarchive' home_id=home.id %}">{% translate "Bring this home back" %}</a>
+      {% else %}
+        <a class="button button-secondary button-block" href="{% url_with_next 'homes:archive' home_id=home.id %}">{% translate "Archive this home" %}</a>
+      {% endif %}
+      <a class="button button-danger button-block" href="{% url_with_next 'homes:delete' home_id=home.id %}">{% translate "Delete this home" %}</a>
+    </details>
   {% endif %}
 {% endblock content %}

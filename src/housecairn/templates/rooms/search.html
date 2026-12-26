@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Search" %}{% endblock head_title %}
 {% block content %}
   {% url 'rooms:list' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{% translate "Search" %}</h1>
+  {% translate "Search" as title %}{% include "components/page_title.html" with icon="search" title=title %}
   <form method="get" action="{% url 'rooms:search' home_id=home.id %}" class="filter-bar" role="search" {% live_form %}>
     {% translate "Search rooms and items" as search_label %}{% include "components/search_box.html" with id="search-q" label=search_label value=query live=True %}
   </form>

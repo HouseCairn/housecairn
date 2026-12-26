@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "QR labels" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% translate "QR labels" %}</h1>
+  {% translate "QR labels" as title %}{% include "components/page_title.html" with icon="qr" title=title %}
   <p class="small">{% translate "Tick, choose a layout, print." %}</p>
   {% if sections %}
     <form method="post" action="{% url 'labels:print' home_id=home.id %}" class="card">

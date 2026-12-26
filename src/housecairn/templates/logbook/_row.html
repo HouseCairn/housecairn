@@ -1,4 +1,5 @@
 {% load i18n %}{% if not home.is_example %}<a class="row" href="{% url 'logbook:make' home_id=home.id %}">
+      {% include "components/icon.html" with name="book" class="row-icon" %}
       <span class="row-body">
         <span class="row-title">{% translate "Logbook (PDF)" %}</span>
       </span>
