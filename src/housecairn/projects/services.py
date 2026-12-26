@@ -303,6 +303,35 @@ def amounts_by_project(projects: Iterable[Project]) -> dict[UUID, Amounts]:
     return totals
 
 
+def task_progress(projects: Iterable[Project]) -> dict[UUID, tuple[int, int]]:
+    """Tasks done out of all, per project: (done, total), in two queries.
+
+    A task counts as done when none of its occurrences is still open.
+    """
+    from housecairn.tasks.models import OPEN_STATUSES, Occurrence
+
+    found = list(projects)
+    linked: dict[UUID, int] = {}
+    for project_id in ProjectTask.objects.filter(
+        project__in=found, task__deleted_at__isnull=True
+    ).values_list("project_id", flat=True):
+        linked[project_id] = linked.get(project_id, 0) + 1
+    unfinished: dict[UUID, set[UUID]] = {}
+    for project_id, task_id in Occurrence.objects.filter(
+        task__project_link__project__in=found,
+        task__deleted_at__isnull=True,
+        status__in=OPEN_STATUSES,
+    ).values_list("task__project_link__project_id", "task_id"):
+        unfinished.setdefault(project_id, set()).add(task_id)
+    return {
+        project.id: (
+            linked.get(project.id, 0) - len(unfinished.get(project.id, ())),
+            linked.get(project.id, 0),
+        )
+        for project in found
+    }
+
+
 def committed_by_line(lines: Iterable[BudgetLine]) -> dict[UUID, Decimal]:
     """What the accepted quotes commit on each of these lines."""
     committed = {line.id: ZERO for line in lines}

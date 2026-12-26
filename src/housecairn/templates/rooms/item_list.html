@@ -2,7 +2,7 @@
 {% load i18n tabs navigation dates live %}
 {% block head_title %}{% translate "Equipment" context "tab" %}{% endblock head_title %}
 {% block content %}
-  <h1>{% translate "Equipment" context "tab" %}</h1>
+  {% translate "Equipment" context "tab" as title %}{% include "components/page_title.html" with icon="item" title=title %}
   {% tab_bar "rooms" %}
   <form method="get" class="filter-bar" role="search" {% live_form %}>
     {% translate "Search by name, brand, model or serial number" as search_label %}{% include "components/search_box.html" with id="items-q" label=search_label value=query live=True %}
@@ -25,12 +25,13 @@
       {% for row in rows %}
         <li>
           <a class="row" href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=row.item.id %}">
+            {% include "components/icon.html" with name="item" class="row-icon" %}
             <span class="row-body">
               <span class="row-title">{{ row.item.name }}</span>
               <span class="row-text">{{ row.item.room.name }}{% if row.item.brand %} · {{ row.item.brand }}{% endif %}</span>
               <span class="row-text" data-next-task>{% if row.next_task %}{% translate "Next:" %} {{ row.next_task.task.title }}{% if row.next_task.due_on %} · {{ row.next_task.due_on|day }}{% endif %}{% else %}{% translate "No task to come" %}{% endif %}</span>
+              {% if row.item.warranty_ends_on %}<span class="row-pills">{% if row.warranty == "expired" %}<span class="pill pill-danger" data-warranty>{% blocktranslate with date=row.item.warranty_ends_on|day %}warranty ended {{ date }}{% endblocktranslate %}</span>{% else %}<span class="pill pill-sand" data-warranty>{% blocktranslate with date=row.item.warranty_ends_on|day %}warranty until {{ date }}{% endblocktranslate %}</span>{% endif %}</span>{% endif %}
             </span>
-            {% if row.item.warranty_ends_on %}{% if row.warranty == "expired" %}<span class="pill pill-danger" data-warranty>{% blocktranslate with date=row.item.warranty_ends_on|day %}warranty ended {{ date }}{% endblocktranslate %}</span>{% else %}<span class="pill pill-sand" data-warranty>{% blocktranslate with date=row.item.warranty_ends_on|day %}warranty until {{ date }}{% endblocktranslate %}</span>{% endif %}{% endif %}
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
         </li>
@@ -44,10 +45,10 @@
   </div>
   {% if can_write %}
     {% if rooms %}
-      <a class="button button-secondary button-block" href="{% url_with_next 'rooms:item-add' home_id=home.id q_room=room.id %}">{% translate "Add an item" %}</a>
+      <a class="button button-secondary button-block" href="{% url_with_next 'rooms:item-add' home_id=home.id q_room=room.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add an item" %}</a>
     {% else %}
       {# An item lives in a room: with none, the first step is the room. #}
-      <a class="button button-secondary button-block" href="{% url_with_next 'rooms:create' home_id=home.id %}">{% translate "Add a room" %}</a>
+      <a class="button button-secondary button-block" href="{% url_with_next 'rooms:create' home_id=home.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a room" %}</a>
     {% endif %}
   {% endif %}
 {% endblock content %}

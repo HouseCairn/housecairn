@@ -801,6 +801,7 @@ def home_archive(browser: Browser, base: str) -> None:
                 page.locator("main a.row[href*='/h/']").first.click()
                 page.wait_for_selector("h1")
                 check(mark not in page.inner_text("h1"), f"{label}: not marked at the start")
+                page.locator("main details.more-actions > summary").last.click()  # the fold
                 page.click(f"main a:has-text('{archive}')")
                 page.wait_for_selector("h1")
                 check(
@@ -827,6 +828,7 @@ def home_archive(browser: Browser, base: str) -> None:
                 scroll = page.evaluate("document.documentElement.scrollWidth")
                 check(scroll <= width, f"{label}: the list does not scroll ({scroll} px)")
                 page.locator("main a.row[href*='/h/']").first.click()
+                page.locator("main details.more-actions > summary").last.click()
                 page.click(f"main a:has-text('{bring}')")
                 page.wait_for_selector("h1")
                 submit = page.locator(f"main form button[type=submit]:has-text('{back_button}')")

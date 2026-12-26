@@ -3,16 +3,18 @@
 {% block head_title %}{% translate "Problems" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% if sees_all %}{% translate "Problems" %}{% else %}{% translate "Reported by me" %}{% endif %}</h1>
+  {% if sees_all %}{% translate "Problems" as title %}{% else %}{% translate "Reported by me" as title %}{% endif %}{% include "components/page_title.html" with icon="flag" title=title %}
   {% if filters %}{% translate "Filter the problems" as filter_label %}{% filter_tabs filter_label "show" shown filters "open" %}{% endif %}
   {% if page %}
     <ul class="card-list">
       {% for report in page %}
         <li>
           <a class="row" href="{% url_with_next 'reports:detail' home_id=home.id report_id=report.id %}">
+            {% include "components/icon.html" with name="flag" class="row-icon" %}
             <span class="row-body">
               <span class="row-title">{{ report.title }}</span>
-              <span class="row-text">{% if report.place %}{{ report.place }} · {% endif %}{{ report.get_status_display }} · {{ report.created_at|day }}{% if sees_all %} · {{ report.reporter_label }}{% endif %}</span>
+              <span class="row-text">{% if report.place %}{{ report.place }} · {% endif %}{{ report.created_at|day }}{% if sees_all %} · {{ report.reporter_label }}{% endif %}</span>
+              <span class="row-pills"><span class="pill {% if report.status == 'open' %}pill-warning{% elif report.status == 'task' %}pill-info{% elif report.status == 'resolved' %}pill-success{% else %}pill-ghost{% endif %}">{{ report.get_status_display }}</span></span>
             </span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
@@ -28,5 +30,5 @@
   {% else %}
     <p class="empty">{% if shown == "mine" or not sees_all %}{% translate "You have not reported anything." %}{% else %}{% translate "Nothing to deal with." %}{% endif %}</p>
   {% endif %}
-  {% if not home.is_archived %}<a class="button button-block" href="{% url_with_next 'reports:create' home_id=home.id %}">{% translate "Report a problem" %}</a>{% endif %}
+  {% if not home.is_archived %}<a class="button button-block" href="{% url_with_next 'reports:create' home_id=home.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Report a problem" %}</a>{% endif %}
 {% endblock content %}

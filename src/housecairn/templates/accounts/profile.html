@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Profile" %}{% endblock head_title %}
 {% block content %}
   {% url 'more' as parent %}{% back_link parent %}
-  <h1>{% translate "Profile" %}</h1>
+  {% translate "Profile" as title %}{% include "components/page_title.html" with icon="user" title=title %}
   <form method="post" class="card" novalidate>
     {% csrf_token %}
     {% include "components/form_errors.html" with form=form only %}

@@ -14,20 +14,23 @@ then its duration, its start and who gives it), the maintenance
 contract (its provider is a link to the [sheet](contractor.md) of the contractor, then the
 number and the link of the contract) and notes. Only
 what is filled in is shown. An item that was replaced shows the day it was retired and a link to
-the item that replaced it; the item that replaced it shows **Replaces** and a link back. The
+the item that replaced it; the item that replaced it shows **Replaces** and a link back. The title has an icon, and under it
+the room, the kind, the end of the warranty and the retirement are labels. The
 actions are one row of buttons, each as wide as its text,
-going on to a second line when it must: **Edit the item**, which opens the
+going on to a second line when it must, in the **More actions** fold at the end of the left column:
+**Edit the item**, which opens the
 [item form](item-form.md), the QR label, **Replace**, which opens the
 [replace form](item-replace.md) (members and managers, not for an item already retired),
 **Report a problem** and **Prepare a claim file**.
 
-Below the card, in this order:
+Below the card, in this order (on a computer the first two sections are the left column, the rest
+the right one):
 
-- **To do here**: the open tasks of the item, oldest date first, with **Add a task**;
+- **To do here**: the open tasks of the item, oldest date first, as the rows of To do with their round
+  **Done** button, and **Add a task**;
 - **Stock items**, described below;
 - the **links** of the item;
-- **Photos**; an item with no photo shows a dashed frame, *No photo yet.*, and **Add a photo**
-  under it;
+- **Photos**; an item with no photo shows only **Add a photo** (members and managers);
 - **Papers**: the invoice, the manual, the warranty and any other file kept with the item, each
   with its type, its date and its size, oldest first (see [Papers](task-files.md)); **Add a
   paper** opens the form, and a member who may only read sees the block only when it holds

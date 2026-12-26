@@ -3,26 +3,26 @@
 {% block head_title %}{{ project.title }}{% endblock head_title %}
 {% block content %}
   {% url 'projects:list' home_id=home.id as parent %}{% back_link parent %}
-  <section class="card">
-    <div class="task-pills">
-      <span class="pill pill-info">{{ project.get_status_display }}</span>
-      {% if project.priority == "high" %}<span class="pill pill-warning">{% translate "High priority" %}</span>{% elif project.priority == "low" %}<span class="pill pill-ghost">{% translate "Low priority" %}</span>{% endif %}
-      {% budget_gap total home.currency %}
-    </div>
-    <h1>{{ project.title }}</h1>
-    {% if project.goal %}<p class="prose">{{ project.goal|linebreaksbr }}</p>{% endif %}
-    <dl class="facts">
-      {% if rooms %}<div><dt>{% translate "Rooms concerned" %}</dt><dd>{% for room in rooms %}<a href="{% url_with_next 'rooms:detail' home_id=home.id room_id=room.id %}">{{ room.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
-      {% if project.estimated_minutes %}<div><dt>{% translate "Estimated duration" %}</dt><dd>{{ project.estimated_minutes|duration }}</dd></div>{% endif %}
-      {% if project.season %}<div><dt>{% translate "Preferred season" %}</dt><dd>{{ project.get_season_display }}</dd></div>{% endif %}
-    </dl>
-    {% if can_write %}
-      <div class="button-row">
-        <a class="button button-secondary button-small" href="{% url_with_next 'projects:edit' home_id=home.id project_id=project.id %}">{% translate "Edit the project" %}</a>
-      </div>
-    {% endif %}
-  </section>
+  {% include "components/page_title.html" with icon="projects" title=project.title %}
+  <div class="task-pills">
+    <span class="pill pill-info">{{ project.get_status_display }}</span>
+    {% if project.priority == "high" %}<span class="pill pill-warning">{% translate "High priority" %}</span>{% elif project.priority == "low" %}<span class="pill pill-ghost">{% translate "Low priority" %}</span>{% endif %}
+    {% budget_gap total home.currency %}
+  </div>
+  {% if project.goal %}<p class="prose">{{ project.goal|linebreaksbr }}</p>{% endif %}
+  {% if rooms or project.estimated_minutes or project.season %}
+    <section class="card">
+      <dl class="facts">
+        {% if rooms %}<div><dt>{% translate "Rooms concerned" %}</dt><dd>{% for room in rooms %}<a href="{% url_with_next 'rooms:detail' home_id=home.id room_id=room.id %}">{{ room.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+        {% if project.estimated_minutes %}<div><dt>{% translate "Estimated duration" %}</dt><dd>{{ project.estimated_minutes|duration }}</dd></div>{% endif %}
+        {% if project.season %}<div><dt>{% translate "Preferred season" %}</dt><dd>{{ project.get_season_display }}</dd></div>{% endif %}
+      </dl>
+    </section>
+  {% endif %}
 
+  <div class="split">
+  <div class="split-main">
+  {% if tasks or can_write %}
   <h2>{% translate "Tasks" %}</h2>
   {% if tasks %}
     <ul class="card-list">
@@ -31,22 +31,24 @@
           <a class="row" href="{% url_with_next 'tasks:detail' home_id=home.id task_id=link.task_id %}">
             <span class="row-body">
               <span class="row-title">{{ link.task.title }}</span>
-              <span class="row-text">
-                {% if occurrence %}{% if occurrence.due_on %}{% blocktranslate with day=occurrence.due_on|day %}Due {{ day }}{% endblocktranslate %}{% else %}{% translate "No date" %}{% endif %}{% else %}{% translate "Done" context "task" %}{% endif %}
-                {% if link.task.room %} · {{ link.task.room.name }}{% endif %}
-              </span>
+              {% if link.task.room %}<span class="row-text">{{ link.task.room.name }}</span>{% endif %}
+              <span class="row-pills">{% if occurrence %}{% include "tasks/_due.html" %}{% else %}<span class="pill pill-success">{% translate "Done" context "task" %}</span>{% endif %}</span>
             </span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No task in this project yet." %}</p>
   {% endif %}
   {% if can_write %}
+    {% if reception.accepted and not reception.project.received_on %}
+    {# An accepted quote: recording the reception is the one main action, adding a task is a plain add. #}
+    <details class="add-details"{% if task_form.is_bound %} open{% endif %}>
+      <summary class="add-link">{% include "components/icon.html" with name="plus" %}{% translate "Add a task to the project" %}</summary>
+    {% else %}
     <details class="button-details"{% if task_form.is_bound %} open{% endif %}>
       <summary class="button button-secondary button-block">{% translate "Add a task to the project" %}</summary>
+    {% endif %}
       <form method="post" action="{% url 'projects:task-add' home_id=home.id project_id=project.id %}" class="card">
         {% csrf_token %}
         {% next_field %}
@@ -55,20 +57,10 @@
         <button type="submit" class="button-block">{% translate "Add the task" %}</button>
       </form>
     </details>
-    {% if attach_form.fields.task.queryset.exists or attach_form.is_bound %}
-      <details class="button-details"{% if attach_form.is_bound %} open{% endif %}>
-        <summary class="button button-secondary button-block">{% translate "Put an existing task in the project" %}</summary>
-        <form method="post" action="{% url 'projects:task-attach' home_id=home.id project_id=project.id %}" class="card">
-          {% csrf_token %}
-          {% next_field %}
-          {% include "components/form_errors.html" with form=attach_form only %}
-          {{ attach_form.as_p }}
-          <button type="submit" class="button-secondary button-block">{% translate "Put it in the project" %}</button>
-        </form>
-      </details>
-    {% endif %}
+  {% endif %}
   {% endif %}
 
+  {% if lines or can_write %}
   <h2>{% translate "Budget" %}</h2>
   {% if lines %}
     <ul class="card-list" aria-label="{% blocktranslate with currency=home.currency %}Budget lines, in {{ currency }}{% endblocktranslate %}">
@@ -78,7 +70,7 @@
             <span class="row-body">
               <span class="row-title">{{ summary.line.label }}</span>
               <span class="row-text">{{ summary.line.get_nature_display }} · {% blocktranslate with planned=summary.amounts.planned|money:home.currency paid=summary.amounts.paid|money:home.currency %}Planned {{ planned }} · paid {{ paid }}{% endblocktranslate %}{% if summary.amounts.committed %} · {% blocktranslate with committed=summary.amounts.committed|money:home.currency %}committed {{ committed }}{% endblocktranslate %}{% endif %}</span>
-              <span class="row-text">{% budget_gap summary.amounts home.currency %}</span>
+              <span class="row-pills">{% budget_gap summary.amounts home.currency %}</span>
             </span>
             {% if can_write %}{% include "components/icon.html" with name="chevron" class="chevron" %}{% endif %}
           {% if can_write %}</a>{% else %}</div>{% endif %}
@@ -89,19 +81,21 @@
           <span class="row-body">
             <span class="row-title">{% translate "Total" %}</span>
             <span class="row-text">{% blocktranslate with planned=total.planned|money:home.currency paid=total.paid|money:home.currency %}Planned {{ planned }} · paid {{ paid }}{% endblocktranslate %}{% if total.committed %} · {% blocktranslate with committed=total.committed|money:home.currency %}committed {{ committed }}{% endblocktranslate %}{% endif %}</span>
-            <span class="row-text">{% budget_gap total home.currency %}</span>
+            <span class="row-pills">{% budget_gap total home.currency %}</span>
           </span>
         </div>
       </li>
     </ul>
     {% translate "Committed = accepted quotes. Left = planned − the higher of committed and paid." as counted %}{% include "components/how_counted.html" with text=counted only %}
-  {% else %}
-    <p class="empty">{% translate "No budget line yet." %}</p>
   {% endif %}
   {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'projects:line-create' home_id=home.id project_id=project.id %}">{% translate "Add a budget line" %}</a>
+    <a class="add-link" href="{% url_with_next 'projects:line-create' home_id=home.id project_id=project.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a budget line" %}</a>
+  {% endif %}
   {% endif %}
 
+  </div>
+  <div class="split-side">
+  {% if quotes or can_write %}
   <h2>{% translate "Quotes" %}</h2>
   {% if quotes %}
     <ul class="card-list">
@@ -146,11 +140,10 @@
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No quote yet." %}</p>
   {% endif %}
   {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'projects:quote-create' home_id=home.id project_id=project.id %}">{% translate "Add a quote" %}</a>
+    <a class="add-link" href="{% url_with_next 'projects:quote-create' home_id=home.id project_id=project.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a quote" %}</a>
+  {% endif %}
   {% endif %}
 
   {% if reception.project.received_on or can_write and reception.accepted %}
@@ -171,10 +164,11 @@
         {% endif %}
       </section>
     {% else %}
-      <a class="button button-secondary button-block" href="{% url_with_next 'projects:reception' home_id=home.id project_id=project.id %}">{% translate "Record the reception of the works" %}</a>
+      <a class="button button-block" href="{% url_with_next 'projects:reception' home_id=home.id project_id=project.id %}">{% translate "Record the reception of the works" %}</a>
     {% endif %}
   {% endif %}
 
+  {% if inspiration_links or can_write %}
   <h2>{% translate "Inspiration" %}</h2>
   {% if inspiration_links %}
     <ul class="card-list">
@@ -183,20 +177,23 @@
         {% include "projects/_link_row.html" with polls=0 %}
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No link yet." %}</p>
   {% endif %}
   {% if can_write %}
-    <form method="post" action="{% url 'projects:link-add' home_id=home.id project_id=project.id %}" class="card">
-      {% csrf_token %}
-      {% next_field %}
-      {% include "components/form_errors.html" with form=link_form only %}
-      {{ link_form.as_p }}
-      {% if preview_enabled %}<p class="small">{% translate "The title and picture of the page appear in a few seconds." %}</p>{% endif %}
-      <button type="submit" class="button-secondary button-block">{% translate "Add the link" %}</button>
-    </form>
+    <details class="add-details"{% if link_form.is_bound %} open{% endif %}>
+      <summary class="add-link">{% include "components/icon.html" with name="plus" %}{% translate "Add a link" %}</summary>
+      <form method="post" action="{% url 'projects:link-add' home_id=home.id project_id=project.id %}" class="card">
+        {% csrf_token %}
+        {% next_field %}
+        {% include "components/form_errors.html" with form=link_form only %}
+        {{ link_form.as_p }}
+        {% if preview_enabled %}<p class="small">{% translate "The title and picture of the page appear in a few seconds." %}</p>{% endif %}
+        <button type="submit" class="button-secondary button-block">{% translate "Add the link" %}</button>
+      </form>
+    </details>
+  {% endif %}
   {% endif %}
 
+  {% if photos or can_write %}
   <h2>{% translate "Photos" %}</h2>
   {% if photos %}
     <ul class="photo-grid">
@@ -207,17 +204,42 @@
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No photo yet." %}</p>
   {% endif %}
   {% if can_write %}
-    <form method="post" action="{% url 'projects:file-add' home_id=home.id project_id=project.id %}" enctype="multipart/form-data" class="card">
-      {% csrf_token %}
-      {% next_field %}
-      {% include "components/form_errors.html" with form=photo_form only %}
-      {{ photo_form.as_p }}
-      {% include "components/upload_help.html" with max_bytes=max_bytes only %}
-      <button type="submit" class="button-secondary button-block">{% translate "Add the photo" %}</button>
-    </form>
+    <details class="add-details"{% if photo_form.is_bound %} open{% endif %}>
+      <summary class="add-link">{% include "components/icon.html" with name="plus" %}{% translate "Add a photo" %}</summary>
+      <form method="post" action="{% url 'projects:file-add' home_id=home.id project_id=project.id %}" enctype="multipart/form-data" class="card">
+        {% csrf_token %}
+        {% next_field %}
+        {% include "components/form_errors.html" with form=photo_form only %}
+        {{ photo_form.as_p }}
+        {% include "components/upload_help.html" with max_bytes=max_bytes only %}
+        <button type="submit" class="button-secondary button-block">{% translate "Add the photo" %}</button>
+      </form>
+    </details>
   {% endif %}
+  {% endif %}
+
+  {% if can_write %}
+    <details class="more-actions"{% if attach_form.is_bound %} open{% endif %}>
+      <summary>{% translate "More actions" %}</summary>
+      <div class="button-row">
+        <a class="button button-secondary button-small" href="{% url_with_next 'projects:edit' home_id=home.id project_id=project.id %}">{% translate "Edit the project" %}</a>
+      </div>
+      {% if attach_form.fields.task.queryset.exists or attach_form.is_bound %}
+        <details class="button-details"{% if attach_form.is_bound %} open{% endif %}>
+          <summary class="button button-secondary button-block">{% translate "Put an existing task in the project" %}</summary>
+          <form method="post" action="{% url 'projects:task-attach' home_id=home.id project_id=project.id %}" class="card">
+            {% csrf_token %}
+            {% next_field %}
+            {% include "components/form_errors.html" with form=attach_form only %}
+            {{ attach_form.as_p }}
+            <button type="submit" class="button-secondary button-block">{% translate "Put it in the project" %}</button>
+          </form>
+        </details>
+      {% endif %}
+    </details>
+  {% endif %}
+  </div>
+  </div>
 {% endblock content %}

@@ -233,19 +233,15 @@ msgid "Set the yearly budget"
 msgstr "Fixer le budget de l'année"
 
 #, python-format
-msgid "In %(year)s: %(upkeep)s of upkeep planned, %(projects)s committed or paid on projects, %(paid)s paid."
-msgstr "En %(year)s : %(upkeep)s d'entretien prévu, %(projects)s engagés ou payés sur les projets, %(paid)s payés."
-
-#, python-format
 msgid "Budget %(year)s"
 msgstr "Budget %(year)s"
-
-msgid "No yearly budget set."
-msgstr "Aucun budget fixé pour l'année."
 
 #, python-format
 msgid "Over by %(amount)s"
 msgstr "Dépassement de %(amount)s"
+
+msgid "No yearly budget set."
+msgstr "Aucun budget fixé pour l'année."
 
 msgid "Committed or paid against the yearly budget"
 msgstr "Engagé ou payé par rapport au budget de l'année"
@@ -253,6 +249,10 @@ msgstr "Engagé ou payé par rapport au budget de l'année"
 #, python-format
 msgid "%(percent)s %% committed or paid: over budget"
 msgstr "%(percent)s %% engagé ou payé : budget dépassé"
+
+#, python-format
+msgid "In %(year)s: %(upkeep)s of upkeep planned, %(projects)s committed or paid on projects, %(paid)s paid."
+msgstr "En %(year)s : %(upkeep)s d'entretien prévu, %(projects)s engagés ou payés sur les projets, %(paid)s payés."
 
 msgid "Details of the year"
 msgstr "Détail de l'année"
@@ -284,6 +284,12 @@ msgstr "Par nature, %(year)s"
 msgid "Planned, committed and paid, by nature"
 msgstr "Prévu, engagé et payé, par nature"
 
+msgid "By year"
+msgstr "Par année"
+
+msgid "Planned, committed and paid, year by year"
+msgstr "Prévu, engagé et payé, année par année"
+
 msgid "Where it goes"
 msgstr "Où va l'argent"
 
@@ -301,12 +307,6 @@ msgstr "Ouvrir le tableau par projet"
 
 msgid "Open the table of the tasks"
 msgstr "Ouvrir le tableau des tâches"
-
-msgid "By year"
-msgstr "Par année"
-
-msgid "Planned, committed and paid, year by year"
-msgstr "Prévu, engagé et payé, année par année"
 
 msgid "Upkeep done, last 12 months."
 msgstr "Entretien fait, 12 derniers mois."

@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Report"
 msgstr "Signalement"
@@ -27,11 +27,11 @@ msgstr "Un signalement, sur `/h/<id du logement>/reports/<id du signalement>/` :
 msgid "The person who reported sees their own report and no other. Members who may write see every report and have the buttons:"
 msgstr "La personne qui a signalé voit son propre signalement et aucun autre. Les membres qui peuvent écrire voient tous les signalements et ont les boutons :"
 
-msgid "**Make it a task** creates a task with the same title, in the same room or item, with no date, and keeps the link. Only an open report can be made into a task."
-msgstr "**En faire une tâche** crée une tâche avec le même titre, dans la même pièce ou le même élément, sans date, et garde le lien. Seul un signalement ouvert peut devenir une tâche."
+msgid "**Make it a task**, the one button of the page, creates a task with the same title, in the same room or item, with no date, and keeps the link. Only an open report can be made into a task."
+msgstr "**En faire une tâche**, le seul bouton de la page, crée une tâche avec le même titre, dans la même pièce ou le même élément, sans date, et garde le lien. Seul un signalement ouvert peut devenir une tâche."
 
-msgid "**Mark as resolved** and **Close without action** close the report, from open or from task. The date and the person are kept."
-msgstr "**Marquer comme résolu** et **Classer sans suite** classent le signalement, qu'il soit ouvert ou transformé en tâche. La date et la personne sont conservées."
+msgid "**Mark as resolved** and **Close without action**, in the **More actions** fold, close the report, from open or from task. The date and the person are kept."
+msgstr "**Marquer comme résolu** et **Classer sans suite**, dans le repli **Autres actions**, classent le signalement, qu'il soit ouvert ou transformé en tâche. La date et la personne sont conservées."
 
 msgid "**Reopen** brings a closed report back: to *Made into a task* when it has a task that still exists, else to *Open*."
 msgstr "**Rouvrir** ramène un signalement classé : à *Transformé en tâche* quand il a une tâche qui existe encore, sinon à *Ouvert*."

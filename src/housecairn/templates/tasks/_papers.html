@@ -22,10 +22,8 @@
       {% endfor %}
       {% include "tasks/_paperless_rows.html" %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No paper yet." %}</p>
   {% endif %}
   {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:paper-add' home_id=home.id item_id=item.id %}">{% translate "Add a paper" %}</a>
+    <a class="add-link" href="{% url_with_next 'tasks:paper-add' home_id=home.id item_id=item.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a paper" %}</a>
   {% endif %}
 {% endif %}

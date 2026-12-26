@@ -2,13 +2,19 @@
 
 One [project](projects.md), at `/h/<home id>/projects/<project id>/`.
 
-- **The top** shows the status, the priority and the state of the budget in words, then the
+- **The top** shows the icon and the title, then the status, the priority and the state of the budget in words, then the
   goal, the rooms concerned, the estimated duration and the preferred season.
-  **Edit the project** opens the [form](project-form.md).
+  **Edit the project** is in the **More actions** fold at the end of the page and opens the
+  [form](project-form.md). Nothing empty is drawn: a section with nothing in it is not shown, and a
+  member who may write sees a plain link to add to it (**Add a budget line**, **Add a quote**) in
+  its place. **Add a link** and **Add a photo** are the same plain link with a plus, which opens
+  its form in place (and opens by itself when it comes back with an error). On a computer the page has two columns: tasks and
+  budget on the left, quotes, reception, inspiration and photos on the right.
 - **Tasks** lists the tasks of the project with their date; a row opens the task, from anywhere
-  on the row. **Add a task to the project** opens a small form and makes a new task, which is a
+  on the row. **Add a task to the project**, the one button of the page (a plain link with a plus once a quote is accepted and the
+  works not yet received, when **Record the reception of the works** is the one button), opens a small form and makes a new task, which is a
   task like any other (it also shows in **Tasks** and **To do**) and whose page names its
-  project. **Put an existing task in the project** opens another: it takes a task that
+  project. **Put an existing task in the project**, in the **More actions** fold, opens another: it takes a task that
   is in no project yet, a task being in one project at most. **Take out** is on the page of the
   task, which names its project: it removes the task from the project and keeps the task.
 - **Budget** is a list of budget lines, in the currency of the home, one row per line (a list,

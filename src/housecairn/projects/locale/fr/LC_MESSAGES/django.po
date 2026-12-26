@@ -642,37 +642,18 @@ msgstr "Priorité haute"
 msgid "Low priority"
 msgstr "Priorité basse"
 
-msgid "Edit the project"
-msgstr "Modifier le projet"
-
 msgid "Tasks"
 msgstr "Tâches"
-
-#, python-format
-msgid "Due %(day)s"
-msgstr "Pour le %(day)s"
-
-msgid "No date"
-msgstr "Sans date"
 
 msgctxt "task"
 msgid "Done"
 msgstr "Fait"
-
-msgid "No task in this project yet."
-msgstr "Pas encore de tâche dans ce projet."
 
 msgid "Add a task to the project"
 msgstr "Ajouter une tâche au projet"
 
 msgid "Add the task"
 msgstr "Ajouter la tâche"
-
-msgid "Put an existing task in the project"
-msgstr "Mettre une tâche existante dans le projet"
-
-msgid "Put it in the project"
-msgstr "La mettre dans le projet"
 
 #, python-format
 msgid "Budget lines, in %(currency)s"
@@ -691,9 +672,6 @@ msgstr "Total"
 
 msgid "Committed = accepted quotes. Left = planned − the higher of committed and paid."
 msgstr "Engagé = devis acceptés. Reste = prévu − le plus élevé de l'engagé et du payé."
-
-msgid "No budget line yet."
-msgstr "Pas encore de poste."
 
 msgid "Quotes"
 msgstr "Devis"
@@ -731,9 +709,6 @@ msgstr "Modifier le devis"
 msgid "Add a budget line to accept a quote."
 msgstr "Ajoutez un poste pour accepter un devis."
 
-msgid "No quote yet."
-msgstr "Pas encore de devis."
-
 msgid "Add a quote"
 msgstr "Ajouter un devis"
 
@@ -756,8 +731,8 @@ msgstr "Enregistrer la réception des travaux"
 msgid "Inspiration"
 msgstr "Inspiration"
 
-msgid "No link yet."
-msgstr "Pas encore de lien."
+msgid "Add a link"
+msgstr "Ajouter un lien"
 
 msgid "The title and picture of the page appear in a few seconds."
 msgstr "Le titre et l'image de la page apparaissent en quelques secondes."
@@ -768,11 +743,23 @@ msgstr "Ajouter le lien"
 msgid "Photos"
 msgstr "Photos"
 
-msgid "No photo yet."
-msgstr "Pas encore de photo."
+msgid "Add a photo"
+msgstr "Ajouter une photo"
 
 msgid "Add the photo"
 msgstr "Ajouter la photo"
+
+msgid "More actions"
+msgstr "Autres actions"
+
+msgid "Edit the project"
+msgstr "Modifier le projet"
+
+msgid "Put an existing task in the project"
+msgstr "Mettre une tâche existante dans le projet"
+
+msgid "Put it in the project"
+msgstr "La mettre dans le projet"
 
 msgid "Add a project"
 msgstr "Ajouter un projet"
@@ -800,12 +787,6 @@ msgstr "Reste"
 #, python-format
 msgid "Over by %(amount)s"
 msgstr "Dépassement de %(amount)s"
-
-msgid "See the costs"
-msgstr "Voir les coûts"
-
-msgid "Set the yearly budget"
-msgstr "Fixer le budget de l'année"
 
 msgid "Search by title or goal"
 msgstr "Rechercher par titre ou objectif"
@@ -838,6 +819,9 @@ msgstr "Prévu : %(planned)s"
 msgid "No budget yet"
 msgstr "Pas encore de budget"
 
+msgid "Tasks done in this project"
+msgstr "Tâches faites dans ce projet"
+
 msgid "Compare the ticked projects"
 msgstr "Comparer les projets cochés"
 
@@ -849,6 +833,12 @@ msgstr "Aucun projet dans cet onglet."
 
 msgid "No project matches."
 msgstr "Aucun projet ne correspond."
+
+msgid "See the costs"
+msgstr "Voir les coûts"
+
+msgid "Set the yearly budget"
+msgstr "Fixer le budget de l'année"
 
 msgid "Files of the quote"
 msgstr "Fichiers du devis"

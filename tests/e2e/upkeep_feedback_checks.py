@@ -113,6 +113,7 @@ def autosave(browser: Browser, base: str) -> None:
     home = home_path(page, base)
     page.goto(f"{home}items/")
     page.locator("[data-item-list] a", has_text="Espresso machine").click()
+    page.locator("summary", has_text="More actions").click()  # the fold of the item
     page.locator("a", has_text="Edit the item").click()
     # Wait for the form and its deferred scripts: a key typed before the script listens is lost.
     page.wait_for_url(re.compile(r".*/edit/.*"))

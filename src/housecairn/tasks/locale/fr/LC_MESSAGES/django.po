@@ -1302,9 +1302,6 @@ msgstr "Retirer"
 msgid "Papers"
 msgstr "Papiers"
 
-msgid "No paper yet."
-msgstr "Aucun papier pour l'instant."
-
 msgid "Add a paper"
 msgstr "Ajouter un papier"
 
@@ -1446,20 +1443,17 @@ msgstr "Adresse e-mail"
 msgid "Address"
 msgstr "Adresse"
 
-msgid "Verdict"
-msgstr "Avis"
-
 msgid "Last price"
 msgstr "Dernier prix"
 
-msgid "Download the contact (.vcf)"
-msgstr "Télécharger la fiche contact (.vcf)"
-
-msgid "No task is linked to this contractor."
-msgstr "Aucune tâche n'est liée à cet intervenant."
-
 msgid "Edit"
 msgstr "Modifier"
+
+msgid "More actions"
+msgstr "Autres actions"
+
+msgid "Download the contact (.vcf)"
+msgstr "Télécharger la fiche contact (.vcf)"
 
 msgid "Edit the contractor"
 msgstr "Modifier l'intervenant"
@@ -1570,9 +1564,6 @@ msgstr "%(person)s s'en occupe."
 
 msgid "Skip this time"
 msgstr "Passer cette fois"
-
-msgid "More actions"
-msgstr "Autres actions"
 
 msgid "Let go"
 msgstr "Je ne m'en occupe plus"

@@ -22,6 +22,6 @@
     </ul>
   {% endif %}
   {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'homes:diagnostic-create' home_id=home.id %}">{% translate "Add a diagnostic" %}</a>
+    <a class="add-link" href="{% url_with_next 'homes:diagnostic-create' home_id=home.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a diagnostic" %}</a>
   {% endif %}
 {% endif %}

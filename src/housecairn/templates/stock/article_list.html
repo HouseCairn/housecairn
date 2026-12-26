@@ -3,7 +3,7 @@
 {% block extra_head %}<script src="{% static 'js/copy-secret.js' %}" defer></script>{% endblock extra_head %}
 {% block head_title %}{% translate "Stock" %}{% endblock head_title %}
 {% block content %}
-  <h1>{% translate "Stock" %}</h1>
+  {% translate "Stock" as title %}{% include "components/page_title.html" with icon="stock" title=title %}
   <p class="lead">{% translate "What the home keeps for its upkeep: filters, batteries, bulbs, products." %}</p>
   {# To buy on the left, all the stock on the right on a computer; one column on a phone, To buy first. #}
   <div class="split">
@@ -24,6 +24,7 @@
       {% for row in rows %}
         <li class="stock-line">
           <a class="row" href="{% url_with_next 'stock:detail' home_id=home.id article_id=row.article.id %}">
+            {% include "components/icon.html" with name="stock" class="row-icon" %}
             <span class="row-body">
               <span class="row-title">{{ row.article.name }}</span>
               <span class="row-text">{{ row.article|amount:row.article.quantity }}{% if row.article.storage_location %} · {{ row.article.storage_location }}{% endif %}</span>
@@ -50,7 +51,7 @@
   {% endif %}
   </div>
   {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'stock:create' home_id=home.id %}">{% translate "Add a stock item" %}</a>
+    <a class="button button-secondary button-block" href="{% url_with_next 'stock:create' home_id=home.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a stock item" %}</a>
   {% endif %}
   </div>
   </div>

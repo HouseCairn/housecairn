@@ -3,10 +3,9 @@
 {% block head_title %}{% translate "Costs by project" %}{% endblock head_title %}
 {% block content %}
   {% url 'budget:overview' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{% translate "Costs by project" %}</h1>
+  {% translate "Costs by project" as title %}{% include "components/page_title.html" with icon="projects" title=title %}
   {% include "budget/_year.html" %}
-  <div id="results">
-  {% include "budget/_csv.html" %}
+  <div id="results" class="wide">
   {% if report.lines %}
     <table class="table-stack">
       <caption class="visually-hidden">{% translate "Planned, committed and paid, project by project" %}</caption>
@@ -32,5 +31,6 @@
     <p class="empty">{% translate "No project yet." %}</p>
     {% if can_write %}<a class="button button-secondary button-block" href="{% url_with_next 'projects:create' home_id=home.id %}">{% translate "Add a project" %}</a>{% endif %}
   {% endif %}
+  {% include "budget/_csv.html" %}
   </div>
 {% endblock content %}

@@ -77,7 +77,8 @@ class TestTheSection:
     ) -> None:
         page = signed_in.get(item_page(alice_home, owner_item)).content.decode()
         assert "Descaler" not in page
-        assert "No stock item linked to this yet." in page
+        assert "No stock item linked to this yet." not in page
+        assert "Link a stock item" in page
 
     def test_a_member_sees_the_three_actions_and_a_reader_none(
         self,

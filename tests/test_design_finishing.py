@@ -183,19 +183,25 @@ class TestItemPage:
     def page(self, item: Item) -> str:
         return reverse("rooms:item-detail", kwargs={"home_id": item.home_id, "item_id": item.id})
 
-    def test_the_actions_of_the_item_are_one_row(self, signed_in: Client, owner_item: Item) -> None:
-        rows = button_rows(head_card(signed_in.get(self.page(owner_item)).text))
-        assert len(rows) == 1
-        for label in ("Edit the item", "QR label", "Report a problem"):
-            assert label in rows[0] or label.replace("QR label", "Make a QR label") in rows[0]
-
-    def test_no_photo_shows_the_dashed_frame_then_the_action(
+    def test_the_actions_of_the_item_are_one_row_in_a_fold(
         self, signed_in: Client, owner_item: Item
     ) -> None:
         html = signed_in.get(self.page(owner_item)).text
-        photos = html.split("<h2>Photos</h2>", 1)[1].split("<h2>", 1)[0]
-        frame = photos.index('<p class="empty">No photo yet.</p>')
-        assert frame < photos.index("Add a photo")
+        fold = html[html.index('<details class="more-actions">') :].split("</details>", 1)[0]
+        rows = button_rows(fold)
+        assert len(rows) == 1
+        for label in ("Edit the item", "QR label", "Report a problem"):
+            assert label in rows[0] or label.replace("QR label", "Make a QR label") in rows[0]
+        # The head of the page holds no button: the first thing to do is the task.
+        assert "Edit the item" not in html[: html.index('<details class="more-actions">')]
+
+    def test_no_photo_shows_the_way_to_add_one_and_no_empty_frame(
+        self, signed_in: Client, owner_item: Item
+    ) -> None:
+        html = signed_in.get(self.page(owner_item)).text
+        photos = html.split("<h2>Photos</h2>", 1)[1].split("<h2", 1)[0]
+        assert 'class="empty"' not in photos
+        assert "Add a photo" in photos
 
     def test_a_reader_sees_no_empty_photo_block(
         self, client: Client, reader: User, owner_item: Item

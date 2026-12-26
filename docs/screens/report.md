@@ -9,9 +9,9 @@ photo in turn) and the photo, which opens full size.
 The person who reported sees their own report and no other. Members who may write see
 every report and have the buttons:
 
-- **Make it a task** creates a task with the same title, in the same room or item, with
+- **Make it a task**, the one button of the page, creates a task with the same title, in the same room or item, with
   no date, and keeps the link. Only an open report can be made into a task.
-- **Mark as resolved** and **Close without action** close the report, from open or from
+- **Mark as resolved** and **Close without action**, in the **More actions** fold, close the report, from open or from
   task. The date and the person are kept.
 - **Reopen** brings a closed report back: to *Made into a task* when it has a task that
   still exists, else to *Open*.

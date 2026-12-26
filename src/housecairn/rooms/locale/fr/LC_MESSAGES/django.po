@@ -483,6 +483,27 @@ msgstr "Supprimer %(name)s ?"
 msgid "Cancel"
 msgstr "Annuler"
 
+#, python-format
+msgid "Retired on %(date)s"
+msgstr "Retiré le %(date)s"
+
+#, python-format
+msgid "warranty ended %(date)s"
+msgstr "garantie terminée le %(date)s"
+
+#, python-format
+msgid "warranty until %(date)s"
+msgstr "garantie jusqu'au %(date)s"
+
+msgid "To do here"
+msgstr "À faire ici"
+
+msgid "Add a task"
+msgstr "Ajouter une tâche"
+
+msgid "Details"
+msgstr "Détails"
+
 msgid "Brand, model"
 msgstr "Marque, modèle"
 
@@ -510,21 +531,6 @@ msgstr "ouvrir le contrat"
 msgid "Notes"
 msgstr "Notes"
 
-msgid "Edit the item"
-msgstr "Modifier l'équipement"
-
-msgid "To do here"
-msgstr "À faire ici"
-
-msgid "No date"
-msgstr "Sans date"
-
-msgid "No task for this yet."
-msgstr "Pas encore de tâche."
-
-msgid "Add a task"
-msgstr "Ajouter une tâche"
-
 msgctxt "equipment section"
 msgid "Stock items"
 msgstr "Articles"
@@ -532,20 +538,20 @@ msgstr "Articles"
 msgid "Remove"
 msgstr "Retirer"
 
-msgid "No stock item linked to this yet."
-msgstr "Pas encore d'article lié."
-
 msgid "Link a stock item"
 msgstr "Lier un article"
 
 msgid "New stock item"
 msgstr "Nouvel article"
 
+msgid "More actions"
+msgstr "Autres actions"
+
+msgid "Edit the item"
+msgstr "Modifier l'équipement"
+
 msgid "Photos"
 msgstr "Photos"
-
-msgid "No photo yet."
-msgstr "Pas encore de photo."
 
 msgid "Add a photo"
 msgstr "Ajouter une photo"
@@ -623,14 +629,6 @@ msgstr "Prochaine :"
 msgid "No task to come"
 msgstr "Aucune tâche à venir"
 
-#, python-format
-msgid "warranty ended %(date)s"
-msgstr "garantie terminée le %(date)s"
-
-#, python-format
-msgid "warranty until %(date)s"
-msgstr "garantie jusqu'au %(date)s"
-
 msgid "No item yet."
 msgstr "Pas encore d'équipement."
 
@@ -650,6 +648,9 @@ msgstr "%(name)s est retiré et garde sa fiche. Ses tâches ouvertes passent au 
 msgid "Upload"
 msgstr "Envoyer"
 
+msgid "No task for this yet."
+msgstr "Pas encore de tâche."
+
 #, python-format
 msgid "Part of the project: %(title)s"
 msgstr "Fait partie du projet : %(title)s"
@@ -665,9 +666,6 @@ msgstr "Toutes"
 
 msgid "No photo in this category."
 msgstr "Aucune photo dans cette catégorie."
-
-msgid "More actions"
-msgstr "Autres actions"
 
 msgid "Add common tasks"
 msgstr "Ajouter des tâches courantes"

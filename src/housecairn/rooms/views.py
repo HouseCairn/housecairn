@@ -417,6 +417,7 @@ class ItemDetailView(HomeRoomsMixin, TemplateView):
                 photos=list(services.photos_for(item)),
                 warranty=item.warranty_state(today),
                 today=today,
+                row_next=navigation.current_path(self.request),
                 **self.history_of(item),
             ),
             **kwargs,

@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Household and roles" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% translate "Household and roles" %}</h1>
+  {% translate "Household and roles" as title %}{% include "components/page_title.html" with icon="users" title=title %}
   {% tab_bar "home" %}
   <ul class="card-list">
     {% for membership in members %}

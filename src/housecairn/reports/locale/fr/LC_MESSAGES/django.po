@@ -178,6 +178,9 @@ msgstr "Photo du problème : %(title)s"
 msgid "Make it a task"
 msgstr "En faire une tâche"
 
+msgid "More actions"
+msgstr "Autres actions"
+
 msgid "Mark as resolved"
 msgstr "Marquer comme résolu"
 

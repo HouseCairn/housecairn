@@ -3,21 +3,20 @@
 {% block head_title %}{{ contractor.name }}{% endblock head_title %}
 {% block content %}
   {% url 'tasks:contractors' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{{ contractor.name }}</h1>
+  {% include "components/page_title.html" with icon="hardhat" title=contractor.name %}
+  {% if contractor.standing %}<p class="task-pills"><span class="pill {% if contractor.standing == 'avoid' %}pill-warning{% else %}pill-success{% endif %}">{{ contractor.get_standing_display }}</span></p>{% endif %}
   <section class="card">
     <dl class="facts">
       {% if contractor.trade_label %}<div><dt>{% translate "Trade" %}</dt><dd>{{ contractor.trade_label }}</dd></div>{% endif %}
       {% if contractor.phone %}<div><dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ contractor.phone|urlencode }}">{{ contractor.phone }}</a></dd></div>{% endif %}
       {% if contractor.email %}<div><dt>{% translate "Email address" %}</dt><dd><a href="mailto:{{ contractor.email|urlencode }}">{{ contractor.email }}</a></dd></div>{% endif %}
       {% if contractor.address %}<div><dt>{% translate "Address" %}</dt><dd class="prose">{{ contractor.address|linebreaksbr }}</dd></div>{% endif %}
-      {% if contractor.standing %}<div><dt>{% translate "Verdict" %}</dt><dd>{{ contractor.get_standing_display }}</dd></div>{% endif %}
       {% if last_price %}<div><dt>{% translate "Last price" %}</dt><dd>{{ last_price.amount|money:home.currency }}{% if last_price.on %} · {{ last_price.on|day }}{% endif %} · {{ last_price.task_title }}</dd></div>{% endif %}
       {% if contractor.note %}<div><dt>{% translate "Note" %}</dt><dd class="prose">{{ contractor.note|linebreaksbr }}</dd></div>{% endif %}
     </dl>
-    {% if not home.is_example %}<a class="button button-secondary button-block" href="{% url 'tasks:contractor-vcard' home_id=home.id contractor_id=contractor.id %}" download>{% translate "Download the contact (.vcf)" %}</a>{% endif %}
   </section>
-  <h2>{% translate "Tasks" %}</h2>
   {% if tasks %}
+  <h2>{% translate "Tasks" %}</h2>
     <ul class="card-list">
       {% for task in tasks %}
         <li>
@@ -31,13 +30,17 @@
         </li>
       {% endfor %}
     </ul>
-  {% else %}
-    <p class="empty">{% translate "No task is linked to this contractor." %}</p>
   {% endif %}
   {% if can_write %}
-    <div class="button-row">
-      <a class="button" href="{% url_with_next 'tasks:contractor-edit' home_id=home.id contractor_id=contractor.id %}">{% translate "Edit" %}</a>
-      <a class="button button-danger" href="{% url_with_next 'tasks:contractor-delete' home_id=home.id contractor_id=contractor.id %}">{% translate "Delete" %}</a>
-    </div>
+    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:contractor-edit' home_id=home.id contractor_id=contractor.id %}">{% translate "Edit" %}</a>
+  {% endif %}
+  {% if can_write or not home.is_example %}
+    <details class="more-actions">
+      <summary>{% translate "More actions" %}</summary>
+      <div class="button-row">
+        {% if not home.is_example %}<a class="button button-secondary button-small" href="{% url 'tasks:contractor-vcard' home_id=home.id contractor_id=contractor.id %}" download>{% translate "Download the contact (.vcf)" %}</a>{% endif %}
+        {% if can_write %}<a class="button button-danger button-small" href="{% url_with_next 'tasks:contractor-delete' home_id=home.id contractor_id=contractor.id %}">{% translate "Delete" %}</a>{% endif %}
+      </div>
+    </details>
   {% endif %}
 {% endblock content %}

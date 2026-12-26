@@ -692,7 +692,7 @@ class TestScreens:
         link = links.add_link(alice, living_room_project, url=serve_page(site))
         assert link.image is not None
         shown = signed_in.get(detail(alice_home, living_room_project)).content.decode()
-        assert "No photo yet." in shown
+        assert '<ul class="photo-grid">' not in shown
         assert not services.photos_of(alice_home).exists()
         delete = link_url("file-delete", alice_home, file_id=link.image.id)
         assert signed_in.post(delete).status_code == 404

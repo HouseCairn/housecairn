@@ -176,7 +176,9 @@ class ProjectListView(HomeProjectsMixin, TemplateView):
                 room=chosen.get("room"),
                 priority=chosen.get("priority", ""),
                 season=chosen.get("season", ""),
-            ).distinct()
+            )
+            .distinct()
+            .prefetch_related("rooms")
         )
         # The tab (docs/adr/0017): going on, ideas or finished; a status filter narrows it.
         shown = self.request.GET.get("view", "")
@@ -184,9 +186,10 @@ class ProjectListView(HomeProjectsMixin, TemplateView):
         allowed = PROJECT_VIEWS[shown]
         projects = [p for p in projects if p.status in allowed]
         totals = services.amounts_by_project(projects)
+        progress = services.task_progress(projects)
         groups = []
         for status in STATUS_ORDER:
-            rows = [(p, totals[p.id]) for p in projects if p.status == status]
+            rows = [(p, totals[p.id], progress[p.id]) for p in projects if p.status == status]
             if rows:
                 groups.append((ProjectStatus(status).label, rows))
         year = task_services.today().year
@@ -394,6 +397,7 @@ class ProjectDetailView(HomeProjectsMixin, TemplateView):
         return super().get_context_data(
             **self.page(
                 project=project,
+                today=task_services.today(),
                 rooms=list(project.rooms.all()),
                 tasks=[(link, open_occurrences.get(link.task_id)) for link in links],
                 lines=lines,

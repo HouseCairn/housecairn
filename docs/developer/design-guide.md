@@ -834,8 +834,8 @@ scroll sideways. The rule has two renderings, chosen by how the table is read.
 
 - **Read row by row** (a room, a project, a task, a budget line): the table takes the
   class `table-stack`. Under 56 rem each row becomes a card: the row head is the title,
-  every value shows its label in front of it and is aligned to the right, as a
-  formatted amount. From 56 rem it is the plain table. Every `td` with
+  every value shows its label small above it, two values to a line, and a value that carries a
+  gauge takes the whole line. From 56 rem it is the plain table. Every `td` with
   content **must** carry a `data-label` with the translated name of its column; an
   empty cell is not drawn.
 - **Read column by column** (a comparison of projects side by side): the table stays a
@@ -864,6 +864,14 @@ repeat them.
   (`{% tab_bar %}`). A component made twice looks different twice.
 - A new component **must** go in `components.css`, built on the tokens, and be usable
   by every screen. A style local to one page becomes the next inconsistency.
+- A page **must** have one main action, a boxed button; the other adds under a list are plain
+  links (`add-link`), the rest is in one fold (`more-actions`, "More actions"), and a section with
+  nothing in it **must** not draw an empty block: a reader sees no heading, a member who may write
+  sees the plain link. A form that takes room (a link, a photo) is a fold that opens by itself when
+  it comes back with an error. A page title takes its icon on a soft ground
+  (`components/page_title.html`), the figures that say where an amount stands are a `figures`
+  list, and a page that has a second column on a computer uses `split`, `split-main` and
+  `split-side`; a page of tables takes `wide`.
 - The danger button **must** be kept for the action that destroys, on its confirmation
   page. Red everywhere means nothing.
 - Icons **must** come from `templates/components/icon.html`, as inline SVG. One set,

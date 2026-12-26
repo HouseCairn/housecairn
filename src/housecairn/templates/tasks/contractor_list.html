@@ -3,16 +3,17 @@
 {% block head_title %}{% translate "Contractors" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% translate "Contractors" %}</h1>
+  {% translate "Contractors" as title %}{% include "components/page_title.html" with icon="hardhat" title=title %}
   {% if contractors %}
     <ul class="card-list">
       {% for contractor in contractors %}
         <li>
           <a class="row" href="{% url_with_next 'tasks:contractor-detail' home_id=home.id contractor_id=contractor.id %}">
+            {% include "components/icon.html" with name="hardhat" class="row-icon" %}
             <span class="row-body">
               <span class="row-title">{{ contractor.name }}</span>
               <span class="row-text">{{ contractor.trade_label }}{% if contractor.trade_label and contractor.phone %} · {% endif %}{{ contractor.phone }}</span>
-              {% if contractor.standing %}<span class="pill {% if contractor.standing == 'avoid' %}pill-warning{% else %}pill-success{% endif %}">{{ contractor.get_standing_display }}</span>{% endif %}
+              {% if contractor.standing %}<span class="row-pills"><span class="pill {% if contractor.standing == 'avoid' %}pill-warning{% else %}pill-success{% endif %}">{{ contractor.get_standing_display }}</span></span>{% endif %}
             </span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
@@ -23,6 +24,6 @@
     <p class="empty">{% translate "No contractor yet." %}</p>
   {% endif %}
   {% if can_write %}
-    <a class="button button-block" href="{% url_with_next 'tasks:contractor-create' home_id=home.id %}">{% translate "Add a contractor" %}</a>
+    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:contractor-create' home_id=home.id %}">{% include "components/icon.html" with name="plus" %}{% translate "Add a contractor" %}</a>
   {% endif %}
 {% endblock content %}
