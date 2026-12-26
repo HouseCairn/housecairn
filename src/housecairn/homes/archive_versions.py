@@ -148,7 +148,13 @@ _ADDED_IN_4: dict[str, dict[str, Fill]] = {
     "occurrences": {
         "planned_labour": _planned("planned_labour"),
         "planned_material": _planned("planned_material"),
+        # tasks 0017_foyer_and_contractors (docs/adr/0110): nobody has taken it in charge,
+        # no appointment
+        "taken_by": _constant(None),
+        "appointment_on": _constant(None),
     },
+    # tasks 0017_foyer_and_contractors (docs/adr/0110): no verdict on a contractor
+    "contractors": {"standing": _constant("")},
     # tasks 0016_papers_of_items_and_homes (docs/adr/0106): a file of before is the paper of
     # its task, of no particular type
     "attachments": {
@@ -182,6 +188,7 @@ _ORDER = (
     "photos",
     "stock_items",
     "stock_draws",
+    "contractors",
     "occurrences",
     "attachments",
     "projects",

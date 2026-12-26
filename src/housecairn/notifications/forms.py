@@ -32,12 +32,17 @@ class PreferenceForm(LabelAboveMixin, forms.ModelForm[Preference]):
             "quiet_start",
             "quiet_end",
             "digest",
+            "overdue_recap",
             "time_zone",
         ]
         widgets = {"send_at": _TIME, "quiet_start": _TIME, "quiet_end": _TIME}
         # Shorter on screen than the help of the model, which describes the field in the API
         # (design/patterns.md, Words).
-        help_texts = {"send_at": _("Sent from this time."), "digest": _("One message a day.")}
+        help_texts = {
+            "send_at": _("Sent from this time."),
+            "digest": _("One message a day."),
+            "overdue_recap": _("One message a week."),
+        }
 
 
 class DeviceForm(LabelAboveMixin, forms.Form):

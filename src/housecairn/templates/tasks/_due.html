@@ -2,6 +2,8 @@
 {% with late=occurrence|late_days:today %}
   {% if late %}
     <span class="pill pill-danger">{% blocktranslate count counter=late %}{{ counter }} day late{% plural %}{{ counter }} days late{% endblocktranslate %}</span>
+  {% elif occurrence.appointment_on %}
+    <span class="pill pill-info">{% blocktranslate with day=occurrence.appointment_on|day %}Appointment {{ day }}{% endblocktranslate %}</span>
   {% elif occurrence.due_on == today %}
     <span class="pill pill-warning">{% translate "Today" %}</span>
   {% elif occurrence.due_on %}

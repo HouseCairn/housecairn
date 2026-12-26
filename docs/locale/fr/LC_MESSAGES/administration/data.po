@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Export and deletion"
 msgstr "Export et suppression"
@@ -321,8 +321,17 @@ msgstr "`planned_labour`, `planned_material`"
 msgid "a done occurrence: the labour budget of its task, and its material budget unless a stock item with a unit price works the materials out; `null` for a task of a project, or an occurrence that is not done"
 msgstr "une occurrence faite : le budget de main-d'œuvre de sa tâche, et son budget matériel sauf si un article à prix unitaire calcule le matériel ; `null` pour une tâche de projet, ou une occurrence qui n'est pas faite"
 
-msgid "The last two are the approximation of the upgrade to 0.6.0, said in its release notes: the price of today and the budget of today, nothing having kept those of the day. `tests/test_restore_versions.py` restores a real archive of every release on an empty instance (`scripts/archive_fixtures.py` makes them, from the tree of each tag)."
-msgstr "Les deux dernières sont l'approximation de la mise à jour vers la 0.6.0, dite dans ses notes de version : le prix d'aujourd'hui et le budget d'aujourd'hui, rien n'ayant gardé ceux du jour. `tests/test_restore_versions.py` restaure une vraie archive de chaque version sur une instance vide (`scripts/archive_fixtures.py` les fabrique, depuis l'arbre de chaque tag)."
+msgid "`taken_by`, `appointment_on`"
+msgstr "`taken_by`, `appointment_on`"
+
+msgid "`contractors`"
+msgstr "`contractors`"
+
+msgid "`standing`"
+msgstr "`standing`"
+
+msgid "The `stock_draws` row and the plan of the `occurrences` row are the approximation of the upgrade to 0.6.0, said in its release notes: the price of today and the budget of today, nothing having kept those of the day. `tests/test_restore_versions.py` restores a real archive of every release on an empty instance (`scripts/archive_fixtures.py` makes them, from the tree of each tag)."
+msgstr "La ligne de `stock_draws` et le plan de la ligne d'`occurrences` sont l'approximation de la mise à jour vers la 0.6.0, dite dans ses notes de version : le prix d'aujourd'hui et le budget d'aujourd'hui, rien n'ayant gardé ceux du jour. `tests/test_restore_versions.py` restaure une vraie archive de chaque version sur une instance vide (`scripts/archive_fixtures.py` les fabrique, depuis l'arbre de chaque tag)."
 
 msgid "Tables for a spreadsheet"
 msgstr "Tableaux pour un tableur"
@@ -665,3 +674,4 @@ msgstr "Les données supprimées restent dans les sauvegardes jusqu'à leur expi
 
 #~ msgid "Version 1 archives (a single `export.json`, before this version) cannot be restored: export the home again."
 #~ msgstr "Les archives de version 1 (un seul `export.json`, avant cette version) ne peuvent pas être restaurées : exportez de nouveau le logement."
+

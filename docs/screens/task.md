@@ -19,6 +19,14 @@ item (both link to their page) and the person it is assigned to. Its buttons:
   keeps the status *postponed* and the page shows the date it was moved from.
 - **Skip this time** closes the occurrence without doing it; the next one is
   created as for **Done**, and **Undo** is offered too.
+- **I take care of it** marks the time as yours: the page says who takes care of it and the row on
+  **To do** carries *"<person> is on it"*. **Let go** frees it again, for you or for another member
+  who may write. One person at a time; the next time starts free
+  ([ADR 0110](../adr/0110-household-and-contractors.md)).
+- **Appointment**, for a task that names a contractor, records the day they come (not in the
+  past; empty takes it back). It replaces the date on the row, unless the time is late. From
+  six weeks before its date, a task of a contractor with no appointment says *To book with
+  <contractor>* in **When**, and one message is sent for it.
 - **Edit the task** opens the [task form](task-form.md).
 
 When a task done once has been closed, the card shows its outcome and **Undo**
@@ -42,12 +50,12 @@ a member of the home sees it, nobody else does. Members who may write see every 
 task was made from; a view-only member sees their own only. The section is absent for a
 task that does not come from a report.
 
-**When** gives the rule of repetition, the date, the masking delay and the next
+**When** gives the rule of repetition, the date, the appointment, the masking delay and the next
 three dates, were each occurrence done on time. **How to do it** shows the
 procedure written in Markdown: the text is shown as written (HTML is not
 interpreted), links to web pages are kept, images are never loaded.
-**Details** lists the estimated duration, the budgets, the contractor and the
-notes. **Photos and files** are the papers of the task, described on the [papers page](task-files.md); the proof of a time done is shown under that time in the history.
+**Details** lists the estimated duration, the budgets, the contractor (with its verdict, if
+it has one) and the notes. **Photos and files** are the papers of the task, described on the [papers page](task-files.md); the proof of a time done is shown under that time in the history.
 
 **Photos of the item** (or **of the room**, when the task has no item) shows, read only, the
 first six photos of the item or room the task is linked to, with a link to its sheet where

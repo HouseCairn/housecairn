@@ -19,6 +19,7 @@
     <p class="small">
       {% if task.room %}<a href="{% url_with_next 'rooms:detail' home_id=home.id room_id=task.room_id %}">{{ task.room.name }}</a>{% endif %}{% if task.item %}{% if task.room %} · {% endif %}<a href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=task.item_id %}">{{ task.item.name }}</a>{% endif %}{% if task.assignee %}{% if task.room or task.item %} · {% endif %}{% blocktranslate with person=task.assignee|person %}assigned to {{ person }}{% endblocktranslate %}{% endif %}
     </p>
+    {% if current and current.taken_by %}<p class="small">{% blocktranslate with person=current.taken_by|person %}{{ person }} takes care of it.{% endblocktranslate %}</p>{% endif %}
     {% if can_write %}
       <div class="task-actions">
         {% if current %}
@@ -27,7 +28,21 @@
             <input type="hidden" name="next" value="{{ request.path }}">
             <button type="submit">{% translate "Done" context "task" %}</button>
           </form>
+          {% if current.taken_by %}
+            <form method="post" action="{% url 'tasks:release' home_id=home.id task_id=task.id occurrence_id=current.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button type="submit" class="button-secondary">{% if current.taken_by_id == request.user.id %}{% translate "Let go" %}{% else %}{% translate "Free the task" %}{% endif %}</button>
+            </form>
+          {% else %}
+            <form method="post" action="{% url 'tasks:take' home_id=home.id task_id=task.id occurrence_id=current.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button type="submit" class="button-secondary">{% translate "I take care of it" %}</button>
+            </form>
+          {% endif %}
           <a class="button button-secondary" href="{% url_with_next 'tasks:postpone' home_id=home.id task_id=task.id occurrence_id=current.id %}">{% translate "Postpone" %}</a>
+          {% if task.contractor %}<a class="button button-secondary" href="{% url_with_next 'tasks:appointment' home_id=home.id task_id=task.id occurrence_id=current.id %}">{% translate "Appointment" %}</a>{% endif %}
           <form method="post" action="{% url 'tasks:skip' home_id=home.id task_id=task.id occurrence_id=current.id %}">
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ request.path }}">
@@ -63,6 +78,7 @@
     <dl class="facts">
       <div><dt>{% translate "Repeat" %}</dt><dd>{{ task|repeat_summary }}</dd></div>
       {% if current and current.due_on %}<div><dt>{% translate "Due on" %}</dt><dd>{{ current.due_on|day }}</dd></div>{% endif %}
+      {% if current and current.appointment_on %}<div><dt>{% translate "Appointment" %}</dt><dd>{{ current.appointment_on|day }}</dd></div>{% elif booking %}<div><dt>{% translate "Appointment" %}</dt><dd>{% blocktranslate with name=task.contractor.name %}To book with {{ name }}{% endblocktranslate %}</dd></div>{% endif %}
       {% if current and current.postponed_from %}<div><dt>{% translate "Postponed from" %}</dt><dd>{{ current.postponed_from|day }}</dd></div>{% endif %}
       {% if task.hide_days_before %}<div><dt>{% translate "Hidden until" %}</dt><dd>{% blocktranslate count counter=task.hide_days_before %}{{ counter }} day before the date{% plural %}{{ counter }} days before the date{% endblocktranslate %}</dd></div>{% endif %}
       {% if next_dates %}<div><dt>{% translate "Then" %}</dt><dd>{% for day in next_dates %}{{ day|day }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
@@ -86,7 +102,7 @@
         {% if task.estimated_minutes %}<div><dt>{% translate "Estimated duration" %}</dt><dd>{{ task.estimated_minutes|duration }}</dd></div>{% endif %}
         {% if task.labour_budget is not None %}<div><dt>{% translate "Labour budget" %}</dt><dd>{{ task.labour_budget|money:home.currency }}</dd></div>{% endif %}
         {% if task.material_budget is not None %}<div><dt>{% translate "Materials budget" %}</dt><dd>{{ task.material_budget|money:home.currency }}</dd></div>{% endif %}
-        {% if task.contractor %}<div><dt>{% translate "Contractor" %}</dt><dd><a href="{% url_with_next 'tasks:contractor-detail' home_id=home.id contractor_id=task.contractor_id %}">{{ task.contractor.name }}</a>{% if task.contractor.trade_label %} · {{ task.contractor.trade_label }}{% endif %}</dd></div>{% endif %}
+        {% if task.contractor %}<div><dt>{% translate "Contractor" %}</dt><dd><a href="{% url_with_next 'tasks:contractor-detail' home_id=home.id contractor_id=task.contractor_id %}">{{ task.contractor.name }}</a>{% if task.contractor.trade_label %} · {{ task.contractor.trade_label }}{% endif %}{% if task.contractor.standing %} <span class="pill {% if task.contractor.standing == 'avoid' %}pill-warning{% else %}pill-success{% endif %}">{{ task.contractor.get_standing_display }}</span>{% endif %}</dd></div>{% endif %}
         {% if task.notes %}<div><dt>{% translate "Notes" %}</dt><dd class="prose">{{ task.notes|linebreaksbr }}</dd></div>{% endif %}
       </dl>
     </section>

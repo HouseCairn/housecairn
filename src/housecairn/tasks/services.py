@@ -88,7 +88,12 @@ RULE_FIELDS = frozenset(
     }
 )
 _SEASON_FIELDS = frozenset({"season", "season_start_month", "season_end_month"})
-CONTRACTOR_FIELDS = frozenset({"name", "trade", "trade_other", "phone", "email", "address", "note"})
+CONTRACTOR_FIELDS = frozenset(
+    {"name", "trade", "trade_other", "phone", "email", "address", "note", "standing"}
+)
+# A contractor is booked weeks ahead: the reminder to do it starts this many days before the
+# date of the task (docs/adr/0110).
+BOOKING_LEAD_DAYS = 42
 _CONTRACTOR_LINE_FIELDS = frozenset({"name", "trade_other", "phone", "email"})
 COMPLETION_FIELDS = frozenset({"completed_on", "actual_cost", "completion_note"})
 _UNSET: Any = object()
@@ -151,7 +156,7 @@ def contractors_of(home: Home) -> models.QuerySet[Contractor]:
 def occurrences_of(home: Home) -> models.QuerySet[Occurrence]:
     """Occurrences of the home's tasks, in no particular order: arrears first is `order_open`."""
     return Occurrence.objects.filter(home=home, task__deleted_at__isnull=True).select_related(
-        "task", "task__room", "task__item", "task__assignee", "completed_by"
+        "task", "task__room", "task__item", "task__assignee", "completed_by", "taken_by"
     )
 
 
@@ -288,9 +293,18 @@ def update_contractor(actor: AnyUser, contractor: Contractor, **changes: Any) ->
     return contractor
 
 
+def _drop_appointments(occurrences: models.QuerySet[Occurrence]) -> None:
+    """Take back the appointment of the open times of tasks that have no contractor to come."""
+    changelog.update_queryset(
+        occurrences.filter(status__in=OPEN_STATUSES, appointment_on__isnull=False),
+        appointment_on=None,
+    )
+
+
 @transaction.atomic
 def delete_contractor(actor: AnyUser, contractor: Contractor) -> None:
     _require_write(actor, contractor.home)
+    _drop_appointments(Occurrence.objects.filter(task__contractor=contractor))
     changelog.update_queryset(Task.objects.filter(contractor=contractor), contractor=None)
     # The contract of an item loses its provider and keeps its number and its link.
     room_services.clear_contract_contractor(contractor)
@@ -313,6 +327,38 @@ def contractor_named(actor: AnyUser, home: Home, name: str) -> Contractor | None
         if known.name.casefold() == wanted.casefold():
             return known
     return create_contractor(actor, home, name=wanted)
+
+
+@dataclass(frozen=True)
+class LastPrice:
+    """What a contractor was last paid, read from the times they did a task."""
+
+    amount: Decimal
+    on: datetime.date | None
+    task_title: str
+
+
+def last_price_of(contractor: Contractor) -> LastPrice | None:
+    """The amount typed on the latest done occurrence of a task of this contractor, if any.
+
+    The amount typed is the bill of the contractor; the stock used and the plan are not
+    (docs/adr/0110). Nothing when no occurrence has an amount, whatever the tasks did.
+    """
+    found = (
+        Occurrence.objects.filter(
+            home=contractor.home_id,
+            task__contractor=contractor,
+            task__deleted_at__isnull=True,
+            status=Status.DONE,
+            actual_cost__isnull=False,
+        )
+        .select_related("task")
+        .order_by(models.F("completed_on").desc(nulls_last=True), "-updated_at", "-id")
+        .first()
+    )
+    if found is None or found.actual_cost is None:
+        return None
+    return LastPrice(found.actual_cost, found.completed_on, found.task.title)
 
 
 def tasks_of_contractor(contractor: Contractor) -> models.QuerySet[Task]:
@@ -450,6 +496,12 @@ def update_task(
     task.full_clean()
     task.save()
     changelog.record_saved(task, before)
+    if task.contractor_id is None:
+        # An appointment is the day a contractor comes: with none, it has no meaning and the
+        # screen no longer offers the button to take it back.
+        _drop_appointments(Occurrence.objects.filter(task=task))
+        if current is not None:
+            current.appointment_on = None
     if current is None:
         # A task that was done for good comes back when it gets a date or a rule.
         if new_due is not None or task.repeats:
@@ -712,6 +764,69 @@ def _withdraw(following: Occurrence) -> None:
     following.follows = None
     changelog.save(following, update_fields=["follows", "updated_at"])
     changelog.soft_delete(following)
+
+
+@transaction.atomic
+def take(actor: AnyUser, occurrence: Occurrence) -> Occurrence:
+    """The person who asks takes care of the open occurrence (docs/adr/0110).
+
+    Another person who already has it blocks the request: they let go first (`release`), by
+    themselves or by any member who may write.
+    """
+    _require_write(actor, occurrence.home)
+    if not isinstance(actor, User):
+        raise PermissionDenied
+    locked = _lock(occurrence)
+    _require_open(locked)
+    if locked.taken_by_id not in (None, actor.pk):
+        raise ValidationError(_("Someone else already takes care of this task."))
+    if locked.taken_by_id != actor.pk:
+        locked.taken_by = actor
+        changelog.save(locked, update_fields=["taken_by", "updated_at"])
+    return locked
+
+
+@transaction.atomic
+def release(actor: AnyUser, occurrence: Occurrence) -> Occurrence:
+    """Let go of an open occurrence: nobody takes care of it any more."""
+    _require_write(actor, occurrence.home)
+    locked = _lock(occurrence)
+    _require_open(locked)
+    if locked.taken_by_id is not None:
+        locked.taken_by = None
+        changelog.save(locked, update_fields=["taken_by", "updated_at"])
+    return locked
+
+
+def needs_booking(occurrence: Occurrence, day: datetime.date) -> bool:
+    """A task done by a contractor, weeks away or late, with no appointment yet."""
+    return (
+        occurrence.is_open
+        and occurrence.task.contractor_id is not None
+        and occurrence.appointment_on is None
+        and occurrence.due_on is not None
+        and occurrence.due_on - datetime.timedelta(days=BOOKING_LEAD_DAYS) <= day
+    )
+
+
+@transaction.atomic
+def set_appointment(actor: AnyUser, occurrence: Occurrence, on: datetime.date | None) -> Occurrence:
+    """Record the day the contractor comes, or take it back with None (docs/adr/0110)."""
+    _require_write(actor, occurrence.home)
+    locked = _lock(occurrence)
+    _require_open(locked)
+    if on is not None:
+        if locked.task.contractor_id is None:
+            raise ValidationError(
+                {"appointment_on": _("Choose a contractor for the task to book an appointment.")}
+            )
+        if on < today():
+            raise ValidationError({"appointment_on": _("Choose a date that is not in the past.")})
+        _check_date(on, "appointment_on")
+    if locked.appointment_on != on:
+        locked.appointment_on = on
+        changelog.save(locked, update_fields=["appointment_on", "updated_at"])
+    return locked
 
 
 @transaction.atomic

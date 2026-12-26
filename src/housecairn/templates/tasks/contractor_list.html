@@ -12,6 +12,7 @@
             <span class="row-body">
               <span class="row-title">{{ contractor.name }}</span>
               <span class="row-text">{{ contractor.trade_label }}{% if contractor.trade_label and contractor.phone %} · {% endif %}{{ contractor.phone }}</span>
+              {% if contractor.standing %}<span class="pill {% if contractor.standing == 'avoid' %}pill-warning{% else %}pill-success{% endif %}">{{ contractor.get_standing_display }}</span>{% endif %}
             </span>
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>

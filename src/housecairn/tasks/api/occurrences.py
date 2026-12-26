@@ -117,6 +117,16 @@ class OccurrenceSerializer(serializers.ModelSerializer[Occurrence]):
     assignee_name = serializers.SerializerMethodField(
         help_text="The name shown for the assignee of the task."
     )
+    taken_by = serializers.UUIDField(
+        source="taken_by_id",
+        read_only=True,
+        allow_null=True,
+        help_text="Who takes care of this time, null when nobody does; set with `take`, "
+        "emptied with `release` (docs/adr/0110).",
+    )
+    taken_by_name = serializers.SerializerMethodField(
+        help_text="The name shown for who takes care of it (display name, never the address)."
+    )
     is_overdue = serializers.SerializerMethodField()
     stock = serializers.SerializerMethodField(
         help_text="What a done occurrence took from the stock, per stock item."
@@ -174,6 +184,9 @@ class OccurrenceSerializer(serializers.ModelSerializer[Occurrence]):
             "completed_by",
             "completed_by_name",
             "assignee_name",
+            "taken_by",
+            "taken_by_name",
+            "appointment_on",
             "actual_cost",
             "stock_cost",
             "planned_labour",
@@ -193,12 +206,16 @@ class OccurrenceSerializer(serializers.ModelSerializer[Occurrence]):
             "due_on",
             "visible_from",
             "postponed_from",
+            "appointment_on",
             "created_at",
             "updated_at",
         ]
 
     def get_completed_by_name(self, occurrence: Occurrence) -> str:
         return person_name(occurrence.completed_by)
+
+    def get_taken_by_name(self, occurrence: Occurrence) -> str:
+        return person_name(occurrence.taken_by) if occurrence.taken_by_id else ""
 
     def get_assignee_name(self, occurrence: Occurrence) -> str:
         return person_name(occurrence.task.assignee)
@@ -244,6 +261,14 @@ class CompleteSerializer(serializers.Serializer[Any]):
 
 class PostponeSerializer(serializers.Serializer[Any]):
     due_on = serializers.DateField(help_text="The new date; not in the past.")
+
+
+class AppointmentSerializer(serializers.Serializer[Any]):
+    appointment_on = serializers.DateField(
+        allow_null=True,
+        help_text="The day the contractor of the task comes, not in the past; null takes the "
+        "appointment back.",
+    )
 
 
 class CostSerializer(serializers.Serializer[Any]):
@@ -493,3 +518,38 @@ class OccurrenceViewSet(
         except DjangoValidationError as exc:
             raise _validation(exc) from exc
         return Response(self.get_serializer(reopened).data)
+
+    @extend_schema(request=None, responses=OccurrenceSerializer)
+    @action(detail=True, methods=["post"])
+    def take(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        """The caller takes care of the open occurrence (400 if another member already does)."""
+        try:
+            kept = services.take(request.user, self.get_object())
+        except DjangoValidationError as exc:
+            raise _validation(exc) from exc
+        return Response(self.get_serializer(kept).data)
+
+    @extend_schema(request=None, responses=OccurrenceSerializer)
+    @action(detail=True, methods=["post"])
+    def release(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        """Nobody takes care of the open occurrence any more; any member who may write can."""
+        try:
+            freed = services.release(request.user, self.get_object())
+        except DjangoValidationError as exc:
+            raise _validation(exc) from exc
+        return Response(self.get_serializer(freed).data)
+
+    @extend_schema(request=AppointmentSerializer, responses=OccurrenceSerializer)
+    @action(detail=True, methods=["post"])
+    def appointment(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        """Record the day the contractor of the task comes, or take it back with null."""
+        occurrence = self.get_object()
+        serializer = AppointmentSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            booked = services.set_appointment(
+                request.user, occurrence, serializer.validated_data["appointment_on"]
+            )
+        except DjangoValidationError as exc:
+            raise _validation(exc) from exc
+        return Response(self.get_serializer(booked).data)

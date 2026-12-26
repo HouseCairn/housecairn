@@ -93,6 +93,12 @@ class PostponeForm(LabelAboveMixin, forms.Form):
     due_on = forms.DateField(label=_("New date"), widget=_DATE)
 
 
+class AppointmentForm(LabelAboveMixin, forms.Form):
+    """The day the contractor comes; empty takes the appointment back (docs/adr/0110)."""
+
+    appointment_on = forms.DateField(label=_("Appointment on"), widget=_DATE, required=False)
+
+
 class AttachmentForm(LabelAboveMixin, forms.Form):
     uploads = MultipleFileField(
         label=_("Photos and files"),

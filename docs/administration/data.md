@@ -119,8 +119,10 @@ instance that is upgraded, so that a restored archive holds what that instance w
 | `stock_items` | `ean`; `label_attribution` | the same | empty; `{}` |
 | `stock_draws` | `unit_price` | every version, made before 0.6.0 | the unit price of its stock item, or `null` |
 | `occurrences` | `planned_labour`, `planned_material` | the same | a done occurrence: the labour budget of its task, and its material budget unless a stock item with a unit price works the materials out; `null` for a task of a project, or an occurrence that is not done |
+| `occurrences` | `taken_by`, `appointment_on` | every version, made by 0.7.0 or earlier | `null` |
+| `contractors` | `standing` | the same | empty |
 
-The last two are the approximation of the upgrade to 0.6.0, said in its release notes:
+The `stock_draws` row and the plan of the `occurrences` row are the approximation of the upgrade to 0.6.0, said in its release notes:
 the price of today and the budget of today, nothing having kept those of the day.
 `tests/test_restore_versions.py` restores a real archive of every release on an empty
 instance (`scripts/archive_fixtures.py` makes them, from the tree of each tag).

@@ -116,6 +116,12 @@ msgstr "Une tâche est à faire."
 msgid "Tasks are due."
 msgstr "Des tâches sont à faire."
 
+msgid "Tasks are late."
+msgstr "Des tâches sont en retard."
+
+msgid "An appointment needs booking."
+msgstr "Un rendez-vous est à prendre."
+
 msgid "A problem was reported."
 msgstr "Un problème a été signalé."
 
@@ -145,6 +151,9 @@ msgstr "Envoyés à partir de cette heure."
 
 msgid "One message a day."
 msgstr "Un seul message par jour."
+
+msgid "One message a week."
+msgstr "Un seul message par semaine."
 
 msgid "Test never sent"
 msgstr "Test jamais envoyé"
@@ -197,6 +206,9 @@ msgstr "résumé quotidien"
 msgid "One message a day for every task to remind, instead of one per task."
 msgstr "Un seul message par jour pour toutes les tâches à rappeler, au lieu d'un par tâche."
 
+msgid "weekly recap of what is late"
+msgstr "récapitulatif hebdomadaire des retards"
+
 msgid "time zone"
 msgstr "fuseau horaire"
 
@@ -214,6 +226,12 @@ msgstr "Rappel"
 
 msgid "Daily summary"
 msgstr "Résumé quotidien"
+
+msgid "Weekly recap of what is late"
+msgstr "Récapitulatif hebdomadaire des retards"
+
+msgid "Appointment to book"
+msgstr "Rendez-vous à prendre"
 
 msgid "notification sent"
 msgstr "notification envoyée"
@@ -246,6 +264,12 @@ msgstr "Et %(n)d de plus."
 
 msgid "HouseCairn: tasks to do"
 msgstr "HouseCairn : tâches à faire"
+
+msgid "HouseCairn: tasks late for weeks"
+msgstr "HouseCairn : tâches en retard depuis des semaines"
+
+msgid "HouseCairn: appointment to book"
+msgstr "HouseCairn : rendez-vous à prendre"
 
 msgid "This is not an Apprise address, such as ntfys://ntfy.sh/topic."
 msgstr "Ce n'est pas une adresse Apprise, comme ntfys://ntfy.sh/sujet."

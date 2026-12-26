@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Contractor form"
 msgstr "Formulaire d'intervenant"
@@ -65,6 +65,12 @@ msgstr "Note"
 
 msgid "Free text."
 msgstr "Texte libre."
+
+msgid "Verdict"
+msgstr "Avis"
+
+msgid "Empty, **Call again** or **Avoid**: what the household thinks of them, for itself ([ADR 0110](../adr/0110-household-and-contractors.md))."
+msgstr "Vide, **À rappeler** ou **À éviter** : ce que le foyer pense d'eux, pour lui seul ([ADR 0110](../adr/0110-household-and-contractors.md))."
 
 msgid "A contractor can also be created from the [task form](task-form.md), by typing a new name in its contractor field; the rest is added here afterwards."
 msgstr "Un intervenant peut aussi être créé depuis le [formulaire de tâche](task-form.md), en saisissant un nouveau nom dans son champ intervenant ; le reste se complète ici ensuite."
