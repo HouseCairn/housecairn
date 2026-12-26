@@ -380,7 +380,7 @@ msgstr "Réglages"
 
 msgctxt "tab"
 msgid "Sign-in providers"
-msgstr "Fournisseurs"
+msgstr "Accès"
 
 msgid "Instance activity log"
 msgstr "Journal d'activité de l'instance"
