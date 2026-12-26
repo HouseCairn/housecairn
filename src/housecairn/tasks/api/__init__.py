@@ -4,7 +4,7 @@ Validation only; rules live in `services`. Everything the screens do is done her
 resources sit in one module each; this package exposes the ones the router mounts.
 """
 
-from housecairn.tasks.api.attachments import AttachmentViewSet
+from housecairn.tasks.api.attachments import AttachmentViewSet, PaperViewSet
 from housecairn.tasks.api.contractors import ContractorViewSet
 from housecairn.tasks.api.materials import MaterialViewSet
 from housecairn.tasks.api.occurrences import OccurrenceViewSet
@@ -17,6 +17,7 @@ __all__ = [
     "MaterialViewSet",
     "MyHomeView",
     "OccurrenceViewSet",
+    "PaperViewSet",
     "PreferencesView",
     "TaskViewSet",
     "TodayView",

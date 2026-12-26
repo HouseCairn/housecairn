@@ -51,7 +51,10 @@ files changes, and no new route serves a file.
 
 - No new screen to learn: the papers sit where the thing they belong to is.
 - A file kept with a task is now also a paper: its type may be set at upload.
-- The API `attachments` takes `item` and `kind`, answers them, and accepts an upload with no
-  `task` and no `item` (a paper of the home). An existing client is unaffected.
+- **API v1 keeps its contract.** `attachments` stays what it was, the files of tasks (`task`
+  never null), and gains `kind`, optional. The papers whole are a new route, `papers`, with
+  `item` and a `task` that may be null; an upload with neither is a paper of the home. Making
+  `task` nullable in `attachments` would have broken a client that reads it as always set (the
+  contract check of ADR 0096 says so).
 - Only the web erases the files of equipment it deletes. Whether an item deleted by a phone
   leaves its papers on the disk until the home goes was not checked.

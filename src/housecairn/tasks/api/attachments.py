@@ -1,4 +1,4 @@
-"""API v1 of papers: the photos and files of tasks, equipment and homes (docs/adr/0034, 0106)."""
+"""API v1 of the photos and files of tasks (docs/adr/0034), and of papers (docs/adr/0106)."""
 
 from typing import Any
 
@@ -39,10 +39,7 @@ from housecairn.tasks.models import (
 
 class AttachmentSerializer(serializers.ModelSerializer[Attachment]):
     task: serializers.PrimaryKeyRelatedField[Task] = serializers.PrimaryKeyRelatedField(
-        read_only=True, allow_null=True
-    )
-    item: serializers.PrimaryKeyRelatedField[Item] = serializers.PrimaryKeyRelatedField(
-        read_only=True, allow_null=True
+        read_only=True
     )
     occurrence: serializers.PrimaryKeyRelatedField[Occurrence] = serializers.PrimaryKeyRelatedField(
         read_only=True, allow_null=True
@@ -52,13 +49,15 @@ class AttachmentSerializer(serializers.ModelSerializer[Attachment]):
         help_text="Address of the thumbnail; null for a file that is not an image."
     )
 
+    content_route = "api-v1:home-attachment-content"
+    thumbnail_route = "api-v1:home-attachment-thumbnail"
+
     class Meta:
         model = Attachment
         fields = [
             "id",
             "task",
             "occurrence",
-            "item",
             "kind",
             "name",
             "content_type",
@@ -93,28 +92,64 @@ class AttachmentSerializer(serializers.ModelSerializer[Attachment]):
 
     @extend_schema_field(OpenApiTypes.URI)
     def get_content_url(self, attachment: Attachment) -> str:
-        return self._url("api-v1:home-attachment-content", attachment)
+        return self._url(self.content_route, attachment)
 
     @extend_schema_field(OpenApiTypes.URI)
     def get_thumbnail_url(self, attachment: Attachment) -> str | None:
         if not attachment.is_image:
             return None
-        return self._url("api-v1:home-attachment-thumbnail", attachment)
+        return self._url(self.thumbnail_route, attachment)
+
+
+class PaperSerializer(AttachmentSerializer):
+    """A paper: of a task, of a piece of equipment, or of the home (`task` and `item` null)."""
+
+    task: serializers.PrimaryKeyRelatedField[Task] = serializers.PrimaryKeyRelatedField(
+        read_only=True, allow_null=True
+    )
+    item: serializers.PrimaryKeyRelatedField[Item] = serializers.PrimaryKeyRelatedField(
+        read_only=True, allow_null=True
+    )
+    content_route = "api-v1:home-paper-content"
+    thumbnail_route = "api-v1:home-paper-thumbnail"
+
+    class Meta(AttachmentSerializer.Meta):
+        fields = [
+            "id",
+            "task",
+            "item",
+            "occurrence",
+            "kind",
+            "name",
+            "content_type",
+            "is_image",
+            "size_bytes",
+            "width",
+            "height",
+            "content_url",
+            "thumbnail_url",
+            "created_at",
+            "updated_at",
+        ]
 
 
 class AttachmentUploadSerializer(serializers.Serializer[Any]):
     file = serializers.FileField(
         help_text="A JPEG, PNG or WebP image, or a PDF, text, Word, Excel or OpenDocument file."
     )
+    task = serializers.UUIDField()
+    occurrence = serializers.UUIDField(required=False, help_text="One of the task's occurrences.")
+    name = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
+    kind = serializers.ChoiceField(
+        choices=PaperKind.choices, required=False, allow_blank=True, default=""
+    )
+
+
+class PaperUploadSerializer(AttachmentUploadSerializer):
     task = serializers.UUIDField(
         required=False, help_text="A task. With neither `task` nor `item`, the home."
     )
     item = serializers.UUIDField(required=False, help_text="A piece of equipment.")
-    occurrence = serializers.UUIDField(required=False, help_text="One of the task's occurrences.")
-    kind = serializers.ChoiceField(
-        choices=PaperKind.choices, required=False, allow_blank=True, default=""
-    )
-    name = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
 
 
 class AttachmentViewSet(
@@ -126,7 +161,8 @@ class AttachmentViewSet(
     mixins.DestroyModelMixin,
     viewsets.GenericViewSet[Attachment],
 ):
-    """Photos and files of tasks. Upload as `multipart/form-data`.
+    """Photos and files of tasks. Upload as `multipart/form-data`. `papers` is the same
+    table seen whole: papers of equipment and of the home as well (docs/adr/0106).
 
     An image is checked by its content and written again without its metadata
     (location included); any other file must be of an accepted type, checked by its
@@ -140,15 +176,14 @@ class AttachmentViewSet(
     lookup_url_kwarg = "attachment_id"
     http_method_names = ["get", "post", "patch", "delete", "head", "options"]
 
+    upload_serializer: type[AttachmentUploadSerializer] = AttachmentUploadSerializer
+
     def get_queryset(self) -> models.QuerySet[Attachment]:
-        rows = services.attachments_of(self.get_home())
+        rows = services.attachments_of(self.get_home()).filter(task__isnull=False)
         task = _uuid_param(self.request, "task")
         occurrence = _uuid_param(self.request, "occurrence")
-        item = _uuid_param(self.request, "item")
         if task is not None:
             rows = rows.filter(task_id=task)
-        if item is not None:
-            rows = rows.filter(item_id=item)
         if occurrence is not None:
             rows = rows.filter(occurrence_id=occurrence)
         return rows
@@ -156,7 +191,6 @@ class AttachmentViewSet(
     @extend_schema(
         parameters=[
             OpenApiParameter("task", OpenApiTypes.UUID),
-            OpenApiParameter("item", OpenApiTypes.UUID),
             OpenApiParameter("occurrence", OpenApiTypes.UUID),
         ]
     )
@@ -168,11 +202,14 @@ class AttachmentViewSet(
         responses={201: AttachmentSerializer},
     )
     def create(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return self.add(request)
+
+    def add(self, request: Request) -> Response:
         home = self.get_home()
         declared = int(request.META.get("CONTENT_LENGTH") or 0)
         if declared > conf.photo_max_bytes() + conf.MULTIPART_OVERHEAD:
             raise PayloadTooLarge
-        serializer = AttachmentUploadSerializer(data=request.data)
+        serializer = self.upload_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
         task: Task | None = None
@@ -229,3 +266,41 @@ class AttachmentViewSet(
     def thumbnail(self, request: Request, *args: Any, **kwargs: Any) -> HttpResponseBase:
         """A JPEG thumbnail of an image (404 for a file that is not an image)."""
         return files.attachment_response(self.get_object(), thumbnail=True)
+
+
+class PaperViewSet(AttachmentViewSet):
+    """The papers of a home: the files of its tasks, of its equipment and of the home itself.
+
+    The same files as `attachments`, which stays as it was and only lists those of tasks:
+    here `task` may be null, and `item` says the piece of equipment (docs/adr/0106). Upload as
+    `multipart/form-data` with `task`, or `item`, or neither for a paper of the home;
+    `occurrence` makes it the proof of a time of the task.
+    """
+
+    serializer_class = PaperSerializer
+    upload_serializer = PaperUploadSerializer
+
+    def get_queryset(self) -> models.QuerySet[Attachment]:
+        rows = services.attachments_of(self.get_home())
+        for name in ("task", "item", "occurrence"):
+            value = _uuid_param(self.request, name)
+            if value is not None:
+                rows = rows.filter(**{f"{name}_id": value})
+        return rows
+
+    @extend_schema(
+        parameters=[
+            OpenApiParameter("task", OpenApiTypes.UUID),
+            OpenApiParameter("item", OpenApiTypes.UUID),
+            OpenApiParameter("occurrence", OpenApiTypes.UUID),
+        ]
+    )
+    def list(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return super().list(request, *args, **kwargs)
+
+    @extend_schema(
+        request={"multipart/form-data": PaperUploadSerializer},
+        responses={201: PaperSerializer},
+    )
+    def create(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return self.add(request)

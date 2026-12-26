@@ -250,20 +250,6 @@ class TestIsolation:
             )
         assert Attachment.objects.count() == 1
 
-    def test_the_api_does_not_take_an_item_of_another_home(
-        self, api_client: APIClient, alice: User, bob: User, alice_home: Home, bob_home: Home
-    ) -> None:
-        room = room_services.create_room(bob, bob_home, name="Their room")
-        theirs = room_services.create_item(bob, room, name="Their boiler")
-        api_client.force_authenticate(alice)
-        response = api_client.post(
-            api("attachment-list", alice_home),
-            {"item": str(theirs.id), "file": upload(PDF)},
-            format="multipart",
-        )
-        assert response.status_code == 404
-        assert not Attachment.objects.exists()
-
 
 class TestProof:
     def test_the_proof_of_a_time_done_is_a_paper_of_that_time(
@@ -331,7 +317,7 @@ class TestApi:
     ) -> None:
         api_client.force_authenticate(alice)
         created = api_client.post(
-            api("attachment-list", alice_home),
+            api("paper-list", alice_home),
             {"item": str(owner_item.id), "file": upload(PDF), "kind": "warranty"},
             format="multipart",
         )
@@ -342,14 +328,21 @@ class TestApi:
             None,
             "warranty",
         )
-        listed = api_client.get(api("attachment-list", alice_home), {"item": str(owner_item.id)})
+        assert body["content_url"].endswith(f"/papers/{body['id']}/content/")
+        listed = api_client.get(api("paper-list", alice_home), {"item": str(owner_item.id)})
         assert [a["id"] for a in listed.json()["results"]] == [body["id"]]
         patched = api_client.patch(
-            api("attachment-detail", alice_home, attachment_id=body["id"]),
+            api("paper-detail", alice_home, attachment_id=body["id"]),
             {"kind": "invoice"},
             format="json",
         )
         assert patched.json()["kind"] == "invoice"
+        content = api_client.get(api("paper-content", alice_home, attachment_id=body["id"]))
+        assert content.status_code == 200
+        assert (
+            api_client.delete(api("paper-detail", alice_home, attachment_id=body["id"])).status_code
+            == 204
+        )
 
     def test_a_paper_of_the_home_and_bad_input(
         self,
@@ -360,7 +353,7 @@ class TestApi:
         owner_item: Item,
     ) -> None:
         api_client.force_authenticate(alice)
-        address = api("attachment-list", alice_home)
+        address = api("paper-list", alice_home)
         home_paper = api_client.post(address, {"file": upload(PDF)}, format="multipart")
         assert home_paper.status_code == 201
         assert (home_paper.json()["task"], home_paper.json()["item"]) == (None, None)
@@ -370,6 +363,64 @@ class TestApi:
             {"item": str(owner_item.id), "file": upload(b"MZ\x90\x00", "a.pdf")},
         ):
             assert api_client.post(address, data, format="multipart").status_code == 400, data
+
+    def test_attachments_keep_their_contract_and_never_show_other_papers(
+        self,
+        api_client: APIClient,
+        alice: User,
+        alice_home: Home,
+        owner_task: Task,
+        owner_item: Item,
+    ) -> None:
+        api_client.force_authenticate(alice)
+        services.add_attachment(alice, None, item=owner_item, upload=upload(PDF))
+        services.add_attachment(alice, None, home=alice_home, upload=upload(PDF))
+        mine = services.add_attachment(alice, owner_task, upload=upload(PDF), kind="manual")
+        listed = api_client.get(api("attachment-list", alice_home)).json()["results"]
+        assert [a["id"] for a in listed] == [str(mine.id)]
+        assert listed[0]["task"] == str(owner_task.id)
+        assert listed[0]["kind"] == "manual"
+        assert "item" not in listed[0]
+        everything = api_client.get(api("paper-list", alice_home)).json()["results"]
+        assert len(everything) == 3
+        theirs = [a for a in everything if a["id"] != str(mine.id)]
+        assert (
+            api_client.get(
+                api("attachment-detail", alice_home, attachment_id=theirs[0]["id"])
+            ).status_code
+            == 404
+        )
+
+    def test_the_api_does_not_take_an_item_of_another_home(
+        self, api_client: APIClient, alice: User, bob: User, alice_home: Home, bob_home: Home
+    ) -> None:
+        room = room_services.create_room(bob, bob_home, name="Their room")
+        theirs = room_services.create_item(bob, room, name="Their boiler")
+        api_client.force_authenticate(alice)
+        response = api_client.post(
+            api("paper-list", alice_home),
+            {"item": str(theirs.id), "file": upload(PDF)},
+            format="multipart",
+        )
+        assert response.status_code == 404
+        assert not Attachment.objects.exists()
+
+    def test_another_home_cannot_read_a_paper(
+        self,
+        api_client: APIClient,
+        alice: User,
+        bob: User,
+        alice_home: Home,
+        bob_home: Home,
+        owner_item: Item,
+    ) -> None:
+        paper = services.add_attachment(alice, None, item=owner_item, upload=upload(PDF))
+        api_client.force_authenticate(bob)
+        for home in (alice_home, bob_home):
+            address = api("paper-detail", home, attachment_id=paper.id)
+            assert api_client.get(address).status_code in (403, 404)
+            assert api_client.delete(address).status_code in (403, 404)
+        assert Attachment.objects.filter(id=paper.id).exists()
 
 
 class TestWayOut:

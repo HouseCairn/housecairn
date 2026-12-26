@@ -92,10 +92,12 @@ web interface: every request only sees the homes of its user
   ([ADR 0031](../adr/0031-tasks-occurrences-and-recurrence.md),
   [ADR 0033](../adr/0033-done-with-undo.md),
   [ADR 0034](../adr/0034-task-attachments.md),
-  [ADR 0106](../adr/0106-papers-are-attachments-with-a-target-and-a-type.md)): an
-  attachment is a paper of a `task` (and one of its `occurrence`s), of an `item`, or of the
-  home when it has neither; `kind` is `invoice`, `manual`, `warranty`, `proof`, `other` or
-  empty; `GET .../attachments/?item=<id>` lists those of a piece of equipment. Only `title` is required to create
+  [ADR 0106](../adr/0106-papers-are-attachments-with-a-target-and-a-type.md)): `attachments`
+  lists the files of tasks, with their `kind` (`invoice`, `manual`, `warranty`, `proof`,
+  `other` or empty); `.../papers/` is the same files seen whole, with `item` (a piece of
+  equipment) and a `task` that may be null: a paper of the home has neither. It takes
+  `task`, `item` or neither at upload, and lists with `?task=`, `?item=` and `?occurrence=`.
+  Only `title` is required to create
   a task; `due_on` is the date of its open occurrence. `season` is `spring`, `summer`,
   `autumn`, `winter` (the months follow the `hemisphere` of the home), `custom`
   (with `season_start_month` and `season_end_month`) or empty; `heating`, no longer
