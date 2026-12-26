@@ -3,7 +3,7 @@
 {% block head_title %}{{ provider.name }}{% endblock head_title %}
 {% block content %}
   {% url 'instance:providers' as parent %}{% translate "Sign-in providers" as label %}{% back_link parent label %}
-  <h1>{{ provider.name }}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="plug" %}</span><h1>{{ provider.name }}</h1></div>
   {% tab_bar "instance" %}
   <section class="card">
     <dl class="facts">

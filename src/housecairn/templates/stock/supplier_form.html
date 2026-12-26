@@ -3,7 +3,7 @@
 {% block head_title %}{% if supplier %}{% translate "Edit the supplier" %}{% else %}{% translate "Add a supplier" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'stock:detail' home_id=home.id article_id=article.id as parent %}{% back_link parent article.name %}
-  <h1>{% if supplier %}{% translate "Edit the supplier" %}{% else %}{% translate "Add a supplier" %}{% endif %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="user" %}</span><h1>{% if supplier %}{% translate "Edit the supplier" %}{% else %}{% translate "Add a supplier" %}{% endif %}</h1></div>
   <form method="post" class="card">
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
@@ -12,6 +12,6 @@
     <div class="form-submit"><button type="submit" class="button-block">{% if supplier %}{% translate "Save" %}{% else %}{% translate "Add the supplier" %}{% endif %}</button></div>
   </form>
   {% if supplier %}
-    <a class="button button-danger button-block" href="{% url_with_next 'stock:supplier-delete' home_id=home.id supplier_id=supplier.id %}">{% translate "Delete the supplier" %}</a>
+    <a class="danger-link" href="{% url_with_next 'stock:supplier-delete' home_id=home.id supplier_id=supplier.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete the supplier" %}</a>
   {% endif %}
 {% endblock content %}

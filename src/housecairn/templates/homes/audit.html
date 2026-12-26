@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Home activity log" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% translate "Home activity log" %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="history" %}</span><h1>{% translate "Home activity log" %}</h1></div>
   {% tab_bar "home" %}
   <p class="small">{% translate "Who did what in this home, and when. Only managers see it." %}</p>
   {% translate "Nothing recorded yet." as empty_text %}

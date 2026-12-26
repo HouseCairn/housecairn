@@ -3,7 +3,7 @@
 {% block head_title %}{% if line %}{% translate "Edit the budget line" %}{% else %}{% translate "Add a budget line" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'projects:detail' home_id=home.id project_id=project.id as parent %}{% back_link parent project.title %}
-  <h1>{% if line %}{% translate "Edit the budget line" %}{% else %}{% translate "Add a budget line" %}{% endif %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="budget" %}</span><h1>{% if line %}{% translate "Edit the budget line" %}{% else %}{% translate "Add a budget line" %}{% endif %}</h1></div>
   <form method="post" class="card" novalidate>
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
@@ -12,6 +12,6 @@
     <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
   {% if line %}
-    <a class="button button-danger button-block" href="{% url_with_next 'projects:line-delete' home_id=home.id line_id=line.id %}">{% translate "Delete the budget line" %}</a>
+    <a class="danger-link" href="{% url_with_next 'projects:line-delete' home_id=home.id line_id=line.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete the budget line" %}</a>
   {% endif %}
 {% endblock content %}

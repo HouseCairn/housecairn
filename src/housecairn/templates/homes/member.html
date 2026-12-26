@@ -3,7 +3,7 @@
 {% block head_title %}{{ membership.user|person }}{% endblock head_title %}
 {% block content %}
   {% url 'homes:household' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{{ membership.user|person }}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="user" %}</span><h1>{{ membership.user|person }}</h1></div>
   {% tab_bar "home" %}
   <section class="card">
     <dl class="facts">

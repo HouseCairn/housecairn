@@ -20,9 +20,12 @@
       </a>
     </header>
     <main id="main" class="content">
-      <h1>{% translate "Offline" %}</h1>
-      <p>{% translate "This page isn't available offline. Open To do and your tasks online to read them offline." %}</p>
-      <p><a class="button" href="{{ start_url }}">{% translate "Try again" %}</a></p>
+      <section class="card hero">
+        <span class="tile-icon hero-icon">{% include "components/icon.html" with name="cloud" %}</span>
+        <h1>{% translate "Offline" %}</h1>
+        <p class="lead">{% translate "This page isn't available offline. Open To do and your tasks online to read them offline." %}</p>
+        <a class="button" href="{{ start_url }}">{% translate "Try again" %}</a>
+      </section>
     </main>
   </div>
 </body>

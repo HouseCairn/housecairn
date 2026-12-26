@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Sign-in providers" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <h1>{% translate "Sign-in providers" %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="plug" %}</span><h1>{% translate "Sign-in providers" %}</h1></div>
   {% tab_bar "instance" %}
   <p class="small">{% translate "Sign-in with an OpenID Connect provider." %}</p>
   {% translate "Linking an account" as summary %}{% translate "An identity never joins an existing account by its address: each person links it once signed in." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}

@@ -9,7 +9,7 @@ choose and with the rights you give it. The same operations are in the
 **The list** shows your tokens that are not revoked: name and first characters, rights, homes,
 creation date, last use and expiry. The value is never shown. An expired token stays in the
 list, marked **Expired on**, so that you can revoke it and see why a tool stopped working.
-On a phone, each token is a card.
+Each token is a row: its name, its rights and homes, and its dates in pills.
 
 **Create a token** opens the form. It is there as soon as you belong to a home:
 

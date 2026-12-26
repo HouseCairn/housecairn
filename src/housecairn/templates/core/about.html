@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "About" %}{% endblock head_title %}
 {% block content %}
   {% if request.user.is_authenticated %}{% url 'more-advanced' as parent %}{% back_link parent %}{% endif %}
-  <h1>{% translate "About" %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="info" %}</span><h1>{% translate "About" %}</h1></div>
   <section class="card card-center">
     <img class="about-logo" src="{% static 'img/brand/housecairn-icon.svg' %}" alt="" width="72" height="72">
     <h2>HouseCairn</h2>

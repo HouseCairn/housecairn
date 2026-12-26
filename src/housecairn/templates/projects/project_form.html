@@ -5,10 +5,10 @@
 {% block content %}
   {% if project %}
     {% url 'projects:detail' home_id=home.id project_id=project.id as parent %}{% back_link parent project.title %}
-    <h1>{% translate "Edit the project" %}</h1>
+    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="projects" %}</span><h1>{% translate "Edit the project" %}</h1></div>
   {% else %}
     {% url 'projects:list' home_id=home.id as parent %}{% back_link parent %}
-    <h1>{% translate "Add a project" %}</h1>
+    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="projects" %}</span><h1>{% translate "Add a project" %}</h1></div>
     {% if start %}
       <p class="prose">{% blocktranslate with name=start.name %}These tasks are planned with the project “{{ name }}”:{% endblocktranslate %}</p>
       <ul>{% for step in start.steps %}<li>{{ step.title }}</li>{% endfor %}</ul>
@@ -42,6 +42,6 @@
     <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
   {% if project %}
-    <a class="button button-danger button-block" href="{% url_with_next 'projects:delete' home_id=home.id project_id=project.id %}">{% translate "Delete the project" %}</a>
+    <a class="danger-link" href="{% url_with_next 'projects:delete' home_id=home.id project_id=project.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete the project" %}</a>
   {% endif %}
 {% endblock content %}

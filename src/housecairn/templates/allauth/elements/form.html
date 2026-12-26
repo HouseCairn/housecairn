@@ -1,0 +1,6 @@
+{% load allauth %}{# A form of the account pages: the fields, then the actions under them, full width; the signed-out forms sit in a card. #}
+<form method="{{ attrs.method }}"{% if attrs.action %} action="{{ attrs.action }}"{% endif %}{% if 'entrance' in attrs.tags %} class="card"{% endif %}>
+    {% slot body %}
+    {% endslot %}
+    {% if slots.actions %}<div class="auth-actions form-submit">{% slot actions %}{% endslot %}</div>{% endif %}
+</form>

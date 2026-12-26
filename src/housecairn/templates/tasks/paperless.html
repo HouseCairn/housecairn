@@ -3,7 +3,7 @@
 {% block head_title %}Paperless-ngx{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <h1>Paperless-ngx</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="file" %}</span><h1>Paperless-ngx</h1></div>
   <p class="small">{% translate "Your documents in Paperless become papers of your equipment, never copied." %}</p>
   {% if may_change %}
     <form method="post" class="card">

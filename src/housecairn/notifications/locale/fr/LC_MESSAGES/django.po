@@ -453,5 +453,8 @@ msgstr "Recevoir sur cet appareil"
 msgid "Reminders"
 msgstr "Rappels"
 
+msgid "Quiet hours and summaries"
+msgstr "Heures calmes et récapitulatifs"
+
 msgid "Download my notification settings"
 msgstr "Télécharger mes réglages de notification"

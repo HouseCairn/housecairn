@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Instance settings" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <h1>{% translate "Instance settings" %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="sliders" %}</span><h1>{% translate "Instance settings" %}</h1></div>
   {% tab_bar "instance" %}
   <p class="small">{% translate "An environment variable overrides and locks a field." %}</p>
   <div class="list">

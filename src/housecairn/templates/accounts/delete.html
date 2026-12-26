@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Delete my account" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-security' as parent %}{% translate "Security and sign-in" as label %}{% back_link parent label %}
-  <h1>{% translate "Delete my account" %}</h1>
+  <div class="page-title"><span class="tile-icon tile-danger">{% include "components/icon.html" with name="trash" %}</span><h1>{% translate "Delete my account" %}</h1></div>
   <section class="card">
     <p>{% translate "This erases your account, its API tokens and the homes only you belong to. Shared homes stay with their members. This cannot be undone." %}</p>
     {% if last_admin %}

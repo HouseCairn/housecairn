@@ -3,7 +3,7 @@
 {% block head_title %}{{ device.name }}{% endblock head_title %}
 {% block content %}
   {% url 'notifications:index' as parent %}{% translate "Notifications" as label %}{% back_link parent label %}
-  <h1>{{ device.name }}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="phone" %}</span><h1>{{ device.name }}</h1></div>
   <p class="small">{% blocktranslate with service=device.service %}Sent through the push service of {{ service }}. It sees when one is sent and its size, not what it says.{% endblocktranslate %}</p>
   <form method="post" class="card" novalidate>
     {% csrf_token %}

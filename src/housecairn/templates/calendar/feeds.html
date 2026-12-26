@@ -8,18 +8,20 @@
   {% translate "What a feed shows" as summary %}{% translate "Titles, home, room, date and status; never notes, costs or files." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
   {% if new_url %}
     <section class="card" role="status" aria-labelledby="new-feed">
-      <h2 id="new-feed">{% translate "Your new feed address" %}</h2>
+      <h2 id="new-feed" class="form-part-title">{% translate "Your new feed address" %}</h2>
       <p><label for="feed-url">{% translate "Copy it now: it is shown only once." %}</label>
       <input id="feed-url" type="text" readonly value="{{ new_url }}"></p>
     </section>
   {% endif %}
-  <ul class="task-list">
+  <ul class="card-list">
     {% for home, feed in rows %}
-      <li class="task-row">
+      <li class="row row-wrap">
+        <span class="avatar" aria-hidden="true">{% include "components/icon.html" with name="calendar" %}</span>
         <span class="row-body">
           <span class="row-title">{% if home %}{{ home.name }}{% else %}{% translate "All my homes" %}{% endif %}</span>
           <span class="row-text">{% if feed %}{% blocktranslate with day=feed.created_at|day %}Active since {{ day }}{% endblocktranslate %}{% if feed.regenerated_at %} · {% blocktranslate with day=feed.regenerated_at|day %}new address on {{ day }}{% endblocktranslate %}{% endif %}{% else %}{% translate "No feed" %}{% endif %}</span>
         </span>
+        <div class="row-actions">
         {% if feed %}
           <form method="post" action="{% url 'calendar:regenerate' feed_id=feed.id %}">
             {% csrf_token %}
@@ -36,6 +38,7 @@
             <button type="submit" class="button-small">{% translate "Create" %}<span class="visually-hidden"> ({% if home %}{{ home.name }}{% else %}{% translate "All my homes" %}{% endif %})</span></button>
           </form>
         {% endif %}
+        </div>
       </li>
     {% endfor %}
   </ul>

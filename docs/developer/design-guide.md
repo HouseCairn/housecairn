@@ -874,6 +874,23 @@ repeat them.
   `split-side`; a page of tables takes `wide`.
 - The danger button **must** be kept for the action that destroys, on its confirmation
   page. Red everywhere means nothing.
+- A form **must** show its main fields and fold the rest. The fields most people fill in are in the
+  card; the others are in a fold (`form-section` in a form of several parts, `fold` in a settings
+  page) whose title says what it holds. `{% form_fields form folded="a,b" legend=_("...") %}` draws the
+  fields of a form with the folded ones in a fold; the fold opens by itself when a folded field
+  is refused or, on an edit form, already filled in, so that a value is never hidden from the person
+  who edits it. A deletion offered under an edit form is a `danger-link` (a line with an icon), not
+  a second big button.
+- A confirmation page (`confirm`) says the consequence in one sentence, then offers one danger
+  button and **Cancel** as a plain link under it. Its title takes the warning icon on a danger
+  ground (`tile-danger`).
+- A list of people, devices, tokens, invitations or sessions is a list of rows, never a table: an
+  `avatar` (an initial or an icon) at the start, the name and one line under it, the state in pills,
+  and the gestures at the end (`row-actions`). An empty state is a sentence on a soft ground
+  (`empty`), never a dashed frame.
+- The calendar moves through time with a bar (a round button each way, the period, **Today**), the
+  filters are folded, a task of a day is a row of To do with its round **Done** button, and a month
+  is a grid of soft cells with the day of today filled in.
 - Icons **must** come from `templates/components/icon.html`, as inline SVG. One set,
   one look, nothing loaded from elsewhere.
 - The v2 mock-up is the visual reference of every screen; a deviation **must** be

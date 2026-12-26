@@ -3,8 +3,8 @@
 {% block head_title %}{% translate "Delete" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:diagnostic-edit' home_id=home.id diagnostic_id=diagnostic.id as parent %}{% back_link parent diagnostic %}
-  <h1>{% blocktranslate with name=diagnostic %}Delete {{ name }}?{% endblocktranslate %}</h1>
-  <form method="post" class="card">
+  <div class="page-title"><span class="tile-icon tile-danger">{% include "components/icon.html" with name="trash" %}</span><h1>{% blocktranslate with name=diagnostic %}Delete {{ name }}?{% endblocktranslate %}</h1></div>
+  <form method="post" class="card confirm">
     {% csrf_token %}
     {% next_field %}
     <p>{% translate "The diagnostic is deleted from the list. Its report, if you kept it, stays in the papers." %}</p>

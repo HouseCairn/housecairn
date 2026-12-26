@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% load i18n navigation static %}
+{% load i18n navigation static form_layout %}
 {% block head_title %}{% translate "Notifications" %}{% endblock head_title %}
 {% block extra_head %}<script src="{% static 'js/webpush.js' %}" defer></script>{% endblock extra_head %}
 {% block content %}
   {% url 'more' as parent %}{% back_link parent %}
   {% translate "Notifications" as title %}{% include "components/page_title.html" with icon="bell" title=title %}
   {% if not enabled %}
-    <p class="card">{% translate "Notifications are turned off on this server: its administrator can turn them on." %}</p>
+    <p class="alert alert-info" role="status">{% translate "Notifications are turned off on this server: its administrator can turn them on." %}</p>
   {% endif %}
   <h2>{% translate "Channels" %}</h2>
   <p class="small">{% translate "Where your reminders go." %}</p>
@@ -23,20 +23,22 @@
       {% endfor %}
     </div>
   {% else %}
-    <p>{% translate "No channel yet." %}</p>
+    <p class="empty">{% translate "No channel yet." %}</p>
   {% endif %}
   {% if enabled %}
-    <form method="post" action="{% url 'notifications:add' %}" class="card" novalidate>
-      {% csrf_token %}
-      <h3>{% translate "Add a channel" %}</h3>
-      {% include "components/form_errors.html" with form=add_form only %}
-      {{ add_form.as_p }}
-      <button type="submit" class="button-block">{% translate "Add the channel" %}</button>
-    </form>
+    <details class="fold"{% if add_form.errors %} open{% endif %}>
+      <summary>{% include "components/icon.html" with name="plus" %}{% translate "Add a channel" %}</summary>
+      <form method="post" action="{% url 'notifications:add' %}" novalidate>
+        {% csrf_token %}
+        {% include "components/form_errors.html" with form=add_form only %}
+        {{ add_form.as_p }}
+        <button type="submit" class="button-block">{% translate "Add the channel" %}</button>
+      </form>
+    </details>
     <h3>{% translate "Services" %}</h3>
     <p class="small">{% translate "An example address for each service, with a link to its options." %}</p>
     {% for family, label, services in families %}
-      <details class="card">
+      <details class="fold">
         <summary>{{ label }} ({{ services|length }})</summary>
         <ul>
           {% for service in services %}
@@ -78,8 +80,8 @@
   <form method="post" action="{% url 'notifications:preferences' %}" class="card" novalidate>
     {% csrf_token %}
     {% include "components/form_errors.html" with form=preference_form only %}
-    {{ preference_form.as_p }}
-    <button type="submit" class="button-block">{% translate "Save" %}</button>
+    {% form_fields preference_form folded="quiet_start,quiet_end,digest,overdue_recap,time_zone" legend=_("Quiet hours and summaries") %}
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
-  <p class="small"><a href="{% url 'notifications:export' %}">{% translate "Download my notification settings" %}</a></p>
+  <p class="small"><a class="add-link" href="{% url 'notifications:export' %}">{% include "components/icon.html" with name="download" %}{% translate "Download my notification settings" %}</a></p>
 {% endblock content %}

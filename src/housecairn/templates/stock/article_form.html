@@ -1,37 +1,31 @@
 {% extends "base.html" %}
-{% load i18n navigation static money %}
+{% load i18n navigation static money form_layout %}
 {% block head_title %}{% if article %}{% translate "Edit the stock item" %}{% else %}{% translate "Add a stock item" %}{% endif %}{% endblock head_title %}
 {% block extra_head %}<script src="{% static 'js/chip-select.js' %}" defer></script><script src="{% static 'js/task-form.js' %}" defer></script>{% if autosave %}<script src="{% static 'js/autosave.js' %}" defer></script>{% endif %}{% endblock extra_head %}
 {% block content %}
   {% if article %}
     {% url 'stock:detail' home_id=home.id article_id=article.id as parent %}{% back_link parent article.name %}
-    <h1>{% translate "Edit the stock item" %}</h1>
+    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="stock" %}</span><h1>{% translate "Edit the stock item" %}</h1></div>
   {% elif item %}
     {% url 'rooms:item-detail' home_id=home.id item_id=item.id as parent %}{% back_link parent item.name %}
-    <h1>{% translate "Add a stock item" %}</h1>
+    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="stock" %}</span><h1>{% translate "Add a stock item" %}</h1></div>
     <p class="small">{% blocktranslate with name=item.name %}It will be linked to {{ name }}.{% endblocktranslate %}</p>
   {% else %}
     {% url 'stock:list' home_id=home.id as parent %}{% back_link parent %}
-    <h1>{% translate "Add a stock item" %}</h1>
+    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="stock" %}</span><h1>{% translate "Add a stock item" %}</h1></div>
   {% endif %}
   <form method="post" enctype="multipart/form-data" class="card" data-in-place-form{% if autosave %} data-autosave{% endif %}>
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
     {% include "components/form_errors.html" with form=form only %}
-    {% for field in form %}
-      {% if field.name == "unit_other" %}
-        {# Shown with the unit Other only (static/js/task-form.js); without script always shown. #}
-        <div data-shown-when="unit=other">{% include "tasks/_field.html" %}</div>
-      {% else %}
-        {% include "tasks/_field.html" %}
-      {% endif %}
-    {% endfor %}
+    {# The unit "Other" asks for its name: shown with that choice only (static/js/task-form.js), always shown without script. #}
+    {% form_fields form folded="manufacturer_reference,ean,dimensions,storage_location,compatible_items,rooms,notes,label,clear_label" legend=_("More details") %}
     {% include "components/upload_help.html" with max_bytes=max_bytes only %}
     <div class="form-submit"><button type="submit" class="button-block">{% if article %}{% translate "Save" %}{% else %}{% translate "Add the stock item" %}{% endif %}</button></div>
     {% if autosave %}{% include "components/autosave_status.html" %}{% endif %}
   </form>
   {% include "barcodes/_scan.html" with target="article" %}
   {% if article %}
-    <a class="button button-danger button-block" href="{% url_with_next 'stock:delete' home_id=home.id article_id=article.id %}">{% translate "Delete the stock item" %}</a>
+    <a class="danger-link" href="{% url_with_next 'stock:delete' home_id=home.id article_id=article.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete the stock item" %}</a>
   {% endif %}
 {% endblock content %}

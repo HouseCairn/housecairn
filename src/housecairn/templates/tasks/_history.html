@@ -53,12 +53,14 @@
       {% for occurrence in page %}
         <li class="task-row">
           <a class="row" href="{% url_with_next 'tasks:detail' home_id=home.id task_id=occurrence.task_id %}">
+            <span class="state-icon{% if occurrence.status == 'done' %} state-done{% endif %}" aria-hidden="true">{% include "components/icon.html" with name="check" %}</span>
             <span class="row-body">
               <span class="row-title">{{ occurrence.task.title }}</span>
               <span class="row-text">{{ occurrence|where_and_who }}</span>
               <span class="pill {% if occurrence.status == 'done' %}pill-success{% else %}pill-ghost{% endif %}">{{ occurrence.get_status_display }} · {{ occurrence.closed_on|day }}</span>
-              {% if occurrence.cost.total is not None %}<span class="row-text">{{ occurrence.cost.total|money:home.currency }}</span>{% endif %}
+              
             </span>
+            {% if occurrence.cost.total is not None %}<span class="row-amount">{{ occurrence.cost.total|money:home.currency }}</span>{% endif %}
           </a>
         </li>
       {% endfor %}

@@ -4,7 +4,7 @@
 {% block extra_head %}<script src="{% static 'js/chip-select.js' %}" defer></script>{% endblock extra_head %}
 {% block content %}
   {% url 'rooms:item-detail' home_id=home.id item_id=item.id as parent %}{% back_link parent item.name %}
-  <h1>{% translate "Link a stock item" %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="stock" %}</span><h1>{% translate "Link a stock item" %}</h1></div>
   {% if nothing_to_link %}
     <p class="empty">{% translate "Every stock item of this home is already linked, or there is none yet." %}</p>
     <a class="button button-secondary button-block" href="{% url_with_next 'stock:item-create' home_id=home.id item_id=item.id %}">{% translate "New stock item" %}</a>

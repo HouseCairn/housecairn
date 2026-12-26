@@ -3,12 +3,13 @@
 {% block head_title %}{% translate "My homes" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <h1>{% translate "My homes" %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="homes" %}</span><h1>{% translate "My homes" %}</h1></div>
   {% if rows or example %}
     <ul class="card-list">
       {% for row in rows %}
         <li>
           <a class="row" href="{% url_with_next 'homes:detail' home_id=row.home.id %}">
+            <span class="avatar" aria-hidden="true">{% include "components/icon.html" with name="home" %}</span>
             <span class="row-body">
               <span class="row-title">{{ row.home.name }}</span>
               <span class="row-text">{{ row.home.currency }}</span>
@@ -22,6 +23,7 @@
         {# The example home of the guide comes after the real homes, with its mark (docs/adr/0084). #}
         <li>
           <a class="row" href="{% url_with_next 'homes:detail' home_id=example.id %}">
+            <span class="avatar" aria-hidden="true">{% include "components/icon.html" with name="home" %}</span>
             <span class="row-body">
               <span class="row-title">{{ example.name }}</span>
               <span class="row-text">{{ example.currency }}</span>
@@ -42,6 +44,7 @@
       {% for row in archived_rows %}
         <li>
           <a class="row" href="{% url_with_next 'homes:detail' home_id=row.home.id %}">
+            <span class="avatar" aria-hidden="true">{% include "components/icon.html" with name="home" %}</span>
             <span class="row-body">
               <span class="row-title">{{ row.home.name }}</span>
               <span class="row-text">{{ row.home.currency }}</span>
@@ -53,6 +56,6 @@
       {% endfor %}
     </ul>
   {% endif %}
-  <a class="button button-secondary button-block" href="{% url_with_next 'homes:create' %}">{% translate "Add a home" %}</a>
-  <a class="button button-secondary button-block" href="{% url_with_next 'homes:restore' %}">{% translate "Restore a home" %}</a>
+  <a class="button button-block" href="{% url_with_next 'homes:create' %}">{% translate "Add a home" %}</a>
+  <a class="add-link" href="{% url_with_next 'homes:restore' %}">{% include "components/icon.html" with name="upload" %}{% translate "Restore a home" %}</a>
 {% endblock content %}

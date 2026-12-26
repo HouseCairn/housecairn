@@ -3,7 +3,7 @@
 {% block head_title %}{% if diagnostic %}{% translate "Edit the diagnostic" %}{% else %}{% translate "Add a diagnostic" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% if diagnostic %}{% translate "Edit the diagnostic" %}{% else %}{% translate "Add a diagnostic" %}{% endif %}</h1>
+  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="shield" %}</span><h1>{% if diagnostic %}{% translate "Edit the diagnostic" %}{% else %}{% translate "Add a diagnostic" %}{% endif %}</h1></div>
   <form method="post" class="card" novalidate>
     {% csrf_token %}
     {% next_field %}
@@ -12,6 +12,6 @@
     <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
   {% if diagnostic %}
-    <a class="button button-danger button-block" href="{% url_with_next 'homes:diagnostic-delete' home_id=home.id diagnostic_id=diagnostic.id %}">{% translate "Delete this diagnostic" %}</a>
+    <a class="danger-link" href="{% url_with_next 'homes:diagnostic-delete' home_id=home.id diagnostic_id=diagnostic.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete this diagnostic" %}</a>
   {% endif %}
 {% endblock content %}

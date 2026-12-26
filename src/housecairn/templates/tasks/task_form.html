@@ -5,10 +5,10 @@
 {% block content %}
   {% if task %}
     {% url 'tasks:detail' home_id=home.id task_id=task.id as parent %}{% back_link parent task.title %}
-    <h1>{% translate "Edit the task" %}</h1>
+    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="tasks" %}</span><h1>{% translate "Edit the task" %}</h1></div>
   {% else %}
     {% url 'tasks:list' home_id=home.id as parent %}{% back_link parent %}
-    <h1>{% translate "Add a task" %}</h1>
+    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="tasks" %}</span><h1>{% translate "Add a task" %}</h1></div>
   {% endif %}
   <form method="post" data-task-form{% if form.uploads %} enctype="multipart/form-data"{% endif %}{% if autosave %} data-autosave{% endif %}>
     {% csrf_token %}{% currency_in_fields form home.currency %}
@@ -115,6 +115,6 @@
     {% if autosave %}{% include "components/autosave_status.html" %}{% endif %}
   </form>
   {% if task %}
-    <a class="button button-danger button-block" href="{% url_with_next 'tasks:delete' home_id=home.id task_id=task.id %}">{% translate "Delete the task" %}</a>
+    <a class="danger-link" href="{% url_with_next 'tasks:delete' home_id=home.id task_id=task.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete the task" %}</a>
   {% endif %}
 {% endblock content %}

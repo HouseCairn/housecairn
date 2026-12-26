@@ -96,3 +96,289 @@ form .errorlist.nonfield {
   background: var(--hc-color-surface-muted);
   color: var(--hc-color-text-muted);
 }
+
+/* ---------- Forms, confirmations and settings as the mock-up draws them (design guide, Forms) ---------- */
+
+/* An icon on a soft ground that warns: the title of a deletion or a revocation. */
+.tile-icon.tile-danger {
+  color: var(--hc-color-danger);
+  background: var(--hc-color-danger-soft);
+}
+
+/* A confirmation: the consequence in a sentence, one danger button, Cancel as a plain link under it. */
+.confirm .button-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--hc-space-2);
+}
+
+.confirm .button-row > button,
+.confirm .button-row > .button:not(.button-secondary) {
+  width: 100%;
+}
+
+.confirm .button-row > .button-secondary {
+  justify-content: center;
+  color: var(--hc-color-primary);
+  background: none;
+  border-color: transparent;
+}
+
+/* The deletion offered under an edit form: a line with an icon, not a second big button. */
+.danger-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hc-space-2);
+  min-height: var(--hc-layout-touch-target);
+  margin: var(--hc-space-2) 0 var(--hc-space-4);
+  color: var(--hc-color-danger);
+  font-weight: var(--hc-font-weight-medium);
+  text-decoration: none;
+}
+
+.danger-link:hover {
+  color: var(--hc-color-danger);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.danger-link .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* A folded section of a form reads as a row of a list: the title, a chevron that turns. */
+.form-section > summary,
+.fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hc-space-3);
+  list-style: none;
+}
+
+.form-section > summary::-webkit-details-marker,
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.form-section > summary::after,
+.fold > summary::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.25rem;
+  border-right: 2px solid var(--hc-color-text-muted);
+  border-bottom: 2px solid var(--hc-color-text-muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.form-section[open] > summary::after,
+.fold[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.form-section[open] > summary {
+  padding-bottom: var(--hc-space-2);
+}
+
+/* A section with a title and a short sentence, in a card (settings, a form of several parts). */
+.fold {
+  margin-bottom: var(--hc-space-3);
+  background: var(--hc-color-surface);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-md);
+}
+
+.fold > summary {
+  min-height: var(--hc-layout-touch-target);
+  padding: var(--hc-space-3) var(--hc-space-4);
+  font-weight: var(--hc-font-weight-bold);
+  cursor: pointer;
+}
+
+.fold > div {
+  padding: 0 var(--hc-space-4) var(--hc-space-2);
+}
+
+/* The heading of a part of a form (the card holds the fields that belong to it). */
+.form-part-title {
+  margin: var(--hc-space-6) var(--hc-space-1) var(--hc-space-2);
+}
+
+/* A title of a card with its icon (a settings group): the icon on a soft ground, then the title. */
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-3);
+  margin-bottom: var(--hc-space-3);
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: var(--hc-font-size-md);
+  font-weight: var(--hc-font-weight-bold);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hc-color-text);
+}
+
+.card-head p {
+  margin: 0;
+}
+
+/* The authentication pages (sign in, sign up, password, second factor): one panel, one main action. */
+.auth-panel h1 {
+  text-align: center;
+}
+
+.auth-panel .page-title {
+  justify-content: center;
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-2);
+  margin-top: var(--hc-space-3);
+}
+
+.auth-actions .button,
+.auth-actions button {
+  width: 100%;
+  justify-content: center;
+}
+
+/* A group of choices of a settings form: one card, its title above the choices. */
+.pref-group {
+  margin: 0 0 var(--hc-space-3);
+  padding: var(--hc-space-3) var(--hc-space-4);
+  background: var(--hc-color-surface);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-lg);
+}
+
+.pref-group > legend {
+  padding: 0 var(--hc-space-1);
+  font-size: var(--hc-font-size-xs);
+  font-weight: var(--hc-font-weight-bold);
+  letter-spacing: var(--hc-font-tracking-caps);
+  text-transform: uppercase;
+  color: var(--hc-color-text-muted);
+}
+
+.fold > summary .icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: var(--hc-space-2);
+  color: var(--hc-color-primary);
+}
+
+.fold > summary:has(.icon) {
+  justify-content: flex-start;
+}
+
+.fold > summary:has(.icon)::after {
+  margin-left: auto;
+}
+
+.fold ul {
+  margin: 0;
+  padding-left: var(--hc-space-4);
+}
+
+.fold li {
+  margin-bottom: var(--hc-space-2);
+  overflow-wrap: anywhere;
+}
+
+/* The initial (or the icon) of a person or an invitation at the start of a row. */
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  color: var(--hc-color-primary);
+  background: var(--hc-color-sage-soft);
+  border-radius: 50%;
+  font-weight: var(--hc-font-weight-bold);
+}
+
+.avatar .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.row-wrap {
+  flex-wrap: wrap;
+}
+
+.row-wrap > .row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hc-space-2);
+  margin-left: auto;
+}
+
+/* The title of a signed-out page sits under the logo: no icon, centred. */
+.auth-panel .page-title .tile-icon {
+  display: none;
+}
+
+.auth-panel .page-title {
+  justify-content: center;
+}
+
+.auth-panel .page-title h1 {
+  text-align: center;
+}
+
+/* Under a form of the account pages, the actions are full width. */
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.auth-actions > * {
+  width: 100%;
+  margin: 0;
+}
+
+/* A panel of an account page (2FA, e-mail, social accounts): a card whose title leads it. */
+.card > h2:first-child {
+  margin-top: 0;
+  color: var(--hc-color-text);
+  font-size: var(--hc-font-size-md);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.auth-panel .card {
+  box-shadow: var(--hc-shadow-sm);
+}
+
+/* The icon that leads a message page (offline): bigger than the one of a title. */
+.hero-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto var(--hc-space-3);
+  border-radius: var(--hc-radius-lg);
+}
+
+.hero-icon .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* On a computer the breadcrumbs already say where the page is: the back link under them is not repeated. */
+@media (min-width: 56rem) {
+  .breadcrumbs + .back-link {
+    display: none;
+  }
+}
