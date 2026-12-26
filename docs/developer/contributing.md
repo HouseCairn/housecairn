@@ -111,3 +111,24 @@ the changes they allowed. Run the command twice: the second run changes nothing.
 Pin the new version and its digest in `compose.yaml` and in
 `deploy/coolify/docker-compose.yaml` in the same pull request:
 `tests/test_coolify_compose.py` fails while the two files differ.
+
+### Pre-releases
+
+A beta of the next version is tagged `vX.Y.Z-beta.N`, `N` counting from 1. The
+image workflow publishes it as `X.Y.Z-beta.N` and moves `beta`, never `latest`
+nor `X.Y` ([ADR 0015](../adr/0015-container-image-and-publication.md)). The
+pull request of a pre-release differs from the one of a release in three
+places:
+
+- `version` in `pyproject.toml` is written in its PEP 440 form, `1.0.0b1` for
+  `v1.0.0-beta.1` (`rc` for `-rc.N`, `a` for `-alpha.N`), then `uv lock`. The
+  publication fails if the tag does not name that version.
+- The release notes take the version as the tag names it:
+  `python scripts/release_notes.py fold --version 1.0.0-beta.1`. Each
+  pre-release gets its own section; the release that follows gets the fragments
+  merged since the last pre-release, and its introduction points to the sections
+  of its pre-releases.
+- The reference schema of the API and `scripts/api_contract/exceptions.txt` do
+  not change: a pull request is compared with the schema of the last release,
+  not of a pre-release. `compose.yaml` and the Coolify file stay pinned on the
+  last release.

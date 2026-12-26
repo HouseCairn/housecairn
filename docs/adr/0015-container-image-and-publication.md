@@ -138,7 +138,8 @@ artifact per digest and a merge job, for a build of a few minutes.
 **Tags** (`scripts/image_tags.py`, tested): on `main`, `edge` and
 `sha-<7 hex>`; on a tag `vX.Y.Z`, `X.Y.Z`, `X.Y`, `latest` and `sha-<7 hex>`;
 on a pre-release tag `vX.Y.Z-<pre>`, `X.Y.Z-<pre>` and `sha-<7 hex>` only.
-Nothing is published from a pull request or another branch.
+Nothing is published from a pull request or another branch. `beta` was added
+on 2026-12-26 (amendment below).
 
 **Provenance and SBOM.** BuildKit generates SLSA provenance
 (`--provenance=mode=max`) and an SPDX SBOM per platform (`--attest
@@ -514,3 +515,48 @@ updated on 2026-11-28). There is no digest to move to.
 - `tests/test_image.py` lists the new floors.
 
 Nothing is ignored and the threshold of the blocking scan is unchanged.
+
+## Amendment, 2026-12-26: the `beta` tag
+
+**Context.** Version 1.0.0 is to be tried in beta first. A pre-release already
+published its own `X.Y.Z-<pre>` tag and never `latest` nor `X.Y`, but nothing
+named the newest beta: an administrator who wants to follow the betas had to
+find the tag of each one.
+
+**Decision.**
+
+- A tag `vX.Y.Z-beta.N` (`N` a number without leading zero) publishes
+  `X.Y.Z-beta.N`, `sha-<7 hex>` and `beta`, signed and attested like a release.
+  It never moves `latest` nor `X.Y`. No `X` tag is published, then or now.
+- `beta` points to the newest of the beta pre-releases and the releases, in
+  SemVer order (`1.0.0-beta.9` < `1.0.0-beta.10` < `1.0.0` < `1.0.1`): the
+  release `1.0.0` moves it, and so does every newer release, so that `beta` is
+  never older than `latest`. A patch of an older line (`0.7.2` while
+  `1.0.0-beta.1` is out) does not move it, nor does a beta tagged after its
+  release. Other pre-releases (`-rc.N`, `-alpha.N`, any other suffix) keep their
+  own tag only.
+- "Newest" is decided in the `Tags for this ref` step, on the `v*` tags of the
+  repository read with `git ls-remote` (public, no token). `image_tags.py`
+  refuses a list that lacks the tag being published, so a truncated answer fails
+  the job instead of moving `beta`. A run started again later decides on the tags
+  of that moment: an old beta run again after its release does not move `beta`
+  back.
+- On a tag, the same step refuses a version other than the one of
+  `pyproject.toml`. There it is written in its canonical PEP 440 form, the one
+  the package metadata and `uv.lock` carry: `1.0.0b1` for `v1.0.0-beta.1`,
+  `1.0.0rc2` for `v1.0.0-rc.2`. A pre-release tag must therefore be
+  `-alpha.N`, `-beta.N` or `-rc.N`; another suffix fails the publication. The
+  About screen shows the version as the tag names it (`1.0.0-beta.1`,
+  `housecairn.core.version.tag_form`), and the release notes name the section
+  the same way (`scripts/release_notes.py fold --version 1.0.0-beta.1`).
+
+**Consequences.**
+
+- The release that follows its betas moves `latest`, `X.Y` and `beta` at once.
+- `latest` and `X.Y` still move to the most recently published release, even a
+  patch of an older line (Consequences above); only `beta` compares versions.
+- Two tags pushed in one `git push` are published by two runs; each reads the
+  other's tag, so only the newest takes `beta`, whatever their order. A newer tag
+  pushed while the run of an older one is still going could see its `beta`
+  overwritten by the older run, which read the tags before it existed: push one
+  tag, and wait for its run to finish before the next.

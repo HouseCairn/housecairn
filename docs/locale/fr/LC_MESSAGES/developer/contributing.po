@@ -81,3 +81,18 @@ msgstr "`docs/_static/schemas/openapi-v1.json` est le schéma auquel chaque pull
 msgid "Pin the new version and its digest in `compose.yaml` and in `deploy/coolify/docker-compose.yaml` in the same pull request: `tests/test_coolify_compose.py` fails while the two files differ."
 msgstr "Épinglez la nouvelle version et son condensat dans `compose.yaml` et dans `deploy/coolify/docker-compose.yaml` dans la même pull request : `tests/test_coolify_compose.py` échoue tant que les deux fichiers diffèrent."
 
+msgid "Pre-releases"
+msgstr "Préversions"
+
+msgid "A beta of the next version is tagged `vX.Y.Z-beta.N`, `N` counting from 1. The image workflow publishes it as `X.Y.Z-beta.N` and moves `beta`, never `latest` nor `X.Y` ([ADR 0015](../adr/0015-container-image-and-publication.md)). The pull request of a pre-release differs from the one of a release in three places:"
+msgstr "Une bêta de la prochaine version reçoit l'étiquette `vX.Y.Z-beta.N`, `N` comptant à partir de 1. Le workflow de l'image la publie sous `X.Y.Z-beta.N` et déplace `beta`, jamais `latest` ni `X.Y` ([ADR 0015](../adr/0015-container-image-and-publication.md)). La pull request d'une préversion diffère de celle d'une version en trois points :"
+
+msgid "`version` in `pyproject.toml` is written in its PEP 440 form, `1.0.0b1` for `v1.0.0-beta.1` (`rc` for `-rc.N`, `a` for `-alpha.N`), then `uv lock`. The publication fails if the tag does not name that version."
+msgstr "`version` dans `pyproject.toml` s'écrit sous sa forme PEP 440, `1.0.0b1` pour `v1.0.0-beta.1` (`rc` pour `-rc.N`, `a` pour `-alpha.N`), puis `uv lock`. La publication échoue si l'étiquette ne désigne pas cette version."
+
+msgid "The release notes take the version as the tag names it: `python scripts/release_notes.py fold --version 1.0.0-beta.1`. Each pre-release gets its own section; the release that follows gets the fragments merged since the last pre-release, and its introduction points to the sections of its pre-releases."
+msgstr "Les notes de version prennent la version telle que l'étiquette la nomme : `python scripts/release_notes.py fold --version 1.0.0-beta.1`. Chaque préversion a sa propre section ; la version qui suit reçoit les fragments fusionnés depuis la dernière préversion, et son introduction renvoie aux sections de ses préversions."
+
+msgid "The reference schema of the API and `scripts/api_contract/exceptions.txt` do not change: a pull request is compared with the schema of the last release, not of a pre-release. `compose.yaml` and the Coolify file stay pinned on the last release."
+msgstr "Le schéma de référence de l'API et `scripts/api_contract/exceptions.txt` ne changent pas : une pull request est comparée au schéma de la dernière version, pas d'une préversion. `compose.yaml` et le fichier Coolify restent épinglés sur la dernière version."
+

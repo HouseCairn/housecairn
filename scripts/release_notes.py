@@ -17,6 +17,12 @@ fragment and its catalog. With `--version`, the Unreleased section takes the nam
 of the version, loses its directives, and a new, empty Unreleased section with the
 directives is added above it. Then run `scripts/build_docs.py --update-catalogs`
 and translate the heading of the version in `release-notes.po`.
+
+The version is written as its tag names it, without the `v`: `1.0.0` for a release,
+`1.0.0-beta.1` for a pre-release (`1.0.0-alpha.N`, `1.0.0-beta.N`, `1.0.0-rc.N`), never
+the PEP 440 form of pyproject.toml (`1.0.0b1`, docs/adr/0015). A pre-release folds
+into its own section, like a release: the release that follows it gets only the
+fragments merged since, and its introduction says so (docs/developer/contributing.md).
 """
 
 import argparse
@@ -39,6 +45,9 @@ CATEGORIES = {"new": "### New", "fixed": "### Fixed", "upgrade": "### Upgrade no
 FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 # A Markdown link or image target: ](target) or ](target "title").
 LINK_TARGET = re.compile(r"\]\((?P<target>[^)\s#]+)")
+# The version of a tag, without its `v` (scripts/image_tags.py).
+_NUMBER = r"(?:0|[1-9]\d*)"
+VERSION = re.compile(rf"{_NUMBER}\.{_NUMBER}\.{_NUMBER}(?:-(?:alpha|beta|rc)\.{_NUMBER})?")
 
 
 def relinked(text: str, fragment: Path) -> str:
@@ -142,6 +151,12 @@ def main(argv: list[str] | None = None) -> int:
             for path in fragments(category):
                 sys.stdout.write(f"{category}: {path.relative_to(REPO_DIR)}\n")
         return 0
+    if args.version is not None and not VERSION.fullmatch(args.version):
+        sys.stderr.write(
+            f"{args.version!r} is not the version of a tag: X.Y.Z or X.Y.Z-beta.N "
+            "(alpha, beta, rc), without the v.\n"
+        )
+        return 2
     if shutil.which("msgcat") is None:
         sys.stderr.write("GNU gettext (msgcat) is required.\n")
         return 2

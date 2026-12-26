@@ -351,11 +351,17 @@ jobs:
         env:
           REF: ${{ github.ref }}
           SHA: ${{ github.sha }}
-        # `shell: bash` runs with `-o pipefail`: a failure of the script fails the
-        # step instead of leaving it green with empty tags (the default shell
-        # returns the status of `tee`).
+        # `shell: bash` runs with `-o pipefail`: a failure of the script, or of
+        # `git ls-remote`, fails the step instead of leaving it green with empty
+        # tags (the default shell returns the status of the last command).
+        # The `v*` tags of the repository decide whether `beta` moves; the
+        # script refuses a list that lacks the tag being published. On a tag,
+        # it also refuses a version other than the one of pyproject.toml.
         shell: bash
-        run: python3 scripts/image_tags.py "$REF" "$SHA" | tee -a "$GITHUB_OUTPUT"
+        run: |
+          git ls-remote --tags --refs origin 'refs/tags/v*' | cut -f2 >"$RUNNER_TEMP/tags.txt"
+          python3 scripts/image_tags.py "$REF" "$SHA" \
+            --tags-file "$RUNNER_TEMP/tags.txt" --pyproject pyproject.toml | tee -a "$GITHUB_OUTPUT"
 
       - name: Set up QEMU and a BuildKit builder
         run: |
