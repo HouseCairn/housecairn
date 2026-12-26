@@ -236,8 +236,8 @@ msgid "Set the yearly budget"
 msgstr "Fixer le budget de l'année"
 
 #, python-format
-msgid "In %(year)s: %(upkeep)s of upkeep planned, %(projects)s committed on projects, %(paid)s paid."
-msgstr "En %(year)s : %(upkeep)s d'entretien prévu, %(projects)s engagés sur les projets, %(paid)s payés."
+msgid "In %(year)s: %(upkeep)s of upkeep planned, %(projects)s committed or paid on projects, %(paid)s paid."
+msgstr "En %(year)s : %(upkeep)s d'entretien prévu, %(projects)s engagés ou payés sur les projets, %(paid)s payés."
 
 #, python-format
 msgid "Budget %(year)s"

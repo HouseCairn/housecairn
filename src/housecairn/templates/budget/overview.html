@@ -15,7 +15,7 @@
       </div>
     {% endif %}
   {% else %}
-  <p class="lead">{% blocktranslate with year=year|unlocalize upkeep=envelope.upkeep.planned|money:home.currency projects=envelope.projects.engaged|money:home.currency paid=envelope.total.paid|money:home.currency %}In {{ year }}: {{ upkeep }} of upkeep planned, {{ projects }} committed on projects, {{ paid }} paid.{% endblocktranslate %}</p>
+  <p class="lead">{% blocktranslate with year=year|unlocalize upkeep=envelope.upkeep.planned|money:home.currency projects=envelope.projects.engaged|money:home.currency paid=envelope.total.paid|money:home.currency %}In {{ year }}: {{ upkeep }} of upkeep planned, {{ projects }} committed or paid on projects, {{ paid }} paid.{% endblocktranslate %}</p>
   <section class="card" aria-labelledby="envelope-title">
     <h2 id="envelope-title">{% blocktranslate with year=year|unlocalize %}Budget {{ year }}{% endblocktranslate %}</h2>
     {% if envelope.envelope is None %}
@@ -64,22 +64,28 @@
     {% if rooms %}
       <details class="form-section">
         <summary>{% translate "By room" %}</summary>
-        {% include "budget/_lines.html" with lines=rooms room_links=True %}
-        <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:rooms' home_id=home.id q_year=year %}">{% translate "Open the table by room" %}</a></p>
+        <div>
+          {% include "budget/_lines.html" with lines=rooms room_links=True %}
+          <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:rooms' home_id=home.id q_year=year %}">{% translate "Open the table by room" %}</a></p>
+        </div>
       </details>
     {% endif %}
     {% if projects %}
       <details class="form-section">
         <summary>{% translate "By project" %}</summary>
-        {% include "budget/_lines.html" with lines=projects project_links=True %}
-        <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:projects' home_id=home.id %}">{% translate "Open the table by project" %}</a></p>
+        <div>
+          {% include "budget/_lines.html" with lines=projects project_links=True %}
+          <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:projects' home_id=home.id %}">{% translate "Open the table by project" %}</a></p>
+        </div>
       </details>
     {% endif %}
     {% if envelope.upkeep.planned or envelope.upkeep.paid %}
       <details class="form-section">
         <summary>{% translate "Upkeep" %}</summary>
-        <p class="small">{% blocktranslate with planned=envelope.upkeep.planned|money:home.currency paid=envelope.upkeep.paid|money:home.currency %}Planned {{ planned }}, paid {{ paid }}{% endblocktranslate %} {% budget_gap envelope.upkeep home.currency %}</p>
-        <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:tasks' home_id=home.id q_year=year %}">{% translate "Open the table of the tasks" %}</a></p>
+        <div>
+          <p class="small">{% blocktranslate with planned=envelope.upkeep.planned|money:home.currency paid=envelope.upkeep.paid|money:home.currency %}Planned {{ planned }}, paid {{ paid }}{% endblocktranslate %} {% budget_gap envelope.upkeep home.currency %}</p>
+          <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:tasks' home_id=home.id q_year=year %}">{% translate "Open the table of the tasks" %}</a></p>
+        </div>
       </details>
     {% endif %}
   {% endif %}

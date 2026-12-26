@@ -12,7 +12,7 @@ reads it, view-only members included. How the figures are worked out is in the
   JavaScript, a **Show** button appears). **Download as CSV** gives the same figures as a
   file, for the year shown, with every nature.
 - **The sentence at the top** gives the year in one line: what the upkeep plans, what is
-  committed on projects, what is paid.
+  committed or paid on projects, what is paid.
 - **The yearly budget** is two figures and a gauge: what is set aside (the
   **yearly budget**, or **Planned** when none is set) and what is **Left**: the amount set
   aside less what is committed or paid, line by line, projects and upkeep together. This is the

@@ -131,7 +131,7 @@ class TestOnePage:
         )
         year = task_services.today().year
         html = signed_in.get(costs(alice_home)).content.decode()
-        assert f"In {year}: €80.00 of upkeep planned, €0.00 committed on projects" in html
+        assert f"In {year}: €80.00 of upkeep planned, €0.00 committed or paid on projects" in html
         section = html.split("Where it goes", 1)[1]
         assert section.count("<details") >= 2  # by room, by project, folded
         for kind in ("rooms", "projects"):
@@ -145,8 +145,46 @@ class TestOnePage:
     ) -> None:
         html = signed_in.get(costs(alice_home), headers={"Accept-Language": "fr"}).content.decode()
         assert "d'entretien prévu" in html
-        assert "engagés sur les projets" in html
+        assert "engagés ou payés sur les projets" in html
         assert "<h1>Coûts</h1>" in html
+
+    def test_an_amount_paid_without_a_quote_is_called_committed_or_paid(
+        self, signed_in: Client, alice: User, alice_home: Home, living_room_project: Project
+    ) -> None:
+        # Paint: 350 paid with no quote counts as engaged (max of committed and paid).
+        line = BudgetLine.objects.get(project=living_room_project, label="Paint")
+        project_services.update_line(alice, line, paid=Decimal("350"))
+        year = task_services.today().year
+        url = costs(alice_home)
+        html = signed_in.get(url).content.decode()
+        sentence = f"In {year}: €0.00 of upkeep planned, "
+        sentence += "€350.00 committed or paid on projects, €350.00 paid."
+        assert sentence in html
+        french = signed_in.get(url, headers={"Accept-Language": "fr"}).content.decode()
+        assert "engagés ou payés sur les projets" in french
+
+    def test_the_folded_blocks_pad_their_content(
+        self,
+        signed_in: Client,
+        alice: User,
+        alice_home: Home,
+        owner_room: Room,
+        living_room_project: Project,
+    ) -> None:
+        project_services.update_project(alice, living_room_project, rooms=[owner_room])
+        task_services.create_task(
+            alice, alice_home, title="Clean the gutters", due_on=None, labour_budget=Decimal("80")
+        )
+        html = signed_in.get(costs(alice_home)).content.decode()
+        section = html.split("Where it goes", 1)[1]
+        pattern = (
+            r'<details class="form-section">\s*<summary>([^<]*)</summary>'
+            r"\s*<div>(.*?)</div>\s*</details>"
+        )
+        blocks = re.findall(pattern, section, re.S)
+        # tasks.css pads `.form-section > div` only: the body must be that one child div.
+        assert [title for title, _ in blocks] == ["By room", "By project", "Upkeep"]
+        assert all("button" in body for _, body in blocks)
 
     def test_the_tables_of_the_old_tabs_still_open_and_lead_back(
         self, signed_in: Client, alice_home: Home, owner_room: Room
@@ -169,9 +207,17 @@ class TestOnePage:
     ) -> None:
         from housecairn.rooms import services as room_services
 
-        room_services.create_room(bob, bob_home, name="Bob's secret cellar")
+        cellar = room_services.create_room(bob, bob_home, name="Bob's secret cellar")
+        # The cellar has a cost, so only the isolation can keep it out of Alice's page.
+        secret = project_services.create_project(bob, bob_home, title="Bob's secret works")
+        project_services.create_line(
+            bob, secret, label="Secret", nature="material", planned=Decimal("700")
+        )
+        project_services.update_project(bob, secret, rooms=[cellar])
         html = signed_in.get(costs(alice_home)).content.decode()
         assert "secret cellar" not in html
+        assert "secret works" not in html
+        assert "700.00" not in html
 
 
 class TestProjectBudgetAsAList:
