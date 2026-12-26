@@ -41,19 +41,10 @@ def _off() -> CodedPermissionDenied:
     )
 
 
-class DocumentNumberField(serializers.IntegerField):
-    """A whole number, as text or as a number; never `true`, which Python counts as 1."""
-
-    def to_internal_value(self, data: Any) -> int:
-        if isinstance(data, bool):
-            self.fail("invalid")
-        return int(super().to_internal_value(data))
-
-
 class WebhookSerializer(serializers.Serializer[Any]):
     """What the workflow sends, every value as text as Paperless writes it."""
 
-    document = DocumentNumberField(
+    document = serializers.IntegerField(
         min_value=1,
         max_value=PAPERLESS_ID_MAX,
         help_text="The number of the document in Paperless-ngx: `{{ doc_id }}`.",

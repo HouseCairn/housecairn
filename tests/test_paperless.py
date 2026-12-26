@@ -227,7 +227,8 @@ class TestReceive:
             bob, room_services.create_room(bob, bob_home, name="Garage"), name="Car"
         )
         messages = []
-        for target in (str(theirs.id), item_url(bob_home, theirs), str(bob_home.id)):
+        their_sheet = reverse("homes:detail", kwargs={"home_id": bob_home.id})
+        for target in (str(theirs.id), item_url(bob_home, theirs), str(bob_home.id), their_sheet):
             with pytest.raises(ValidationError) as caught:
                 paperless.receive(alice, alice_home, document=9, target=target)
             messages.append(caught.value.message_dict)

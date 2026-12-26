@@ -23,11 +23,16 @@
         <li>{% translate "Add a custom field HouseCairn, of type URL, to each document." %} {% translate "Paste the address of the sheet of the equipment, or of the home:" %} <code>{{ example_target }}</code></li>
         <li>{% translate "Add a workflow: triggers Document added and Document updated, action Webhook." %}</li>
       </ol>
-      <dl class="facts">
-        <div><dt>{% translate "Webhook address" %}</dt><dd><code>{{ webhook }}</code></dd></div>
-        <div><dt>{% translate "Parameters, sent as JSON" %}</dt><dd><code>document</code> = <code>{% templatetag openvariable %} doc_id {% templatetag closevariable %}</code><br><code>title</code> = <code>{% templatetag openvariable %} doc_title {% templatetag closevariable %}</code><br><code>target</code> = <code>{% templatetag openvariable %} custom_fields | get_cf_value("HouseCairn", "") {% templatetag closevariable %}</code></dd></div>
-        <div><dt>{% translate "Header" %}</dt><dd><code>Authorization</code> = <code>Bearer &lt;token&gt;</code></dd></div>
-      </dl>
+      <p class="small"><strong>{% translate "Webhook address" %}</strong></p>
+      <p class="small"><code>{{ webhook }}</code></p>
+      <p class="small"><strong>{% translate "Parameters, sent as JSON" %}</strong></p>
+      <ul class="small">
+        <li><code>document</code> = <code>{% templatetag openvariable %} doc_id {% templatetag closevariable %}</code></li>
+        <li><code>title</code> = <code>{% templatetag openvariable %} doc_title {% templatetag closevariable %}</code></li>
+        <li><code>target</code> = <code>{% templatetag openvariable %} custom_fields | get_cf_value("HouseCairn", "") {% templatetag closevariable %}</code></li>
+      </ul>
+      <p class="small"><strong>{% translate "Header" %}</strong></p>
+      <p class="small"><code>Authorization</code> = <code>Bearer &lt;token&gt;</code></p>
       {% translate "What Paperless-ngx sends" as summary %}{% translate "The number, the title and the place of the document; never the file. Leave Include document off." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
     </section>
   {% endif %}
