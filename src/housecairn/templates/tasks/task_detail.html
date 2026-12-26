@@ -102,7 +102,7 @@
   {% endif %}
 
   {% if images or documents or can_write %}
-    <h2>{% translate "Papers" %}</h2>
+    <h2>{% translate "Photos and files" %}</h2>
     {% include "tasks/_attachments.html" %}
     {% if not images and not documents %}
       <p class="empty">{% translate "No file yet." %}</p>
