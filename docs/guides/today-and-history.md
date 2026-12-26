@@ -17,7 +17,7 @@ The
 arrears are on top; then what comes up in the next days; then what is in season.
 **Done** is on every row: one tap, and a banner offers **Undo** if it was a mistake.
 
-By default the screen is ordered by urgency over one week. If you think by room (the
+By default the screen is ordered by urgency, looking two months ahead (This week, then Later). If you think by room (the
 bathroom first), by person (what is mine, what is hers) or by day, change it in the
 [display preferences](../screens/display-preferences.md): **Group by**, how far to
 look ahead, and which sections to show. Your choice is yours alone, in every home.

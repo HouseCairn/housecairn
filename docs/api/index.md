@@ -162,7 +162,7 @@ web interface: every request only sees the homes of its user
   /api/v1/me/display-preferences/` the layout (`today_group`, `horizon_days`,
   `show_overdue`, `show_upcoming`, `show_season`, `language`), which only its owner can
   read or change (a token reads, the person signed in changes). `language` is a language the instance ships (`en`, `fr`) or empty to
-  follow the browser; the web screens apply it from the next page. History is the occurrence list with `status=closed&ordering=recent` and the
+  follow the browser; the web screens apply it from the next page. Without a saved choice, `horizon_days` is `60` (two months; it was `7`) and `today/` looks 60 days ahead; a person who wants a week saves `7`. History is the occurrence list with `status=closed&ordering=recent` and the
   filters `contractor`, `completed_by`, `q`, `closed_after` and `closed_before`;
   `GET .../occurrences/cost/` gives the real cost of the same selection. The real cost of an
   occurrence is `real_cost`, read only: `stock_cost`, the stock it took at the unit prices of
