@@ -74,7 +74,7 @@ updates:
   # Images of the example compose.yaml (the PostgreSQL service). The PostgreSQL
   # image of ci.yml and of .github/scripts/image-smoke.sh is the same one and
   # is updated by hand in the same pull request. deploy/coolify/docker-compose.yaml
-  # (Coolify) runs the same images (tests/test_coolify_compose.py).
+  # (Coolify) runs only HouseCairn's own image, on `edge` (tests/test_coolify_compose.py).
   - package-ecosystem: docker-compose
     directories: ["/", "/deploy/coolify"]
     schedule:

@@ -8,8 +8,9 @@ deployment or the trust in Coolify's proxy. The repository therefore has a
 second file for Coolify,
 [`deploy/coolify/docker-compose.yaml`](https://github.com/HouseCairn/housecairn/blob/main/deploy/coolify/docker-compose.yaml):
 
-- the same image, version and digest, and the same hardening as `compose.yaml`
-  (a test of the repository fails when they differ);
+- the same hardening as `compose.yaml` (a test of the repository fails when
+  they differ), but not the same image: the file follows `edge`, the
+  development version (see [Version of the image](#version-of-the-image));
 - no published port: Coolify's proxy reaches the container over the
   resource's network;
 - no `env_file`: every setting is an environment variable that Coolify shows in
@@ -30,11 +31,45 @@ From the public repository (the file then follows the repository):
    variables.
 
 Or without Git: **+ New**, then **Docker Compose Empty**, and paste the content
-of `deploy/coolify/docker-compose.yaml`. You then update the image yourself
-(see [Update](#update)).
+of `deploy/coolify/docker-compose.yaml`. You then update the file yourself
+(see [Update](#update)); this is also the way to pin a release
+(see [Version of the image](#version-of-the-image)).
 
 Leave **Raw (deploy file as-is)** off: Coolify must add its proxy labels and
 its network.
+
+## Version of the image
+
+The file runs `ghcr.io/housecairn/housecairn:edge` with `pull_policy: always`:
+each deployment pulls the image of the latest commit on `main`, the
+development version. It is not a release:
+
+- it is not published as a version: no release notes, no `X.Y.Z` tag, and the
+  `edge` tag moves to a new image at every merge, migrations included;
+- it is not signed as a version: like every image the project publishes, it
+  carries a signed build provenance and SBOM, but its provenance names the
+  `main` branch and a commit, not a release tag
+  ([Verify the image](../security/verify-image.md)).
+
+To run a release instead, as `compose.yaml` does, create the resource with
+**Docker Compose Empty**, paste the file, and replace its two lines with the
+`image:` line of `compose.yaml` (a version and its digest) and
+`pull_policy: missing`:
+
+```yaml
+services:
+  housecairn:
+    image: ghcr.io/housecairn/housecairn:X.Y.Z@sha256:<digest>
+    # A digest cannot move: pull only when the server does not have the image.
+    pull_policy: missing
+```
+
+A digest is read with
+`docker buildx imagetools inspect ghcr.io/housecairn/housecairn:X.Y.Z`.
+[Verify the image](../security/verify-image.md) before you deploy it. An
+instance that already ran `edge` may hold migrations that the latest release
+does not have yet: moving it to that release needs the [backup](backup.md)
+made before, or waiting for the next release.
 
 ## Domain
 
@@ -191,19 +226,22 @@ Back up the database with `pg_dump` in the `postgres` container, as in
 
 ## Update
 
-The file names the latest released version and its digest, changed together
-with `compose.yaml`. From the repository, a new deployment in Coolify reads the
-file again and takes the new image. Read the [release notes](../release-notes.md)
-and [back up](backup.md) first, as in [Update](update.md). With **Docker Compose
-Empty**, change the image line yourself, and
+From the repository, a new deployment in Coolify reads the file again and
+pulls `edge`: the latest commit on `main`, whose migrations run at start.
+[Back up](backup.md) first, as in [Update](update.md); the unreleased changes
+are under **Unreleased** in the [release notes](../release-notes.md).
+
+Pinned on a release with **Docker Compose Empty**, change the image line
+yourself to the version and digest of the new release, as in `compose.yaml`:
+read its [release notes](../release-notes.md), back up, and
 [verify the image](../security/verify-image.md).
 
 ## Pitfalls
 
-- **`pull_policy: missing`**: the file pins a digest, which cannot move, so
-  Coolify pulls the image only when the server does not have it. If you replace
-  it with a moving tag (`edge`, `latest`, `X.Y`), set `pull_policy: always`, or
-  each deployment keeps the image already on the server.
+- **`pull_policy: always`**: `edge` is a moving tag, so the file pulls it at
+  each deployment; without it, each deployment keeps the image already on the
+  server. With a version pinned by its digest, which cannot move,
+  `pull_policy: missing` is enough.
 - **Too many redirects**: `HOUSECAIRN_FORWARDED_ALLOW_IPS` does not cover the
   proxy's address (see [Trusted proxy](#trusted-proxy)).
 - **Bad Request (400)**: the request's host name is not in `ALLOWED_HOSTS`. Set
