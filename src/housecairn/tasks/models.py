@@ -509,12 +509,38 @@ def attachment_path(attachment: "Attachment", filename: str) -> str:
     return f"{attachment.home_id}/{attachment.id}{filename}"
 
 
-class Attachment(HomeOwnedModel):
-    """A photo or a file attached to a task, or to one of its occurrences (docs/adr/0034)."""
+class PaperKind(models.TextChoices):
+    """What a paper is: the nature of a photo or a file kept with a task, a piece of
+    equipment or a home (docs/adr/0106). Empty for a file of which nobody said."""
 
-    task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="attachments")
+    INVOICE = "invoice", _("Invoice")
+    MANUAL = "manual", _("Manual")
+    WARRANTY = "warranty", _("Warranty")
+    PROOF = "proof", _("Proof")
+    OTHER = "other", _("Other")
+
+
+class Attachment(HomeOwnedModel):
+    """A paper: a photo or a file kept with a task, one of its occurrences, a piece of
+    equipment or the home itself (docs/adr/0034, 0106).
+
+    The target is one of: a task (and, as its proof, one of its occurrences), an item, or
+    neither, which is the home. A paper never has both a task and an item.
+    """
+
+    task = models.ForeignKey(
+        Task, null=True, blank=True, on_delete=models.CASCADE, related_name="attachments"
+    )
     occurrence = models.ForeignKey(
         Occurrence, null=True, blank=True, on_delete=models.CASCADE, related_name="attachments"
+    )
+    item = models.ForeignKey(
+        Item, null=True, blank=True, on_delete=models.CASCADE, related_name="papers"
+    )
+    kind = models.CharField(_("type"), max_length=10, choices=PaperKind.choices, blank=True)
+    # Room for the document in Paperless-ngx (a later lot fills it): nothing reads it yet.
+    paperless_id = models.PositiveIntegerField(
+        _("Paperless document number"), null=True, blank=True
     )
     # Name shown to people, cleaned of any path and control character; never used on disk.
     name = models.CharField(_("name"), max_length=120)
@@ -538,6 +564,16 @@ class Attachment(HomeOwnedModel):
         verbose_name = _("attachment")
         verbose_name_plural = _("attachments")
         ordering = ["created_at", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(task__isnull=True) | models.Q(item__isnull=True),
+                name="attachment_task_or_item",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(occurrence__isnull=True) | models.Q(task__isnull=False),
+                name="attachment_occurrence_has_task",
+            ),
+        ]
 
     def __str__(self) -> str:
         return self.name

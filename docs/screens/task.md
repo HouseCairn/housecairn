@@ -47,7 +47,7 @@ three dates, were each occurrence done on time. **How to do it** shows the
 procedure written in Markdown: the text is shown as written (HTML is not
 interpreted), links to web pages are kept, images are never loaded.
 **Details** lists the estimated duration, the budgets, the contractor and the
-notes. **Photos and files** are described on the [files page](task-files.md).
+notes. **Photos and files** are the papers of the task, described on the [papers page](task-files.md); the proof of a time done is shown under that time in the history.
 
 **Photos of the item** (or **of the room**, when the task has no item) shows, read only, the
 first six photos of the item or room the task is linked to, with a link to its sheet where

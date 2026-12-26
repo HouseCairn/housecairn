@@ -16,13 +16,25 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-msgid "Photos and files of a task"
-msgstr "Photos et fichiers d'une tâche"
+msgid "Papers: photos and files of a task, of an item, of a time done"
+msgstr "Papiers : photos et fichiers d'une tâche, d'un équipement, d'une fois faite"
 
-msgid "The photos and files of a task, shown on its [page](task.md). **Add photos or files** opens `/h/<home id>/tasks/<task id>/attachments/new/`, where several files can be chosen at once; from a phone, the chooser offers the camera. Files can also be joined when the task is added."
-msgstr "Les photos et les fichiers d'une tâche, affichés sur sa [page](task.md). **Ajouter des photos ou des fichiers** ouvre `/h/<home id>/tasks/<task id>/attachments/new/`, où l'on peut choisir plusieurs fichiers à la fois ; depuis un téléphone, le sélecteur propose l'appareil photo. Les fichiers peuvent aussi être joints à l'ajout de la tâche."
+msgid "A paper is a photo or a file kept with something: a task, a piece of equipment, or one time a task was done, as its proof. The papers of a task are shown on its [page](task.md). **Add photos or files** opens `/h/<home id>/tasks/<task id>/attachments/new/`, where several files can be chosen at once; from a phone, the chooser offers the camera. Files can also be joined when the task is added."
+msgstr "Un papier est une photo ou un fichier gardé avec quelque chose : une tâche, un équipement, ou une fois où une tâche a été faite, comme preuve. Les papiers d'une tâche s'affichent sur sa [page](task.md). **Ajouter des photos ou des fichiers** ouvre `/h/<home id>/tasks/<task id>/attachments/new/`, où l'on peut choisir plusieurs fichiers à la fois ; depuis un téléphone, le sélecteur propose l'appareil photo. Les fichiers peuvent aussi être joints à l'ajout de la tâche."
+
+msgid "**Type.** Each paper may say what it is: **Invoice**, **Manual**, **Warranty**, **Proof** or **Other**; the form does not require it, and a file of which nobody said has no label. The type changes nothing about what the file may be."
+msgstr "**Type.** Chaque papier peut dire ce qu'il est : **Facture**, **Notice**, **Garantie**, **Preuve** ou **Autre** ; le formulaire ne l'exige pas, et un fichier dont personne n'a rien dit n'a pas d'étiquette. Le type ne change rien à ce que le fichier peut être."
+
+msgid "**Equipment.** On the [item](item.md) sheet, **Add a paper** opens `/h/<home id>/items/<item id>/papers/new/`, the same form. The papers are listed under **Papers**, each with its type, its date and its size. Deleting the item, or the room that holds it, erases its papers and their files."
+msgstr "**Équipement.** Sur la fiche de l'[équipement](item.md), **Ajouter un papier** ouvre `/h/<home id>/items/<item id>/papers/new/`, le même formulaire. Les papiers sont listés sous **Papiers**, chacun avec son type, sa date et sa taille. Supprimer l'équipement, ou la pièce qui le contient, efface ses papiers et leurs fichiers."
+
+msgid "**Proof of a time done.** The details of a time that is done (**Details** under a task [in its history](task.md)) end with **Attach a proof**, folded: it opens at `/h/<home id>/tasks/<task id>/occurrences/<occurrence id>/proof/new/`, with the type set to Proof. The proof is shown under that time in the history of the task, as **Proof: <name>**. Nothing makes a proof compulsory."
+msgstr "**Preuve d'une fois faite.** Le détail d'une fois faite (**Détails** sous une tâche, [dans son historique](task.md)) se termine par **Joindre une preuve**, replié : il ouvre `/h/<home id>/tasks/<task id>/occurrences/<occurrence id>/proof/new/`, avec le type réglé sur Preuve. La preuve s'affiche sous cette fois dans l'historique de la tâche, sous la forme **Preuve : <nom>**. Rien ne rend une preuve obligatoire."
+
+msgid "A paper of the home itself (neither a task nor an item) exists in the API and the export; the sheet of the home will show it."
+msgstr "Un papier du logement lui-même (ni une tâche ni un équipement) existe dans l'API et l'export ; la fiche du logement l'affichera."
 
 msgid "Kind"
 msgstr "Type"
@@ -42,8 +54,12 @@ msgstr "Documents"
 msgid "PDF, plain text (UTF-8), Word (`.docx`), Excel (`.xlsx`) and OpenDocument text and spreadsheet (`.odt`, `.ods`)."
 msgstr "PDF, texte brut (UTF-8), Word (`.docx`), Excel (`.xlsx`) et texte ou tableur OpenDocument (`.odt`, `.ods`)."
 
-msgid "HouseCairn checks the content of each file, not its name or the type your browser announces: anything else is refused with the file named. Documents are stored as they are and only ever sent back as a download, so a document cannot run in your browser. The default limit is 10 MB per file, the one of `HOUSECAIRN_PHOTO_MAX_BYTES` (see [Rooms and items](../guides/rooms-and-items.md)), and a task holds 30 files at most. The name you see is the name of the file, cleaned of any folder and special character."
-msgstr "HouseCairn vérifie le contenu de chaque fichier, pas son nom ni le type annoncé par votre navigateur : tout le reste est refusé, avec le fichier nommé. Les documents sont conservés tels quels et ne sont renvoyés qu'en téléchargement, si bien qu'un document ne peut pas s'exécuter dans votre navigateur. La limite par défaut est de 10 Mo par fichier, celle de `HOUSECAIRN_PHOTO_MAX_BYTES` (voir [Pièces et éléments](../guides/rooms-and-items.md)), et une tâche contient 30 fichiers au plus. Le nom affiché est celui du fichier, débarrassé de tout dossier et de tout caractère spécial."
+msgid "HouseCairn checks the content of each file, not its name or the type your browser announces: anything else is refused with the file named. Documents are stored as they are and only ever sent back as a download, so a document cannot run in your browser. The default limit is 10 MB per file, the one of `HOUSECAIRN_PHOTO_MAX_BYTES` (see [Rooms and items](../guides/rooms-and-items.md)), and a task, a piece of equipment and the home each hold 30 papers at most. The name you see is the name of the file, cleaned of any folder and special character."
+msgstr "HouseCairn vérifie le contenu de chaque fichier, pas son nom ni le type annoncé par votre navigateur : tout le reste est refusé, avec le fichier nommé. Les documents sont conservés tels quels et ne sont renvoyés qu'en téléchargement, si bien qu'un document ne peut pas s'exécuter dans votre navigateur. La limite par défaut est de 10 Mo par fichier, celle de `HOUSECAIRN_PHOTO_MAX_BYTES` (voir [Pièces et éléments](../guides/rooms-and-items.md)), et une tâche, un équipement et le logement contiennent chacun 30 papiers au plus. Le nom affiché est celui du fichier, débarrassé de tout dossier et de tout caractère spécial."
 
 msgid "A file opens at `/h/<home id>/task-files/<file id>/` for the members of the home only. **Delete** next to a file removes it from the screens and the API and erases the file from the disk; deleting the task does the same for all its files. The files are part of the [export of the home](../administration/data.md) and go with the home when it is deleted. A voice note cannot be recorded yet."
 msgstr "Un fichier s'ouvre sur `/h/<home id>/task-files/<file id>/`, pour les seuls membres du logement. **Supprimer** à côté d'un fichier le retire des écrans et de l'API et efface le fichier du disque ; supprimer la tâche fait de même pour tous ses fichiers. Les fichiers font partie de l'[export du logement](../administration/data.md) et partent avec le logement quand il est supprimé. Une note vocale ne peut pas encore être enregistrée."
+
+#~ msgid "Photos and files of a task"
+#~ msgstr "Photos et fichiers d'une tâche"
+

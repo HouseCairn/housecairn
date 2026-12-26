@@ -1,0 +1,30 @@
+{% load i18n tasks_extras dates navigation %}{# The papers of a piece of equipment: invoice, manual, warranty, in one list (docs/adr/0106). `item`, `home`, `can_write`. A reader sees nothing when there are none. #}
+{% item_papers item as papers %}
+{% if papers or can_write %}
+  <h2 id="papers">{% translate "Papers" %}</h2>
+  {% if papers %}
+    <ul class="card-list">
+      {% for paper in papers %}
+        <li>
+          <a class="row" href="{% url 'tasks:attachment' home_id=home.id attachment_id=paper.id %}" rel="noopener noreferrer">
+            <span class="row-body">
+              <span class="row-title">{{ paper.name }}</span>
+              <span class="row-text">{% if paper.kind %}{{ paper.get_kind_display }} · {% endif %}{{ paper.created_at|day }} · {{ paper.size_bytes|filesizeformat }}</span>
+            </span>
+          </a>
+          {% if can_write %}
+            <form method="post" class="row-actions" action="{% url_with_next 'tasks:attachment-delete' home_id=home.id attachment_id=paper.id %}">
+              {% csrf_token %}
+              <button type="submit" class="button-secondary button-small">{% translate "Delete" %}<span class="visually-hidden"> {{ paper.name }}</span></button>
+            </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">{% translate "No paper yet." %}</p>
+  {% endif %}
+  {% if can_write %}
+    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:paper-add' home_id=home.id item_id=item.id %}">{% translate "Add a paper" %}</a>
+  {% endif %}
+{% endif %}

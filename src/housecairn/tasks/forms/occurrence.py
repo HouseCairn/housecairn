@@ -16,7 +16,7 @@ from housecairn.tasks.forms.fields import (
     MultipleFileField,
     MultipleFileInput,
 )
-from housecairn.tasks.models import MaterialDraw, Occurrence
+from housecairn.tasks.models import MaterialDraw, Occurrence, PaperKind
 
 
 class CompletionForm(LabelAboveMixin, forms.ModelForm[Occurrence]):
@@ -97,6 +97,11 @@ class AttachmentForm(LabelAboveMixin, forms.Form):
     uploads = MultipleFileField(
         label=_("Photos and files"),
         widget=MultipleFileInput(attrs={"accept": files.ACCEPT_ATTRIBUTE}),
+    )
+    kind = forms.ChoiceField(
+        label=_("Type"),
+        required=False,
+        choices=[("", _("Not specified")), *PaperKind.choices],
     )
 
     def clean(self) -> dict[str, Any]:
