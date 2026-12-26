@@ -440,6 +440,14 @@ class TestApi:
         received.refresh_from_db()
         assert (received.received_on, received.warranty_insurer) == (RECEIVED, "Mutual A")
 
+    def test_a_deleted_attestation_is_null_in_the_project(
+        self, client_of_alice: APIClient, alice: User, alice_home: Home, received: Project
+    ) -> None:
+        assert received.attestation is not None
+        task_services.delete_attachment(alice, received.attestation)
+        body = client_of_alice.get(api("project-detail", alice_home, project_id=received.id)).json()
+        assert body["attestation"] is None
+
     def test_posting_the_reception_records_it_and_deleting_takes_it_back(
         self, client_of_alice: APIClient, alice_home: Home, living_room_project: Project
     ) -> None:

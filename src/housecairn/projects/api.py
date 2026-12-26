@@ -175,6 +175,10 @@ class ProjectSerializer(AmountsMixin, serializers.ModelSerializer[Project]):
     season_months = serializers.SerializerMethodField(
         help_text="First and last month of the preferred season in the hemisphere of the home."
     )
+    attestation = serializers.SerializerMethodField(
+        help_text="The id of the attestation of the builder's insurance, a paper of the home "
+        "(`papers`), or null: set by the reception of the works."
+    )
 
     class Meta:
         model = Project
@@ -208,7 +212,6 @@ class ProjectSerializer(AmountsMixin, serializers.ModelSerializer[Project]):
             "updated_at",
             "received_on",
             "warranty_insurer",
-            "attestation",
         ]
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -220,6 +223,12 @@ class ProjectSerializer(AmountsMixin, serializers.ModelSerializer[Project]):
     def amounts_for(self, row: Project) -> services.Amounts:
         found: services.Amounts | None = self.context.get("amounts", {}).get(row.id)
         return found or services.amounts_of(row)
+
+    @extend_schema_field({"type": "string", "format": "uuid", "nullable": True})
+    def get_attestation(self, project: Project) -> str | None:
+        """Null once the paper was deleted: the id of a paper that is gone is no use."""
+        paper = services.attestation_of(project)
+        return None if paper is None else str(paper.pk)
 
     @extend_schema_field({"type": "array", "items": {"type": "integer"}, "nullable": True})
     def get_season_months(self, project: Project) -> list[int] | None:
