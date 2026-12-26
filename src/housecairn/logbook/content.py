@@ -302,12 +302,15 @@ class _Reader:
         bounds = self.year_bounds()
         if bounds is not None:
             selection = agenda.HistoryFilter(status="done", after=bounds[0], before=bounds[1])
-        chosen = self.target_items()
-        if chosen is not None:
-            selection = agenda.HistoryFilter(status="done", items=tuple(i.id for i in chosen))
-        elif self.options.usage == Usage.CLAIM and self.options.room is not None:
-            selection = agenda.HistoryFilter(status="done", room=self.options.room.id)
+        claim = self.options.usage == Usage.CLAIM
+        if claim and self.options.item is not None:
+            selection = agenda.HistoryFilter(status="done", item=self.options.item.id)
         found = agenda.history(self.home, selection)
+        if claim and self.options.item is None and self.options.room is not None:
+            # The tasks of the room and of its items, and nothing else: an empty `items` in
+            # HistoryFilter means "no filter", so a room without items would list the home.
+            room = self.options.room
+            found = found.filter(Q(task__room=room) | Q(task__item__room=room))
         shown = list(found[:MAX_ROWS])
         if self.personal:
             shown = task_costs.attach(shown)

@@ -193,6 +193,35 @@ class TestUses:
         assert "Boiler" in text
         assert "Service the boiler" in text
 
+    def test_a_claim_on_an_empty_room_holds_no_upkeep_of_another_room(
+        self, alice: User, full_home: Home
+    ) -> None:
+        attic = room_services.create_room(alice, full_home, name="Attic")
+        logbook = build(full_home, Usage.CLAIM, room=attic)
+        assert "history" not in [s.block for s in logbook.sections]
+        assert "Service the boiler" not in words(logbook)
+
+    def test_a_claim_on_a_room_holds_the_upkeep_of_the_room_itself(
+        self, alice: User, full_home: Home, owner_room: Room
+    ) -> None:
+        task = task_services.create_task(
+            alice, full_home, title="Paint the ceiling", room=owner_room, due_on=D(2026, 2, 1)
+        )
+        occurrence = task_services.open_occurrence_of(task)
+        assert occurrence is not None
+        task_services.complete(alice, occurrence, on=D(2026, 2, 3))
+        elsewhere = room_services.create_room(alice, full_home, name="Cellar")
+        other = task_services.create_task(
+            alice, full_home, title="Sweep the cellar", room=elsewhere, due_on=D(2026, 2, 1)
+        )
+        occurrence = task_services.open_occurrence_of(other)
+        assert occurrence is not None
+        task_services.complete(alice, occurrence, on=D(2026, 2, 3))
+        text = words(build(full_home, Usage.CLAIM, room=owner_room))
+        assert "Paint the ceiling" in text
+        assert "Service the boiler" in text
+        assert "Sweep the cellar" not in text
+
     def test_a_claim_on_an_item_holds_that_item_only(
         self, alice: User, full_home: Home, owner_room: Room, owner_item: Item
     ) -> None:
