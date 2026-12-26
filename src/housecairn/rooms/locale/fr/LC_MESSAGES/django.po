@@ -406,8 +406,8 @@ msgstr "Projets"
 msgid "Several tasks and a budget"
 msgstr "Plusieurs tâches et un budget"
 
-msgid "Budget"
-msgstr "Budget"
+msgid "Costs"
+msgstr "Coûts"
 
 msgid "Planned, committed and paid"
 msgstr "Prévu, engagé et payé"

@@ -900,11 +900,13 @@ class TestAccess:
             assert signed_in.get(url("rooms", alice_home) + f"?year={raw}").status_code == 200
 
 
-def test_the_budget_has_one_row_of_tabs(signed_in: Client, alice_home: Home) -> None:
-    html = signed_in.get(url("rooms", alice_home)).content.decode()
-    assert 'href="' + url("overview", alice_home) + '"' in html
-    assert html.count('<nav class="tabs') == 1
-    assert "Upkeep" in html
+def test_the_costs_are_one_page_and_the_tables_lead_back_to_it(
+    signed_in: Client, alice_home: Home
+) -> None:
+    for kind in ("rooms", "projects", "tasks"):
+        html = signed_in.get(url(kind, alice_home)).content.decode()
+        assert 'href="' + url("overview", alice_home) + '"' in html, kind
+        assert '<nav class="tabs' not in html, kind
 
 
 class TestSummaryAtAGlance:
@@ -976,10 +978,11 @@ class TestSummaryAtAGlance:
         assert "150.00" in top
         assert "0 % committed or paid" in top
 
-    def test_nothing_to_set_aside_has_no_gauge(self, signed_in: Client, alice_home: Home) -> None:
-        top = self.top(self.page(signed_in, alice_home))
-        assert top.count("<dt>") == 2
-        assert "<progress" not in top
+    def test_nothing_to_count_shows_no_block(self, signed_in: Client, alice_home: Home) -> None:
+        html = self.page(signed_in, alice_home)
+        assert "Nothing to count in this year yet." in html
+        for block in ("envelope-title", "<progress", "By nature", "Where it goes", "By year"):
+            assert block not in html, block
 
     def test_french(self, signed_in: Client, alice: User, alice_home: Home) -> None:
         project_services.set_envelope(alice, alice_home, year=2026, amount=D("100"))

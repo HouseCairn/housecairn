@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load i18n l10n navigation %}
-{% block head_title %}{% blocktranslate with room=room.name %}Budget of {{ room }}{% endblocktranslate %}{% endblock head_title %}
+{% block head_title %}{% blocktranslate with room=room.name %}Costs of {{ room }}{% endblocktranslate %}{% endblock head_title %}
 {% block content %}
   {% url 'budget:rooms' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{% blocktranslate with room=room.name %}Budget of {{ room }}{% endblocktranslate %}</h1>
+  <h1>{% blocktranslate with room=room.name %}Costs of {{ room }}{% endblocktranslate %}</h1>
   <p><a class="button button-secondary button-small" href="{% url_with_next 'rooms:detail' home_id=home.id room_id=room.id %}">{% translate "Open the room" %}</a></p>
   {% include "budget/_year.html" %}
   <div id="results">

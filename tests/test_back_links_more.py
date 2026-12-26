@@ -315,7 +315,7 @@ class TestPhotoForm:
         origin = url("budget:rooms", home_id=alice_home.id)
         form = url("rooms:room-photo-add", home_id=alice_home.id, room_id=owner_room.id)
         html = signed_in.get(form, {"next": origin}).text
-        assert back_links(html) == [(origin, "Budget", False)]
+        assert back_links(html) == [(origin, "Costs", False)]
         assert f'<input type="hidden" name="next" value="{origin}">' in html
         response = signed_in.post(
             form,

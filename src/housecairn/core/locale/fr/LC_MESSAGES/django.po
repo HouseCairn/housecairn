@@ -232,8 +232,8 @@ msgstr "Projets"
 msgid "Compare"
 msgstr "Comparer"
 
-msgid "Budget"
-msgstr "Budget"
+msgid "Costs"
+msgstr "Coûts"
 
 msgid "QR label"
 msgstr "Étiquette QR"
@@ -360,20 +360,6 @@ msgstr "Idées"
 msgctxt "projects tab"
 msgid "Finished"
 msgstr "Terminés"
-
-msgid "Summary"
-msgstr "Synthèse"
-
-msgctxt "budget tab"
-msgid "Rooms"
-msgstr "Pièces"
-
-msgctxt "budget tab"
-msgid "Projects"
-msgstr "Projets"
-
-msgid "Upkeep"
-msgstr "Entretien"
 
 msgctxt "tab"
 msgid "Activity log"

@@ -39,14 +39,14 @@
       ]
     },
     {
-      "id": "budget",
+      "id": "costs",
       "concept": "Section: for how much",
-      "en": "Budget",
-      "fr": "Budget",
+      "en": "Costs",
+      "fr": "Coûts",
       "web": [
         {
           "app": "core",
-          "msgid": "Budget"
+          "msgid": "Costs"
         }
       ]
     },

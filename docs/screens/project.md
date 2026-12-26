@@ -11,8 +11,10 @@ One [project](projects.md), at `/h/<home id>/projects/<project id>/`.
   project. **Put an existing task in the project** opens another: it takes a task that
   is in no project yet, a task being in one project at most. **Take out** is on the page of the
   task, which names its project: it removes the task from the project and keeps the task.
-- **Budget** is a table of budget lines, in the currency of the home: **Planned** and
-  **Paid** are typed; **Committed** is the sum of the quotes accepted on the line; **Left** is
+- **Budget** is a list of budget lines, in the currency of the home, one row per line (a list,
+  not a table, so that nothing scrolls sideways on a phone): its name, its nature, **Planned** and
+  **Paid**, which are typed, and **committed**, the sum of the quotes accepted on the line, when
+  there is one. Under them, **Left** is
   the planned amount less the higher of committed and paid, said in words (**... left**,
   **Over budget by ...**, **On budget**), never by colour alone. The last row is the total, whose figure is the sum of the
   lines.

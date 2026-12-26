@@ -131,27 +131,6 @@ def _projects(context: template.Context, request: HttpRequest, view: str) -> lis
     ]
 
 
-def _budget(context: template.Context, request: HttpRequest, view: str) -> list[Tab]:
-    home_id = _home_id(context, request)
-    if home_id is None:
-        return []
-    kwargs = {"home_id": home_id}
-    return [
-        Tab(_("Summary"), reverse("budget:overview", kwargs=kwargs), view == "budget:overview"),
-        Tab(
-            pgettext_lazy("budget tab", "Rooms"),
-            reverse("budget:rooms", kwargs=kwargs),
-            view == "budget:rooms",
-        ),
-        Tab(
-            pgettext_lazy("budget tab", "Projects"),
-            reverse("budget:projects", kwargs=kwargs),
-            view == "budget:projects",
-        ),
-        Tab(_("Upkeep"), reverse("budget:tasks", kwargs=kwargs), view == "budget:tasks"),
-    ]
-
-
 def _home(context: template.Context, request: HttpRequest, view: str) -> list[Tab]:
     home_id = _home_id(context, request)
     if home_id is None:
@@ -200,7 +179,6 @@ _GROUPS = {
     "today": (pgettext_lazy("section", "To do"), _today),
     "rooms": (_("Rooms"), _rooms),
     "projects": (_("Projects"), _projects),
-    "budget": (_("Budget"), _budget),
     "home": (_("Home"), _home),
     "instance": (_("Instance administration"), _instance),
 }

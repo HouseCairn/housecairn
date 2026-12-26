@@ -121,6 +121,10 @@ msgid "%(percent)s %% committed or paid"
 msgstr "%(percent)s %% engagé ou payé"
 
 #, python-format
+msgid "Planned %(planned)s · paid %(paid)s"
+msgstr "Prévu %(planned)s · payé %(paid)s"
+
+#, python-format
 msgid "Estimated at %(amount)s each time."
 msgstr "Estimé à %(amount)s à chaque fois."
 
@@ -148,8 +152,8 @@ msgstr "Fournitures prévues : %(amount)s"
 msgid "With nothing typed, the planned amounts count as paid."
 msgstr "Sans montant saisi, le prévu compte comme payé."
 
-msgid "Budget of the room"
-msgstr "Budget de la pièce"
+msgid "Costs of the room"
+msgstr "Coûts de la pièce"
 
 #, python-format
 msgid "Planned in %(year)s"
@@ -158,8 +162,8 @@ msgstr "Prévu en %(year)s"
 msgid "No budget for this room this year."
 msgstr "Pas de budget pour cette pièce cette année."
 
-msgid "See the budget detail"
-msgstr "Voir le détail du budget"
+msgid "See the costs"
+msgstr "Voir les coûts"
 
 msgid "Cost"
 msgstr "Coût"
@@ -203,6 +207,9 @@ msgstr[1] "%(counter)s fois faites sans coût : ajoutez-les dans les détails de
 msgid "Show"
 msgstr "Afficher"
 
+msgid "Costs"
+msgstr "Coûts"
+
 msgid "Totals are per currency; amounts are never converted."
 msgstr "Totaux par devise ; les montants ne sont jamais convertis."
 
@@ -218,6 +225,19 @@ msgstr "Vous n'avez pas encore de logement à ouvrir."
 
 msgid "Add a home"
 msgstr "Ajouter un logement"
+
+msgid "Nothing to count in this year yet."
+msgstr "Rien à compter pour cette année."
+
+msgid "Add a project"
+msgstr "Ajouter un projet"
+
+msgid "Set the yearly budget"
+msgstr "Fixer le budget de l'année"
+
+#, python-format
+msgid "In %(year)s: %(upkeep)s of upkeep planned, %(projects)s committed or paid on projects, %(paid)s paid."
+msgstr "En %(year)s : %(upkeep)s d'entretien prévu, %(projects)s engagés ou payés sur les projets, %(paid)s payés."
 
 #, python-format
 msgid "Budget %(year)s"
@@ -260,15 +280,30 @@ msgstr "prévu %(planned)s, payé %(paid)s"
 msgid "Upkeep"
 msgstr "Entretien"
 
-msgid "Set the yearly budget"
-msgstr "Fixer le budget de l'année"
-
 #, python-format
 msgid "By nature, %(year)s"
 msgstr "Par nature, %(year)s"
 
 msgid "Planned, committed and paid, by nature"
 msgstr "Prévu, engagé et payé, par nature"
+
+msgid "Where it goes"
+msgstr "Où va l'argent"
+
+msgid "By room"
+msgstr "Par pièce"
+
+msgid "Open the table by room"
+msgstr "Ouvrir le tableau par pièce"
+
+msgid "By project"
+msgstr "Par projet"
+
+msgid "Open the table by project"
+msgstr "Ouvrir le tableau par projet"
+
+msgid "Open the table of the tasks"
+msgstr "Ouvrir le tableau des tâches"
 
 msgid "By year"
 msgstr "Par année"
@@ -301,8 +336,8 @@ msgstr "Un montant saisi est réparti entre Fournitures et Main-d'œuvre comme l
 msgid "Last 12 months: from %(since)s to %(until)s. Payments on projects carry no date, so they are not in it."
 msgstr "12 derniers mois : du %(since)s au %(until)s. Les paiements des projets n'ont pas de date : ils n'y sont pas."
 
-msgid "Budget by project"
-msgstr "Budget par projet"
+msgid "Costs by project"
+msgstr "Coûts par projet"
 
 msgid "Planned, committed and paid, project by project"
 msgstr "Prévu, engagé et payé, projet par projet"
@@ -332,12 +367,9 @@ msgstr "Un projet abandonné ne prévoit rien : ce qui a été payé s'affiche s
 msgid "No project yet."
 msgstr "Pas encore de projet."
 
-msgid "Add a project"
-msgstr "Ajouter un projet"
-
 #, python-format
-msgid "Budget of %(room)s"
-msgstr "Budget de %(room)s"
+msgid "Costs of %(room)s"
+msgstr "Coûts de %(room)s"
 
 msgid "Open the room"
 msgstr "Ouvrir la pièce"
@@ -352,8 +384,8 @@ msgstr "Projet ou tâche"
 msgid "Projects counted in %(year)s, shared evenly between their rooms, and the upkeep of %(year)s."
 msgstr "Projets comptés en %(year)s, répartis également entre leurs pièces, et entretien de %(year)s."
 
-msgid "Budget by room"
-msgstr "Budget par pièce"
+msgid "Costs by room"
+msgstr "Coûts par pièce"
 
 msgid "Planned, committed and paid, room by room"
 msgstr "Prévu, engagé et payé, pièce par pièce"
@@ -361,8 +393,8 @@ msgstr "Prévu, engagé et payé, pièce par pièce"
 msgid "No budget for this year."
 msgstr "Pas de budget pour cette année."
 
-msgid "Budget of the upkeep"
-msgstr "Budget de l'entretien"
+msgid "Costs of the upkeep"
+msgstr "Coûts de l'entretien"
 
 #, python-format
 msgid "Tasks outside projects, for %(year)s."

@@ -116,6 +116,9 @@ class TestStackedTables:
     ) -> None:
         for name, address in pages(alice_home, owner_room, seeded).items():
             found = tables_of(signed_in.get(address).content.decode())
+            if name == "sheet":  # the budget of a project is a list, not a table
+                assert not found
+                continue
             assert found, name
             for table in found:
                 assert "table-stack" in table["class"], name  # type: ignore[operator]
