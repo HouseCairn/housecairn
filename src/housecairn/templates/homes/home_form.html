@@ -4,10 +4,10 @@
 {% block content %}
   {% if editing %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <h1>{% translate "Edit the home" %}</h1>
+  {% translate "Edit the home" as title %}{% include "components/page_title.html" with icon="home" title=title %}
   {% else %}
   {% url 'homes:list' as parent %}{% back_link parent %}
-  <h1>{% translate "Add a home" %}</h1>
+  {% translate "Add a home" as title %}{% include "components/page_title.html" with icon="home" title=title %}
   {% if from_guide %}
   <p class="small">{% translate "This is the guide's example home: its data is fictional; delete it when you are done." %}</p>
   {% endif %}

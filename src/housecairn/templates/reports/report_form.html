@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Report a problem" %}{% endblock head_title %}
 {% block content %}
   {% url 'reports:list' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{% translate "Report a problem" %}</h1>
+  {% translate "Report a problem" as title %}{% include "components/page_title.html" with icon="flag" title=title %}
   <form method="post" enctype="multipart/form-data" class="card">
     {% csrf_token %}
     {% next_field %}

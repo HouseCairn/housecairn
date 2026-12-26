@@ -3,7 +3,7 @@
 {% block head_title %}{% if quote %}{% translate "Edit the quote" %}{% else %}{% translate "Add a quote" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'projects:detail' home_id=home.id project_id=project.id as parent %}{% back_link parent project.title %}
-  <h1>{% if quote %}{% translate "Edit the quote" %}{% else %}{% translate "Add a quote" %}{% endif %}</h1>
+  {% if quote %}{% translate "Edit the quote" as title %}{% else %}{% translate "Add a quote" as title %}{% endif %}{% include "components/page_title.html" with icon="file" title=title %}
   <form method="post" class="card" enctype="multipart/form-data" novalidate>
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
@@ -39,6 +39,6 @@
         {% endfor %}
       </ul>
     {% endif %}
-    <a class="button button-danger button-block" href="{% url_with_next 'projects:quote-delete' home_id=home.id quote_id=quote.id %}">{% translate "Delete the quote" %}</a>
+    <a class="danger-link" href="{% url_with_next 'projects:quote-delete' home_id=home.id quote_id=quote.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete the quote" %}</a>
   {% endif %}
 {% endblock content %}

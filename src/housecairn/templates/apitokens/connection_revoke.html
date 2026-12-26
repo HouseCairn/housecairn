@@ -3,8 +3,8 @@
 {% block head_title %}{% translate "Revoke the connected app" %}{% endblock head_title %}
 {% block content %}
   {% url 'api-tokens:list' as parent %}{% back_link parent %}
-  <h1>{% blocktranslate with name=connection.name|default:_("Mobile app") %}Revoke {{ name }}?{% endblocktranslate %}</h1>
-  <form method="post" class="card">
+  {% blocktranslate with name=connection.name|default:_("Mobile app") asvar title %}Revoke {{ name }}?{% endblocktranslate %}{% include "components/page_title.html" with icon="alert" title=title danger=True %}
+  <form method="post" class="card confirm">
     {% csrf_token %}
     {% next_field %}
     <p>{% translate "The phone loses access the next time it connects; its homes stay on it. This cannot be undone: you would have to connect it again." %}</p>

@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% load i18n navigation %}
+{% load i18n navigation form_layout %}
 {% block head_title %}{% if contractor %}{% translate "Edit the contractor" %}{% else %}{% translate "Add a contractor" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% if contractor %}
     {% url 'tasks:contractor-detail' home_id=home.id contractor_id=contractor.id as parent %}{% back_link parent contractor.name %}
-    <h1>{% translate "Edit the contractor" %}</h1>
+    {% translate "Edit the contractor" as title %}{% include "components/page_title.html" with icon="hardhat" title=title %}
   {% else %}
     {% url 'tasks:contractors' home_id=home.id as parent %}{% back_link parent %}
-    <h1>{% translate "Add a contractor" %}</h1>
+    {% translate "Add a contractor" as title %}{% include "components/page_title.html" with icon="hardhat" title=title %}
   {% endif %}
   <form method="post" class="card" novalidate>
     {% csrf_token %}
     {% next_field %}
     {% include "components/form_errors.html" with form=form only %}
-    {{ form.as_p }}
+    {% form_fields form folded="phone,email,address,note,standing" legend=_("More details") %}
     <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
 {% endblock content %}

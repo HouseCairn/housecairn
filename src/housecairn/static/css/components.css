@@ -143,7 +143,7 @@
   padding: var(--hc-space-6) var(--hc-space-4);
   text-align: center;
   color: var(--hc-color-text-muted);
-  border: 1px dashed var(--hc-color-border-strong);
+  background: var(--hc-color-surface-muted);
   border-radius: var(--hc-radius-lg);
 }
 
@@ -923,7 +923,6 @@ a.about-link:hover {
 .about-link-soon {
   color: var(--hc-color-text-muted);
   background: var(--hc-color-surface-muted);
-  border-style: dashed;
 }
 
 /* A setting that an environment variable fixes: shown as it is, not editable. Only the
@@ -931,7 +930,6 @@ a.about-link:hover {
 input.setting-locked {
   color: var(--hc-color-text-muted);
   background: var(--hc-color-surface-muted);
-  border-style: dashed;
 }
 
 /* ---------- tabs: the sub-navigation of an area (templates/components/tabs.html) ---------- */
@@ -1472,6 +1470,7 @@ progress.over::-moz-progress-bar {
 
 .tile-icon {
   display: grid;
+  flex: none;
   place-items: center;
   width: 2.375rem;
   height: 2.375rem;

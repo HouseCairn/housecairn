@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Security and sign-in" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <h1>{% translate "Security and sign-in" %}</h1>
+  {% translate "Security and sign-in" as title %}{% include "components/page_title.html" with icon="shield" title=title %}
   <div class="list">
     <a class="row" href="{% url 'mfa_index' %}">
       <span class="row-body">
@@ -45,5 +45,5 @@
   </div>
   <h2>{% translate "Delete my account" %}</h2>
   <p class="small">{% translate "Erase your account and your data. You confirm on the next page." %}</p>
-  <a class="button button-danger button-block" href="{% url 'account_delete' %}">{% translate "Delete my account" %}</a>
+  <a class="danger-link" href="{% url 'account_delete' %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete my account" %}</a>
 {% endblock content %}

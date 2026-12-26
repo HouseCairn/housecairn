@@ -9,6 +9,7 @@
     {% for membership in members %}
       <li>
         <a class="row" href="{% url_with_next 'homes:member' home_id=home.id member_id=membership.id %}">
+          <span class="avatar" aria-hidden="true">{{ membership.user|person|slice:":1"|upper }}</span>
           <span class="row-body">
             <span class="row-title">{{ membership.user|person }}{% if membership.user_id == me.pk %} ({% translate "you" %}){% endif %}</span>
             <span class="row-text">{% include "homes/_role_text.html" with role=membership.role %}</span>
@@ -22,14 +23,15 @@
   {% if is_owner %}
     {% if shared_link %}
       <section class="card">
-        <h2>{% translate "Invitation link" %}</h2>
+        <div class="card-head"><span class="tile-icon">{% include "components/icon.html" with name="link" %}</span><h2>{% translate "Invitation link" %}</h2></div>
         <p class="small">{% translate "Give this link to the person you invite. It is shown only once." %}</p>
         <p class="code mono">{{ shared_link }}</p>
       </section>
     {% endif %}
     {% if not home.is_archived %}{# Who may open an archived home waits until it is back (docs/adr/0089); taking access away does not. #}
-    <h2>{% translate "Invite someone" %}</h2>
-    <form method="post" action="{% url 'homes:invite' home_id=home.id %}" class="card">
+    <details class="fold"{% if invite_form.errors %} open{% endif %}>
+    <summary>{% include "components/icon.html" with name="plus" %}{% translate "Invite someone" %}</summary>
+    <form method="post" action="{% url 'homes:invite' home_id=home.id %}">
       {% csrf_token %}
       {% next_field %}
       {% include "components/form_errors.html" with form=invite_form only %}
@@ -37,14 +39,19 @@
       <button type="submit" class="button-block">{% translate "Invite" %}</button>
       <p class="small">{% if email_configured %}{% translate "The invitation is sent by email, with a link that works once." %} {% blocktranslate count days=invitation_days %}It expires after {{ days }} day.{% plural %}It expires after {{ days }} days.{% endblocktranslate %}{% else %}{% blocktranslate count days=invitation_days %}You'll get a one-time link, valid {{ days }} day.{% plural %}You'll get a one-time link, valid {{ days }} days.{% endblocktranslate %}{% endif %}</p>
     </form>
+    </details>
     {% endif %}
     {% if invitations %}
       <h2>{% translate "Pending invitations" %}</h2>
+      <ul class="card-list">
       {% for invitation in invitations %}
-        <section class="card">
-          <p class="row-title">{{ invitation.email }}</p>
-          <p class="row-text">{{ invitation.get_role_display }} · {% blocktranslate with date=invitation.expires_at|day %}until {{ date }}{% endblocktranslate %}</p>
-          <div class="button-row">
+        <li class="row row-wrap">
+          <span class="avatar" aria-hidden="true">{% include "components/icon.html" with name="mail" %}</span>
+          <span class="row-body">
+            <span class="row-title">{{ invitation.email }}</span>
+            <span class="row-text">{{ invitation.get_role_display }} · {% blocktranslate with date=invitation.expires_at|day %}until {{ date }}{% endblocktranslate %}</span>
+          </span>
+          <div class="row-actions">
             {% if not home.is_archived %}
             <form method="post" action="{% url 'homes:invitation-resend' home_id=home.id invitation_id=invitation.id %}">
               {% csrf_token %}
@@ -55,15 +62,17 @@
             <form method="post" action="{% url 'homes:invitation-revoke' home_id=home.id invitation_id=invitation.id %}">
               {% csrf_token %}
               {% next_field %}
-              <button type="submit" class="button-danger button-small">{% translate "Revoke" %}</button>
+              <button type="submit" class="button-secondary button-small">{% translate "Revoke" %}</button>
             </form>
           </div>
-        </section>
+        </li>
       {% endfor %}
+      </ul>
     {% endif %}
     {% if providers and not home.is_archived %}
-      <h2>{% translate "Sign-in" %}</h2>
-      <form method="post" action="{% url 'homes:required-provider' home_id=home.id %}" class="card">
+      <details class="fold"{% if provider_form.errors or required_provider %} open{% endif %}>
+      <summary>{% include "components/icon.html" with name="key" %}{% translate "Sign-in" %}</summary>
+      <form method="post" action="{% url 'homes:required-provider' home_id=home.id %}">
         {% csrf_token %}
         {% next_field %}
         {% include "components/form_errors.html" with form=provider_form only %}
@@ -71,10 +80,12 @@
         <p class="small">{% translate "Members must sign in through this provider. Set it while signed in through it." %}</p>
         <button type="submit" class="button-secondary button-block">{% translate "Save" %}</button>
       </form>
+      </details>
     {% endif %}
     {% if not home.is_archived %}
-      <h2>{% translate "Second factor" %}</h2>
-      <form method="post" action="{% url 'homes:required-second-factor' home_id=home.id %}" class="card">
+      <details class="fold"{% if second_factor_form.errors or home.requires_second_factor %} open{% endif %}>
+      <summary>{% include "components/icon.html" with name="shield" %}{% translate "Second factor" %}</summary>
+      <form method="post" action="{% url 'homes:required-second-factor' home_id=home.id %}">
         {% csrf_token %}
         {% next_field %}
         {% include "components/form_errors.html" with form=second_factor_form only %}
@@ -83,6 +94,7 @@
         {% translate "What counts as a second factor" as summary %}{% translate "An authenticator app or a passkey. Recovery codes alone do not count." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
         <button type="submit" class="button-secondary button-block">{% translate "Save" %}</button>
       </form>
+      </details>
     {% endif %}
   {% else %}
     {% if home.requires_second_factor %}<p class="small">{% translate "Members open this home only with a second factor on their account." %}</p>{% endif %}

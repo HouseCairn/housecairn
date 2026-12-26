@@ -3,13 +3,15 @@
 {% block head_title %}{% translate "Calendar" %}{% endblock head_title %}
 {% block extra_head %}{% load static %}<script src="{% static 'js/calendar.js' %}" defer></script>{% endblock extra_head %}
 {% block content %}
-  <h1>{% translate "Calendar" %}</h1>
+  {% translate "Calendar" as title %}{% include "components/page_title.html" with icon="calendar" title=title %}
   {% tab_bar "today" %}
   <nav class="seg" aria-label="{% translate 'Calendar views' %}">
     {% for name, label, url in views %}
       <a href="{{ url }}"{% if name == granularity %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </nav>
+  <details class="fold calendar-filters"{% if filters.room or filters.person or filters.priority %} open{% endif %}>
+  <summary>{% translate "Filter" %}</summary>
   <form method="get" class="filter-row" role="search" aria-label="{% translate 'Filter the calendar' %}">
     <input type="hidden" name="date" value="{{ anchor|date:'Y-m-d' }}">
     {% if filters.home %}<input type="hidden" name="home" value="{{ filters.home }}">{% endif %}
@@ -31,16 +33,17 @@
     </select>
     <button type="submit" class="button-secondary button-small">{% translate "Filter" %}</button>
   </form>
+  </details>
   <div class="calendar" id="calendar" role="region" aria-labelledby="calendar-title">
     <nav class="calendar-nav" aria-label="{% translate 'Period' %}">
-      <a class="button-secondary button-small" rel="prev" data-calendar="prev" href="{{ prev_url }}">{% translate "Previous" %}</a>
+      <a class="calendar-step" rel="prev" data-calendar="prev" href="{{ prev_url }}" title="{% translate 'Previous' %}">{% include "components/icon.html" with name="chevron" %}<span class="visually-hidden">{% translate "Previous" %}</span></a>
       <h2 id="calendar-title" aria-live="polite">
         {% if granularity == "week" %}{% blocktranslate with day=days.0.0|day %}Week of {{ day }}{% endblocktranslate %}
         {% elif granularity == "month" %}{{ anchor|date:"F Y" }}
         {% else %}{{ anchor|date:"Y" }}{% endif %}
       </h2>
-      <a class="button-secondary button-small" rel="next" data-calendar="next" href="{{ next_url }}">{% translate "Next" %}</a>
-      <a class="button-secondary button-small" data-calendar="today" href="{{ today_url }}">{% translate "Today" %}</a>
+      <a class="calendar-step calendar-step-next" rel="next" data-calendar="next" href="{{ next_url }}" title="{% translate 'Next' %}">{% include "components/icon.html" with name="chevron" %}<span class="visually-hidden">{% translate "Next" %}</span></a>
+      <a class="pill pill-sand calendar-today-link" data-calendar="today" href="{{ today_url }}">{% translate "Today" %}</a>
     </nav>
     {% if truncated %}<p class="card" role="status">{% translate "Too many tasks to show them all: narrow the range or use the filters." %}</p>{% endif %}
     {% if granularity == "week" %}
@@ -49,7 +52,7 @@
           <h3 id="day-{{ day|date:'Y-m-d' }}"{% if day == today %} aria-current="date"{% endif %}>{{ day|weekday_day }}{% if day == today %} · {% translate "Today" %}{% endif %}</h3>
           {% if rows %}
             <ul class="task-list">{% for entry in rows %}{% include "calendar/_entry.html" %}{% endfor %}</ul>
-          {% else %}<p class="small">{% translate "Nothing planned." %}</p>{% endif %}
+          {% else %}<p class="calendar-none">{% translate "Nothing planned." %}</p>{% endif %}
         </section>
       {% endfor %}
     {% elif granularity == "month" %}

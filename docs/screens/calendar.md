@@ -13,8 +13,8 @@ what is still to come for a task that repeats.
   tabs. The week lists
   each day with its tasks; the month adds a grid in which every day links to its week and says
   how many tasks it holds; the year counts the tasks of each month by status and links to it.
-- **Filters**: room, person, priority. A person is shown by their name, never by their email address.
-- **Previous, Next, Today** move by one period. With the focus inside the calendar, the left and
+- **Filter**: room, person, priority, folded under **Filter** (open while one is applied). A person is shown by their name, never by their email address.
+- **Previous, Next, Today** move by one period: a round button each way and a **Today** pill around the title of the period. With the focus inside the calendar, the left and
   right arrows do the same and `T` goes to today; the shortcuts work nowhere else on the page.
 - **Done** marks a task done in one tap; the calendar comes back to the same task, with the
   **Undo** banner at the bottom, as on [To do](today.md). A reader of a home sees its tasks but has no **Done** button.

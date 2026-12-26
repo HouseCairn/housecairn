@@ -4,7 +4,7 @@
 {% block extra_head %}<script src="{% static 'js/copy-secret.js' %}" defer></script>{% endblock extra_head %}
 {% block content %}
   {% url 'api-tokens:list' as parent %}{% back_link parent %}
-  <h1>{% translate "Your new API token" %}</h1>
+  {% translate "Your new API token" as title %}{% include "components/page_title.html" with icon="key" title=title %}
   <section class="card" role="status" aria-labelledby="new-token">
     <h2 id="new-token">{{ created.name }}</h2>
     <p><label for="token-value">{% translate "Copy it now: it is shown only once and cannot be found again." %}</label>

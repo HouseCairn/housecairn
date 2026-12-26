@@ -380,17 +380,17 @@ class TestScreen:
             assert shown in page
         for hidden in (raw, token.digest):
             assert hidden not in page
-        assert 'data-label="Last used"' in page
+        assert "Last used: " in page
 
-    def test_the_action_cell_has_a_label_so_that_a_phone_draws_it(
+    def test_a_token_is_a_row_whose_action_is_at_its_end(
         self, web: Client, alice: User, alice_home: Home
     ) -> None:
-        # Under 56 rem `.table-stack td:not([data-label])` is not drawn: no label, no Revoke.
+        # A list of rows, not a table: the same on a phone and on a computer, Revoke at the end.
         services.issue_token(alice, name="Dashboard", scopes=["read"], homes=[alice_home])
         page = web.get(reverse("api-tokens:list")).content.decode()
-        cells = re.findall(r"<td([^>]*)>(?=<a[^>]*/revoke/)", page)
-        assert len(cells) == 1
-        assert 'data-label="Actions"' in cells[0]
+        assert "<table" not in page
+        rows = re.findall(r'<div class="row-actions"><a[^>]*/revoke/', page)
+        assert len(rows) == 1
 
     def test_the_list_speaks_french_to_a_french_reader(self, alice: User, alice_home: Home) -> None:
         services.issue_token(alice, name="Dashboard", scopes=["read", "write"], homes=[alice_home])

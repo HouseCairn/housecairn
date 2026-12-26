@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Edit the connected app" %}{% endblock head_title %}
 {% block content %}
   {% url 'api-tokens:list' as parent %}{% back_link parent %}
-  <h1>{% translate "Edit the connected app" %}</h1>
+  {% translate "Edit the connected app" as title %}{% include "components/page_title.html" with icon="phone" title=title %}
   <form method="post" class="card" novalidate>
     {% csrf_token %}
     {% next_field %}

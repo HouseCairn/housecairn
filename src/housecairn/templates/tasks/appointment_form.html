@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Appointment" %}{% endblock head_title %}
 {% block content %}
   {% url 'tasks:detail' home_id=home.id task_id=task.id as parent %}{% back_link parent task.title %}
-  <h1>{% translate "Appointment" %}</h1>
+  {% translate "Appointment" as title %}{% include "components/page_title.html" with icon="calendar" title=title %}
   <form method="post" class="card">
     {% csrf_token %}
     {% next_field %}

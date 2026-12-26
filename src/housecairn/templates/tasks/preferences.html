@@ -4,7 +4,7 @@
 {% block content %}
   {% url 'index' as parent %}{% back_link parent %}
   {% translate "Display preferences" as title %}{% include "components/page_title.html" with icon="sliders" title=title %}
-  <p class="small">{% translate "Only for you." %}</p>
+  <p class="lead">{% translate "Only for you." %}</p>
   <form method="post" novalidate>
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
@@ -14,12 +14,12 @@
       {{ form.today_group.errors }}
       {% for radio in form.today_group %}<p><label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>{{ radio.tag }}</p>{% endfor %}
     </fieldset>
-    <p>{{ form.horizon_days.errors }}<label for="{{ form.horizon_days.id_for_label }}">{{ form.horizon_days.label }}</label>{{ form.horizon_days }}</p>
+    <div class="card"><p>{{ form.horizon_days.errors }}<label for="{{ form.horizon_days.id_for_label }}">{{ form.horizon_days.label }}</label>{{ form.horizon_days }}</p></div>
     <fieldset class="pref-group">
       <legend>{% translate "Sections" %}</legend>
       {% for field in sections %}<p>{{ field.errors }}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</p>{% endfor %}
     </fieldset>
-    <p>{{ form.language.errors }}<label for="{{ form.language.id_for_label }}">{{ form.language.label }}</label>{{ form.language }}<span class="small">{{ form.language.help_text }}</span></p>
-    <button type="submit" class="button-block">{% translate "Save" %}</button>
+    <div class="card"><p>{{ form.language.errors }}<label for="{{ form.language.id_for_label }}">{{ form.language.label }}</label>{{ form.language }}<span class="small">{{ form.language.help_text }}</span></p></div>
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
 {% endblock content %}

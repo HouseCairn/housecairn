@@ -437,6 +437,9 @@ msgstr "Ajouter un article"
 msgid "It will be linked to %(name)s."
 msgstr "Il sera lié à %(name)s."
 
+msgid "More details"
+msgstr "Plus de détails"
+
 msgid "Save"
 msgstr "Enregistrer"
 

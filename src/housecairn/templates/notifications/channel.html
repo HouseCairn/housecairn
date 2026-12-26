@@ -3,7 +3,7 @@
 {% block head_title %}{{ channel.name }}{% endblock head_title %}
 {% block content %}
   {% url 'notifications:index' as parent %}{% translate "Notifications" as label %}{% back_link parent label %}
-  <h1>{{ channel.name }}</h1>
+  {% include "components/page_title.html" with icon="bell" title=channel.name %}
   <p class="small">{% blocktranslate with service=channel.service scheme=channel.scheme %}{{ service }} ({{ scheme }}). The address is kept encrypted and is never shown again: to change it, delete this channel and add another.{% endblocktranslate %}</p>
   <form method="post" class="card" novalidate>
     {% csrf_token %}
@@ -18,6 +18,6 @@
   {% include "notifications/_test_status.html" %}
   <form method="post" action="{% url 'notifications:delete' channel_id=channel.id %}">
     {% csrf_token %}
-    <button type="submit" class="button-danger button-block">{% translate "Delete the channel" %}</button>
+    <button type="submit" class="danger-link">{% include "components/icon.html" with name="trash" %}{% translate "Delete the channel" %}</button>
   </form>
 {% endblock content %}

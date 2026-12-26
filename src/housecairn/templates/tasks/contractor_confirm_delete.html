@@ -3,8 +3,8 @@
 {% block head_title %}{% translate "Delete" %}{% endblock head_title %}
 {% block content %}
   {% url 'tasks:contractor-detail' home_id=home.id contractor_id=contractor.id as parent %}{% back_link parent contractor.name %}
-  <h1>{% blocktranslate with name=contractor.name %}Delete {{ name }}?{% endblocktranslate %}</h1>
-  <form method="post" class="card">
+  {% blocktranslate with name=contractor.name asvar title %}Delete {{ name }}?{% endblocktranslate %}{% include "components/page_title.html" with icon="trash" title=title danger=True %}
+  <form method="post" class="card confirm">
     {% csrf_token %}
     {% next_field %}
     <p>{% translate "The contractor is deleted. The tasks that named them stay, without a contractor." %}</p>

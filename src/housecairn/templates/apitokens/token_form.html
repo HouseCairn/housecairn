@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "New API token" %}{% endblock head_title %}
 {% block content %}
   {% url 'api-tokens:list' as parent %}{% back_link parent %}
-  <h1>{% translate "New API token" %}</h1>
+  {% translate "New API token" as title %}{% include "components/page_title.html" with icon="key" title=title %}
   <p class="small">{% translate "The token is shown once, right after you create it." %}</p>
   <form method="post" class="card" novalidate>
     {% csrf_token %}

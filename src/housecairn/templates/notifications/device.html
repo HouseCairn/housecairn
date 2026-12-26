@@ -3,7 +3,7 @@
 {% block head_title %}{{ device.name }}{% endblock head_title %}
 {% block content %}
   {% url 'notifications:index' as parent %}{% translate "Notifications" as label %}{% back_link parent label %}
-  <h1>{{ device.name }}</h1>
+  {% include "components/page_title.html" with icon="phone" title=device.name %}
   <p class="small">{% blocktranslate with service=device.service %}Sent through the push service of {{ service }}. It sees when one is sent and its size, not what it says.{% endblocktranslate %}</p>
   <form method="post" class="card" novalidate>
     {% csrf_token %}
@@ -17,6 +17,6 @@
   </form>
   <form method="post" action="{% url 'notifications:device-delete' device_id=device.id %}">
     {% csrf_token %}
-    <button type="submit" class="button-danger button-block">{% translate "Stop notifications on this device" %}</button>
+    <button type="submit" class="danger-link">{% include "components/icon.html" with name="trash" %}{% translate "Stop notifications on this device" %}</button>
   </form>
 {% endblock content %}

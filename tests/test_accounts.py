@@ -36,7 +36,7 @@ class TestSignIn:
         response = client.get(reverse("account_login"))
         assert response.status_code == 200
         assert "css/tokens.css" in response.text
-        assert 'class="content auth-panel"' in response.text
+        assert 'class="content account-page auth-panel"' in response.text
         assert 'id="passkey_login"' not in response.text
 
     def test_sign_in_with_email(self, client: Client, alice: User) -> None:
