@@ -483,6 +483,7 @@ msgstr "Supprimer %(name)s ?"
 msgid "Cancel"
 msgstr "Annuler"
 
+#, python-format
 msgid "Retired on %(date)s"
 msgstr "Retiré le %(date)s"
 

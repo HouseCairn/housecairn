@@ -383,6 +383,7 @@ def leaving(browser: Browser, base: str) -> None:
 
     open_form(f"{home}items/")
     page.locator("[data-item-list] a", has_text="Espresso machine").click()
+    page.locator("summary", has_text="More actions").click()  # the fold of the item
     page.locator("a", has_text="Edit the item").click()
     page.wait_for_url(re.compile(r".*/edit/.*"))
     page.wait_for_load_state("load")
