@@ -58,6 +58,7 @@ supplier-form
 task-files
 qr-labels
 qr-label
+logbook
 reports
 report-form
 report

@@ -111,6 +111,7 @@ INSTALLED_APPS = [
     "housecairn.notifications",
     "housecairn.calendar",
     "housecairn.labels",
+    "housecairn.logbook",
     "housecairn.barcodes",
     "housecairn.reports",
     "housecairn.guide",

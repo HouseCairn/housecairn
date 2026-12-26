@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% if usage %}{{ usage_label }}{% else %}{% translate "Logbook (PDF)" %}{% endif %}{% endblock head_title %}
+{% block content %}
+  {% if usage %}
+    {% url 'logbook:make' home_id=home.id as parent %}{% back_link parent %}
+    <h1>{{ usage_label }}</h1>
+    {% if room or item %}<p class="small">{% if item %}{{ item.name }} · {{ item.room.name }}{% else %}{{ room.name }}{% endif %}</p>{% endif %}
+    <form method="post" class="card" novalidate>
+      {% csrf_token %}
+      {% next_field %}
+      {% include "components/form_errors.html" with form=form only %}
+      {{ form.usage }}{{ form.room }}{{ form.item }}
+      {% if usage == "year" %}{% include "tasks/_field.html" with field=form.year %}{% endif %}
+      {% if usage == "claim" %}{% include "tasks/_field.html" with field=form.damage %}{% endif %}
+      {% include "tasks/_field.html" with field=form.personal %}
+      <div class="form-submit"><button type="submit" class="button-block">{% translate "Make the PDF" %}</button></div>
+    </form>
+  {% else %}
+    {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
+    <h1>{% translate "Logbook (PDF)" %}</h1>
+    <p class="small">{% translate "One PDF to hand over; personal details stay out unless you ask." %}</p>
+    <div class="list">
+      {% for code, label in usages %}
+        <a class="row" href="{% url 'logbook:make' home_id=home.id %}?usage={{ code }}">
+          <span class="row-body"><span class="row-title">{{ label }}</span></span>
+          {% include "components/icon.html" with name="chevron" class="chevron" %}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock content %}

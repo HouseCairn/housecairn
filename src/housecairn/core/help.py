@@ -173,6 +173,7 @@ HELP_PAGES: dict[str, str] = {
     "labels:detail": "screens/qr-label/",
     "labels:regenerate": "screens/qr-label/",
     "labels:revoke": "screens/qr-label/",
+    "logbook:make": "screens/logbook/",
     "reports:list": "screens/reports/",
     "reports:create": "screens/report-form/",
     "reports:detail": "screens/report/",

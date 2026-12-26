@@ -19,7 +19,7 @@ actions are one row of buttons, each as wide as its text,
 going on to a second line when it must: **Edit the item**, which opens the
 [item form](item-form.md), the QR label, **Replace**, which opens the
 [replace form](item-replace.md) (members and managers, not for an item already retired),
-and **Report a problem**.
+**Report a problem** and **Prepare a claim file**.
 
 Below the card, in this order:
 
@@ -57,7 +57,8 @@ View-only members see the section and none of the buttons.
 when there is none, for members who may write. View-only members see the label and
 print it. **Report a problem** opens the [report form](report-form.md) with the
 **Where?** list already filled in with this item; every member sees it, view-only
-members included.
+members included. **Prepare a claim file** opens the [logbook](logbook.md#claim-file) on a claim
+file for this item alone; every member sees it too, and the example home has none.
 
 **Delete the item** (in the edit form) asks for confirmation, then leads to the room
 of the item. The link at the top leads back to the screen the item was opened from,

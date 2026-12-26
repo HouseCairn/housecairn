@@ -9,7 +9,7 @@ The parts, in this order:
 
 - the **type** and the **notes** of the room, then one row of actions, each button as wide
   as its text and the row going on to a second line when it must: **Edit the room**, the
-  [QR label](qr-label.md) and **Report a problem**;
+  [QR label](qr-label.md), **Report a problem** and **Prepare a claim file**;
 - **To do here**: the open tasks of the room, oldest date first, with **Add a task** and
   **Add common tasks**, which opens the [library of templates](task-templates.md) with this
   room already chosen;
@@ -38,7 +38,9 @@ from the API.
 when there is none, for members who may write. View-only members see the label and
 print it. **Report a problem** opens the [report form](report-form.md) with the
 **Where?** list already filled in with this room; every member sees it, view-only
-members included.
+members included. **Prepare a claim file** opens the [logbook](logbook.md#claim-file) on a claim
+file for this room, its equipment and what was done there; every member sees it too, and the
+example home has none.
 
 The link at the top leads back to the screen the room was opened from, and to the
 list of rooms otherwise. A task or an item added from this page comes back to it.
