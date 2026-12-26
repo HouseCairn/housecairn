@@ -22,6 +22,7 @@ from housecairn.homes.models import Home
 from housecairn.rooms import conf
 from housecairn.rooms import services as room_services
 from housecairn.rooms.models import Item, Room
+from housecairn.sync import rows as sync_rows
 from housecairn.tasks import services
 from housecairn.tasks.models import (
     MAX_ATTACHMENTS_PER_TASK,
@@ -100,6 +101,15 @@ class TestTargets:
         with pytest.raises(ValidationError):
             services.add_attachment(alice, None, item=owner_item, upload=upload(PDF))
         services.add_attachment(alice, owner_task, upload=upload(PDF))
+
+    def test_the_count_limit_does_not_mix_the_targets(
+        self, alice: User, alice_home: Home, owner_room: Room, owner_item: Item
+    ) -> None:
+        other = room_services.create_item(alice, owner_room, name="Other item")
+        for _ in range(MAX_ATTACHMENTS_PER_TASK):
+            services.add_attachment(alice, None, item=owner_item, upload=upload(PDF))
+        services.add_attachment(alice, None, home=alice_home, upload=upload(PDF))
+        services.add_attachment(alice, None, item=other, upload=upload(PDF))
 
     def test_an_item_of_another_home_is_refused(
         self, alice: User, alice_home: Home, bob: User, bob_home: Home
@@ -471,3 +481,32 @@ class TestWayOut:
         assert by_id[str(item_paper.id)]["task"] is None
         assert by_id[str(home_paper.id)]["item"] is None
         assert archive.read(by_id[str(item_paper.id)]["file"]) == PDF
+
+    def test_the_file_of_a_task_deleted_from_a_phone_is_not_exported(
+        self, client: Client, alice: User, alice_home: Home, owner_task: Task
+    ) -> None:
+        gone = services.add_attachment(alice, owner_task, upload=upload(PDF, "gone.pdf"))
+        kept = services.add_attachment(alice, None, home=alice_home, upload=upload(PDF))
+        sync_rows.soft_delete(owner_task)
+        assert Attachment.objects.filter(id=gone.id).exists()
+        client.force_login(alice)
+        response = client.post(reverse("homes:export", kwargs={"home_id": alice_home.id}))
+        streamed = b"".join(response.streaming_content)  # type: ignore[attr-defined]
+        archive = zipfile.ZipFile(io.BytesIO(streamed))
+        ids = {a["id"] for a in export_data(archive)["attachments"]}
+        assert str(gone.id) not in ids
+        assert str(kept.id) in ids
+        assert not [n for n in archive.namelist() if "gone" in n]
+
+    def test_the_file_of_an_item_deleted_from_a_phone_is_not_exported(
+        self, client: Client, alice: User, alice_home: Home, owner_item: Item
+    ) -> None:
+        gone = services.add_attachment(alice, None, item=owner_item, upload=upload(PDF, "gone.pdf"))
+        sync_rows.soft_delete(owner_item)
+        assert Attachment.objects.filter(id=gone.id).exists()
+        client.force_login(alice)
+        response = client.post(reverse("homes:export", kwargs={"home_id": alice_home.id}))
+        streamed = b"".join(response.streaming_content)  # type: ignore[attr-defined]
+        archive = zipfile.ZipFile(io.BytesIO(streamed))
+        ids = {a["id"] for a in export_data(archive)["attachments"]}
+        assert str(gone.id) not in ids

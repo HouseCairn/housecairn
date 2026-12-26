@@ -18,7 +18,8 @@ sync (ADR 0077, 0085). A second model for papers would have doubled each of thes
 ## Decision
 
 **A paper is an `Attachment`.** The table gains three columns and two rules; nothing else about
-files changes, and no new route serves a file.
+files changes. The new `papers` route serves the same files through the same response
+(`files.attachment_response`) and under the same rights as `attachments`.
 
 - **Target.** `task` becomes optional and `item` is added. A paper is of one task (and, as its
   proof, of one of its occurrences), or of one piece of equipment, or of neither, which is the
@@ -42,8 +43,10 @@ files changes, and no new route serves a file.
   of another home is refused.
 - **The way out.** The files of a piece of equipment are erased with it, and with the room that
   holds it (`rooms.services` calls `tasks.services.erase_papers_of_items`, once the deletion
-  is committed, as for a task). The export holds the new columns; they are optional in the
-  published schema and take their empty value for an archive of before
+  is committed, as for a task). The export holds the new columns, and only the papers whose
+  task and piece of equipment are still there (a file of a task or an item deleted from a
+  phone stays on the disk, and is not exported, so it never comes back as a paper of the
+  home); the columns are optional in the published schema and take their empty value for an archive of before
   (`homes.archive_versions.ADDED`). The sync rows carry them as fields; a phone that does not
   know them ignores them (protocol section 4).
 
@@ -56,5 +59,6 @@ files changes, and no new route serves a file.
   `item` and a `task` that may be null; an upload with neither is a paper of the home. Making
   `task` nullable in `attachments` would have broken a client that reads it as always set (the
   contract check of ADR 0096 says so).
-- Only the web erases the files of equipment it deletes. Whether an item deleted by a phone
-  leaves its papers on the disk until the home goes was not checked.
+- Only the web erases the files of equipment it deletes. An item deleted by a phone leaves
+  its papers on the disk until the home is deleted (checked: the sync deletes the row only);
+  erasing them when such a deletion is applied is for a later sync lot.

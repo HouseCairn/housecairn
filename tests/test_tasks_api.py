@@ -674,6 +674,7 @@ class TestAttachments:
                 "file": upload(b"MZ\x90\x00", "evil.pdf", "application/pdf"),
             },
             {"task": str(owner_task.id)},
+            {"file": upload(PDF)},
             {"task": str(other.id), "occurrence": str(owner_occurrence.id), "file": upload(PDF)},
         ):
             assert client_of_alice.post(address, data, format="multipart").status_code == 400, data
