@@ -108,6 +108,8 @@ The sentence shown for an entry is the one of `labels.py`. A sign-in with a seco
 | `photo.deleted` | home | A photo was deleted from a room or an item: the same. |
 | `attachment.added` | home | A file was added to a task: the title of the task, not the name of the file. |
 | `attachment.deleted` | home | A file was deleted from a task: the title of the task. |
+| `paperless.turned_on` | home | A manager turned on the documents from Paperless-ngx. The address of Paperless is not kept in the log. |
+| `paperless.turned_off` | home | A manager turned them off. |
 | `calendar.feed_created` | home or instance | A calendar feed was created: whether it covers one home or all of them. Home scope for a feed of one home, instance scope for the combined feed. The address is not kept. |
 | `calendar.feed_regenerated` | home or instance | A calendar feed was given a new address: the same. |
 | `calendar.feed_revoked` | home or instance | A calendar feed was revoked: the same. |

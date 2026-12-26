@@ -99,6 +99,7 @@ jobs:
           tests/test_project_reception.py tests/test_household_and_contractors.py
           tests/test_logbook.py
           tests/test_task_usage.py
+          tests/test_paperless.py
 
   tests-postgresql:
     name: Tests (PostgreSQL)

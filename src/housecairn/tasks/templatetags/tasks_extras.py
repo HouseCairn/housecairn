@@ -12,7 +12,7 @@ from django.utils.translation import ngettext
 from housecairn.accounts.names import person_name
 from housecairn.core import navigation
 from housecairn.rooms.models import Item, Room
-from housecairn.tasks import durations, in_place, markup, usage
+from housecairn.tasks import durations, in_place, markup, paperless, usage
 from housecairn.tasks.models import (
     OPEN_STATUSES,
     Attachment,
@@ -35,6 +35,15 @@ def item_papers(item: Item) -> list[Attachment]:
 def home_papers(home: Any) -> list[Attachment]:
     """The papers of the home itself, neither of a task nor of a piece of equipment (ADR 0106)."""
     return list(Attachment.objects.filter(home=home, task__isnull=True, item__isnull=True)[:50])
+
+
+@register.simple_tag
+def paperless_papers(home: Any, item: Item | None = None) -> list[tuple[Any, str]]:
+    """The documents of Paperless-ngx kept as papers of `item`, or of the home itself, each
+    with the link of its page in Paperless (docs/adr/0114)."""
+    rows = paperless.documents_of(home).filter(item=item)[:50]
+    connection = paperless.connection_of(home) if rows else None
+    return [(row, paperless.document_url(connection, row)) for row in rows]
 
 
 @register.filter

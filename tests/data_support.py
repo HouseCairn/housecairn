@@ -21,6 +21,7 @@ from housecairn.projects.models import ProjectLink
 from housecairn.reports import services as report_services
 from housecairn.rooms import services as room_services
 from housecairn.stock import services as stock_services
+from housecairn.tasks import paperless as task_paperless
 from housecairn.tasks import services as task_services
 from housecairn.tasks import usage as task_usage
 from housecairn.tasks.models import TaskMaterial
@@ -179,6 +180,10 @@ def fill_home(owner: User, member: User, home: Home) -> dict[str, Any]:
     )
     task_usage.record_reading(owner, by_use, value=Decimal("1200"))
     task_usage.record_reading(owner, by_use, value=Decimal("1250.50"), key="sensor-1")
+    # Documents of Paperless-ngx kept as papers (docs/adr/0114).
+    task_paperless.set_connection(owner, home, enabled=True, url="https://paperless.example.com")
+    task_paperless.receive(owner, home, document=12, target=str(item.id), title="Invoice")
+    task_paperless.receive(owner, home, document=13, target=str(home.id), kind="warranty")
     home_services.invite(owner, home, email="new@example.com", role="member", delivery=NO_DELIVERY)
     return {
         "room": room,

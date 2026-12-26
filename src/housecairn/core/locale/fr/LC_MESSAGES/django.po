@@ -120,6 +120,9 @@ msgstr "Étiquettes QR"
 msgid "Print stickers"
 msgstr "Imprimer des autocollants"
 
+msgid "Documents kept in Paperless"
+msgstr "Documents rangés dans Paperless"
+
 msgid "My homes"
 msgstr "Mes logements"
 

@@ -121,8 +121,8 @@ msgstr "`stock_items`, `stock_suppliers`, `stock_movements`. La quantité en sto
 msgid "`tasks`"
 msgstr "`tasks`"
 
-msgid "`contractors`, `tasks`, `task_materials`, `occurrences` (the history: done, skipped, planned), `stock_draws`, `usage_readings` (the readings of the counter of a task by use, the 1 000 latest of each task), `attachments`."
-msgstr "`contractors`, `tasks`, `task_materials`, `occurrences` (l'historique : faites, passées, prévues), `stock_draws`, `usage_readings` (les relevés du compteur d'une tâche selon l'usage, les 1 000 derniers de chaque tâche), `attachments`."
+msgid "`contractors`, `tasks`, `task_materials`, `occurrences` (the history: done, skipped, planned), `stock_draws`, `usage_readings` (the readings of the counter of a task by use, the 1 000 latest of each task), `attachments`, `paperless_connections` (whether the home receives documents from Paperless-ngx, and its address), `paperless_documents` (the numbers of the documents of Paperless kept as papers, never their files)."
+msgstr "`contractors`, `tasks`, `task_materials`, `occurrences` (l'historique : faites, passées, prévues), `stock_draws`, `usage_readings` (les relevés du compteur d'une tâche selon l'usage, les 1 000 derniers de chaque tâche), `attachments`, `paperless_connections` (si le logement reçoit les documents de Paperless-ngx, et son adresse), `paperless_documents` (les numéros des documents de Paperless gardés comme papiers, jamais leurs fichiers)."
 
 msgid "`projects`"
 msgstr "`projects`"

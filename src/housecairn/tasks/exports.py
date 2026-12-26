@@ -8,12 +8,14 @@ not exported; a restore makes them again from the image.
 from typing import Any
 
 from housecairn.homes import csv_export, exports
-from housecairn.tasks import costs, recurrence, services
+from housecairn.tasks import costs, paperless, recurrence, services
 from housecairn.tasks.models import (
     Attachment,
     Contractor,
     MaterialDraw,
     Occurrence,
+    PaperlessConnection,
+    PaperlessDocument,
     Task,
     TaskMaterial,
     UsageReading,
@@ -81,5 +83,14 @@ def register() -> None:
             # back as a paper of the home, which `task` and `item` being null would make of it.
             rows=services.attachments_of,
             files=(exports.FileSpec("file", "attachments", thumbnail="thumbnail", documents=True),),
+        ),
+        # Paperless-ngx (docs/adr/0114): whether the home receives its documents, and the
+        # numbers of those kept as papers. The phone reads neither.
+        exports.Section("paperless_connections", PaperlessConnection, synced=False),
+        exports.Section(
+            "paperless_documents",
+            PaperlessDocument,
+            rows=paperless.documents_of,
+            synced=False,
         ),
     )

@@ -30,6 +30,42 @@ msgstr "**Home Assistant** : l'[application Home Assistant](https://github.com/H
 msgid "**Notifications**: reminders go to the services people already read, through [Apprise](https://github.com/caronc/apprise): more than a hundred services, each one reviewed, from Telegram, Signal and Matrix to ntfy, SMS gateways and email (see [Notifications](../guides/notifications.md)). Home Assistant is not one of them: it would need a Home Assistant token."
 msgstr "**Notifications** : les rappels vont aux services que chacun lit déjà, par [Apprise](https://github.com/caronc/apprise) : plus d'une centaine de services, chacun examiné, de Telegram, Signal et Matrix à ntfy, aux passerelles SMS et à l'e-mail (voir [Notifications](../guides/notifications.md)). Home Assistant n'en fait pas partie : il demanderait un jeton Home Assistant."
 
-msgid "**Paperless-ngx** (documents) and **Sure** (actual spending): planned."
-msgstr "**Paperless-ngx** (documents) et **Sure** (dépenses réelles) : prévus."
+msgid "**Paperless-ngx**: a workflow of Paperless sends each document it adds or changes to HouseCairn, which keeps it as a paper of a piece of equipment or of the home: its number, its title and its type, never the file. HouseCairn holds no Paperless token and never calls Paperless; the link of a paper opens the document there. Set up below, [ADR 0114](../adr/0114-documents-of-paperless-ngx-pushed-by-a-workflow.md)."
+msgstr "**Paperless-ngx** : un workflow de Paperless envoie à HouseCairn chaque document qu'il ajoute ou modifie, et HouseCairn le garde comme papier d'un équipement ou du logement : son numéro, son titre et son type, jamais le fichier. HouseCairn ne détient aucun jeton de Paperless et n'appelle jamais Paperless ; le lien d'un papier ouvre le document là-bas. Mise en place ci-dessous, [ADR 0114](../adr/0114-documents-of-paperless-ngx-pushed-by-a-workflow.md)."
+
+msgid "**Sure** (actual spending): planned."
+msgstr "**Sure** (dépenses réelles) : prévu."
+
+msgid "Paperless-ngx"
+msgstr "Paperless-ngx"
+
+msgid "What it takes, once, for a home (Paperless-ngx 2.x, with workflows and their webhook action):"
+msgstr "Ce qu'il faut, une fois, pour un logement (Paperless-ngx 2.x, avec les workflows et leur action webhook) :"
+
+msgid "**In HouseCairn**, a manager opens **More › Advanced settings › Paperless-ngx**, gives the address of Paperless (for example `https://paperless.example.com`), ticks **Receive documents from Paperless-ngx** and saves. The page then shows the address of the webhook."
+msgstr "**Dans HouseCairn**, un gestionnaire ouvre **Plus › Réglages avancés › Paperless-ngx**, indique l'adresse de Paperless (par exemple `https://paperless.example.com`), coche **Recevoir les documents de Paperless-ngx** et enregistre. La page montre alors l'adresse du webhook."
+
+msgid "**An API token** for this home, with **Post events** only ([API tokens](../screens/api-tokens.md)): it lets Paperless send documents and read nothing of the home."
+msgstr "**Un jeton d'API** pour ce logement, avec **Envoi d'événements** seulement ([jetons d'API](../screens/api-tokens.md)) : il laisse Paperless envoyer des documents sans rien lire du logement."
+
+msgid "**In Paperless**, a custom field named `HouseCairn`, of type URL. On a document, paste the address of the sheet of the piece of equipment, or of the home, as your browser shows it (`https://housecairn.example.com/h/<home id>/items/<item id>/`); the id of either works too."
+msgstr "**Dans Paperless**, un champ personnalisé nommé `HouseCairn`, de type URL. Sur un document, collez l'adresse de la fiche de l'équipement, ou du logement, telle que votre navigateur l'affiche (`https://housecairn.example.com/h/<home id>/items/<item id>/`) ; l'identifiant de l'un ou de l'autre convient aussi."
+
+msgid "**In Paperless**, a workflow with the triggers **Document added** and **Document updated** (a filter on the custom field `HouseCairn` keeps the other documents out), and one action **Webhook**:"
+msgstr "**Dans Paperless**, un workflow avec les déclencheurs **Document ajouté** et **Document mis à jour** (un filtre sur le champ personnalisé `HouseCairn` écarte les autres documents), et une action **Webhook** :"
+
+msgid "URL: the address the page of step 1 shows, `https://housecairn.example.com/api/v1/homes/<home id>/paperless/webhook/`;"
+msgstr "URL : l'adresse que montre la page de l'étape 1, `https://housecairn.example.com/api/v1/homes/<home id>/paperless/webhook/` ;"
+
+msgid "**Use parameters**, sent as JSON: `document` = `{{ doc_id }}`, `title` = `{{ doc_title }}`, `target` = `{{ custom_fields | get_cf_value(\"HouseCairn\", \"\") }}`, and, if you want, `kind` (`invoice`, `manual`, `warranty`, `proof` or `other`; anything else is left unset);"
+msgstr "**Utiliser des paramètres**, envoyés en JSON : `document` = `{{ doc_id }}`, `title` = `{{ doc_title }}`, `target` = `{{ custom_fields | get_cf_value(\"HouseCairn\", \"\") }}` et, si vous voulez, `kind` (`invoice`, `manual`, `warranty`, `proof` ou `other` ; toute autre valeur reste sans type) ;"
+
+msgid "header `Authorization` = `Bearer ` followed by the token of step 2;"
+msgstr "en-tête `Authorization` = `Bearer ` suivi du jeton de l'étape 2 ;"
+
+msgid "**Include document** off: HouseCairn refuses a file."
+msgstr "**Inclure le document** désactivé : HouseCairn refuse un fichier."
+
+msgid "A document sent again is the same paper: its title, type and place follow Paperless, and nothing is added. A document with no `HouseCairn` field, or with the address of another home, is refused (400) and leaves nothing. Paperless must reach HouseCairn by its own address, not through the sidebar of Home Assistant; if Paperless refuses to call a local address, see its settings `PAPERLESS_WEBHOOKS_ALLOW_INTERNAL_REQUESTS` and `PAPERLESS_WEBHOOKS_ALLOWED_PORTS`. Taking a paper away in HouseCairn leaves the document in Paperless; a document deleted in Paperless stays as a paper until it is taken away in HouseCairn, since Paperless sends nothing on deletion."
+msgstr "Un document envoyé de nouveau reste le même papier : son titre, son type et sa place suivent Paperless, et rien ne s'ajoute. Un document sans champ `HouseCairn`, ou avec l'adresse d'un autre logement, est refusé (400) et ne laisse rien. Paperless doit joindre HouseCairn par sa propre adresse, pas par la barre latérale de Home Assistant ; si Paperless refuse d'appeler une adresse locale, voyez ses réglages `PAPERLESS_WEBHOOKS_ALLOW_INTERNAL_REQUESTS` et `PAPERLESS_WEBHOOKS_ALLOWED_PORTS`. Retirer un papier dans HouseCairn laisse le document dans Paperless ; un document supprimé dans Paperless reste un papier jusqu'à ce qu'on le retire dans HouseCairn, car Paperless n'envoie rien à la suppression."
 

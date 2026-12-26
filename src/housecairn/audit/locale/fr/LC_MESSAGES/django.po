@@ -167,6 +167,12 @@ msgstr "Fichier ajouté à la tâche %(title)s"
 msgid "File deleted from the task %(title)s"
 msgstr "Fichier supprimé de la tâche %(title)s"
 
+msgid "Documents from Paperless-ngx turned on"
+msgstr "Documents de Paperless-ngx activés"
+
+msgid "Documents from Paperless-ngx turned off"
+msgstr "Documents de Paperless-ngx désactivés"
+
 msgid "Calendar feed created"
 msgstr "Flux de calendrier créé"
 

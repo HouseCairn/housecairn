@@ -228,6 +228,15 @@ msgstr "Non précisé"
 msgid "Choose at least one file."
 msgstr "Choisissez au moins un fichier."
 
+msgid "Receive documents from Paperless-ngx"
+msgstr "Recevoir les documents de Paperless-ngx"
+
+msgid "Address of Paperless-ngx"
+msgstr "Adresse de Paperless-ngx"
+
+msgid "The papers link to it."
+msgstr "Les papiers y renvoient."
+
 msgid "Language"
 msgstr "Langue"
 
@@ -751,6 +760,40 @@ msgstr "pièce jointe"
 msgid "attachments"
 msgstr "pièces jointes"
 
+msgid "receive documents from Paperless-ngx"
+msgstr "recevoir les documents de Paperless-ngx"
+
+msgid "address of Paperless-ngx"
+msgstr "adresse de Paperless-ngx"
+
+msgid "Paperless-ngx connection"
+msgstr "connexion à Paperless-ngx"
+
+msgid "Paperless-ngx connections"
+msgstr "connexions à Paperless-ngx"
+
+msgid "Paperless document"
+msgstr "document Paperless"
+
+msgid "Paperless documents"
+msgstr "documents Paperless"
+
+msgid "Give the address of Paperless-ngx to turn it on."
+msgstr "Indiquez l'adresse de Paperless-ngx pour l'activer."
+
+msgid "Give the address of a piece of equipment of this home, or of the home."
+msgstr "Indiquez l'adresse d'un équipement de ce logement, ou du logement."
+
+#, python-format
+msgid "At most %(max)d papers for one task, one piece of equipment or the home."
+msgstr "%(max)d papiers au plus pour une tâche, un équipement ou le logement."
+
+msgid "Paperless-ngx settings saved."
+msgstr "Réglages de Paperless-ngx enregistrés."
+
+msgid "Paper taken away. The document stays in Paperless-ngx."
+msgstr "Papier retiré. Le document reste dans Paperless-ngx."
+
 #, python-format
 msgid "Next time: %(n)s day after the last time."
 msgid_plural "Next time: %(n)s days after the last time."
@@ -866,10 +909,6 @@ msgstr "Cette fois n'appartient pas à cette tâche."
 
 msgid "This type of paper is not offered."
 msgstr "Ce type de papier n'est pas proposé."
-
-#, python-format
-msgid "At most %(max)d papers for one task, one piece of equipment or the home."
-msgstr "%(max)d papiers au plus pour une tâche, un équipement ou le logement."
 
 #, python-format
 msgid "What you need: %(list)s."
@@ -1240,6 +1279,13 @@ msgctxt "reported problem"
 msgid "Photo"
 msgstr "Photo"
 
+#, python-format
+msgid "Document %(number)s"
+msgstr "Document %(number)s"
+
+msgid "Take away"
+msgstr "Retirer"
+
 msgid "Papers"
 msgstr "Papiers"
 
@@ -1386,6 +1432,46 @@ msgstr "se termine le %(date)s"
 
 msgid "Display preferences"
 msgstr "Préférences d'affichage"
+
+msgid "Your documents in Paperless become papers of your equipment, never copied."
+msgstr "Vos documents Paperless deviennent les papiers de vos équipements, sans copie."
+
+msgid "On: documents from Paperless-ngx arrive as papers."
+msgstr "Activé : les documents de Paperless-ngx arrivent comme papiers."
+
+msgid "Off. A manager of the home can turn it on."
+msgstr "Désactivé. Un gestionnaire du logement peut l'activer."
+
+msgid "In Paperless-ngx"
+msgstr "Dans Paperless-ngx"
+
+#, python-format
+msgid "Create an <a href=\"%(tokens)s\">API token</a> for this home, with Post events only."
+msgstr "Créez un <a href=\"%(tokens)s\">jeton d'API</a> pour ce logement, avec Envoi d'événements seulement."
+
+msgid "Add a custom field HouseCairn, of type URL, to each document."
+msgstr "Ajoutez à chaque document un champ personnalisé HouseCairn, de type URL."
+
+msgid "Paste the address of the sheet of the equipment, or of the home:"
+msgstr "Collez-y l'adresse de la fiche de l'équipement, ou du logement :"
+
+msgid "Add a workflow: triggers Document added and Document updated, action Webhook."
+msgstr "Ajoutez un workflow : déclencheurs Document ajouté et Document mis à jour, action Webhook."
+
+msgid "Webhook address"
+msgstr "Adresse du webhook"
+
+msgid "Parameters, sent as JSON"
+msgstr "Paramètres, envoyés en JSON"
+
+msgid "Header"
+msgstr "En-tête"
+
+msgid "What Paperless-ngx sends"
+msgstr "Ce que Paperless-ngx envoie"
+
+msgid "The number, the title and the place of the document; never the file. Leave Include document off."
+msgstr "Le numéro, le titre et la place du document ; jamais le fichier. Laissez Inclure le document désactivé."
 
 msgid "Postpone"
 msgstr "Reporter"

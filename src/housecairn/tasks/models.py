@@ -23,7 +23,7 @@ from django.utils.translation import pgettext_lazy
 
 from housecairn.core.models import BaseModel
 from housecairn.homes.models import HomeOwnedModel
-from housecairn.rooms.models import Item, Room, notes_field
+from housecairn.rooms.models import Item, Room, WebUrlField, notes_field
 from housecairn.tasks import durations, recurrence
 from housecairn.tasks.storage import attachment_storage
 
@@ -702,3 +702,74 @@ class Attachment(HomeOwnedModel):
 
     def __str__(self) -> str:
         return self.name
+
+
+# ---------- Paperless-ngx (docs/adr/0114) ----------
+
+# The highest document number a reference takes: the bound of the column.
+PAPERLESS_ID_MAX = 2_147_483_647
+# The longest title Paperless-ngx keeps for a document.
+PAPERLESS_TITLE_MAX_LENGTH = 128
+
+
+class PaperlessConnection(HomeOwnedModel):
+    """Whether a home receives documents from Paperless-ngx, and where Paperless is.
+
+    Off until a manager turns it on. HouseCairn never calls Paperless and keeps no token of
+    it: Paperless sends each document by a webhook (docs/adr/0114). The address only builds
+    the link of a document, opened by the browser of the person who reads it.
+    """
+
+    enabled = models.BooleanField(_("receive documents from Paperless-ngx"), default=False)
+    url = WebUrlField(_("address of Paperless-ngx"), max_length=300, blank=True)
+
+    class Meta:
+        verbose_name = _("Paperless-ngx connection")
+        verbose_name_plural = _("Paperless-ngx connections")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["home"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="one_paperless_connection_per_home",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.url
+
+
+class PaperlessDocument(HomeOwnedModel):
+    """A paper that is a document kept in Paperless-ngx: its number, never a copy of it.
+
+    Of a piece of equipment, or of the home itself when `item` is empty. One document is one
+    paper of a home: when Paperless sends it again, with another title or for another piece
+    of equipment, the same row follows (docs/adr/0114).
+    """
+
+    item = models.ForeignKey(
+        Item, null=True, blank=True, on_delete=models.CASCADE, related_name="paperless_documents"
+    )
+    document = models.PositiveIntegerField(
+        _("Paperless document number"),
+        validators=[MinValueValidator(1), MaxValueValidator(PAPERLESS_ID_MAX)],
+    )
+    # As Paperless sent it, cleaned of any control character; empty: none was sent.
+    title = models.CharField(
+        _("title"), max_length=PAPERLESS_TITLE_MAX_LENGTH, blank=True, default=""
+    )
+    kind = models.CharField(_("type"), max_length=10, choices=PaperKind.choices, blank=True)
+
+    class Meta:
+        verbose_name = _("Paperless document")
+        verbose_name_plural = _("Paperless documents")
+        ordering = ["created_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["home", "document"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="one_paper_per_paperless_document",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.title or str(self.document)
