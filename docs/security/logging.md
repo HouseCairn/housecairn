@@ -91,6 +91,7 @@ The sentence shown for an entry is the one of `labels.py`. A sign-in with a seco
 | `item.created` | home | An item was added: its title. |
 | `item.updated` | home | An item changed: its title and the names of the changed fields. |
 | `item.deleted` | home | An item was deleted: its title. |
+| `item.replaced` | home | An item was replaced by a new one and retired: its title. |
 | `contractor.created` | home | A contractor was added: its title. |
 | `contractor.updated` | home | A contractor changed: its title and the names of the changed fields. |
 | `contractor.deleted` | home | A contractor was deleted: its title. |

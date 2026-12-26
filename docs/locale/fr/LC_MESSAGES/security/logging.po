@@ -406,6 +406,12 @@ msgstr "`item.deleted`"
 msgid "An item was deleted: its title."
 msgstr "Un élément a été supprimé : son titre."
 
+msgid "`item.replaced`"
+msgstr "`item.replaced`"
+
+msgid "An item was replaced by a new one and retired: its title."
+msgstr "Un élément a été remplacé par un nouveau et retiré : son titre."
+
 msgid "`contractor.created`"
 msgstr "`contractor.created`"
 

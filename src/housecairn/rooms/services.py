@@ -5,6 +5,7 @@ Reading is limited to the user's homes by the views (`housecairn.homes.scoping`)
 writing is checked here, by role: owners and members write, read-only reads.
 """
 
+import datetime
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -52,6 +53,10 @@ ITEM_FIELDS = frozenset(
         "serial_number",
         "ean",
         "purchased_on",
+        "purchase_price",
+        "purchase_place",
+        "retired_on",
+        "replaced_by",
         "installed_on",
         "warranty_duration",
         "warranty_duration_unit",
@@ -67,6 +72,7 @@ ITEM_FIELDS = frozenset(
     }
 )
 SEARCH_LIMIT = 50
+MAX_CHAIN = 10
 
 
 def _ean_matches(query: str) -> models.Q:
@@ -114,7 +120,12 @@ def rooms_of(home: Home) -> models.QuerySet[Room]:
     """Rooms of the home in their order, with `item_count`."""
     rooms: models.QuerySet[Room] = (
         Room.objects.filter(home=home)
-        .annotate(item_count=models.Count("items", filter=models.Q(items__deleted_at__isnull=True)))
+        .annotate(
+            item_count=models.Count(
+                "items",
+                filter=models.Q(items__deleted_at__isnull=True, items__retired_on__isnull=True),
+            )
+        )
         .order_by("position", "created_at", "id")
     )
     return rooms
@@ -145,7 +156,11 @@ def item_rows(
     from housecairn.tasks import services as tasks_services
 
     day = today or tasks_services.today()
-    items = items_of(home).order_by("room__position", "room__name", "name", "id")
+    items = (
+        items_of(home)
+        .filter(retired_on__isnull=True)
+        .order_by("room__position", "room__name", "name", "id")
+    )
     if room is not None:
         items = items.filter(room=room)
     query = query.strip()
@@ -164,6 +179,46 @@ def item_rows(
     ):
         nexts.setdefault(occurrence.task.item_id, occurrence)
     return [ItemRow(i, i.warranty_state(day), nexts.get(i.pk)) for i in rows]
+
+
+def chain_of(item: Item) -> list[Item]:
+    """The items `item` replaced and, when it was replaced, the ones that took over (docs/adr/0107).
+
+    Every item of the chain of replacements it belongs to, oldest first, `item` included. At
+    most `MAX_CHAIN` items each way: a chain is a boiler, then its successor, not a tree.
+    """
+    seen = {item.pk}
+    older: list[Item] = []
+    current = item
+    for _step in range(MAX_CHAIN):
+        before = Item.objects.filter(replaced_by=current).exclude(pk__in=seen).first()
+        if before is None:
+            break
+        seen.add(before.pk)
+        older.insert(0, before)
+        current = before
+    newer: list[Item] = []
+    following = item.replaced_by if item.replaced_by_id else None
+    while following is not None and not following.is_deleted and len(newer) < MAX_CHAIN:
+        if following.pk in seen:
+            break
+        seen.add(following.pk)
+        newer.append(following)
+        following = following.replaced_by if following.replaced_by_id else None
+    return [*older, item, *newer]
+
+
+def history_scope(item: Item) -> tuple[list[Item], datetime.date | None]:
+    """Whose tasks tell the history of `item`, and the last day to count.
+
+    A running item tells its own and those of the items it replaced: the tasks moved to it
+    with their history. A retired one that was replaced tells the history of its chain up to
+    the day it was retired, so what the new item did after is not counted for it.
+    """
+    chain = chain_of(item)
+    if item.replaced_by_id:
+        return chain, item.retired_on
+    return chain[: chain.index(item) + 1], None
 
 
 def brands_of(home: Home) -> list[str]:
@@ -343,6 +398,8 @@ def create_item(actor: AnyUser, room: Room, **fields: Any) -> Item:
 def update_item(actor: AnyUser, item: Item, *, room: Room | None = None, **changes: Any) -> Item:
     """Change the item; passing another `room` moves it, photos included."""
     _require_write(actor, item.home)
+    if "retired_on" in changes and changes["retired_on"] is None and "replaced_by" not in changes:
+        changes = {**changes, "replaced_by": None}  # no longer retired: no longer replaced
     _apply(item, ITEM_FIELDS, changes)
     if room is not None:
         _check_same_home(room, item.home)
@@ -365,8 +422,46 @@ def delete_item(actor: AnyUser, item: Item) -> None:
     _require_write(actor, item.home)
     _erase_papers(Item.objects.filter(pk=item.pk))
     _soft_delete(Photo.objects.filter(item=item))
+    # An item that was replaced by this one keeps its retirement and loses the link.
+    sync_rows.update_queryset(Item.objects.filter(replaced_by=item), replaced_by=None)
     sync_rows.soft_delete(item)
     audit.record_object("item.deleted", actor=actor, home_id=item.home_id, title=item.name)
+
+
+@transaction.atomic
+def replace_item(
+    actor: AnyUser, item: Item, *, retired_on: datetime.date | None = None, **fields: Any
+) -> Item:
+    """Replace `item` by a new one in the same room (docs/adr/0107).
+
+    The new item takes the type of the old one unless `fields` says otherwise; the tasks of
+    the old item that still have something to do move to it, with their history. The old
+    item is retired on `retired_on` (today by default) and says who replaced it; its photos,
+    its stock links and what it did stay with it.
+    """
+    from housecairn.tasks import services as tasks_services
+    from housecairn.tasks.models import OPEN_STATUSES, Occurrence
+
+    _require_write(actor, item.home)
+    if item.retired_on is not None:
+        raise ValidationError({"retired_on": _("This item is already retired.")})
+    fields.setdefault("kind", item.kind)
+    new = create_item(actor, item.room, **fields)
+    open_tasks = (
+        Occurrence.objects.filter(task__item=item, status__in=OPEN_STATUSES)
+        .values_list("task_id", flat=True)
+        .distinct()
+    )
+    for task in tasks_services.tasks_of(item.home).filter(pk__in=list(open_tasks)):
+        tasks_services.update_task(actor, task, item=new, room=new.room)
+    update_item(
+        actor,
+        item,
+        retired_on=retired_on or tasks_services.today(),
+        replaced_by=new,
+    )
+    audit.record_object("item.replaced", actor=actor, home_id=item.home_id, title=item.name)
+    return new
 
 
 # ---------- photos ----------

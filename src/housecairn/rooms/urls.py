@@ -20,6 +20,7 @@ urlpatterns = [
     path("items/new/", views.ItemAddView.as_view(), name="item-add"),
     path("items/<uuid:item_id>/", views.ItemDetailView.as_view(), name="item-detail"),
     path("items/<uuid:item_id>/edit/", views.ItemEditView.as_view(), name="item-edit"),
+    path("items/<uuid:item_id>/replace/", views.ItemReplaceView.as_view(), name="item-replace"),
     path("items/<uuid:item_id>/delete/", views.ItemDeleteView.as_view(), name="item-delete"),
     path(
         "items/<uuid:item_id>/photos/new/", views.ItemPhotoAddView.as_view(), name="item-photo-add"

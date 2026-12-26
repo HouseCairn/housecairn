@@ -227,6 +227,7 @@ def my_home(user: User, homes: Iterable[Home], *, day: datetime.date | None = No
         warranties = list(
             Item.objects.filter(
                 home=home,
+                retired_on__isnull=True,
                 warranty_ends_on__gte=day,
                 warranty_ends_on__lte=day + datetime.timedelta(days=WARRANTY_REMINDER_DAYS),
             )
@@ -255,6 +256,8 @@ class HistoryFilter:
 
     room: UUID | None = None
     item: UUID | None = None
+    # Several items at once (the chain of an item that was replaced, docs/adr/0107); `item` too.
+    items: tuple[UUID, ...] = ()
     contractor: UUID | None = None
     person: UUID | None = None
     query: str = ""
@@ -284,6 +287,8 @@ def history(home: Home, selection: HistoryFilter) -> models.QuerySet[Occurrence]
     ):
         if value is not None:
             rows = rows.filter(**{field: value})
+    if selection.items:
+        rows = rows.filter(task__item_id__in=selection.items)
     if selection.query:
         rows = rows.filter(
             models.Q(task__title__icontains=selection.query)

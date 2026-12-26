@@ -112,8 +112,10 @@ def test_the_optional_parts_of_a_new_item_are_folded(
     )
     _text, parsed = page(signed_in, address)
     assert parsed.details == [
+        ("Purchase", False),
         ("Manufacturer's warranty", False),
         ("Maintenance contract", False),
+        ("End of life", False),
         ("Links and notes", False),
     ]
 

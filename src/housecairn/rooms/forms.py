@@ -6,7 +6,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
-from housecairn.core.forms import LabelAboveMixin
+from housecairn.core.forms import LabelAboveMixin, MoneyField
 from housecairn.core.text import without_control_characters
 from housecairn.rooms.models import (
     Item,
@@ -158,6 +158,8 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
             "serial_number",
             "ean",
             "purchased_on",
+            "purchase_price",
+            "purchase_place",
             "installed_on",
             "warranty_duration",
             "warranty_duration_unit",
@@ -170,9 +172,12 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
             "contract_url",
             "links",
             "notes",
+            "retired_on",
         ]
+        field_classes = {"purchase_price": MoneyField}
         widgets = {
             "purchased_on": _DATE,
+            "retired_on": _DATE,
             "installed_on": _DATE,
             "warranty_starts_on": _DATE,
             "warranty_ends_on": _DATE,
@@ -184,6 +189,8 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
             "warranty_starts_on": _("Empty: from the purchase date."),
             "warranty_ends_on": _("Calculated if left empty."),
             "contract_number": "",
+            "purchase_price": "",
+            "retired_on": _("Takes it off the lists. Its record stays."),
         }
 
     field_order = [
@@ -195,6 +202,8 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
         "serial_number",
         "ean",
         "purchased_on",
+        "purchase_price",
+        "purchase_place",
         "installed_on",
         "warranty_duration",
         "warranty_duration_unit",
@@ -210,6 +219,7 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
         "contract_url",
         "links",
         "notes",
+        "retired_on",
     ]
 
     def __init__(self, *args: Any, rooms: Any, home: Any, brands: Any = (), **kwargs: Any) -> None:
@@ -246,6 +256,22 @@ class ItemForm(LabelAboveMixin, forms.ModelForm[Item]):
         except ValidationError as exc:
             raise forms.ValidationError(exc.messages) from exc
         return links
+
+
+class ItemReplaceForm(LabelAboveMixin, forms.Form):
+    """What the new item needs to be made; the rest is on its own sheet (docs/adr/0107)."""
+
+    name = forms.CharField(label=_("New item"), max_length=120)
+    brand = forms.CharField(label=_("Brand"), max_length=120, required=False)
+    model = forms.CharField(label=_("Model"), max_length=120, required=False)
+    purchased_on = forms.DateField(label=_("Purchased on"), required=False, widget=_DATE)
+    retired_on = forms.DateField(label=_("Old item retired on"), required=False, widget=_DATE)
+
+    def __init__(self, *args: Any, brands: Any = (), **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.brands = list(brands)
+        self.fields["brand"].widget.attrs.update({"list": BRAND_LIST_ID, "autocomplete": "off"})
+        self.fields["retired_on"].help_text = _("Empty: today.")
 
 
 class PhotoForm(LabelAboveMixin, forms.Form):
