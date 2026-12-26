@@ -64,3 +64,140 @@
 .calendar-skipped .row-title {
   text-decoration: line-through;
 }
+
+/* ---------- The calendar as the mock-up draws it: a bar to move through time, soft cells ---------- */
+
+.calendar-filters .filter-row {
+  padding: 0 var(--hc-space-4) var(--hc-space-3);
+}
+
+.calendar-nav {
+  flex-wrap: nowrap;
+  padding: var(--hc-space-1);
+  background: var(--hc-color-surface);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-lg);
+}
+
+.calendar-nav h2 {
+  min-width: 0;
+  font-size: var(--hc-font-size-md);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hc-color-text);
+}
+
+.calendar-step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--hc-layout-touch-target);
+  height: var(--hc-layout-touch-target);
+  color: var(--hc-color-primary);
+  background: var(--hc-color-sage-soft);
+  border-radius: 50%;
+}
+
+.calendar-step .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.calendar-step:not(.calendar-step-next) .icon {
+  transform: scaleX(-1);
+}
+
+.calendar-today-link {
+  flex: none;
+  margin-right: var(--hc-space-2);
+  text-decoration: none;
+}
+
+.calendar-nav + * {
+  margin-top: var(--hc-space-3);
+}
+
+.calendar [aria-current="date"] {
+  color: var(--hc-color-primary);
+}
+
+.calendar section > h3 {
+  margin: var(--hc-space-4) var(--hc-space-1) var(--hc-space-2);
+  font-size: var(--hc-font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--hc-font-tracking-caps);
+  color: var(--hc-color-text-muted);
+}
+
+.calendar-none {
+  margin: 0 var(--hc-space-1) var(--hc-space-3);
+  color: var(--hc-color-text-muted);
+  font-size: var(--hc-font-size-sm);
+}
+
+.calendar-month,
+.calendar-year {
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+
+.calendar-month th,
+.calendar-month td,
+.calendar-year th,
+.calendar-year td {
+  border: 0;
+  border-radius: var(--hc-radius-sm);
+}
+
+.calendar-month th {
+  color: var(--hc-color-text-muted);
+  font-size: var(--hc-font-size-2xs);
+  font-weight: var(--hc-font-weight-bold);
+  text-transform: uppercase;
+}
+
+.calendar-month td {
+  background: var(--hc-color-surface);
+}
+
+.calendar-month td.calendar-outside {
+  background: transparent;
+}
+
+.calendar-month td.calendar-today {
+  color: var(--hc-color-text-inverse);
+  background: var(--hc-color-primary);
+  outline: 0;
+}
+
+.calendar-month td.calendar-today a {
+  color: inherit;
+}
+
+.calendar-count {
+  min-width: 1.5em;
+  padding: 0 0.4em;
+  border-radius: var(--hc-radius-pill);
+  background: var(--hc-color-sand-soft);
+  color: var(--hc-color-text-sand);
+  font-size: var(--hc-font-size-2xs);
+  font-weight: var(--hc-font-weight-bold);
+  white-space: nowrap;
+}
+
+.calendar-today .calendar-count {
+  color: var(--hc-color-primary);
+  background: var(--hc-color-sand-soft);
+}
+
+.calendar-year th,
+.calendar-year td {
+  background: var(--hc-color-surface);
+}
+
+.calendar-year thead th {
+  background: transparent;
+  color: var(--hc-color-text-muted);
+  font-size: var(--hc-font-size-xs);
+}

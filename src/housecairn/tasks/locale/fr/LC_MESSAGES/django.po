@@ -1476,6 +1476,9 @@ msgstr "Modifier l'intervenant"
 msgid "Add a contractor"
 msgstr "Ajouter un intervenant"
 
+msgid "More details"
+msgstr "Plus de détails"
+
 msgid "Contractors"
 msgstr "Intervenants"
 

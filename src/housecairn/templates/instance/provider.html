@@ -3,7 +3,7 @@
 {% block head_title %}{{ provider.name }}{% endblock head_title %}
 {% block content %}
   {% url 'instance:providers' as parent %}{% translate "Sign-in providers" as label %}{% back_link parent label %}
-  <h1>{{ provider.name }}</h1>
+  {% include "components/page_title.html" with icon="plug" title=provider.name %}
   {% tab_bar "instance" %}
   <section class="card">
     <dl class="facts">
@@ -30,6 +30,6 @@
   <form method="post" action="{% url 'instance:provider' slug=provider.slug %}" class="card">
     {% csrf_token %}
     <p class="small">{% translate "People can no longer sign in with it. A provider a home requires can only be disabled." %}</p>
-    <button type="submit" name="delete" value="1" class="button-danger button-block">{% translate "Delete" %}</button>
+    <button type="submit" name="delete" value="1" class="danger-link">{% include "components/icon.html" with name="trash" %}{% translate "Delete" %}</button>
   </form>
 {% endblock content %}

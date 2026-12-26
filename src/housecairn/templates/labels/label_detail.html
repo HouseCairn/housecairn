@@ -3,7 +3,7 @@
 {% block head_title %}{% blocktranslate with name=label.name %}QR label of {{ name }}{% endblocktranslate %}{% endblock head_title %}
 {% block content %}
   {% url 'labels:list' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{{ label.name }}</h1>
+  {% include "components/page_title.html" with icon="qr" title=label.name %}
   <section class="card">
     <p class="small">{{ label.get_kind_display }}{% if label.place %} · {{ label.place }}{% endif %}</p>
     <div class="qr-frame">{{ code_svg }}</div>

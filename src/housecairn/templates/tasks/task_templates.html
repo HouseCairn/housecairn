@@ -3,8 +3,8 @@
 {% block head_title %}{% translate "Add common tasks" %}{% endblock head_title %}
 {% block content %}
   {% url 'tasks:list' home_id=home.id as parent %}{% back_link parent %}
-  <h1>{% translate "Add common tasks" %}</h1>
-  <p class="small">{% translate "Tick the tasks to add. You can edit them later." %}</p>
+  {% translate "Add common tasks" as title %}{% include "components/page_title.html" with icon="list" title=title %}
+  <p class="lead">{% translate "Tick the tasks to add. You can edit them later." %}</p>
   <form method="post">
     {% csrf_token %}
     {% next_field %}
@@ -30,7 +30,7 @@
       <p>{{ form.room.label_tag }} {{ form.room }} {{ form.room.errors }}</p>
       <p>{{ form.due_on.label_tag }} {{ form.due_on }} <span class="small">{{ form.due_on.help_text }}</span> {{ form.due_on.errors }}</p>
     </section>
-    <button type="submit" class="button-block">{% translate "Add the tasks" %}</button>
-    {% back_href parent as cancel %}<a data-discard class="button button-secondary button-block" href="{{ cancel }}">{% translate "Cancel" %}</a>
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Add the tasks" %}</button></div>
+    {% back_href parent as cancel %}<a data-discard class="cancel-line" href="{{ cancel }}">{% translate "Cancel" %}</a>
   </form>
 {% endblock content %}

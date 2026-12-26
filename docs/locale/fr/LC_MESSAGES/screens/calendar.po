@@ -33,11 +33,11 @@ msgstr "**À faire, Toutes, Calendrier** : les onglets de la section À faire, q
 msgid "**Week, Month, Year**: the three views switch from the segmented control under the tabs. The week lists each day with its tasks; the month adds a grid in which every day links to its week and says how many tasks it holds; the year counts the tasks of each month by status and links to it."
 msgstr "**Semaine, Mois, Année** : les trois vues se changent depuis le sélecteur segmenté sous les onglets. La semaine liste chaque jour avec ses tâches ; le mois ajoute une grille où chaque jour renvoie vers sa semaine et dit combien de tâches il contient ; l'année compte les tâches de chaque mois par statut et renvoie vers lui."
 
-msgid "**Filters**: room, person, priority. A person is shown by their name, never by their email address."
-msgstr "**Filtres** : pièce, personne, priorité. Une personne est affichée par son nom, jamais par son adresse e-mail."
+msgid "**Filter**: room, person, priority, folded under **Filter** (open while one is applied). A person is shown by their name, never by their email address."
+msgstr "**Filtre** : pièce, personne, priorité, repliés sous **Filtre** (ouverts tant qu'un filtre est appliqué). Une personne est affichée par son nom, jamais par son adresse e-mail."
 
-msgid "**Previous, Next, Today** move by one period. With the focus inside the calendar, the left and right arrows do the same and `T` goes to today; the shortcuts work nowhere else on the page."
-msgstr "**Précédent, Suivant, Aujourd'hui** avancent d'une période. Quand le focus est dans le calendrier, les flèches gauche et droite font de même et `T` va à aujourd'hui ; les raccourcis ne fonctionnent nulle part ailleurs sur la page."
+msgid "**Previous, Next, Today** move by one period: a round button each way and a **Today** pill around the title of the period. With the focus inside the calendar, the left and right arrows do the same and `T` goes to today; the shortcuts work nowhere else on the page."
+msgstr "**Précédent, Suivant, Aujourd'hui** avancent d'une période : un bouton rond dans chaque sens et une pastille **Aujourd'hui** autour du titre de la période. Quand le focus est dans le calendrier, les flèches gauche et droite font de même et `T` va à aujourd'hui ; les raccourcis ne fonctionnent nulle part ailleurs sur la page."
 
 msgid "**Done** marks a task done in one tap; the calendar comes back to the same task, with the **Undo** banner at the bottom, as on [To do](today.md). A reader of a home sees its tasks but has no **Done** button."
 msgstr "**Fait** marque une tâche faite en un geste ; le calendrier revient à la même tâche, avec le bandeau **Annuler** en bas, comme sur [À faire](today.md). Un lecteur d'un logement voit ses tâches mais n'a pas de bouton **Fait**."

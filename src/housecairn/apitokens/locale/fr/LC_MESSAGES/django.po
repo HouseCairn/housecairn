@@ -303,23 +303,11 @@ msgstr "Créer un jeton"
 msgid "You have no home yet: a token opens only homes you belong to."
 msgstr "Vous n'avez encore aucun logement : un jeton n'ouvre que des logements dont vous êtes membre."
 
-msgid "Your API tokens"
-msgstr "Vos jetons d'API"
-
-msgid "Rights"
-msgstr "Droits"
-
 msgid "Created"
 msgstr "Créé le"
 
 msgid "Last used"
 msgstr "Dernière utilisation"
-
-msgid "Expires"
-msgstr "Expire le"
-
-msgid "Actions"
-msgstr "Actions"
 
 msgid "Never"
 msgstr "Jamais"
@@ -327,6 +315,9 @@ msgstr "Jamais"
 #, python-format
 msgid "Expired on %(day)s"
 msgstr "Expiré le %(day)s"
+
+msgid "Expires"
+msgstr "Expire le"
 
 msgid "No API token yet."
 msgstr "Pas encore de jeton d'API."
@@ -337,17 +328,8 @@ msgstr "Applications connectées"
 msgid "Revoke a phone you no longer use."
 msgstr "Révoquez un téléphone que vous n'utilisez plus."
 
-msgid "Your connected apps"
-msgstr "Vos applications connectées"
-
 msgid "Connected"
 msgstr "Connectée le"
-
-msgid "Yes"
-msgstr "Oui"
-
-msgid "No"
-msgstr "Non"
 
 msgid "Edit"
 msgstr "Modifier"

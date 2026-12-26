@@ -99,7 +99,7 @@ class TestMore:
         assert main.index(reverse("account_delete")) > main.index(
             reverse("account_change_password")
         )
-        assert "button-danger" in main
+        assert "danger-link" in main
 
 
 class TestAdvancedSettings:

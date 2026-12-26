@@ -1,2 +1,2 @@
-{% load i18n %}{# The title of a page with its icon on a soft ground, as a room has it. `icon` (a name of components/icon.html), `title`. #}
-<div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name=icon %}</span><h1>{{ title }}</h1></div>
+{% load i18n %}{# The title of a page with its icon on a soft ground, as a room has it. `icon` (a name of components/icon.html), `title`; `danger` for a page that asks before it destroys. #}
+<div class="page-title"><span class="tile-icon{% if danger %} tile-danger{% endif %}">{% include "components/icon.html" with name=icon %}</span><h1>{{ title }}</h1></div>

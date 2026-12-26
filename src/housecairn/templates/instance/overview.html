@@ -3,49 +3,57 @@
 {% block head_title %}{% translate "Instance administration" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <h1>{% translate "Instance administration" %}</h1>
+  {% translate "Instance administration" as title %}{% include "components/page_title.html" with icon="server" title=title %}
   {% tab_bar "instance" %}
-  <p class="small">{% translate "You can't see the content of homes you don't belong to." %}</p>
+  <p class="lead">{% translate "You can't see the content of homes you don't belong to." %}</p>
   <section class="card">
     <dl class="facts">
       <div><dt>{% translate "Accounts" %}</dt><dd>{{ accounts }}</dd></div>
-      <div><dt>{% translate "Open sign-up" %}</dt><dd>{% if signup_open %}{% translate "on" %}{% else %}{% translate "off" %}{% endif %}</dd></div>
-      <div><dt>{% translate "Outgoing email" %}</dt><dd>{% if email_configured %}{% translate "configured" %}{% else %}{% translate "not configured" %}{% endif %}</dd></div>
+      <div><dt>{% translate "Open sign-up" %}</dt><dd>{% if signup_open %}<span class="pill pill-success">{% translate "on" %}</span>{% else %}<span class="pill pill-ghost">{% translate "off" %}</span>{% endif %}</dd></div>
+      <div><dt>{% translate "Outgoing email" %}</dt><dd>{% if email_configured %}<span class="pill pill-success">{% translate "configured" %}</span>{% else %}<span class="pill pill-warning">{% translate "not configured" %}</span>{% endif %}</dd></div>
       <div><dt>{% translate "Sign-in providers" %}</dt><dd>{% for provider in providers %}{{ provider.name }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "none" %}{% endfor %}</dd></div>
     </dl>
-    <p class="small"><a href="{% url 'instance:usage' %}">{% translate "Files of the homes" %}</a></p>
+    <a class="add-link" href="{% url 'instance:usage' %}">{% include "components/icon.html" with name="cloud" %}{% translate "Files of the homes" %}</a>
   </section>
 
-  <h2>{% translate "Invite someone to the instance" %}</h2>
   {% if email_configured %}
-    <form method="post" action="{% url 'instance:invite' %}" class="card">
+    <details class="fold"{% if invite_form.errors %} open{% endif %}>
+    <summary>{% include "components/icon.html" with name="plus" %}{% translate "Invite someone to the instance" %}</summary>
+    <form method="post" action="{% url 'instance:invite' %}">
       {% csrf_token %}
       {% include "components/form_errors.html" with form=invite_form only %}
       {{ invite_form.as_p }}
       <button type="submit" class="button-block">{% translate "Invite" %}</button>
       <p class="small">{% translate "They get a one-time link by email, then create their account." %}</p>
     </form>
+    </details>
   {% else %}
-    <p class="small card">{% translate "Outgoing email is not set up. Set it up to invite people." %}</p>
+    <h2>{% translate "Invite someone to the instance" %}</h2>
+    <p class="alert alert-info">{% translate "Outgoing email is not set up. Set it up to invite people." %}</p>
   {% endif %}
   {% if invitations %}
     <h2>{% translate "Pending invitations" %}</h2>
+    <ul class="card-list">
     {% for invitation in invitations %}
-      <section class="card">
-        <p class="row-title">{{ invitation.email }}</p>
-        <p class="row-text">{% blocktranslate with date=invitation.expires_at|day %}until {{ date }}{% endblocktranslate %}</p>
-        <div class="button-row">
+      <li class="row row-wrap">
+        <span class="avatar" aria-hidden="true">{% include "components/icon.html" with name="mail" %}</span>
+        <span class="row-body">
+          <span class="row-title">{{ invitation.email }}</span>
+          <span class="row-text">{% blocktranslate with date=invitation.expires_at|day %}until {{ date }}{% endblocktranslate %}</span>
+        </span>
+        <div class="row-actions">
           <form method="post" action="{% url 'instance:invitation-resend' invitation_id=invitation.id %}">
             {% csrf_token %}
             <button type="submit" class="button-secondary button-small">{% translate "Send again" %}</button>
           </form>
           <form method="post" action="{% url 'instance:invitation-revoke' invitation_id=invitation.id %}">
             {% csrf_token %}
-            <button type="submit" class="button-danger button-small">{% translate "Revoke" %}</button>
+            <button type="submit" class="button-secondary button-small">{% translate "Revoke" %}</button>
           </form>
         </div>
-      </section>
+      </li>
     {% endfor %}
+    </ul>
   {% endif %}
 
   {% if stale_homes %}
@@ -60,6 +68,7 @@
   <h2>{% translate "Accounts" %}</h2>
   <div class="list">
     <a class="row" href="{% url 'admin:accounts_user_changelist' %}">
+      <span class="avatar" aria-hidden="true">{% include "components/icon.html" with name="users" %}</span>
       <span class="row-body">
         <span class="row-title">{% translate "Accounts" %}</span>
         <span class="row-text">{% translate "Deactivate, delete, set the administrators (administration site)" %}</span>

@@ -14,7 +14,7 @@
     <form method="post" action="{% url 'tasks:complete' home_id=entry.home.id task_id=entry.task_id occurrence_id=entry.occurrence_id %}">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <button type="submit" class="button-small">{% translate "Done" context "task" %}<span class="visually-hidden"> {{ entry.title }}</span></button>
+      <button type="submit" class="check">{% include "components/icon.html" with name="today" %}<span class="visually-hidden">{% translate "Done" context "task" %} {{ entry.title }}</span></button>
     </form>
   {% endif %}
 </li>

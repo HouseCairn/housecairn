@@ -1,0 +1,5 @@
+{# The fields of `form`: the main ones, then the folded ones (core/templatetags/form_layout.py). #}{% for field in hidden %}{{ field }}{% endfor %}{% for field in primary %}{% if field.name == "unit_other" %}<div data-shown-when="unit=other">{% include "tasks/_field.html" %}</div>{% else %}{% include "tasks/_field.html" %}{% endif %}{% endfor %}{% if secondary %}
+<details class="form-section"{% if is_open %} open{% endif %}>
+  <summary>{{ legend }}</summary>
+  <div>{% for field in secondary %}{% include "tasks/_field.html" %}{% endfor %}</div>
+</details>{% endif %}

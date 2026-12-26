@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Files of the homes" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <h1>{% translate "Files of the homes" %}</h1>
+  {% translate "Files of the homes" as title %}{% include "components/page_title.html" with icon="cloud" title=title %}
   {% tab_bar "instance" %}
   <p class="small">{% blocktranslate with space=limits.bytes|filesizeformat files=limits.files %}Up to {{ files }} files and {{ space }} per home, deleted files included until purged.{% endblocktranslate %} <a href="{% url 'instance:settings' section='files' %}">{% translate "Change the quotas" %}</a></p>
   {% for row in page %}

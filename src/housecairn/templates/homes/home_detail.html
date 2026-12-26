@@ -111,7 +111,7 @@
       {% else %}
         <a class="button button-secondary button-block" href="{% url_with_next 'homes:archive' home_id=home.id %}">{% translate "Archive this home" %}</a>
       {% endif %}
-      <a class="button button-danger button-block" href="{% url_with_next 'homes:delete' home_id=home.id %}">{% translate "Delete this home" %}</a>
+      <a class="danger-link" href="{% url_with_next 'homes:delete' home_id=home.id %}">{% include "components/icon.html" with name="trash" %}{% translate "Delete this home" %}</a>
     </details>
   {% endif %}
 {% endblock content %}

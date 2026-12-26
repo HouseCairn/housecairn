@@ -27,9 +27,10 @@ gh attestation verify oci://ghcr.io/housecairn/housecairn@sha256:<amd64 digest> 
 which the registry can point to another image. The provenance of a release
 names its tag (`refs/tags/vX.Y.Z`) and its commit. The
 [Coolify](../administration/coolify.md#version-of-the-image) file follows
-`edge`, the development version: its image is attested too, but its
-provenance names the `main` branch (`refs/heads/main`) and a commit, not a
-release, and the tag moves at every merge.
+`beta`, the newest pre-release or release: its image is attested too, with a
+provenance that names the tag of that version (`refs/tags/vX.Y.Z-beta.N` or
+`refs/tags/vX.Y.Z`) and its commit, but the `beta` tag moves at each
+pre-release or release: verify the digest that you pulled, not the tag.
 
 Write the repository as `HouseCairn/housecairn`, the exact name recorded in
 the signing certificate. A successful verification ends with
