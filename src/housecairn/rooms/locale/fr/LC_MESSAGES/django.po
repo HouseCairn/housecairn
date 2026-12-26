@@ -714,6 +714,16 @@ msgstr "Ajouter la pièce"
 msgid "Delete the room"
 msgstr "Supprimer la pièce"
 
+msgctxt "navigation"
+msgid "Home"
+msgstr "Maison"
+
+#, python-format
+msgid "%(counter)s task overdue"
+msgid_plural "%(counter)s tasks overdue"
+msgstr[0] "%(counter)s tâche en retard"
+msgstr[1] "%(counter)s tâches en retard"
+
 msgid "Search rooms and items"
 msgstr "Rechercher des pièces et des équipements"
 
@@ -726,10 +736,24 @@ msgid "Move %(name)s down"
 msgstr "Descendre %(name)s"
 
 #, python-format
+msgid "%(count)s overdue"
+msgstr "%(count)s en retard"
+
+msgid "Soon"
+msgstr "Bientôt"
+
+msgid "Up to date"
+msgstr "À jour"
+
+#, python-format
 msgid "%(counter)s item"
 msgid_plural "%(counter)s items"
 msgstr[0] "%(counter)s équipement"
 msgstr[1] "%(counter)s équipements"
+
+#, python-format
+msgid "Next: %(title)s, %(day)s"
+msgstr "Prochaine : %(title)s, %(day)s"
 
 msgid "No room yet."
 msgstr "Pas encore de pièce."

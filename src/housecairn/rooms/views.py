@@ -27,7 +27,7 @@ from housecairn.homes.models import Home
 from housecairn.homes.scoping import WebHomeScopedMixin
 from housecairn.projects import services as project_services
 from housecairn.projects.models import ACTIVE_STATUSES
-from housecairn.rooms import conf, forms, services
+from housecairn.rooms import conf, forms, overview, services
 from housecairn.rooms.files import photo_response
 from housecairn.rooms.models import BEHIND_WALLS_HELP, Item, Photo, PhotoCategory, Room
 from housecairn.tasks import agenda as tasks_agenda
@@ -111,9 +111,16 @@ class RoomListView(HomeRoomsMixin, TemplateView):
         # What is typed in the search field replaces the list in place, rooms and items together
         # (the same answer as the Search page, which the form still opens without script).
         query = self.request.GET.get("q", "").strip()[:120]
+        showing = not query and not reorder
+        summary = overview.overview(self.home) if showing and rooms else None
         return super().get_context_data(
             **self.page(
                 rooms=rooms,
+                late=summary.late if summary else 0,
+                tiles=[
+                    (room, summary.rooms.get(room.id, overview.RoomState()) if summary else None)
+                    for room in rooms
+                ],
                 reorder=reorder,
                 query=query,
                 results=services.search(self.home, query) if query else None,
