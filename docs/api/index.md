@@ -105,7 +105,7 @@ web interface: every request only sees the homes of its user
   ([ADR 0105](../adr/0105-library-of-about-forty-pieces-of-equipment-and-obligations-by-country.md)).
 - **Tasks** of a home: `/api/v1/homes/<home id>/tasks/`, `.../occurrences/`,
   `.../contractors/` (name, `trade` from a list or `other` with `trade_other`, `phone`,
-  `email`, `address`, `note`; `GET .../contractors/<id>/vcard/` gives the contact file) and
+  `email`, `address`, `note`, `standing`; `GET .../contractors/<id>/vcard/` gives the contact file) and
   `.../attachments/`
   ([ADR 0031](../adr/0031-tasks-occurrences-and-recurrence.md),
   [ADR 0033](../adr/0033-done-with-undo.md),
@@ -126,7 +126,10 @@ web interface: every request only sees the homes of its user
   ([ADR 0045](../adr/0045-generic-lists-with-other-tabs-and-audit-of-content.md)). Everything the screens do
   is there: `POST .../occurrences/<id>/complete/` marks it done and creates the next
   occurrence (the response holds both), `.../undo/` takes it back, `.../skip/` and
-  `.../postpone/` (body `{"due_on": "YYYY-MM-DD"}`) the other outcomes, and `PATCH`
+  `.../postpone/` (body `{"due_on": "YYYY-MM-DD"}`) the other outcomes, `.../take/` and
+  `.../release/` (who takes care of the time: `taken_by`, `taken_by_name`; a second person is
+  refused with a 400) and `.../appointment/` (body `{"appointment_on": "YYYY-MM-DD" | null}`, for a
+  task that names a contractor; ADR 0110), and `PATCH`
   fills in the date, real cost and note of what was done. Tasks are filtered with
   `status` (`open`, `closed`), `room`, `item`, `assignee`, `due_before`, `due_after`
   `contractor` and `q`, and with `due=none` only the active tasks without a due date
@@ -248,7 +251,7 @@ web interface: every request only sees the homes of its user
   `private` (refused: private network), and is `failed` if the test has not ended 30
   seconds after it started ([ADR 0070](../adr/0070-slow-network-calls-in-the-background.md)). `GET` and `PATCH
   /api/v1/me/notification-preferences/` the reminders (`days_before`, `send_at`,
-  `quiet_start`, `quiet_end`, `digest`, `time_zone`; the language is not one of them, it is read
+  `quiet_start`, `quiet_end`, `digest`, `overdue_recap`, `time_zone`; the language is not one of them, it is read
   and changed with the display preferences at `/api/v1/me/display-preferences/`), and `GET
   /api/v1/me/notifications-export/` both, without any address. A token with the `write`
   scope reads them (any other token gets a 403); adding, renaming, deleting and testing a

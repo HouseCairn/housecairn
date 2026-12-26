@@ -109,6 +109,13 @@ class Trade(models.TextChoices):
     OTHER = "other", _("Other")
 
 
+class Standing(models.TextChoices):
+    """What the household thinks of a contractor, for itself only (docs/adr/0110)."""
+
+    CALL_BACK = "call_back", _("Call again")
+    AVOID = "avoid", _("Avoid")
+
+
 PHONE_PATTERN = r"^[0-9+()./ -]{3,40}$"
 ADDRESS_MAX_LENGTH = 400
 
@@ -136,6 +143,11 @@ class Contractor(HomeOwnedModel):
         _("address"), blank=True, validators=[MaxLengthValidator(ADDRESS_MAX_LENGTH)]
     )
     note = notes_field(_("note"))
+    # The household's own verdict, empty when it has none. Never in the contact file and never
+    # sent to a phone: it stays on the server (docs/adr/0110).
+    standing = models.CharField(
+        _("verdict"), max_length=10, choices=Standing.choices, blank=True, default=""
+    )
 
     class Meta:
         verbose_name = _("contractor")
@@ -365,6 +377,17 @@ class Occurrence(HomeOwnedModel):
         validators=[MinValueValidator(0)],
     )
     completion_note = notes_field(_("note"))
+    # Who said "I take care of it" (docs/adr/0110): the server's, never a phone's.
+    taken_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        editable=False,
+    )
+    # The day the contractor comes, once it is booked (docs/adr/0110).
+    appointment_on = models.DateField(_("appointment on"), null=True, blank=True)
     # The occurrence whose closing created this one.
     follows = models.OneToOneField(
         "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="next_occurrence"

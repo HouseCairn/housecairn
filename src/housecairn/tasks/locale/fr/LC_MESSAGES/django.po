@@ -203,6 +203,9 @@ msgstr "Pris dans le stock quand la tâche a été marquée faite."
 msgid "New date"
 msgstr "Nouvelle date"
 
+msgid "Appointment on"
+msgstr "Rendez-vous le"
+
 msgid "Photos and files"
 msgstr "Photos et fichiers"
 
@@ -450,6 +453,12 @@ msgstr "Ramoneur"
 msgid "Other"
 msgstr "Autre"
 
+msgid "Call again"
+msgstr "À rappeler"
+
+msgid "Avoid"
+msgstr "À éviter"
+
 msgid "name"
 msgstr "nom"
 
@@ -476,6 +485,9 @@ msgstr "adresse"
 
 msgid "note"
 msgstr "note"
+
+msgid "verdict"
+msgstr "avis"
 
 msgid "contractor"
 msgstr "intervenant"
@@ -581,6 +593,9 @@ msgstr "main-d'œuvre prévue à la réalisation"
 
 msgid "materials planned when done"
 msgstr "fournitures prévues à chaque fois faite"
+
+msgid "appointment on"
+msgstr "rendez-vous le"
 
 msgid "occurrence"
 msgstr "occurrence"
@@ -770,6 +785,12 @@ msgstr "Seule une tâche faite ou passée peut être annulée."
 msgid "The next time was changed since: this can no longer be undone."
 msgstr "La fois suivante a été modifiée depuis : l'annulation n'est plus possible."
 
+msgid "Someone else already takes care of this task."
+msgstr "Quelqu'un d'autre s'occupe déjà de cette tâche."
+
+msgid "Choose a contractor for the task to book an appointment."
+msgstr "Choisissez un intervenant pour la tâche avant de prendre rendez-vous."
+
 msgid "The details can be filled in once the task is done."
 msgstr "Les détails se renseignent une fois la tâche faite."
 
@@ -894,6 +915,15 @@ msgstr "Stock insuffisant, le stock est à zéro : %(list)s."
 msgid "Undone."
 msgstr "Annulé."
 
+msgid "You take care of this task."
+msgstr "Vous vous occupez de cette tâche."
+
+msgid "Nobody takes care of this task now."
+msgstr "Personne ne s'occupe plus de cette tâche."
+
+msgid "Appointment saved."
+msgstr "Rendez-vous enregistré."
+
 msgid "Task postponed."
 msgstr "Tâche reportée."
 
@@ -931,6 +961,10 @@ msgid "%(counter)s day late"
 msgid_plural "%(counter)s days late"
 msgstr[0] "%(counter)s jour de retard"
 msgstr[1] "%(counter)s jours de retard"
+
+#, python-format
+msgid "Appointment %(day)s"
+msgstr "Rendez-vous %(day)s"
 
 msgid "No date"
 msgstr "Sans date"
@@ -1055,6 +1089,10 @@ msgstr "Une tâche liste %(max)s articles au plus."
 msgid "Add a line"
 msgstr "Ajouter une ligne"
 
+#, python-format
+msgid "%(person)s is on it"
+msgstr "%(person)s s'en occupe"
+
 msgctxt "reported problem"
 msgid "Photo"
 msgstr "Photo"
@@ -1101,6 +1139,9 @@ msgstr "Passée cette fois."
 msgid "Undo"
 msgstr "Annuler"
 
+msgid "Appointment"
+msgstr "Rendez-vous"
+
 msgid "Attach a proof"
 msgstr "Joindre une preuve"
 
@@ -1146,6 +1187,12 @@ msgstr "Adresse e-mail"
 
 msgid "Address"
 msgstr "Adresse"
+
+msgid "Verdict"
+msgstr "Avis"
+
+msgid "Last price"
+msgstr "Dernier prix"
 
 msgid "Download the contact (.vcf)"
 msgstr "Télécharger la fiche contact (.vcf)"
@@ -1219,6 +1266,16 @@ msgstr "Priorité basse"
 msgid "assigned to %(person)s"
 msgstr "confiée à %(person)s"
 
+#, python-format
+msgid "%(person)s takes care of it."
+msgstr "%(person)s s'en occupe."
+
+msgid "Let go"
+msgstr "Je ne m'en occupe plus"
+
+msgid "I take care of it"
+msgstr "Je m'en occupe"
+
 msgid "Skip this time"
 msgstr "Passer cette fois"
 
@@ -1242,6 +1299,10 @@ msgstr "Quand"
 
 msgid "Repeat"
 msgstr "Répétition"
+
+#, python-format
+msgid "To book with %(name)s"
+msgstr "À prendre avec %(name)s"
 
 msgid "Postponed from"
 msgstr "Reportée depuis le"

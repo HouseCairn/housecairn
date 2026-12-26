@@ -4,7 +4,7 @@
 from typing import Any
 
 from housecairn.sync import files, rows
-from housecairn.tasks.models import Attachment, MaterialDraw, Occurrence
+from housecairn.tasks.models import Attachment, Contractor, MaterialDraw, Occurrence
 
 
 def attachment_file(attachment: Attachment) -> dict[str, Any]:
@@ -32,6 +32,14 @@ def register() -> None:
     # So is the plan an occurrence keeps when it is marked done (docs/adr/0091): set by the
     # server when it becomes done, on the web or by a push, and emptied when it is not; read
     # by the phone as well (docs/adr/0092).
+    # Who takes a task in charge and the day of its appointment are kept by the server and
+    # shown by the web and the API only; the protocol is unchanged (docs/adr/0110).
     rows.register(
-        Occurrence, rows.Spec(read_only=frozenset({"planned_labour", "planned_material"}))
+        Occurrence,
+        rows.Spec(
+            skip=frozenset({"taken_by", "appointment_on"}),
+            read_only=frozenset({"planned_labour", "planned_material"}),
+        ),
     )
+    # The verdict on a contractor stays on the server as well.
+    rows.register(Contractor, rows.Spec(skip=frozenset({"standing"})))

@@ -11,6 +11,7 @@ The form to add a contractor, at `/h/<home id>/contractors/new/`, and to edit on
 | Email address | A valid address. |
 | Address | Several lines are fine. |
 | Note | Free text. |
+| Verdict | Empty, **Call again** or **Avoid**: what the household thinks of them, for itself ([ADR 0110](../adr/0110-household-and-contractors.md)). |
 
 A contractor can also be created from the [task form](task-form.md), by typing a new name in
 its contractor field; the rest is added here afterwards.

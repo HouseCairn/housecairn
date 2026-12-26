@@ -46,7 +46,9 @@ class ContractorDetailView(HomeContractorsMixin, TemplateView):
         contractor = self.get_contractor()
         return super().get_context_data(
             **self.page(
-                contractor=contractor, tasks=list(services.tasks_of_contractor(contractor)[:50])
+                contractor=contractor,
+                tasks=list(services.tasks_of_contractor(contractor)[:50]),
+                last_price=services.last_price_of(contractor),
             ),
             **kwargs,
         )

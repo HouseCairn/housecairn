@@ -85,6 +85,11 @@ class Preference(models.Model):
         default=False,
         help_text=_("One message a day for every task to remind, instead of one per task."),
     )
+    overdue_recap = models.BooleanField(
+        _("weekly recap of what is late"),
+        default=True,
+        help_text=_("One message a week for the tasks more than 14 days late."),
+    )
     time_zone = models.CharField(
         _("time zone"),
         max_length=64,
@@ -112,6 +117,8 @@ class Preference(models.Model):
 class Kind(models.TextChoices):
     REMINDER = "reminder", _("Reminder")
     DIGEST = "digest", _("Daily summary")
+    RECAP = "recap", _("Weekly recap of what is late")
+    BOOKING = "booking", _("Appointment to book")
 
 
 class Delivery(models.Model):

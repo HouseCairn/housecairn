@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Who takes care of a task, and the contractors.** **I take care of it**, on the page of a task, tells the household who is on it: the row on **To do** says so, and the reminders go to that person. A task done by a contractor takes an **Appointment**: the day replaces the date on its row, and from six weeks before its date a message reminds you to book it while there is none. A contractor keeps a verdict, **Call again** or **Avoid**, and their sheet shows the last price you paid. Once a week, on Monday, a recap lists what has been late for more than 14 days; it is on by default and **Weekly recap of what is late** turns it off in your reminders. The web, the API and the export carry it; the phone does not show it yet. See [Task](../../../screens/task.md) and [ADR 0110](../../../adr/0110-household-and-contractors.md)."
+msgstr "**Qui s'occupe d'une tâche, et les intervenants.** **Je m'en occupe**, sur la page d'une tâche, dit au foyer qui s'en charge : la ligne de **À faire** l'indique, et les rappels vont à cette personne. Une tâche faite par un intervenant prend un **Rendez-vous** : le jour remplace la date sur sa ligne, et à partir de six semaines avant sa date un message rappelle de le prendre tant qu'il n'y en a pas. Un intervenant garde un avis, **À rappeler** ou **À éviter**, et sa fiche montre le dernier prix payé. Une fois par semaine, le lundi, un récapitulatif liste ce qui est en retard depuis plus de 14 jours ; il est activé par défaut et **Récapitulatif hebdomadaire des retards** le désactive dans vos rappels. Le web, l'API et l'export le portent ; le téléphone ne l'affiche pas encore. Voir [Tâche](../../../screens/task.md) et [ADR 0110](../../../adr/0110-household-and-contractors.md)."
+

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "Appointment" %}{% endblock head_title %}
+{% block content %}
+  {% url 'tasks:detail' home_id=home.id task_id=task.id as parent %}{% back_link parent task.title %}
+  <h1>{% translate "Appointment" %}</h1>
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% next_field %}
+    {% include "components/form_errors.html" with form=form only %}
+    {{ form.as_p }}
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
+  </form>
+{% endblock content %}

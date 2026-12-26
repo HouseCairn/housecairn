@@ -51,6 +51,7 @@ from housecairn.notifications.models import (
     Kind,
     Preference,
 )
+from housecairn.tasks import services as task_services
 from housecairn.tasks.models import OPEN_STATUSES, Occurrence
 
 logger = logging.getLogger("housecairn.notifications")
@@ -59,6 +60,8 @@ FOLLOW_UP_DAYS = {"high": 1, "normal": 3, "low": 7}
 MAX_DAYS_BEFORE = 30
 KEEP_DELIVERIES_DAYS = 90
 DIGEST_LIMIT = 30
+# The weekly recap lists the tasks late by more than this many days (docs/adr/0110).
+RECAP_AFTER_DAYS = 14
 # No new message after this many seconds of a run (see the docstring of the module).
 RUN_SECONDS = 120.0
 # The longest a run can last, then: the last message started, to every channel and every
@@ -158,6 +161,26 @@ def digest_message(rows: list[Occurrence], prefs: Preference) -> tuple[str, str]
         return _("HouseCairn: tasks to do"), "\n\n".join(lines)
 
 
+def recap_message(rows: list[Occurrence], prefs: Preference) -> tuple[str, str]:
+    with translation.override(language_of(prefs.user)):
+        lines = [_line(o) for o in rows[:DIGEST_LIMIT]]
+        if len(rows) > DIGEST_LIMIT:
+            lines.append(_("And %(n)d more.") % {"n": len(rows) - DIGEST_LIMIT})
+        return _("HouseCairn: tasks late for weeks"), "\n\n".join(lines)
+
+
+def booking_message(occurrence: Occurrence, prefs: Preference) -> tuple[str, str]:
+    """Title of the task, home, due date and link, as a reminder; the contractor stays home."""
+    with translation.override(language_of(prefs.user)):
+        return _("HouseCairn: appointment to book"), _line(occurrence)
+
+
+def week_key(local: datetime.datetime) -> str:
+    """The ISO week of a local moment, the key of its recap: `2026-W52`."""
+    year, week, _day = local.isocalendar()
+    return f"{year}-W{week:02d}"
+
+
 def _push_path(occurrence: Occurrence | None, user: User) -> str:
     """The screen a notification on a device opens: the task, or Today for a summary."""
     if occurrence is not None:
@@ -202,9 +225,10 @@ def _recipients(
     """The person in charge if they may write and have a channel on; otherwise everyone
     of the home who may and has. `reachable` holds active accounts only."""
     allowed = writers.get(occurrence.home_id, set()) & reachable
-    assignee = occurrence.task.assignee_id
-    if assignee in allowed:
-        return {assignee}
+    # Whoever took the task in charge, else the one it is assigned to (docs/adr/0110).
+    for person in (occurrence.taken_by_id, occurrence.task.assignee_id):
+        if person in allowed:
+            return {person}
     return allowed
 
 
@@ -247,8 +271,9 @@ def dispatch(now: datetime.datetime | None = None) -> int:
     def prefs_of(user_id: Any) -> Preference:
         return prefs.get(user_id) or Preference(user=users[user_id])
 
-    horizon = timezone.localdate(now, instance_zone()) + datetime.timedelta(
-        days=MAX_DAYS_BEFORE + 1
+    today = timezone.localdate(now, instance_zone())
+    horizon = today + datetime.timedelta(
+        days=max(MAX_DAYS_BEFORE, task_services.BOOKING_LEAD_DAYS) + 1
     )
     rows = (
         Occurrence.objects.filter(
@@ -265,6 +290,7 @@ def dispatch(now: datetime.datetime | None = None) -> int:
     )
     claimed = 0
     digests: dict[Any, list[Occurrence]] = defaultdict(list)
+    listed: list[Occurrence] = []
     stopped = False
     for occurrence in rows:
         due_on = occurrence.due_on
@@ -272,6 +298,7 @@ def dispatch(now: datetime.datetime | None = None) -> int:
             continue
         if stopped:
             break
+        listed.append(occurrence)
         for user_id in _recipients(occurrence, writers, set(channels)):
             pref = prefs_of(user_id)
             local = now.astimezone(zone_of(pref))
@@ -313,6 +340,97 @@ def dispatch(now: datetime.datetime | None = None) -> int:
             Kind.DIGEST,
             day.isoformat(),
             message,
+            channels[user_id],
+            pushed=pushed.get(user_id),
+        )
+    if not stopped:
+        claimed += _bookings(listed, writers, channels, pushed, prefs_of, users, now, out_of_time)
+        claimed += _recaps(listed, writers, channels, pushed, prefs_of, users, now, out_of_time)
+    return claimed
+
+
+def _bookings(
+    listed: list[Occurrence],
+    writers: dict[Any, set[Any]],
+    channels: dict[Any, list[Channel]],
+    pushed: dict[Any, list[Device]],
+    prefs_of: Any,
+    users: dict[Any, User],
+    now: datetime.datetime,
+    out_of_time: Any,
+) -> int:
+    """One message a person for each task done by a contractor with no appointment, from
+    `BOOKING_LEAD_DAYS` before its date (docs/adr/0110). Nothing once it is late: the
+    reminders and the weekly recap take over."""
+    claimed = 0
+    today = timezone.localdate(now, instance_zone())
+    for occurrence in listed:
+        due_on = occurrence.due_on
+        if due_on is None or due_on < today or not task_services.needs_booking(occurrence, today):
+            continue
+        for user_id in _recipients(occurrence, writers, set(channels)):
+            pref = prefs_of(user_id)
+            local = now.astimezone(zone_of(pref))
+            start = datetime.datetime.combine(
+                due_on - datetime.timedelta(days=task_services.BOOKING_LEAD_DAYS),
+                pref.send_at,
+                tzinfo=zone_of(pref),
+            )
+            if local < start or is_quiet(pref, local):
+                continue
+            if out_of_time():
+                return claimed
+            claimed += _deliver(
+                users[user_id],
+                Kind.BOOKING,
+                str(occurrence.id),
+                booking_message(occurrence, pref),
+                channels[user_id],
+                occurrence,
+                pushed.get(user_id),
+            )
+    return claimed
+
+
+def _recaps(
+    listed: list[Occurrence],
+    writers: dict[Any, set[Any]],
+    channels: dict[Any, list[Channel]],
+    pushed: dict[Any, list[Device]],
+    prefs_of: Any,
+    users: dict[Any, User],
+    now: datetime.datetime,
+    out_of_time: Any,
+) -> int:
+    """Once a week, from Monday at the time of the person's reminders, what has been late for
+    more than `RECAP_AFTER_DAYS` days, until it is done or skipped (docs/adr/0110)."""
+    late: dict[Any, list[Occurrence]] = defaultdict(list)
+    reachable = set(channels)
+    for occurrence in listed:
+        for user_id in _recipients(occurrence, writers, reachable):
+            late[user_id].append(occurrence)
+    claimed = 0
+    for user_id, rows in late.items():
+        pref = prefs_of(user_id)
+        if not pref.overdue_recap:
+            continue
+        local = now.astimezone(zone_of(pref))
+        monday = local.date() - datetime.timedelta(days=local.weekday())
+        if local < datetime.datetime.combine(monday, pref.send_at, tzinfo=zone_of(pref)):
+            continue
+        if is_quiet(pref, local):
+            continue
+        limit = local.date() - datetime.timedelta(days=RECAP_AFTER_DAYS)
+        old = [o for o in rows if o.due_on is not None and o.due_on < limit]
+        if not old:
+            continue
+        if out_of_time():
+            break
+        claimed += _deliver(
+            users[user_id],
+            Kind.RECAP,
+            week_key(local),
+            recap_message(old, pref),
             channels[user_id],
             pushed=pushed.get(user_id),
         )
