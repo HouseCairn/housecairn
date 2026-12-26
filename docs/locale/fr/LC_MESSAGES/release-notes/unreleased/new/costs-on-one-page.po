@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Costs on one page, with one meaning of Left.** The budget is now called Costs and opens with a sentence for the year: what the upkeep plans, what is committed on projects, what is paid. The four tabs are gone: rooms, projects and tasks are short folded lists on the page, each with a button to its full table, and the back link of those tables leads to Costs. **Left** is the yearly budget less what is committed or paid, on the Costs page and on the projects screen alike, which used to show two different figures for the same year. Natures, years and blocks with no figure are no longer shown. On a phone, the budget of a project is a list of lines instead of a table. Nothing was removed, every address is unchanged and the CSV files are the same; see [Costs](../../../screens/budget.md)."
+msgstr "**Les coûts sur une seule page, avec un seul sens de Reste.** Le budget s'appelle désormais Coûts et s'ouvre sur une phrase pour l'année : ce que prévoit l'entretien, ce qui est engagé sur les projets, ce qui est payé. Les quatre onglets disparaissent : pièces, projets et tâches sont de courtes listes repliées sur la page, chacune avec un bouton vers son tableau complet, et le lien de retour de ces tableaux ramène à Coûts. **Reste** est le budget de l'année moins ce qui est engagé ou payé, sur la page Coûts comme sur l'écran des projets, qui montraient deux chiffres différents pour la même année. Les natures, les années et les blocs sans chiffre ne sont plus affichés. Sur un téléphone, le budget d'un projet est une liste de lignes et non un tableau. Rien n'a été retiré, toutes les adresses sont inchangées et les fichiers CSV sont les mêmes ; voir [Coûts](../../../screens/budget.md)."

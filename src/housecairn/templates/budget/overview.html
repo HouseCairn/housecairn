@@ -1,12 +1,21 @@
 {% extends "base.html" %}
 {% load i18n navigation l10n projects_extras money budget_extras dates help %}
-{% block head_title %}{% translate "Budget" %}{% endblock head_title %}
+{% block head_title %}{% translate "Costs" %}{% endblock head_title %}
 {% block content %}
-  <h1>{% translate "Budget" %}</h1>
-  {% include "budget/_nav.html" %}
+  <h1>{% translate "Costs" %}</h1>
   {% include "budget/_year.html" %}
   <div id="results">
   {% include "budget/_csv.html" %}
+  {% if empty %}
+    <p class="empty">{% translate "Nothing to count in this year yet." %}</p>
+    {% if can_write %}
+      <div class="button-row">
+        <a class="button button-secondary" href="{% url_with_next 'projects:create' home_id=home.id %}">{% translate "Add a project" %}</a>
+        <a class="button button-secondary" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the yearly budget" %}</a>
+      </div>
+    {% endif %}
+  {% else %}
+  <p class="lead">{% blocktranslate with year=year|unlocalize upkeep=envelope.upkeep.planned|money:home.currency projects=envelope.projects.engaged|money:home.currency paid=envelope.total.paid|money:home.currency %}In {{ year }}: {{ upkeep }} of upkeep planned, {{ projects }} committed on projects, {{ paid }} paid.{% endblocktranslate %}</p>
   <section class="card" aria-labelledby="envelope-title">
     <h2 id="envelope-title">{% blocktranslate with year=year|unlocalize %}Budget {{ year }}{% endblocktranslate %}</h2>
     {% if envelope.envelope is None %}
@@ -37,42 +46,74 @@
     {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'projects:envelope' home_id=home.id %}">{% translate "Set the yearly budget" %}</a>{% endif %}
   </section>
 
-  <h2>{% blocktranslate with year=year|unlocalize %}By nature, {{ year }}{% endblocktranslate %}</h2>
-  <table class="table-stack">
-    <caption class="visually-hidden">{% translate "Planned, committed and paid, by nature" %}</caption>
-    <thead><tr><th scope="col">{% translate "Nature" %}</th>{% include "budget/_head_amounts.html" %}</tr></thead>
-    <tbody>
-      {% for label, amounts in natures %}
-        <tr><th scope="row">{{ label }}</th>{% include "budget/_row_amounts.html" with amounts=amounts %}</tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  {% if natures %}
+    <h2>{% blocktranslate with year=year|unlocalize %}By nature, {{ year }}{% endblocktranslate %}</h2>
+    <table class="table-stack">
+      <caption class="visually-hidden">{% translate "Planned, committed and paid, by nature" %}</caption>
+      <thead><tr><th scope="col">{% translate "Nature" %}</th>{% include "budget/_head_amounts.html" %}</tr></thead>
+      <tbody>
+        {% for label, amounts in natures %}
+          <tr><th scope="row">{{ label }}</th>{% include "budget/_row_amounts.html" with amounts=amounts %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
 
-  <h2>{% translate "By year" %}</h2>
-  <table class="table-stack">
-    <caption class="visually-hidden">{% translate "Planned, committed and paid, year by year" %}</caption>
-    <thead><tr><th scope="col">{% translate "Year" %}</th><th scope="col">{% translate "Yearly budget" %}</th>{% include "budget/_head_amounts.html" %}</tr></thead>
-    <tbody>
-      {% for line in yearly %}
-        <tr>
-          <th scope="row">{{ line.year|unlocalize }}</th>
-          <td data-label="{% translate 'Yearly budget' %}">{% if line.envelope is None %}—{% else %}{{ line.envelope|money:home.currency }}{% endif %}</td>
-          {% include "budget/_row_amounts.html" with amounts=line.total %}
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  {% if rooms or projects or envelope.upkeep.planned or envelope.upkeep.paid %}
+    <h2>{% translate "Where it goes" %}</h2>
+    {% if rooms %}
+      <details class="form-section">
+        <summary>{% translate "By room" %}</summary>
+        {% include "budget/_lines.html" with lines=rooms room_links=True %}
+        <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:rooms' home_id=home.id q_year=year %}">{% translate "Open the table by room" %}</a></p>
+      </details>
+    {% endif %}
+    {% if projects %}
+      <details class="form-section">
+        <summary>{% translate "By project" %}</summary>
+        {% include "budget/_lines.html" with lines=projects project_links=True %}
+        <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:projects' home_id=home.id %}">{% translate "Open the table by project" %}</a></p>
+      </details>
+    {% endif %}
+    {% if envelope.upkeep.planned or envelope.upkeep.paid %}
+      <details class="form-section">
+        <summary>{% translate "Upkeep" %}</summary>
+        <p class="small">{% blocktranslate with planned=envelope.upkeep.planned|money:home.currency paid=envelope.upkeep.paid|money:home.currency %}Planned {{ planned }}, paid {{ paid }}{% endblocktranslate %} {% budget_gap envelope.upkeep home.currency %}</p>
+        <p><a class="button button-secondary button-small" href="{% url_with_next 'budget:tasks' home_id=home.id q_year=year %}">{% translate "Open the table of the tasks" %}</a></p>
+      </details>
+    {% endif %}
+  {% endif %}
 
-  <h2>{% translate "Last 12 months" %}</h2>
-  <section class="card">
-    <p class="small">{% translate "Upkeep done, last 12 months." %}</p>
-    <dl class="facts">
-      <div><dt>{% translate "Planned" context "amount" %}</dt><dd>{{ rolling.upkeep.planned|money:home.currency }}</dd></div>
-      <div><dt>{% translate "Paid" %}</dt><dd>{{ rolling.upkeep.paid|money:home.currency }}</dd></div>
-      <div><dt>{% translate "Left" %}</dt><dd>{% budget_gap rolling.upkeep home.currency %}</dd></div>
-    </dl>
-    {% if rolling.missing %}<p class="small">{% blocktranslate count counter=rolling.missing %}{{ counter }} task was done without a cost: its estimate is counted, nothing is paid.{% plural %}{{ counter }} tasks were done without a cost: their estimates are counted, nothing is paid.{% endblocktranslate %}</p>{% endif %}
-  </section>
-  {% translate "Left = planned − the higher of committed and paid, budget line by budget line." as a %}{% translate "Under Materials: the stock a done task used, or its materials estimate if nothing was entered." as b %}{% translate "Under Labour: its labour budget when nothing was typed." as c %}{% translate "An amount typed is shared between Materials and Labour as the estimate is; with no estimate, it counts under Other." as d %}{% blocktranslate asvar e with since=rolling.since|day until=rolling.until|day %}Last 12 months: from {{ since }} to {{ until }}. Payments on projects carry no date, so they are not in it.{% endblocktranslate %}{% lines a b c d e as counted %}{% include "components/how_counted.html" with text=counted help_url=help_url only %}
+  {% if yearly %}
+    <h2>{% translate "By year" %}</h2>
+    <table class="table-stack">
+      <caption class="visually-hidden">{% translate "Planned, committed and paid, year by year" %}</caption>
+      <thead><tr><th scope="col">{% translate "Year" %}</th><th scope="col">{% translate "Yearly budget" %}</th>{% include "budget/_head_amounts.html" %}</tr></thead>
+      <tbody>
+        {% for line in yearly %}
+          <tr>
+            <th scope="row">{{ line.year|unlocalize }}</th>
+            <td data-label="{% translate 'Yearly budget' %}">{% if line.envelope is None %}—{% else %}{{ line.envelope|money:home.currency }}{% endif %}</td>
+            {% include "budget/_row_amounts.html" with amounts=line.total %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+
+  {% if show_rolling %}
+    <h2>{% translate "Last 12 months" %}</h2>
+    <section class="card">
+      <p class="small">{% translate "Upkeep done, last 12 months." %}</p>
+      <dl class="facts">
+        <div><dt>{% translate "Planned" context "amount" %}</dt><dd>{{ rolling.upkeep.planned|money:home.currency }}</dd></div>
+        <div><dt>{% translate "Paid" %}</dt><dd>{{ rolling.upkeep.paid|money:home.currency }}</dd></div>
+        <div><dt>{% translate "Left" %}</dt><dd>{% budget_gap rolling.upkeep home.currency %}</dd></div>
+      </dl>
+      {% if rolling.missing %}<p class="small">{% blocktranslate count counter=rolling.missing %}{{ counter }} task was done without a cost: its estimate is counted, nothing is paid.{% plural %}{{ counter }} tasks were done without a cost: their estimates are counted, nothing is paid.{% endblocktranslate %}</p>{% endif %}
+    </section>
+  {% endif %}
+  {% translate "Left = planned − the higher of committed and paid, budget line by budget line." as a %}{% translate "Under Materials: the stock a done task used, or its materials estimate if nothing was entered." as b %}{% translate "Under Labour: its labour budget when nothing was typed." as c %}{% translate "An amount typed is shared between Materials and Labour as the estimate is; with no estimate, it counts under Other." as d %}{% if show_rolling %}{% blocktranslate asvar e with since=rolling.since|day until=rolling.until|day %}Last 12 months: from {{ since }} to {{ until }}. Payments on projects carry no date, so they are not in it.{% endblocktranslate %}{% lines a b c d e as counted %}{% else %}{% lines a b c d as counted %}{% endif %}{% include "components/how_counted.html" with text=counted help_url=help_url only %}
+  {% endif %}
   </div>
 {% endblock content %}

@@ -5,7 +5,7 @@ opens it directly (`/rooms/`); with several homes, on the
 [current home](my-home.md#the-current-home). Each room is a tile: its name, its type, how
 many items it holds, its state and its next task; a tile opens the [room](room.md). The tab **Equipment** lists
 [every item of the home](equipment.md). Under the rooms, **Also in this home** links to the
-equipment, to the [projects](projects.md) and to the [budget](budget.md); the navigation keeps
+equipment, to the [projects](projects.md) and to the [costs](budget.md); the navigation keeps
 **Home** marked on all of them. The [stock](stock.md) has its own entry in the navigation.
 
 The state of a tile comes from the open tasks of the room that have a date: **N overdue** in red

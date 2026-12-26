@@ -18,8 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-msgid "Budget by room"
-msgstr "Budget par pièce"
+msgid "Costs by room"
+msgstr "Coûts par pièce"
 
 msgid "`/h/<home id>/budget/rooms/`, with `?year=` for the year and `?export=csv` for a file."
 msgstr "`/h/<id du logement>/budget/rooms/`, avec `?year=` pour l'année et `?export=csv` pour un fichier."
@@ -41,4 +41,3 @@ msgstr "Les mêmes montants que la ligne de la pièce, ligne par ligne : chaque 
 
 msgid "**Open the room** opens the [page of the room](room.md); Budget stays marked in the bar, and the link at the top of the room says **Budget** and comes back here. The link at the top of this page leads back to where it was opened from (the room, or the table), and to the budget by room otherwise."
 msgstr "**Ouvrir la pièce** ouvre la [fiche de la pièce](room.md) ; Budget reste marqué dans la barre, et le lien du haut de la pièce affiche **Budget** et ramène ici. Le lien du haut de cette page ramène à l'écran d'où elle a été ouverte (la pièce, ou le tableau), et au budget par pièce sinon."
-

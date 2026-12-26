@@ -678,11 +678,13 @@ msgstr "La mettre dans le projet"
 msgid "Budget lines, in %(currency)s"
 msgstr "Postes, en %(currency)s"
 
-msgid "Line"
-msgstr "Poste"
+#, python-format
+msgid "Planned %(planned)s · paid %(paid)s"
+msgstr "Prévu %(planned)s · payé %(paid)s"
 
-msgid "Left"
-msgstr "Reste"
+#, python-format
+msgid "committed %(committed)s"
+msgstr "engagé %(committed)s"
 
 msgid "Total"
 msgstr "Total"
@@ -792,18 +794,15 @@ msgstr "Supprimer le projet"
 msgid "Budget %(year)s"
 msgstr "Budget %(year)s"
 
-msgid "No yearly budget set."
-msgstr "Aucun budget fixé pour l'année."
-
-msgid "Planned for the projects going on"
-msgstr "Prévu pour les projets en cours"
-
-msgid "Paid so far"
-msgstr "Payé jusqu'ici"
+msgid "Left"
+msgstr "Reste"
 
 #, python-format
-msgid "%(amount)s (over budget)"
-msgstr "%(amount)s (budget dépassé)"
+msgid "Over by %(amount)s"
+msgstr "Dépassement de %(amount)s"
+
+msgid "See the costs"
+msgstr "Voir les coûts"
 
 msgid "Set the yearly budget"
 msgstr "Fixer le budget de l'année"

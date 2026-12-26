@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load i18n l10n projects_extras money budget_extras %}
-{% block head_title %}{% translate "Budget" %}{% endblock head_title %}
+{% block head_title %}{% translate "Costs" %}{% endblock head_title %}
 {% block content %}
-  <h1>{% translate "Budget" %}</h1>
+  <h1>{% translate "Costs" %}</h1>
   {% if combined %}
     <form method="get" class="filter-row">
       <label for="budget-year">{% translate "Year" %}</label>

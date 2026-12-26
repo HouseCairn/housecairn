@@ -43,9 +43,9 @@ members included.
 The link at the top leads back to the screen the room was opened from, and to the
 list of rooms otherwise. A task or an item added from this page comes back to it.
 
-**Budget of the room**, at the bottom of the page, shows what is planned for the room this
+**Costs of the room**, at the bottom of the page, shows what is planned for the room this
 year and what is used of it: its share of the projects counted this year, and the upkeep
-of its tasks. **See the budget detail** opens the [budget of the room](budget-rooms.md#budget-of-one-room),
+of its tasks. **See the costs** opens the [costs of the room](budget-rooms.md#budget-of-one-room),
 whose link at the top comes back here.
 
 Members and managers change the room; view-only members see it all and change

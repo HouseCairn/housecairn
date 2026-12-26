@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load i18n navigation l10n help %}
-{% block head_title %}{% translate "Budget by room" %}{% endblock head_title %}
+{% block head_title %}{% translate "Costs by room" %}{% endblock head_title %}
 {% block content %}
-  <h1>{% translate "Budget by room" %}</h1>
-  {% include "budget/_nav.html" %}
+  {% url 'budget:overview' home_id=home.id as parent %}{% back_link parent %}
+  <h1>{% translate "Costs by room" %}</h1>
   {% include "budget/_year.html" %}
   <div id="results">
   {% include "budget/_csv.html" %}

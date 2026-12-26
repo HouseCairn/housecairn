@@ -1,5 +1,5 @@
-{% load i18n l10n navigation money projects_extras %}{# The block "Budget of the room" of a room page (budget_extras.room_budget). `room`, `home`, `year`, `detail`. #}
-<h2>{% translate "Budget of the room" %}</h2>
+{% load i18n l10n navigation money projects_extras %}{# The block "Costs of the room" of a room page (budget_extras.room_budget). `room`, `home`, `year`, `detail`. #}
+<h2>{% translate "Costs of the room" %}</h2>
 <section class="card">
   {% if detail.projects or detail.tasks %}
     <dl class="facts">
@@ -11,6 +11,6 @@
     <p class="empty">{% translate "No budget for this room this year." %}</p>
   {% endif %}
   <div class="button-row">
-    <a class="button button-secondary button-small" href="{% url_with_next 'budget:room' home_id=home.id room_id=room.id q_year=year %}">{% translate "See the budget detail" %}</a>
+    <a class="button button-secondary button-small" href="{% url_with_next 'budget:room' home_id=home.id room_id=room.id q_year=year %}">{% translate "See the costs" %}</a>
   </div>
 </section>

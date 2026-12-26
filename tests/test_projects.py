@@ -1030,10 +1030,9 @@ class TestEnvelope:
         html = signed_in.get(url("list", alice_home)).content.decode()
         assert "Yearly budget" in html
         assert "4,000.00" in html
-        assert "3,200.00" in html
-        over = signed_in.post(url("envelope", alice_home), {"year": year, "amount": "100"})
-        assert over.status_code == 302
-        assert "(over budget)" in signed_in.get(url("list", alice_home)).content.decode()
+        # Left is the one of the Costs page: the yearly budget less what is committed or paid.
+        assert "3,200.00" not in html
+        assert "See the costs" in html
 
 
 class TestAccess:
@@ -1321,15 +1320,15 @@ class TestWeb:
         )
         assert services.project_of_task(task) is None
 
-    def test_the_budget_table_is_readable_without_colour(
+    def test_the_budget_lines_are_readable_without_colour(
         self, signed_in: Client, alice_home: Home, living_room_project: Project
     ) -> None:
         html = signed_in.get(
             url("detail", alice_home, project_id=living_room_project.id)
         ).content.decode()
-        assert html.count('scope="col"') >= 5
-        assert 'scope="row"' in html
-        assert "<caption" in html
+        assert "<table" not in html  # a list: no column to scroll on a phone
+        assert "Planned" in html
+        assert " left" in html or "On budget" in html or "Over budget by" in html
 
     def test_money_is_formatted_exactly_in_both_languages(
         self, signed_in: Client, alice: User, alice_home: Home

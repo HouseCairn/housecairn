@@ -1,0 +1,14 @@
+{% load i18n navigation money projects_extras %}{# A short list of rooms or projects: name, planned and paid in one line, where the budget stands in words. `lines`, `home`, `room_links`, `project_links`. The full table is one tap away. #}
+<ul class="card-list">
+  {% for line in lines %}
+    <li>
+      <a class="row" href="{% if room_links %}{% url_with_next 'budget:room' home_id=home.id room_id=line.id q_year=year %}{% else %}{% url_with_next 'projects:detail' home_id=home.id project_id=line.id %}{% endif %}">
+        <span class="row-body">
+          <span class="row-title">{{ line.label }}</span>
+          <span class="row-text">{% blocktranslate with planned=line.amounts.planned|money:home.currency paid=line.amounts.paid|money:home.currency %}Planned {{ planned }} · paid {{ paid }}{% endblocktranslate %} {% budget_gap line.amounts home.currency %}</span>
+        </span>
+        {% include "components/icon.html" with name="chevron" class="chevron" %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

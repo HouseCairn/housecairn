@@ -86,21 +86,14 @@ class TestSectionTabs:
             assert [t for t, _ in tabs_of(html)] == ["In progress", "Ideas", "Finished"]
             assert current(html) == [label]
 
-    def test_budget(self, signed_in: Client, alice_home: Home) -> None:
-        for view, label in [
-            ("budget:overview", "Summary"),
-            ("budget:rooms", "Rooms"),
-            ("budget:projects", "Projects"),
-            ("budget:tasks", "Upkeep"),
-        ]:
+    def test_costs_are_one_page_without_tabs(self, signed_in: Client, alice_home: Home) -> None:
+        for view in ("budget:overview", "budget:rooms", "budget:projects", "budget:tasks"):
             html = signed_in.get(reverse(view, kwargs={"home_id": alice_home.id})).text
-            assert html.count('<nav class="tabs') == 1, view
-            assert [t for t, _ in tabs_of(html)] == ["Summary", "Rooms", "Projects", "Upkeep"]
-            assert current(html) == [label]
+            assert '<nav class="tabs' not in html, view
 
     def test_section_tabs_share_the_width(self, signed_in: Client, alice_home: Home) -> None:
-        html = signed_in.get(reverse("budget:overview", kwargs={"home_id": alice_home.id})).text
-        assert '<nav class="tabs tabs-fit" aria-label="Budget">' in html
+        html = signed_in.get(reverse("projects:list", kwargs={"home_id": alice_home.id})).text
+        assert '<nav class="tabs tabs-fit" aria-label="Projects">' in html
 
     def test_in_french(self, signed_in: Client, alice_home: Home) -> None:
         kwargs = {"home_id": alice_home.id}
@@ -126,8 +119,6 @@ class TestSectionTabs:
         ]
         projects = signed_in.get(reverse("projects:list", kwargs=kwargs), headers=fr).text
         assert [t for t, _ in tabs_of(projects)] == ["En cours", "Idées", "Terminés"]
-        budget = signed_in.get(reverse("budget:overview", kwargs=kwargs), headers=fr).text
-        assert [t for t, _ in tabs_of(budget)] == ["Synthèse", "Pièces", "Projets", "Entretien"]
 
     def test_contractors_and_preferences_have_no_section_tabs(
         self, signed_in: Client, alice_home: Home

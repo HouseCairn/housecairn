@@ -18,8 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-msgid "Budget by project"
-msgstr "Budget par projet"
+msgid "Costs by project"
+msgstr "Coûts par projet"
 
 msgid "`/h/<home id>/budget/projects/`, with `?export=csv` for a file."
 msgstr "`/h/<id du logement>/budget/projects/`, avec `?export=csv` pour un fichier."
@@ -29,4 +29,3 @@ msgstr "Une ligne par [projet](project.md) : **Compté en** est l'année où le 
 
 msgid "A project of the table opens its [page](project.md): Budget stays marked in the bar, and the link at the top of the project says **Budget** and comes back here."
 msgstr "Un projet du tableau ouvre sa [fiche](project.md) : Budget reste marqué dans la barre, et le lien du haut du projet affiche **Budget** et ramène ici."
-
