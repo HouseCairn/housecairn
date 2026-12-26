@@ -3,15 +3,23 @@
 One room, at `/h/<home id>/rooms/<room id>/`. The address stays the same when
 the room is renamed or reordered, so it can be printed on a label.
 
-The page has these parts:
+The page shows what is to do first, then what describes the room, then its photos. A block
+with nothing in it is not shown; members and managers still see the actions that fill it.
+The parts, in this order:
 
 - the **type** and the **notes** of the room, then one row of actions, each button as wide
   as its text and the row going on to a second line when it must: **Edit the room**, the
   [QR label](qr-label.md) and **Report a problem**;
+- **To do here**: the open tasks of the room, oldest date first, with **Add a task** and
+  **Add common tasks**, which opens the [library of templates](task-templates.md) with this
+  room already chosen;
+- **Projects**: the [projects](project.md) that concern the room and are still to do (going
+  on, planned or an idea; the finished and the abandoned ones are left out), the ones going
+  on first, each with its status;
+- **Items** in the room, with **Add an item**;
 - **Paint and coverings**: paint (colour, brand, reference, batch, and the tin left over
   with its quantity and place, from the [stock](stock.md)), floor and wall coverings and
-  free notes, with **Edit paint and coverings**. It is empty until you note something, and
-  nothing in it is required;
+  free notes, with **Edit paint and coverings**. Nothing in it is required;
 - the **stock** that concerns the room: the items listed on it, those compatible with
   one of its items and its paint left over, with their quantity, where they are kept and
   a **To buy** label;
@@ -20,10 +28,7 @@ The page has these parts:
   **Behind the walls**, **Before the work**, **After the work** or **Other**), and the
   chips above the list keep one category (`?category=`). **Behind the walls** are the
   photos of pipes and cables taken before a wall was closed, to know where not to
-  drill;
-- the **items** in the room, with **Add an item**;
-- the open **tasks** of the room, with **Add a task** and **Add common tasks**, which
-  opens the [library of templates](task-templates.md) with this room already chosen.
+  drill.
 
 **Delete the room** (in the edit form) asks for confirmation. Deleting a room
 also deletes its items and their photos; they disappear from every screen and

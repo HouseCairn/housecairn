@@ -24,6 +24,15 @@ item (both link to their page) and the person it is assigned to. Its buttons:
 When a task done once has been closed, the card shows its outcome and **Undo**
 reopens it.
 
+A task that belongs to a [project](project.md) shows **Part of the project**, a link to it,
+above its title, with **Take out** for members who may write.
+
+The sections follow one order: what is to do (the card, the **Reported problem**, **When**,
+**What you need**), then what describes the task (**How to do it**, **Details**, the cost),
+then its photos and files, then its **History**. A section with nothing in it is not shown to
+a view-only member. Members who may write keep **What you need** and **Photos and files**
+with their empty sentence and the button that fills them.
+
 **Reported problem** appears when the task was made from a report ([Make it a
 task](report.md)). For each report, the most recent first, it gives the date and who
 reported, the text of the report, which opens the [report](report.md), and its photo as a

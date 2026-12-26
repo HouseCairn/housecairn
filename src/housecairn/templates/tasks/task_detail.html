@@ -14,8 +14,8 @@
       {% if task.priority == "high" %}<span class="pill pill-warning">{% translate "High priority" %}</span>{% elif task.priority == "low" %}<span class="pill pill-ghost">{% translate "Low priority" %}</span>{% endif %}
       {% if task.repeats %}<span class="pill pill-info">{{ task|repeat_summary }}</span>{% endif %}
     </div>
-    <h1>{{ task.title }}</h1>
     {% task_project task home %}
+    <h1>{{ task.title }}</h1>
     <p class="small">
       {% if task.room %}<a href="{% url_with_next 'rooms:detail' home_id=home.id room_id=task.room_id %}">{{ task.room.name }}</a>{% endif %}{% if task.item %}{% if task.room %} · {% endif %}<a href="{% url_with_next 'rooms:item-detail' home_id=home.id item_id=task.item_id %}">{{ task.item.name }}</a>{% endif %}{% if task.assignee %}{% if task.room or task.item %} · {% endif %}{% blocktranslate with person=task.assignee|person %}assigned to {{ person }}{% endblocktranslate %}{% endif %}
     </p>
@@ -69,6 +69,11 @@
     </dl>
   </section>
 
+  {% if materials or can_write %}
+    <h2>{% translate "What you need" %}</h2>
+    {% include "tasks/_materials.html" %}
+  {% endif %}
+
   {% if task.procedure %}
     <h2>{% translate "How to do it" %}</h2>
     <section class="card procedure">{{ task.procedure|markdown }}</section>
@@ -89,9 +94,6 @@
 
   {% task_cost task home %}
 
-  <h2>{% translate "What you need" %}</h2>
-  {% include "tasks/_materials.html" %}
-
   {% if place_photos %}
     {# Read only: the photos are those of the item (else of the room) and are managed on its sheet. #}
     <h2>{% if place_is_item %}{% translate "Photos of the item" %}{% else %}{% translate "Photos of the room" %}{% endif %}</h2>
@@ -99,12 +101,15 @@
     <p class="small"><a href="{% if place_is_item %}{% url_with_next 'rooms:item-detail' home_id=home.id item_id=place.id %}{% else %}{% url_with_next 'rooms:detail' home_id=home.id room_id=place.id %}{% endif %}">{% if place_is_item %}{% translate "All photos of the item" %}{% else %}{% translate "All photos of the room" %}{% endif %}</a></p>
   {% endif %}
 
-  <h2>{% translate "Photos and files" %}</h2>
-  {% include "tasks/_attachments.html" %}
-  {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:attachment-add' home_id=home.id task_id=task.id %}">{% translate "Add photos or files" %}</a>
-  {% elif not images and not documents %}
-    <p class="empty">{% translate "No file yet." %}</p>
+  {% if images or documents or can_write %}
+    <h2>{% translate "Photos and files" %}</h2>
+    {% include "tasks/_attachments.html" %}
+    {% if not images and not documents %}
+      <p class="empty">{% translate "No file yet." %}</p>
+    {% endif %}
+    {% if can_write %}
+      <a class="button button-secondary button-block" href="{% url_with_next 'tasks:attachment-add' home_id=home.id task_id=task.id %}">{% translate "Add photos or files" %}</a>
+    {% endif %}
   {% endif %}
 
   {% if history %}
