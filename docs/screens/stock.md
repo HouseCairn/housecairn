@@ -2,14 +2,16 @@
 
 The stock of a home, at `/h/<home id>/stock/`. **Stock** in the
 navigation opens it; `/stock/` opens it directly, on the
-[current home](my-home.md#the-current-home) when you belong to several. Each row shows the name of the item, its current quantity with
-its unit and where it is stored; a **To buy** label appears when the quantity has
-fallen to the threshold or below. A row opens the [stock item](stock-item.md).
+[current home](my-home.md#the-current-home) when you belong to several. Under the title, one line says what the stock is. On a computer the page has two columns,
+**To buy** on the left and **All stock** on the right; on a phone, **To buy** comes first. Each row
+of **All stock** shows the name of the item, its current quantity with its unit and where it is
+stored; a **To buy** label appears when the quantity has fallen to the threshold or below. A row
+opens the [stock item](stock-item.md).
 
 - **To buy** opens the page. It lists what is to buy, with why: the item is **running low**
   (at or below its threshold), a task due within 30 days **needs** more than there is
   (*For “Change the filter”, 14 Jan*), or it was **added by hand**. Running low comes first,
-  then what tasks need, then what was added by hand. Each row shows the quantity in stock and
+  then what tasks need, then what was added by hand. Each row shows the quantity in stock, how many to get (*get 2*) and
   a field with a quantity to start from; **Bought** adds that quantity to the stock, which takes
   the item off the list. A banner says so with **Undo**, which takes the entry back by an exit
   of the same quantity (refused when the stock no longer holds it) and puts back the request by

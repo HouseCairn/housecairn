@@ -768,6 +768,71 @@ td {
   margin-top: var(--hc-space-4);
 }
 
+/* The welcome of a person who has no home yet (templates/core/index.html): the promise, three
+   lines, the two ways in; left aligned, the buttons at the end of the screen on a phone. */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  max-width: 28rem;
+  min-height: calc(100dvh - 12rem);
+  margin: 0 auto;
+}
+
+.welcome-art {
+  align-self: center;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: var(--hc-space-4) 0;
+}
+
+.welcome-eyebrow {
+  margin: 0;
+  color: var(--hc-color-text-muted);
+}
+
+.welcome-promise {
+  margin: var(--hc-space-2) 0;
+  font-size: var(--hc-font-size-2xl);
+  line-height: 1.12;
+}
+
+.welcome-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-3);
+  margin: var(--hc-space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.welcome-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hc-space-3);
+}
+
+.welcome-points .icon {
+  margin-top: 0.125rem;
+  color: var(--hc-color-success);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-2);
+  margin-top: auto;
+  padding-top: var(--hc-space-5);
+}
+
+.welcome-actions .button-block + .button-block {
+  margin-top: 0;
+}
+
+.welcome-link {
+  align-self: center;
+  padding: var(--hc-space-3);
+}
+
 .error-code {
   margin: 0 0 var(--hc-space-2);
   font-size: 4rem;
@@ -1434,6 +1499,12 @@ progress.over::-moz-progress-bar {
 
   .split-side-desktop {
     display: block;
+  }
+
+  /* A page with only its side column (Stock with a filter on) uses one column. */
+  .has-nav .content > .split > .split-side:only-child {
+    grid-column: 1 / -1;
+    max-width: var(--hc-layout-content-max);
   }
 
   .split-side > :first-child,

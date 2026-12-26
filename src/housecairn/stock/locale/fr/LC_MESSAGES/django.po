@@ -325,6 +325,10 @@ msgid "Added by hand"
 msgstr "Ajouté à la main"
 
 #, python-format
+msgid "get %(quantity)s"
+msgstr "à prendre : %(quantity)s"
+
+#, python-format
 msgid "Quantity of %(name)s bought"
 msgstr "Quantité achetée : %(name)s"
 
@@ -447,6 +451,9 @@ msgstr "Ajouter l'article"
 
 msgid "Delete the stock item"
 msgstr "Supprimer l'article"
+
+msgid "What the home keeps for its upkeep: filters, batteries, bulbs, products."
+msgstr "Ce que la maison garde pour son entretien : filtres, piles, ampoules, produits."
 
 msgid "All stock"
 msgstr "Tout le stock"

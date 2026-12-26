@@ -617,14 +617,20 @@ msgstr "Liens"
 msgid "(opens in a new tab)"
 msgstr "(s'ouvre dans un nouvel onglet)"
 
-msgid "Add a home"
-msgstr "Ajouter un logement"
+msgid "What to do, room by room, at the right time"
+msgstr "Ce qu'il faut faire, pièce par pièce, au bon moment"
 
-msgid "New to HouseCairn? Try it on an example home, then delete it."
-msgstr "Vous découvrez HouseCairn ? Essayez-le sur un logement d'exemple, puis supprimez-le."
+msgid "Done in one tap, the next time plans itself"
+msgstr "Fait en un geste, la prochaine fois se planifie seule"
 
-msgid "Open the guide"
-msgstr "Ouvrir le guide"
+msgid "What to buy before you run out"
+msgstr "Ce qu'il faut racheter avant d'en manquer"
+
+msgid "Set up my home"
+msgstr "Créer mon logement"
+
+msgid "See an example home"
+msgstr "Voir une maison d'exemple"
 
 msgid "API, external calendar, QR labels, administration"
 msgstr "API, calendrier externe, étiquettes QR, administration"

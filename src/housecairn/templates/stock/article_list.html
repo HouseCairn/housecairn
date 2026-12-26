@@ -4,10 +4,14 @@
 {% block head_title %}{% translate "Stock" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Stock" %}</h1>
+  <p class="lead">{% translate "What the home keeps for its upkeep: filters, batteries, bulbs, products." %}</p>
+  {# To buy on the left, all the stock on the right on a computer; one column on a phone, To buy first. #}
+  <div class="split">
   {% if to_buy_rows or rows and everything %}
-    {% include "stock/_to_buy.html" %}
-    <h2>{% translate "All stock" %}</h2>
+    <div class="split-main">{% include "stock/_to_buy.html" %}</div>
   {% endif %}
+  <div class="split-side">
+  {% if to_buy_rows or rows and everything %}<h2>{% translate "All stock" %}</h2>{% endif %}
   {% translate "Filter the stock" as stock_label %}{% filter_tabs stock_label "low" low_key low_choices "" "q" %}
   <form method="get" class="filter-bar" role="search" {% live_form %}>
     {% if low %}<input type="hidden" name="low" value="1">{% endif %}
@@ -48,4 +52,6 @@
   {% if can_write %}
     <a class="button button-secondary button-block" href="{% url_with_next 'stock:create' home_id=home.id %}">{% translate "Add a stock item" %}</a>
   {% endif %}
+  </div>
+  </div>
 {% endblock content %}

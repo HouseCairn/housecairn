@@ -3,6 +3,7 @@ the second column, the tiles of the rooms and the counts of the column (docs/scr
 
 import datetime
 import re
+from collections.abc import Callable
 from decimal import Decimal
 
 import pytest
@@ -279,3 +280,40 @@ class TestRoomPage:
         )
         client.force_login(reader)
         assert 'class="band"' in self.page(client, room)
+
+
+class TestStockAndWelcome:
+    def test_stock_says_what_it_is_and_puts_to_buy_beside_all_the_stock(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        stock_services.create_article(
+            alice, alice_home, name="Bulb", unit="piece", threshold=Decimal("5")
+        )
+        html = signed_in.get(reverse("stock:list", kwargs={"home_id": alice_home.id})).text
+        assert "What the home keeps for its upkeep" in html
+        assert html.index('class="split-main"') < html.index('class="split-side"')
+        assert re.search(r"get \d", html)
+        assert 'class="pill pill-danger">1</span>' in html
+
+    def test_a_filter_leaves_the_list_alone_in_one_column(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        stock_services.create_article(alice, alice_home, name="Bulb", unit="piece")
+        url = reverse("stock:list", kwargs={"home_id": alice_home.id})
+        html = signed_in.get(url, {"q": "bul"}).text
+        assert 'class="split-main"' not in html
+        assert "Bulb" in html
+
+    def test_a_person_without_a_home_sees_the_promise_and_two_ways_in(
+        self, client: Client, make_user: Callable[..., User]
+    ) -> None:
+        client.force_login(make_user("alone@example.com"))
+        html = client.get(reverse("index")).text
+        assert "Your home's upkeep, remembered for you." in html
+        assert html.count("<li>") >= 3
+        assert reverse("homes:create") in html
+        assert reverse("guide:index") in html
+        assert reverse("homes:list") in html
+        french = client.get(reverse("index"), headers=FR).text
+        assert "Créer mon logement" in french
+        assert "Voir une maison d&#x27;exemple" in french or "Voir une maison d'exemple" in french
