@@ -237,6 +237,9 @@ def covers_nothing(browser: Browser, base: str) -> None:
         context.clear_cookies(name="sessionid")
         page.locator(".task-row form button").first.click()
         expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
+        # The button takes the focus back after 50 ms (static/js/request-errors.js) and the browser
+        # scrolls it into view: let that happen before scrolling to the end of the page.
+        page.wait_for_timeout(200)
         # The room kept at the end of the page follows the message by a measure taken a frame
         # later: scroll to the end once it matches, or the page ends earlier than it will.
         for _ in range(30):
