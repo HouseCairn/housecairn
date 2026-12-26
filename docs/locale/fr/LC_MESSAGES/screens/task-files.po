@@ -33,8 +33,8 @@ msgstr "**Équipement.** Sur la fiche de l'[équipement](item.md), **Ajouter un 
 msgid "**Proof of a time done.** The details of a time that is done (**Details** under a task [in its history](task.md)) end with **Attach a proof**, folded: it opens at `/h/<home id>/tasks/<task id>/occurrences/<occurrence id>/proof/new/`, with the type set to Proof. The proof is shown under that time in the history of the task, as **Proof: <name>**. Nothing makes a proof compulsory."
 msgstr "**Preuve d'une fois faite.** Le détail d'une fois faite (**Détails** sous une tâche, [dans son historique](task.md)) se termine par **Joindre une preuve**, replié : il ouvre `/h/<home id>/tasks/<task id>/occurrences/<occurrence id>/proof/new/`, avec le type réglé sur Preuve. La preuve s'affiche sous cette fois dans l'historique de la tâche, sous la forme **Preuve : <nom>**. Rien ne rend une preuve obligatoire."
 
-msgid "A paper of the home itself (neither a task nor an item) exists in the API and the export; the sheet of the home will show it."
-msgstr "Un papier du logement lui-même (ni une tâche ni un équipement) existe dans l'API et l'export ; la fiche du logement l'affichera."
+msgid "**The home.** A paper of the home itself (neither a task nor an item): a diagnostic report, a deed, an insurance policy. The [page of the home](home.md) lists them under **Papers**, and **Add a paper** there opens `/h/<home id>/papers/new/`, the same form. A person who may only read sees the list, and nothing when there is none."
+msgstr "**Le logement.** Un papier du logement lui-même (ni une tâche ni un équipement) : un rapport de diagnostic, un acte, un contrat d'assurance. La [page du logement](home.md#papers-of-the-home) les liste sous **Papiers**, et **Ajouter un papier** y ouvre `/h/<home id>/papers/new/`, le même formulaire. Une personne qui peut seulement lire voit la liste, et rien quand il n'y en a pas."
 
 msgid "Kind"
 msgstr "Type"
@@ -62,4 +62,10 @@ msgstr "Un fichier s'ouvre sur `/h/<home id>/task-files/<file id>/`, pour les se
 
 #~ msgid "Photos and files of a task"
 #~ msgstr "Photos et fichiers d'une tâche"
+
+#~ msgid "A paper of the home itself (neither a task nor an item) exists in the API and the export; the sheet of the home will show it."
+#~ msgstr "Un papier du logement lui-même (ni une tâche ni un équipement) existe dans l'API et l'export ; la fiche du logement l'affichera."
+
+#~ msgid "**The home.** A paper of the home itself (neither a task nor an item): a diagnostic report, a deed, an insurance policy. The [page of the home](home.md#papers-of-the-home) lists them under **Papers**, and **Add a paper** there opens `/h/<home id>/papers/new/`, the same form. A person who may only read sees the list, and nothing when there is none."
+#~ msgstr ""
 

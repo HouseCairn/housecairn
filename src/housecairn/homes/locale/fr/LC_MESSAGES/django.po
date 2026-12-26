@@ -122,11 +122,47 @@ msgstr "Équipements"
 msgid "Tasks"
 msgstr "Tâches"
 
+msgid "Say what this diagnostic is."
+msgstr "Dites de quel diagnostic il s'agit."
+
+msgid "The date cannot be in the future."
+msgstr "La date ne peut pas être dans le futur."
+
+msgid "The class of a DPE is a letter from A to G."
+msgstr "La classe d'un DPE est une lettre de A à G."
+
+msgid "This diagnostic has no date to remind of."
+msgstr "Ce diagnostic n'a pas de date de fin à rappeler."
+
 msgid "The example home cannot be exported."
 msgstr "Le logement d'exemple ne peut pas être exporté."
 
 msgid "Sets when seasons start."
 msgstr "Détermine le début des saisons."
+
+msgid "A neighbour or a sitter reads this first."
+msgstr "Un voisin ou une baby-sitter lit ceci en premier."
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Made on"
+msgstr "Réalisé le"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Remind me before it runs out"
+msgstr "Me rappeler avant son expiration"
+
+msgid "For Other only."
+msgstr "Pour « Autre » seulement."
+
+msgid "A class from A to G for a DPE, or a few words."
+msgstr "Une classe de A à G pour un DPE, ou quelques mots."
 
 msgid "Name of the home"
 msgstr "Nom du logement"
@@ -209,6 +245,54 @@ msgstr "Nord"
 msgid "Southern"
 msgstr "Sud"
 
+msgid "House"
+msgstr "Maison"
+
+msgid "Flat"
+msgstr "Appartement"
+
+msgid "Gas"
+msgstr "Gaz"
+
+msgid "Oil"
+msgstr "Fioul"
+
+msgid "Electric"
+msgstr "Électrique"
+
+msgid "Heat pump"
+msgstr "Pompe à chaleur"
+
+msgid "Wood"
+msgstr "Bois"
+
+msgid "Pellets"
+msgstr "Granulés"
+
+msgid "District heating"
+msgstr "Chauffage urbain"
+
+msgid "Other"
+msgstr "Autre"
+
+msgid "Electric tank"
+msgstr "Ballon électrique"
+
+msgid "Solar"
+msgstr "Solaire"
+
+msgid "With the heating"
+msgstr "Avec le chauffage"
+
+msgid "Mains"
+msgstr "Tout-à-l'égout"
+
+msgid "Septic tank"
+msgstr "Fosse septique"
+
+msgid "Micro-station"
+msgstr "Micro-station"
+
 msgid "name"
 msgstr "nom"
 
@@ -226,6 +310,39 @@ msgstr "hémisphère"
 
 msgid "Where the home is, for the seasons: spring in the north starts in March, in the south in September."
 msgstr "Où se trouve le logement, pour les saisons : le printemps commence en mars dans l'hémisphère nord, en septembre dans l'hémisphère sud."
+
+msgid "Type of home"
+msgstr "Type de logement"
+
+msgid "Year built"
+msgstr "Année de construction"
+
+msgid "Floor area (m²)"
+msgstr "Surface (m²)"
+
+msgid "Heating"
+msgstr "Chauffage"
+
+msgid "Hot water"
+msgstr "Eau chaude"
+
+msgid "Sewage"
+msgstr "Assainissement"
+
+msgid "Swimming pool"
+msgstr "Piscine"
+
+msgid "Water shut-off"
+msgstr "Arrêt de l'eau"
+
+msgid "Electricity panel"
+msgstr "Tableau électrique"
+
+msgid "Gas shut-off"
+msgstr "Arrêt du gaz"
+
+msgid "Emergency notes"
+msgstr "Consignes d'urgence"
 
 msgid "required sign-in provider"
 msgstr "fournisseur de connexion exigé"
@@ -274,6 +391,30 @@ msgstr "invitation"
 
 msgid "invitations"
 msgstr "invitations"
+
+msgid "Energy performance (DPE)"
+msgstr "Performance énergétique (DPE)"
+
+msgid "Electrical installation"
+msgstr "Installation électrique"
+
+msgid "Gas installation"
+msgstr "Installation de gaz"
+
+msgid "type"
+msgstr "type"
+
+msgid "made on"
+msgstr "réalisé le"
+
+msgid "result"
+msgstr "résultat"
+
+msgid "diagnostic"
+msgstr "diagnostic"
+
+msgid "diagnostics"
+msgstr "diagnostics"
 
 msgid "Being made"
 msgstr "En préparation"
@@ -503,6 +644,42 @@ msgstr "Ce lien ne peut pas créer de compte."
 msgid "An account already uses this address: sign in to accept."
 msgstr "Un compte utilise déjà cette adresse : connectez-vous pour accepter."
 
+msgid "You live in a house"
+msgstr "Vous habitez une maison"
+
+msgid "Your heating runs on gas"
+msgstr "Votre chauffage fonctionne au gaz"
+
+msgid "Your heating runs on oil"
+msgstr "Votre chauffage fonctionne au fioul"
+
+msgid "You heat with wood"
+msgstr "Vous chauffez au bois"
+
+msgid "You heat with pellets"
+msgstr "Vous chauffez aux granulés"
+
+msgid "You heat with a heat pump"
+msgstr "Vous chauffez avec une pompe à chaleur"
+
+msgid "You have an electric hot water tank"
+msgstr "Vous avez un ballon d'eau chaude électrique"
+
+msgid "Your hot water runs on gas"
+msgstr "Votre eau chaude fonctionne au gaz"
+
+msgid "Your hot water comes from a heat pump"
+msgstr "Votre eau chaude vient d'une pompe à chaleur"
+
+msgid "You have a septic tank"
+msgstr "Vous avez une fosse septique"
+
+msgid "You have a micro-station"
+msgstr "Vous avez une micro-station"
+
+msgid "You have a swimming pool"
+msgstr "Vous avez une piscine"
+
 msgid "History of the tasks"
 msgstr "Historique des tâches"
 
@@ -520,6 +697,31 @@ msgstr "Logement d'exemple ajouté"
 
 msgid "Example home added."
 msgstr "Logement d'exemple ajouté."
+
+#, python-format
+msgid "%(area)s m²"
+msgstr "%(area)s m²"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "Details saved."
+msgstr "Détails enregistrés."
+
+#, python-format
+msgid "%(count)d task added."
+msgid_plural "%(count)d tasks added."
+msgstr[0] "%(count)d tâche ajoutée."
+msgstr[1] "%(count)d tâches ajoutées."
+
+msgid "Diagnostic added."
+msgstr "Diagnostic ajouté."
+
+msgid "Diagnostic saved."
+msgstr "Diagnostic enregistré."
+
+msgid "Diagnostic deleted."
+msgstr "Diagnostic supprimé."
 
 msgid "Home saved."
 msgstr "Logement enregistré."
@@ -653,9 +855,44 @@ msgstr "Un gestionnaire peut le remettre en service."
 msgid "Bring this home back"
 msgstr "Remettre ce logement en service"
 
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#, python-format
+msgid "Made on %(date)s"
+msgstr "Réalisé le %(date)s"
+
+#, python-format
+msgid "valid until %(date)s"
+msgstr "valable jusqu'au %(date)s"
+
+msgid "Expired"
+msgstr "Expiré"
+
+msgid "Runs out soon"
+msgstr "Expire bientôt"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Add a diagnostic"
+msgstr "Ajouter un diagnostic"
+
 #, python-format
 msgid "Step %(step)s of %(steps)s"
 msgstr "Étape %(step)s sur %(steps)s"
+
+msgid "Papers"
+msgstr "Papiers"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "No paper yet."
+msgstr "Aucun papier pour l'instant."
+
+msgid "Add a paper"
+msgstr "Ajouter un papier"
 
 msgid "manager · everything, household included"
 msgstr "gestionnaire · tout, foyer compris"
@@ -699,6 +936,31 @@ msgstr "Exporter toutes les données"
 
 msgid "Delete the home for good"
 msgstr "Supprimer définitivement le logement"
+
+msgid "Details of the home"
+msgstr "Détails du logement"
+
+msgid "Heating, water and pool"
+msgstr "Chauffage, eau et piscine"
+
+msgid "In an emergency"
+msgstr "En cas d'urgence"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "Supprimer %(name)s ?"
+
+msgid "The diagnostic is deleted from the list. Its report, if you kept it, stays in the papers."
+msgstr "Le diagnostic est retiré de la liste. Son rapport, si vous l'avez gardé, reste dans les papiers."
+
+msgid "Edit the diagnostic"
+msgstr "Modifier le diagnostic"
+
+msgid "Delete this diagnostic"
+msgstr "Supprimer ce diagnostic"
 
 #, python-format
 msgid "You are invited to join the home \"%(home)s\" on HouseCairn, as %(role)s."
@@ -756,11 +1018,26 @@ msgstr "Devise"
 msgid "Hemisphere"
 msgstr "Hémisphère"
 
+msgid "Suggested tasks"
+msgstr "Tâches suggérées"
+
+#, python-format
+msgid "%(counter)s task"
+msgid_plural "%(counter)s tasks"
+msgstr[0] "%(counter)s tâche"
+msgstr[1] "%(counter)s tâches"
+
+msgid "Add"
+msgstr "Ajouter"
+
 msgid "Settings"
 msgstr "Réglages"
 
 msgid "Name, currency and hemisphere"
 msgstr "Nom, devise et hémisphère"
+
+msgid "Year, heating, water shut-off"
+msgstr "Année, chauffage, arrêt de l'eau"
 
 msgid "Household and roles"
 msgstr "Foyer et rôles"
@@ -797,9 +1074,6 @@ msgstr "Ajouter un logement"
 
 msgid "This is the guide's example home: its data is fictional; delete it when you are done."
 msgstr "Logement d'exemple du guide : données fictives, à supprimer quand vous avez fini."
-
-msgid "Save"
-msgstr "Enregistrer"
 
 msgid "Create the home"
 msgstr "Créer le logement"

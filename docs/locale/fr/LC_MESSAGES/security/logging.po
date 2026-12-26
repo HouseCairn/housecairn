@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Logs"
 msgstr "Journaux"
@@ -411,6 +411,24 @@ msgstr "`item.replaced`"
 
 msgid "An item was replaced by a new one and retired: its title."
 msgstr "Un élément a été remplacé par un nouveau et retiré : son titre."
+
+msgid "`diagnostic.created`"
+msgstr "`diagnostic.created`"
+
+msgid "A property diagnostic was added: its title."
+msgstr "Un diagnostic du logement a été ajouté : son titre."
+
+msgid "`diagnostic.updated`"
+msgstr "`diagnostic.updated`"
+
+msgid "A property diagnostic changed: its title and the names of the changed fields."
+msgstr "Un diagnostic du logement a changé : son titre et les noms des champs modifiés."
+
+msgid "`diagnostic.deleted`"
+msgstr "`diagnostic.deleted`"
+
+msgid "A property diagnostic was deleted: its title."
+msgstr "Un diagnostic du logement a été supprimé : son titre."
 
 msgid "`contractor.created`"
 msgstr "`contractor.created`"

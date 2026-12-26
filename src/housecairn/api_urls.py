@@ -9,7 +9,13 @@ from housecairn.apitokens.sync import SyncInfoView
 from housecairn.barcodes import api as barcodes_api
 from housecairn.budget import api as budget_api
 from housecairn.events.api import EventCreateView
-from housecairn.homes.api import AcceptInvitationView, HomeViewSet, InvitationViewSet, MemberViewSet
+from housecairn.homes.api import (
+    AcceptInvitationView,
+    DiagnosticViewSet,
+    HomeViewSet,
+    InvitationViewSet,
+    MemberViewSet,
+)
 from housecairn.instance.api import (
     InstanceAuditView,
     InstanceEmailTestView,
@@ -37,6 +43,11 @@ router.register("homes", HomeViewSet, basename="home")
 router.register(r"homes/(?P<home_id>[0-9a-f-]{36})/members", MemberViewSet, basename="home-member")
 router.register(
     r"homes/(?P<home_id>[0-9a-f-]{36})/invitations", InvitationViewSet, basename="home-invitation"
+)
+router.register(
+    r"homes/(?P<home_id>[0-9a-f-]{36})/diagnostics",
+    DiagnosticViewSet,
+    basename="home-diagnostic",
 )
 router.register(
     r"homes/(?P<home_id>[0-9a-f-]{36})/rooms", rooms_api.RoomViewSet, basename="home-room"

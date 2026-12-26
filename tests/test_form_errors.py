@@ -245,6 +245,16 @@ CASES: list[Case] = [
     ("home-create", lambda c: reverse("homes:create"), {"name": ""}),
     ("home-edit", lambda c: reverse("homes:edit", args=[c["home"].id]), {"name": ""}),
     (
+        "home-details",
+        lambda c: reverse("homes:details", args=[c["home"].id]),
+        {"built_year": "12", "heating": "nuclear"},
+    ),
+    (
+        "diagnostic-create",
+        lambda c: reverse("homes:diagnostic-create", args=[c["home"].id]),
+        {"kind": "other", "done_on": "2026-01-01"},
+    ),
+    (
         "home-start",
         lambda c: reverse("homes:start"),
         {"name": "", "currency": "EUR", "home_id": "00000000-0000-4000-8000-000000000001"},
@@ -552,6 +562,8 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     "apitokens/consent.html": ["app-consent"],
     "homes/delete.html": ["home-delete"],
     "homes/home_form.html": ["home-create", "home-edit"],
+    "homes/details_form.html": ["home-details"],
+    "homes/diagnostic_form.html": ["diagnostic-create"],
     "homes/onboarding_name.html": ["home-start"],
     "homes/onboarding_rooms.html": ["home-start-rooms"],
     "homes/onboarding_equipment.html": ["home-start-equipment"],

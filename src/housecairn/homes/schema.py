@@ -6,11 +6,12 @@ fails when the published file and the registry no longer agree, or when a real a
 does not validate.
 """
 
-from typing import Any
+from typing import Any, cast
 
 from django.db import models
 
 from housecairn.homes import archive_versions, exports
+from housecairn.homes.models import DETAIL_FIELDS, Home
 
 UUID = {"type": "string", "format": "uuid"}
 ARCHIVE_PATH = {"type": "string", "pattern": r"^files/[a-z_]+/[0-9a-f-]{36}(\.[a-z0-9]+)?$"}
@@ -105,6 +106,13 @@ def schema() -> dict[str, Any]:
                         "description": (
                             "Members open the home only with a second factor; false when absent."
                         ),
+                    },
+                    # Optional as well: the sheet of the home (docs/adr/0109).
+                    **{
+                        name: _field(
+                            cast("models.Field[Any, Any]", Home._meta.get_field(name)), set(), ()
+                        )
+                        for name in DETAIL_FIELDS
                     },
                 },
             }

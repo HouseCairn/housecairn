@@ -64,6 +64,20 @@ web interface: every request only sees the homes of its user
   labels that exist. `POST /api/v1/invitations/accept/` answers the same `403` for an
   invitation to an archived home, and keeps the invitation: it works again once the home is
   back.
+- **The sheet of the home** ([ADR 0109](../adr/0109-the-sheet-of-the-home-its-details-its-suggestions-and-its-diagnostics.md)):
+  the home carries `dwelling` (`house`, `flat` or empty), `built_year`, `floor_area` (m²),
+  `heating` (`gas`, `oil`, `electric`, `heat_pump`, `wood`, `pellets`, `district`, `other` or
+  empty), `hot_water` (`electric`, `gas`, `heat_pump`, `solar`, `with_heating`, `other` or
+  empty), `sewage` (`mains`, `septic`, `microstation`, `other` or empty), `has_pool`,
+  `water_shutoff`, `gas_shutoff`, `electricity_panel` and `emergency_notes`; all optional,
+  written with `PATCH /api/v1/homes/<home id>/` by members and managers, and with
+  `POST /api/v1/homes/` at creation. `.../diagnostics/` lists, creates, changes and deletes the
+  property diagnostics (`kind`: `dpe`, `electricity`, `gas`, `other` with a `title`; `done_on`;
+  `result`); `expires_on` and `state` (`valid`, `soon`, `expired`) are read only, and `remind` at
+  creation also makes the task that comes back with the diagnostic. `GET .../suggestions/` lists
+  the tasks the sheet suggests (`equipment_id`, `name`, `reason`, `tasks`) and
+  `POST .../suggestions/` with `equipment` makes one, as the first use does. A view-only member
+  reads all of it; the papers of the home are `.../papers/` without `task` or `item`.
 - **Rooms, items and photos** of a home: `/api/v1/homes/<home id>/rooms/`,
   `.../items/`, `.../photos/` and `.../search/?q=`, with the same rules as the
   screens ([ADR 0029](../adr/0029-rooms-items-and-room-memory.md),

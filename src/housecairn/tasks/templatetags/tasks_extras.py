@@ -30,6 +30,12 @@ def item_papers(item: Item) -> list[Attachment]:
     return list(Attachment.objects.filter(home_id=item.home_id, item=item)[:50])
 
 
+@register.simple_tag
+def home_papers(home: Any) -> list[Attachment]:
+    """The papers of the home itself, neither of a task nor of a piece of equipment (ADR 0106)."""
+    return list(Attachment.objects.filter(home=home, task__isnull=True, item__isnull=True)[:50])
+
+
 @register.filter
 def with_next(url: str, next_url: str | None) -> str:
     """`url` with `next=<next_url>`, cleaned as every `next` (core.navigation).

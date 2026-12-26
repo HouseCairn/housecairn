@@ -7,7 +7,7 @@ from django.contrib.auth import password_validation
 from django.utils.translation import gettext_lazy as _
 
 from housecairn.core.forms import LabelAboveMixin
-from housecairn.homes.models import Hemisphere, Home, Role
+from housecairn.homes.models import DETAIL_FIELDS, DiagnosticKind, Hemisphere, Home, Role
 from housecairn.homes.sso import Provider
 
 
@@ -28,6 +28,42 @@ class HomeForm(LabelAboveMixin, forms.ModelForm[Home]):
         return str(
             self.cleaned_data.get("hemisphere") or self.instance.hemisphere or Hemisphere.NORTH
         )
+
+
+_DATE = forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
+
+
+class DetailsForm(LabelAboveMixin, forms.ModelForm[Home]):
+    """The sheet of the home: what it is, what it heats with, where to cut the water.
+
+    Everything is optional; the screen folds what is rarely filled in (docs/adr/0109).
+    """
+
+    class Meta:
+        model = Home
+        fields = list(DETAIL_FIELDS)
+        widgets = {"emergency_notes": forms.Textarea(attrs={"rows": 3})}
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        for name in ("built_year", "floor_area"):
+            self.fields[name].widget.attrs["inputmode"] = "numeric"
+        self.fields["emergency_notes"].help_text = _("A neighbour or a sitter reads this first.")
+
+
+class DiagnosticForm(LabelAboveMixin, forms.Form):
+    """A property diagnostic: its type, its date, what it found, and a reminder."""
+
+    kind = forms.ChoiceField(label=_("Type"), choices=DiagnosticKind.choices)
+    title = forms.CharField(label=_("Name"), max_length=120, required=False)
+    done_on = forms.DateField(label=_("Made on"), widget=_DATE)
+    result = forms.CharField(label=_("Result"), max_length=60, required=False)
+    remind = forms.BooleanField(label=_("Remind me before it runs out"), required=False)
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["title"].help_text = _("For Other only.")
+        self.fields["result"].help_text = _("A class from A to G for a DPE, or a few words.")
 
 
 class NewHomeForm(HomeForm):
