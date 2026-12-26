@@ -11,7 +11,7 @@ opens the [stock item](stock-item.md).
 - **To buy** opens the page. It lists what is to buy, with why: the item is **running low**
   (at or below its threshold), a task due within 30 days **needs** more than there is
   (*For “Change the filter”, 14 Jan*), or it was **added by hand**. Running low comes first,
-  then what tasks need, then what was added by hand. Each row shows the quantity in stock, how many to get (*get 2*) and
+  then what tasks need, then what was added by hand. Each row shows the room it belongs to, the quantity in stock, how many to get (*get 2*) and
   a field with a quantity to start from; **Bought** adds that quantity to the stock, which takes
   the item off the list. A banner says so with **Undo**, which takes the entry back by an exit
   of the same quantity (refused when the stock no longer holds it) and puts back the request by

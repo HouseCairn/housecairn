@@ -11,13 +11,15 @@
   <div class="split-main">
   {# What is to do first (the rows of To do, the project of the room, one add), then what describes the room. Nothing empty is drawn: the other adds are in one fold (docs/screens/room.md). #}
   {% open_occurrences_for room as task_rows %}
-  <h2>{% translate "To do here" %}</h2>
-  {% if task_rows %}
-    <ul class="task-list">
-      {% for occurrence in task_rows %}{% include "tasks/_occurrence_row.html" %}{% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty">{% translate "No task for this yet." %}</p>
+  {% if task_rows or can_write %}
+    <h2>{% translate "To do here" %}</h2>
+    {% if task_rows %}
+      <ul class="task-list">
+        {% for occurrence in task_rows %}{% include "tasks/_occurrence_row.html" %}{% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">{% translate "No task for this yet." %}</p>
+    {% endif %}
   {% endif %}
   {% for project, amounts in project_rows %}
     <a class="band" href="{% url_with_next 'projects:detail' home_id=home.id project_id=project.id %}">
@@ -97,7 +99,7 @@
             <span class="row-text">{% blocktranslate with stocked=row.article|amount:row.stock %}{{ stocked }} in stock{% endblocktranslate %}</span>
             <span class="row-pills"><span class="pill pill-warning">{% blocktranslate with quantity=row.proposed|floatformat:"-2" %}get {{ quantity }}{% endblocktranslate %}</span></span>
           </span>
-          {% if can_write %}{% include "stock/_bought_form.html" %}{% endif %}
+          {% if can_write %}{% include "stock/_bought_form.html" with back=row_next %}{% endif %}
         </li>
       {% endfor %}
     </ul>

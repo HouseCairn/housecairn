@@ -71,7 +71,18 @@ def _raw_next(request: HttpRequest) -> str:
 
 def safe_next(request: HttpRequest) -> str | None:
     """The `next` of the request when it is a safe path of this site, else None."""
-    raw = _raw_next(request)
+    return _checked(request, _raw_next(request))
+
+
+def safe_return(request: HttpRequest) -> str | None:
+    """The page a form asks to come back to (`return`, posted), when it is a safe path, else None.
+
+    For an action in place that is not the page's own list: Bought on a room or a task.
+    """
+    return _checked(request, request.POST.get("return", ""))
+
+
+def _checked(request: HttpRequest, raw: str) -> str | None:
     if (
         not raw.startswith("/")
         or not is_safe_redirect(raw, request)

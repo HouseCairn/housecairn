@@ -1,28 +1,16 @@
-{% load i18n stock_extras navigation money %}{# Stock items of a task. `materials`, `material_form`, `task`, `home`, `can_write`. #}
-{% if materials %}
+{% load i18n stock_extras navigation money %}{# Stock items of a task. `materials`, `material_rows` (each line with its row of To buy, if the home lacks it), `material_form`, `task`, `home`, `can_write`. What is needed and in stock first, with "Bought" where the home lacks it; changing the lines is in a fold. #}
+{% if material_rows %}
   <ul class="card-list">
-    {% for line in materials %}
+    {% for line, row in material_rows %}
       <li class="row material-row">
         <span class="row-body">
-          <a class="row-title" href="{% url_with_next 'stock:detail' home_id=home.id article_id=line.article_id %}">{{ line.article.name }}</a>
+          <a class="row-title" href="{% url_with_next 'stock:detail' home_id=home.id article_id=line.article_id %}">{% blocktranslate with needed=line.quantity|floatformat:"-2" name=line.article.name %}{{ needed }} × {{ name }}{% endblocktranslate %}</a>
           <span class="row-text">
-            {% blocktranslate with needed=line.article|amount:line.quantity stocked=line.article|amount:line.stock_quantity %}needs {{ needed }} · {{ stocked }} in stock{% endblocktranslate %}{% if line.article.unit_price is not None %} · {% blocktranslate with price=line.article.unit_price|money:home.currency %}{{ price }} each{% endblocktranslate %}{% endif %}
-            {% if line.stock_quantity < line.quantity %}<span class="pill pill-warning">{% translate "Not enough in stock" %}</span>{% endif %}
+            {% blocktranslate with stocked=line.article|amount:line.stock_quantity %}{{ stocked }} in stock{% endblocktranslate %}{% if line.article.unit_price is not None %} · {% blocktranslate with price=line.article.unit_price|money:home.currency %}{{ price }} each{% endblocktranslate %}{% endif %}
+            {% if line.stock_quantity < line.quantity or row and row.low %}<span class="pill pill-warning">{% translate "Not enough in stock" %}</span>{% endif %}
           </span>
         </span>
-        {% if can_write %}
-          <form method="post" action="{% url 'tasks:material-save' home_id=home.id task_id=task.id %}" class="inline-form">
-            {% csrf_token %}
-            <input type="hidden" name="article" value="{{ line.article_id }}">
-            <label class="visually-hidden" for="quantity-{{ line.id }}">{% blocktranslate with name=line.article.name %}Quantity of {{ name }}{% endblocktranslate %}</label>
-            <input type="number" id="quantity-{{ line.id }}" name="quantity" value="{{ line.quantity|stringformat:'s' }}" min="0.01" step="0.01" inputmode="decimal">
-            <button type="submit" class="button-secondary button-small">{% translate "Save" %}</button>
-          </form>
-          <form method="post" action="{% url 'tasks:material-remove' home_id=home.id task_id=task.id material_id=line.id %}">
-            {% csrf_token %}
-            <button type="submit" class="link-button">{% translate "Remove" %}<span class="visually-hidden"> {{ line.article.name }}</span></button>
-          </form>
-        {% endif %}
+        {% if can_write and row %}{% include "stock/_bought_form.html" with back=request.get_full_path %}{% endif %}
       </li>
     {% endfor %}
   </ul>
@@ -30,11 +18,34 @@
   <p class="empty">{% translate "Nothing needed." %}</p>
 {% endif %}
 {% if can_write %}
-  <form method="post" action="{% url 'tasks:material-save' home_id=home.id task_id=task.id %}" class="card">
-    {% csrf_token %}
-    <p>{{ material_form.article.label_tag }} {{ material_form.article }}</p>
-    <p>{{ material_form.quantity.label_tag }} {{ material_form.quantity }}</p>
-    <button type="submit" class="button-secondary">{% translate "Add the stock item" %}</button>
-    <p class="small">{% translate "Taken from stock when done." %}</p>
-  </form>
+  <details class="more-actions">
+    <summary>{% translate "Change what you need" %}</summary>
+    {% if materials %}
+      <ul class="card-list">
+        {% for line in materials %}
+          <li class="row material-row">
+            <span class="row-body"><span class="row-title">{{ line.article.name }}</span></span>
+            <form method="post" action="{% url 'tasks:material-save' home_id=home.id task_id=task.id %}" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="article" value="{{ line.article_id }}">
+              <label class="visually-hidden" for="quantity-{{ line.id }}">{% blocktranslate with name=line.article.name %}Quantity of {{ name }}{% endblocktranslate %}</label>
+              <input type="number" id="quantity-{{ line.id }}" name="quantity" value="{{ line.quantity|stringformat:'s' }}" min="0.01" step="0.01" inputmode="decimal">
+              <button type="submit" class="button-secondary button-small">{% translate "Save" %}</button>
+            </form>
+            <form method="post" action="{% url 'tasks:material-remove' home_id=home.id task_id=task.id material_id=line.id %}">
+              {% csrf_token %}
+              <button type="submit" class="link-button">{% translate "Remove" %}<span class="visually-hidden"> {{ line.article.name }}</span></button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <form method="post" action="{% url 'tasks:material-save' home_id=home.id task_id=task.id %}" class="card">
+      {% csrf_token %}
+      <p>{{ material_form.article.label_tag }} {{ material_form.article }}</p>
+      <p>{{ material_form.quantity.label_tag }} {{ material_form.quantity }}</p>
+      <button type="submit" class="button-secondary">{% translate "Add the stock item" %}</button>
+      <p class="small">{% translate "Taken from stock when done." %}</p>
+    </form>
+  </details>
 {% endif %}

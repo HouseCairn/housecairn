@@ -46,7 +46,7 @@ def tabs_of(html: str) -> list[tuple[str, bool]]:
 
 def results(html: str) -> str:
     """What a search in place swaps: the region `#results`."""
-    start = html.index('<div id="results">')
+    start = html.index('<div id="results"')
     return html[start:]
 
 

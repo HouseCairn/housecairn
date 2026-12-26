@@ -778,6 +778,31 @@ td {
   margin: 0 auto;
 }
 
+/* The first screen takes the whole screen: no bar on a phone, no column on a computer. */
+.welcome-full .appbar,
+.welcome-full .nav {
+  display: none;
+}
+
+.welcome-full .welcome {
+  min-height: calc(100dvh - 4rem);
+}
+
+@media (min-width: 56rem) {
+  .has-nav.welcome-full .content {
+    margin-left: 0;
+    padding-top: var(--hc-space-8);
+  }
+
+  .has-nav.welcome-full .content > .welcome {
+    max-width: 28rem;
+  }
+}
+
+.has-nav.welcome-full .content {
+  padding-bottom: var(--hc-space-8);
+}
+
 .welcome-art {
   align-self: center;
   width: 7.5rem;

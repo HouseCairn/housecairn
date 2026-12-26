@@ -635,6 +635,9 @@ msgstr "Ajouter un logement"
 msgid "See an example home"
 msgstr "Voir une maison d'exemple"
 
+msgid "The home"
+msgstr "Le logement"
+
 msgid "API, external calendar, QR labels, administration"
 msgstr "API, calendrier externe, étiquettes QR, administration"
 

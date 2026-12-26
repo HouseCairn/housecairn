@@ -6,9 +6,12 @@ The link at the top leads back to the screen the task was opened from, and names
 an item, a room, a contractor. Opened from nowhere known, it leads to the
 task list.
 
-**The top card** shows the state of the occurrence to do now (late, today, the
-date, postponed), the priority, how the task repeats, the title, the room and the
-item (both link to their page) and the person it is assigned to. Its buttons:
+**The top card** starts with the room and the item (both link to their page, joined by ›) and
+the person it is assigned to, then the title, then the state of the occurrence to do now (late,
+today, the date, postponed), the priority and how the task repeats. **Done** takes the whole
+width, with **Postpone** and **Skip this time** side by side under it; **I take care of it**,
+**Appointment** and **Edit the task** are under **More actions**, a fold. On a computer a second
+column holds **When**, the cost and the **History**. Its buttons:
 
 - **Done**: the occurrence is closed today and, if the task repeats, the next one is
   created. The stock items of **What you need** are taken from the stock; if it held less,
@@ -32,8 +35,8 @@ item (both link to their page) and the person it is assigned to. Its buttons:
 When a task done once has been closed, the card shows its outcome and **Undo**
 reopens it.
 
-A task that belongs to a [project](project.md) shows **Part of the project**, a link to it,
-above its title, with **Take out** for members who may write.
+A task that belongs to a [project](project.md) shows **Part of the project**, a link to it, as a
+band under the card, with **Take out** for members who may write.
 
 The sections follow one order: what is to do (the card, the **Reported problem**, **When**,
 **What you need**), then what describes the task (**How to do it**, **Details**, the cost),
@@ -62,10 +65,12 @@ first six photos of the item or room the task is linked to, with a link to its s
 they are managed; the section is absent when there is none. Photos of another home are
 never shown.
 
-**What you need** lists the stock items the task needs, with the quantity, what is in
-stock, the unit price of the stock item when it has one, and a label when it is not
-enough; **Remove** takes one off, the quantity field
-changes it and **Add the stock item** adds one. On a phone the quantity field moves
+**What you need** lists the stock items the task needs (*1 × Ventilation filter*), what is in
+stock, the unit price of the stock item when it has one, and a label when it is not enough, with
+**Bought** on the line when the home lacks it (the quantity comes into the stock, as on
+[Stock](stock.md), and you stay on the page). **Change what you need**, a fold, holds the
+changes: **Remove** takes one off, the quantity field changes it and **Add the stock item** adds
+one. On a phone the quantity field moves
 under the name, which keeps its full width. The choice of the stock item in the add form
 starts on a dash.
 

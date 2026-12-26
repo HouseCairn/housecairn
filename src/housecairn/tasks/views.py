@@ -48,6 +48,7 @@ from housecairn.rooms import services as room_services
 from housecairn.rooms.models import Item, Room
 from housecairn.rooms.views import HomeRoomsMixin
 from housecairn.stock import services as stock_services
+from housecairn.stock import to_buy
 from housecairn.tasks import agenda, costs, forms, in_place, services
 from housecairn.tasks import materials as material_services
 from housecairn.tasks.files import attachment_response
@@ -427,6 +428,9 @@ class TaskDetailView(HomeTasksMixin, TemplateView):
         reporters = report_services.reporter_labels(reports)
         for report in reports:
             report.reporter_label = reporters[report.id]
+        materials = list(material_services.materials_of(task))
+        # The lines the home lacks come with the row of To buy, to say "Bought" where it is read.
+        to_buy_by_article = {row.article.pk: row for row in to_buy.rows_of(self.home)}
         return super().get_context_data(
             **self.page(
                 task=task,
@@ -446,7 +450,10 @@ class TaskDetailView(HomeTasksMixin, TemplateView):
                 history=closed,
                 today=services.today(),
                 next_dates=services.upcoming_dates(task),
-                materials=material_services.materials_of(task),
+                materials=materials,
+                material_rows=[
+                    (line, to_buy_by_article.get(line.article_id)) for line in materials
+                ],
                 material_form=forms.MaterialSaveForm(
                     articles=stock_services.articles_of(self.home)
                 ),

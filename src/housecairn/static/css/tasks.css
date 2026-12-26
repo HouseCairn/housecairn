@@ -45,6 +45,38 @@
   margin-bottom: var(--hc-space-2);
 }
 
+/* The page of a task: a card with the whole-width Done, then Postpone and Skip side by side. */
+.crumbs {
+  margin: 0 0 var(--hc-space-1);
+  color: var(--hc-color-text-muted);
+  font-size: var(--hc-font-size-sm);
+}
+
+.task-hero h1 {
+  margin: 0 0 var(--hc-space-2);
+}
+
+.task-moves {
+  display: flex;
+  gap: var(--hc-space-2);
+  margin-top: var(--hc-space-2);
+}
+
+.task-moves > * {
+  flex: 1;
+}
+
+.task-moves form {
+  display: flex;
+  margin: 0;
+}
+
+.task-moves .button,
+.task-moves button {
+  flex: 1;
+  justify-content: center;
+}
+
 .task-actions {
   display: flex;
   flex-wrap: wrap;

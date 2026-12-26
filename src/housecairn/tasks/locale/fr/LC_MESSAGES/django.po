@@ -24,6 +24,12 @@ msgstr "Aujourd'hui"
 msgid "Coming up"
 msgstr "À venir"
 
+msgid "This week"
+msgstr "Cette semaine"
+
+msgid "Later"
+msgstr "Plus tard"
+
 msgid "Overdue"
 msgstr "En retard"
 
@@ -1050,8 +1056,12 @@ msgid "Remove this line"
 msgstr "Retirer cette ligne"
 
 #, python-format
-msgid "needs %(needed)s · %(stocked)s in stock"
-msgstr "il faut %(needed)s · %(stocked)s en stock"
+msgid "%(needed)s × %(name)s"
+msgstr "%(needed)s × %(name)s"
+
+#, python-format
+msgid "%(stocked)s in stock"
+msgstr "%(stocked)s en stock"
 
 #, python-format
 msgid "%(price)s each"
@@ -1059,6 +1069,12 @@ msgstr "%(price)s l'unité"
 
 msgid "Not enough in stock"
 msgstr "Stock insuffisant"
+
+msgid "Nothing needed."
+msgstr "Rien à prévoir."
+
+msgid "Change what you need"
+msgstr "Modifier ce qu'il faut"
 
 #, python-format
 msgid "Quantity of %(name)s"
@@ -1069,9 +1085,6 @@ msgstr "Enregistrer"
 
 msgid "Remove"
 msgstr "Retirer"
-
-msgid "Nothing needed."
-msgstr "Rien à prévoir."
 
 msgid "Add the stock item"
 msgstr "Ajouter l'article"
@@ -1178,6 +1191,9 @@ msgstr "Prévu : %(planned)s"
 
 msgid "No budget yet"
 msgstr "Pas encore de budget"
+
+msgid "Tasks done in this project"
+msgstr "Tâches faites dans ce projet"
 
 msgctxt "navigation"
 msgid "Home"
@@ -1309,6 +1325,10 @@ msgstr "Regrouper par"
 msgid "Sections"
 msgstr "Sections"
 
+#, python-format
+msgid "assigned to %(person)s"
+msgstr "confiée à %(person)s"
+
 msgid "High priority"
 msgstr "Priorité haute"
 
@@ -1316,12 +1336,14 @@ msgid "Low priority"
 msgstr "Priorité basse"
 
 #, python-format
-msgid "assigned to %(person)s"
-msgstr "confiée à %(person)s"
-
-#, python-format
 msgid "%(person)s takes care of it."
 msgstr "%(person)s s'en occupe."
+
+msgid "Skip this time"
+msgstr "Passer cette fois"
+
+msgid "More actions"
+msgstr "Autres actions"
 
 msgid "Let go"
 msgstr "Je ne m'en occupe plus"
@@ -1331,9 +1353,6 @@ msgstr "Libérer la tâche"
 
 msgid "I take care of it"
 msgstr "Je m'en occupe"
-
-msgid "Skip this time"
-msgstr "Passer cette fois"
 
 msgid "Edit the task"
 msgstr "Modifier la tâche"
@@ -1349,31 +1368,6 @@ msgstr "Signalé le %(day)s par %(person)s"
 #, python-format
 msgid "Photo of the problem: %(title)s"
 msgstr "Photo du problème : %(title)s"
-
-msgid "When"
-msgstr "Quand"
-
-msgid "Repeat"
-msgstr "Répétition"
-
-#, python-format
-msgid "To book with %(name)s"
-msgstr "À prendre avec %(name)s"
-
-msgid "Postponed from"
-msgstr "Reportée depuis le"
-
-msgid "Hidden until"
-msgstr "Masquée jusqu'à"
-
-#, python-format
-msgid "%(counter)s day before the date"
-msgid_plural "%(counter)s days before the date"
-msgstr[0] "%(counter)s jour avant la date"
-msgstr[1] "%(counter)s jours avant la date"
-
-msgid "Then"
-msgstr "Ensuite"
 
 msgid "What you need"
 msgstr "Il faut"
@@ -1404,6 +1398,31 @@ msgstr "Pas encore de fichier."
 
 msgid "Add photos or files"
 msgstr "Ajouter des photos ou des fichiers"
+
+msgid "When"
+msgstr "Quand"
+
+msgid "Repeat"
+msgstr "Répétition"
+
+#, python-format
+msgid "To book with %(name)s"
+msgstr "À prendre avec %(name)s"
+
+msgid "Postponed from"
+msgstr "Reportée depuis le"
+
+msgid "Hidden until"
+msgstr "Masquée jusqu'à"
+
+#, python-format
+msgid "%(counter)s day before the date"
+msgid_plural "%(counter)s days before the date"
+msgstr[0] "%(counter)s jour avant la date"
+msgstr[1] "%(counter)s jours avant la date"
+
+msgid "Then"
+msgstr "Ensuite"
 
 msgid "History"
 msgstr "Historique"

@@ -2,6 +2,7 @@
 the second column, the tiles of the rooms and the counts of the column (docs/screens/today.md)."""
 
 import datetime
+import pathlib
 import re
 from collections.abc import Callable
 from decimal import Decimal
@@ -10,6 +11,7 @@ import pytest
 from django.test import Client
 from django.urls import reverse
 
+import housecairn
 from housecairn.accounts.models import User
 from housecairn.homes.models import Home
 from housecairn.rooms import services as room_services
@@ -317,3 +319,180 @@ class TestStockAndWelcome:
         french = client.get(reverse("index"), headers=FR).text
         assert "Ajouter un logement" in french
         assert "Voir une maison d&#x27;exemple" in french or "Voir une maison d'exemple" in french
+
+
+class TestCorrectionsOfTheReview:
+    """What the review of the layout asked for (PR of the refonte): one button on a room, what is
+    to buy for it with Bought, the views of Home on Projects and Costs, the width of the tiles, the
+    weeks of To do, the whole-width Done of a task, the groups of More, the welcome on its own."""
+
+    def article(self, alice: User, home: Home, name: str, room: Room | None = None) -> Article:
+        article = stock_services.create_article(
+            alice, home, name=name, unit="piece", threshold=Decimal("5")
+        )
+        if room is not None:
+            article.rooms.add(room)
+        return article
+
+    def test_a_room_has_one_button_and_nothing_empty_but_a_fold(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        room = room_services.create_room(alice, alice_home, name="Kitchen", kind="kitchen")
+        url = reverse("rooms:detail", kwargs={"home_id": alice_home.id, "room_id": room.id})
+        html = signed_in.get(url).text
+        assert html.count('class="button button-secondary button-block"') == 1
+        assert "Add a task here" in html
+        assert "No photo yet." not in html
+        assert "No item in this room yet." not in html
+        fold = html[html.index('class="more-actions"') :]
+        for label in ("Add common tasks", "Add an item", "Add a photo", "Edit the room"):
+            assert label in fold
+
+    def test_to_buy_for_the_room_says_bought_and_comes_back_to_the_room(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        room = room_services.create_room(alice, alice_home, name="Kitchen", kind="kitchen")
+        other = room_services.create_room(alice, alice_home, name="Hall", kind="hallway")
+        bulb = self.article(alice, alice_home, "Bulb", room)
+        self.article(alice, alice_home, "Doormat", other)
+        url = reverse("rooms:detail", kwargs={"home_id": alice_home.id, "room_id": room.id})
+        html = signed_in.get(url).text
+        assert "To buy for this room" in html
+        side = html[html.index('class="split-side"') :]
+        assert "Bulb" in side
+        assert "Doormat" not in side
+        assert 'name="quantity" value="6"' in side  # "6", not "6.00"
+        assert f'name="return" value="{url}"' in side
+        bought = signed_in.post(
+            reverse("stock:bought", kwargs={"home_id": alice_home.id, "article_id": bulb.id}),
+            {"quantity": "6", "seen": "0", "return": url},
+        )
+        assert bought.status_code == 302
+        assert bought["Location"] == url
+        # A "return" that leaves the application is not followed.
+        elsewhere = signed_in.post(
+            reverse("stock:bought", kwargs={"home_id": alice_home.id, "article_id": bulb.id}),
+            {"quantity": "1", "seen": "6", "return": "https://example.com/"},
+        )
+        assert "example.com" not in elsewhere["Location"]
+
+    def test_a_line_to_buy_in_stock_has_its_room_and_a_whole_quantity(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        room = room_services.create_room(alice, alice_home, name="Cellar", kind="cellar")
+        self.article(alice, alice_home, "Salt", room)
+        html = signed_in.get(reverse("stock:list", kwargs={"home_id": alice_home.id})).text
+        assert re.search(r"Cellar · [^<]*in stock", html)
+        assert re.search(r'name="quantity" value="\d+"', html)
+
+    def test_the_tiles_of_home_take_the_width_of_a_computer(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        room_services.create_room(alice, alice_home, name="Hall", kind="hallway")
+        html = signed_in.get(reverse("rooms:list", kwargs={"home_id": alice_home.id})).text
+        assert 'id="results" class="home-tiles"' in html
+        assert f"<h1>{alice_home.name}</h1>" in html
+
+    def test_projects_and_costs_open_with_the_views_of_home(
+        self, signed_in: Client, alice_home: Home
+    ) -> None:
+        kwargs = {"home_id": alice_home.id}
+        for view, label in (("projects:list", "Projects"), ("budget:overview", "Costs")):
+            html = signed_in.get(reverse(view, kwargs=kwargs)).text
+            row = html[html.index('class="tabs tabs-fit tabs-chips"') :].split("</nav>", 1)[0]
+            assert (
+                f'<a class="tab" href="{reverse(view, kwargs=kwargs)}" aria-current="page">' in row
+            )
+            assert row.count("aria-current") == 1
+            assert label in row
+
+    def test_to_do_reads_overdue_this_week_later(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        make = task_services.create_task
+        make(alice, alice_home, title="Clean the gutters", due_on=TODAY + 30 * DAY)
+        make(alice, alice_home, title="Swap the vent grille", due_on=TODAY + 2 * DAY)
+        make(alice, alice_home, title="Test the alarm", due_on=TODAY - 3 * DAY)
+        html = today_page(signed_in, alice_home)
+        order = [
+            html.index(word)
+            for word in ("Test the alarm", "Swap the vent grille", "Clean the gutters")
+        ]
+        assert order == sorted(order)
+        assert "This week" in html
+        assert "Later" in html
+        # A late row is white and says it with its red pill: no pink ground behind the pill.
+        css = (pathlib.Path(housecairn.__file__).parent / "static/css/tasks.css").read_text()
+        assert ".task-row-overdue {" not in css
+        assert "pill-danger" in html
+
+    def test_the_project_of_the_second_column_has_its_room_and_its_progress(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        from housecairn.projects import services as project_services
+
+        room = room_services.create_room(alice, alice_home, name="Living room", kind="living")
+        project = project_services.create_project(
+            alice, alice_home, title="Repaint", status="in_progress", rooms=[room]
+        )
+        first = task_services.create_task(alice, alice_home, title="Choose paint", room=room)
+        second = task_services.create_task(alice, alice_home, title="Sand walls", room=room)
+        project_services.attach_task(alice, project, first)
+        project_services.attach_task(alice, project, second)
+        opened = task_services.open_occurrence_of(first)
+        assert opened is not None
+        task_services.complete(alice, opened)
+        html = today_page(signed_in, alice_home)
+        side = html[html.index('class="split-side split-side-desktop"') :]
+        assert "Living room · 1/2" in side
+        assert '<progress max="2" value="1"' in side
+
+    def test_the_notice_is_a_link_not_a_status(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        self.article(alice, alice_home, "Bulb")
+        html = today_page(signed_in, alice_home)
+        assert '<a class="notice" href=' in html
+        assert 'role="status" href' not in html
+
+    def test_a_task_opens_on_done_then_moves_and_folds_the_rest(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        room = room_services.create_room(alice, alice_home, name="Bathroom", kind="bathroom")
+        article = self.article(alice, alice_home, "Filter")
+        task = task_services.create_task(
+            alice, alice_home, title="Change the filter", room=room, due_on=TODAY + DAY
+        )
+        materials.add_material(alice, task, article, Decimal("1"))
+        url = reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": task.id})
+        html = signed_in.get(url).text
+        assert 'class="split-side"' in html
+        assert html.index('class="crumbs"') < html.index("<h1>")
+        assert html.index("Done") < html.index("Postpone") < html.index("More actions")
+        assert "Edit the task" in html[html.index("More actions") :]
+        assert "1 \u00d7 Filter" in html
+        assert "Not enough in stock" in html
+        assert f'name="return" value="{url}"' in html  # Bought, where it is read
+        assert "Change what you need" in html
+
+    def test_more_has_three_groups(self, signed_in: Client, alice_home: Home) -> None:
+        html = signed_in.get(reverse("more")).text
+        titles = re.findall(r"<h2>(.*?)</h2>", html)
+        assert titles == ["The home", "Me", "Help"]
+        assert "Advanced settings" in html
+        assert "Sign out" in html
+
+    def test_the_welcome_of_a_person_without_a_home_takes_the_whole_screen(
+        self, client: Client, make_user: Callable[..., User]
+    ) -> None:
+        client.force_login(make_user("alone@example.com"))
+        html = client.get(reverse("index")).text
+        assert "welcome-full" in html
+        assert reverse("more") in html
+        assert reverse("homes:list") in html
+
+    def test_a_phone_names_the_home_in_the_bar_when_there_is_one(
+        self, signed_in: Client, alice_home: Home
+    ) -> None:
+        html = signed_in.get(reverse("tasks:today", kwargs={"home_id": alice_home.id})).text
+        assert f'<span class="brand-name">{alice_home.name}</span>' in html

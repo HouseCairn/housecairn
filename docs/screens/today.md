@@ -16,7 +16,7 @@ the **+** of the bar adds a task, a problem, a piece of equipment, a project or 
 restock.
 
 On a computer, a second column stands beside the tasks: the projects going on (three at most,
-with their planned amount) and the first six rooms of the [home](rooms.md), as tiles. A phone shows
+each with its room, how many of its tasks are done and a bar, and its planned amount) and the first six rooms of the [home](rooms.md), as tiles. A phone shows
 the tasks only.
 
 The page is made of sections, in this order:
@@ -24,9 +24,10 @@ The page is made of sections, in this order:
 - **Overdue**: the arrears, oldest first, whatever the layout you chose. They are
   shown in red.
 - What falls between today and your horizon, laid out by the **Group by** you chose
-  in the [display preferences](display-preferences.md): by **urgency** (today, then
-  coming up), by **room**, by **person** (who is in charge, with *Nobody yet* last)
-  or by **calendar** (one section per day).
+  in the [display preferences](display-preferences.md): by **urgency** (**This week**, up to a
+  week from today, then **Later**), by **room**, by **person** (who is in charge, with *Nobody
+  yet* last) or by **calendar** (one section per day). Until you choose, the horizon is two
+  months, so that a task due in a month shows under **Later**.
 - **In season**: the tasks of the current season that are due beyond the horizon or
   have no date.
 

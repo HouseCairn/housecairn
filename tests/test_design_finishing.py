@@ -33,9 +33,9 @@ def head_card(html: str) -> str:
 
 
 def room_head_card(html: str) -> str:
-    """The card of the type of a room, which holds its action row: after the tasks, in the side."""
-    cards = main_part(html).split('<section class="card">')[1:]
-    return next(card.split("</section>", 1)[0] for card in cards if "<dt>Type</dt>" in card)
+    """The fold of the actions of a room: one row of buttons, after the tasks."""
+    fold = html[html.index('<details class="more-actions">') :]
+    return fold.split("</details>", 1)[0]
 
 
 def button_rows(fragment: str) -> list[str]:

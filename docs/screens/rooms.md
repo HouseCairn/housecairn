@@ -2,13 +2,13 @@
 
 The rooms of a home, at `/h/<home id>/rooms/`. **Home** in the navigation
 opens it directly (`/rooms/`); with several homes, on the
-[current home](my-home.md#the-current-home). Under the title, a line says how many rooms there are
+[current home](my-home.md#the-current-home). The title is the name of the home. Under it, a line says how many rooms there are
 and how many tasks are overdue (*7 rooms · 1 overdue*, or *nothing overdue*). Four round buttons
 switch between the views of the home: **Rooms**, **Equipment** (every item of the
 [home](equipment.md)), **Projects** ([projects](projects.md)) and **Costs** ([costs](budget.md));
-the navigation keeps **Home** marked on all of them. Each room is a tile: the icon of its type, its
+the navigation keeps **Home** marked on all of them, and the row of four heads each of the four pages, the open view marked. Each room is a tile: the icon of its type, its
 name, its state and its next task; a tile opens the [room](room.md). On a computer the tiles fill
-the width of the screen. The [stock](stock.md) has its own entry in the navigation.
+the width of the screen (five or six a row). The [stock](stock.md) has its own entry in the navigation.
 
 The state of a tile comes from the open tasks of the room that have a date: **N overdue** in red
 when one is past its date, **Soon** when the nearest falls within seven days, **Up to date** when

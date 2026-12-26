@@ -42,9 +42,9 @@ class TestRoomSheet:
         owner_task: Task,
     ) -> None:
         shown = headings(signed_in.get(room_page(alice_home, owner_room)).text)
-        assert shown.index("To do here") < shown.index("Items") < shown.index("Photos")
-        # The paint, the stock and the costs stand in the side column, after the main one.
-        assert shown.index("Photos") < shown.index("Paint and coverings")
+        assert shown.index("To do here") < shown.index("Items")
+        # What is empty is not drawn: no photo, so no Photos block.
+        assert "Photos" not in shown
 
     def test_the_projects_of_the_room_are_listed(
         self, signed_in: Client, alice: User, alice_home: Home, owner_room: Room
@@ -59,7 +59,7 @@ class TestRoomSheet:
         assert (
             page.index("To do here")
             < page.index("Part of the project: Repaint")
-            < page.index("<h2>Items</h2>")
+            < page.index('class="more-actions"')
         )
 
     def test_a_room_without_project_has_no_projects_block(
@@ -76,13 +76,13 @@ class TestRoomSheet:
             assert gone not in headings(page)
         assert "No photo yet." not in page
 
-    def test_a_member_keeps_the_empty_photo_block(
+    def test_a_member_has_no_empty_photo_block_but_a_way_to_add_one(
         self, signed_in: Client, alice_home: Home, owner_room: Room
     ) -> None:
         page = signed_in.get(room_page(alice_home, owner_room)).text
-        assert "Photos" in headings(page)
-        assert "No photo yet." in page
-        assert "Add a photo" in page
+        assert "Photos" not in headings(page)
+        assert "No photo yet." not in page
+        assert "Add a photo" in page[page.index('class="more-actions"') :]
 
     def test_only_the_projects_still_to_do_are_listed(
         self, signed_in: Client, alice: User, alice_home: Home, owner_room: Room
@@ -196,7 +196,7 @@ class TestItemSheet:
 
 
 class TestTaskSheet:
-    def test_the_project_banner_comes_before_the_title(
+    def test_the_project_banner_is_a_band_under_the_card(
         self, signed_in: Client, alice: User, alice_home: Home, owner_task: Task
     ) -> None:
         project = project_services.create_project(
@@ -206,7 +206,8 @@ class TestTaskSheet:
         page = signed_in.get(
             reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
         ).text
-        assert page.index("Part of the project") < page.index("<h1>")
+        assert page.index("<h1>") < page.index('class="band"') < page.index("What you need")
+        assert "Part of the project" in page
         assert "Repaint the living room" in page
 
     def test_a_reader_sees_no_empty_block(

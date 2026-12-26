@@ -654,11 +654,8 @@ msgstr "Envoyer"
 msgid "Part of the project: %(title)s"
 msgstr "Fait partie du projet : %(title)s"
 
-msgid "Add common tasks"
-msgstr "Ajouter des tâches courantes"
-
-msgid "No item in this room yet."
-msgstr "Pas encore d'équipement dans cette pièce."
+msgid "Add a task here"
+msgstr "Ajouter une tâche ici"
 
 msgid "Photo categories"
 msgstr "Catégories de photos"
@@ -669,11 +666,31 @@ msgstr "Toutes"
 msgid "No photo in this category."
 msgstr "Aucune photo dans cette catégorie."
 
-msgid "Stock"
-msgstr "Stock"
+msgid "More actions"
+msgstr "Autres actions"
 
-msgid "To buy"
-msgstr "À racheter"
+msgid "Add common tasks"
+msgstr "Ajouter des tâches courantes"
+
+msgid "Edit paint and coverings"
+msgstr "Modifier peintures et revêtements"
+
+msgid "Edit the room"
+msgstr "Modifier la pièce"
+
+msgid "See the costs"
+msgstr "Voir les coûts"
+
+msgid "To buy for this room"
+msgstr "À racheter pour cette pièce"
+
+#, python-format
+msgid "%(stocked)s in stock"
+msgstr "%(stocked)s en stock"
+
+#, python-format
+msgid "get %(quantity)s"
+msgstr "à prendre : %(quantity)s"
 
 msgid "Paint and coverings"
 msgstr "Peintures et revêtements"
@@ -699,17 +716,14 @@ msgstr "Revêtement de sol"
 msgid "Wall covering"
 msgstr "Revêtement de mur"
 
-msgid "Nothing noted yet."
-msgstr "Rien de noté pour l'instant."
+msgid "Stock"
+msgstr "Stock"
 
-msgid "Edit paint and coverings"
-msgstr "Modifier peintures et revêtements"
+msgid "To buy"
+msgstr "À racheter"
 
 msgid "Type"
 msgstr "Type"
-
-msgid "Edit the room"
-msgstr "Modifier la pièce"
 
 msgid "Add the room"
 msgstr "Ajouter la pièce"
