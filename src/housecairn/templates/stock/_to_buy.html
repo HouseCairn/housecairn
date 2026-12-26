@@ -1,4 +1,4 @@
-{% load i18n stock_extras navigation %}{# The section of Stock that opens the page: what is to buy, worked out (stock.to_buy), with "Bought" in the row and an add by name. #}
+{% load i18n stock_extras navigation dates %}{# The section of Stock that opens the page: what is to buy, worked out (stock.to_buy), with "Bought" in the row and an add by name. #}
 <section aria-labelledby="to-buy-title">
   <h2 id="to-buy-title">{% translate "To buy" %}{% if to_buy_rows %} <span class="small">({{ to_buy_rows|length }})</span>{% endif %}</h2>
   {% if to_buy_rows %}
@@ -7,7 +7,7 @@
         <li class="row to-buy-row">
           <span class="row-body">
             <a class="row-title" href="{% url_with_next 'stock:detail' home_id=home.id article_id=row.article.id %}">{{ row.article.name }}</a>
-            <span class="row-text">{% blocktranslate with stocked=row.article|amount:row.stock %}{{ stocked }} in stock{% endblocktranslate %}{% if row.low %} · {% translate "Running low" %}{% endif %}{% for need in row.needs|slice:":2" %} · {% blocktranslate with title=need.title day=need.due_on|date:"SHORT_DATE_FORMAT" %}For “{{ title }}”, {{ day }}{% endblocktranslate %}{% endfor %}{% if not row.low and not row.needs %} · {% translate "Added by hand" %}{% endif %}</span>
+            <span class="row-text">{% blocktranslate with stocked=row.article|amount:row.stock %}{{ stocked }} in stock{% endblocktranslate %}{% if row.low %} · {% translate "Running low" %}{% endif %}{% for need in row.needs|slice:":2" %} · {% blocktranslate with title=need.title day=need.due_on|day %}For “{{ title }}”, {{ day }}{% endblocktranslate %}{% endfor %}{% if not row.low and not row.needs %} · {% translate "Added by hand" %}{% endif %}</span>
           </span>
           {% if can_write %}
             <form method="post" action="{% url 'stock:bought' home_id=home.id article_id=row.article.id %}" class="inline-form">
