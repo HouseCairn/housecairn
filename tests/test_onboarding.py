@@ -312,7 +312,7 @@ class TestBackLinks:
         today = reverse("tasks:today", kwargs={"home_id": alice_home.id})
         cases = [
             (reverse("homes:start"), reverse("homes:list"), "My homes"),
-            (rooms_url(alice_home), today, "Today"),
+            (rooms_url(alice_home), today, "To do"),
             (equipment_url(alice_home), rooms_url(alice_home), "Rooms"),
         ]
         for page, target, label in cases:
@@ -393,7 +393,7 @@ class TestLandings:
         assert response.status_code == 302
         assert response["Location"] == reverse("tasks:today", kwargs={"home_id": alice_home.id})
         page = client_of(carol).get(response["Location"]).content.decode()
-        assert "Today" in page
+        assert "To do" in page
 
     def test_today_says_what_waits_without_a_date(self, alice: User, alice_home: Home) -> None:
         for title in ("Clean the hood", "Bleed the radiators"):

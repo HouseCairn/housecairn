@@ -351,11 +351,10 @@ def breadcrumbs(
 
     It follows the tree, not the origin: it is built from `default`, the parent of the
     page, and the parents of that parent (`PARENTS`). Every crumb is named after its
-    route, so the trail is empty when the page or one of its ancestors has no label, and
-    when the parent is More, which has no page on a computer.
+    route, so the trail is empty when the page or one of its ancestors has no label.
     """
     current = _title(request)
-    if current is None or route_name(default) == "more":
+    if current is None:
         return []
     trail: list[Crumb] = []
     url: str | None = default

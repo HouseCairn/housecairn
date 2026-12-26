@@ -194,6 +194,7 @@ msgstr "Une entrée de Plus **doit** être ajoutée dans `housecairn/core/more.p
 msgid "The bar marks More for every route outside the sections (`section_of` in `core/context_processors.py`). A page of More whose route is in the namespace of a section (the contractors, in `tasks`; the calendar feeds, in `calendar`) **must** be listed in `_IN_MORE` there, or the bar marks that section."
 msgstr "La barre marque Plus pour toute route hors des sections (`section_of` dans `core/context_processors.py`). Une page de Plus dont la route est dans l'espace de noms d'une section (les intervenants, dans `tasks` ; les flux de calendrier, dans `calendar`) **doit** figurer dans `_IN_MORE` de ce fichier, sinon la barre marque cette section."
 
+#, python-brace-format, python-format
 msgid "A page of Advanced settings **must** lead back to it (`{% url 'more-advanced' as parent %}`), the pages of the seven entries to More."
 msgstr "Une page des Réglages avancés **doit** y ramener (`{% url 'more-advanced' as parent %}`), les pages des sept entrées ramenant à Plus."
 
@@ -312,8 +313,8 @@ msgstr "`page` de nouveau après une action sur place, en sachant toujours d'où
 msgid "`breadcrumbs(request, default, default_label)`"
 msgstr "`breadcrumbs(request, default, default_label)`"
 
-msgid "The tree from the section down to the page, as a list of `Crumb` (url, label; no url for the page itself). Built from `default`, the parent of the page, and the parents of that parent (`PARENTS`); the last crumb is the title of the page (a record of `LABELS`, or `FORM_TITLES` for a form). Empty when the page or an ancestor has no label, and when the parent is More."
-msgstr "L'arbre de la section jusqu'à la page, sous forme de liste de `Crumb` (adresse, libellé ; pas d'adresse pour la page elle-même). Construit depuis `default`, le parent de la page, et les parents de ce parent (`PARENTS`) ; le dernier élément est le titre de la page (un enregistrement de `LABELS`, ou `FORM_TITLES` pour un formulaire). Vide quand la page ou un ancêtre n'a pas de libellé, et quand le parent est Plus."
+msgid "The tree from the section down to the page, as a list of `Crumb` (url, label; no url for the page itself). Built from `default`, the parent of the page, and the parents of that parent (`PARENTS`); the last crumb is the title of the page (a record of `LABELS`, or `FORM_TITLES` for a form). Empty when the page or an ancestor has no label."
+msgstr "L'arbre de la section jusqu'à la page, sous forme de liste de `Crumb` (adresse, libellé ; pas d'adresse pour la page elle-même). Construit depuis `default`, le parent de la page, et les parents de ce parent (`PARENTS`) ; le dernier élément est le titre de la page (un enregistrement de `LABELS`, ou `FORM_TITLES` pour un formulaire). Vide quand la page ou un ancêtre n'a pas de libellé."
 
 msgid "`label_for(url, request)`"
 msgstr "`label_for(url, request)`"
@@ -331,8 +332,8 @@ msgstr "Usage"
 msgid "`{% back_link default %}`, `{% back_link default label %}`"
 msgstr "`{% back_link default %}`, `{% back_link default label %}`"
 
-msgid "The back link of the page. It leads to the safe `next` when its route has a label, named after it, else to `default`, named `label` or after the route of `default`. A link to More is shown on a phone only. On a computer it also draws the breadcrumbs of the page, and keeps the link only on a form or when the origin is not the parent."
-msgstr "Le lien retour de la page. Il mène au `next` sûr quand sa route a un libellé, et porte ce libellé ; sinon à `default`, nommé par `label` ou d'après la route de `default`. Un lien vers Plus ne s'affiche que sur téléphone. Sur ordinateur, la balise dessine aussi le fil d'Ariane de la page, et ne garde le lien que sur un formulaire ou quand l'origine n'est pas le parent."
+msgid "The back link of the page. It leads to the safe `next` when its route has a label, named after it, else to `default`, named `label` or after the route of `default`. On a computer it also draws the breadcrumbs of the page, and keeps the link only on a form or when the origin is not the parent."
+msgstr "Le lien retour de la page. Il mène au `next` sûr quand sa route a un libellé, et porte ce libellé ; sinon à `default`, nommé par `label` ou d'après la route de `default`. Sur ordinateur, la balise dessine aussi le fil d'Ariane de la page, et ne garde le lien que sur un formulaire ou quand l'origine n'est pas le parent."
 
 #, python-brace-format
 msgid "`{% back_href default %}`, `{% back_href default as cancel %}`"

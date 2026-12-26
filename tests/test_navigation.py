@@ -286,19 +286,26 @@ class TestAddSheet:
         assert 'data-add-sheet="add-sheet"' in html
         assert len(self.targets(html)) == 5
 
-    def test_a_form_opened_from_a_page_comes_back_to_it(
+    def sheet(self, html: str) -> str:
+        block = re.search(r'<ul class="add-list">.*?</ul>', html, re.S)
+        assert block, "no sheet"
+        return block[0]
+
+    def test_a_form_opened_from_a_root_comes_back_to_it(
         self, signed_in: Client, kwargs: dict[str, object]
     ) -> None:
-        page = reverse("rooms:list", kwargs=kwargs)
-        html = signed_in.get(page).text
-        block = re.search(r'<ul class="add-list">.*?</ul>', html, re.S)
-        assert block
-        hrefs = re.findall(r'<a class="add-entry" href="([^"]*)"', block[0])
-        assert hrefs
+        html = signed_in.get(reverse("rooms:list", kwargs=kwargs)).text
+        hrefs = re.findall(r'<a class="add-entry" href="([^"]*)"', self.sheet(html))
+        assert len(hrefs) == 5
         assert all("next=" in href for href in hrefs)
-        # On the page of the sheet itself there is nothing to come back to.
-        own = signed_in.get(reverse("add", kwargs=kwargs)).text
-        assert "next=" not in re.search(r'<ul class="add-list">.*?</ul>', own, re.S)[0]  # type: ignore[index]
+
+    def test_from_a_form_or_the_sheet_itself_the_new_record_opens(
+        self, signed_in: Client, kwargs: dict[str, object]
+    ) -> None:
+        # Nothing to come back to, and an address that does not exist is never a place to go back
+        # to: the page of an unknown record must not differ from that of a foreign one.
+        for page in (reverse("tasks:create", kwargs=kwargs), reverse("add", kwargs=kwargs)):
+            assert "next=" not in self.sheet(signed_in.get(page).text), page
 
     def test_a_member_has_five_entries(
         self,
@@ -395,6 +402,10 @@ class TestCurrentEntry:
             (reverse("notifications:index"), "More"),
             (reverse("more-security"), "More"),
         ]
+
+    def test_the_page_of_the_plus_marks_no_entry(self, signed_in: Client, alice_home: Home) -> None:
+        html = signed_in.get(reverse("add", kwargs={"home_id": alice_home.id})).text
+        assert lit(html) == []
 
     def test_each_page_marks_the_section_of_its_place_in_the_tree(
         self, signed_in: Client, pages: list[tuple[str, str]]

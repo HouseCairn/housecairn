@@ -79,8 +79,14 @@ def entries(home_id: UUID, writes: bool) -> list[AddEntry]:
     return result
 
 
-def for_request(request: HttpRequest) -> AddMenu | None:
-    """The "+" of the page: for the home of its address, else the current home; None without one."""
+def for_request(request: HttpRequest, *, with_next: bool = False) -> AddMenu | None:
+    """The "+" of the page: for the home of its address, else the current home; None without one.
+
+    With `with_next`, each entry carries the page as its `next`: a form opened from the root of a
+    section comes back to it. A record, a form or an error page is not one: the page of an
+    unknown address must not be a place to come back to, and a page without a list leaves the
+    new record to open (docs/adr/0053).
+    """
     user = getattr(request, "user", None)
     if user is None or not user.is_authenticated:
         return None
@@ -94,9 +100,7 @@ def for_request(request: HttpRequest) -> AddMenu | None:
         return None
     writes = found.roles.get(home.pk) in WRITE_ROLES
     listed = entries(home.pk, writes)
-    # A form opened from the sheet comes back to the page it was opened from, except from the
-    # page of the sheet itself, which has nothing to go back to (docs/adr/0053).
-    if match is not None and match.view_name != "add":
+    if with_next and match is not None and match.view_name != "add":
         here = navigation.current_path(request)
         listed = [
             AddEntry(e.label, e.text, navigation.with_next(e.url, here), e.icon) for e in listed

@@ -315,7 +315,7 @@ class TestCalendar:
         html = signed_in.get(reverse("calendar:week")).content.decode()
         assert "Air the bedrooms" in html
         assert "Clean the gutters" in html
-        assert re.search(rf'<a[^>]*href="{reverse("index")}"[^>]*>\s*Today', html)
+        assert re.search(rf'<a[^>]*href="{reverse("index")}"[^>]*>\s*To do', html)
 
     def test_the_switch_from_the_calendar_comes_back_to_it(
         self, signed_in: Client, alice_home: Home, flat: Home
@@ -371,7 +371,7 @@ class TestReviewRemarks:
         request = rf.get("/more/")  # type: ignore[attr-defined]
         request.session = {}
         request.user = alice
-        assert navigation.label_for("/", request) == "Today"
+        assert navigation.label_for("/", request) == "To do"
 
     def test_without_script_the_focus_keeps_the_room_of_the_longest_banner(self) -> None:
         from pathlib import Path

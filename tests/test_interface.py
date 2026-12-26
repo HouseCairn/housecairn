@@ -197,9 +197,9 @@ class TestScreens:
             response = _page(client, name)
             assert response.status_code == 200, name
             self._check(response.text)
-        assert reverse("instance:overview") in _page(client, "more").text
+        assert reverse("instance:overview") in _page(client, "more-advanced").text
         client.force_login(alice)  # type: ignore[arg-type]
-        assert reverse("instance:overview") not in _page(client, "more").text
+        assert reverse("instance:overview") not in _page(client, "more-advanced").text
         for name in ("homes:audit", "homes:delete"):
             response = _page(client, name, home_id=alice_home.id)
             assert response.status_code == 200, name
@@ -232,7 +232,7 @@ class TestScreens:
     @pytest.mark.django_db
     def test_more_lists_the_destinations(self, client: Client, alice: object) -> None:
         client.force_login(alice)  # type: ignore[arg-type]
-        html = _page(client, "more").text
+        html = _page(client, "more").text + _page(client, "more-advanced").text
         for name in ("homes:list", "more-security", "api-docs", "about", "account_logout"):
             assert reverse(name) in html
 

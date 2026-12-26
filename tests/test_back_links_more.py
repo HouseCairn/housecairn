@@ -222,7 +222,7 @@ class TestMyHomes:
         signed_in_through(client, alice, None)
         origin = url("more")
         response = client.get(url("homes:detail", home_id=alice_home.id), {"next": origin})
-        assert back_links(response.text) == [(origin, "More", True)]
+        assert back_links(response.text) == [(origin, "More", False)]
 
 
 class TestAbout:
@@ -260,7 +260,7 @@ class TestInstanceAdministration:
         page = url("instance:provider", slug="company")
         providers = url("instance:providers")
         assert back_links(admin.get(page).text) == [(providers, "Sign-in providers", False)]
-        assert back_links(admin.get(page, {"next": more}).text) == [(more, "More", True)]
+        assert back_links(admin.get(page, {"next": more}).text) == [(more, "More", False)]
         # An origin without a label keeps the default, named.
         overview = url("instance:overview")
         html = admin.get(page, {"next": overview}).text
@@ -273,7 +273,7 @@ class TestInstanceAdministration:
         settings_page = url("instance:settings")
         html = admin.get(page).text
         assert back_links(html) == [(settings_page, "Instance settings", False)]
-        assert back_links(admin.get(page, {"next": more}).text) == [(more, "More", True)]
+        assert back_links(admin.get(page, {"next": more}).text) == [(more, "More", False)]
 
 
 # ---------- the photo form ----------

@@ -16,13 +16,14 @@ from housecairn.core.prefix import resolve_url
 
 # Sections of the tree of the application. The bar has fewer entries: Projects and Budget
 # are pages of Home (`BAR_ENTRY`), while the selector of the homes still opens each on its root.
-TODAY, ROOMS, STOCK, PROJECTS, BUDGET, MORE = (
+TODAY, ROOMS, STOCK, PROJECTS, BUDGET, MORE, ADD = (
     "today",
     "rooms",
     "stock",
     "projects",
     "budget",
     "more",
+    "add",
 )
 
 # The entry of the bar that marks each section.
@@ -33,6 +34,8 @@ BAR_ENTRY = {
     BUDGET: "home",
     STOCK: "stock",
     MORE: "more",
+    # The page of the "+" marks no entry: the "+" is an action, not a place.
+    ADD: "",
 }
 
 # Pages of an application namespace that belong to More rather than to its section:
@@ -92,6 +95,8 @@ def nav_section(request: HttpRequest) -> str:
 def section_of(match: ResolverMatch) -> str:
     """The section a route belongs to, in the tree of the application."""
     view = match.view_name
+    if view == "add":
+        return ADD
     if view.startswith(_IN_MORE):
         return MORE
     if view in ("index", "tasks") or match.namespace in ("tasks", "calendar"):
@@ -191,5 +196,9 @@ def shell(request: HttpRequest) -> dict[str, Any]:
         "today_url": today_url(request),
         "rooms_url": rooms_url(request),
         "stock_url": stock_url(request),
-        "add_menu": add_menu.for_request(request),
+        "add_menu": add_menu.for_request(
+            request,
+            with_next=getattr(request, "resolver_match", None) is not None
+            and is_section_root(request),
+        ),
     }

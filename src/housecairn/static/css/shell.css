@@ -518,6 +518,8 @@
 
   /* In the column the "+" is an entry like the others, with its label. */
   .nav-link-add {
+    align-self: auto;
+    justify-self: auto;
     width: auto;
     height: auto;
     min-height: var(--hc-layout-touch-target);

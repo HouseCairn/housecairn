@@ -35,8 +35,9 @@ Stock · More (French: À faire · Maison · + · Stock · Plus).
 
 **The "+" opens a sheet of what can be added**, in the home of the page (else the current
 home): a task, a problem to report, a piece of equipment, a project, something to restock. Each
-entry is the link to the form that already exists, with `next` set to the page it was opened
-from (ADR 0053). A role that does not write sees the one entry it may use, the problem to
+entry is the link to the form that already exists. From the root of a section the entries carry
+`next`, so the form comes back to it with "added · Open" (ADR 0053); from any other page, and
+from the page of the sheet, they carry none and the new record opens. A role that does not write sees the one entry it may use, the problem to
 report; a person with no open home has no "+".
 
 - **No script needed.** The "+" is a link to `/h/<home id>/add/`, a page that lists the entries.
