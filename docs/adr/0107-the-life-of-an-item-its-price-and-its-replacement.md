@@ -59,8 +59,8 @@ web and the API forms say the same (ADR 0003).
 
 - Only the open work moves. A one-off task already done stays with the item it was done
   on, and shows in the history of both through the chain.
-- The warranty reminders of the digest (email and `GET /api/v1/today/`) leave retired items
-  out, like the lists.
+- The warranty reminders of the All homes screen and of `GET /api/v1/me/home/` leave retired
+  items out, like the lists.
 - The item pickers of the task form are unchanged: a task can still be given to a retired
   item. Leaving retired items out of them is a follow-up.
 - The stock items linked to an item are not moved: they fit an item by its model, which a new
