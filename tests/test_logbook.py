@@ -429,7 +429,7 @@ class TestEntries:
         client = logged(alice)
         assert "?usage=sale" in client.get(url(alice_home, usage="poster")).content.decode()
         assert make(client, alice_home, usage="poster").status_code == 400
-        assert make(client, alice_home, usage="year", year="1200").status_code == 400
+        assert make(client, alice_home, usage="year", year="1200").status_code == 422
 
     def test_a_year_in_review_from_the_form(self, alice: User, alice_home: Home) -> None:
         response = make(logged(alice), alice_home, usage="year", year=str(TODAY.year))

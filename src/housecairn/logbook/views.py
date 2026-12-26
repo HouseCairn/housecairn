@@ -96,7 +96,7 @@ class LogbookView(HomeRoomsMixin, TemplateView):
             usage = request.POST.get("usage", "")
             if usage not in Usage.values:
                 return self.render_to_response(self.context("", None, None, None), status=400)
-            return self.render_to_response(self.context(usage, form, None, None), status=400)
+            return self.render_to_response(self.context(usage, form, None, None), status=422)
         data = form.cleaned_data
         room, item = self.target(data.get("room"), data.get("item"))
         options = content.Options(
