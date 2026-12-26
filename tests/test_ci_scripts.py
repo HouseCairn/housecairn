@@ -765,9 +765,79 @@ def test_a_piped_command_fails_its_step() -> None:
     assert unsafe == []
 
 
+def _image_tags_step() -> dict[str, str]:
+    return next(s for s in _run_steps("image.yml") if s["name"] == "Tags for this ref")
+
+
 def test_image_tags_step_fails_with_its_script() -> None:
-    step = next(s for s in _run_steps("image.yml") if s["name"] == "Tags for this ref")
-    assert step["shell"] == "bash"
+    assert _image_tags_step()["shell"] == "bash"
+
+
+def test_image_tags_step_reads_the_tags_and_the_version() -> None:
+    # Without --tags-file, `beta` is never published; without --pyproject, a tag
+    # that does not name the version of pyproject.toml is published all the same.
+    run = _image_tags_step()["run"]
+    listing = re.search(
+        r"git ls-remote --tags --refs origin 'refs/tags/v\*' \| cut -f2 >(\S+)", run
+    )
+    assert listing, run
+    assert f"--tags-file {listing.group(1)}" in run
+    assert "--pyproject pyproject.toml" in run
+
+
+_STUB_GIT = """\
+git() {
+  if [ "$*" = "ls-remote --tags --refs origin refs/tags/v*" ]; then
+    printf '%s\\trefs/tags/%s\\n' 0 v0.7.0 0 v1.0.0-beta.1
+  else
+    echo "unexpected: git $*" >&2
+    return 1
+  fi
+}
+"""
+
+
+def _run_image_tags_step(tmp_path: Path, ref: str, pyproject_version: str) -> tuple[int, str]:
+    """The `run` of the step, under the shell of `shell: bash`, in a copy of what it reads."""
+    work = tmp_path / "repo"
+    (work / "scripts").mkdir(parents=True)
+    (work / "scripts" / "image_tags.py").write_bytes(
+        (Path(__file__).resolve().parents[1] / "scripts" / "image_tags.py").read_bytes()
+    )
+    (work / "pyproject.toml").write_text(
+        f'[project]\nname = "housecairn"\nversion = "{pyproject_version}"\n', encoding="utf-8"
+    )
+    script = tmp_path / "step.sh"
+    script.write_text(_STUB_GIT + _image_tags_step()["run"], encoding="utf-8")
+    output = tmp_path / "output"
+    output.write_text("", encoding="utf-8")
+    env = {
+        **os.environ,
+        "REF": ref,
+        "SHA": "0123456789abcdef0123456789abcdef01234567",
+        "RUNNER_TEMP": str(tmp_path),
+        "GITHUB_OUTPUT": str(output),
+    }
+    result = subprocess.run(  # noqa: S603 - fixed command, the step of the repository
+        ["bash", "--noprofile", "--norc", "-eo", "pipefail", str(script)],  # noqa: S607
+        cwd=work,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode, output.read_text(encoding="utf-8")
+
+
+def test_image_tags_step_publishes_beta_from_the_tags_of_the_repository(tmp_path: Path) -> None:
+    status, output = _run_image_tags_step(tmp_path, "refs/tags/v1.0.0-beta.1", "1.0.0b1")
+    assert status == 0
+    assert output == "version=1.0.0-beta.1\ntags=1.0.0-beta.1 beta sha-0123456\n"
+
+
+def test_image_tags_step_fails_on_a_tag_other_than_the_version(tmp_path: Path) -> None:
+    status, _ = _run_image_tags_step(tmp_path, "refs/tags/v1.0.0-beta.1", "1.0.0b2")
+    assert status != 0
 
 
 def test_a_wait_loop_ends_with_a_check_that_fails() -> None:

@@ -474,11 +474,21 @@ def test_a_pre_release_folds_into_its_own_section() -> None:
 
 @pytest.mark.parametrize("version", ["v1.0.0", "1.0.0b1", "1.0", "1.0.0-beta", "1.0.0-preview.1"])
 def test_the_fold_takes_the_version_of_a_tag(
-    version: str, capsys: pytest.CaptureFixture[str]
+    version: str, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # Refused before anything is written: the PEP 440 form or a `v` would name the section.
+    # The fold itself is replaced, so that a regression cannot fold the fragments of the
+    # working copy that runs the tests.
+    folds: list[str | None] = []
+
+    def fold(version: str | None) -> int:
+        folds.append(version)
+        return 0
+
+    monkeypatch.setattr(release_notes, "fold", fold)
     assert release_notes.main(["fold", "--version", version]) == 2
     assert "not the version of a tag" in capsys.readouterr().err
+    assert folds == []
 
 
 @pytest.mark.parametrize("version", ["1.0.0", "1.0.0-beta.1", "1.0.0-rc.12", "0.10.0-alpha.0"])

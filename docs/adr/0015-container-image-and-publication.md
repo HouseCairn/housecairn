@@ -560,3 +560,10 @@ find the tag of each one.
   pushed while the run of an older one is still going could see its `beta`
   overwritten by the older run, which read the tags before it existed: push one
   tag, and wait for its run to finish before the next.
+- A `v*` tag whose publication failed (a `pyproject.toml` that does not name its
+  version, for instance) stays in the list `git ls-remote` returns, and the
+  `release tags` ruleset forbids deleting or moving it. It still counts as the
+  newest: no older tag moves `beta` until a greater number is published, and
+  `beta` can then be older than `latest`. A failed number is burnt: publish the
+  next one (`v1.0.0-beta.2` after a failed `v1.0.0-beta.1`), after checking
+  `pyproject.toml` on the commit to tag.

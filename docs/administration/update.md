@@ -40,7 +40,9 @@ release. The About screen shows the number of the image, `1.0.0-beta.1`.
 To follow the betas, pin `X.Y.Z-beta.N` and its digest, as for a release, and
 read the release notes of each one. `beta` names the newest of them; when the
 release comes, `beta` moves to it, and then to each newer release, until the
-next beta. So an instance on `beta` is never older than one on `latest`.
+next beta. So an instance on `beta` is not older than one on `latest`, except
+after a version tag whose publication failed: its number is skipped, and `beta`
+waits for the next greater version.
 
 A pre-release can change what the previous one stored, and its migrations run
 like those of a release: back up `/data` before each one. Going back from a
