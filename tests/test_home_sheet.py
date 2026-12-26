@@ -17,6 +17,7 @@ from housecairn.homes import diagnostics, restore, suggestions
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Diagnostic, DiagnosticKind, Home, Role
 from housecairn.rooms.models import Item, Room
+from housecairn.sync.models import Change
 from housecairn.tasks import task_templates
 from housecairn.tasks.models import Attachment, Task
 from tests.data_support import archive_bytes, export_data
@@ -198,6 +199,39 @@ class TestDiagnostics:
         assert diagnostics.expires_on(diagnostic(alice_home, kind="electricity")) == D(2029, 1, 10)
         assert diagnostics.expires_on(diagnostic(alice_home, kind="gas")) == D(2029, 1, 10)
 
+    @pytest.mark.parametrize(
+        ("made", "ends"),
+        [
+            (D(2012, 12, 31), D(2022, 12, 31)),  # before 2013: ten years, not a legal limit
+            (D(2013, 1, 1), D(2022, 12, 31)),
+            (D(2015, 5, 1), D(2022, 12, 31)),
+            (D(2017, 12, 31), D(2022, 12, 31)),
+            (D(2018, 1, 1), D(2024, 12, 31)),
+            (D(2019, 5, 1), D(2024, 12, 31)),
+            (D(2021, 6, 30), D(2024, 12, 31)),
+            (D(2021, 7, 1), D(2031, 7, 1)),
+        ],
+    )
+    def test_a_dpe_made_before_july_2021_ends_at_the_limit_of_the_law(
+        self, alice_home: Home, made: datetime.date, ends: datetime.date
+    ) -> None:
+        assert diagnostics.expires_on(diagnostic(alice_home, done_on=made)) == ends
+
+    def test_an_old_dpe_is_expired_and_its_reminder_is_today(self, alice_home: Home) -> None:
+        old = diagnostic(alice_home, done_on=D(2019, 5, 1))
+        assert diagnostics.state(old, D(2024, 12, 31)) == diagnostics.SOON
+        assert diagnostics.state(old, D(2025, 1, 1)) == diagnostics.EXPIRED
+        assert diagnostics.state(old, D(2026, 12, 26)) == diagnostics.EXPIRED
+        assert diagnostics.reminder_day(old, D(2026, 12, 26)) == D(2026, 12, 26)
+        earlier = diagnostic(alice_home, done_on=D(2015, 5, 1))
+        assert diagnostics.state(earlier, D(2022, 12, 31)) == diagnostics.SOON
+        assert diagnostics.state(earlier, D(2023, 1, 1)) == diagnostics.EXPIRED
+        assert diagnostics.reminder_day(earlier, D(2022, 1, 1)) == D(2022, 11, 1)
+
+    def test_the_limit_of_the_law_is_only_for_a_dpe(self, alice_home: Home) -> None:
+        gas = diagnostic(alice_home, kind="gas", done_on=D(2015, 5, 1))
+        assert diagnostics.expires_on(gas) == D(2018, 5, 1)
+
     def test_another_kind_has_no_end(self, alice_home: Home) -> None:
         other = diagnostic(alice_home, kind="other", title="Termites")
         assert diagnostics.expires_on(other) is None
@@ -371,6 +405,22 @@ class TestPapersOfTheHome:
         target = reverse("tasks:home-paper-add", kwargs={"home_id": alice_home.id})
         assert logged(bob).get(target).status_code == 404
 
+    def test_a_paper_of_a_task_or_of_an_item_is_not_a_paper_of_the_home(
+        self, member: User, alice_home: Home, owner_task: Task, owner_item: Item
+    ) -> None:
+        def paper(name: str, **owner: object) -> None:
+            Attachment.objects.create(
+                home=alice_home, name=name, content_type="application/pdf", size_bytes=1, **owner
+            )
+
+        paper("task-paper.pdf", task=owner_task)
+        paper("item-paper.pdf", item=owner_item)
+        paper("home-paper.pdf")
+        page = logged(member).get(url("detail", alice_home)).content.decode()
+        assert "home-paper.pdf" in page
+        assert "task-paper.pdf" not in page
+        assert "item-paper.pdf" not in page
+
     def test_the_paper_of_a_home_is_not_listed_in_another(
         self, member: User, bob: User, alice_home: Home, bob_home: Home
     ) -> None:
@@ -533,6 +583,18 @@ class TestTheArchive:
         assert restored.has_pool is True
         assert restored.water_shutoff == "Cellar"
         assert Diagnostic.objects.get(home=restored).result == "C"
+
+    def test_a_restore_records_no_change_for_the_diagnostics(
+        self, alice: User, alice_home: Home
+    ) -> None:
+        diagnostic(alice_home)
+        data = archive_bytes(alice_home)
+        home_services.erase_home(alice_home)
+        restored = restore.restore_bytes(alice, data).home
+        entities = set(Change.objects.filter(home=restored).values_list("entity", flat=True))
+        assert "homes.home" in entities
+        assert "homes.diagnostic" not in entities
+        assert Diagnostic.objects.filter(home=restored).count() == 1
 
     def test_a_copy_has_its_own_diagnostics(self, alice: User, alice_home: Home) -> None:
         diagnostic(alice_home)

@@ -36,6 +36,14 @@ DPE_CLASSES = ("A", "B", "C", "D", "E", "F", "G")
 
 VALID, SOON, EXPIRED = "valid", "soon", "expired"
 
+# Art. D126-19 of the CCH (decree 2020-1610): a DPE made from 2013 to 30 June 2021 is not valid
+# for ten years but up to a date set by law, whichever comes first. A DPE made on or after
+# 1 July 2021 is valid ten years.
+DPE_LIMITS = (
+    (datetime.date(2013, 1, 1), datetime.date(2017, 12, 31), datetime.date(2022, 12, 31)),
+    (datetime.date(2018, 1, 1), datetime.date(2021, 6, 30), datetime.date(2024, 12, 31)),
+)
+
 
 def rule(kind: str) -> task_templates.Template | None:
     """The template that holds the rule of a kind of diagnostic; None for one without a date."""
@@ -44,7 +52,10 @@ def rule(kind: str) -> task_templates.Template | None:
 
 
 def expires_on(diagnostic: Diagnostic) -> datetime.date | None:
-    """The last day a diagnostic is valid, or None when its kind has no rule."""
+    """The last day a diagnostic is valid, or None when its kind has no rule.
+
+    A DPE made before 1 July 2021 ends at the limit of French law when that comes first.
+    """
     template = rule(diagnostic.kind)
     if template is None:
         return None
@@ -52,7 +63,12 @@ def expires_on(diagnostic: Diagnostic) -> datetime.date | None:
         "year": relativedelta(years=template.interval),
         "month": relativedelta(months=template.interval),
     }
-    return diagnostic.done_on + steps[template.unit]
+    end = diagnostic.done_on + steps[template.unit]
+    if diagnostic.kind == DiagnosticKind.DPE:
+        for first, last, limit in DPE_LIMITS:
+            if first <= diagnostic.done_on <= last:
+                end = min(end, limit)
+    return end
 
 
 def state(diagnostic: Diagnostic, today: datetime.date) -> str | None:

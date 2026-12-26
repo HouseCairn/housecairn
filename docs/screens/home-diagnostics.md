@@ -17,7 +17,7 @@ managers and members.
 | Remind me before it runs out | Makes the task that renews the diagnostic, due 60 days before it runs out, today at the earliest. |
 
 **When it runs out** is worked out from the date and from the validity the
-[library of tasks](task-templates.md) gives: ten years for a DPE, three years for the electrical
+[library of tasks](task-templates.md) gives: ten years for a DPE (a DPE made before 1 July 2021 ends at the limit set by French law, 31 December 2022 if made from 2013 to 2017 and 31 December 2024 if made from 2018 to 30 June 2021, when that comes first), three years for the electrical
 and the gas installation (the shorter validity, that of a sale). They are the rules of France,
 each with its official source and the day it was read in the library; elsewhere, follow the rules
 of your country. A diagnostic of type Other has no end. Only the newest diagnostic of a type says

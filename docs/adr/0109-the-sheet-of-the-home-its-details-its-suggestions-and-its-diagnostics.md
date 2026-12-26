@@ -46,7 +46,10 @@ installation, gas installation, other), a date, a result (a class A to G for a D
 words) and, for *other*, a name. When it runs out is not stored: it is the date plus the
 validity of the matching template of the library (`diag-dpe`, `diag-electricity`, `diag-gas`,
 ADR 0105), so a rule that is corrected is corrected for the task that renews the diagnostic and
-for every date at once. Only the newest diagnostic of a type says when it runs out; it is **valid**,
+for every date at once, with one exception: a DPE made before 1 July 2021 ends at the limit
+set by article D126-19 of the French construction code (31 December 2022 for one made from
+2013 to 2017, 31 December 2024 for one made from 2018 to 30 June 2021) when that comes before
+its ten years. Only the newest diagnostic of a type says when it runs out; it is **valid**,
 **runs out soon** (within 90 days of its end) or **expired**. The rules are those of France; a
 diagnostic of another type has no end. A date in the future is refused.
 
