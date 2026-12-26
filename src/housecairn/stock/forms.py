@@ -136,7 +136,7 @@ class QuantityToBuyForm(forms.Form):
 class BoughtForm(QuantityToBuyForm):
     """Bought: the quantity, and the stock the person saw, which tells a second sending."""
 
-    seen = forms.DecimalField(max_digits=12, decimal_places=2)
+    seen = QuantityField(max_digits=12)
 
 
 class UndoBoughtForm(forms.Form):

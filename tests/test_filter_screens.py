@@ -115,7 +115,7 @@ class TestTabs:
     ) -> None:
         stock_services.create_article(alice, alice_home, name="Filter")
         html = page(signed_in, "stock:list", alice_home, q="fil")
-        assert tabs_of(html)[-2:] == [("All", True), ("To buy", False)]
+        assert tabs_of(html)[-2:] == [("All", True), ("Running low", False)]
         assert (
             f'href="{reverse("stock:list", kwargs={"home_id": alice_home.id})}?q=fil&amp;low=1"'
             in html
@@ -429,4 +429,4 @@ class TestFrench:
             reverse("stock:list", kwargs={"home_id": alice_home.id}),
             headers={"accept-language": "fr"},
         ).content.decode()
-        assert tabs_of(stock)[-2:] == [("Tous", True), ("À racheter", False)]
+        assert tabs_of(stock)[-2:] == [("Tous", True), ("Bientôt épuisé", False)]

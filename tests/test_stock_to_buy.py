@@ -243,6 +243,19 @@ class TestScreen:
         assert "Already added to stock." in response.content.decode()
         assert services.movements_of(alice_home).filter(article=filter_, kind="entry").count() == 2
 
+    def test_bought_in_french_reads_the_stock_the_page_sent(
+        self, signed_in: Client, alice: User, alice_home: Home, filter_: Article
+    ) -> None:
+        services.record_movement(alice, filter_, kind="inventory", quantity=Decimal("1.5"))
+        page = signed_in.get(url("list", alice_home), headers={"accept-language": "fr"})
+        assert 'name="seen" value="1.5' in page.content.decode()
+        signed_in.post(
+            url("bought", alice_home, article_id=filter_.id),
+            {"quantity": "3,5", "seen": "1.50"},
+            headers={"accept-language": "fr"},
+        )
+        assert services.quantity_of(filter_) == Decimal("5")
+
     def test_a_bought_without_the_stock_seen_is_refused(
         self, signed_in: Client, alice_home: Home, filter_: Article
     ) -> None:
