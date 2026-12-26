@@ -709,6 +709,12 @@ msgctxt "navigation"
 msgid "Home"
 msgstr "Maison"
 
+#, python-format
+msgid "Stock, %(number)s to buy"
+msgid_plural "Stock, %(number)s to buy"
+msgstr[0] "Stock, %(number)s à acheter"
+msgstr[1] "Stock, %(number)s à acheter"
+
 msgid "Close"
 msgstr "Fermer"
 

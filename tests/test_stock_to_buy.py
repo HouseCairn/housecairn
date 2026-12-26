@@ -5,10 +5,13 @@ from decimal import Decimal
 
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import connection
 from django.test import Client
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from housecairn.accounts.models import User
+from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
 from housecairn.stock import services, to_buy
 from housecairn.stock.models import Article
@@ -483,3 +486,119 @@ class TestTodayBanner:
         ).content.decode()
         assert "1 stock item to buy before “Repaint”" in html
         assert url("list", alice_home) in html
+
+
+class TestCountOnStockEntry:
+    """The count on the Stock entry of the bar and the column (docs/adr/0108)."""
+
+    LABEL = 'aria-label="Stock, {n} to buy"'
+
+    def nav(self, html: str) -> str:
+        return html.split('<nav class="nav"', 1)[1].split("</nav>", 1)[0]
+
+    def test_the_entry_carries_the_count_with_a_name_that_says_it(
+        self, signed_in: Client, alice_home: Home, filter_: Article, paint: Article
+    ) -> None:
+        to_buy.want(filter_.home.memberships.get().user, paint, Decimal("1"))
+        html = signed_in.get(
+            reverse("rooms:list", kwargs={"home_id": alice_home.id})
+        ).content.decode()
+        bar = self.nav(html)
+        assert self.LABEL.format(n=2) in bar
+        assert '<span class="nav-count" aria-hidden="true">2</span>' in bar
+
+    def test_it_is_the_same_on_every_page_of_the_shell(
+        self, signed_in: Client, alice_home: Home, filter_: Article
+    ) -> None:
+        for page in (reverse("more"), url("list", alice_home), reverse("index")):
+            response = signed_in.get(page, follow=True)
+            assert self.LABEL.format(n=1) in self.nav(response.content.decode()), page
+
+    def test_nothing_is_shown_at_zero(
+        self, signed_in: Client, alice: User, alice_home: Home, filter_: Article
+    ) -> None:
+        entry(alice, filter_, "1")
+        bar = self.nav(signed_in.get(url("list", alice_home)).content.decode())
+        assert "nav-count" not in bar
+        assert "to buy" not in bar
+
+    def test_it_is_read_in_french(
+        self, signed_in: Client, alice_home: Home, filter_: Article
+    ) -> None:
+        html = signed_in.get(url("list", alice_home), headers={"Accept-Language": "fr"})
+        assert 'aria-label="Stock, 1 à acheter"' in self.nav(html.content.decode())
+
+    def test_a_big_count_is_capped_on_the_pill_but_not_in_the_name(
+        self, signed_in: Client, alice: User, alice_home: Home
+    ) -> None:
+        for number in range(100):
+            to_buy.want_by_name(alice, alice_home, f"Item {number}", Decimal("1"))
+        bar = self.nav(signed_in.get(url("list", alice_home)).content.decode())
+        assert ">99+</span>" in bar
+        assert self.LABEL.format(n=100) in bar
+
+    def test_only_the_home_of_the_page_is_counted(
+        self,
+        signed_in: Client,
+        alice: User,
+        alice_home: Home,
+        bob: User,
+        bob_home: Home,
+        filter_: Article,
+        foreign_article: Article,
+    ) -> None:
+        cottage = home_services.create_home(alice, name="Cottage")
+        to_buy.want_by_name(alice, cottage, "Salt", Decimal("1"))
+        to_buy.want_by_name(alice, cottage, "Pepper", Decimal("1"))
+        to_buy.want(bob, foreign_article, Decimal("1"))
+        main = self.nav(signed_in.get(url("list", alice_home)).content.decode())
+        other = self.nav(signed_in.get(url("list", cottage)).content.decode())
+        assert self.LABEL.format(n=1) in main
+        assert self.LABEL.format(n=2) in other
+        # A home of someone else is no home of the person: its address leads nowhere.
+        assert signed_in.get(url("list", bob_home)).status_code == 404
+
+    def test_a_page_without_a_home_in_its_address_counts_the_current_home(
+        self, signed_in: Client, alice: User, alice_home: Home, filter_: Article
+    ) -> None:
+        cottage = home_services.create_home(alice, name="Cottage")
+        to_buy.want_by_name(alice, cottage, "Salt", Decimal("1"))
+        from housecairn.homes import current
+
+        session = signed_in.session
+        session[current.HOME_KEY] = str(cottage.id)
+        session.save()
+        bar = self.nav(signed_in.get(reverse("more")).content.decode())
+        assert self.LABEL.format(n=1) in bar
+        session[current.HOME_KEY] = str(alice_home.id)
+        session.save()
+        assert self.LABEL.format(n=1) in self.nav(signed_in.get(reverse("more")).content.decode())
+
+    def test_a_view_only_member_sees_the_count(
+        self, client: Client, reader: User, alice_home: Home, filter_: Article
+    ) -> None:
+        client.force_login(reader)
+        bar = self.nav(client.get(url("list", alice_home)).content.decode())
+        assert self.LABEL.format(n=1) in bar
+
+    def test_a_page_without_the_bar_works_nothing_out(self, client: Client) -> None:
+        with CaptureQueriesContext(connection) as queries:
+            response = client.get(reverse("account_login"))
+        assert response.status_code == 200
+        assert not [q for q in queries if "stock_article" in q["sql"]]
+
+    def test_the_count_adds_a_constant_number_of_queries(
+        self, signed_in: Client, alice: User, alice_home: Home, filter_: Article
+    ) -> None:
+        page = reverse("more")
+        signed_in.get(page)
+
+        def stock_queries() -> int:
+            with CaptureQueriesContext(connection) as queries:
+                signed_in.get(page)
+            return len([q for q in queries if "stock_" in q["sql"] or "tasks_" in q["sql"]])
+
+        few = stock_queries()
+        for number in range(15):
+            to_buy.want_by_name(alice, alice_home, f"Item {number}", Decimal("1"))
+        assert stock_queries() == few

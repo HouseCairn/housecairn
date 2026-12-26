@@ -49,7 +49,10 @@ counts the items and names the first task, and leads to Stock.
 
 The column is in the API (`wanted_quantity`, writable) and in the sync protocol like the other
 columns of an item, and in the archives (`null` when an older archive lacks it). The badge on
-the Stock entry of the navigation is the number of rows; it is added with the navigation.
+the Stock entry of the navigation is the number of rows of the home of the page (or the current
+home), nothing at zero, "99+" on the pill from a hundred; the name of the link says the number
+("Stock, 3 to buy"). It is worked out lazily, once per request, and only where the navigation
+is drawn: two queries (the tasks due soon, the items), three when a task is due.
 
 ## Consequences
 
