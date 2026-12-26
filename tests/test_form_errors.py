@@ -165,6 +165,11 @@ CASES: list[Case] = [
     ),
     ("task-templates", lambda c: reverse("tasks:templates", args=[c["home"].id]), {}),
     (
+        "paperless",
+        lambda c: reverse("tasks:paperless", args=[c["home"].id]),
+        {"enabled": "on", "url": "not an address"},
+    ),
+    (
         "task-attachment",
         lambda c: reverse("tasks:attachment-add", args=[c["home"].id, c["task"].id]),
         {},
@@ -629,6 +634,7 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     "tasks/preferences.html": ["preferences"],
     "tasks/task_form.html": ["task-create", "task-edit"],
     "tasks/task_templates.html": ["task-templates"],
+    "tasks/paperless.html": ["paperless"],
 }
 
 
