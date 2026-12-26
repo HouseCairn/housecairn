@@ -19,7 +19,7 @@
 services:
   housecairn:
     # A released version pinned by its digest, the same as in compose.yaml.
-    image: ghcr.io/housecairn/housecairn:0.7.0@sha256:a0bd46b29398ef774f74a8ea8d2016641751f30962a6074a836435067cb6272f
+    image: ghcr.io/housecairn/housecairn:edge
     # The digest cannot move: pull only when the image is missing. With a moving
     # tag (`edge`, `latest`) instead, set `always`, or Coolify keeps the image
     # it already has.
