@@ -935,6 +935,9 @@ msgstr[1] "%(n)d ans après la dernière fois"
 msgid "from %(start)s to %(end)s"
 msgstr "de %(start)s à %(end)s"
 
+msgid "Give a key with at least one visible character."
+msgstr "Donnez une clé d'au moins un caractère visible."
+
 #, python-format
 msgid "At most %(max)d characters."
 msgstr "%(max)d caractères au plus."
@@ -969,6 +972,9 @@ msgstr "Le compteur se donne une fois la tâche faite."
 
 msgid "Readings came in since this time was done: give the counter on the page of the task."
 msgstr "Des relevés sont arrivés depuis : donnez le compteur sur la page de la tâche."
+
+msgid "The use counted since is too large to be taken back: this can no longer be undone."
+msgstr "L'usage compté depuis est trop grand pour être repris : l'annulation n'est plus possible."
 
 #, python-format
 msgid "%(n)s hour"

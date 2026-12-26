@@ -21,7 +21,6 @@ from housecairn.tasks.models import (
     READING_KEY_MAX_LENGTH,
     USAGE_MAX,
     ReadingSource,
-    Task,
     UsageReading,
 )
 
@@ -64,41 +63,24 @@ class ReadingSerializer(serializers.Serializer[Any]):
 
 
 class ReadingResultSerializer(serializers.Serializer[Any]):
+    """The reading kept, and nothing of the task: an `events` token cannot read the task."""
+
     id = serializers.UUIDField()
-    task = serializers.UUIDField()
     value = serializers.DecimalField(max_digits=12, decimal_places=2)
     taken_at = serializers.DateTimeField()
     counted = serializers.DecimalField(
         max_digits=12, decimal_places=2, help_text="What this reading added to the use."
     )
-    used = serializers.DecimalField(
-        max_digits=14,
-        decimal_places=2,
-        allow_null=True,
-        help_text="The use of the open occurrence since the last time; null without one.",
-    )
-    threshold = serializers.DecimalField(max_digits=12, decimal_places=2)
-    unit = serializers.CharField()
-    due_on = serializers.DateField(
-        allow_null=True,
-        help_text="The date of the open occurrence: today once the use reaches the threshold.",
-    )
     created = serializers.BooleanField(help_text="False when the same reading had come before.")
 
 
-def result_of(task: Task, recorded: usage.Recorded) -> dict[str, Any]:
-    current = services.open_occurrence_of(task)
+def result_of(recorded: usage.Recorded) -> dict[str, Any]:
     reading: UsageReading = recorded.reading
     return {
         "id": reading.id,
-        "task": task.id,
         "value": reading.value,
         "taken_at": reading.taken_at,
         "counted": reading.counted,
-        "used": current.usage_used if current is not None else None,
-        "threshold": task.usage_threshold,
-        "unit": task.usage_unit,
-        "due_on": current.due_on if current is not None else None,
         "created": recorded.created,
     }
 
@@ -116,8 +98,9 @@ class ReadingCreateView(HomeScopedMixin, generics.GenericAPIView[UsageReading]):
             "whole value after a reset; the first reading only starts the count. Once the use "
             "reaches the threshold of the task, the open occurrence is due today. 201 for a new "
             "reading, 200 for one already received (same `key`, or the same value at the same "
-            "`taken_at`). 400 for a task that does not count use, a value out of range, a "
-            "reading older than the last one, or a key sent again with another value. A token "
+            "`taken_at`); the answer holds the reading, nothing of the task. 400 for a task that "
+            "does not count use, a value out of range, a reading older than the last one, a key "
+            "with no visible character, or a key sent again with another value. A token "
             "with the `events` scope is enough."
         ),
     )
@@ -140,8 +123,7 @@ class ReadingCreateView(HomeScopedMixin, generics.GenericAPIView[UsageReading]):
             )
         except DjangoValidationError as exc:
             raise _validation(exc) from exc
-        task.refresh_from_db()
         return Response(
-            ReadingResultSerializer(result_of(task, recorded)).data,
+            ReadingResultSerializer(result_of(recorded)).data,
             status=status.HTTP_201_CREATED if recorded.created else status.HTTP_200_OK,
         )

@@ -13,6 +13,8 @@ rather than HouseCairn holding its token.
   Home Assistant token. An automation of Home Assistant can send the counter of a device
   (hours of a heat pump, cycles of a machine) to a task by use, with a token that has the
   `events` scope only ([API](../api/index.md), [ADR 0113](../adr/0113-tasks-that-come-back-by-use.md)).
+  Send a counter that only goes up: a value lower than the last one is read as a reset, and
+  counts in full.
 - **Notifications**: reminders go to the services people already read, through
   [Apprise](https://github.com/caronc/apprise): more than a hundred services, each one
   reviewed, from Telegram, Signal and Matrix to ntfy, SMS gateways and email (see

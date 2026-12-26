@@ -135,9 +135,10 @@ web interface: every request only sees the homes of its user
   `usage_used`, `usage_last` and `usage_last_at`; `complete` and `PATCH` of a time done take
   `reading`, the counter. `POST /api/v1/homes/<id>/readings/` (`task`, `value`, optional
   `taken_at` and `key`) sends a reading of the counter, for Home Assistant: a token with the
-  `events` scope is enough; `201` for a new reading, `200` for one already received (same `key`);
-  a reading older than the last one, a value out of range or a task that does not count use is a
-  400 ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md)). Tasks are filtered with
+  `events` scope is enough; `201` for a new reading, `200` for one already received (same `key`),
+  with the reading only (`id`, `value`, `taken_at`, `counted`, `created`) and nothing of the task;
+  a reading older than the last one, a value out of range, a key with no visible character or a
+  task that does not count use is a 400 ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md)). Tasks are filtered with
   `status` (`open`, `closed`), `room`, `item`, `assignee`, `due_before`, `due_after`
   `contractor` and `q`, and with `due=none` only the active tasks without a due date
   (an open occurrence with no date; closed tasks are left out, and the filter combines with

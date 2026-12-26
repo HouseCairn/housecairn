@@ -89,6 +89,9 @@ def progress(task: Task, occurrence: Occurrence | None) -> Progress | None:
 def clean_key(key: str) -> str:
     """The key of a reading as it is kept: one line, without control characters."""
     cleaned = " ".join(without_control_characters(key or "").split())
+    if key and not cleaned:
+        # A key that cleans down to nothing would make a retry count twice.
+        raise ValidationError({"key": _("Give a key with at least one visible character.")})
     if len(cleaned) > READING_KEY_MAX_LENGTH:
         raise ValidationError(
             {"key": _("At most %(max)d characters.") % {"max": READING_KEY_MAX_LENGTH}}
@@ -319,7 +322,13 @@ def carry_back(reopened: Occurrence, withdrawn: Occurrence) -> None:
     """An undo takes the next time back: the use it counted returns to the time reopened."""
     if not withdrawn.usage_used and not withdrawn.readings.exists():
         return
-    reopened.usage_used += withdrawn.usage_used
+    total = reopened.usage_used + withdrawn.usage_used
+    if total > USAGE_COUNT_MAX:
+        # Said, never cut (docs/adr/0113): the sum would not fit the count of a time.
+        raise ValidationError(
+            _("The use counted since is too large to be taken back: this can no longer be undone.")
+        )
+    reopened.usage_used = total
     UsageReading.objects.filter(occurrence=withdrawn).update(occurrence=reopened)
 
 
