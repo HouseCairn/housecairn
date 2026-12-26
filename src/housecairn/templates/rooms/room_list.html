@@ -3,12 +3,8 @@
 {% block head_title %}{% translate "Home" context "navigation" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Home" context "navigation" %}</h1>
-  {% if late and not query and not reorder %}<p><span class="pill pill-danger">{% blocktranslate count counter=late %}{{ counter }} task overdue{% plural %}{{ counter }} tasks overdue{% endblocktranslate %}</span></p>{% endif %}
+  {% if rooms and not query and not reorder %}<p class="lead">{% blocktranslate count counter=rooms|length %}{{ counter }} room{% plural %}{{ counter }} rooms{% endblocktranslate %} · {% if late %}{% blocktranslate with count=late %}{{ count }} overdue{% endblocktranslate %}{% else %}{% translate "nothing overdue" %}{% endif %}</p>{% endif %}
   {% tab_bar "rooms" %}
-  <form method="get" action="{% url 'rooms:search' home_id=home.id %}" class="filter-bar" role="search" {% live_form %}>
-    {% if reorder %}<input type="hidden" name="reorder" value="1">{% endif %}
-    {% translate "Search rooms and items" as search_label %}{% include "components/search_box.html" with id="search-q" label=search_label value=query live=True %}
-  </form>
   {% if query %}{% include "components/results_status.html" with count=results.count %}{% else %}{% include "components/results_status.html" with count=rooms|length %}{% endif %}
   <div id="results">
   {% if query %}
@@ -32,27 +28,13 @@
       </ul>
     {% elif rooms %}
       <ul class="tile-grid">
-        {% for room, state in tiles %}
-          <li class="tile">
-            <a class="tile-link" href="{% url_with_next 'rooms:detail' home_id=home.id room_id=room.id %}">
-              <span class="tile-head">
-                <span class="row-title">{{ room.name }}</span>
-                {% if state.state == "late" %}<span class="pill pill-danger">{% blocktranslate with count=state.late %}{{ count }} overdue{% endblocktranslate %}</span>
-                {% elif state.state == "soon" %}<span class="pill pill-warning">{% translate "Soon" %}</span>
-                {% elif state.state == "ok" %}<span class="pill pill-success">{% translate "Up to date" %}</span>{% endif %}
-              </span>
-              <span class="row-text">{{ room.get_kind_display }} · {% blocktranslate count counter=room.item_count %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %}</span>
-              {% if state.next %}<span class="row-text tile-next">{% blocktranslate with title=state.next.task.title day=state.next.due_on|day %}Next: {{ title }}, {{ day }}{% endblocktranslate %}</span>{% endif %}
-            </a>
-          </li>
-        {% endfor %}
+        {% for room, state in tiles %}{% include "rooms/_tile.html" %}{% endfor %}
       </ul>
     {% else %}
       <p class="empty">{% translate "No room yet." %}</p>
     {% endif %}
   {% endif %}
   </div>
-  {% if not query and not reorder %}{% include "rooms/_home_links.html" %}{% endif %}
   {% if can_write %}
     <div class="button-row">
       <a class="button button-secondary" href="{% url_with_next 'rooms:create' home_id=home.id %}">{% translate "Add a room" %}</a>
@@ -63,4 +45,9 @@
       {% endif %}
     </div>
   {% endif %}
+  {# Second plan: the room or the item looked for by its name. #}
+  <form method="get" action="{% url 'rooms:search' home_id=home.id %}" class="filter-bar room-search" role="search" {% live_form %}>
+    {% if reorder %}<input type="hidden" name="reorder" value="1">{% endif %}
+    {% translate "Search rooms and items" as search_label %}{% include "components/search_box.html" with id="search-q" label=search_label value=query live=True %}
+  </form>
 {% endblock content %}

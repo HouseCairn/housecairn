@@ -1,0 +1,8 @@
+{% load i18n navigation %}{# What is to buy, one line under the state of the home, from `restock` (what a task due soon lacks) and the count of Stock. #}
+{% with total=stock_to_buy_count %}{% if total %}
+  <a class="notice" role="status" href="{% url_with_next 'stock:list' home_id=home.id %}">
+    {% include "components/icon.html" with name="stock" %}
+    <span class="notice-text">{% if restock and restock.count == 1 and total == 1 %}{% blocktranslate with title=restock.task_title %}1 item to buy for “{{ title }}”{% endblocktranslate %}{% elif restock and restock.count == 1 %}{% blocktranslate with total=total title=restock.task_title %}{{ total }} items to buy, one of them for “{{ title }}”{% endblocktranslate %}{% elif restock %}{% blocktranslate with total=total count=restock.count title=restock.task_title %}{{ total }} items to buy, {{ count }} of them before “{{ title }}”{% endblocktranslate %}{% else %}{% blocktranslate count counter=total %}{{ counter }} item to buy{% plural %}{{ counter }} items to buy{% endblocktranslate %}{% endif %}</span>
+    {% include "components/icon.html" with name="chevron" class="chevron" %}
+  </a>
+{% endif %}{% endwith %}

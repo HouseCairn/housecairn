@@ -1106,6 +1106,24 @@ msgstr "Aucun papier pour l'instant."
 msgid "Add a paper"
 msgstr "Ajouter un papier"
 
+msgid "State of the home"
+msgstr "État du logement"
+
+#, python-format
+msgid "%(counter)s thing overdue"
+msgid_plural "%(counter)s things overdue"
+msgstr[0] "%(counter)s chose en retard"
+msgstr[1] "%(counter)s choses en retard"
+
+msgid "Everything is up to date"
+msgstr "Tout est à jour"
+
+#, python-format
+msgid "%(counter)s to do this week"
+msgid_plural "%(counter)s to do this week"
+msgstr[0] "%(counter)s à faire cette semaine"
+msgstr[1] "%(counter)s à faire cette semaine"
+
 #, python-format
 msgid "every day"
 msgid_plural "every %(count)s days"
@@ -1129,6 +1147,41 @@ msgid "every year"
 msgid_plural "every %(count)s years"
 msgstr[0] "tous les ans"
 msgstr[1] "tous les %(count)s ans"
+
+#, python-format
+msgid "1 item to buy for “%(title)s”"
+msgstr "1 article à racheter pour « %(title)s »"
+
+#, python-format
+msgid "%(total)s items to buy, one of them for “%(title)s”"
+msgstr "%(total)s articles à racheter, dont un pour « %(title)s »"
+
+#, python-format
+msgid "%(total)s items to buy, %(count)s of them before “%(title)s”"
+msgstr "%(total)s articles à racheter, dont %(count)s avant « %(title)s »"
+
+#, python-format
+msgid "%(counter)s item to buy"
+msgid_plural "%(counter)s items to buy"
+msgstr[0] "%(counter)s article à racheter"
+msgstr[1] "%(counter)s articles à racheter"
+
+msgid "The home at a glance"
+msgstr "La maison en un coup d'œil"
+
+msgid "Projects in progress"
+msgstr "Projets en cours"
+
+#, python-format
+msgid "Planned %(planned)s"
+msgstr "Prévu : %(planned)s"
+
+msgid "No budget yet"
+msgstr "Pas encore de budget"
+
+msgctxt "navigation"
+msgid "Home"
+msgstr "Maison"
 
 msgid "Marked done."
 msgstr "Marquée comme faite."
@@ -1436,15 +1489,6 @@ msgstr "source"
 
 msgid "Add the tasks"
 msgstr "Ajouter les tâches"
-
-#, python-format
-msgid "%(counter)s stock item to buy before “%(title)s”"
-msgid_plural "%(counter)s stock items to buy before “%(title)s”"
-msgstr[0] "%(counter)s article à racheter avant « %(title)s »"
-msgstr[1] "%(counter)s articles à racheter avant « %(title)s »"
-
-msgid "To buy"
-msgstr "À racheter"
 
 #, python-format
 msgid "Nothing planned soon: %(count)s task has no date."

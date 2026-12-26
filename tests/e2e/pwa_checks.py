@@ -128,7 +128,7 @@ def offline_reading(browser: Browser, base: str) -> None:
     banner = page.locator("#offline-banner")
     check(banner.is_visible(), "offline, Today comes from the cache with its banner")
     check("Offline: data from" in banner.inner_text(), f"the banner: {banner.inner_text()}")
-    done = page.locator("main button.button-done")
+    done = page.locator("main button.check")
     check(done.count() >= 1, "Today lists the task due today")
     check(all(done.nth(n).is_disabled() for n in range(done.count())), "Done is off offline")
     check(
@@ -146,7 +146,7 @@ def offline_reading(browser: Browser, base: str) -> None:
 
     page.goto(today)
     check(not page.locator("#offline-banner").is_visible(), "online, no banner")
-    check(page.locator("main button.button-done").first.is_enabled(), "online, Done is on")
+    check(page.locator("main button.check").first.is_enabled(), "online, Done is on")
     sign_out(page, base)
     wait_for_page_caches(page, 0)
     check(

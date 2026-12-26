@@ -212,6 +212,33 @@ def restock_notice(home: Home, *, day: datetime.date | None = None) -> RestockNo
     return RestockNotice(len(needing), first.title, first.due_on)
 
 
+@dataclass(frozen=True)
+class TodaySummary:
+    """The state of a home in a sentence: what is late and what comes this week (the banner)."""
+
+    late: int
+    week: int
+    open: int
+
+    @property
+    def share_on_time(self) -> float:
+        """The part of the open tasks that is not late, 0 to 1: the ring of the banner."""
+        return 1.0 if not self.open else max(0.0, 1 - self.late / self.open)
+
+
+SUMMARY_WEEK_DAYS = 7
+
+
+def today_summary(home: Home, *, day: datetime.date | None = None) -> TodaySummary:
+    """How many tasks are late, and how many fall from today to a week from now."""
+    day = day or services.today()
+    base = services.open_occurrences(home, day=day)
+    week = base.filter(
+        due_on__gte=day, due_on__lte=day + datetime.timedelta(days=SUMMARY_WEEK_DAYS)
+    ).count()
+    return TodaySummary(base.filter(due_on__lt=day).count(), week, base.count())
+
+
 # ---------- My home ----------
 
 

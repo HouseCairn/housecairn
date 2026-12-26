@@ -206,11 +206,11 @@ def reach_the_end_of_the_list(page: Page, row_id: str) -> None:
     Mark a row done, go to the bottom, and compare the last button of `main` with the
     banner: not one pixel of the button may be under it (a click on its edge would miss).
     """
-    page.locator(f"#{row_id} button.button-done").click()
+    page.locator(f"#{row_id} button.check").click()
     page.wait_for_selector("#undo-region .undo-banner button")
     last_button_is_reachable(page)
     page.locator("#undo-region .undo-banner button").click()
-    page.wait_for_selector(f"#{row_id}:not(.task-row-closed) button.button-done")
+    page.wait_for_selector(f"#{row_id}:not(.task-row-closed) button.check")
     page.evaluate("window.scrollTo(0, 0)")
 
 
@@ -285,7 +285,7 @@ def in_place(browser: Browser, base: str) -> None:
         "console", lambda message: errors.append(message.text) if message.type == "error" else None
     )
     sign_in(page, base)
-    rows = page.locator("li.task-row:has(button.button-done)")
+    rows = page.locator("li.task-row:has(button.check)")
     check(rows.count() >= 15, "Today lists at least 15 open tasks")
     row = rows.nth(12)
     row_id = row.get_attribute("id") or ""
@@ -296,7 +296,7 @@ def in_place(browser: Browser, base: str) -> None:
     before = page.evaluate("window.scrollY")
     check(before > 300, f"the page is scrolled down ({before} px)")
     address = page.url
-    row.locator("button.button-done").click()
+    row.locator("button.check").click()
     page.wait_for_selector(f"#{row_id}.task-row-closed")
     page.wait_for_selector("#undo-region .undo-banner button")
     after = page.evaluate("window.scrollY")
@@ -317,10 +317,10 @@ def in_place(browser: Browser, base: str) -> None:
         "the live region says what happened",
     )
     page.locator("#undo-region .undo-banner button").click()
-    page.wait_for_selector(f"#{row_id}:not(.task-row-closed) button.button-done")
+    page.wait_for_selector(f"#{row_id}:not(.task-row-closed) button.check")
     check(abs(page.evaluate("window.scrollY") - before) <= 1, "Undo does not move the page")
     check(
-        page.evaluate("document.activeElement.classList.contains('button-done')")
+        page.evaluate("document.activeElement.classList.contains('check')")
         and page.evaluate("document.activeElement.closest('li').id") == row_id,
         "after Undo the focus is on the Done button of the row",
     )
@@ -352,7 +352,7 @@ def stock_shortage_banner(browser: Browser, base: str, width: int, script: bool 
     row = page.locator("li.task-row:has-text('Stock task')")
     check(row.count() == 1, f"{label}: Today lists the task that needs an empty stock item")
     row_id = row.get_attribute("id") or ""
-    page.locator(f"#{row_id} button.button-done").click()
+    page.locator(f"#{row_id} button.check").click()
     if not script:
         page.wait_for_url("**/today/**")
     page.wait_for_selector("#undo-region .undo-banner button")
@@ -364,7 +364,7 @@ def stock_shortage_banner(browser: Browser, base: str, width: int, script: bool 
     page.locator("#undo-region .undo-banner button").click()
     if not script:
         page.wait_for_url("**/today/**")
-    page.wait_for_selector(f"#{row_id}:not(.task-row-closed) button.button-done")
+    page.wait_for_selector(f"#{row_id}:not(.task-row-closed) button.check")
     context.close()
 
 

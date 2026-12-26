@@ -2,9 +2,9 @@
 
 One component for every sub-navigation, so that the current tab, the touch targets and
 the focus ring are the same everywhere. Tabs switch between sister views of one section,
-four at most, all visible at 360 px: To do, All, Calendar; Rooms, Equipment; In progress,
-Ideas, Finished; Summary, Rooms, Projects, Upkeep. A group names the tabs of a section;
-a tab is shown only to the people who may open it.
+four at most, all visible at 360 px: To do, All, Calendar; Rooms, Equipment, Projects, Costs
+(round buttons, the views of Home); In progress, Ideas, Finished. A group names the tabs of a
+section; a tab is shown only to the people who may open it.
 """
 
 from dataclasses import dataclass
@@ -110,6 +110,8 @@ def _rooms(context: template.Context, request: HttpRequest, view: str) -> list[T
             reverse("rooms:items", kwargs=kwargs),
             view == "rooms:items",
         ),
+        Tab(_("Projects"), reverse("projects:list", kwargs=kwargs), False),
+        Tab(_("Costs"), reverse("budget:overview", kwargs=kwargs), False),
     ]
 
 
@@ -190,7 +192,12 @@ def tab_bar(context: template.Context, group: str) -> dict[str, Any]:
     request = context["request"]
     match = getattr(request, "resolver_match", None)
     view = match.view_name if match else ""
-    return {"label": label, "tabs": build(context, request, view)}
+    return {
+        "label": label,
+        "tabs": build(context, request, view),
+        # Home opens on round buttons that wrap, not on tabs: four views of the same place.
+        "chips": group == "rooms",
+    }
 
 
 @register.inclusion_tag("components/tabs.html", takes_context=True)

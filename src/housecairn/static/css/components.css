@@ -1115,6 +1115,46 @@ button.filters-apply {
   margin-top: var(--hc-space-3);
 }
 
+/* Chips: the views of Home (Rooms, Equipment, Projects, Costs) as round buttons that wrap
+   instead of scrolling; the current one is filled (templates/components/tabs.html). */
+.tabs-chips {
+  border-bottom: 0;
+}
+
+.tabs-chips .tabs-list {
+  flex-wrap: wrap;
+  gap: var(--hc-space-2);
+  overflow: visible;
+}
+
+.tabs-chips .tabs-list li {
+  flex: none;
+}
+
+.tabs-chips .tab {
+  display: flex;
+  white-space: nowrap;
+  hyphens: manual;
+  min-height: var(--hc-layout-touch-target);
+  padding: var(--hc-space-1) var(--hc-space-3);
+  color: var(--hc-color-text);
+  background: var(--hc-color-surface);
+  border: 1px solid var(--hc-color-border-strong);
+  border-radius: var(--hc-radius-pill);
+  font-size: var(--hc-font-size-sm);
+  font-weight: var(--hc-font-weight-medium);
+}
+
+.tabs-chips .tab:hover {
+  background: var(--hc-color-sand-soft);
+}
+
+.tabs-chips .tab[aria-current="page"] {
+  color: var(--hc-color-text-inverse);
+  background: var(--hc-color-primary);
+  border-color: var(--hc-color-primary);
+}
+
 /* A segmented tab bar that follows a section's own tabs, or the heading of a list. */
 .tabs + .tabs {
   margin-top: calc(-1 * var(--hc-space-1));
@@ -1274,7 +1314,7 @@ progress.over::-moz-progress-bar {
 
 .tile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
   gap: var(--hc-space-3);
   margin: 0 0 var(--hc-space-3);
   padding: 0;
@@ -1286,18 +1326,22 @@ progress.over::-moz-progress-bar {
   background: var(--hc-color-surface);
   border: 1px solid var(--hc-color-border);
   border-radius: var(--hc-radius-lg);
+  box-shadow: var(--hc-shadow-sm);
 }
 
 .tile:hover {
   background: var(--hc-color-background);
 }
 
+/* A room: its icon on a soft ground that says its state, its name, its state, its next task. */
 .tile-link {
   display: flex;
   flex-direction: column;
-  gap: var(--hc-space-1);
+  align-items: flex-start;
+  gap: var(--hc-space-2);
   height: 100%;
-  padding: var(--hc-space-3) var(--hc-space-4);
+  min-height: 7.375rem;
+  padding: var(--hc-space-4);
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -1307,14 +1351,107 @@ progress.over::-moz-progress-bar {
   color: inherit;
 }
 
-.tile-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--hc-space-2);
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  color: var(--hc-color-primary);
+  background: var(--hc-color-sage-soft);
+  border-radius: var(--hc-radius-md);
+}
+
+.tile-late .tile-icon {
+  color: var(--hc-color-danger);
+  background: var(--hc-color-danger-soft);
+}
+
+.tile-soon .tile-icon {
+  color: var(--hc-color-warning);
+  background: var(--hc-color-warning-soft);
+}
+
+.tile-name {
+  font-weight: var(--hc-font-weight-bold);
+  line-height: 1.25;
 }
 
 .tile-next {
+  margin-top: 0;
+}
+
+/* Two columns on a computer, one on a phone: the main column first (To do, a room). The side
+   column holds what describes it. */
+/* A column that has no place on a phone (To do: the rooms are one tap away in the bar). */
+.split-side-desktop {
+  display: none;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-3);
+  margin-bottom: var(--hc-space-4);
+}
+
+.page-title h1 {
+  margin: 0;
+}
+
+/* A link in a band: the project a room or a task belongs to. */
+.band {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-3);
+  margin: var(--hc-space-3) 0;
+  padding: var(--hc-space-3) var(--hc-space-4);
   color: var(--hc-color-text);
+  text-decoration: none;
+  background: var(--hc-color-sage-soft);
+  border-radius: var(--hc-radius-md);
+}
+
+.band:hover {
+  color: var(--hc-color-text);
+  background: var(--hc-color-surface-muted);
+}
+
+.band-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (min-width: 56rem) {
+  .has-nav .content > .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+    gap: var(--hc-space-8);
+    align-items: start;
+    max-width: 72rem;
+  }
+
+  .split-side-desktop {
+    display: block;
+  }
+
+  .split-side > :first-child,
+  .split-side > section:first-child h2,
+  .split-side > h2:first-child {
+    margin-top: 0;
+  }
+}
+
+/* Home gives its tiles the width of a computer screen: five or six a row. */
+@media (min-width: 56rem) {
+  .has-nav .content > .tile-grid {
+    max-width: none;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  }
+}
+
+/* The second column of To do shows two tiles a row. */
+.tile-grid-side {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }

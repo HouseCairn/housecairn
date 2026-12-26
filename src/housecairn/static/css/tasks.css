@@ -290,9 +290,121 @@ html:has(.undo-region .undo-banner) {
   flex: 1 1 14rem;
 }
 
-.button-done {
-  min-height: var(--hc-layout-touch-target-lg);
+/* Done: a round button with a tick, never a word (templates/tasks/_occurrence_row.html). The
+   ring is darker when the task is due or late. The word is there for screen readers. */
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--hc-layout-touch-target);
+  height: var(--hc-layout-touch-target);
+  padding: 0;
+  color: var(--hc-color-border-strong);
+  background: var(--hc-color-surface);
+  border: 2px solid var(--hc-color-border-strong);
+  border-radius: var(--hc-radius-pill);
 }
+
+.check:hover {
+  color: var(--hc-color-primary);
+  background: var(--hc-color-sage-soft);
+  border-color: var(--hc-color-primary);
+}
+
+.check-urgent {
+  color: var(--hc-color-primary);
+  border-color: var(--hc-color-primary);
+}
+
+.row-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hc-space-2);
+  margin-top: var(--hc-space-1);
+}
+
+/* To do: the state of the home, the line of what is to buy, then the tasks; on a computer the
+   projects going on and the rooms stand in a second column. */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-4);
+  margin-bottom: var(--hc-space-2);
+  padding: var(--hc-space-4);
+  color: var(--hc-color-text-inverse);
+  background: var(--hc-color-primary);
+  border-radius: var(--hc-radius-xl);
+}
+
+.summary-ring {
+  flex: none;
+  width: 3.375rem;
+  height: 3.375rem;
+}
+
+.summary-ring-track {
+  stroke: var(--hc-color-text-inverse);
+  opacity: 0.2;
+}
+
+.summary-ring-value {
+  stroke: var(--hc-color-sand);
+}
+
+.summary-text {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.summary-title {
+  font-size: var(--hc-font-size-lg);
+  font-weight: var(--hc-font-weight-heavy);
+  line-height: 1.1;
+}
+
+.summary-sub {
+  font-size: var(--hc-font-size-sm);
+  opacity: 0.85;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-3);
+  margin-bottom: var(--hc-space-2);
+  padding: var(--hc-space-3) var(--hc-space-4);
+  color: var(--hc-color-text);
+  text-decoration: none;
+  background: var(--hc-color-sand-soft);
+  border: 1px solid var(--hc-color-border);
+  border-radius: var(--hc-radius-lg);
+}
+
+.notice:hover {
+  color: var(--hc-color-text);
+  border-color: var(--hc-color-sand);
+}
+
+.notice .icon:first-child {
+  color: var(--hc-color-text-sand);
+}
+
+.notice-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--hc-font-weight-bold);
+}
+
+/* What is not the day's work: the other views and the report of a problem, after the lists. */
+.today-views {
+  margin-top: var(--hc-space-6);
+}
+
+.today-views .tabs {
+  margin-bottom: var(--hc-space-3);
+}
+
 
 /* Add from a template: the library as lists of rows, one per template. The label is
    stretched over the whole row, so that the row is the target of its box (44 px at

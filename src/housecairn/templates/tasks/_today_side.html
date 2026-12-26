@@ -1,0 +1,32 @@
+{% load i18n navigation money %}{# The second column of To do on a computer: the projects going on and the first rooms. Under a phone it has no place (static/css/tasks.css). `side_projects`, `side_rooms`, `home`. #}
+{% if side_projects or side_rooms %}
+<aside class="split-side split-side-desktop" aria-label="{% translate 'The home at a glance' %}">
+  {% if side_projects %}
+    <section aria-labelledby="side-projects">
+      <h2 id="side-projects">{% translate "Projects in progress" %}</h2>
+      <ul class="card-list">
+        {% for project, amounts in side_projects %}
+          <li>
+            <a class="row" href="{% url_with_next 'projects:detail' home_id=home.id project_id=project.id %}">
+              {% include "components/icon.html" with name="projects" class="row-icon" %}
+              <span class="row-body">
+                <span class="row-title">{{ project.title }}</span>
+                <span class="row-text">{% if amounts.planned or amounts.committed or amounts.paid %}{% blocktranslate with planned=amounts.planned|money:home.currency %}Planned {{ planned }}{% endblocktranslate %}{% else %}{% translate "No budget yet" %}{% endif %}</span>
+              </span>
+              {% include "components/icon.html" with name="chevron" class="chevron" %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if side_rooms %}
+    <section aria-labelledby="side-rooms">
+      <h2 id="side-rooms">{% translate "Home" context "navigation" %}</h2>
+      <ul class="tile-grid tile-grid-side">
+        {% for room, state in side_rooms %}{% include "rooms/_tile.html" %}{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</aside>
+{% endif %}

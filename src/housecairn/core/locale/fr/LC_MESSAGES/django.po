@@ -212,8 +212,9 @@ msgstr "Tâches"
 msgid "History"
 msgstr "Historique"
 
-msgid "Rooms"
-msgstr "Pièces"
+msgctxt "navigation"
+msgid "Home"
+msgstr "Maison"
 
 msgctxt "tab"
 msgid "Equipment"
@@ -347,6 +348,9 @@ msgstr "Calendrier"
 msgctxt "tasks"
 msgid "All"
 msgstr "Toutes"
+
+msgid "Rooms"
+msgstr "Pièces"
 
 msgid "In progress"
 msgstr "En cours"
@@ -673,6 +677,9 @@ msgstr "Supprimer mon compte"
 msgid "Erase your account and your data. You confirm on the next page."
 msgstr "Effacer votre compte et vos données. Vous confirmez à la page suivante."
 
+msgid "The upkeep logbook for your home"
+msgstr "Le carnet d'entretien de la maison"
+
 msgid "Help for this page"
 msgstr "Aide sur cette page"
 
@@ -691,9 +698,11 @@ msgstr "Langue"
 msgid "Main navigation"
 msgstr "Navigation principale"
 
-msgctxt "navigation"
-msgid "Home"
-msgstr "Maison"
+#, python-format
+msgid "To do, %(number)s overdue"
+msgid_plural "To do, %(number)s overdue"
+msgstr[0] "À faire, %(number)s en retard"
+msgstr[1] "À faire, %(number)s en retard"
 
 #, python-format
 msgid "Stock, %(number)s to buy"
