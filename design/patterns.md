@@ -247,7 +247,7 @@ state of one report (*Ouvert*).
 
 | Term | English | French | Concept |
 | --- | --- | --- | --- |
-| `today` | Today | Aujourd'hui | Section: what to do, and when |
+| `today` | To do | À faire | Section: what to do, and when |
 | `rooms` | Rooms | Pièces | Section: where, and with what |
 | `projects` | Projects | Projets | Section: the works |
 | `budget` | Budget | Budget | Section: for how much |

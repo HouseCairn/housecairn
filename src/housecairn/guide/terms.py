@@ -26,7 +26,7 @@ TERMS: dict[str, tuple[str, str]] = {
     "repeat": ("", "Repeat"),
     "report-a-problem": ("", "Report a problem"),
     "rooms": ("", "Rooms"),
-    "today": ("", "Today"),
+    "today": ("section", "To do"),
     "undo": ("", "Undo"),
     "what-is-wrong": ("", "What is wrong?"),
 }
