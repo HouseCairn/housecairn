@@ -16,6 +16,10 @@ fallen to the threshold or below. A row opens the [stock item](stock-item.md).
   hand it had settled. Sending **Bought** twice (a double tap, a page left open) writes one
   entry and says the item was already added. Past the banner, a mistake is corrected by a
   movement on the [stock item](stock-item.md), as for any entry.
+- **The count on Stock.** The **Stock** entry of the navigation (the bar of a phone and the column
+  of a computer) shows how many items are to buy in the current home, and nothing when there are
+  none; its name for a screen reader says it (*Stock, 3 to buy*). Everyone who can open the home
+  sees it, view-only members included.
 - **Share the list** shows the list as plain text, one line per item with the quantity to buy,
   and **Copy the list** puts it on the clipboard. Nothing leaves the application.
 - **Something to restock** adds a stock item by its name, with a quantity: an item of that name

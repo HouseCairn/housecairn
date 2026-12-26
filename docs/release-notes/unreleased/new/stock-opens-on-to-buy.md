@@ -9,5 +9,6 @@ nosearch: true
   or **Add to To buy**. **Bought** puts the quantity into the stock and takes the item off the
   list (**Undo** takes it back; sent twice, it writes once). **Share the list** gives it as
   text to copy, and the **+** of a row in **All stock** adds the item. [Today](../../../screens/today.md) says when a task due this week lacks stock. It is
-  not a shopping list: only stock items can be added. The API gives `wanted_quantity`, and the
+  not a shopping list: only stock items can be added. The **Stock** entry of the navigation shows
+  how many items are to buy. The API gives `wanted_quantity`, and the
   update runs one migration.
