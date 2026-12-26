@@ -8,6 +8,8 @@ and its brand, its next task and its manufacturer's warranty; a row opens the
 
 - **Next** is the soonest open task of the item, a late one first, with its date; *No task to
   come* when it has none.
+- An item that was retired, for instance because it was replaced, is not listed; its
+  [sheet](item.md) stays reachable from the item that replaced it and from the search.
 - The label of the warranty gives its end: *warranty until* while it runs, *warranty ended*
   once it is over. An item with no end of warranty has no label.
 - The search field looks for the text in the name, the brand, the model and the serial

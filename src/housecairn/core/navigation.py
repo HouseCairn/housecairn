@@ -250,6 +250,7 @@ FORM_TITLES: dict[str, Any] = {
     "rooms:item-create": _("Add an item"),
     "rooms:item-add": _("Add an item"),
     "rooms:item-edit": _("Edit the item"),
+    "rooms:item-replace": _("Replace the item"),
     "stock:create": _("Add a stock item"),
     "stock:edit": _("Edit the stock item"),
     "projects:create": _("Add a project"),

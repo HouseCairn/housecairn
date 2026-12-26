@@ -109,6 +109,8 @@ instance that is upgraded, so that a restored archive holds what that instance w
 | `items` | `ean`, `warranty_provider`, `warranty_provider_name` | versions 2 and 3; optional in every version (an archive of 0.4.0 or later always has them) | empty |
 | `items` | `warranty_duration_unit` | the same | `"year"` |
 | `items` | `purchased_on`, `warranty_duration`, `warranty_starts_on` | the same | `null` |
+| `items` | `purchase_price`, `retired_on`, `replaced_by` | every version, made by 0.7.0 or earlier | `null` |
+| `items` | `purchase_place` | the same | empty |
 | `photos` | `attribution` | the same | `{}` |
 | `stock_items` | `ean`; `label_attribution` | the same | empty; `{}` |
 | `stock_draws` | `unit_price` | every version, made before 0.6.0 | the unit price of its stock item, or `null` |

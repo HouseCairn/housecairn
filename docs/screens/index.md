@@ -31,6 +31,7 @@ room-memory
 equipment
 item
 item-form
+item-replace
 photo-form
 search
 my-home

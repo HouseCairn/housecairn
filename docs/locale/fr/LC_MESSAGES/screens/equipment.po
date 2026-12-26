@@ -27,6 +27,9 @@ msgstr "Tous les équipements d'un logement, toutes pièces confondues, à `/h/<
 msgid "**Next** is the soonest open task of the item, a late one first, with its date; *No task to come* when it has none."
 msgstr "**Prochaine** est la tâche ouverte la plus proche de l'élément, une tâche en retard d'abord, avec sa date ; *Aucune tâche à venir* quand il n'en a pas."
 
+msgid "An item that was retired, for instance because it was replaced, is not listed; its [sheet](item.md) stays reachable from the item that replaced it and from the search."
+msgstr "Un équipement retiré, par exemple parce qu'il a été remplacé, n'est pas listé ; sa [page](item.md) reste accessible depuis l'équipement qui l'a remplacé et depuis la recherche."
+
 msgid "The label of the warranty gives its end: *warranty until* while it runs, *warranty ended* once it is over. An item with no end of warranty has no label."
 msgstr "L'étiquette de la garantie donne sa fin : *garantie jusqu'au* tant qu'elle court, *garantie terminée le* une fois finie. Un élément sans fin de garantie n'a pas d'étiquette."
 

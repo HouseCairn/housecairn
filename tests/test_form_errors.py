@@ -128,6 +128,11 @@ CASES: list[Case] = [
         {"name": ""},
     ),
     (
+        "item-replace",
+        lambda c: reverse("rooms:item-replace", args=[c["home"].id, c["item"].id]),
+        {"name": ""},
+    ),
+    (
         "room-photo",
         lambda c: reverse("rooms:room-photo-add", args=[c["home"].id, c["room"].id]),
         {},
@@ -568,6 +573,7 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     "projects/quote_form.html": ["quote-create"],
     "reports/report_form.html": ["report-create"],
     "rooms/item_form.html": ["item-create", "item-edit"],
+    "rooms/item_replace.html": ["item-replace"],
     "rooms/photo_form.html": ["room-photo"],
     "rooms/room_form.html": ["room-create", "room-edit"],
     "rooms/room_memory_form.html": ["room-memory"],

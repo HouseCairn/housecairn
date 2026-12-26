@@ -102,3 +102,4 @@ later record supersedes it.
 | [0103](0103-first-use-in-three-steps-with-dated-tasks.md) | The first use of a home in three steps, with dated tasks | 2026-12-25 |
 | [0104](0104-bar-with-a-plus-and-a-sheet-of-additions.md) | A bar of To do, Home, "+", Stock and More, and a sheet of additions | 2026-12-26 |
 | [0105](0105-library-of-about-forty-pieces-of-equipment-and-obligations-by-country.md) | A library of about forty pieces of equipment, and obligations by country | 2026-12-25 |
+| [0107](0107-the-life-of-an-item-its-price-and-its-replacement.md) | The life of an item: its price, and its replacement | 2026-12-26 |

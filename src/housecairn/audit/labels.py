@@ -34,6 +34,7 @@ LABELS: dict[str, Promise] = {
     "item.created": _("Item added: %(title)s"),
     "item.updated": _("Item changed: %(title)s"),
     "item.deleted": _("Item deleted: %(title)s"),
+    "item.replaced": _("Item replaced: %(title)s"),
     "contractor.created": _("Contractor added: %(title)s"),
     "contractor.updated": _("Contractor changed: %(title)s"),
     "contractor.deleted": _("Contractor deleted: %(title)s"),

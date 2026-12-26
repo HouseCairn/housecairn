@@ -66,6 +66,27 @@ msgstr "Vide : à partir de la date d'achat."
 msgid "Calculated if left empty."
 msgstr "Calculée si laissée vide."
 
+msgid "Takes it off the lists. Its record stays."
+msgstr "Le retire des listes. Sa fiche reste."
+
+msgid "New item"
+msgstr "Nouvel équipement"
+
+msgid "Brand"
+msgstr "Marque"
+
+msgid "Model"
+msgstr "Modèle"
+
+msgid "Purchased on"
+msgstr "Acheté le"
+
+msgid "Old item retired on"
+msgstr "Ancien équipement retiré le"
+
+msgid "Empty: today."
+msgstr "Vide : aujourd'hui."
+
 msgid "Photo"
 msgstr "Photo"
 
@@ -205,6 +226,12 @@ msgstr "numéro de série"
 msgid "purchased on"
 msgstr "acheté le"
 
+msgid "purchase price"
+msgstr "prix d'achat"
+
+msgid "purchased at"
+msgstr "acheté à"
+
 msgid "installed on"
 msgstr "posé le"
 
@@ -244,6 +271,12 @@ msgstr "lien du contrat"
 msgid "links"
 msgstr "liens"
 
+msgid "retired on"
+msgstr "retiré le"
+
+msgid "replaced by"
+msgstr "remplacé par"
+
 msgid "item"
 msgstr "équipement"
 
@@ -255,6 +288,15 @@ msgstr "Cette pièce n'est pas dans ce logement."
 
 msgid "This contractor is not in this home."
 msgstr "Cet intervenant n'est pas dans ce logement."
+
+msgid "A replaced item is retired."
+msgstr "Un équipement remplacé est retiré."
+
+msgid "This item is not in this home."
+msgstr "Cet équipement n'est pas dans ce logement."
+
+msgid "An item cannot replace itself."
+msgstr "Un équipement ne peut pas se remplacer lui-même."
 
 msgid "General"
 msgstr "Général"
@@ -292,6 +334,9 @@ msgstr "La liste contient une pièce deux fois, ou une pièce qui n'existe pas."
 msgid "Choose up or down."
 msgstr "Choisissez monter ou descendre."
 
+msgid "This item is already retired."
+msgstr "Cet équipement est déjà retiré."
+
 #, python-format
 msgid "This file is too large: the limit is %(limit)s."
 msgstr "Ce fichier est trop volumineux : la limite est de %(limit)s."
@@ -326,6 +371,9 @@ msgstr "Équipement ajouté."
 
 msgid "Item saved."
 msgstr "Équipement enregistré."
+
+msgid "Item replaced."
+msgstr "Équipement remplacé."
 
 msgid "The item and its photos are deleted."
 msgstr "L'équipement et ses photos sont supprimés."
@@ -364,6 +412,22 @@ msgstr "Budget"
 msgid "Planned, committed and paid"
 msgstr "Prévu, engagé et payé"
 
+msgid "Purchase price"
+msgstr "Prix d'achat"
+
+#, python-format
+msgid "%(total)s with the real cost of the tasks"
+msgstr "%(total)s avec le coût réel des tâches"
+
+msgid "Purchased at"
+msgstr "Acheté à"
+
+msgid "Retired on"
+msgstr "Retiré le"
+
+msgid "Replaces"
+msgstr "Remplace"
+
 #, python-format
 msgid "Photo of %(name)s"
 msgstr "Photo de %(name)s"
@@ -373,6 +437,9 @@ msgstr "Supprimer"
 
 msgid "this photo"
 msgstr "cette photo"
+
+msgid "Replace"
+msgstr "Remplacer"
 
 msgid "Items"
 msgstr "Équipements"
@@ -429,9 +496,6 @@ msgstr "Numéro de série"
 
 msgid "Barcode (EAN)"
 msgstr "Code-barres (EAN)"
-
-msgid "Purchased on"
-msgstr "Acheté le"
 
 msgid "Installed on"
 msgstr "Posé le"
@@ -511,6 +575,9 @@ msgstr "environ %(amount)s par an"
 msgid "Add an item"
 msgstr "Ajouter un équipement"
 
+msgid "Purchase"
+msgstr "Achat"
+
 msgid "Duration"
 msgstr "Durée"
 
@@ -526,6 +593,9 @@ msgstr "Nouvel intervenant"
 
 msgid "Added to the home with the item. Fill in its details later."
 msgstr "Ajouté au logement avec l'équipement. Complétez sa fiche ensuite."
+
+msgid "End of life"
+msgstr "Fin de vie"
 
 msgid "Links and notes"
 msgstr "Liens et notes"
@@ -570,6 +640,13 @@ msgstr "Aucun équipement ne correspond."
 
 msgid "Add a room"
 msgstr "Ajouter une pièce"
+
+msgid "Replace the item"
+msgstr "Remplacer l'équipement"
+
+#, python-format
+msgid "%(name)s is retired and keeps its record. Its open tasks move to the new item, in the same room."
+msgstr "%(name)s est retiré et garde sa fiche. Ses tâches ouvertes passent au nouvel équipement, dans la même pièce."
 
 msgid "Upload"
 msgstr "Envoyer"
