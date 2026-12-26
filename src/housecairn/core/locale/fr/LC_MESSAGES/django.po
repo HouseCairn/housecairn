@@ -629,8 +629,8 @@ msgstr "Fait en un geste, la prochaine fois se planifie seule"
 msgid "What to buy before you run out"
 msgstr "Ce qu'il faut racheter avant d'en manquer"
 
-msgid "Set up my home"
-msgstr "Créer mon logement"
+msgid "Add a home"
+msgstr "Ajouter un logement"
 
 msgid "See an example home"
 msgstr "Voir une maison d'exemple"

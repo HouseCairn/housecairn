@@ -315,5 +315,5 @@ class TestStockAndWelcome:
         assert reverse("guide:index") in html
         assert reverse("homes:list") in html
         french = client.get(reverse("index"), headers=FR).text
-        assert "Créer mon logement" in french
+        assert "Ajouter un logement" in french
         assert "Voir une maison d&#x27;exemple" in french or "Voir une maison d'exemple" in french

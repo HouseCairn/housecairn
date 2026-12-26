@@ -14,8 +14,11 @@
         <li>{% include "components/icon.html" with name="today" %}<span>{% translate "What to buy before you run out" %}</span></li>
       </ul>
       <div class="welcome-actions">
-        <a class="button button-block" href="{% url 'homes:create' %}">{% translate "Set up my home" %}</a>
-        <a class="button button-secondary button-block" href="{% url 'guide:index' %}">{% translate "See an example home" %}</a>
+        <a class="button button-block" href="{% url 'homes:create' %}">{% translate "Add a home" %}</a>
+        <section aria-labelledby="guide-card-title">
+          <h2 id="guide-card-title" class="visually-hidden">{% translate "Guide" %}</h2>
+          <a class="button button-secondary button-block" href="{% url 'guide:index' %}">{% translate "See an example home" %}</a>
+        </section>
         <a class="welcome-link" href="{% url 'homes:list' %}">{% translate "My homes" %}</a>
       </div>
     </section>

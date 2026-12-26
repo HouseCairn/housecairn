@@ -99,7 +99,6 @@ class TestScreen:
         assert "tile-grid" in page
         assert "Living room" in page
         assert "1 overdue" in page
-        assert "1 task overdue" in page
         assert "Next: Bleed the radiators" in page
 
     def test_nothing_overdue_shows_no_overdue_block(
@@ -107,7 +106,8 @@ class TestScreen:
     ) -> None:
         page = signed_in.get(listing(alice_home)).text
         assert "Living room" in page
-        assert "overdue" not in page
+        assert "tile-late" not in page
+        assert "nothing overdue" in page
         assert "Next:" not in page
 
     def test_in_french(
@@ -132,7 +132,8 @@ class TestScreen:
         task(bob, bob_home, elsewhere, TODAY - datetime.timedelta(days=5))
         page = signed_in.get(listing(alice_home)).text
         assert "Cellar" not in page
-        assert "overdue" not in page
+        assert "tile-late" not in page
+        assert "nothing overdue" in page
         assert signed_in.get(listing(bob_home)).status_code == 404
 
     def test_a_reader_sees_the_tiles_without_the_buttons(
