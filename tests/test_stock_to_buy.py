@@ -107,13 +107,37 @@ class TestWhatIsToBuy:
         materials.add_material(alice, owner_task, paint, Decimal("1"))
         assert names(alice_home) == ["Furnace filter", "Paint", "Anode"]
 
-    def test_the_quantity_proposed_brings_a_low_item_back_above_its_threshold(
+    def test_the_quantity_proposed_takes_a_low_item_off_the_list_once_bought(
         self, alice: User, alice_home: Home
     ) -> None:
         article = services.create_article(alice, alice_home, name="Bulb", threshold=Decimal("5"))
         entry(alice, article, "1")
         [row] = to_buy.rows_of(alice_home, day=TODAY)
+        assert row.proposed == Decimal("5")
+        to_buy.bought(alice, article, row.proposed, seen=row.stock)
+        assert names(alice_home) == []
+
+    def test_the_quantity_proposed_covers_the_threshold_and_the_task_due_soon(
+        self, alice: User, alice_home: Home, filter_: Article, owner_task: Task
+    ) -> None:
+        # Threshold 2, stock 2, a task that takes 3: after buying and the task, above 2.
+        materials.add_material(alice, owner_task, filter_, Decimal("3"))
+        [row] = to_buy.rows_of(alice_home, day=TODAY)
         assert row.proposed == Decimal("4")
+        to_buy.bought(alice, filter_, row.proposed, seen=row.stock)
+        assert names(alice_home) == []
+        assert services.quantity_of(filter_) - Decimal("3") > filter_.threshold
+
+    def test_a_need_the_stock_covers_still_counts_in_the_quantity_proposed(
+        self, alice: User, alice_home: Home, owner_task: Task
+    ) -> None:
+        article = services.create_article(alice, alice_home, name="Bulb", threshold=Decimal("5"))
+        entry(alice, article, "2")
+        materials.add_material(alice, owner_task, article, Decimal("1"))
+        [row] = to_buy.rows_of(alice_home, day=TODAY)
+        to_buy.bought(alice, article, row.proposed, seen=row.stock)
+        assert names(alice_home) == []
+        assert services.quantity_of(article) - Decimal("1") > article.threshold
 
 
 class TestAskedByHand:
@@ -124,7 +148,7 @@ class TestAskedByHand:
         to_buy.want(alice, paint, Decimal("2"))
         [row] = to_buy.rows_of(alice_home, day=TODAY)
         assert (row.wanted, row.proposed) == (Decimal("2"), Decimal("2"))
-        to_buy.bought(alice, paint, Decimal("2"))
+        to_buy.bought(alice, paint, Decimal("2"), seen=Decimal("10"))
         paint.refresh_from_db()
         assert paint.wanted_quantity is None
         assert services.quantity_of(paint) == Decimal("12")
@@ -161,7 +185,7 @@ class TestAskedByHand:
         with pytest.raises(ValidationError):
             to_buy.want(alice, paint, Decimal(quantity))
         with pytest.raises(ValidationError):
-            to_buy.bought(alice, paint, Decimal(quantity))
+            to_buy.bought(alice, paint, Decimal(quantity), seen=Decimal("0"))
 
     def test_a_name_must_say_something(self, alice: User, alice_home: Home) -> None:
         with pytest.raises(ValidationError):
@@ -202,17 +226,112 @@ class TestScreen:
         self, signed_in: Client, alice_home: Home, filter_: Article
     ) -> None:
         response = signed_in.post(
-            url("bought", alice_home, article_id=filter_.id), {"quantity": "3"}
+            url("bought", alice_home, article_id=filter_.id), {"quantity": "3", "seen": "2"}
         )
         assert response.status_code == 302
         assert services.quantity_of(filter_) == Decimal("5")
         assert names(alice_home) == []
 
+    def test_a_second_sending_of_bought_writes_nothing_and_says_so(
+        self, signed_in: Client, alice_home: Home, filter_: Article
+    ) -> None:
+        route = url("bought", alice_home, article_id=filter_.id)
+        form = {"quantity": "3", "seen": "2"}
+        signed_in.post(route, form)
+        response = signed_in.post(route, form, follow=True)
+        assert services.quantity_of(filter_) == Decimal("5")
+        assert "Already added to stock." in response.content.decode()
+        assert services.movements_of(alice_home).filter(article=filter_, kind="entry").count() == 2
+
+    def test_a_bought_without_the_stock_seen_is_refused(
+        self, signed_in: Client, alice_home: Home, filter_: Article
+    ) -> None:
+        signed_in.post(url("bought", alice_home, article_id=filter_.id), {"quantity": "3"})
+        assert services.quantity_of(filter_) == Decimal("2")
+
+    def test_the_banner_after_bought_undoes_it_once(
+        self, signed_in: Client, alice_home: Home, filter_: Article
+    ) -> None:
+        signed_in.post(
+            url("bought", alice_home, article_id=filter_.id), {"quantity": "3", "seen": "2"}
+        )
+        page = signed_in.get(url("list", alice_home)).content.decode()
+        movement = services.movements_of(alice_home).filter(article=filter_).latest("created_at")
+        undo = url("bought-undo", alice_home, movement_id=movement.id)
+        assert undo in page
+        assert "Added to stock." in page
+        assert undo not in signed_in.get(url("list", alice_home)).content.decode()
+        signed_in.post(undo, {"wanted": ""})
+        signed_in.post(undo, {"wanted": ""})
+        assert services.quantity_of(filter_) == Decimal("2")
+        assert names(alice_home) == ["Furnace filter"]
+
+    def test_undo_puts_back_the_request_by_hand(
+        self, signed_in: Client, alice: User, alice_home: Home, paint: Article
+    ) -> None:
+        to_buy.want(alice, paint, Decimal("2"))
+        signed_in.post(
+            url("bought", alice_home, article_id=paint.id), {"quantity": "2", "seen": "0"}
+        )
+        paint.refresh_from_db()
+        assert paint.wanted_quantity is None
+        movement = services.movements_of(alice_home).filter(article=paint).latest("created_at")
+        signed_in.post(url("bought-undo", alice_home, movement_id=movement.id), {"wanted": "2"})
+        paint.refresh_from_db()
+        assert paint.wanted_quantity == Decimal("2")
+        assert services.quantity_of(paint) == Decimal("0")
+
+    def test_undo_is_refused_when_the_stock_no_longer_holds_it(
+        self, signed_in: Client, alice: User, alice_home: Home, filter_: Article
+    ) -> None:
+        signed_in.post(
+            url("bought", alice_home, article_id=filter_.id), {"quantity": "3", "seen": "2"}
+        )
+        services.record_movement(alice, filter_, kind="exit", quantity=Decimal("4"))
+        movement = (
+            services.movements_of(alice_home)
+            .filter(article=filter_, kind="entry")
+            .latest("created_at")
+        )
+        response = signed_in.post(
+            url("bought-undo", alice_home, movement_id=movement.id), {}, follow=True
+        )
+        assert services.quantity_of(filter_) == Decimal("1")
+        assert "Only 1 in stock" in response.content.decode()
+
+    def test_the_list_is_shared_as_text(
+        self, signed_in: Client, alice_home: Home, filter_: Article
+    ) -> None:
+        html = signed_in.get(url("list", alice_home)).content.decode()
+        assert "Share the list" in html
+        assert "- Furnace filter: 1 piece" in html or "- Furnace filter: 1" in html
+
+    def test_all_stock_offers_a_plus_on_each_row_not_yet_on_the_list(
+        self, signed_in: Client, alice_home: Home, filter_: Article, paint: Article
+    ) -> None:
+        html = signed_in.get(url("list", alice_home)).content.decode()
+        assert url("want", alice_home, article_id=paint.id) in html
+        assert html.count(url("want", alice_home, article_id=filter_.id)) == 0
+        response = signed_in.post(
+            url("want", alice_home, article_id=paint.id), {"quantity": "1", "from": "list"}
+        )
+        assert response.headers["Location"].startswith(url("list", alice_home))
+        assert names(alice_home) == ["Furnace filter", "Paint"]
+
+    def test_a_name_in_other_case_finds_the_stock_item_even_with_an_accent(
+        self, alice: User, alice_home: Home
+    ) -> None:
+        sponge = services.create_article(alice, alice_home, name="Éponge")
+        found = to_buy.want_by_name(alice, alice_home, "éponge", Decimal("1"))
+        assert found.pk == sponge.pk
+
     def test_a_bad_quantity_changes_nothing_and_says_so(
         self, signed_in: Client, alice_home: Home, filter_: Article
     ) -> None:
         response = signed_in.post(
-            url("bought", alice_home, article_id=filter_.id), {"quantity": "0"}, follow=True
+            url("bought", alice_home, article_id=filter_.id),
+            {"quantity": "0", "seen": "2"},
+            follow=True,
         )
         assert services.quantity_of(filter_) == Decimal("2")
         assert "more than zero" in response.content.decode()
@@ -251,7 +370,9 @@ class TestRolesAndHomes:
         assert "Furnace filter" in html
         assert "to-buy-add" not in html
         assert "/bought/" not in html
-        response = client.post(url(route, alice_home, article_id=filter_.id), {"quantity": "1"})
+        response = client.post(
+            url(route, alice_home, article_id=filter_.id), {"quantity": "1", "seen": "2"}
+        )
         assert response.status_code == 403
         assert (
             client.post(url("to-buy-add", alice_home), {"name": "X", "quantity": "1"}).status_code
@@ -263,14 +384,16 @@ class TestRolesAndHomes:
         self, client: Client, member: User, alice_home: Home, filter_: Article
     ) -> None:
         client.force_login(member)
-        client.post(url("bought", alice_home, article_id=filter_.id), {"quantity": "1"})
+        client.post(
+            url("bought", alice_home, article_id=filter_.id), {"quantity": "1", "seen": "2"}
+        )
         assert services.quantity_of(filter_) == Decimal("3")
 
     def test_services_refuse_a_reader(
         self, reader: User, alice_home: Home, filter_: Article
     ) -> None:
         with pytest.raises(PermissionDenied):
-            to_buy.bought(reader, filter_, Decimal("1"))
+            to_buy.bought(reader, filter_, Decimal("1"), seen=Decimal("2"))
         with pytest.raises(PermissionDenied):
             to_buy.want_by_name(reader, alice_home, "X", Decimal("1"))
 
@@ -283,12 +406,12 @@ class TestRolesAndHomes:
         # The article of another home, through the address of one's own home or of theirs.
         assert (
             client.post(
-                url("bought", bob_home, article_id=filter_.id), {"quantity": "1"}
+                url("bought", bob_home, article_id=filter_.id), {"quantity": "1", "seen": "2"}
             ).status_code
             == 404
         )
         assert client.post(
-            url("bought", alice_home, article_id=filter_.id), {"quantity": "1"}
+            url("bought", alice_home, article_id=filter_.id), {"quantity": "1", "seen": "2"}
         ).status_code in {403, 404}
         assert services.quantity_of(filter_) == Decimal("2")
 

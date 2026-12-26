@@ -593,6 +593,31 @@ def record_movement(
 
 
 @transaction.atomic
+def take_back_entry(
+    actor: AnyUser, article: Article, entry: Movement, *, movement_id: UUID
+) -> bool:
+    """Take back an entry that was a mistake: an exit of the same quantity under `movement_id`
+    (a second call writes nothing and says False), refused if the stock no longer holds it."""
+    _require_write(actor, article.home)
+    if Movement.all_objects.filter(pk=movement_id).exists():
+        return False
+    current = _lock_stock(article)
+    if entry.quantity > current:
+        raise ValidationError(
+            {"quantity": _("Only %(available)s in stock.") % {"available": plain(current)}}
+        )
+    _append(
+        article,
+        kind=MovementKind.EXIT,
+        quantity=entry.quantity,
+        delta=-entry.quantity,
+        occurred_on=None,
+        movement_id=movement_id,
+    )
+    return True
+
+
+@transaction.atomic
 def draw_for_task(
     actor: AnyUser,
     article: Article,

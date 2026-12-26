@@ -124,6 +124,7 @@ PARITY: dict[str, tuple[str, ...]] = {
     "stock:movement-add": ("api-v1:home-movement-list",),
     # To buy (docs/adr/0104): Bought is an entry in the ledger, the rest sets `wanted_quantity`.
     "stock:bought": ("api-v1:home-movement-list",),
+    "stock:bought-undo": ("api-v1:home-movement-list",),
     "stock:want": ("api-v1:home-article-detail",),
     "stock:to-buy-add": ("api-v1:home-article-list",),
     # The stock of an item, edited from the item: the `compatible_items` of an article

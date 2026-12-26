@@ -25,6 +25,11 @@ urlpatterns = [
         name="item-unlink",
     ),
     path("stock/to-buy/add/", views.ToBuyAddView.as_view(), name="to-buy-add"),
+    path(
+        "stock/to-buy/undo/<uuid:movement_id>/",
+        views.ToBuyUndoView.as_view(),
+        name="bought-undo",
+    ),
     path("stock/<uuid:article_id>/bought/", views.ToBuyBoughtView.as_view(), name="bought"),
     path("stock/<uuid:article_id>/want/", views.ToBuyWantView.as_view(), name="want"),
     path("stock/<uuid:article_id>/", views.ArticleDetailView.as_view(), name="detail"),

@@ -103,6 +103,7 @@ HELP_PAGES: dict[str, str] = {
     "stock:label": "screens/stock-item/",
     "stock:movement-add": "screens/stock-item/",
     "stock:bought": "screens/stock/",
+    "stock:bought-undo": "screens/stock/",
     "stock:want": "screens/stock-item/",
     "stock:to-buy-add": "screens/stock/",
     "stock:item-link": "screens/item/",

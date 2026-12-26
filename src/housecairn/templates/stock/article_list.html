@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% load i18n stock_extras tabs navigation live %}
+{% load i18n stock_extras tabs navigation live static %}
+{% block extra_head %}<script src="{% static 'js/copy-secret.js' %}" defer></script>{% endblock extra_head %}
 {% block head_title %}{% translate "Stock" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Stock" %}</h1>
@@ -18,15 +19,24 @@
   {% if rows %}
     <ul class="card-list">
       {% for row in rows %}
-        <li>
+        <li class="stock-line">
           <a class="row" href="{% url_with_next 'stock:detail' home_id=home.id article_id=row.article.id %}">
             <span class="row-body">
               <span class="row-title">{{ row.article.name }}</span>
               <span class="row-text">{{ row.article|amount:row.article.quantity }}{% if row.article.storage_location %} · {{ row.article.storage_location }}{% endif %}</span>
             </span>
-            {% if row.low %}<span class="pill pill-warning">{% translate "To buy" %}</span>{% endif %}
+            {% if row.low %}<span class="pill pill-warning">{% translate "Running low" %}</span>{% endif %}
             {% include "components/icon.html" with name="chevron" class="chevron" %}
           </a>
+          {% if can_write and row.article.id not in to_buy_ids %}
+            <form method="post" action="{% url 'stock:want' home_id=home.id article_id=row.article.id %}" class="stock-line-add">
+              {% csrf_token %}
+              {% next_field %}
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="from" value="list">
+              <button type="submit" class="button-small button-secondary" aria-label="{% blocktranslate with name=row.article.name %}Add {{ name }} to To buy{% endblocktranslate %}">+</button>
+            </form>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>

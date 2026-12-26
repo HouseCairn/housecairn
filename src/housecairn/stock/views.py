@@ -102,16 +102,24 @@ class ArticleListView(HomeStockMixin, TemplateView):
             for article in services.search_articles(self.home, query, low=low)
         ]
         everything = not query and not low
+        on_the_list = to_buy.rows_of(self.home)
+        to_buy_rows = on_the_list if everything else []
+        undo = self.request.session.pop(UNDO_KEY, None) if everything else None
+        if undo is not None and undo.get("home") != str(self.home.pk):
+            undo = None
         return super().get_context_data(
             **self.page(
-                to_buy_rows=to_buy.rows_of(self.home) if everything else [],
+                to_buy_rows=to_buy_rows,
+                to_buy_ids={row.article.pk for row in on_the_list},
+                to_buy_text=to_buy.as_text(to_buy_rows),
+                undo=undo,
                 rows=rows,
                 query=query,
                 low=low,
                 low_key="1" if low else "",
                 low_choices=[
                     ("", pgettext("stock filter", "All")),
-                    ("1", pgettext("stock filter", "To buy")),
+                    ("1", pgettext("stock filter", "Running low")),
                 ],
                 everything=everything,
             ),
@@ -138,20 +146,54 @@ class ToBuyActionView(HomeStockMixin, View):
         return self.back()
 
 
+UNDO_KEY = "stock_to_buy_undo"
+
+
 class ToBuyBoughtView(ToBuyActionView):
     """Bought: the quantity comes into the stock, which takes the item off the list."""
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         article = self.get_article()
-        form = forms.QuantityToBuyForm(request.POST)
+        form = forms.BoughtForm(request.POST)
         if not form.is_valid():
             return self.refuse(form)
+        wanted = article.wanted_quantity
         try:
-            to_buy.bought(request.user, article, form.cleaned_data["quantity"])
+            movement = to_buy.bought(
+                request.user,
+                article,
+                form.cleaned_data["quantity"],
+                seen=form.cleaned_data["seen"],
+            )
         except ValidationError as exc:
             messages.error(request, " ".join(exc.messages))
         else:
-            messages.success(request, _("Added to stock."))
+            # The banner with Undo, shown once on the page that comes next.
+            request.session[UNDO_KEY] = {
+                "home": str(self.home.pk),
+                "movement": str(movement.pk),
+                "wanted": None if wanted is None else str(wanted),
+            }
+        return self.back()
+
+
+class ToBuyUndoView(ToBuyActionView):
+    """Undo: what a Bought wrote is taken back by an exit."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        movement = get_object_or_404(
+            services.movements_of(self.home).select_related("article"),
+            pk=kwargs["movement_id"],
+        )
+        form = forms.UndoBoughtForm(request.POST)
+        if not form.is_valid():
+            return self.refuse(form)
+        try:
+            done = to_buy.undo_bought(request.user, movement, wanted=form.cleaned_data["wanted"])
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            messages.success(request, _("Taken back.") if done else _("Already taken back."))
         return self.back()
 
 
@@ -159,7 +201,10 @@ class ToBuyWantView(ToBuyActionView):
     """Put a stock item on To buy, from its page."""
 
     def back(self) -> HttpResponse:
-        page = _url("detail", home_id=self.home.id, article_id=self.kwargs["article_id"])
+        if self.request.POST.get("from") == "list":
+            page = _url("list", home_id=self.home.id)
+        else:
+            page = _url("detail", home_id=self.home.id, article_id=self.kwargs["article_id"])
         return redirect(navigation.stay(self.request, page))
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:

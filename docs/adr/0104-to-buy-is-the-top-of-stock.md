@@ -30,6 +30,16 @@ each says why. **Bought** asks for a quantity (the one proposed to start) and wr
 in the ledger of the item (`record_movement`), which clears `wanted_quantity`: any entry in
 stock settles the request, an exit does not. The price paid stays in the budget tools.
 
+**The quantity proposed** is what leaves the item off the list once bought and once the tasks
+due soon took their share: the needs of those tasks, plus the threshold and one unit, less the
+stock (at least one, and at least what was asked by hand). **Bought** carries the stock the
+person saw; under the lock of the item, a stock that is not that one means the same sending
+already went through, and nothing is written. **Undo** (a banner after **Bought**) writes an
+exit of the same quantity under an id derived from the entry, so a second undo writes nothing,
+and puts back the request by hand the entry had settled; it is refused when the stock no longer
+holds the quantity. **Share the list** gives plain text to copy; each row of the whole stock has
+a **+** that puts the item on the list.
+
 **Only a stock item can be added by hand**, from its own page or by its name in the section:
 a name that matches an item (ignoring case) puts that item on the list, any other name makes
 the item, with its name alone. There is no free text, no aisle and no price.
@@ -45,5 +55,4 @@ the Stock entry of the navigation is the number of rows; it is added with the na
 
 - One migration, `stock 0009`, in the one app whose tables change.
 - The list is computed, never stored: nothing to keep in step with the tasks.
-- An undo of **Bought** is not offered: a wrong entry is corrected by a movement, as everywhere
-  in the stock.
+- The undo of **Bought** is an exit, never an erasure: the ledger keeps both lines.

@@ -9,7 +9,7 @@ that what is noted is what a task later draws from the stock (docs/adr/0104).
 import datetime
 from dataclasses import dataclass, field
 from decimal import Decimal
-from uuid import UUID
+from uuid import UUID, uuid5
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import models, transaction
@@ -18,7 +18,8 @@ from django.utils.translation import gettext as _
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
 from housecairn.stock import services
-from housecairn.stock.models import Article, MovementKind
+from housecairn.stock.models import Article, Movement, MovementKind
+from housecairn.stock.templatetags.stock_extras import amount
 
 AnyUser = services.AnyUser
 
@@ -47,16 +48,17 @@ class Row:
     wanted: Decimal | None
     needs: list[Need] = field(default_factory=list)
     missing: Decimal = _ZERO
+    needed: Decimal = _ZERO
 
     @property
     def proposed(self) -> Decimal:
-        """A quantity to start from: what brings the item back above what is asked of it."""
+        """A quantity to start from: after it is bought and the tasks due soon took their share,
+        the item is above its threshold (so it leaves the list), and what was asked is there."""
         threshold = self.article.threshold
-        parts = [_ONE]
-        if self.low and threshold is not None:
-            parts.append(threshold - self.stock)
-        if self.missing > _ZERO:
-            parts.append(self.missing)
+        covering = self.needed - self.stock
+        if threshold is not None:
+            covering += threshold + _ONE
+        parts = [_ONE, covering]
         if self.wanted is not None:
             parts.append(self.wanted)
         return max(parts)
@@ -125,6 +127,7 @@ def rows_of(home: Home, *, day: datetime.date | None = None, days: int = HORIZON
                 wanted=article.wanted_quantity,
                 needs=wanted_by if missing > _ZERO else [],
                 missing=max(missing, _ZERO),
+                needed=sum((need.quantity for need in wanted_by), _ZERO),
             )
         )
     kept = [row for row in rows if row.low or row.needs or row.wanted is not None]
@@ -162,7 +165,16 @@ def want_by_name(actor: AnyUser, home: Home, name: str, quantity: Decimal) -> Ar
     name = " ".join(name.split())
     if not name:
         raise ValidationError({"name": _("This field is required.")})
-    article = services.articles_of(home).filter(name__iexact=name).first()
+    # In Python: SQLite's case-insensitive match leaves accented letters alone.
+    folded = name.casefold()
+    article = next(
+        (
+            a
+            for a in services.articles_of(home).order_by("created_at", "id")
+            if a.name.casefold() == folded
+        ),
+        None,
+    )
     if article is None:
         return services.create_article(
             actor,
@@ -173,14 +185,52 @@ def want_by_name(actor: AnyUser, home: Home, name: str, quantity: Decimal) -> Ar
     return services.update_article(actor, article, wanted_quantity=quantity)
 
 
+class AlreadyBoughtError(ValidationError):
+    """The stock is not what the page showed: the same "Bought" was sent twice, or a page is old."""
+
+    def __init__(self) -> None:
+        super().__init__(_("Already added to stock."))
+
+
 @transaction.atomic
-def bought(actor: AnyUser, article: Article, quantity: Decimal) -> None:
-    """Bring what was bought into the stock; the request by hand, if any, is cleared."""
+def bought(actor: AnyUser, article: Article, quantity: Decimal, *, seen: Decimal) -> Movement:
+    """Bring what was bought into the stock; the request by hand, if any, is cleared.
+
+    `seen` is the stock the person saw when they tapped. Under the lock of the item, a stock
+    that is not that one means the same "Bought" already went through (a double tap, a page
+    left open): nothing is written.
+    """
     _require_write(actor, article.home)
     _check_quantity(quantity)
-    services.record_movement(
+    if services._lock_stock(article) != seen:
+        raise AlreadyBoughtError
+    return services.record_movement(
         actor,
         article,
         kind=MovementKind.ENTRY,
         quantity=quantity,
     )
+
+
+def undo_id(movement: Movement) -> UUID:
+    """The id of the exit that takes back this entry, so that a second undo writes nothing."""
+    return uuid5(movement.pk, "to-buy-undo")
+
+
+@transaction.atomic
+def undo_bought(actor: AnyUser, movement: Movement, *, wanted: Decimal | None) -> bool:
+    """Take back a "Bought" (an exit of the same quantity, never an erasure) and put back the
+    request by hand it had settled. False when it was already taken back."""
+    article = movement.article
+    _require_write(actor, article.home)
+    if movement.kind != MovementKind.ENTRY:
+        raise PermissionDenied
+    done = services.take_back_entry(actor, article, movement, movement_id=undo_id(movement))
+    if done and wanted is not None and wanted > _ZERO:
+        services.update_article(actor, article, wanted_quantity=wanted)
+    return done
+
+
+def as_text(rows: list[Row]) -> str:
+    """The list as plain text to copy or share: one line per item, the quantity to buy."""
+    return "\n".join(f"- {row.article.name}: {amount(row.article, row.proposed)}" for row in rows)
