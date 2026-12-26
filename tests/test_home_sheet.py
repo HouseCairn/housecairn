@@ -16,7 +16,8 @@ from housecairn.audit.models import AuditEvent
 from housecairn.homes import diagnostics, restore, suggestions
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Diagnostic, DiagnosticKind, Home, Role
-from housecairn.rooms.models import Item
+from housecairn.rooms.models import Item, Room
+from housecairn.tasks import task_templates
 from housecairn.tasks.models import Attachment, Task
 from tests.data_support import archive_bytes, export_data
 from tests.test_restore_security import entries, rebuild
@@ -152,16 +153,17 @@ class TestSuggestions:
         assert suggestions.for_home(alice_home) == []
 
     def test_adding_one_makes_its_tasks_and_it_leaves_the_list(
-        self, alice: User, alice_home: Home, owner_room: object
+        self, alice: User, alice_home: Home, owner_room: Room
     ) -> None:
         home_services.update_home(alice, alice_home, has_pool=True)
-        before = Task.objects.filter(home=alice_home).count()
+        library = task_templates.library()
+        titles = {t.title.en for t in library.of_equipment("pool")}
+        assert Task.objects.filter(home=alice_home).count() == 0
         answer = logged(alice).post(url("suggestion-add", alice_home, equipment="pool"))
         assert answer.status_code == 302
-        assert Task.objects.filter(home=alice_home).count() > before
-        assert Item.objects.filter(home=alice_home, name__iexact="Swimming pool").exists() or (
-            Item.objects.filter(home=alice_home).count() > 0
-        )
+        made = Task.objects.filter(home=alice_home)
+        assert {t.title for t in made} == titles
+        assert Item.objects.filter(home=alice_home, room=owner_room).count() == 1
         assert suggestions.for_home(alice_home) == []
 
     def test_the_page_lists_them_for_a_writer_only(
