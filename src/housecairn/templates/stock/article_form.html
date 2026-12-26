@@ -5,14 +5,14 @@
 {% block content %}
   {% if article %}
     {% url 'stock:detail' home_id=home.id article_id=article.id as parent %}{% back_link parent article.name %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="stock" %}</span><h1>{% translate "Edit the stock item" %}</h1></div>
+    {% translate "Edit the stock item" as title %}{% include "components/page_title.html" with icon="stock" title=title %}
   {% elif item %}
     {% url 'rooms:item-detail' home_id=home.id item_id=item.id as parent %}{% back_link parent item.name %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="stock" %}</span><h1>{% translate "Add a stock item" %}</h1></div>
+    {% translate "Add a stock item" as title %}{% include "components/page_title.html" with icon="stock" title=title %}
     <p class="small">{% blocktranslate with name=item.name %}It will be linked to {{ name }}.{% endblocktranslate %}</p>
   {% else %}
     {% url 'stock:list' home_id=home.id as parent %}{% back_link parent %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="stock" %}</span><h1>{% translate "Add a stock item" %}</h1></div>
+    {% translate "Add a stock item" as title %}{% include "components/page_title.html" with icon="stock" title=title %}
   {% endif %}
   <form method="post" enctype="multipart/form-data" class="card" data-in-place-form{% if autosave %} data-autosave{% endif %}>
     {% csrf_token %}{% currency_in_fields form home.currency %}

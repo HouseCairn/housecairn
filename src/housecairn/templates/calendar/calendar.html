@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Calendar" %}{% endblock head_title %}
 {% block extra_head %}{% load static %}<script src="{% static 'js/calendar.js' %}" defer></script>{% endblock extra_head %}
 {% block content %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="calendar" %}</span><h1>{% translate "Calendar" %}</h1></div>
+  {% translate "Calendar" as title %}{% include "components/page_title.html" with icon="calendar" title=title %}
   {% tab_bar "today" %}
   <nav class="seg" aria-label="{% translate 'Calendar views' %}">
     {% for name, label, url in views %}

@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Instance activity log" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="history" %}</span><h1>{% translate "Instance activity log" %}</h1></div>
+  {% translate "Instance activity log" as title %}{% include "components/page_title.html" with icon="history" title=title %}
   {% tab_bar "instance" %}
   <p class="small">{% translate "Changes to the instance. Each home's changes are in its own activity log, for its managers." %}</p>
   {% include "audit/_entries.html" with entries=page %}

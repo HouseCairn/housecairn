@@ -3,7 +3,7 @@
 {% block head_title %}{% if proof %}{% translate "Attach a proof" %}{% else %}{% translate "Add photos and files" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% back_link parent_url parent_title %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="file" %}</span><h1>{% if proof %}{% translate "Attach a proof" %}{% else %}{% translate "Add photos and files" %}{% endif %}</h1></div>
+  {% if proof %}{% translate "Attach a proof" as title %}{% else %}{% translate "Add photos and files" as title %}{% endif %}{% include "components/page_title.html" with icon="file" title=title %}
   <form method="post" enctype="multipart/form-data" class="card">
     {% csrf_token %}
     {% next_field %}

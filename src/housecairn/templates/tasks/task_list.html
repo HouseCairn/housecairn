@@ -2,7 +2,7 @@
 {% load i18n tasks_extras tabs navigation live %}
 {% block head_title %}{% translate "Tasks" %}{% endblock head_title %}
 {% block content %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="tasks" %}</span><h1>{% translate "Tasks" %}</h1></div>
+  {% translate "Tasks" as title %}{% include "components/page_title.html" with icon="tasks" title=title %}
   {% tab_bar "today" %}
   {% translate "Filter the tasks" as status_label %}{% filter_tabs status_label "status" status status_choices "open" "room" %}
   {% if status == "done" %}

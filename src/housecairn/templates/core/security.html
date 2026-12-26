@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Security and sign-in" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="shield" %}</span><h1>{% translate "Security and sign-in" %}</h1></div>
+  {% translate "Security and sign-in" as title %}{% include "components/page_title.html" with icon="shield" title=title %}
   <div class="list">
     <a class="row" href="{% url 'mfa_index' %}">
       <span class="row-body">

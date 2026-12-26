@@ -2,7 +2,7 @@
 {% load i18n %}
 {% block head_title %}{% translate "First account" %}{% endblock head_title %}
 {% block content %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="user" %}</span><h1>{% translate "Create the administrator" %}</h1></div>
+  {% translate "Create the administrator" as title %}{% include "components/page_title.html" with icon="user" title=title %}
   <p class="lead">{% translate "Enter the setup code from the server log, then create the admin account." %}</p>
   <form method="post" action="{% url 'setup' %}">
     {% csrf_token %}

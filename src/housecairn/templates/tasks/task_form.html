@@ -5,10 +5,10 @@
 {% block content %}
   {% if task %}
     {% url 'tasks:detail' home_id=home.id task_id=task.id as parent %}{% back_link parent task.title %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="tasks" %}</span><h1>{% translate "Edit the task" %}</h1></div>
+    {% translate "Edit the task" as title %}{% include "components/page_title.html" with icon="tasks" title=title %}
   {% else %}
     {% url 'tasks:list' home_id=home.id as parent %}{% back_link parent %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="tasks" %}</span><h1>{% translate "Add a task" %}</h1></div>
+    {% translate "Add a task" as title %}{% include "components/page_title.html" with icon="tasks" title=title %}
   {% endif %}
   <form method="post" data-task-form{% if form.uploads %} enctype="multipart/form-data"{% endif %}{% if autosave %} data-autosave{% endif %}>
     {% csrf_token %}{% currency_in_fields form home.currency %}

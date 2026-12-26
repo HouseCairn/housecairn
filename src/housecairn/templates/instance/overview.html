@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Instance administration" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="server" %}</span><h1>{% translate "Instance administration" %}</h1></div>
+  {% translate "Instance administration" as title %}{% include "components/page_title.html" with icon="server" title=title %}
   {% tab_bar "instance" %}
   <p class="lead">{% translate "You can't see the content of homes you don't belong to." %}</p>
   <section class="card">

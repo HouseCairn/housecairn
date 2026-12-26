@@ -3,7 +3,7 @@
 {% block head_title %}{{ channel.name }}{% endblock head_title %}
 {% block content %}
   {% url 'notifications:index' as parent %}{% translate "Notifications" as label %}{% back_link parent label %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="bell" %}</span><h1>{{ channel.name }}</h1></div>
+  {% include "components/page_title.html" with icon="bell" title=channel.name %}
   <p class="small">{% blocktranslate with service=channel.service scheme=channel.scheme %}{{ service }} ({{ scheme }}). The address is kept encrypted and is never shown again: to change it, delete this channel and add another.{% endblocktranslate %}</p>
   <form method="post" class="card" novalidate>
     {% csrf_token %}

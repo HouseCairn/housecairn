@@ -511,11 +511,3 @@ html:has(.undo-region .undo-banner) {
 .template-where {
   margin-top: var(--hc-space-4);
 }
-
-.cancel-link {
-  color: var(--hc-color-primary);
-}
-
-.cancel-link:hover {
-  color: var(--hc-color-primary-hover);
-}

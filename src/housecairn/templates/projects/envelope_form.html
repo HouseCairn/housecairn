@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Yearly budget" %}{% endblock head_title %}
 {% block content %}
   {% url 'projects:list' home_id=home.id as parent %}{% back_link parent %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="budget" %}</span><h1>{% translate "Yearly budget" %}</h1></div>
+  {% translate "Yearly budget" as title %}{% include "components/page_title.html" with icon="budget" title=title %}
   <form method="post" class="card" novalidate>
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}

@@ -4,10 +4,10 @@
 {% block content %}
   {% if contractor %}
     {% url 'tasks:contractor-detail' home_id=home.id contractor_id=contractor.id as parent %}{% back_link parent contractor.name %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="hardhat" %}</span><h1>{% translate "Edit the contractor" %}</h1></div>
+    {% translate "Edit the contractor" as title %}{% include "components/page_title.html" with icon="hardhat" title=title %}
   {% else %}
     {% url 'tasks:contractors' home_id=home.id as parent %}{% back_link parent %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="hardhat" %}</span><h1>{% translate "Add a contractor" %}</h1></div>
+    {% translate "Add a contractor" as title %}{% include "components/page_title.html" with icon="hardhat" title=title %}
   {% endif %}
   <form method="post" class="card" novalidate>
     {% csrf_token %}

@@ -3,7 +3,7 @@
 {% block head_title %}{{ title }}{% endblock head_title %}
 {% block content %}
   {% back_link back back_label %}{% back_href back as cancel %}
-  <div class="page-title"><span class="tile-icon tile-danger">{% include "components/icon.html" with name="alert" %}</span><h1>{{ title }}</h1></div>
+  {% include "components/page_title.html" with icon="alert" title=title danger=True %}
   <section class="card confirm">
     <p>{{ text }}</p>
     <form method="post" action="{{ action }}">

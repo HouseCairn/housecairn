@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Advanced settings" %}{% endblock head_title %}
 {% block content %}
   {% url 'more' as parent %}{% back_link parent %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="sliders" %}</span><h1>{% translate "Advanced settings" %}</h1></div>
+  {% translate "Advanced settings" as title %}{% include "components/page_title.html" with icon="sliders" title=title %}
   {% for group in groups %}
     <section aria-labelledby="more-{{ group.key }}">
       <h2 id="more-{{ group.key }}">{{ group.label }}</h2>

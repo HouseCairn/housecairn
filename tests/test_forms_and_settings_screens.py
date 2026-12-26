@@ -3,8 +3,10 @@ draws them (design guide, Forms): an icon on the title, the main fields and a fo
 one danger button on a confirmation, a deletion offered as a plain line, rows in place of tables,
 no dashed frame."""
 
+import datetime
 import re
 from pathlib import Path
+from typing import Any
 
 import pytest
 from django.test import Client
@@ -12,6 +14,8 @@ from django.urls import reverse
 
 from housecairn.accounts.models import User
 from housecairn.homes.models import Home
+from housecairn.notifications.models import Device, Preference
+from housecairn.notifications.services import add_channel
 from housecairn.projects.models import Project
 from housecairn.rooms.models import Item, Room
 from housecairn.stock.models import Article
@@ -100,6 +104,33 @@ class TestFoldedFields:
         fold = html.split('<details class="form-section"', 1)[1]
         assert 'name="quiet_start"' in fold.split("</details>", 1)[0]
 
+    def test_the_quiet_hours_stay_folded_while_the_preferences_are_the_default(
+        self, signed_in: Client
+    ) -> None:
+        # `overdue_recap` is on by default: a default is not something the person chose.
+        html = get(signed_in, "notifications:index")
+        assert '<details class="form-section" open' not in html
+        assert '<details class="form-section"' in html
+
+    def test_the_quiet_hours_open_once_the_person_has_set_them(
+        self, signed_in: Client, alice: User
+    ) -> None:
+        preference = Preference.objects.get_or_create(user=alice)[0]
+        preference.quiet_start = datetime.time(22, 0)
+        preference.quiet_end = datetime.time(7, 0)
+        preference.save()
+        html = get(signed_in, "notifications:index")
+        assert '<details class="form-section" open' in html
+
+    def test_a_default_that_was_switched_off_is_a_choice(
+        self, signed_in: Client, alice: User
+    ) -> None:
+        preference = Preference.objects.get_or_create(user=alice)[0]
+        preference.overdue_recap = False
+        preference.save()
+        html = get(signed_in, "notifications:index")
+        assert '<details class="form-section" open' in html
+
 
 class TestTitlesAndDeletions:
     def test_a_form_title_has_its_icon(
@@ -132,10 +163,63 @@ class TestTitlesAndDeletions:
             assert 'class="danger-link"' in html, name
             assert "button-danger" not in html, name
 
-    def test_a_deletion_that_posts_is_a_plain_line_too(self, signed_in: Client) -> None:
+    def test_a_deletion_that_posts_is_a_plain_line_too(
+        self, signed_in: Client, alice: User, settings: Any
+    ) -> None:
         # The channel and device pages hold the deletion in a form: `button.danger-link`.
-        source = (CSS / "forms.css").read_text()
-        assert "button.danger-link" in source
+        settings.HOUSECAIRN_NOTIFICATIONS_ENABLED = True
+        channel = add_channel(
+            alice, name="Phone", url="tgram://123456789:fixture-not-a-token/987654"
+        )
+        device = Device.objects.create(
+            user=alice,
+            name="Phone",
+            endpoint="sealed",
+            endpoint_hash="0" * 64,
+            p256dh="sealed",
+            auth="sealed",
+            service="Google",
+        )
+        for name, kwargs in (
+            ("notifications:channel", {"channel_id": channel.id}),
+            ("notifications:device", {"device_id": device.id}),
+        ):
+            html = get(signed_in, name, **kwargs)
+            assert re.search(r'<button[^>]*class="danger-link"', html), name
+        assert "button.danger-link" in (CSS / "forms.css").read_text()
+
+    def test_the_icon_of_a_title_keeps_its_size_when_the_title_wraps(self) -> None:
+        css = (CSS / "components.css").read_text()
+        rule = css.split("\n.tile-icon {", 1)[1].split("}", 1)[0]
+        assert "flex: none" in rule
+
+    def test_a_deletion_page_has_the_title_of_a_deletion(
+        self, signed_in: Client, alice_home: Home, owner_task: Task
+    ) -> None:
+        html = get(signed_in, "tasks:delete", home_id=alice_home.id, task_id=owner_task.id)
+        assert re.search(r'<span class="tile-icon tile-danger">.*?<h1>', html, re.S)
+
+    def test_the_titles_come_from_the_component(self) -> None:
+        """A page title is `components/page_title.html`, not a copy of its markup."""
+        templates = CSS.parent.parent / "templates"
+        allowed = {
+            "components/page_title.html",
+            "allauth/elements/h1.html",
+            "homes/home_detail.html",  # the title carries the pills of an archived or example home
+            "rooms/room_detail.html",  # the title carries the room's own picture and actions
+        }
+        copies = [
+            str(path.relative_to(templates))
+            for path in templates.rglob("*.html")
+            if 'class="page-title"' in path.read_text()
+            and str(path.relative_to(templates)) not in allowed
+        ]
+        assert copies == []
+
+    def test_the_title_of_a_card_is_restyled_on_the_account_pages_only(self) -> None:
+        css = (CSS / "forms.css").read_text()
+        assert ".account-page .card > h2:first-child" in css
+        assert "\n.card > h2:first-child" not in css
 
 
 class TestConfirmations:

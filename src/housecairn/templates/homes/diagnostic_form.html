@@ -3,7 +3,7 @@
 {% block head_title %}{% if diagnostic %}{% translate "Edit the diagnostic" %}{% else %}{% translate "Add a diagnostic" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="shield" %}</span><h1>{% if diagnostic %}{% translate "Edit the diagnostic" %}{% else %}{% translate "Add a diagnostic" %}{% endif %}</h1></div>
+  {% if diagnostic %}{% translate "Edit the diagnostic" as title %}{% else %}{% translate "Add a diagnostic" as title %}{% endif %}{% include "components/page_title.html" with icon="shield" title=title %}
   <form method="post" class="card" novalidate>
     {% csrf_token %}
     {% next_field %}

@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "My homes" %}{% endblock head_title %}
 {% block content %}
   {% url 'more-advanced' as parent %}{% back_link parent %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="homes" %}</span><h1>{% translate "My homes" %}</h1></div>
+  {% translate "My homes" as title %}{% include "components/page_title.html" with icon="homes" title=title %}
   {% if rows or example %}
     <ul class="card-list">
       {% for row in rows %}

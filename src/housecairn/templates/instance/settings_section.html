@@ -3,7 +3,7 @@
 {% block head_title %}{{ title }}{% endblock head_title %}
 {% block content %}
   {% url 'instance:settings' as parent %}{% translate "Instance settings" as label %}{% back_link parent label %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="sliders" %}</span><h1>{{ title }}</h1></div>
+  {% include "components/page_title.html" with icon="sliders" title=title %}
   {% tab_bar "instance" %}
   {% if server %}
   <section class="card">

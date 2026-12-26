@@ -3,7 +3,7 @@
 {% block head_title %}{% if supplier %}{% translate "Edit the supplier" %}{% else %}{% translate "Add a supplier" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'stock:detail' home_id=home.id article_id=article.id as parent %}{% back_link parent article.name %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="user" %}</span><h1>{% if supplier %}{% translate "Edit the supplier" %}{% else %}{% translate "Add a supplier" %}{% endif %}</h1></div>
+  {% if supplier %}{% translate "Edit the supplier" as title %}{% else %}{% translate "Add a supplier" as title %}{% endif %}{% include "components/page_title.html" with icon="user" title=title %}
   <form method="post" class="card">
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}

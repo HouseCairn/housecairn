@@ -5,10 +5,10 @@
 {% block content %}
   {% if project %}
     {% url 'projects:detail' home_id=home.id project_id=project.id as parent %}{% back_link parent project.title %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="projects" %}</span><h1>{% translate "Edit the project" %}</h1></div>
+    {% translate "Edit the project" as title %}{% include "components/page_title.html" with icon="projects" title=title %}
   {% else %}
     {% url 'projects:list' home_id=home.id as parent %}{% back_link parent %}
-    <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="projects" %}</span><h1>{% translate "Add a project" %}</h1></div>
+    {% translate "Add a project" as title %}{% include "components/page_title.html" with icon="projects" title=title %}
     {% if start %}
       <p class="prose">{% blocktranslate with name=start.name %}These tasks are planned with the project “{{ name }}”:{% endblocktranslate %}</p>
       <ul>{% for step in start.steps %}<li>{{ step.title }}</li>{% endfor %}</ul>

@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Replace the item" %}{% endblock head_title %}
 {% block content %}
   {% url 'rooms:item-detail' home_id=home.id item_id=item.id as parent %}{% back_link parent item.name %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="repeat" %}</span><h1>{% translate "Replace the item" %}</h1></div>
+  {% translate "Replace the item" as title %}{% include "components/page_title.html" with icon="repeat" title=title %}
   <form method="post" class="card">
     {% csrf_token %}
     {% next_field %}

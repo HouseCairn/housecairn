@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Delete" %}{% endblock head_title %}
 {% block content %}
   <a class="back-link" href="{{ cancel_url }}">{% include "components/icon.html" with name="chevron" %}{{ name }}</a>
-  <div class="page-title"><span class="tile-icon tile-danger">{% include "components/icon.html" with name="trash" %}</span><h1>{% blocktranslate %}Delete {{ name }}?{% endblocktranslate %}</h1></div>
+  {% blocktranslate asvar title %}Delete {{ name }}?{% endblocktranslate %}{% include "components/page_title.html" with icon="trash" title=title danger=True %}
   <form method="post" class="card confirm">
     {% csrf_token %}
     {% next_field %}

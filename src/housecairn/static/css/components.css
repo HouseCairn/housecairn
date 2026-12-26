@@ -1470,6 +1470,7 @@ progress.over::-moz-progress-bar {
 
 .tile-icon {
   display: grid;
+  flex: none;
   place-items: center;
   width: 2.375rem;
   height: 2.375rem;

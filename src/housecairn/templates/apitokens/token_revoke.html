@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Revoke the token" %}{% endblock head_title %}
 {% block content %}
   {% url 'api-tokens:list' as parent %}{% back_link parent %}
-  <div class="page-title"><span class="tile-icon tile-danger">{% include "components/icon.html" with name="alert" %}</span><h1>{% blocktranslate with name=token.name %}Revoke {{ name }}?{% endblocktranslate %}</h1></div>
+  {% blocktranslate with name=token.name asvar title %}Revoke {{ name }}?{% endblocktranslate %}{% include "components/page_title.html" with icon="alert" title=title danger=True %}
   <form method="post" class="card confirm">
     {% csrf_token %}
     {% next_field %}

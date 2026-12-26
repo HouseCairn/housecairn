@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Export all data" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="download" %}</span><h1>{% translate "Export all data" %}</h1></div>
+  {% translate "Export all data" as title %}{% include "components/page_title.html" with icon="download" title=title %}
   <div class="card">
     {% if ready %}
       <p>{% blocktranslate trimmed with size=job.size_bytes|filesizeformat %}The archive is ready ({{ size }}).{% endblocktranslate %}</p>

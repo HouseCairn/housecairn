@@ -58,7 +58,6 @@
               <span class="row-title">{{ occurrence.task.title }}</span>
               <span class="row-text">{{ occurrence|where_and_who }}</span>
               <span class="pill {% if occurrence.status == 'done' %}pill-success{% else %}pill-ghost{% endif %}">{{ occurrence.get_status_display }} · {{ occurrence.closed_on|day }}</span>
-              
             </span>
             {% if occurrence.cost.total is not None %}<span class="row-amount">{{ occurrence.cost.total|money:home.currency }}</span>{% endif %}
           </a>

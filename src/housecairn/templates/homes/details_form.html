@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Details of the home" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="home" %}</span><h1>{% translate "Details of the home" %}</h1></div>
+  {% translate "Details of the home" as title %}{% include "components/page_title.html" with icon="home" title=title %}
   <form method="post" class="card" novalidate>
     {% csrf_token %}
     {% next_field %}

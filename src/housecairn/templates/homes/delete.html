@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Delete this home" %}{% endblock head_title %}
 {% block content %}
   {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
-  <div class="page-title"><span class="tile-icon tile-danger">{% include "components/icon.html" with name="trash" %}</span><h1>{% translate "Delete this home" %}</h1></div>
+  {% translate "Delete this home" as title %}{% include "components/page_title.html" with icon="trash" title=title danger=True %}
   <section class="card">
     <div class="alert alert-warning" role="status">{% blocktranslate count counter=member_count %}{{ home }} and everything in it will be deleted for its only member. This cannot be undone.{% plural %}{{ home }} and everything in it will be deleted for its {{ counter }} members. This cannot be undone.{% endblocktranslate %}</div>
     <p>{% translate "Export the home first if you want to keep its data." %}</p>

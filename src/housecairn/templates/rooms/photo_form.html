@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Add a photo" %}{% endblock head_title %}
 {% block content %}
   {% back_link back_url target.name %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="camera" %}</span><h1>{% translate "Add a photo" %}</h1></div>
+  {% translate "Add a photo" as title %}{% include "components/page_title.html" with icon="camera" title=title %}
   <form method="post" enctype="multipart/form-data" class="card">
     {% csrf_token %}
     {% next_field %}

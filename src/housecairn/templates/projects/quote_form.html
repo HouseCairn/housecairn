@@ -3,7 +3,7 @@
 {% block head_title %}{% if quote %}{% translate "Edit the quote" %}{% else %}{% translate "Add a quote" %}{% endif %}{% endblock head_title %}
 {% block content %}
   {% url 'projects:detail' home_id=home.id project_id=project.id as parent %}{% back_link parent project.title %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="file" %}</span><h1>{% if quote %}{% translate "Edit the quote" %}{% else %}{% translate "Add a quote" %}{% endif %}</h1></div>
+  {% if quote %}{% translate "Edit the quote" as title %}{% else %}{% translate "Add a quote" as title %}{% endif %}{% include "components/page_title.html" with icon="file" title=title %}
   <form method="post" class="card" enctype="multipart/form-data" novalidate>
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}

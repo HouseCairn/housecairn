@@ -2,7 +2,7 @@
 {% load i18n %}
 {% block head_title %}{% translate "Connect the mobile app" %}{% endblock head_title %}
 {% block content %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="phone" %}</span><h1>{% translate "Connect the HouseCairn mobile app" %}</h1></div>
+  {% translate "Connect the HouseCairn mobile app" as title %}{% include "components/page_title.html" with icon="phone" title=title %}
   {% if error %}
     <p class="card" role="alert">{{ error.description|default:error.error }}</p>
   {% else %}

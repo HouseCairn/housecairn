@@ -3,7 +3,7 @@
 {% block head_title %}{% translate "Compare projects" %}{% endblock head_title %}
 {% block content %}
   {% url 'projects:list' home_id=home.id as parent %}{% back_link parent %}
-  <div class="page-title"><span class="tile-icon">{% include "components/icon.html" with name="projects" %}</span><h1>{% translate "Compare projects" %}</h1></div>
+  {% translate "Compare projects" as title %}{% include "components/page_title.html" with icon="projects" title=title %}
   {% if rows|length < 2 %}
     <p class="empty">{% translate "Tick at least two projects in the list to compare them." %}</p>
   {% else %}

@@ -148,6 +148,24 @@ form .errorlist.nonfield {
   height: 1.25rem;
 }
 
+/* The way out of a form that destroys nothing (Cancel): the same line, in the colour of a link. */
+.cancel-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hc-layout-touch-target);
+  margin: var(--hc-space-2) 0 var(--hc-space-4);
+  color: var(--hc-color-primary);
+  font-weight: var(--hc-font-weight-medium);
+  text-decoration: none;
+}
+
+.cancel-line:hover {
+  color: var(--hc-color-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* A folded section of a form reads as a row of a list: the title, a chevron that turns. */
 .form-section > summary,
 .fold > summary {
@@ -231,24 +249,35 @@ form .errorlist.nonfield {
 }
 
 /* The authentication pages (sign in, sign up, password, second factor): one panel, one main action. */
-.auth-panel h1 {
-  text-align: center;
-}
-
 .auth-panel .page-title {
   justify-content: center;
 }
 
+.auth-panel .page-title h1 {
+  text-align: center;
+}
+
+/* The icon of the title is the logo's job on a signed-out page. */
+.auth-panel .page-title .tile-icon {
+  display: none;
+}
+
+/* Under a form of the account pages, the actions are full width. */
 .auth-actions {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: var(--hc-space-2);
   margin-top: var(--hc-space-3);
 }
 
+.auth-actions > * {
+  width: 100%;
+  margin: 0;
+}
+
 .auth-actions .button,
 .auth-actions button {
-  width: 100%;
   justify-content: center;
 }
 
@@ -325,33 +354,10 @@ form .errorlist.nonfield {
   margin-left: auto;
 }
 
-/* The title of a signed-out page sits under the logo: no icon, centred. */
-.auth-panel .page-title .tile-icon {
-  display: none;
-}
-
-.auth-panel .page-title {
-  justify-content: center;
-}
-
-.auth-panel .page-title h1 {
-  text-align: center;
-}
-
-/* Under a form of the account pages, the actions are full width. */
-.auth-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.auth-actions > * {
-  width: 100%;
-  margin: 0;
-}
-
-/* A panel of an account page (2FA, e-mail, social accounts): a card whose title leads it. */
-.card > h2:first-child {
+/* A panel of an account page (2FA, e-mail, social accounts): a card whose title leads it. The
+   rule stops at the account pages (`account-page`, templates/allauth/layouts/base.html): the
+   other cards of the application keep the title they have. */
+.account-page .card > h2:first-child {
   margin-top: 0;
   color: var(--hc-color-text);
   font-size: var(--hc-font-size-md);

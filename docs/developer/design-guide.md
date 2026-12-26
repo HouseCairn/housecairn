@@ -869,7 +869,8 @@ repeat them.
   nothing in it **must** not draw an empty block: a reader sees no heading, a member who may write
   sees the plain link. A form that takes room (a link, a photo) is a fold that opens by itself when
   it comes back with an error. A page title takes its icon on a soft ground
-  (`components/page_title.html`), the figures that say where an amount stands are a `figures`
+  (`components/page_title.html`, with `danger` for a page that asks before it destroys; a page does
+  not copy its markup, and the icon never shrinks when the title wraps), the figures that say where an amount stands are a `figures`
   list, and a page that has a second column on a computer uses `split`, `split-main` and
   `split-side`; a page of tables takes `wide`.
 - The danger button **must** be kept for the action that destroys, on its confirmation
@@ -878,12 +879,15 @@ repeat them.
   card; the others are in a fold (`form-section` in a form of several parts, `fold` in a settings
   page) whose title says what it holds. `{% form_fields form folded="a,b" legend=_("...") %}` draws the
   fields of a form with the folded ones in a fold; the fold opens by itself when a folded field
-  is refused or, on an edit form, already filled in, so that a value is never hidden from the person
-  who edits it. A deletion offered under an edit form is a `danger-link` (a line with an icon), not
+  is refused or, on an edit form, holds something other than the default of a new record, so that
+  a value the person chose is never hidden from them and a default is not taken for a choice. A deletion offered under an edit form is a `danger-link` (a line with an icon), not
   a second big button.
 - A confirmation page (`confirm`) says the consequence in one sentence, then offers one danger
   button and **Cancel** as a plain link under it. Its title takes the warning icon on a danger
-  ground (`tile-danger`).
+  ground (`tile-danger`). A way out that destroys nothing (a **Cancel** under a form) is a
+  `cancel-line`, never a `danger-link`: red is for what destroys.
+- The title that leads a card is restyled on the account pages only (`account-page`, sign-in,
+  second factor, e-mail): the other cards of the application keep the title they have.
 - A list of people, devices, tokens, invitations or sessions is a list of rows, never a table: an
   `avatar` (an initial or an icon) at the start, the name and one line under it, the state in pills,
   and the gestures at the end (`row-actions`). An empty state is a sentence on a soft ground
