@@ -1374,6 +1374,15 @@ msgid "Add the tasks"
 msgstr "Ajouter les tâches"
 
 #, python-format
+msgid "%(counter)s stock item to buy before “%(title)s”"
+msgid_plural "%(counter)s stock items to buy before “%(title)s”"
+msgstr[0] "%(counter)s article à racheter avant « %(title)s »"
+msgstr[1] "%(counter)s articles à racheter avant « %(title)s »"
+
+msgid "To buy"
+msgstr "À racheter"
+
+#, python-format
 msgid "Nothing planned soon: %(count)s task has no date."
 msgid_plural "Nothing planned soon: %(count)s tasks have no date."
 msgstr[0] "Rien de prévu bientôt : %(count)s tâche sans date."

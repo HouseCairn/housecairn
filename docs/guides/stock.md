@@ -55,8 +55,20 @@ A **count dated in the past** states what is on the shelf now: its difference is
 out against the whole stock at the moment you record it, wherever the date puts the line in
 the history. The date only places the line.
 
-Set a **threshold** to see which items are running out: they carry a **To buy** label,
-and **To buy** in the list keeps them.
+Set a **threshold** to see which items are running out: they carry a **To buy** label and
+go to the top of the **Stock** screen, in its **To buy** section.
+
+## Know what to buy
+
+The **Stock** screen opens on **To buy**: the items at or below their threshold, then those that
+a task due in the next 30 days needs more of than you have, each with its reason. At the shop, press
+**Bought** with the quantity (the one proposed is a start, enough to leave the list once the tasks
+due soon took their share): it goes into the stock and the item leaves the list; **Undo** in the
+banner takes it back. **Share the list** gives the list as text to copy and send. **Something to restock** adds an item by its name, and **Add to To buy** on the
+page of an item, or the **+** of its row in **All stock**, does the same; a name that does not exist makes a stock item, so that a task can
+use it later. It stays a list of the stock, not a shopping list: there is no free text, no
+aisle and no price. When a task due within the week lacks stock, [Today](../screens/today.md)
+says so above the tasks.
 
 ## Let the tasks use the stock
 

@@ -1,4 +1,4 @@
-{% load i18n %}{# Main navigation of signed-in pages (docs/adr/0017, 0104): To do, Home, "+", Stock and More, in the bar at the bottom of a phone and in the column on the left of a computer. The "+" is a link to the page of the sheet; with script, a dialog shows the same entries (static/js/add-sheet.js). #}
+{% load i18n %}{# Main navigation of signed-in pages (docs/adr/0017, 0104): To do, Home, "+", Stock and More, in the bar at the bottom of a phone and in the column on the left of a computer. Stock carries the count of what is to buy (docs/adr/0108), nothing at zero. The "+" is a link to the page of the sheet; with script, a dialog shows the same entries (static/js/add-sheet.js). #}
 <nav class="nav" aria-label="{% translate 'Main navigation' %}">
   <ul class="nav-list">
     <li>
@@ -19,9 +19,11 @@
       </li>
     {% endif %}
     <li>
-      <a class="nav-link" href="{{ stock_url }}"{% if nav_section == "stock" %} aria-current="page"{% endif %}>
-        {% include "components/icon.html" with name="stock" %}{% translate "Stock" %}
+      {% with to_buy=stock_to_buy_count %}
+      <a class="nav-link" href="{{ stock_url }}"{% if nav_section == "stock" %} aria-current="page"{% endif %}{% if to_buy %} aria-label="{% blocktranslate count number=to_buy %}Stock, {{ number }} to buy{% plural %}Stock, {{ number }} to buy{% endblocktranslate %}"{% endif %}>
+        {% include "components/icon.html" with name="stock" %}{% translate "Stock" %}{% if to_buy %}<span class="nav-count" aria-hidden="true">{% if to_buy > 99 %}99+{% else %}{{ to_buy }}{% endif %}</span>{% endif %}
       </a>
+      {% endwith %}
     </li>
     <li>
       <a class="nav-link" href="{% url 'more' %}"{% if nav_section == "more" %} aria-current="page"{% endif %}>

@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Stock opens on what to buy.** The [stock](../../../screens/stock.md) screen starts with a **To buy** section: the items at or below their threshold, those that a task due in the next 30 days needs more of than you have, and those you add by hand with **Something to restock** or **Add to To buy**. **Bought** puts the quantity into the stock and takes the item off the list (**Undo** takes it back; sent twice, it writes once). **Share the list** gives it as text to copy, and the **+** of a row in **All stock** adds the item. [Today](../../../screens/today.md) says when a task due this week lacks stock. It is not a shopping list: only stock items can be added. The **Stock** entry of the navigation shows how many items are to buy. The API gives `wanted_quantity`, and the update runs one migration."
+msgstr "**Le stock s'ouvre sur ce qu'il faut racheter.** L'écran [Stock](../../../screens/stock.md) commence par une section **À racheter** : les articles au seuil ou en dessous, ceux dont une tâche due dans les 30 prochains jours a besoin de plus que ce que vous avez, et ceux que vous ajoutez à la main avec **Un article à racheter** ou **Ajouter à la liste À racheter**. **Acheté** met la quantité en stock et retire l'article de la liste (**Annuler** la reprend ; envoyé deux fois, il n'écrit qu'une fois). **Partager la liste** la donne en texte à copier, et le **+** d'une ligne de **Tout le stock** ajoute l'article. [Aujourd'hui](../../../screens/today.md) dit quand une tâche due cette semaine manque de stock. Ce n'est pas une liste de courses : seuls des articles du stock peuvent y être ajoutés. L'entrée **Stock** de la navigation indique combien d'articles sont à racheter. L'API donne `wanted_quantity`, et la mise à jour exécute une migration."
+

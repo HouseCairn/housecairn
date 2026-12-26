@@ -247,6 +247,28 @@
   background: var(--hc-color-sand-soft);
 }
 
+/* The count on Stock (templates/shell/navigation.html): a small pill over the corner of the icon
+   on a phone, at the end of the row in the column of a computer. Hidden from screen readers,
+   the name of the link says it. */
+.nav-link {
+  position: relative;
+}
+
+.nav-count {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 4px);
+  min-width: 1.25rem;
+  padding: 0 4px;
+  border-radius: var(--hc-radius-pill);
+  background: var(--hc-color-primary);
+  color: var(--hc-color-text-inverse);
+  font-size: var(--hc-font-size-2xs);
+  font-weight: var(--hc-font-weight-bold);
+  line-height: 1.25rem;
+  text-align: center;
+}
+
 .nav-link[aria-current="page"] {
   color: var(--hc-color-primary);
   font-weight: var(--hc-font-weight-heavy);
@@ -514,6 +536,11 @@
 
   .nav-link[aria-current="page"] {
     background: var(--hc-color-sage-soft);
+  }
+
+  .nav-count {
+    position: static;
+    margin-left: auto;
   }
 
   /* In the column the "+" is an entry like the others, with its label. */

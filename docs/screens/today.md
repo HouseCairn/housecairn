@@ -6,6 +6,10 @@ it, with several homes on the [current home](my-home.md#the-current-home) or on 
 homes together. **To do** is
 also linked from the [task list](tasks.md).
 
+When a task due within 7 days lists a [stock item](stock.md) that is not in stock enough, a line
+above the tasks says it (*2 stock items to buy before “Change the filter”*) and **To buy** opens
+the [stock](stock.md) on that section.
+
 The page is made of sections, in this order:
 
 - **Overdue**: the arrears, oldest first, whatever the layout you chose. They are
