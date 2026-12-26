@@ -765,6 +765,10 @@ msgid "Interval from: %(title)s, %(url)s"
 msgstr "Intervalle d'après : %(title)s, %(url)s"
 
 #, python-format
+msgid "Source read on %(date)s."
+msgstr "Source consultée le %(date)s."
+
+#, python-format
 msgid "Every day"
 msgid_plural "Every %(n)d days"
 msgstr[0] "Tous les jours"
@@ -1301,6 +1305,10 @@ msgstr "Ajouter des tâches courantes"
 
 msgid "Tick the tasks to add. You can edit them later."
 msgstr "Cochez les tâches à ajouter. Vous pourrez les modifier ensuite."
+
+#, python-format
+msgid "legal obligation in %(region)s"
+msgstr "obligation légale en %(region)s"
 
 #, python-format
 msgid "rule of %(region)s"
