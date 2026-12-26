@@ -227,6 +227,7 @@ def my_home(user: User, homes: Iterable[Home], *, day: datetime.date | None = No
         warranties = list(
             Item.objects.filter(
                 home=home,
+                retired_on__isnull=True,
                 warranty_ends_on__gte=day,
                 warranty_ends_on__lte=day + datetime.timedelta(days=WARRANTY_REMINDER_DAYS),
             )

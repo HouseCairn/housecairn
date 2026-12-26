@@ -173,6 +173,19 @@ class TestReplace:
         assert len(history_of(alice_home, new)) == 2
         assert len(history_of(alice_home, owner_item)) == 1
 
+    def test_a_finished_one_off_task_shows_in_the_history_of_the_new_item(
+        self, alice: User, alice_home: Home, owner_room: Room, owner_item: Item
+    ) -> None:
+        once = task_services.create_task(
+            alice, alice_home, title="Bleed it", room=owner_room, item=owner_item
+        )
+        occurrence = task_services.open_occurrence_of(once)
+        assert occurrence is not None
+        task_services.complete(alice, occurrence)
+        new = services.replace_item(alice, owner_item, name="New boiler")
+        assert history_of(alice_home, new) == ["Bleed it"]
+        assert history_of(alice_home, owner_item) == ["Bleed it"]
+
     def test_a_chain_of_two_replacements_tells_it_all_to_the_last(
         self,
         alice: User,
@@ -224,6 +237,20 @@ class TestRetired:
             "Boiler",
             "New boiler",
         ]
+
+    def test_the_warranty_reminders_leave_it_out(
+        self, alice: User, alice_home: Home, owner_item: Item
+    ) -> None:
+        today = task_services.today()
+        services.update_item(
+            alice, owner_item, warranty_ends_on=today + datetime.timedelta(days=10)
+        )
+        (digest,) = agenda.my_home(alice, [alice_home], day=today)
+        assert [i.name for i in digest.warranties] == ["Boiler"]
+        new = services.replace_item(alice, owner_item, name="New boiler")
+        services.update_item(alice, new, warranty_ends_on=today + datetime.timedelta(days=20))
+        (digest,) = agenda.my_home(alice, [alice_home], day=today)
+        assert [i.name for i in digest.warranties] == ["New boiler"]
 
     def test_the_room_sheet_leaves_it_out(
         self, signed_in: Client, alice: User, alice_home: Home, owner_room: Room, owner_item: Item
