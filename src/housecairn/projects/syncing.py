@@ -3,7 +3,7 @@
 from typing import Any
 
 from housecairn.projects.changelog import NOT_CARRIED
-from housecairn.projects.models import ProjectFile, ProjectLink
+from housecairn.projects.models import Project, ProjectFile, ProjectLink, ProjectTask
 from housecairn.sync import files, rows
 
 
@@ -13,7 +13,9 @@ def project_file(stored: ProjectFile) -> dict[str, Any]:
 
 
 def register() -> None:
-    # Where the reading of a link's page stands is not data of the home (docs/adr/0070).
+    # The reception of the works is not data of the protocol (docs/adr/0111).
+    rows.register(Project, rows.Spec(skip=NOT_CARRIED["projects.project"]))
+    rows.register(ProjectTask, rows.Spec(skip=NOT_CARRIED["projects.projecttask"]))
     rows.register(ProjectLink, rows.Spec(skip=NOT_CARRIED["projects.projectlink"]))
     rows.register(
         ProjectFile,

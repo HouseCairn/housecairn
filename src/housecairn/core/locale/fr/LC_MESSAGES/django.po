@@ -271,6 +271,15 @@ msgstr "Modifier l'équipement"
 msgid "Replace the item"
 msgstr "Remplacer l'équipement"
 
+msgid "Details of the home"
+msgstr "Détails du logement"
+
+msgid "Add a diagnostic"
+msgstr "Ajouter un diagnostic"
+
+msgid "Edit the diagnostic"
+msgstr "Modifier le diagnostic"
+
 msgid "Add a stock item"
 msgstr "Ajouter un article"
 

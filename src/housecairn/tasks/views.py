@@ -987,6 +987,8 @@ class AttachmentAddView(HomeTasksMixin, FormView[Any]):
         if "item_id" in self.kwargs:
             item = get_object_or_404(services.items_for_forms(self.home), id=self.kwargs["item_id"])
             return None, item, None
+        if "task_id" not in self.kwargs:
+            return None, None, None  # the home itself
         task = self.get_task()
         occurrence = self.get_occurrence() if "occurrence_id" in self.kwargs else None
         return task, None, occurrence
@@ -996,7 +998,8 @@ class AttachmentAddView(HomeTasksMixin, FormView[Any]):
         task, item, _occurrence = self.target
         if item is not None:
             return _item_url(self.home, item), item.name
-        task = cast(Task, task)
+        if task is None:
+            return reverse("homes:detail", kwargs={"home_id": self.home.id}), self.home.name
         return _url("detail", home_id=self.home.id, task_id=task.id), task.title
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
@@ -1086,7 +1089,7 @@ class AttachmentDeleteView(HomeTasksMixin, View):
         elif attachment.item is not None:
             default = _item_url(self.home, attachment.item)
         else:
-            default = _url("today", home_id=self.home.id)
+            default = reverse("homes:detail", kwargs={"home_id": self.home.id})
         return redirect(navigation.back_url(request, default))
 
 

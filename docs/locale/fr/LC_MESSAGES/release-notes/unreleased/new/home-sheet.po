@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**The sheet of the home.** [The page of the home](../../../screens/home.md) now says what the home is: the type, the year built, the floor area, the heating, the hot water, the sewage, a pool, and where to cut the water, the gas and the power ([Details of the home](../../../screens/home-details.md)). What you say becomes **suggested tasks** (a pellet stove, a septic tank, a pool), added in one press. The property diagnostics (DPE, electrical and gas installation) are listed with the day each runs out and an optional reminder ([Diagnostics](../../../screens/home-diagnostics.md)), and the papers of the home itself, such as a report, now have a place on the page. The archive, the restore and the API carry the new fields; nothing is asked on a first use."
+msgstr "**La fiche du logement.** [La page du logement](../../../screens/home.md) dit maintenant ce qu'est le logement : le type, l'année de construction, la surface, le chauffage, l'eau chaude, l'assainissement, une piscine, et où couper l'eau, le gaz et le courant ([Détails du logement](../../../screens/home-details.md)). Ce que vous dites devient des **tâches suggérées** (un poêle à granulés, une fosse septique, une piscine), ajoutées d'une pression. Les diagnostics du logement (DPE, installation électrique et de gaz) sont listés avec le jour où chacun expire et un rappel facultatif ([Diagnostics](../../../screens/home-diagnostics.md)), et les papiers du logement lui-même, comme un rapport, ont désormais une place sur la page. L'archive, la restauration et l'API portent les nouveaux champs ; rien n'est demandé à la première utilisation."
+

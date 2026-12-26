@@ -12,7 +12,7 @@ from django.utils import timezone
 from housecairn.accounts.models import User
 from housecairn.calendar import feeds
 from housecairn.events.models import Event
-from housecairn.homes import exports
+from housecairn.homes import diagnostics, exports
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
 from housecairn.labels import services as label_services
@@ -144,6 +144,14 @@ def fill_home(owner: User, member: User, home: Home) -> dict[str, Any]:
         home=home, project=project, url="https://example.com/idea", title="Idea"
     )
     project_services.add_task(owner, project, title="Sand the walls", room=other_room)
+    project_services.receive_works(
+        owner,
+        project,
+        received_on=datetime.date.today(),
+        insurer="Mutual A",
+        terms=[10],  # the only one that never ends before the test does
+        attestation=upload(PDF, "attestation.pdf", "application/pdf"),
+    )
     project_services.set_envelope(owner, home, year=2026, amount=Decimal("3000.00"))
     label, _created = label_services.create_label(owner, home, kind="room", target_id=room.id)
     revoked, _created = label_services.create_label(owner, home, kind="item", target_id=item.id)
@@ -155,6 +163,10 @@ def fill_home(owner: User, member: User, home: Home) -> dict[str, Any]:
         home=home, kind="water-leak", payload={"sensor": "sink"}, received_by=owner
     )
     feeds.create_feed(owner, home)
+    home_services.update_home(
+        owner, home, dwelling="house", built_year=1987, heating="pellets", has_pool=True
+    )
+    diagnostics.create_diagnostic(owner, home, kind="dpe", done_on=datetime.date(2026, 1, 10))
     home_services.invite(owner, home, email="new@example.com", role="member", delivery=NO_DELIVERY)
     return {
         "room": room,

@@ -25,6 +25,27 @@ urlpatterns = [
     path("current/", views.CurrentHomeView.as_view(), name="current"),
     path("<uuid:home_id>/", views.HomeDetailView.as_view(), name="detail"),
     path("<uuid:home_id>/edit/", views.HomeEditView.as_view(), name="edit"),
+    path("<uuid:home_id>/details/", views.HomeDetailsEditView.as_view(), name="details"),
+    path(
+        "<uuid:home_id>/suggestions/<slug:equipment>/add/",
+        views.SuggestionAddView.as_view(),
+        name="suggestion-add",
+    ),
+    path(
+        "<uuid:home_id>/diagnostics/new/",
+        views.DiagnosticCreateView.as_view(),
+        name="diagnostic-create",
+    ),
+    path(
+        "<uuid:home_id>/diagnostics/<uuid:diagnostic_id>/edit/",
+        views.DiagnosticEditView.as_view(),
+        name="diagnostic-edit",
+    ),
+    path(
+        "<uuid:home_id>/diagnostics/<uuid:diagnostic_id>/delete/",
+        views.DiagnosticDeleteView.as_view(),
+        name="diagnostic-delete",
+    ),
     path("<uuid:home_id>/household/", views.HouseholdView.as_view(), name="household"),
     path("restore/", views.HomeRestoreView.as_view(), name="restore"),
     path("<uuid:home_id>/export/", views.HomeExportView.as_view(), name="export"),

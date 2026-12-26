@@ -9,10 +9,22 @@
   {% else %}
     {% url 'projects:list' home_id=home.id as parent %}{% back_link parent %}
     <h1>{% translate "Add a project" %}</h1>
+    {% if start %}
+      <p class="prose">{% blocktranslate with name=start.name %}These tasks are planned with the project “{{ name }}”:{% endblocktranslate %}</p>
+      <ul>{% for step in start.steps %}<li>{{ step.title }}</li>{% endfor %}</ul>
+    {% else %}
+      <details class="button-details">
+        <summary class="button button-secondary button-block">{% translate "Start from a template" %}</summary>
+        <ul class="card-list">
+          {% for offered, url in starts %}<li><a class="row" href="{{ url }}"><span class="row-body"><span class="row-title">{{ offered.name }}</span><span class="row-text">{{ offered.goal }}</span></span>{% include "components/icon.html" with name="chevron" class="chevron" %}</a></li>{% endfor %}
+        </ul>
+      </details>
+    {% endif %}
   {% endif %}
   <form method="post" class="card" novalidate>
     {% csrf_token %}{% currency_in_fields form home.currency %}
     {% next_field %}
+    {% if start %}<input type="hidden" name="start" value="{{ start.slug }}">{% endif %}
     {% include "components/form_errors.html" with form=form only %}
     {% include "tasks/_field.html" with field=form.title %}
     {% include "tasks/_field.html" with field=form.goal %}

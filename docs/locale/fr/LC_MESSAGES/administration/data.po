@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Export and deletion"
 msgstr "Export et suppression"
@@ -97,8 +97,8 @@ msgstr "Sections"
 msgid "`homes`"
 msgstr "`homes`"
 
-msgid "`home` (id, name, currency, hemisphere, sign-in requirement, second factor requirement, `archived_at`, dates), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link)."
-msgstr "`home` (identifiant, nom, devise, hémisphère, exigence de connexion, exigence de second facteur, `archived_at`, dates), `people`, `members` (personne et rôle) et `pending_invitations` (adresse, rôle, dates ; jamais le lien)."
+msgid "`home` (id, name, currency, hemisphere, the [sheet](../screens/home.md) of the home, sign-in requirement, second factor requirement, `archived_at`, dates), `diagnostics` (type, name, date, result), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link)."
+msgstr "`home` (identifiant, nom, devise, hémisphère, la [fiche](../screens/home.md#the-sheet-of-the-home) du logement, exigence de connexion, exigence de second facteur, `archived_at`, dates), `diagnostics` (type, nom, date, résultat), `people`, `members` (personne et rôle) et `pending_invitations` (adresse, rôle, dates ; jamais le lien)."
 
 msgid "`events`"
 msgstr "`events`"
@@ -127,8 +127,8 @@ msgstr "`contractors`, `tasks`, `task_materials`, `occurrences` (l'historique : 
 msgid "`projects`"
 msgstr "`projects`"
 
-msgid "`projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes."
-msgstr "`projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. L'engagé d'une ligne est la somme de ses devis acceptés."
+msgid "`projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes. A project holds the reception of its works (`received_on`, `warranty_insurer`, `attestation`: a paper of the home, in `attachments`), and a task of a project the term of the warranty it reminds of (`warranty_years`)."
+msgstr "`projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. L'engagé d'une ligne est la somme de ses devis acceptés. Un projet contient la réception de ses travaux (`received_on`, `warranty_insurer`, `attestation` : un papier du logement, dans `attachments`), et une tâche d'un projet la durée de la garantie qu'elle rappelle (`warranty_years`)."
 
 msgid "`calendar`"
 msgstr "`calendar`"
@@ -226,6 +226,27 @@ msgstr "toutes les versions, faites par la 0.6.0 ou avant"
 msgid "`false`"
 msgstr "`false`"
 
+msgid "`dwelling`, `heating`, `hot_water`, `sewage`, `water_shutoff`, `gas_shutoff`, `electricity_panel`, `emergency_notes`"
+msgstr "`dwelling`, `heating`, `hot_water`, `sewage`, `water_shutoff`, `gas_shutoff`, `electricity_panel`, `emergency_notes`"
+
+msgid "every version, made by 0.7.0 or earlier"
+msgstr "toutes les versions, faites par la 0.7.0 ou avant"
+
+msgid "empty"
+msgstr "vide"
+
+msgid "`built_year`, `floor_area`"
+msgstr "`built_year`, `floor_area`"
+
+msgid "the same"
+msgstr "les mêmes"
+
+msgid "`null`"
+msgstr "`null`"
+
+msgid "`has_pool`"
+msgstr "`has_pool`"
+
 msgid "`stock_items`"
 msgstr "`stock_items`"
 
@@ -234,9 +255,6 @@ msgstr "`unit_price`"
 
 msgid "versions 2 and 3 made before 0.3.0"
 msgstr "versions 2 et 3 faites avant la 0.3.0"
-
-msgid "`null`"
-msgstr "`null`"
 
 msgid "`wanted_quantity`"
 msgstr "`wanted_quantity`"
@@ -253,14 +271,8 @@ msgstr "`ean`, `warranty_provider`, `warranty_provider_name`"
 msgid "versions 2 and 3; optional in every version (an archive of 0.4.0 or later always has them)"
 msgstr "versions 2 et 3 ; facultatifs dans toutes les versions (une archive de la 0.4.0 ou d'après les a toujours)"
 
-msgid "empty"
-msgstr "vide"
-
 msgid "`warranty_duration_unit`"
 msgstr "`warranty_duration_unit`"
-
-msgid "the same"
-msgstr "les mêmes"
 
 msgid "`\"year\"`"
 msgstr "`\"year\"`"
@@ -270,9 +282,6 @@ msgstr "`purchased_on`, `warranty_duration`, `warranty_starts_on`"
 
 msgid "`purchase_price`, `retired_on`, `replaced_by`"
 msgstr "`purchase_price`, `retired_on`, `replaced_by`"
-
-msgid "every version, made by 0.7.0 or earlier"
-msgstr "toutes les versions, faites par la 0.7.0 ou avant"
 
 msgid "`purchase_place`"
 msgstr "`purchase_place`"
@@ -549,14 +558,8 @@ msgstr "Les données supprimées restent dans les sauvegardes jusqu'à leur expi
 #~ msgid "`id`, `name`, `kind`, `position`, `notes`, `created_at` of each room, and its `memory` (paint colour, brand, reference, batch, `paint_article` (a stock item id or `null`), floor and wall covering, memory notes)."
 #~ msgstr "`id`, `name`, `kind`, `position`, `notes`, `created_at` de chaque pièce, et sa `memory` (couleur, marque, référence et lot de la peinture, `paint_article` (l'identifiant d'un article ou `null`), revêtement de sol et de mur, notes de mémoire)."
 
-#~ msgid "`items`"
-#~ msgstr "`items`"
-
 #~ msgid "`id`, `room`, `name`, `kind`, `brand`, `model`, `serial_number`, `installed_on`, `warranty_ends_on`, `contract_provider`, `contract_number`, `contract_url`, `links`, `notes`, `created_at` of each item."
 #~ msgstr "`id`, `room`, `name`, `kind`, `brand`, `model`, `serial_number`, `installed_on`, `warranty_ends_on`, `contract_provider`, `contract_number`, `contract_url`, `links`, `notes`, `created_at` de chaque élément."
-
-#~ msgid "`photos`"
-#~ msgstr "`photos`"
 
 #~ msgid "`id`, `room` or `item`, `category`, `caption`, `content_type`, `size_bytes`, `width`, `height`, `created_at`, and `file`, the path of the photo in the archive (`files/photos/<id>.<extension>`, or `null` if the file is missing)."
 #~ msgstr "`id`, `room` ou `item`, `category`, `caption`, `content_type`, `size_bytes`, `width`, `height`, `created_at`, et `file`, le chemin de la photo dans l'archive (`files/photos/<id>.<extension>`, ou `null` si le fichier manque)."
@@ -587,9 +590,6 @@ msgstr "Les données supprimées restent dans les sauvegardes jusqu'à leur expi
 
 #~ msgid "`id`, `task`, `article`, `quantity`, `created_at`: the stock items each task needs."
 #~ msgstr "`id`, `task`, `article`, `quantity`, `created_at` : les articles dont chaque tâche a besoin."
-
-#~ msgid "`stock_draws`"
-#~ msgstr "`stock_draws`"
 
 #~ msgid "`id`, `occurrence`, `article`, `wanted`, `drawn`, `created_at`: what each closed occurrence took from the stock."
 #~ msgstr "`id`, `occurrence`, `article`, `wanted`, `drawn`, `created_at` : ce que chaque occurrence close a pris dans le stock."
@@ -665,4 +665,3 @@ msgstr "Les données supprimées restent dans les sauvegardes jusqu'à leur expi
 
 #~ msgid "Version 1 archives (a single `export.json`, before this version) cannot be restored: export the home again."
 #~ msgstr "Les archives de version 1 (un seul `export.json`, avant cette version) ne peuvent pas être restaurées : exportez de nouveau le logement."
-

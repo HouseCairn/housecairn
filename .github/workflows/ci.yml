@@ -89,13 +89,14 @@ jobs:
           tests/test_redirects.py tests/test_security.py tests/test_export_jobs.py
           tests/test_stock_to_buy.py
           tests/test_restore_security.py tests/test_csv_export.py tests/test_ingress_app.py
-          tests/test_back_links_more.py tests/test_item_life.py
+          tests/test_back_links_more.py tests/test_item_life.py tests/test_home_sheet.py
           tests/test_csv_import.py
           tests/test_task_templates.py tests/test_api_guide.py
           tests/test_token_sso.py
           tests/test_budget_task_plans.py
           tests/test_onboarding.py
           tests/test_papers.py
+          tests/test_project_reception.py
 
   tests-postgresql:
     name: Tests (PostgreSQL)

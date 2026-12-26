@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Logs"
 msgstr "Journaux"
@@ -412,6 +412,24 @@ msgstr "`item.replaced`"
 msgid "An item was replaced by a new one and retired: its title."
 msgstr "Un élément a été remplacé par un nouveau et retiré : son titre."
 
+msgid "`diagnostic.created`"
+msgstr "`diagnostic.created`"
+
+msgid "A property diagnostic was added: its title."
+msgstr "Un diagnostic du logement a été ajouté : son titre."
+
+msgid "`diagnostic.updated`"
+msgstr "`diagnostic.updated`"
+
+msgid "A property diagnostic changed: its title and the names of the changed fields."
+msgstr "Un diagnostic du logement a changé : son titre et les noms des champs modifiés."
+
+msgid "`diagnostic.deleted`"
+msgstr "`diagnostic.deleted`"
+
+msgid "A property diagnostic was deleted: its title."
+msgstr "Un diagnostic du logement a été supprimé : son titre."
+
 msgid "`contractor.created`"
 msgstr "`contractor.created`"
 
@@ -552,6 +570,24 @@ msgstr "`project.deleted`"
 
 msgid "A project was deleted: its title."
 msgstr "Un projet a été supprimé : son titre."
+
+msgid "`project.received`"
+msgstr "`project.received`"
+
+msgid "The reception of the works of a project was recorded or corrected: the title of the project, not the insurer."
+msgstr "La réception des travaux d'un projet a été enregistrée ou corrigée : le titre du projet, pas l'assureur."
+
+msgid "`project.reception_removed`"
+msgstr "`project.reception_removed`"
+
+msgid "The reception of the works of a project was taken back: the title of the project."
+msgstr "La réception des travaux d'un projet a été annulée : le titre du projet."
+
+msgid "`project.from_template`"
+msgstr "`project.from_template`"
+
+msgid "A project was made from a template (moving in, preparing a sale): its title."
+msgstr "Un projet a été créé à partir d'un modèle (emménager, préparer une vente) : son titre."
 
 msgid "`project.task_added`"
 msgstr "`project.task_added`"

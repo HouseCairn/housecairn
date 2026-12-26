@@ -52,7 +52,7 @@ from django.utils.translation import gettext as _
 from housecairn.core.text import without_control_characters
 from housecairn.homes import archive_versions, exports, quotas, services
 from housecairn.homes.exports import FileSpec, Section
-from housecairn.homes.models import Home, Membership, Role
+from housecairn.homes.models import DETAIL_FIELDS, Home, Membership, Role
 from housecairn.sync import clock
 from housecairn.sync import ids as sync_ids
 from housecairn.sync import rows as sync_rows
@@ -771,6 +771,16 @@ def _home_values(document: dict[str, Any], version: int) -> tuple[uuid.UUID, dic
         )
     except (ValueError, TypeError):
         raise _bad("home", 0, "requires_second_factor") from None
+    # The sheet of the home (docs/adr/0109) came after format 4 as well: an archive made before
+    # has none of it, and its home has an empty sheet, as the migration left every home.
+    for name in DETAIL_FIELDS:
+        field = fields[name]
+        empty: Any = False if isinstance(field, models.BooleanField) else None if field.null else ""
+        try:
+            values[name] = _parse(field, raw.get(name, empty))
+            _validate(field, values[name])
+        except (ValueError, TypeError, ValidationError):
+            raise _bad("home", 0, name) from None
     try:
         home_id = uuid.UUID(str(raw.get("id")))
     except ValueError:
@@ -829,7 +839,8 @@ def _write(home: Home, prepared: list[Prepared], archive: Archive, written: list
                 [p.instance for p in stamped], list(stamped[0].stamps), batch_size=500
             )
         # The change log of the new home: every field of every row, whatever its application.
-        sync_rows.record_created(p.instance for p in group)
+        if section.synced:
+            sync_rows.record_created(p.instance for p in group)
         for relation in section.many_to_many():
             through: Any = relation.remote_field.through
             source = relation.m2m_field_name()

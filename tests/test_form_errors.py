@@ -224,6 +224,11 @@ CASES: list[Case] = [
         lambda c: reverse("projects:quote-create", args=[c["home"].id, c["project"].id]),
         {"contractor_name": ""},
     ),
+    (
+        "reception",
+        lambda c: reverse("projects:reception", args=[c["home"].id, c["project"].id]),
+        {"received_on": ""},
+    ),
     ("envelope", lambda c: reverse("projects:envelope", args=[c["home"].id]), {"amount": "x"}),
     ("article-create", lambda c: reverse("stock:create", args=[c["home"].id]), {"name": ""}),
     (
@@ -239,6 +244,16 @@ CASES: list[Case] = [
     ("report-create", lambda c: reverse("reports:create", args=[c["home"].id]), {"title": ""}),
     ("home-create", lambda c: reverse("homes:create"), {"name": ""}),
     ("home-edit", lambda c: reverse("homes:edit", args=[c["home"].id]), {"name": ""}),
+    (
+        "home-details",
+        lambda c: reverse("homes:details", args=[c["home"].id]),
+        {"built_year": "12", "heating": "nuclear"},
+    ),
+    (
+        "diagnostic-create",
+        lambda c: reverse("homes:diagnostic-create", args=[c["home"].id]),
+        {"kind": "other", "done_on": "2026-01-01"},
+    ),
     (
         "home-start",
         lambda c: reverse("homes:start"),
@@ -547,6 +562,8 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     "apitokens/consent.html": ["app-consent"],
     "homes/delete.html": ["home-delete"],
     "homes/home_form.html": ["home-create", "home-edit"],
+    "homes/details_form.html": ["home-details"],
+    "homes/diagnostic_form.html": ["diagnostic-create"],
     "homes/onboarding_name.html": ["home-start"],
     "homes/onboarding_rooms.html": ["home-start-rooms"],
     "homes/onboarding_equipment.html": ["home-start-equipment"],
@@ -571,6 +588,7 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     ],
     "projects/project_form.html": ["project-create", "project-edit-folded"],
     "projects/quote_form.html": ["quote-create"],
+    "projects/reception_form.html": ["reception"],
     "reports/report_form.html": ["report-create"],
     "rooms/item_form.html": ["item-create", "item-edit"],
     "rooms/item_replace.html": ["item-replace"],

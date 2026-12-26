@@ -1,0 +1,98 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Details of the home"
+msgstr "Détails du logement"
+
+msgid "The form of the sheet of the home, at `/h/<home id>/details/`, opened by **Details of the home** under Settings on the [page of the home](home.md). Managers and members only; a view-only member reads the sheet and has no form. Everything is optional: a field left empty says nothing, and nothing is asked of you on a first use."
+msgstr "Le formulaire de la fiche du logement, sur `/h/<home id>/details/`, ouvert par **Détails du logement** sous Réglages sur la [page du logement](home.md). Gestionnaires et membres seulement ; un membre en consultation lit la fiche et n'a pas de formulaire. Tout est facultatif : un champ laissé vide ne dit rien, et rien ne vous est demandé à la première utilisation."
+
+msgid "Field"
+msgstr "Champ"
+
+msgid "Content"
+msgstr "Contenu"
+
+msgid "Type of home"
+msgstr "Type de logement"
+
+msgid "House or Flat. A house suggests its gutters."
+msgstr "Maison ou Appartement. Une maison suggère ses gouttières."
+
+msgid "Year built"
+msgstr "Année de construction"
+
+msgid "A year from 1000."
+msgstr "Une année à partir de 1000."
+
+msgid "Floor area (m²)"
+msgstr "Surface (m²)"
+
+msgid "A whole number from 1."
+msgstr "Un nombre entier à partir de 1."
+
+msgid "**Heating, water and pool**, folded, opens when one of its fields has a value."
+msgstr "**Chauffage, eau et piscine**, replié, s'ouvre quand l'un de ses champs a une valeur."
+
+msgid "Heating"
+msgstr "Chauffage"
+
+msgid "Gas, Oil, Electric, Heat pump, Wood, Pellets, District heating or Other."
+msgstr "Gaz, Fioul, Électrique, Pompe à chaleur, Bois, Granulés, Chauffage urbain ou Autre."
+
+msgid "Hot water"
+msgstr "Eau chaude"
+
+msgid "Electric tank, Gas, Heat pump, Solar, With the heating or Other."
+msgstr "Ballon électrique, Gaz, Pompe à chaleur, Solaire, Avec le chauffage ou Autre."
+
+msgid "Sewage"
+msgstr "Assainissement"
+
+msgid "Mains, Septic tank, Micro-station or Other."
+msgstr "Tout-à-l'égout, Fosse septique, Micro-station ou Autre."
+
+msgid "Swimming pool"
+msgstr "Piscine"
+
+msgid "Ticked when the home has one."
+msgstr "Cochée quand le logement en a une."
+
+msgid "Each answer that names a piece of equipment of the library becomes a suggestion on the page of the home: gas or oil heating, a boiler; wood, a fireplace; pellets, a pellet stove; a heat pump, its upkeep; an electric or gas hot water supply, a water heater; a heat pump for hot water, its upkeep; a septic tank or a micro-station, its inspection; a pool, its season. Electric heating, solar water, district heating and Other suggest nothing."
+msgstr "Chaque réponse qui désigne un équipement de la bibliothèque devient une suggestion sur la page du logement : chauffage au gaz ou au fioul, une chaudière ; bois, une cheminée ; granulés, un poêle à granulés ; une pompe à chaleur, son entretien ; une eau chaude électrique ou au gaz, un chauffe-eau ; une pompe à chaleur pour l'eau chaude, son entretien ; une fosse septique ou une micro-station, son contrôle ; une piscine, sa saison. Le chauffage électrique, l'eau solaire, le chauffage urbain et Autre ne suggèrent rien."
+
+msgid "**In an emergency**, folded:"
+msgstr "**En cas d'urgence**, replié :"
+
+msgid "Water shut-off, Gas shut-off, Electricity panel"
+msgstr "Arrêt de l'eau, Arrêt du gaz, Tableau électrique"
+
+msgid "Where it is, in a few words (120 characters)."
+msgstr "Où il se trouve, en quelques mots (120 caractères)."
+
+msgid "Emergency notes"
+msgstr "Consignes d'urgence"
+
+msgid "What a neighbour or a sitter should read first (500 characters)."
+msgstr "Ce qu'un voisin ou une baby-sitter doit lire en premier (500 caractères)."
+
+msgid "**Save** goes back to the page of the home. The same fields are in the [API](../api/index.md), the [archive](../administration/data.md) and the restore of the home."
+msgstr "**Enregistrer** revient à la page du logement. Les mêmes champs sont dans l'[API](../api/index.md), l'[archive](../administration/data.md) et la restauration du logement."
+

@@ -92,6 +92,9 @@ The sentence shown for an entry is the one of `labels.py`. A sign-in with a seco
 | `item.updated` | home | An item changed: its title and the names of the changed fields. |
 | `item.deleted` | home | An item was deleted: its title. |
 | `item.replaced` | home | An item was replaced by a new one and retired: its title. |
+| `diagnostic.created` | home | A property diagnostic was added: its title. |
+| `diagnostic.updated` | home | A property diagnostic changed: its title and the names of the changed fields. |
+| `diagnostic.deleted` | home | A property diagnostic was deleted: its title. |
 | `contractor.created` | home | A contractor was added: its title. |
 | `contractor.updated` | home | A contractor changed: its title and the names of the changed fields. |
 | `contractor.deleted` | home | A contractor was deleted: its title. |
@@ -115,6 +118,9 @@ The sentence shown for an entry is the one of `labels.py`. A sign-in with a seco
 | `project.created` | home | A project was added: its title. |
 | `project.updated` | home | A project changed: its title and the names of the changed fields. |
 | `project.deleted` | home | A project was deleted: its title. |
+| `project.received` | home | The reception of the works of a project was recorded or corrected: the title of the project, not the insurer. |
+| `project.reception_removed` | home | The reception of the works of a project was taken back: the title of the project. |
+| `project.from_template` | home | A project was made from a template (moving in, preparing a sale): its title. |
 | `project.task_added` | home | A task was put in a project: the title of the project. |
 | `project.task_removed` | home | A task was taken out of a project: the title of the project. |
 | `budget_line.created` | home | A budget line was added to a project: the title of the project, not the amount. |

@@ -58,12 +58,12 @@ published with this documentation (the ones of [version 3](../_static/schemas/ho
 
 | Document | Sections |
 | --- | --- |
-| `homes` | `home` (id, name, currency, hemisphere, sign-in requirement, second factor requirement, `archived_at`, dates), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link). |
+| `homes` | `home` (id, name, currency, hemisphere, the [sheet](../screens/home.md) of the home, sign-in requirement, second factor requirement, `archived_at`, dates), `diagnostics` (type, name, date, result), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link). |
 | `events` | `events` received, without the token they came with. |
 | `rooms` | `rooms` (with the room memory), `items`, `photos`. |
 | `stock` | `stock_items`, `stock_suppliers`, `stock_movements`. The quantity in stock is the sum of the movements. |
 | `tasks` | `contractors`, `tasks`, `task_materials`, `occurrences` (the history: done, skipped, planned), `stock_draws`, `attachments`. |
-| `projects` | `projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes. |
+| `projects` | `projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes. A project holds the reception of its works (`received_on`, `warranty_insurer`, `attestation`: a paper of the home, in `attachments`), and a task of a project the term of the warranty it reminds of (`warranty_years`). |
 | `calendar` | `calendar_feeds`: that a feed exists and when; never its address or the digest of its secret. |
 | `labels` | `labels`: the `code` an active QR label carries, so that the stickers still open the right page after a restore; `null` for a revoked one. |
 | `reports` | `reports`, with their photo. |
@@ -105,6 +105,9 @@ instance that is upgraded, so that a restored archive holds what that instance w
 | Section | Field | Missing from | Value when missing |
 | --- | --- | --- | --- |
 | `home` | `requires_second_factor` | every version, made by 0.6.0 or earlier | `false` |
+| `home` | `dwelling`, `heating`, `hot_water`, `sewage`, `water_shutoff`, `gas_shutoff`, `electricity_panel`, `emergency_notes` | every version, made by 0.7.0 or earlier | empty |
+| `home` | `built_year`, `floor_area` | the same | `null` |
+| `home` | `has_pool` | the same | `false` |
 | `stock_items` | `unit_price` | versions 2 and 3 made before 0.3.0 | `null` |
 | `stock_items` | `wanted_quantity` | every version, made before the release that adds it | `null` |
 | `items` | `ean`, `warranty_provider`, `warranty_provider_name` | versions 2 and 3; optional in every version (an archive of 0.4.0 or later always has them) | empty |

@@ -13,14 +13,52 @@
       <div><dt>{% translate "Your role" %}</dt><dd>{{ role.label }}</dd></div>
       <div><dt>{% translate "Currency" %}</dt><dd>{{ home.currency }}</dd></div>
       <div><dt>{% translate "Hemisphere" %}</dt><dd>{{ home.get_hemisphere_display }}</dd></div>
+      {# The sheet of the home: only what was said (docs/adr/0109). #}
+      {% for label, value in facts %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
     </dl>
   </section>
+  {% if suggestions %}
+    <h2>{% translate "Suggested tasks" %}</h2>
+    <ul class="card-list">
+      {% for suggestion in suggestions %}
+        <li>
+          <span class="row">
+            <span class="row-body">
+              <span class="row-title">{{ suggestion.name }}</span>
+              <span class="row-text">{{ suggestion.reason }} · {% blocktranslate count counter=suggestion.tasks %}{{ counter }} task{% plural %}{{ counter }} tasks{% endblocktranslate %}</span>
+            </span>
+          </span>
+          <form method="post" class="row-actions" action="{% url_with_next 'homes:suggestion-add' home_id=home.id equipment=suggestion.equipment_id %}">
+            {% csrf_token %}
+            <button type="submit" class="button-secondary button-small">{% translate "Add" %}<span class="visually-hidden"> {{ suggestion.name }}</span></button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if emergency %}
+    <h2>{% translate "In an emergency" %}</h2>
+    <section class="card">
+      <dl class="facts">
+        {% for label, value in emergency %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+      </dl>
+    </section>
+  {% endif %}
+  {% include "homes/_diagnostics.html" %}
+  {% load tasks_extras %}{% include "homes/_papers.html" %}
   <h2>{% translate "Settings" %}</h2>
   <div class="list">
     {% if can_write %}
     <a class="row" href="{% url_with_next 'homes:edit' home_id=home.id %}">
       <span class="row-body">
         <span class="row-title">{% translate "Name, currency and hemisphere" %}</span>
+      </span>
+      {% include "components/icon.html" with name="chevron" class="chevron" %}
+    </a>
+    <a class="row" href="{% url_with_next 'homes:details' home_id=home.id %}">
+      <span class="row-body">
+        <span class="row-title">{% translate "Details of the home" %}</span>
+        <span class="row-text">{% translate "Year, heating, water shut-off" %}</span>
       </span>
       {% include "components/icon.html" with name="chevron" class="chevron" %}
     </a>

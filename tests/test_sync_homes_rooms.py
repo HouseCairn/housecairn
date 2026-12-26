@@ -58,6 +58,18 @@ def test_creating_a_home_records_its_fields_and_not_the_rule_of_the_instance(
         "currency": "GBP",
         "hemisphere": "south",
         "archived_at": None,
+        # The sheet of the home (docs/adr/0109): every column of a new row, empty.
+        "dwelling": "",
+        "built_year": None,
+        "floor_area": None,
+        "heating": "",
+        "hot_water": "",
+        "sewage": "",
+        "has_pool": False,
+        "water_shutoff": "",
+        "electricity_panel": "",
+        "gas_shutoff": "",
+        "emergency_notes": "",
     }
     assert change.pos == 1
 

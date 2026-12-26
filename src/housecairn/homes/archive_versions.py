@@ -156,6 +156,13 @@ _ADDED_IN_4: dict[str, dict[str, Fill]] = {
         "kind": _constant(""),
         "paperless_id": _constant(None),
     },
+    # projects 0006_reception_of_works (docs/adr/0111): works not received yet
+    "projects": {
+        "received_on": _constant(None),
+        "warranty_insurer": _constant(""),
+        "attestation": _constant(None),
+    },
+    "project_tasks": {"warranty_years": _constant(None)},
 }
 
 _ADDED_IN_3: dict[str, dict[str, Fill]] = {
@@ -170,7 +177,16 @@ _ADDED_IN_2: dict[str, dict[str, Fill]] = {
 }
 
 # The order of the fills: the stock items before the tasks, whose fills read their price.
-_ORDER = ("items", "photos", "stock_items", "stock_draws", "occurrences", "attachments")
+_ORDER = (
+    "items",
+    "photos",
+    "stock_items",
+    "stock_draws",
+    "occurrences",
+    "attachments",
+    "projects",
+    "project_tasks",
+)
 
 
 def _merge(*tables: dict[str, dict[str, Fill]]) -> dict[str, dict[str, Fill]]:

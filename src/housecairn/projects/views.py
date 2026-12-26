@@ -9,7 +9,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.http.response import HttpResponseBase
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
@@ -25,7 +25,7 @@ from housecairn.homes import current
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
 from housecairn.homes.scoping import WebHomeScopedMixin
-from housecairn.projects import forms, services
+from housecairn.projects import forms, services, starts
 from housecairn.projects import links as link_services
 from housecairn.projects.files import file_response
 from housecairn.projects.models import (
@@ -294,17 +294,49 @@ class ProjectFormMixin(HomeProjectsMixin, FormView[forms.ProjectForm]):
 class ProjectCreateView(PrefillMixin, ProjectFormMixin):
     prefill_fields = ("title", "goal", "status", "rooms")
 
+    @cached_property
+    def start(self) -> starts.Start | None:
+        """The start chosen in the address (or kept by the form), if it is one we offer."""
+        source = self.request.POST if self.request.method == "POST" else self.request.GET
+        return starts.start_named(source.get("start"))
+
+    def get_initial(self) -> dict[str, Any]:
+        initial = super().get_initial()
+        if self.start is not None:
+            initial.setdefault("title", str(self.start.name))
+            initial.setdefault("goal", str(self.start.goal))
+        return initial
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        query = self.request.GET.copy()
+        query.pop("start", None)
+        offered = [
+            (start, f"?{urlencode({**query.dict(), 'start': start.slug})}")
+            for start in starts.STARTS
+        ]
+        return super().get_context_data(start=self.start, starts=offered, **kwargs)
+
     def form_valid(self, form: forms.ProjectForm) -> HttpResponse:
         data = self.values(form)
         budget = data.pop("budget", None)
         try:
-            project = services.create_project(
-                self.request.user,
-                self.home,
-                rooms=form.cleaned_data["rooms"],
-                budget=budget,
-                **data,
-            )
+            if self.start is None:
+                project = services.create_project(
+                    self.request.user,
+                    self.home,
+                    rooms=form.cleaned_data["rooms"],
+                    budget=budget,
+                    **data,
+                )
+            else:
+                project = services.create_project_from_start(
+                    self.request.user,
+                    self.home,
+                    self.start,
+                    rooms=form.cleaned_data["rooms"],
+                    budget=budget,
+                    **data,
+                )
         except ValidationError as exc:
             _form_errors(form, exc)
             return self.form_invalid(form)
@@ -381,6 +413,7 @@ class ProjectDetailView(HomeProjectsMixin, TemplateView):
                 polls_max=LINK_POLLS,
                 link_form=kwargs.pop("link_form", None) or forms.LinkForm(auto_id="id_link_%s"),
                 preview_enabled=link_services.preview_enabled(),
+                reception=services.reception_of(project),
             ),
             **kwargs,
         )
@@ -442,6 +475,89 @@ class ProjectDeleteView(ConfirmDeleteView):
         services.delete_project(self.request.user, target)
         messages.success(self.request, _("Project deleted."))
         return self.gone(reverse("projects:list", kwargs={"home_id": self.home.id}), *ids)
+
+
+# ---------- reception of the works ----------
+
+
+class ReceptionView(HomeProjectsMixin, FormView[forms.ReceptionForm]):
+    """Record, or correct, the reception of the works of a project (docs/adr/0111)."""
+
+    require_write = True
+    template_name = "projects/reception_form.html"
+    form_class = forms.ReceptionForm
+
+    def get_initial(self) -> dict[str, Any]:
+        project = self.get_project()
+        initial: dict[str, Any] = {}
+        if project.received_on is not None:
+            initial = {
+                "received_on": project.received_on,
+                "insurer": project.warranty_insurer,
+                "terms": list(
+                    ProjectTask.objects.filter(
+                        project=project,
+                        warranty_years__isnull=False,
+                        task__deleted_at__isnull=True,
+                    ).values_list("warranty_years", flat=True)
+                ),
+            }
+        return initial
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        project = self.get_project()
+        return super().get_context_data(
+            **self.page(
+                project=project,
+                attestation=services.attestation_of(project),
+                max_bytes=conf.photo_max_bytes(),
+            ),
+            **kwargs,
+        )
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        refused = _refuse_large(request)
+        if refused is not None:
+            return refused
+        return super().post(request, *args, **kwargs)
+
+    def form_valid(self, form: forms.ReceptionForm) -> HttpResponse:
+        project = self.get_project()
+        try:
+            services.receive_works(
+                self.request.user,
+                project,
+                received_on=form.cleaned_data["received_on"],
+                insurer=form.cleaned_data["insurer"],
+                terms=form.cleaned_data["terms"],
+                attestation=form.cleaned_data["attestation"],
+            )
+        except ValidationError as exc:
+            _form_errors(form, exc)
+            return self.form_invalid(form)
+        messages.success(self.request, _("Reception of the works saved."))
+        return redirect(navigation.back_url(self.request, self.project_url(project)))
+
+
+class ReceptionRemoveView(ConfirmDeleteView):
+    message = gettext_lazy(
+        "The date, the insurer and the attestation are forgotten, and the reminders of the "
+        "warranties that are not done go."
+    )
+
+    def target(self) -> Project:
+        project = self.get_project()
+        if project.received_on is None:
+            raise Http404
+        return project
+
+    def cancel_url(self, target: Project) -> str:
+        return self.project_url(target)
+
+    def remove(self, target: Project) -> HttpResponse:
+        services.clear_reception(self.request.user, target)
+        messages.success(self.request, _("Reception of the works taken back."))
+        return self.stay(target)
 
 
 # ---------- tasks of a project ----------

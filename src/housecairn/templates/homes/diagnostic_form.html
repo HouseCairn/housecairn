@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% if diagnostic %}{% translate "Edit the diagnostic" %}{% else %}{% translate "Add a diagnostic" %}{% endif %}{% endblock head_title %}
+{% block content %}
+  {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
+  <h1>{% if diagnostic %}{% translate "Edit the diagnostic" %}{% else %}{% translate "Add a diagnostic" %}{% endif %}</h1>
+  <form method="post" class="card" novalidate>
+    {% csrf_token %}
+    {% next_field %}
+    {% include "components/form_errors.html" with form=form only %}
+    {{ form.as_p }}
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
+  </form>
+  {% if diagnostic %}
+    <a class="button button-danger button-block" href="{% url_with_next 'homes:diagnostic-delete' home_id=home.id diagnostic_id=diagnostic.id %}">{% translate "Delete this diagnostic" %}</a>
+  {% endif %}
+{% endblock content %}

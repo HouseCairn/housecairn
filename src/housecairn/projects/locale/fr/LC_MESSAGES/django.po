@@ -115,6 +115,24 @@ msgstr "Photo"
 msgid "Choose a photo."
 msgstr "Choisissez une photo."
 
+msgid "Received on"
+msgstr "Reçu le"
+
+msgid "Insurer of the contractor"
+msgstr "Assureur de l'intervenant"
+
+msgid "Written on the attestation, for the ten-year warranty."
+msgstr "Inscrit sur l'attestation, pour la garantie décennale."
+
+msgid "Attestation of insurance"
+msgstr "Attestation d'assurance"
+
+msgid "Remind me before the end of"
+msgstr "Me rappeler avant la fin de"
+
+msgid "Rules of France. Untick what does not apply where you live."
+msgstr "Règles de la France. Décochez ce qui ne s'applique pas chez vous."
+
 msgid "Address of the page"
 msgstr "Adresse de la page"
 
@@ -221,6 +239,12 @@ msgstr "la saison commence en"
 
 msgid "season ends in"
 msgstr "la saison finit en"
+
+msgid "works received on"
+msgstr "travaux reçus le"
+
+msgid "insurer of the contractor"
+msgstr "assureur de l'intervenant"
 
 msgid "project"
 msgstr "projet"
@@ -339,6 +363,15 @@ msgstr "Deux décimales au plus."
 msgid "This room is not in this home."
 msgstr "Cette pièce n'est pas dans ce logement."
 
+msgid "This warranty is not offered."
+msgstr "Cette garantie n'est pas proposée."
+
+msgid "The reception cannot be in the future."
+msgstr "La réception ne peut pas être à une date future."
+
+msgid "Attestation of the contractor's insurance"
+msgstr "Attestation d'assurance de l'intervenant"
+
 msgid "This task is not in this home."
 msgstr "Cette tâche n'est pas dans ce logement."
 
@@ -360,6 +393,42 @@ msgstr "%(max)d photos au plus pour un projet."
 msgid "At most %(max)d files for a quote."
 msgstr "%(max)d fichiers au plus pour un devis."
 
+msgid "Moving in"
+msgstr "Emménager"
+
+msgid "The first steps in a new home, so that nothing is forgotten."
+msgstr "Les premiers gestes dans un nouveau logement, pour ne rien oublier."
+
+msgid "Read the water, power and gas meters"
+msgstr "Relever les compteurs d'eau, d'électricité et de gaz"
+
+msgid "Change the locks"
+msgstr "Changer les serrures"
+
+msgid "Test the smoke alarms"
+msgstr "Tester les détecteurs de fumée"
+
+msgid "Find the water, gas and power shut-offs"
+msgstr "Repérer les arrêts d'eau, de gaz et d'électricité"
+
+msgid "Preparing the sale"
+msgstr "Préparer la vente"
+
+msgid "What to have ready before the first visit."
+msgstr "Ce qu'il faut avoir prêt avant la première visite."
+
+msgid "List the diagnostics the sale requires and order them"
+msgstr "Lister les diagnostics exigés pour la vente et les commander"
+
+msgid "Gather the invoices, manuals and warranties of the home"
+msgstr "Réunir les factures, notices et garanties du logement"
+
+msgid "List the small repairs to do before the visits"
+msgstr "Lister les petites réparations à faire avant les visites"
+
+msgid "Do the small repairs"
+msgstr "Faire les petites réparations"
+
 msgid "This file is too large."
 msgstr "Ce fichier est trop volumineux."
 
@@ -380,6 +449,15 @@ msgstr "Le projet, ses postes, ses devis et ses photos disparaissent. Ses tâche
 
 msgid "Project deleted."
 msgstr "Projet supprimé."
+
+msgid "Reception of the works saved."
+msgstr "Réception des travaux enregistrée."
+
+msgid "The date, the insurer and the attestation are forgotten, and the reminders of the warranties that are not done go."
+msgstr "La date, l'assureur et l'attestation sont oubliés, et les rappels de garantie non faits disparaissent."
+
+msgid "Reception of the works taken back."
+msgstr "Réception des travaux annulée."
 
 msgid "Task added to the project."
 msgstr "Tâche ajoutée au projet."
@@ -440,6 +518,36 @@ msgstr "Le lien et son image sont supprimés définitivement."
 
 msgid "Link deleted."
 msgstr "Lien supprimé."
+
+msgid "One-year warranty (completion)"
+msgstr "Garantie de parfait achèvement (1 an)"
+
+msgid "Two-year warranty (equipment)"
+msgstr "Garantie de bon fonctionnement (2 ans)"
+
+msgid "Ten-year warranty (structure)"
+msgstr "Garantie décennale (10 ans)"
+
+#, python-format
+msgid "%(warranty)s ends on %(day)s: %(project)s"
+msgstr "%(warranty)s, fin le %(day)s : %(project)s"
+
+msgid "Every defect that appeared during the first year is repaired by the contractor."
+msgstr "L'intervenant répare tous les défauts apparus pendant la première année."
+
+msgid "The contractor repairs or replaces the removable equipment that fails in two years."
+msgstr "L'intervenant répare ou remplace les équipements dissociables qui tombent en panne en deux ans."
+
+msgid "The contractor repairs the damage to the structure that appears in ten years."
+msgstr "L'intervenant répare les dommages à la structure qui apparaissent en dix ans."
+
+#, python-format
+msgid "The warranty ends on %(day)s. %(what)s To claim it, write to the contractor by registered letter."
+msgstr "La garantie prend fin le %(day)s. %(what)s Pour la faire jouer, écrivez à l'intervenant par courrier recommandé."
+
+#, python-format
+msgid "Rule of France, from Service-Public.fr (F2958, F2034), read on %(read)s. Elsewhere the terms differ."
+msgstr "Règle de la France, d'après Service-Public.fr (F2958, F2034), lue le %(read)s. Ailleurs, les durées diffèrent."
 
 #, python-format
 msgid "Over budget by %(amount)s"
@@ -627,6 +735,22 @@ msgstr "Pas encore de devis."
 msgid "Add a quote"
 msgstr "Ajouter un devis"
 
+msgid "Reception of the works"
+msgstr "Réception des travaux"
+
+#, python-format
+msgid "Ends %(day)s"
+msgstr "Fin le %(day)s"
+
+msgid "Edit the reception"
+msgstr "Modifier la réception"
+
+msgid "Take the reception back"
+msgstr "Annuler la réception"
+
+msgid "Record the reception of the works"
+msgstr "Enregistrer la réception des travaux"
+
 msgid "Inspiration"
 msgstr "Inspiration"
 
@@ -650,6 +774,13 @@ msgstr "Ajouter la photo"
 
 msgid "Add a project"
 msgstr "Ajouter un projet"
+
+#, python-format
+msgid "These tasks are planned with the project “%(name)s”:"
+msgstr "Ces tâches sont prévues avec le projet « %(name)s » :"
+
+msgid "Start from a template"
+msgstr "Partir d'un modèle"
 
 msgid "Rooms, duration and season"
 msgstr "Pièces, durée et saison"
@@ -725,3 +856,7 @@ msgstr "Fichiers du devis"
 
 msgid "Delete the quote"
 msgstr "Supprimer le devis"
+
+#, python-format
+msgid "Attestation kept: %(name)s. A new file replaces it."
+msgstr "Attestation gardée : %(name)s. Un nouveau fichier la remplace."

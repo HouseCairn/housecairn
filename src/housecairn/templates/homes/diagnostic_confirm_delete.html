@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "Delete" %}{% endblock head_title %}
+{% block content %}
+  {% url 'homes:diagnostic-edit' home_id=home.id diagnostic_id=diagnostic.id as parent %}{% back_link parent diagnostic %}
+  <h1>{% blocktranslate with name=diagnostic %}Delete {{ name }}?{% endblocktranslate %}</h1>
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% next_field %}
+    <p>{% translate "The diagnostic is deleted from the list. Its report, if you kept it, stays in the papers." %}</p>
+    <div class="button-row">
+      <button type="submit" class="button-danger">{% translate "Delete" %}</button>
+      {% back_href parent as cancel %}<a data-discard class="button button-secondary" href="{{ cancel }}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+{% endblock content %}

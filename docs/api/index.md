@@ -64,6 +64,20 @@ web interface: every request only sees the homes of its user
   labels that exist. `POST /api/v1/invitations/accept/` answers the same `403` for an
   invitation to an archived home, and keeps the invitation: it works again once the home is
   back.
+- **The sheet of the home** ([ADR 0109](../adr/0109-the-sheet-of-the-home-its-details-its-suggestions-and-its-diagnostics.md)):
+  the home carries `dwelling` (`house`, `flat` or empty), `built_year`, `floor_area` (m²),
+  `heating` (`gas`, `oil`, `electric`, `heat_pump`, `wood`, `pellets`, `district`, `other` or
+  empty), `hot_water` (`electric`, `gas`, `heat_pump`, `solar`, `with_heating`, `other` or
+  empty), `sewage` (`mains`, `septic`, `microstation`, `other` or empty), `has_pool`,
+  `water_shutoff`, `gas_shutoff`, `electricity_panel` and `emergency_notes`; all optional,
+  written with `PATCH /api/v1/homes/<home id>/` by members and managers, and with
+  `POST /api/v1/homes/` at creation. `.../diagnostics/` lists, creates, changes and deletes the
+  property diagnostics (`kind`: `dpe`, `electricity`, `gas`, `other` with a `title`; `done_on`;
+  `result`); `expires_on` and `state` (`valid`, `soon`, `expired`) are read only, and `remind` at
+  creation also makes the task that comes back with the diagnostic. `GET .../suggestions/` lists
+  the tasks the sheet suggests (`equipment_id`, `name`, `reason`, `tasks`) and
+  `POST .../suggestions/` with `equipment` makes one, as the first use does. A view-only member
+  reads all of it; the papers of the home are `.../papers/` without `task` or `item`.
 - **Rooms, items and photos** of a home: `/api/v1/homes/<home id>/rooms/`,
   `.../items/`, `.../photos/` and `.../search/?q=`, with the same rules as the
   screens ([ADR 0029](../adr/0029-rooms-items-and-room-memory.md),
@@ -196,7 +210,13 @@ web interface: every request only sees the homes of its user
   in the project, with optional `due_on` and `room`) or a `task` (an existing one that is
   in no project); deleting a row takes the task out and keeps it. `project-files` takes
   `file` (multipart), with `quote` for the file of a quote, and `GET .../content/` and
-  `.../thumbnail/` return the file. `project-links` takes a `url` (http or https) and an
+  `.../thumbnail/` return the file. `received_on`, `warranty_insurer` and `attestation` (the id of
+  a paper of the home) are read-only on a project; `POST .../projects/<id>/reception/` records or
+  corrects the reception of the works (`received_on`, optional `insurer`, `terms` among 1, 2 and 10
+  years, all three when left out; an empty list, in JSON only, asks for none, and multipart cannot send one;
+  optional `attestation` file, multipart) and `DELETE` takes it back
+  ([ADR 0111](../adr/0111-reception-of-the-works-and-projects-to-start-from.md)).
+  `project-links` takes a `url` (http or https) and an
   optional `title`; when the instance reads previews, the page is read once, by the background worker,
   just after creation (`preview_state`: `running`, then `done` when the page was read, `failed` when it could not be (unreachable, refused, not a
   web page) or has not ended 30 seconds after it started; empty if the instance does not read pages),

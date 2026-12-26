@@ -18,6 +18,33 @@ question in place of the button, with **Delete** and **Cancel**, on the same pag
 to type and no export ([Delete the example home](guide.md#delete-the-example-home)). The bottom
 of its page has no **Archive this home** nor **Delete this home**.
 
+## The sheet of the home
+
+The page of the home is its sheet. After its currency and hemisphere it lists what you said
+about it, and nothing it does not know: the type of home, the year built, the floor area, the
+heating, the hot water, the sewage, a swimming pool. **Details of the home** under **Settings**
+([page](home-details.md)) opens the form, for managers and members.
+
+Blocks come in a fixed order, and a block with nothing in it is not shown to a person who may
+only read:
+
+1. **Suggested tasks**, for managers and members: what the answers imply. *You heat with pellets:
+   3 tasks*, with **Add**, which makes the item in its room and its dated tasks, as the
+   [first use](new-home.md) does. A suggestion leaves the list once the home has that equipment.
+   A heating by electricity, a flat or no answer suggests nothing.
+2. **In an emergency**: where the water, the gas and the power are cut off, and the notes, when
+   they were filled in.
+3. **Diagnostics**: the property diagnostics with the day each runs out
+   ([page](home-diagnostics.md)).
+4. **Papers**, in the section below.
+
+### Papers of the home
+
+**Papers** lists the files kept with the home itself, not with a task or a piece of equipment:
+a diagnostic report, a deed. **Add a paper** is for managers and members, and works as for a
+[piece of equipment](task-files.md). A view-only member sees the list, and the block is absent
+when it is empty.
+
 ## Name, currency and hemisphere
 
 Managers and members open **Name, currency and hemisphere** (`/h/<home id>/edit/`) to change

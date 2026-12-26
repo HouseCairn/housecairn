@@ -81,6 +81,58 @@
           "sections": {
             "type": "object",
             "properties": {
+              "diagnostics": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "maxLength": 12,
+                      "enum": [
+                        "dpe",
+                        "electricity",
+                        "gas",
+                        "other"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "done_on": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "result": {
+                      "type": "string",
+                      "maxLength": 60
+                    }
+                  },
+                  "required": [
+                    "created_at",
+                    "done_on",
+                    "id",
+                    "kind",
+                    "result",
+                    "title",
+                    "updated_at"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "members": {
                 "type": "array",
                 "items": {
@@ -189,6 +241,85 @@
               "requires_second_factor": {
                 "type": "boolean",
                 "description": "Members open the home only with a second factor; false when absent."
+              },
+              "dwelling": {
+                "type": "string",
+                "maxLength": 5,
+                "enum": [
+                  "",
+                  "flat",
+                  "house"
+                ]
+              },
+              "built_year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "floor_area": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "heating": {
+                "type": "string",
+                "maxLength": 10,
+                "enum": [
+                  "",
+                  "district",
+                  "electric",
+                  "gas",
+                  "heat_pump",
+                  "oil",
+                  "other",
+                  "pellets",
+                  "wood"
+                ]
+              },
+              "hot_water": {
+                "type": "string",
+                "maxLength": 12,
+                "enum": [
+                  "",
+                  "electric",
+                  "gas",
+                  "heat_pump",
+                  "other",
+                  "solar",
+                  "with_heating"
+                ]
+              },
+              "sewage": {
+                "type": "string",
+                "maxLength": 12,
+                "enum": [
+                  "",
+                  "mains",
+                  "microstation",
+                  "other",
+                  "septic"
+                ]
+              },
+              "has_pool": {
+                "type": "boolean"
+              },
+              "water_shutoff": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "electricity_panel": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "gas_shutoff": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "emergency_notes": {
+                "type": "string",
+                "maxLength": 500
               }
             }
           },
@@ -1604,6 +1735,24 @@
                         "null"
                       ]
                     },
+                    "received_on": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
+                    },
+                    "warranty_insurer": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "attestation": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
                     "rooms": {
                       "type": "array",
                       "items": {
@@ -1938,6 +2087,12 @@
                     "task": {
                       "type": "string",
                       "format": "uuid"
+                    },
+                    "warranty_years": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     }
                   },
                   "required": [

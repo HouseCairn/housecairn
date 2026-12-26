@@ -15,6 +15,13 @@ Adds a project (`/h/<home id>/projects/new/`) or changes one
   years), from a minute to a year. The **preferred season** is one of the seasons of tasks; it follows
   the hemisphere of the home, and **Custom months** takes a first and a last month.
 
+**Start from a template** (when adding) offers two projects with their first steps already
+planned: **Moving in** (read the meters, change the locks, test the smoke alarms, find the
+shut-offs) and **Preparing the sale** (the diagnostics, the papers of the home, the small
+repairs). Choosing one fills the title and the goal, lists the tasks it makes, and saves them
+with the project, each dated from today. Change the title or the goal as you like; the tasks are
+ordinary tasks of the project, to move or delete one by one. A start holds no rule of a country.
+
 **Delete the project** asks for confirmation. It removes the project, its budget lines, its
 quotes and its photos from the screens and the API; its tasks stay, taken out of the
 project.

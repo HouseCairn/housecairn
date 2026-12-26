@@ -24,7 +24,15 @@ from housecairn.audit import models as audit_models
 from housecairn.audit import services as audit
 from housecairn.demo import mode
 from housecairn.homes import files, sso
-from housecairn.homes.models import WRITE_ROLES, Hemisphere, Home, Invitation, Membership, Role
+from housecairn.homes.models import (
+    DETAIL_FIELDS,
+    WRITE_ROLES,
+    Hemisphere,
+    Home,
+    Invitation,
+    Membership,
+    Role,
+)
 from housecairn.instance.config import get_setting
 from housecairn.sync import rows as sync_rows
 
@@ -258,7 +266,7 @@ def _create(
 def update_home(actor: AnyUser, home: Home, **changes: Any) -> Home:
     if not can_write(actor, home):
         raise PermissionDenied
-    allowed = {"name", "currency", "hemisphere"}
+    allowed = {"name", "currency", "hemisphere", *DETAIL_FIELDS}
     unknown = set(changes) - allowed
     if unknown:
         raise ValueError(f"Cannot change: {', '.join(sorted(unknown))}")
