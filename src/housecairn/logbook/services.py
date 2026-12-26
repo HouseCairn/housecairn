@@ -1,4 +1,4 @@
-"""Making a logbook, for the web and the API alike (docs/adr/0116)."""
+"""Making a logbook, for the web and the API alike (docs/adr/0112)."""
 
 from typing import Any
 

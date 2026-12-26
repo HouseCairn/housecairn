@@ -107,4 +107,4 @@ later record supersedes it.
 | [0108](0108-to-buy-is-the-top-of-stock.md) | To buy is the top of Stock, worked out, with stock items only | 2026-12-26 |
 | [0109](0109-the-sheet-of-the-home-its-details-its-suggestions-and-its-diagnostics.md) | The sheet of the home: its details, its suggestions and its diagnostics | 2026-12-26 |
 | [0111](0111-reception-of-the-works-and-projects-to-start-from.md) | Reception of the works, and projects to start from | 2026-12-26 |
-| [0116](0116-one-logbook-pdf-with-uses-and-personal-data-left-out.md) | One logbook PDF, with its uses, and what is personal left out | 2026-12-26 |
+| [0112](0112-one-logbook-pdf-with-uses-and-personal-data-left-out.md) | One logbook PDF, with its uses, and what is personal left out | 2026-12-26 |

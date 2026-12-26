@@ -177,7 +177,7 @@ web interface: every request only sees the homes of its user
   `"no_action"`) and `.../reopen/` need a role that writes. Reports are filtered with
   `status` (`open`, `task`, `resolved`, `no_action`, `closed`) and `mine=true`. A token needs `write` for every `POST`, printing
   included, and `read` for the rest.
-- **Logbook** ([ADR 0116](../adr/0116-one-logbook-pdf-with-uses-and-personal-data-left-out.md)):
+- **Logbook** ([ADR 0112](../adr/0112-one-logbook-pdf-with-uses-and-personal-data-left-out.md)):
   `POST /api/v1/homes/<home id>/logbook/` with `usage` (`sale`, `insurance`, `rental`, `year`,
   `emergency` or `claim`) answers the same PDF as the [screen](../screens/logbook.md).
   `personal` (`false` by default) includes the names, contacts, amounts, notes and photos;

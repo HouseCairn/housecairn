@@ -7,7 +7,7 @@ register = template.Library()
 
 @register.inclusion_tag("logbook/_row.html")
 def logbook_row(home: Any) -> dict[str, Any]:
-    """The row of the page of the home that leads to the logbook (docs/adr/0116)."""
+    """The row of the page of the home that leads to the logbook (docs/adr/0112)."""
     return {"home": home}
 
 

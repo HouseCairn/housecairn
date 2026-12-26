@@ -1,4 +1,4 @@
-"""What a logbook says, before it is set on paper (docs/adr/0116).
+"""What a logbook says, before it is set on paper (docs/adr/0112).
 
 `build` reads one home and returns plain text in blocks; `pdf` sets them. Everything is read
 through the querysets of the home, so nothing of another home can come in. What is personal

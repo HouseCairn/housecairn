@@ -1,4 +1,4 @@
-"""Web route of the logbook, under /h/<home_id>/ (docs/adr/0116)."""
+"""Web route of the logbook, under /h/<home_id>/ (docs/adr/0112)."""
 
 from django.urls import path
 

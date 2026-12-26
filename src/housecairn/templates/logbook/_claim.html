@@ -1,2 +1,2 @@
-{% load i18n navigation %}{# On the page of a room or an item: its claim file (docs/adr/0116). `kind`, `target`, `home`. #}
+{% load i18n navigation %}{# On the page of a room or an item: its claim file (docs/adr/0112). `kind`, `target`, `home`. #}
 {% if not home.is_example %}<a class="button button-secondary button-small" href="{% if kind == "room" %}{% url_with_next 'logbook:make' home_id=home.id q_usage='claim' q_room=target.id %}{% else %}{% url_with_next 'logbook:make' home_id=home.id q_usage='claim' q_item=target.id %}{% endif %}">{% translate "Prepare a claim file" %}</a>{% endif %}
