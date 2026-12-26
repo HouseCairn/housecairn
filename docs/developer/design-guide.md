@@ -216,12 +216,10 @@ Answer these questions in order, and stop at the first yes:
    records with no other parent are pages under the list.
 4. **Is it a form that adds or changes a record?** It is opened from the page or the
    list it belongs to, with a `next` address (see the [return rule](#return-rule)).
-5. **Is it about the home but not daily use** (household, reports, labels,
-   contractors, settings of the home)? More, group Home.
-6. **Is it about the person** (profile, notifications, preferences, security)? More,
-   group Me.
-7. **Is it about the instance**? More, group Instance, shown to administrators only.
-8. **Is it help or information about the application**? More, group Help.
+5. **Is it about the home but not daily use** (household, reports, labels, contractors, settings of the home)? More when it is one of the seven entries (settings of the home, household, problems, contractors), else Advanced settings, group Home.
+6. **Is it about the person** (profile, notifications, preferences, security)? More for the account and the notifications, else Advanced settings, group Me.
+7. **Is it about the instance**? Advanced settings, group Instance, shown to administrators only.
+8. **Is it help or information about the application**? More for Help, else Advanced settings, group Help.
 
 A screen of a signed-in person **must** be reachable from the navigation, never only
 from an address typed by hand or a link in an email. A page nobody can reach again is

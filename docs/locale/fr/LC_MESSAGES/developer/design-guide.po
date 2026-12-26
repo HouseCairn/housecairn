@@ -228,17 +228,17 @@ msgstr "Une section n'a jamais de cinquième onglet : il faudrait une nouvelle d
 msgid "**Is it a form that adds or changes a record?** It is opened from the page or the list it belongs to, with a `next` address (see the [return rule](#return-rule))."
 msgstr "**Est-ce un formulaire qui ajoute ou modifie une fiche ?** Il s'ouvre depuis la page ou la liste à laquelle il appartient, avec une adresse `next` (voir la [règle de retour](#return-rule))."
 
-msgid "**Is it about the home but not daily use** (household, reports, labels, contractors, settings of the home)? More, group Home."
-msgstr "**Cela concerne-t-il le logement, hors usage quotidien** (foyer, signalements, étiquettes, intervenants, réglages du logement) ? Plus, groupe Logement."
+msgid "**Is it about the home but not daily use** (household, reports, labels, contractors, settings of the home)? More when it is one of the seven entries (settings of the home, household, problems, contractors), else Advanced settings, group Home."
+msgstr "**Cela concerne-t-il le logement, hors usage quotidien** (foyer, signalements, étiquettes, intervenants, réglages du logement) ? Plus si c'est l'une des sept entrées (réglages du logement, foyer, problèmes, intervenants), sinon Réglages avancés, groupe Logement."
 
-msgid "**Is it about the person** (profile, notifications, preferences, security)? More, group Me."
-msgstr "**Cela concerne-t-il la personne** (profil, notifications, préférences, sécurité) ? Plus, groupe Moi."
+msgid "**Is it about the person** (profile, notifications, preferences, security)? More for the account and the notifications, else Advanced settings, group Me."
+msgstr "**Cela concerne-t-il la personne** (profil, notifications, préférences, sécurité) ? Plus pour le compte et les notifications, sinon Réglages avancés, groupe Moi."
 
-msgid "**Is it about the instance**? More, group Instance, shown to administrators only."
-msgstr "**Cela concerne-t-il l'instance** ? Plus, groupe Instance, montré aux seuls administrateurs."
+msgid "**Is it about the instance**? Advanced settings, group Instance, shown to administrators only."
+msgstr "**Cela concerne-t-il l'instance** ? Réglages avancés, groupe Instance, montré aux seuls administrateurs."
 
-msgid "**Is it help or information about the application**? More, group Help."
-msgstr "**Est-ce de l'aide ou une information sur l'application** ? Plus, groupe Aide."
+msgid "**Is it help or information about the application**? More for Help, else Advanced settings, group Help."
+msgstr "**Est-ce de l'aide ou une information sur l'application** ? Plus pour l'Aide, sinon Réglages avancés, groupe Aide."
 
 msgid "A screen of a signed-in person **must** be reachable from the navigation, never only from an address typed by hand or a link in an email. A page nobody can reach again is lost after the first visit. The screens of a visitor who is not signed in are outside the navigation, which they cannot see: they are reached from the sign-in page (sign-up, and the first administrator screen `/setup/` while it is open, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)) or from the link of an email (an invitation)."
 msgstr "Un écran d'une personne connectée **doit** être accessible depuis la navigation, jamais seulement par une adresse saisie à la main ou un lien dans un e-mail. Une page que personne ne peut retrouver est perdue après la première visite. Les écrans d'un visiteur non connecté sont hors de la navigation, qu'il ne voit pas : on y arrive depuis la page de connexion (l'inscription, et l'écran du premier administrateur `/setup/` tant qu'il est ouvert, [ADR 0056](../adr/0056-first-administrator-on-a-web-screen.md)) ou par le lien d'un e-mail (une invitation)."

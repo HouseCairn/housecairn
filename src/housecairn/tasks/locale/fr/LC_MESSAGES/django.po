@@ -821,12 +821,12 @@ msgid "from %(start)s to %(end)s"
 msgstr "de %(start)s à %(end)s"
 
 msgctxt "task filter"
-msgid "Done"
-msgstr "Faites"
-
-msgctxt "task filter"
 msgid "Not done"
 msgstr "Pas faites"
+
+msgctxt "task filter"
+msgid "Done"
+msgstr "Faites"
 
 msgid "Task added"
 msgstr "Tâche ajoutée"
