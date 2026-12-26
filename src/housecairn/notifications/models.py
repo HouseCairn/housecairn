@@ -88,7 +88,7 @@ class Preference(models.Model):
     overdue_recap = models.BooleanField(
         _("weekly recap of what is late"),
         default=True,
-        help_text=_("One message a week for the tasks more than 14 days late."),
+        help_text=_("One message a week."),
     )
     time_zone = models.CharField(
         _("time zone"),

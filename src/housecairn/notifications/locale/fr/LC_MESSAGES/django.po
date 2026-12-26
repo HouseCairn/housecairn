@@ -209,9 +209,6 @@ msgstr "Un seul message par jour pour toutes les tâches à rappeler, au lieu d'
 msgid "weekly recap of what is late"
 msgstr "récapitulatif hebdomadaire des retards"
 
-msgid "One message a week for the tasks more than 14 days late."
-msgstr "Un seul message par semaine pour les tâches en retard de plus de 14 jours."
-
 msgid "time zone"
 msgstr "fuseau horaire"
 
