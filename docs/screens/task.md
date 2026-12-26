@@ -38,11 +38,12 @@ reopens it.
 A task that belongs to a [project](project.md) shows **Part of the project**, a link to it, as a
 band under the card, with **Take out** for members who may write.
 
-The sections follow one order: what is to do (the card, the **Reported problem**, **When**,
-**What you need**), then what describes the task (**How to do it**, **Details**, the cost),
-then its photos and files, then its **History**. A section with nothing in it is not shown to
-a view-only member. Members who may write keep **What you need** and **Photos and files**
-with their empty sentence and the button that fills them.
+The sections follow one order: what is to do (the card, the **Reported problem**, **What you
+need**), then what describes the task (**How to do it**, **Details**), then its photos and
+files; on a computer the right column holds **When**, the cost and the **History**, and on a
+phone they follow. A section with nothing in it is not shown, to anyone: members who may write
+find what fills it in the fold of the card (**Add photos or files**) or of **What you need**
+(**Add what you need**).
 
 **Reported problem** appears when the task was made from a report ([Make it a
 task](report.md)). For each report, the most recent first, it gives the date and who

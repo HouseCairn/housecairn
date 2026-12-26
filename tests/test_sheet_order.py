@@ -206,7 +206,7 @@ class TestTaskSheet:
         page = signed_in.get(
             reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
         ).text
-        assert page.index("<h1>") < page.index('class="band"') < page.index("What you need")
+        assert page.index("<h1>") < page.index('class="band"') < page.index('class="split-side"')
         assert "Part of the project" in page
         assert "Repaint the living room" in page
 
@@ -223,27 +223,32 @@ class TestTaskSheet:
         assert "Nothing needed." not in page
         assert "No file yet." not in page
 
-    def test_a_member_keeps_the_empty_blocks_and_their_buttons(
+    def test_a_member_has_no_empty_block_but_keeps_the_ways_to_fill_it(
         self, signed_in: Client, alice_home: Home, owner_task: Task
     ) -> None:
         page = signed_in.get(
             reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
         ).text
         shown = headings(page)
-        assert "What you need" in shown
-        assert "Photos and files" in shown
-        assert "Nothing needed." in page
-        assert "No file yet." in page
+        assert "What you need" not in shown
+        assert "Photos and files" not in shown
+        assert "Nothing needed." not in page
+        assert "No file yet." not in page
+        assert "Add what you need" in page
         assert "Add photos or files" in page
 
     def test_what_you_need_comes_before_how_to_do_it(
         self, signed_in: Client, alice: User, alice_home: Home, owner_task: Task
     ) -> None:
+        from housecairn.stock import services as stock_services
+        from housecairn.tasks import materials
+
         task_services.update_task(alice, owner_task, procedure="Open the cover.")
+        article = stock_services.create_article(alice, alice_home, name="Gasket", unit="piece")
+        materials.add_material(alice, owner_task, article, Decimal("1"))
         shown = headings(
             signed_in.get(
                 reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
             ).text
         )
         assert shown.index("What you need") < shown.index("How to do it")
-        assert shown.index("How to do it") < shown.index("Photos and files")

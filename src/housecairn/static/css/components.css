@@ -803,6 +803,12 @@ td {
   padding-bottom: var(--hc-space-8);
 }
 
+.welcome-logo {
+  align-self: flex-start;
+  height: var(--hc-layout-logo-bar);
+  width: auto;
+}
+
 .welcome-art {
   align-self: center;
   width: 7.5rem;

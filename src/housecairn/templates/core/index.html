@@ -7,6 +7,7 @@
   {% if user.is_authenticated %}
     {# First use, and a person without a home: the promise, three lines, and the two ways in. #}
     <section class="welcome" aria-labelledby="welcome-title">
+      <img class="welcome-logo" src="{% static 'img/brand/housecairn-logo.svg' %}" alt="HouseCairn" width="168" height="48">
       <img class="welcome-art" src="{% static 'img/brand/housecairn-icon.svg' %}" alt="" width="120" height="120">
       <p class="welcome-eyebrow">{% translate "Welcome" %}</p>
       <h1 id="welcome-title" class="welcome-promise">{% translate "Your home's upkeep, remembered for you." %}</h1>

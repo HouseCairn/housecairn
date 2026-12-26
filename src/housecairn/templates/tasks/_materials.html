@@ -14,12 +14,10 @@
       </li>
     {% endfor %}
   </ul>
-{% else %}
-  <p class="empty">{% translate "Nothing needed." %}</p>
 {% endif %}
 {% if can_write %}
   <details class="more-actions">
-    <summary>{% translate "Change what you need" %}</summary>
+    <summary>{% if materials %}{% translate "Change what you need" %}{% else %}{% translate "Add what you need" %}{% endif %}</summary>
     {% if materials %}
       <ul class="card-list">
         {% for line in materials %}

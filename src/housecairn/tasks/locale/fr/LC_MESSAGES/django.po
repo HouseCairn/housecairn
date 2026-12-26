@@ -1070,11 +1070,11 @@ msgstr "%(price)s l'unité"
 msgid "Not enough in stock"
 msgstr "Stock insuffisant"
 
-msgid "Nothing needed."
-msgstr "Rien à prévoir."
-
 msgid "Change what you need"
 msgstr "Modifier ce qu'il faut"
+
+msgid "Add what you need"
+msgstr "Ajouter ce qu'il faut"
 
 #, python-format
 msgid "Quantity of %(name)s"
@@ -1354,6 +1354,9 @@ msgstr "Libérer la tâche"
 msgid "I take care of it"
 msgstr "Je m'en occupe"
 
+msgid "Add photos or files"
+msgstr "Ajouter des photos ou des fichiers"
+
 msgid "Edit the task"
 msgstr "Modifier la tâche"
 
@@ -1392,12 +1395,6 @@ msgstr "Toutes les photos de l'équipement"
 
 msgid "All photos of the room"
 msgstr "Toutes les photos de la pièce"
-
-msgid "No file yet."
-msgstr "Pas encore de fichier."
-
-msgid "Add photos or files"
-msgstr "Ajouter des photos ou des fichiers"
 
 msgid "When"
 msgstr "Quand"
