@@ -210,10 +210,10 @@ class TestPlannedOnBudgetLines:
             kwargs={"home_id": living_room_project.home_id, "project_id": living_room_project.id},
         )
         html = main_part(signed_in.get(page, headers={"Accept-Language": "fr"}).text)
-        table = html.split('<table class="table-stack">', 1)[1].split("</table>", 1)[0]
-        assert '<th scope="col">Prévu</th>' in table
-        assert 'data-label="Prévu"' in table
-        assert "Prévue" not in table
+        lines = html.split("<h2>Budget</h2>", 1)[1].split("<h2>Devis</h2>", 1)[0]
+        assert "<table" not in lines
+        assert "Prévu 300,00" in lines
+        assert "Prévue" not in lines
 
 
 class TestLanguageOfTheSignInPage:

@@ -16,7 +16,7 @@ from django.utils.translation import gettext, pgettext
 # Term id -> (context, message) of its web catalog; the context is "" when there is none.
 TERMS: dict[str, tuple[str, str]] = {
     "amount-planned": ("amount", "Planned"),
-    "budget": ("", "Budget"),
+    "costs": ("", "Costs"),
     "committed": ("", "Committed"),
     "done": ("task", "Done"),
     "envelope": ("", "Yearly budget"),
