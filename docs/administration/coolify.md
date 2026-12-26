@@ -9,8 +9,8 @@ second file for Coolify,
 [`deploy/coolify/docker-compose.yaml`](https://github.com/HouseCairn/housecairn/blob/main/deploy/coolify/docker-compose.yaml):
 
 - the same hardening as `compose.yaml` (a test of the repository fails when
-  they differ), but not the same image: the file follows `edge`, the
-  development version (see [Version of the image](#version-of-the-image));
+  they differ), but not the same image: the file follows `beta`, the
+  newest pre-release or release (see [Version of the image](#version-of-the-image));
 - no published port: Coolify's proxy reaches the container over the
   resource's network;
 - no `env_file`: every setting is an environment variable that Coolify shows in
@@ -40,16 +40,19 @@ its network.
 
 ## Version of the image
 
-The file runs `ghcr.io/housecairn/housecairn:edge` with `pull_policy: always`:
-each deployment pulls the image of the latest commit on `main`, the
-development version. It is not a release:
+The file runs `ghcr.io/housecairn/housecairn:beta` with `pull_policy: always`:
+each deployment pulls the image that `beta` points to. `beta` is the newest of
+the beta pre-releases (`X.Y.Z-beta.N`) and of the releases (`X.Y.Z`): it is
+never older than the latest release, and it moves at each pre-release or
+release, not at each commit. It is not a pinned version:
 
-- it is not published as a version: no release notes, no `X.Y.Z` tag, and the
-  `edge` tag moves to a new image at every merge, migrations included;
-- it is not signed as a version: like every image the project publishes, it
-  carries a signed build provenance and SBOM, but its provenance names the
-  `main` branch and a commit, not a release tag
-  ([Verify the image](../security/verify-image.md)).
+- the tag moves, and a new image can bring migrations: read the
+  [release notes](../release-notes.md) of the pre-release or release before
+  the next deployment;
+- a beta pre-release is published and signed like a release, with its
+  provenance naming its tag (`refs/tags/vX.Y.Z-beta.N`), but it is a test
+  version ([Update](update.md#pre-releases),
+  [Verify the image](../security/verify-image.md)).
 
 To run a release instead, as `compose.yaml` does, create the resource with
 **Docker Compose Empty**, paste the file, and replace its two lines with the
@@ -67,9 +70,10 @@ services:
 A digest is read with
 `docker buildx imagetools inspect ghcr.io/housecairn/housecairn:X.Y.Z`.
 [Verify the image](../security/verify-image.md) before you deploy it. An
-instance that already ran `edge` may hold migrations that the latest release
-does not have yet: moving it to that release needs the [backup](backup.md)
-made before, or waiting for the next release.
+instance that already ran `edge` (the image of the latest commit on `main`,
+which this file followed before) may hold migrations that `beta` or the latest
+release does not have yet: moving it to `beta` or to a release needs the
+[backup](backup.md) made before, or waiting for the next one.
 
 ## Domain
 
@@ -227,9 +231,9 @@ Back up the database with `pg_dump` in the `postgres` container, as in
 ## Update
 
 From the repository, a new deployment in Coolify reads the file again and
-pulls `edge`: the latest commit on `main`, whose migrations run at start.
-[Back up](backup.md) first, as in [Update](update.md); the unreleased changes
-are under **Unreleased** in the [release notes](../release-notes.md).
+pulls `beta`: the newest pre-release or release, whose migrations run at start.
+[Back up](backup.md) first, as in [Update](update.md), and read the
+[release notes](../release-notes.md) of that version.
 
 Pinned on a release with **Docker Compose Empty**, change the image line
 yourself to the version and digest of the new release, as in `compose.yaml`:
@@ -238,7 +242,7 @@ read its [release notes](../release-notes.md), back up, and
 
 ## Pitfalls
 
-- **`pull_policy: always`**: `edge` is a moving tag, so the file pulls it at
+- **`pull_policy: always`**: `beta` is a moving tag, so the file pulls it at
   each deployment; without it, each deployment keeps the image already on the
   server. With a version pinned by its digest, which cannot move,
   `pull_policy: missing` is enough.
