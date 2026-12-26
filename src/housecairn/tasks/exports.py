@@ -16,6 +16,7 @@ from housecairn.tasks.models import (
     Occurrence,
     Task,
     TaskMaterial,
+    UsageReading,
 )
 
 
@@ -64,6 +65,14 @@ def register() -> None:
         exports.Section("task_materials", TaskMaterial),
         exports.Section("occurrences", Occurrence),
         exports.Section("stock_draws", MaterialDraw),
+        # The readings of the counters of the tasks by use (docs/adr/0113); the phone does not
+        # read them, so a restore records no change for them.
+        exports.Section(
+            "usage_readings",
+            UsageReading,
+            synced=False,
+            order_by=("taken_at", "created_at", "id"),
+        ),
         exports.Section(
             "attachments",
             Attachment,

@@ -55,7 +55,24 @@ Dates stay within 100 years of today: a task cannot be dated 1850 or 2300.
 
 **Hide until** keeps a task off the list until a number of days before its date,
 for what you do not want to see a year ahead; the list tells how many tasks are
-hidden. Repeating on usage (litres, hours) or from a sensor does not exist yet.
+hidden.
+
+## By use
+
+Some upkeep follows use, not the calendar: the filter of a heat pump every 500 hours, the
+descaling of a coffee machine every 200 cycles. In **Repeat**, tick **By use** and give how far
+the counter goes (**Comes back after**) and what it counts: hours, cycles, uses, litres or cubic
+metres. With **Repeat this task** ticked as well, the task comes back at **the first of the two**:
+the date of the calendar, or the use reaching its threshold.
+
+The counter is read on the page of the task (**When**, then **Save the reading**), on the sheet of a
+time done (the counter when it was done, the start of the next count), or sent by Home Assistant
+([readings](../api/index.md)). Each reading adds what the counter went up by since the last one; a
+counter that starts again from zero (a device reset) counts from zero. The first reading only starts
+the count. Once the use reaches the threshold, the task is due that day and shows on **To do**.
+
+The phone app shows a task by use by its date, and does not take readings yet: type them on the web,
+or let Home Assistant send them ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md)).
 
 Dates are days, with no time of day, so a change to summer or winter time never moves
 a task. "Today" is the day in the time zone of the instance

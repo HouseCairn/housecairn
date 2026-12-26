@@ -69,6 +69,7 @@ NOT_SYNCED = {
     "sync.MemberView": "the log itself: where the view of a member last changed",
     "sync.RowClocks": "the log itself",
     "sync.SyncFile": "the bytes of a file a phone uploaded; the row that refers to it syncs",
+    "tasks.UsageReading": "a reading of a counter of a task by use, of the server (ADR 0113)",
 }
 
 KINDS = ("save", "queryset_update", "soft_delete", "hard_delete")

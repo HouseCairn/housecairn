@@ -1,5 +1,6 @@
 """API v1 of tasks (docs/adr/0004, 0031)."""
 
+from decimal import Decimal
 from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -32,11 +33,13 @@ from housecairn.tasks.api.common import DATE_PARAMS, _date_param
 from housecairn.tasks.api.materials import MaterialSummarySerializer
 from housecairn.tasks.models import (
     OPEN_STATUSES,
+    USAGE_MAX,
     Contractor,
     Occurrence,
     Season,
     Task,
     TaskMaterial,
+    UsageUnit,
 )
 
 
@@ -116,6 +119,41 @@ class TaskSerializer(serializers.ModelSerializer[Task]):
         help_text="The reports the task was made from that the caller may see, the most "
         "recent first. Read-only; the photo is sent by the endpoint of the report."
     )
+    usage_threshold = serializers.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        min_value=Decimal("0.01"),
+        max_value=USAGE_MAX,
+        required=False,
+        allow_null=True,
+        help_text="By use (docs/adr/0113): the task comes back once its counter has gone this "
+        "far since the last time; with `repeat_mode` other than `once` as well, at the first "
+        "of the two. Null: the task does not count use. Needs `usage_unit`.",
+    )
+    usage_unit = serializers.ChoiceField(
+        choices=[("", "none"), *UsageUnit.choices],
+        required=False,
+        help_text="What the counter counts. Emptied when `usage_threshold` is null.",
+    )
+    usage_used = serializers.DecimalField(
+        source="open_usage_used",
+        max_digits=14,
+        decimal_places=2,
+        read_only=True,
+        allow_null=True,
+        help_text="The use counted for the open occurrence since the last time; null when "
+        "the task does not count use or has no open occurrence.",
+    )
+    usage_last = serializers.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        read_only=True,
+        allow_null=True,
+        help_text="The last value read on the counter; null before the first reading.",
+    )
+    usage_last_at = serializers.DateTimeField(
+        read_only=True, allow_null=True, help_text="When the last reading was taken."
+    )
 
     class Meta:
         model = Task
@@ -145,6 +183,11 @@ class TaskSerializer(serializers.ModelSerializer[Task]):
             "season_start_month",
             "season_end_month",
             "hide_days_before",
+            "usage_threshold",
+            "usage_unit",
+            "usage_used",
+            "usage_last",
+            "usage_last_at",
             "created_at",
             "updated_at",
         ]
@@ -251,6 +294,14 @@ class TaskViewSet(
             .annotate(
                 open_occurrence_id=models.Subquery(open_rows.values("id")[:1]),
                 open_due_on=models.Subquery(open_rows.values("due_on")[:1]),
+                open_usage_used=models.Case(
+                    models.When(
+                        usage_threshold__isnull=False,
+                        then=models.Subquery(open_rows.values("usage_used")[:1]),
+                    ),
+                    default=None,
+                    output_field=models.DecimalField(max_digits=14, decimal_places=2),
+                ),
             )
             .prefetch_related(
                 report_services.reports_of_task(self.get_home(), self.request.user),

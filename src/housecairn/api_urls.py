@@ -35,6 +35,7 @@ from housecairn.reports import api as reports_api
 from housecairn.rooms import api as rooms_api
 from housecairn.stock import api as stock_api
 from housecairn.tasks import api as tasks_api
+from housecairn.tasks.api.readings import ReadingCreateView
 from housecairn.tasks.api.templates import TemplateLibraryView
 
 app_name = "api-v1"
@@ -155,6 +156,12 @@ urlpatterns = [
     ),
     *router.urls,
     path("homes/<uuid:home_id>/events/", EventCreateView.as_view(), name="home-events"),
+    # A reading of the counter of a task by use (docs/adr/0113).
+    path(
+        "homes/<uuid:home_id>/readings/",
+        ReadingCreateView.as_view(),
+        name="home-reading-list",
+    ),
     path("homes/<uuid:home_id>/search/", rooms_api.SearchView.as_view(), name="home-search"),
     path("invitations/accept/", AcceptInvitationView.as_view(), name="invitation-accept"),
     path("", include("housecairn.notifications.api_urls")),  # docs/adr/0043

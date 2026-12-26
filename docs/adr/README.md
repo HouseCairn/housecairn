@@ -109,3 +109,4 @@ later record supersedes it.
 | [0110](0110-household-and-contractors.md) | Household and contractors: who is on a task, the appointment, the verdict and the weekly recap | 2026-12-26 |
 | [0111](0111-reception-of-the-works-and-projects-to-start-from.md) | Reception of the works, and projects to start from | 2026-12-26 |
 | [0112](0112-one-logbook-pdf-with-uses-and-personal-data-left-out.md) | One logbook PDF, with its uses, and what is personal left out | 2026-12-26 |
+| [0113](0113-tasks-that-come-back-by-use.md) | Tasks that come back by use, with the readings of their counter | 2026-12-26 |
