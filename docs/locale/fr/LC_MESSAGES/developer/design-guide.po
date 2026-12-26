@@ -216,11 +216,11 @@ msgstr "**Est-ce la liste de tous les enregistrements d'un nouveau type de donn�
 msgid "*The page of a parent*, when each record belongs to one parent and is read from it (the warranty of an item, on the page of the item). A list that is only read from its parent needs no screen of its own."
 msgstr "*La fiche d'un parent*, quand chaque enregistrement appartient à un seul parent et se lit depuis lui (la garantie d'un élément, sur la fiche de l'élément). Une liste que l'on ne lit que depuis son parent n'a pas besoin d'un écran à elle."
 
-msgid "*A tab of an existing section*, when the list is another view of what the section already shows, used often, and the section has fewer than four tabs. The stock is a tab of Rooms for this reason."
-msgstr "*Un onglet d'une section existante*, quand la liste est une autre vue de ce que la section montre déjà, qu'elle sert souvent et que la section a moins de quatre onglets. Le matériel est un onglet de Pièces pour cette raison."
+msgid "*A tab of an existing section*, when the list is another view of what the section already shows, used often, and the section has fewer than four tabs."
+msgstr "*Un onglet d'une section existante*, quand la liste est une autre vue de ce que la section montre déjà, qu'elle sert souvent et que la section a moins de quatre onglets."
 
-msgid "*More, group Home*, otherwise: the list is about the home but looked at now and then, not a daily view."
-msgstr "*Plus, groupe Logement*, sinon : la liste concerne le logement mais se consulte de temps en temps, ce n'est pas une vue quotidienne."
+msgid "*More*, otherwise: the list is about the home but looked at now and then, not a daily view. It goes on the page of More when it is one of the seven entries, else on [Advanced settings](../screens/more-advanced.md), in the group that fits."
+msgstr "*Plus*, sinon : la liste concerne le logement mais se consulte de temps en temps, ce n'est pas une vue quotidienne. Elle va sur la page Plus si c'est l'une des sept entrées, sinon sur les [Réglages avancés](../screens/more-advanced.md), dans le groupe qui convient."
 
 msgid "A section never gets a fifth tab: that needs a new decision record ([ADR 0053](../adr/0053-target-navigation-and-return-rule.md)). A record that belongs to a parent record (the warranty of its item) keeps that parent in the tree. The cross-home list of More is only an origin, and returns to it with `next`. Only records with no other parent are pages under the list."
 msgstr "Une section n'a jamais de cinquième onglet : il faudrait une nouvelle décision consignée ([ADR 0053](../adr/0053-target-navigation-and-return-rule.md)). Un enregistrement qui appartient à un enregistrement parent (la garantie de son élément) garde ce parent dans l'arbre. La liste transverse de Plus n'est qu'une origine, et y renvoie par `next`. Seuls les enregistrements sans autre parent sont des fiches sous la liste."

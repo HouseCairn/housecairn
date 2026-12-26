@@ -42,8 +42,8 @@ msgstr "**Un projet** ouvre le [formulaire de projet](project-form.md)."
 msgid "**Something to restock** opens the [stock item form](stock-item-form.md)."
 msgstr "**Un article à racheter** ouvre le [formulaire d'article de stock](stock-item-form.md)."
 
-msgid "The home is the one in the address of the page you were on, else the [current home](my-home.md#the-current-home). A form opened from the sheet comes back to the page you were on once it is sent, with a link to open what you added."
-msgstr "Le logement est celui de l'adresse de la page où vous étiez, sinon le [logement courant](my-home.md#the-current-home). Un formulaire ouvert depuis la feuille revient à la page où vous étiez une fois envoyé, avec un lien pour ouvrir ce que vous avez ajouté."
+msgid "The home is the one in the address of the page you were on, else the [current home](my-home.md#the-current-home). A form opened from the sheet of the root of a section (To do, Home, Stock) comes back to that page once it is sent; opened from any other page (a sheet, a form, this page), the new record opens instead."
+msgstr "Le logement est celui de l'adresse de la page où vous étiez, sinon le [logement courant](my-home.md#the-current-home). Un formulaire ouvert depuis la feuille de la racine d'une section (À faire, Maison, Stock) revient à cette page une fois envoyé ; ouvert depuis toute autre page (une fiche, un formulaire, cette page), c'est le nouvel enregistrement qui s'ouvre."
 
 msgid "The sheet lists what your [role](household.md) allows. A **Manager** or a **Member** sees the five entries. **View only** sees **A problem to report** alone. Without a home to open there is no **+**. An [archived home](home.md) has none either."
 msgstr "La feuille liste ce que votre [rôle](household.md) permet. Un **Gestionnaire** ou un **Membre** voit les cinq entrées. **Consultation** ne voit que **Un problème à signaler**. Sans logement à ouvrir, il n'y a pas de **+**. Un [logement archivé](home.md) n'en a pas non plus."

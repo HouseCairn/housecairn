@@ -820,12 +820,13 @@ msgstr[1] "%(n)d ans après la dernière fois"
 msgid "from %(start)s to %(end)s"
 msgstr "de %(start)s à %(end)s"
 
-msgid "To do"
-msgstr "À faire"
-
 msgctxt "task filter"
 msgid "Done"
 msgstr "Faites"
+
+msgctxt "task filter"
+msgid "Not done"
+msgstr "Pas faites"
 
 msgid "Task added"
 msgstr "Tâche ajoutée"

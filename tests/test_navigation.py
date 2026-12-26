@@ -196,6 +196,13 @@ class TestBar:
         html = signed_in.get(reverse("rooms:list", kwargs={"home_id": alice_home.id})).text
         assert [label for label, _, _ in bar(html)] == ["To do", "Home", "Add", "Stock", "More"]
 
+    def test_an_error_page_marks_no_entry(self, signed_in: Client, alice_home: Home) -> None:
+        response = signed_in.get(f"/h/{alice_home.id}/no-such-page/")
+        assert response.status_code == 404
+        html = response.text
+        assert [label for label, _, _ in bar(html)] == ["To do", "Home", "Add", "Stock", "More"]
+        assert lit(html) == []
+
     def test_in_a_home_each_entry_opens_its_root(self, signed_in: Client, alice_home: Home) -> None:
         kwargs = {"home_id": alice_home.id}
         html = signed_in.get(reverse("projects:list", kwargs=kwargs)).text

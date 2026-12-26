@@ -191,7 +191,7 @@ def shell(request: HttpRequest) -> dict[str, Any]:
     section = nav_section(request)
     return {
         "home_switcher": home_switcher(request, section),
-        "nav_section": BAR_ENTRY.get(section, "more"),
+        "nav_section": BAR_ENTRY.get(section, ""),
         "section_root": is_section_root(request),
         "today_url": today_url(request),
         "rooms_url": rooms_url(request),

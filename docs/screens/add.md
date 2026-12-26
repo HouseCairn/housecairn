@@ -13,8 +13,9 @@ Each entry opens a form that has its own page:
 - **Something to restock** opens the [stock item form](stock-item-form.md).
 
 The home is the one in the address of the page you were on, else the
-[current home](my-home.md#the-current-home). A form opened from the sheet comes back to the page
-you were on once it is sent, with a link to open what you added.
+[current home](my-home.md#the-current-home). A form opened from the sheet of the root of a section
+(To do, Home, Stock) comes back to that page once it is sent; opened from any other page
+(a sheet, a form, this page), the new record opens instead.
 
 The sheet lists what your [role](household.md) allows. A **Manager** or a **Member** sees the
 five entries. **View only** sees **A problem to report** alone. Without a home to open there is

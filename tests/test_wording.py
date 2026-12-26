@@ -40,7 +40,7 @@ class TestDoneFilter:
         html = fr(reverse("tasks:list", kwargs={"home_id": alice_home.id}), signed_in)
         # The state of the list is a segmented tab, after the tabs of the section.
         assert re.findall(r'<a class="tab"[^>]*>(.*?)</a>', html, re.S)[-2:] == [
-            "À faire",
+            "Pas faites",
             "Faites",
         ]
 

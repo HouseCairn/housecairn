@@ -13,9 +13,9 @@ the [task](task.md); **Done** on the right of the row marks it done in one tap,
 for every task, without reloading the page, and a banner at the bottom offers
 **Undo** right after, as on [To do](today.md).
 
-- Two tabs, **To do** and **Done**, switch between what is to do and the
+- Two tabs, **Not done** and **Done**, switch between what is to do and the
   [history](history.md): what was done or skipped, the most recent first, with its
-  filters and its real cost. With **To do**, **Filters** keeps the tasks of one room;
+  filters and its real cost. With **Not done**, **Filters** keeps the tasks of one room;
   it says how many filters apply, as in **Filters (1)**, and the list follows the choice
   without a button. Without JavaScript, a **Filter** button appears in the sheet.
 - A task can be hidden until a few days before its date (see

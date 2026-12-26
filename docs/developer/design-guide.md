@@ -204,10 +204,10 @@ Answer these questions in order, and stop at the first yes:
      it (the warranty of an item, on the page of the item). A list that is only read
      from its parent needs no screen of its own.
    - *A tab of an existing section*, when the list is another view of what the section
-     already shows, used often, and the section has fewer than four tabs. The stock is
-     a tab of Rooms for this reason.
-   - *More, group Home*, otherwise: the list is about the home but looked at now and
-     then, not a daily view.
+     already shows, used often, and the section has fewer than four tabs.
+   - *More*, otherwise: the list is about the home but looked at now and then, not a
+     daily view. It goes on the page of More when it is one of the seven entries, else
+     on [Advanced settings](../screens/more-advanced.md), in the group that fits.
 
    A section never gets a fifth tab: that needs a new decision record
    ([ADR 0053](../adr/0053-target-navigation-and-return-rule.md)). A record that
