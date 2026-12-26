@@ -5,11 +5,9 @@ from typing import Any
 
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
-from django.utils import timezone
 from django.views.generic import TemplateView
 
-from housecairn.audit import services as audit
-from housecairn.logbook import content, pdf
+from housecairn.logbook import content, services
 from housecairn.logbook.forms import LogbookForm
 from housecairn.logbook.usages import Usage
 from housecairn.rooms import services as rooms
@@ -109,12 +107,4 @@ class LogbookView(HomeRoomsMixin, TemplateView):
             item=item,
             damage=data.get("damage") or "",
         )
-        document = pdf.render(content.build(self.home, options, timezone.localdate()))
-        audit.record(
-            "home.logbook",
-            actor=request.user,
-            home_id=self.home.id,
-            kind=options.usage,
-            setting="personal" if options.personal else "masked",
-        )
-        return pdf_response(document, options.usage)
+        return pdf_response(services.make(request.user, self.home, options), options.usage)

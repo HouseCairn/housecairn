@@ -50,7 +50,9 @@ uses, then shows the form of one (`?usage=`); the **+** sheet keeps its five ent
 read on screen. A stranger gets a 404, a room or an item of another home in the address a 404,
 signed out goes to sign in. An archived home still makes one (reading, ADR 0089). The example
 home of the guide has none: a PDF is a way out of the instance (ADR 0084). Each PDF made is an
-entry `home.logbook` of the activity log, with its use and `personal` or `masked`.
+entry `home.logbook` of the activity log, with its use and `personal` or `masked`. The API has
+the same PDF (`POST /api/v1/homes/<id>/logbook/`, ADR 0003), with the same rules; a token needs
+`write`, as for printing labels.
 
 **Bounds.** A block lists its 200 most recent rows and says how many more there are; 24 photos at
 most, taken from the thumbnails the application already made (never the original), each at most
@@ -90,8 +92,8 @@ rule can be traced.
 
 - The phone does not make the PDF yet. The mobile app has its own PDF package; making the same
   logbook there, and the emergency sheet offline, is a later change of the mobile app, which
-  should follow these uses, their blocks and the box left unticked. Nothing of the sync protocol
-  or of the API changes here.
+  should follow these uses, their blocks and the box left unticked; until then, a phone in server
+  mode can ask the API for the PDF. Nothing of the sync protocol changes here.
 - The PDF holds the list of papers, not the papers themselves: one file stays small and safe,
   and the papers are downloaded from their pages or in the export.
 - A suggestion of what to include per use (the prices for an insurer, the contacts for a sitter)

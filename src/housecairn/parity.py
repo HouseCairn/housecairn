@@ -146,6 +146,7 @@ PARITY: dict[str, tuple[str, ...]] = {
     "labels:detail": ("api-v1:home-label-detail",),
     "labels:regenerate": ("api-v1:home-label-regenerate",),
     "labels:revoke": ("api-v1:home-label-detail",),
+    "logbook:make": ("api-v1:home-logbook",),
     "reports:list": ("api-v1:home-report-list",),
     "reports:create": ("api-v1:home-report-list",),
     "reports:detail": ("api-v1:home-report-detail",),

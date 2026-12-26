@@ -92,6 +92,7 @@ EXCEPTIONS = frozenset(
         "api-v1:home-label-print post",
         # Making the logbook PDF reads the home (docs/adr/0108).
         "logbook:make post",
+        "api-v1:home-logbook post",
     }
 )
 

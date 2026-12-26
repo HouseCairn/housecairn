@@ -22,7 +22,7 @@
     <p class="small">{% translate "One PDF to hand over; personal details stay out unless you ask." %}</p>
     <div class="list">
       {% for code, label in usages %}
-        <a class="row" href="{% url 'logbook:make' home_id=home.id %}?usage={{ code }}">
+        <a class="row" href="{% url_with_next 'logbook:make' home_id=home.id q_usage=code %}">
           <span class="row-body"><span class="row-title">{{ label }}</span></span>
           {% include "components/icon.html" with name="chevron" class="chevron" %}
         </a>

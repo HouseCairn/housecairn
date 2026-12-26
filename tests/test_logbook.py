@@ -332,6 +332,39 @@ class TestRolesAndIsolation:
         assert event.detail == {"kind": "insurance", "setting": "personal"}
 
 
+class TestApi:
+    def api(self, home: Home) -> str:
+        return reverse("api-v1:home-logbook", kwargs={"home_id": home.id})
+
+    def test_every_member_gets_the_same_pdf(
+        self, reader: User, alice_home: Home, api_client: Any
+    ) -> None:
+        api_client.force_authenticate(reader)
+        response = api_client.post(self.api(alice_home), {"usage": "emergency"}, format="json")
+        assert response.status_code == 200
+        assert response["Content-Type"] == "application/pdf"
+        assert response.content.startswith(b"%PDF-")
+        event = AuditEvent.objects.get(action="home.logbook")
+        assert event.detail == {"kind": "emergency", "setting": "masked"}
+
+    def test_a_stranger_and_another_home_get_a_404(
+        self, alice: User, bob: User, alice_home: Home, bob_home: Home, api_client: Any
+    ) -> None:
+        api_client.force_authenticate(bob)
+        assert api_client.post(self.api(alice_home), {"usage": "sale"}).status_code == 404
+        room = room_services.create_room(bob, bob_home, name="Cellar")
+        api_client.force_authenticate(alice)
+        answer = api_client.post(
+            self.api(alice_home), {"usage": "claim", "room": str(room.id)}, format="json"
+        )
+        assert answer.status_code == 404
+
+    def test_a_bad_request_is_refused(self, alice: User, alice_home: Home, api_client: Any) -> None:
+        api_client.force_authenticate(alice)
+        for body in ({"usage": "poster"}, {"usage": "year"}, {"usage": "year", "year": 3000}):
+            assert api_client.post(self.api(alice_home), body, format="json").status_code == 400
+
+
 class TestEntries:
     def test_the_page_of_the_home_leads_to_it(self, alice: User, alice_home: Home) -> None:
         page = logged(alice).get(reverse("homes:detail", kwargs={"home_id": alice_home.id}))
