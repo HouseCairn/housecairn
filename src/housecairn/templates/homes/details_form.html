@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "Details of the home" %}{% endblock head_title %}
+{% block content %}
+  {% url 'homes:detail' home_id=home.id as parent %}{% back_link parent home.name %}
+  <h1>{% translate "Details of the home" %}</h1>
+  <form method="post" class="card" novalidate>
+    {% csrf_token %}
+    {% next_field %}
+    {% include "components/form_errors.html" with form=form only %}
+    {# What the home is; then the parts rarely filled in, folded and opened by a value or an error (docs/screens/home-details.md). #}
+    {% include "tasks/_field.html" with field=form.dwelling %}
+    {% include "tasks/_field.html" with field=form.built_year %}
+    {% include "tasks/_field.html" with field=form.floor_area %}
+    <details class="form-section"{% if form.heating.value or form.hot_water.value or form.sewage.value or form.has_pool.value or form.heating.errors or form.hot_water.errors or form.sewage.errors or form.has_pool.errors %} open{% endif %}>
+      <summary>{% translate "Heating, water and pool" %}</summary>
+      {% include "tasks/_field.html" with field=form.heating %}
+      {% include "tasks/_field.html" with field=form.hot_water %}
+      {% include "tasks/_field.html" with field=form.sewage %}
+      {% include "tasks/_field.html" with field=form.has_pool %}
+    </details>
+    <details class="form-section"{% if form.water_shutoff.value or form.electricity_panel.value or form.gas_shutoff.value or form.emergency_notes.value or form.water_shutoff.errors or form.electricity_panel.errors or form.gas_shutoff.errors or form.emergency_notes.errors %} open{% endif %}>
+      <summary>{% translate "In an emergency" %}</summary>
+      {% include "tasks/_field.html" with field=form.water_shutoff %}
+      {% include "tasks/_field.html" with field=form.gas_shutoff %}
+      {% include "tasks/_field.html" with field=form.electricity_panel %}
+      {% include "tasks/_field.html" with field=form.emergency_notes %}
+    </details>
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
+  </form>
+{% endblock content %}

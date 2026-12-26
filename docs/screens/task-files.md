@@ -21,8 +21,10 @@ it, erases its papers and their files.
 Proof. The proof is shown under that time in the history of the task, as **Proof: <name>**.
 Nothing makes a proof compulsory.
 
-A paper of the home itself (neither a task nor an item) exists in the API and the export; the
-sheet of the home will show it.
+**The home.** A paper of the home itself (neither a task nor an item): a diagnostic report, a
+deed, an insurance policy. The [page of the home](home.md) lists them under
+**Papers**, and **Add a paper** there opens `/h/<home id>/papers/new/`, the same form. A
+person who may only read sees the list, and nothing when there is none.
 
 | Kind | Accepted |
 | --- | --- |

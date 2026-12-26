@@ -35,7 +35,7 @@ from django.utils.translation import gettext as _
 
 from housecairn.accounts.names import person_name
 from housecairn.homes import services
-from housecairn.homes.models import Home, Invitation, Membership
+from housecairn.homes.models import DETAIL_FIELDS, Diagnostic, Home, Invitation, Membership
 
 FORMAT = "housecairn-export"
 FORMAT_VERSION = 4
@@ -96,6 +96,9 @@ class Section:
     on_written: Callable[[list[models.Model]], None] | None = None
     # Fields that `on_export` may write as null although the column is not (the schema says so).
     nulls: tuple[str, ...] = ()
+    # False for a table the sync API does not carry (the web only): a restore records no
+    # change of the log for its rows.
+    synced: bool = True
     order_by: tuple[str, ...] = ("created_at", "id")
 
     def queryset(self, home: Home) -> "models.QuerySet[Any]":
@@ -300,6 +303,8 @@ def _home(home: Home) -> dict[str, Any]:
         "hemisphere": home.hemisphere,
         "required_provider": home.required_provider,
         "requires_second_factor": home.requires_second_factor,
+        # The sheet of the home (docs/adr/0109), optional in the archives made before it.
+        **{name: getattr(home, name) for name in DETAIL_FIELDS},
         "archived_at": home.archived_at.isoformat() if home.archived_at else None,
         "created_at": home.created_at.isoformat(),
         "updated_at": home.updated_at.isoformat(),
@@ -472,6 +477,8 @@ def _invitations(home: Home) -> "models.QuerySet[Invitation]":
 
 register(
     "homes",
+    # The web only until the phone reads it (docs/adr/0109): no entity of the sync protocol.
+    Section("diagnostics", Diagnostic, synced=False, order_by=("done_on", "created_at", "id")),
     Section(
         "members",
         Membership,

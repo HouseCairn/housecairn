@@ -25,8 +25,28 @@ from housecairn.apitokens.permissions import CredentialFitsView
 from housecairn.audit import services as audit_services
 from housecairn.audit.api import AuditEventSerializer
 from housecairn.demo.mode import DemoRefusedError
-from housecairn.homes import csv_export, csv_import, exports, jobs, restore, services, sso
-from housecairn.homes.models import ExportJob, Home, Invitation, Membership, Role
+from housecairn.homes import (
+    csv_export,
+    csv_import,
+    diagnostics,
+    exports,
+    jobs,
+    onboarding,
+    restore,
+    services,
+    sso,
+    suggestions,
+)
+from housecairn.homes.models import (
+    DETAIL_FIELDS,
+    Diagnostic,
+    DiagnosticKind,
+    ExportJob,
+    Home,
+    Invitation,
+    Membership,
+    Role,
+)
 from housecairn.homes.scoping import (
     HomeScopedMixin,
     allow,
@@ -38,6 +58,14 @@ from housecairn.homes.scoping import (
 
 def _validation(exc: DjangoValidationError) -> serializers.ValidationError:
     return serializers.ValidationError({"detail": exc.messages})
+
+
+def _fields_validation(exc: DjangoValidationError) -> serializers.ValidationError:
+    if hasattr(exc, "error_dict"):
+        return serializers.ValidationError(
+            {field: [str(m) for m in messages] for field, messages in exc.message_dict.items()}
+        )
+    return _validation(exc)
 
 
 class NoTokenForHousehold(permissions.BasePermission):
@@ -88,6 +116,7 @@ class HomeSerializer(serializers.ModelSerializer[Home]):
             "name",
             "currency",
             "hemisphere",
+            *DETAIL_FIELDS,
             "role",
             "required_provider",
             "requires_second_factor",
@@ -120,6 +149,118 @@ class HomeSerializer(serializers.ModelSerializer[Home]):
 
     def get_locked(self, home: Home) -> bool:
         return not services.is_open(home, sso.signed_in_providers(self.context["request"]))
+
+
+class SuggestionSerializer(serializers.Serializer[Any]):
+    equipment_id = serializers.CharField(help_text="Identifier in the library of equipment.")
+    name = serializers.CharField(help_text="The equipment, in the language of the request.")
+    reason = serializers.CharField(help_text="Why the sheet suggests it.")
+    tasks = serializers.IntegerField(help_text="How many tasks it makes.")
+
+
+class DiagnosticSerializer(serializers.ModelSerializer[Diagnostic]):
+    kind = serializers.ChoiceField(choices=DiagnosticKind.choices)
+    expires_on = serializers.SerializerMethodField(
+        help_text=(
+            "The last day it is valid, worked out from the library (France); null for `other` "
+            "and for a diagnostic that a newer one of the same kind replaced."
+        )
+    )
+    state = serializers.SerializerMethodField(
+        help_text="`valid`, `soon` (within 90 days of its end), `expired`, or null."
+    )
+    remind = serializers.BooleanField(
+        write_only=True,
+        required=False,
+        help_text="Also make the task that comes back with the diagnostic, due 60 days before.",
+    )
+
+    class Meta:
+        model = Diagnostic
+        fields = [
+            "id",
+            "kind",
+            "title",
+            "done_on",
+            "result",
+            "expires_on",
+            "state",
+            "remind",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = ["id", "created_at", "updated_at"]
+
+    def _row(self, diagnostic: Diagnostic) -> dict[str, Any]:
+        rows = self.context.get("diagnostic_rows")
+        if rows is None:
+            from housecairn.tasks import services as task_services
+
+            rows = {
+                r["diagnostic"].pk: r  # type: ignore[attr-defined]
+                for r in diagnostics.rows_of(diagnostic.home, task_services.today())
+            }
+            self.context["diagnostic_rows"] = rows
+        return rows.get(diagnostic.pk, {})  # type: ignore[no-any-return]
+
+    @extend_schema_field(OpenApiTypes.DATE)
+    def get_expires_on(self, diagnostic: Diagnostic) -> str | None:
+        end = self._row(diagnostic).get("expires_on")
+        return end.isoformat() if end else None
+
+    @extend_schema_field(OpenApiTypes.STR)
+    def get_state(self, diagnostic: Diagnostic) -> str | None:
+        state = self._row(diagnostic).get("state")
+        return str(state) if state else None
+
+
+class DiagnosticViewSet(
+    HomeScopedMixin,
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.CreateModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet[Diagnostic],
+):
+    """The property diagnostics of a home with the day each runs out (docs/adr/0109).
+
+    Members and managers write; a view-only member reads. The report is a paper of the home.
+    """
+
+    serializer_class = DiagnosticSerializer
+    queryset = Diagnostic.objects.none()
+    lookup_field = "id"
+    lookup_url_kwarg = "diagnostic_id"
+    http_method_names = ["get", "post", "patch", "delete", "head", "options"]
+
+    def get_queryset(self) -> models.QuerySet[Diagnostic]:
+        return Diagnostic.objects.filter(home=self.get_home())
+
+    def create(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            diagnostic = diagnostics.create_diagnostic(
+                request.user, self.get_home(), **serializer.validated_data
+            )
+        except DjangoValidationError as exc:
+            raise _fields_validation(exc) from exc
+        return Response(self.get_serializer(diagnostic).data, status=status.HTTP_201_CREATED)
+
+    def partial_update(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        diagnostic = self.get_object()
+        serializer = self.get_serializer(diagnostic, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        try:
+            diagnostics.update_diagnostic(request.user, diagnostic, **serializer.validated_data)
+        except DjangoValidationError as exc:
+            raise _fields_validation(exc) from exc
+        return Response(self.get_serializer(diagnostic).data)
+
+    def destroy(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        diagnostics.delete_diagnostic(request.user, self.get_object())
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class ExportJobSerializer(serializers.ModelSerializer[ExportJob]):
@@ -206,12 +347,17 @@ class HomeViewSet(
             raise exceptions.PermissionDenied("API tokens cannot create homes.")
         data = serializer.validated_data
         try:
-            serializer.instance = services.create_home(
-                self.request.user,
-                name=data["name"],
-                currency=data.get("currency", "EUR"),
-                hemisphere=data.get("hemisphere", "north"),
-            )
+            with transaction.atomic():
+                home = services.create_home(
+                    self.request.user,
+                    name=data["name"],
+                    currency=data.get("currency", "EUR"),
+                    hemisphere=data.get("hemisphere", "north"),
+                )
+                details = {name: data[name] for name in DETAIL_FIELDS if name in data}
+                serializer.instance = (
+                    services.update_home(self.request.user, home, **details) if details else home
+                )
         except DjangoValidationError as exc:
             raise _validation(exc) from exc
 
@@ -248,6 +394,42 @@ class HomeViewSet(
         except DjangoValidationError as exc:
             raise _validation(exc) from exc
         return Response(self.get_serializer(home).data)
+
+    @extend_schema(
+        methods=["GET"],
+        request=None,
+        responses={200: SuggestionSerializer(many=True)},
+    )
+    @extend_schema(
+        methods=["POST"],
+        request=inline_serializer(
+            "SuggestionAdd", {"equipment": serializers.CharField(help_text="`equipment_id`")}
+        ),
+        responses={
+            201: inline_serializer("SuggestionAdded", {"tasks": serializers.IntegerField()})
+        },
+    )
+    @action(detail=True, methods=["get", "post"])
+    def suggestions(self, request: Request, home_id: str) -> Response:
+        """Tasks the sheet of the home suggests (docs/adr/0109), as the web shows them.
+
+        `GET` lists them; `POST {"equipment": "<equipment_id>"}` makes the item and the dated
+        tasks of one of them, as the first use does, and answers 201 with the number of tasks.
+        Members and managers only; a view-only member and an API token with the `read` scope
+        read the list and cannot add.
+        """
+        home = self.get_object()
+        if request.method == "GET":
+            return Response(SuggestionSerializer(suggestions.for_home(home), many=True).data)
+        if not services.can_write(request.user, home):
+            raise exceptions.PermissionDenied
+        equipment = request.data.get("equipment")
+        if not isinstance(equipment, str) or equipment not in suggestions.ids_for(home):
+            raise exceptions.ValidationError(
+                {"equipment": ["This is not a suggestion of the home."]}
+            )
+        plan = onboarding.add_equipment(request.user, home, [equipment])
+        return Response({"tasks": len(plan.tasks)}, status=status.HTTP_201_CREATED)
 
     @extend_schema(request=None, responses={200: HomeSerializer})
     @action(detail=True, methods=["post"])

@@ -105,6 +105,18 @@ msgid "Item replaced: %(title)s"
 msgstr "Équipement remplacé : %(title)s"
 
 #, python-format
+msgid "Diagnostic added: %(title)s"
+msgstr "Diagnostic ajouté : %(title)s"
+
+#, python-format
+msgid "Diagnostic changed: %(title)s"
+msgstr "Diagnostic modifié : %(title)s"
+
+#, python-format
+msgid "Diagnostic deleted: %(title)s"
+msgstr "Diagnostic supprimé : %(title)s"
+
+#, python-format
 msgid "Contractor added: %(title)s"
 msgstr "Intervenant ajouté : %(title)s"
 

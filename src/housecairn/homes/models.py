@@ -3,7 +3,7 @@
 from typing import Any, ClassVar, Self, TypeVar
 
 from django.conf import settings
-from django.core.validators import RegexValidator
+from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
 from django.db.models.functions import Lower
 from django.utils import timezone
@@ -28,6 +28,56 @@ class Hemisphere(models.TextChoices):
     SOUTH = "south", _("Southern")
 
 
+class Dwelling(models.TextChoices):
+    HOUSE = "house", _("House")
+    FLAT = "flat", _("Flat")
+
+
+class Heating(models.TextChoices):
+    GAS = "gas", _("Gas")
+    OIL = "oil", _("Oil")
+    ELECTRIC = "electric", _("Electric")
+    HEAT_PUMP = "heat_pump", _("Heat pump")
+    WOOD = "wood", _("Wood")
+    PELLETS = "pellets", _("Pellets")
+    DISTRICT = "district", _("District heating")
+    OTHER = "other", _("Other")
+
+
+class HotWater(models.TextChoices):
+    ELECTRIC = "electric", _("Electric tank")
+    GAS = "gas", _("Gas")
+    HEAT_PUMP = "heat_pump", _("Heat pump")
+    SOLAR = "solar", _("Solar")
+    WITH_HEATING = "with_heating", _("With the heating")
+    OTHER = "other", _("Other")
+
+
+class Sewage(models.TextChoices):
+    MAINS = "mains", _("Mains")
+    SEPTIC = "septic", _("Septic tank")
+    MICROSTATION = "microstation", _("Micro-station")
+    OTHER = "other", _("Other")
+
+
+# The columns of the sheet of the home (docs/adr/0109): what the home is, what it heats with,
+# where to cut the water. Written by `services.update_details`, read by the sheet, the export
+# and the API; each is optional, and empty means nobody said.
+DETAIL_FIELDS = (
+    "dwelling",
+    "built_year",
+    "floor_area",
+    "heating",
+    "hot_water",
+    "sewage",
+    "has_pool",
+    "water_shutoff",
+    "electricity_panel",
+    "gas_shutoff",
+    "emergency_notes",
+)
+
+
 class Home(BaseModel):
     name = models.CharField(_("name"), max_length=120)
     currency = models.CharField(
@@ -49,6 +99,44 @@ class Home(BaseModel):
             "Where the home is, for the seasons: spring in the north starts in March, "
             "in the south in September."
         ),
+    )
+    # The sheet of the home (docs/adr/0109). All optional: empty or null means nobody said.
+    dwelling = models.CharField(
+        _("Type of home"), max_length=5, choices=Dwelling.choices, blank=True, db_default=""
+    )
+    built_year = models.PositiveSmallIntegerField(
+        _("Year built"),
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(1000), MaxValueValidator(2200)],
+    )
+    floor_area = models.PositiveIntegerField(
+        _("Floor area (m²)"),
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(1), MaxValueValidator(100000)],
+    )
+    heating = models.CharField(
+        _("Heating"), max_length=10, choices=Heating.choices, blank=True, db_default=""
+    )
+    hot_water = models.CharField(
+        _("Hot water"), max_length=12, choices=HotWater.choices, blank=True, db_default=""
+    )
+    sewage = models.CharField(
+        _("Sewage"), max_length=12, choices=Sewage.choices, blank=True, db_default=""
+    )
+    has_pool = models.BooleanField(_("Swimming pool"), default=False, db_default=False)
+    water_shutoff = models.CharField(
+        _("Water shut-off"), max_length=120, blank=True, default="", db_default=""
+    )
+    electricity_panel = models.CharField(
+        _("Electricity panel"), max_length=120, blank=True, default="", db_default=""
+    )
+    gas_shutoff = models.CharField(
+        _("Gas shut-off"), max_length=120, blank=True, default="", db_default=""
+    )
+    emergency_notes = models.CharField(
+        _("Emergency notes"), max_length=500, blank=True, default="", db_default=""
     )
     # Identifier of a single sign-on provider declared by the instance
     # administrator; when set, members open this home only in a session signed
@@ -187,6 +275,37 @@ class HomeOwnedModel(BaseModel):
 
     class Meta:
         abstract = True
+
+
+class DiagnosticKind(models.TextChoices):
+    DPE = "dpe", _("Energy performance (DPE)")
+    ELECTRICITY = "electricity", _("Electrical installation")
+    GAS = "gas", _("Gas installation")
+    OTHER = "other", _("Other")
+
+
+class Diagnostic(HomeOwnedModel):
+    """A property diagnostic the home has had, with its date (docs/adr/0109).
+
+    When it runs out is not stored: it is worked out from the date and the rule of the library
+    (`homes.diagnostics.expires_on`), so a rule that is corrected corrects every home. The
+    report itself is a paper of the home (docs/adr/0106).
+    """
+
+    kind = models.CharField(_("type"), max_length=12, choices=DiagnosticKind.choices)
+    # Only for an `other` diagnostic: what it is.
+    title = models.CharField(_("name"), max_length=120, blank=True, default="")
+    done_on = models.DateField(_("made on"))
+    # What it found: the class of a DPE (A to G), or a few words.
+    result = models.CharField(_("result"), max_length=60, blank=True, default="")
+
+    class Meta:
+        verbose_name = _("diagnostic")
+        verbose_name_plural = _("diagnostics")
+        ordering = ["-done_on", "id"]
+
+    def __str__(self) -> str:
+        return self.title or self.get_kind_display()
 
 
 class ExportStatus(models.TextChoices):

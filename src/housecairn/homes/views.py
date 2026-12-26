@@ -27,8 +27,27 @@ from housecairn.audit import services as audit_services
 from housecairn.core import navigation
 from housecairn.guide.links import GUIDE_FLAG
 from housecairn.guide.prefill import PrefillMixin
-from housecairn.homes import csv_export, csv_import, exports, forms, jobs, restore, services, sso
-from housecairn.homes.models import ExportStatus, Home, Invitation, Membership
+from housecairn.homes import (
+    csv_export,
+    csv_import,
+    diagnostics,
+    exports,
+    forms,
+    jobs,
+    onboarding,
+    restore,
+    services,
+    sso,
+    suggestions,
+)
+from housecairn.homes.models import (
+    DETAIL_FIELDS,
+    Diagnostic,
+    ExportStatus,
+    Home,
+    Invitation,
+    Membership,
+)
 from housecairn.homes.scoping import (
     WebHomeScopedMixin,
     allow,
@@ -37,6 +56,7 @@ from housecairn.homes.scoping import (
     invitation_link,
 )
 from housecairn.instance.config import get_setting
+from housecairn.tasks import services as task_services
 
 # The tables a member downloads as CSV (homes.csv_export), as the home page names them.
 CSV_LABELS: dict[str, Callable[[], str]] = {
@@ -189,7 +209,187 @@ class HomeDetailView(WebHomeScopedMixin, DetailView[Home]):
         context["member_count"] = services.members(self.object).count()
         context["can_write"] = services.can_write(self.request.user, self.object)
         context["csv_tables"] = [(name, label()) for name, label in CSV_LABELS.items()]
+        # The sheet of the home (docs/adr/0109): each block shows only when it has something.
+        home = self.object
+        today = task_services.today()
+        context["facts"] = sheet_facts(home)
+        context["emergency"] = sheet_emergency(home)
+        context["diagnostics"] = diagnostics.rows_of(home, today)
+        context["suggestions"] = (
+            suggestions.for_home(home) if context["can_write"] and not home.is_example else []
+        )
         return context
+
+
+def _column(name: str) -> models.Field[Any, Any]:
+    field = Home._meta.get_field(name)
+    assert isinstance(field, models.Field)  # noqa: S101 - narrows the type
+    return field
+
+
+def sheet_facts(home: Home) -> list[tuple[str, str]]:
+    """What the sheet of the home says about it, as (label, value), left out when empty."""
+    rows: list[tuple[str, str]] = []
+    for name in ("dwelling", "built_year", "floor_area", "heating", "hot_water", "sewage"):
+        field = _column(name)
+        value = getattr(home, name)
+        if value in ("", None):
+            continue
+        if field.choices:
+            shown = getattr(home, f"get_{name}_display")()
+        elif name == "floor_area":
+            shown = _("%(area)s m²") % {"area": value}
+        else:
+            shown = str(value)
+        rows.append((str(field.verbose_name), str(shown)))
+    if home.has_pool:
+        rows.append((str(_column("has_pool").verbose_name), _("Yes")))
+    return rows
+
+
+def sheet_emergency(home: Home) -> list[tuple[str, str]]:
+    """Where to cut the water, the gas and the power, and the notes of the home, when said."""
+    names = ("water_shutoff", "gas_shutoff", "electricity_panel", "emergency_notes")
+    return [
+        (str(_column(name).verbose_name), getattr(home, name))
+        for name in names
+        if getattr(home, name)
+    ]
+
+
+class HomeDetailsEditView(WebHomeScopedMixin, FormView[forms.DetailsForm]):
+    """The sheet of the home, for those who may write in it (docs/adr/0109)."""
+
+    template_name = "homes/details_form.html"
+    form_class = forms.DetailsForm
+
+    def get_form_kwargs(self) -> dict[str, Any]:
+        home = self.get_home()
+        if not services.can_write(self.request.user, home):
+            raise PermissionDenied
+        return {**super().get_form_kwargs(), "instance": home}
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        return super().get_context_data(home=self.get_home(), **kwargs)
+
+    def form_valid(self, form: forms.DetailsForm) -> HttpResponse:
+        home = self.get_home()
+        services.update_home(
+            self.request.user, home, **{name: form.cleaned_data[name] for name in DETAIL_FIELDS}
+        )
+        messages.success(self.request, _("Details saved."))
+        return redirect(
+            navigation.back_url(self.request, reverse("homes:detail", kwargs={"home_id": home.id}))
+        )
+
+
+class SuggestionAddView(WebHomeScopedMixin, View):
+    """Make the tasks of a suggestion of the sheet, as the first use does (docs/adr/0109)."""
+
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        home = self.get_home()
+        if not services.can_write(request.user, home):
+            raise PermissionDenied
+        equipment = self.kwargs["equipment"]
+        if equipment not in suggestions.ids_for(home):
+            raise Http404
+        plan = onboarding.add_equipment(request.user, home, [equipment])
+        messages.success(
+            request,
+            ngettext("%(count)d task added.", "%(count)d tasks added.", len(plan.tasks))
+            % {"count": len(plan.tasks)},
+        )
+        return redirect(
+            navigation.back_url(request, reverse("homes:detail", kwargs={"home_id": home.id}))
+        )
+
+
+class DiagnosticMixin(WebHomeScopedMixin):
+    def get_diagnostic(self) -> Diagnostic:
+        home = self.get_home()
+        found: Diagnostic = get_object_or_404(
+            Diagnostic.objects.filter(home=home), id=self.kwargs["diagnostic_id"]
+        )
+        return found
+
+    def home_url(self) -> str:
+        return reverse("homes:detail", kwargs={"home_id": self.get_home().id})
+
+
+class DiagnosticFormMixin(DiagnosticMixin, FormView[forms.DiagnosticForm]):
+    template_name = "homes/diagnostic_form.html"
+    form_class = forms.DiagnosticForm
+
+    def get_form_kwargs(self) -> dict[str, Any]:
+        if not services.can_write(self.request.user, self.get_home()):
+            raise PermissionDenied
+        return super().get_form_kwargs()
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        return super().get_context_data(home=self.get_home(), **kwargs)
+
+    def save(self, form: forms.DiagnosticForm) -> HttpResponse:
+        raise NotImplementedError
+
+    def form_valid(self, form: forms.DiagnosticForm) -> HttpResponse:
+        try:
+            self.save(form)
+        except ValidationError as exc:
+            if hasattr(exc, "error_dict"):
+                for field, errors in exc.message_dict.items():
+                    for message in errors:
+                        form.add_error(field if field in form.fields else None, message)
+            else:
+                form.add_error(None, exc)
+            return self.form_invalid(form)
+        return redirect(navigation.back_url(self.request, self.home_url()))
+
+
+class DiagnosticCreateView(DiagnosticFormMixin):
+    def get_initial(self) -> dict[str, Any]:
+        return {"remind": True}
+
+    def save(self, form: forms.DiagnosticForm) -> HttpResponse:
+        diagnostics.create_diagnostic(self.request.user, self.get_home(), **form.cleaned_data)
+        messages.success(self.request, _("Diagnostic added."))
+        return HttpResponse()
+
+
+class DiagnosticEditView(DiagnosticFormMixin):
+    def get_initial(self) -> dict[str, Any]:
+        d = self.get_diagnostic()
+        return {"kind": d.kind, "title": d.title, "done_on": d.done_on, "result": d.result}
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        return super().get_context_data(diagnostic=self.get_diagnostic(), **kwargs)
+
+    def save(self, form: forms.DiagnosticForm) -> HttpResponse:
+        diagnostics.update_diagnostic(self.request.user, self.get_diagnostic(), **form.cleaned_data)
+        messages.success(self.request, _("Diagnostic saved."))
+        return HttpResponse()
+
+
+class DiagnosticDeleteView(DiagnosticMixin, DetailView[Home]):
+    """A page that asks, then a POST that deletes: no script is needed to confirm."""
+
+    template_name = "homes/diagnostic_confirm_delete.html"
+    context_object_name = "home"
+
+    def get_object(self, queryset: models.QuerySet[Home] | None = None) -> Home:
+        return self.get_home()
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        if not services.can_write(self.request.user, self.get_home()):
+            raise PermissionDenied
+        return super().get_context_data(diagnostic=self.get_diagnostic(), **kwargs)
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        diagnostic = self.get_diagnostic()
+        diagnostics.delete_diagnostic(request.user, diagnostic)
+        messages.success(request, _("Diagnostic deleted."))
+        return redirect(navigation.after_delete(request, self.home_url(), [diagnostic.id]))
 
 
 class HomeEditView(WebHomeScopedMixin, FormView[forms.HomeForm]):

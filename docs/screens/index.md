@@ -14,6 +14,8 @@ account
 homes
 new-home
 home
+home-details
+home-diagnostics
 home-import
 household
 audit

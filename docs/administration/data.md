@@ -58,7 +58,7 @@ published with this documentation (the ones of [version 3](../_static/schemas/ho
 
 | Document | Sections |
 | --- | --- |
-| `homes` | `home` (id, name, currency, hemisphere, sign-in requirement, second factor requirement, `archived_at`, dates), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link). |
+| `homes` | `home` (id, name, currency, hemisphere, the [sheet](../screens/home.md) of the home, sign-in requirement, second factor requirement, `archived_at`, dates), `diagnostics` (type, name, date, result), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link). |
 | `events` | `events` received, without the token they came with. |
 | `rooms` | `rooms` (with the room memory), `items`, `photos`. |
 | `stock` | `stock_items`, `stock_suppliers`, `stock_movements`. The quantity in stock is the sum of the movements. |
@@ -105,6 +105,9 @@ instance that is upgraded, so that a restored archive holds what that instance w
 | Section | Field | Missing from | Value when missing |
 | --- | --- | --- | --- |
 | `home` | `requires_second_factor` | every version, made by 0.6.0 or earlier | `false` |
+| `home` | `dwelling`, `heating`, `hot_water`, `sewage`, `water_shutoff`, `gas_shutoff`, `electricity_panel`, `emergency_notes` | every version, made by 0.7.0 or earlier | empty |
+| `home` | `built_year`, `floor_area` | the same | `null` |
+| `home` | `has_pool` | the same | `false` |
 | `stock_items` | `unit_price` | versions 2 and 3 made before 0.3.0 | `null` |
 | `items` | `ean`, `warranty_provider`, `warranty_provider_name` | versions 2 and 3; optional in every version (an archive of 0.4.0 or later always has them) | empty |
 | `items` | `warranty_duration_unit` | the same | `"year"` |

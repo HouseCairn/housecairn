@@ -1,0 +1,27 @@
+{% load i18n dates navigation %}{# The diagnostics of the home with the day each runs out (docs/adr/0109). `diagnostics`, `home`, `can_write`. A reader sees nothing when there are none. #}
+{% if diagnostics or can_write %}
+  <h2 id="diagnostics">{% translate "Diagnostics" %}</h2>
+  {% if diagnostics %}
+    <ul class="card-list">
+      {% for row in diagnostics %}
+        <li>
+          <span class="row">
+            <span class="row-body">
+              <span class="row-title">{{ row.diagnostic }}{% if row.diagnostic.result %} · {{ row.diagnostic.result }}{% endif %}</span>
+              <span class="row-text">
+                {% blocktranslate with date=row.diagnostic.done_on|day %}Made on {{ date }}{% endblocktranslate %}{% if row.expires_on %} · {% blocktranslate with date=row.expires_on|day %}valid until {{ date }}{% endblocktranslate %}{% endif %}
+                {% if row.state == "expired" %}<span class="pill pill-warning">{% translate "Expired" %}</span>{% elif row.state == "soon" %}<span class="pill pill-info">{% translate "Runs out soon" %}</span>{% endif %}
+              </span>
+            </span>
+          </span>
+          {% if can_write %}
+            <a class="button-secondary button-small row-actions" href="{% url_with_next 'homes:diagnostic-edit' home_id=home.id diagnostic_id=row.diagnostic.id %}">{% translate "Edit" %}<span class="visually-hidden"> {{ row.diagnostic }}</span></a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if can_write %}
+    <a class="button button-secondary button-block" href="{% url_with_next 'homes:diagnostic-create' home_id=home.id %}">{% translate "Add a diagnostic" %}</a>
+  {% endif %}
+{% endif %}

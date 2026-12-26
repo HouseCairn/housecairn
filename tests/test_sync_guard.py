@@ -57,6 +57,7 @@ NOT_SYNCED = {
     "calendar.Feed": "the secret address of a calendar feed of the web",
     "events.Event": "the instance log of events",
     "guide.StepTick": "the steps of the guide ticked on the example home, which never leaves it",
+    "homes.Diagnostic": "a diagnostic of the web; the phone does not read it yet (ADR 0109)",
     "homes.ExportJob": "an archive made for a download",
     "homes.ImportPreview": "a CSV file waiting for its confirmation",
     "homes.Invitation": "an invitation to a home, of the web",

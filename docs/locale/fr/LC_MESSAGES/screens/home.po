@@ -30,6 +30,33 @@ msgstr "Quand le logement exige une connexion par un fournisseur que votre sessi
 msgid "An example home, the one that the guide makes ([ADR 0084](../adr/0084-interactive-guide-and-example-home.md)), opens like another home but never leaves the instance: it has no **Export all data**, no QR labels, no invitations and no calendar feed, it is not in the list of your homes of the connected apps, and nobody but you sees it ([Export and deletion](../administration/data.md#the-example-home)). Its name carries the mark **Example**, and every page of the example home starts with a banner **Example home**, with **Back to the guide** and **Delete the example home**: one press shows the question in place of the button, with **Delete** and **Cancel**, on the same page, with no name to type and no export ([Delete the example home](guide.md#delete-the-example-home)). The bottom of its page has no **Archive this home** nor **Delete this home**."
 msgstr "Un logement d'exemple, celui que fabrique le guide ([ADR 0084](../adr/0084-interactive-guide-and-example-home.md)), s'ouvre comme un autre logement mais ne quitte jamais l'instance : il n'a ni **Exporter toutes les données**, ni étiquettes QR, ni invitations, ni flux de calendrier, il ne figure pas dans la liste de vos logements des applications connectées, et personne d'autre que vous ne le voit ([Export et suppression](../administration/data.md#le-logement-d-exemple)). Son nom porte la marque **Exemple**, et chaque page du logement d'exemple commence par un bandeau **Logement d'exemple**, avec **Retour au guide** et **Supprimer le logement d'exemple** : un appui affiche la question à la place du bouton, avec **Supprimer** et **Annuler**, sur la même page, sans nom à saisir ni export ([Supprimer le logement d'exemple](guide.md#supprimer-le-logement-d-exemple)). Le bas de sa page n'a ni **Archiver ce logement** ni **Supprimer ce logement**."
 
+msgid "The sheet of the home"
+msgstr "La fiche du logement"
+
+msgid "The page of the home is its sheet. After its currency and hemisphere it lists what you said about it, and nothing it does not know: the type of home, the year built, the floor area, the heating, the hot water, the sewage, a swimming pool. **Details of the home** under **Settings** ([page](home-details.md)) opens the form, for managers and members."
+msgstr "La page du logement est sa fiche. Après sa devise et son hémisphère, elle liste ce que vous en avez dit, et rien de ce qu'elle ignore : le type de logement, l'année de construction, la surface, le chauffage, l'eau chaude, l'assainissement, une piscine. **Détails du logement**, sous **Réglages** ([page](home-details.md)), ouvre le formulaire, pour les gestionnaires et les membres."
+
+msgid "Blocks come in a fixed order, and a block with nothing in it is not shown to a person who may only read:"
+msgstr "Les blocs se suivent dans un ordre fixe, et un bloc vide n'est pas affiché à une personne qui peut seulement lire :"
+
+msgid "**Suggested tasks**, for managers and members: what the answers imply. *You heat with pellets: 3 tasks*, with **Add**, which makes the item in its room and its dated tasks, as the [first use](new-home.md) does. A suggestion leaves the list once the home has that equipment. A heating by electricity, a flat or no answer suggests nothing."
+msgstr "**Tâches suggérées**, pour les gestionnaires et les membres : ce que les réponses impliquent. *Vous chauffez aux granulés : 3 tâches*, avec **Ajouter**, qui crée l'équipement dans sa pièce et ses tâches datées, comme la [première utilisation](new-home.md). Une suggestion quitte la liste dès que le logement a cet équipement. Un chauffage électrique, un appartement ou aucune réponse ne suggèrent rien."
+
+msgid "**In an emergency**: where the water, the gas and the power are cut off, and the notes, when they were filled in."
+msgstr "**En cas d'urgence** : où couper l'eau, le gaz et le courant, et les consignes, quand elles ont été remplies."
+
+msgid "**Diagnostics**: the property diagnostics with the day each runs out ([page](home-diagnostics.md))."
+msgstr "**Diagnostics** : les diagnostics du logement avec le jour où chacun expire ([page](home-diagnostics.md))."
+
+msgid "**Papers**, in the section below."
+msgstr "**Papiers**, dans la section ci-dessous."
+
+msgid "Papers of the home"
+msgstr "Papiers du logement"
+
+msgid "**Papers** lists the files kept with the home itself, not with a task or a piece of equipment: a diagnostic report, a deed. **Add a paper** is for managers and members, and works as for a [piece of equipment](task-files.md). A view-only member sees the list, and the block is absent when it is empty."
+msgstr "**Papiers** liste les fichiers gardés avec le logement lui-même, et non avec une tâche ou un équipement : un rapport de diagnostic, un acte. **Ajouter un papier** est pour les gestionnaires et les membres, et fonctionne comme pour un [équipement](task-files.md). Un membre en consultation voit la liste, et le bloc est absent quand elle est vide."
+
 msgid "Name, currency and hemisphere"
 msgstr "Nom, devise et hémisphère"
 

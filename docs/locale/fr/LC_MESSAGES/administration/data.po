@@ -97,8 +97,8 @@ msgstr "Sections"
 msgid "`homes`"
 msgstr "`homes`"
 
-msgid "`home` (id, name, currency, hemisphere, sign-in requirement, second factor requirement, `archived_at`, dates), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link)."
-msgstr "`home` (identifiant, nom, devise, hémisphère, exigence de connexion, exigence de second facteur, `archived_at`, dates), `people`, `members` (personne et rôle) et `pending_invitations` (adresse, rôle, dates ; jamais le lien)."
+msgid "`home` (id, name, currency, hemisphere, the [sheet](../screens/home.md) of the home, sign-in requirement, second factor requirement, `archived_at`, dates), `diagnostics` (type, name, date, result), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link)."
+msgstr "`home` (identifiant, nom, devise, hémisphère, la [fiche](../screens/home.md#the-sheet-of-the-home) du logement, exigence de connexion, exigence de second facteur, `archived_at`, dates), `diagnostics` (type, nom, date, résultat), `people`, `members` (personne et rôle) et `pending_invitations` (adresse, rôle, dates ; jamais le lien)."
 
 msgid "`events`"
 msgstr "`events`"
@@ -226,6 +226,27 @@ msgstr "toutes les versions, faites par la 0.6.0 ou avant"
 msgid "`false`"
 msgstr "`false`"
 
+msgid "`dwelling`, `heating`, `hot_water`, `sewage`, `water_shutoff`, `gas_shutoff`, `electricity_panel`, `emergency_notes`"
+msgstr "`dwelling`, `heating`, `hot_water`, `sewage`, `water_shutoff`, `gas_shutoff`, `electricity_panel`, `emergency_notes`"
+
+msgid "every version, made by 0.7.0 or earlier"
+msgstr "toutes les versions, faites par la 0.7.0 ou avant"
+
+msgid "empty"
+msgstr "vide"
+
+msgid "`built_year`, `floor_area`"
+msgstr "`built_year`, `floor_area`"
+
+msgid "the same"
+msgstr "les mêmes"
+
+msgid "`null`"
+msgstr "`null`"
+
+msgid "`has_pool`"
+msgstr "`has_pool`"
+
 msgid "`stock_items`"
 msgstr "`stock_items`"
 
@@ -234,9 +255,6 @@ msgstr "`unit_price`"
 
 msgid "versions 2 and 3 made before 0.3.0"
 msgstr "versions 2 et 3 faites avant la 0.3.0"
-
-msgid "`null`"
-msgstr "`null`"
 
 msgid "`items`"
 msgstr "`items`"
@@ -247,14 +265,8 @@ msgstr "`ean`, `warranty_provider`, `warranty_provider_name`"
 msgid "versions 2 and 3; optional in every version (an archive of 0.4.0 or later always has them)"
 msgstr "versions 2 et 3 ; facultatifs dans toutes les versions (une archive de la 0.4.0 ou d'après les a toujours)"
 
-msgid "empty"
-msgstr "vide"
-
 msgid "`warranty_duration_unit`"
 msgstr "`warranty_duration_unit`"
-
-msgid "the same"
-msgstr "les mêmes"
 
 msgid "`\"year\"`"
 msgstr "`\"year\"`"
@@ -264,9 +276,6 @@ msgstr "`purchased_on`, `warranty_duration`, `warranty_starts_on`"
 
 msgid "`purchase_price`, `retired_on`, `replaced_by`"
 msgstr "`purchase_price`, `retired_on`, `replaced_by`"
-
-msgid "every version, made by 0.7.0 or earlier"
-msgstr "toutes les versions, faites par la 0.7.0 ou avant"
 
 msgid "`purchase_place`"
 msgstr "`purchase_place`"
