@@ -303,6 +303,16 @@ class TestReceive:
         other = room_services.create_item(alice, owner_room, name="New boiler")
         assert paperless.receive(alice, alice_home, document=1, target=str(other.id)).created
 
+    def test_a_paper_taken_away_comes_back_when_paperless_sends_it_again(
+        self, alice: User, alice_home: Home, owner_item: Item
+    ) -> None:
+        paper = paperless.receive(alice, alice_home, document=3, target=str(owner_item.id))
+        paperless.delete_document(alice, paper.document)
+        assert not paperless.documents_of(alice_home).exists()
+        again = paperless.receive(alice, alice_home, document=3, target=str(owner_item.id))
+        assert again.created
+        assert paperless.documents_of(alice_home).count() == 1
+
     def test_nothing_reaches_the_change_feed_of_the_phones(
         self, alice: User, alice_home: Home, owner_item: Item
     ) -> None:
@@ -530,7 +540,7 @@ class TestScreens:
     def settings_url(self, home: Home) -> str:
         return reverse("tasks:paperless", kwargs={"home_id": home.id})
 
-    def test_nothing_of_paperless_shows_while_it_is_off(
+    def test_nothing_of_paperless_shows_while_it_was_never_on(
         self, signed_in: Client, alice_home: Home, owner_item: Item
     ) -> None:
         for url in (
@@ -543,6 +553,34 @@ class TestScreens:
         page = signed_in.get(self.settings_url(alice_home)).content.decode()
         assert "Receive documents from Paperless-ngx" in page
         assert "Webhook address" not in page
+
+    def test_turned_off_after_use_the_papers_stay_and_nothing_new_comes_in(
+        self,
+        signed_in: Client,
+        api_client: APIClient,
+        alice: User,
+        alice_home: Home,
+        owner_item: Item,
+    ) -> None:
+        turn_on(alice, alice_home)
+        paperless.receive(
+            alice, alice_home, document=5, target=str(owner_item.id), title="Boiler warranty"
+        )
+        paperless.set_connection(alice, alice_home, enabled=False, url=PAPERLESS)
+        sheet = reverse(
+            "rooms:item-detail", kwargs={"home_id": alice_home.id, "item_id": owner_item.id}
+        )
+        assert "Boiler warranty" in signed_in.get(sheet).content.decode()
+        bearer(api_client, alice, alice_home, "events")
+        response = api_client.post(
+            webhook_url(alice_home),
+            {"document": "6", "title": "Manual", "target": str(owner_item.id)},
+            format="json",
+        )
+        assert response.status_code == 403
+        assert response.json()["code"] == "paperless_off"
+        documents = paperless.documents_of(alice_home).values_list("document", flat=True)
+        assert list(documents) == [5]
 
     def test_a_manager_turns_it_on_and_sees_what_to_set(
         self, signed_in: Client, alice_home: Home

@@ -11,8 +11,10 @@ Many homes that run HouseCairn already keep their invoices, manuals and warranti
 Paperless-ngx. Copying them into HouseCairn would make two places for one document, and an
 upload by hand for each. The rules of the project say the other tool pushes rather than
 HouseCairn holding its token, and that each connector is optional and off by default.
-Paperless-ngx 2.x has workflows, whose **Webhook** action sends a request with the number, the
-title and the custom fields of a document when it is added or changed.
+Paperless-ngx has workflows, whose **Webhook** action sends a request with the number, the
+title and the custom fields of a document when it is added or changed. The parameters of that
+action read the number (`doc_id`) from version 3.0.0 and the custom fields from version 3.4.0,
+which is therefore the oldest one this connector works with.
 
 ## Decision
 
@@ -22,8 +24,9 @@ title and the custom fields of a document when it is added or changed.
   signed in (`PUT` and `PATCH` refuse a token), with the address of Paperless, which the papers
   link to (`<address>/documents/<number>/details`). HouseCairn never calls that address and
   holds no Paperless token: the link is opened by the browser of the person reading. Turning
-  it on or off is in the log of the home. It lives in Advanced settings, in the Home group; it
-  shows nowhere else while it is off.
+  it on or off is in the log of the home. It lives in Advanced settings, in the Home group.
+  Never turned on, it shows nowhere else; turned off after use, the papers already received
+  stay and nothing new comes in.
 - **The webhook**, `POST /api/v1/homes/<id>/paperless/webhook/`, takes `document`, `target`
   and, optionally, `title` and `kind`, as JSON or as a form, and never a file (a multipart body
   is refused, so **Include document** cannot copy one in). A token with the `events` scope is
@@ -50,7 +53,8 @@ title and the custom fields of a document when it is added or changed.
   the files, with *Paperless-ngx* on the line and a link that opens in a new tab with
   `rel="noopener noreferrer nofollow"`. A paper of Paperless counts in the limit of 30 papers of
   ADR 0106. **Take away** removes it; the document stays in Paperless, which HouseCairn never
-  changes. The papers of a piece of equipment go with it.
+  changes, and the paper comes back the next time Paperless sends the document, unless its
+  `HouseCairn` field has been emptied there. The papers of a piece of equipment go with it.
 - **Why not `Attachment`.** ADR 0106 left `Attachment.paperless_id` as room for this lot. A
   reference has no file, while every reader of `Attachment` expects one: the file response,
   the export of files, the thumbnails, and above all the sync protocol, whose file references

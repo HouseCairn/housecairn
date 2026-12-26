@@ -29,7 +29,8 @@ rather than HouseCairn holding its token.
 
 ## Paperless-ngx
 
-What it takes, once, for a home (Paperless-ngx 2.x, with workflows and their webhook action):
+What it takes, once, for a home (Paperless-ngx 3.4.0 or later, the first version whose
+webhook action can send the custom fields of a document):
 
 1. **In HouseCairn**, a manager opens **More › Advanced settings › Paperless-ngx**, gives the
    address of Paperless (for example `https://paperless.example.com`), ticks **Receive
@@ -57,6 +58,8 @@ nothing is added. A document with no `HouseCairn` field, or with the address of 
 is refused (400) and leaves nothing. Paperless must reach HouseCairn by its own address, not
 through the sidebar of Home Assistant; if Paperless refuses to call a local address, see its
 settings `PAPERLESS_WEBHOOKS_ALLOW_INTERNAL_REQUESTS` and `PAPERLESS_WEBHOOKS_ALLOWED_PORTS`.
-Taking a paper away in HouseCairn leaves the document in Paperless; a document deleted in
+Taking a paper away in HouseCairn leaves the document in Paperless, and the paper comes back
+the next time Paperless sends the document (at its next change); to keep it out, empty its
+`HouseCairn` field in Paperless, or narrow the filter of the workflow. A document deleted in
 Paperless stays as a paper until it is taken away in HouseCairn, since Paperless sends nothing
 on deletion.

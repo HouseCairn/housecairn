@@ -18,5 +18,7 @@ webhook sends to, its parameters and its header. The steps are in the
 A document received shows in the **Papers** block of the [equipment](item.md) it was sent
 for, or of the [home](home.md), with its title, its type when one was sent, *Paperless-ngx*
 and the day it came. It opens in Paperless, in a new tab; HouseCairn keeps its number, never
-the file. **Take away** removes the paper; the document stays in Paperless. While the
-connection is off, the papers already received stay, and nothing new comes in.
+the file. **Take away** removes the paper; the document stays in Paperless, and the paper
+comes back the next time Paperless sends the document, at its next change; to keep it out,
+empty the `HouseCairn` field of the document in Paperless. While the connection is off, the
+papers already received stay, and nothing new comes in.
