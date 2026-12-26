@@ -20,7 +20,7 @@ from housecairn.homes.models import HomeOwnedModel
 from housecairn.projects.storage import project_storage
 from housecairn.rooms.models import Room, WebUrlField, notes_field
 from housecairn.tasks import recurrence
-from housecairn.tasks.models import Contractor, Priority, Season, Task
+from housecairn.tasks.models import Attachment, Contractor, Priority, Season, Task
 
 MAX_PHOTOS_PER_PROJECT = 30
 MAX_FILES_PER_QUOTE = 5
@@ -126,6 +126,19 @@ class Project(HomeOwnedModel):
         _("season starts in"), null=True, blank=True
     )
     season_end_month = models.PositiveSmallIntegerField(_("season ends in"), null=True, blank=True)
+    # The reception of the works: the day the client accepted them, which starts the legal
+    # warranties of the builder, the insurer of the ten-year one, and the attestation of that
+    # insurance, kept as a paper of the home (docs/adr/0111).
+    received_on = models.DateField(_("works received on"), null=True, blank=True)
+    warranty_insurer = models.CharField(_("insurer of the builder"), max_length=120, blank=True)
+    attestation = models.ForeignKey(
+        Attachment,
+        null=True,
+        blank=True,
+        editable=False,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
 
     class Meta:
         verbose_name = _("project")
@@ -338,16 +351,36 @@ class ProjectLink(HomeOwnedModel):
         return self.title or self.url
 
 
+WARRANTY_YEARS = (1, 2, 10)
+
+
 class ProjectTask(HomeOwnedModel):
-    """Ties a task to its project. A task is in one project at most; `tasks` knows nothing."""
+    """Ties a task to its project. A task is in one project at most; `tasks` knows nothing.
+
+    `warranty_years` marks the reminder that a reception created for the end of a warranty
+    (docs/adr/0111): the task moves with the date of the reception.
+    """
 
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="task_links")
     task = models.OneToOneField(Task, on_delete=models.CASCADE, related_name="project_link")
+    warranty_years = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        editable=False,
+        choices=[(years, str(years)) for years in WARRANTY_YEARS],
+    )
 
     class Meta:
         verbose_name = _("task of a project")
         verbose_name_plural = _("tasks of projects")
         ordering = ["created_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["project", "warranty_years"],
+                condition=models.Q(warranty_years__isnull=False),
+                name="one_warranty_reminder_per_term",
+            )
+        ]
 
     def __str__(self) -> str:
         return f"{self.project_id} {self.task_id}"

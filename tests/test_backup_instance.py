@@ -129,7 +129,7 @@ def test_a_backup_restores_the_database_the_files_and_the_key_asked_for(
         restored.close()
     assert homes == [(alice_home.name,)]
     assert "django_migrations" in tables
-    assert counts == {"rooms_room": 2, "tasks_task": 2, "stock_article": 1, "projects_project": 1}
+    assert counts == {"rooms_room": 2, "tasks_task": 3, "stock_article": 1, "projects_project": 1}
     for name in media_files:
         assert (target / "media" / name).read_bytes() == (media_root / name).read_bytes()
     key = target / "data" / "secret_key"

@@ -1597,6 +1597,24 @@
                         "null"
                       ]
                     },
+                    "received_on": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
+                    },
+                    "warranty_insurer": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "attestation": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
                     "rooms": {
                       "type": "array",
                       "items": {
@@ -1931,6 +1949,12 @@
                     "task": {
                       "type": "string",
                       "format": "uuid"
+                    },
+                    "warranty_years": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     }
                   },
                   "required": [

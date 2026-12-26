@@ -9,9 +9,11 @@ from django.utils.translation import pgettext_lazy
 
 from housecairn.core.forms import LabelAboveMixin, MoneyField
 from housecairn.core.widgets import ChipSelectMultiple
+from housecairn.projects import warranties
 from housecairn.projects.models import (
     ENVELOPE_YEARS,
     MAX_PROJECT_MINUTES,
+    WARRANTY_YEARS,
     BudgetLine,
     Project,
     ProjectStatus,
@@ -255,6 +257,38 @@ class PhotoForm(LabelAboveMixin, forms.Form):
         widget=forms.FileInput(attrs={"accept": "image/jpeg,image/png,image/webp"}),
         error_messages={"required": _("Choose a photo.")},
     )
+
+
+class ReceptionForm(LabelAboveMixin, forms.Form):
+    """The reception of the works: the day, who insures the builder, and the reminders."""
+
+    received_on = forms.DateField(label=_("Received on"), widget=_DATE)
+    insurer = forms.CharField(
+        label=_("Insurer of the builder"),
+        max_length=120,
+        required=False,
+        help_text=_("Written on the attestation, for the ten-year warranty."),
+    )
+    attestation = forms.FileField(
+        label=_("Attestation of insurance"),
+        required=False,
+        widget=forms.FileInput(attrs={"accept": "image/jpeg,image/png,image/webp,application/pdf"}),
+    )
+    terms = forms.TypedMultipleChoiceField(
+        label=_("Remind me before the end of"),
+        required=False,
+        coerce=int,
+        choices=[(years, "") for years in WARRANTY_YEARS],
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Rules of France. Untick what does not apply where you live."),
+    )
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        terms = self.fields["terms"]
+        assert isinstance(terms, forms.TypedMultipleChoiceField)  # noqa: S101 - narrows the type
+        terms.choices = warranties.choices()
+        self.initial.setdefault("terms", list(WARRANTY_YEARS))
 
 
 class LinkForm(LabelAboveMixin, forms.Form):

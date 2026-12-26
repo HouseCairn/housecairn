@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Reception of the works, and projects to start from.** Once a quote is accepted, a project offers **Record the reception of the works**: the day, the insurer of the builder and the attestation of insurance, kept as a paper of the home. Each warranty that follows (one, two and ten years, the rules of France) becomes a task of the project, due a month before it ends; open it again to correct the date and the reminders follow. A new project can **Start from a template**: **Moving in** or **Preparing the sale**, with their first steps already planned. The web and the API carry it; the export holds it; the phone does not show it yet. See [Reception of the works](../../../screens/project-reception.md) and [ADR 0111](../../../adr/0111-reception-of-the-works-and-projects-to-start-from.md)."
+msgstr "**Réception des travaux, et projets à démarrer d'un modèle.** Dès qu'un devis est accepté, un projet propose **Enregistrer la réception des travaux** : le jour, l'assureur de l'entreprise et l'attestation d'assurance, gardée comme un papier du logement. Chaque garantie qui suit (un, deux et dix ans, règles de la France) devient une tâche du projet, prévue un mois avant sa fin ; rouvrez-la pour corriger la date et les rappels suivent. Un nouveau projet peut **Partir d'un modèle** : **Emménager** ou **Préparer la vente**, avec leurs premières étapes déjà planifiées. Le web et l'API le portent ; l'export le contient ; le téléphone ne l'affiche pas encore. Voir [Réception des travaux](../../../screens/project-reception.md) et [ADR 0111](../../../adr/0111-reception-of-the-works-and-projects-to-start-from.md)."
+

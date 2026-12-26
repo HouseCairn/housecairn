@@ -33,6 +33,7 @@ from housecairn.homes.models import Home
 from housecairn.projects import links, services
 from housecairn.projects.files import file_response
 from housecairn.projects.models import (
+    WARRANTY_YEARS,
     BudgetLine,
     Project,
     ProjectFile,
@@ -189,6 +190,9 @@ class ProjectSerializer(AmountsMixin, serializers.ModelSerializer[Project]):
             "season_start_month",
             "season_end_month",
             "season_months",
+            "received_on",
+            "warranty_insurer",
+            "attestation",
             "budget",
             "planned",
             "committed",
@@ -198,7 +202,14 @@ class ProjectSerializer(AmountsMixin, serializers.ModelSerializer[Project]):
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "created_at", "updated_at"]
+        read_only_fields = [
+            "id",
+            "created_at",
+            "updated_at",
+            "received_on",
+            "warranty_insurer",
+            "attestation",
+        ]
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
@@ -214,6 +225,33 @@ class ProjectSerializer(AmountsMixin, serializers.ModelSerializer[Project]):
     def get_season_months(self, project: Project) -> list[int] | None:
         months = project.season_months
         return list(months) if months else None
+
+
+class ReceptionSerializer(serializers.Serializer[Any]):
+    """The reception of the works of a project (docs/adr/0111)."""
+
+    received_on = serializers.DateField(help_text="The day the works were received.")
+    insurer = serializers.CharField(
+        max_length=120,
+        required=False,
+        allow_blank=True,
+        default="",
+        help_text="The insurer of the builder, for the ten-year warranty.",
+    )
+    terms = serializers.ListField(
+        child=serializers.ChoiceField(choices=list(WARRANTY_YEARS)),
+        required=False,
+        default=list(WARRANTY_YEARS),
+        help_text="The warranties to be reminded of, in years: 1, 2 and 10 (the rules of France). "
+        "Each makes a task of the project, a month before the warranty ends; an empty list "
+        "makes none. The default is all three.",
+    )
+    attestation = serializers.FileField(
+        write_only=True,
+        required=False,
+        help_text="The attestation of insurance (an image or a PDF). It is kept as a paper of "
+        "the home and replaces the one already there.",
+    )
 
 
 class ProjectViewSet(
@@ -290,6 +328,50 @@ class ProjectViewSet(
         except DjangoValidationError as exc:
             raise _validation(exc) from exc
         return Response(self.get_serializer(project).data, status=status.HTTP_201_CREATED)
+
+    @extend_schema(
+        methods=["POST"],
+        request={
+            "application/json": ReceptionSerializer,
+            "multipart/form-data": ReceptionSerializer,
+        },
+        responses=ProjectSerializer,
+    )
+    @extend_schema(methods=["DELETE"], request=None, responses=ProjectSerializer)
+    @action(
+        detail=True,
+        methods=["post", "delete"],
+        url_path="reception",
+        url_name="reception",
+        parser_classes=[JSONParser, MultiPartParser, FormParser],
+    )
+    def reception(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        """Record or correct the reception of the works (POST), or take it back (DELETE).
+
+        Recording again moves the reminders that are still open to the new date.
+        """
+        project = self.get_object()
+        if not home_services.can_write(request.user, project.home):
+            raise PermissionDenied
+        try:
+            if request.method == "DELETE":
+                project = services.clear_reception(request.user, project)
+            else:
+                _check_size(request)
+                serializer = ReceptionSerializer(data=request.data)
+                serializer.is_valid(raise_exception=True)
+                data = serializer.validated_data
+                project = services.receive_works(
+                    request.user,
+                    project,
+                    received_on=data["received_on"],
+                    insurer=data["insurer"],
+                    terms=data["terms"],
+                    attestation=data.get("attestation"),
+                )
+        except DjangoValidationError as exc:
+            raise _validation(exc) from exc
+        return Response(self.get_serializer(project).data)
 
     def partial_update(self, request: Request, *args: Any, **kwargs: Any) -> Response:
         project = self.get_object()

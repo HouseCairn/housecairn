@@ -164,6 +164,28 @@
     <a class="button button-secondary button-block" href="{% url_with_next 'projects:quote-create' home_id=home.id project_id=project.id %}">{% translate "Add a quote" %}</a>
   {% endif %}
 
+  {% if reception.project.received_on or can_write and reception.accepted %}
+    <h2 id="reception">{% translate "Reception of the works" %}</h2>
+    {% if reception.project.received_on %}
+      <section class="card">
+        <dl class="facts">
+          <div><dt>{% translate "Received on" %}</dt><dd>{{ reception.project.received_on|day }}</dd></div>
+          {% if reception.project.warranty_insurer %}<div><dt>{% translate "Insurer of the builder" %}</dt><dd>{{ reception.project.warranty_insurer }}</dd></div>{% endif %}
+          {% if reception.attestation %}<div><dt>{% translate "Attestation of insurance" %}</dt><dd><a href="{% url 'tasks:attachment' home_id=home.id attachment_id=reception.attestation.id %}" rel="noopener noreferrer">{{ reception.attestation.name }}</a></dd></div>{% endif %}
+          {% for name, end in reception.ends %}<div><dt>{{ name }}</dt><dd>{% blocktranslate with day=end|day %}Ends {{ day }}{% endblocktranslate %}</dd></div>{% endfor %}
+        </dl>
+        {% if can_write %}
+          <div class="button-row">
+            <a class="button button-secondary button-small" href="{% url_with_next 'projects:reception' home_id=home.id project_id=project.id %}">{% translate "Edit the reception" %}</a>
+            <a class="button button-secondary button-small" href="{% url_with_next 'projects:reception-remove' home_id=home.id project_id=project.id %}">{% translate "Take the reception back" %}</a>
+          </div>
+        {% endif %}
+      </section>
+    {% else %}
+      <a class="button button-secondary button-block" href="{% url_with_next 'projects:reception' home_id=home.id project_id=project.id %}">{% translate "Record the reception of the works" %}</a>
+    {% endif %}
+  {% endif %}
+
   <h2>{% translate "Inspiration" %}</h2>
   {% if inspiration_links %}
     <ul class="card-list">

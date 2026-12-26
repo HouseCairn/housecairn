@@ -194,6 +194,18 @@ msgid "Project deleted: %(title)s"
 msgstr "Projet supprimé : %(title)s"
 
 #, python-format
+msgid "Works received in the project %(title)s"
+msgstr "Travaux reçus dans le projet %(title)s"
+
+#, python-format
+msgid "Reception of the works taken back in the project %(title)s"
+msgstr "Réception des travaux annulée dans le projet %(title)s"
+
+#, python-format
+msgid "Project %(title)s made from a template"
+msgstr "Projet %(title)s créé à partir d'un modèle"
+
+#, python-format
 msgid "Task put in the project %(title)s"
 msgstr "Tâche ajoutée au projet %(title)s"
 

@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Export and deletion"
 msgstr "Export et suppression"
@@ -127,8 +127,8 @@ msgstr "`contractors`, `tasks`, `task_materials`, `occurrences` (l'historique : 
 msgid "`projects`"
 msgstr "`projects`"
 
-msgid "`projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes."
-msgstr "`projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. L'engagé d'une ligne est la somme de ses devis acceptés."
+msgid "`projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes. A project holds the reception of its works (`received_on`, `warranty_insurer`, `attestation`: a paper of the home, in `attachments`), and a task of a project the term of the warranty it reminds of (`warranty_years`)."
+msgstr "`projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. L'engagé d'une ligne est la somme de ses devis acceptés. Un projet contient la réception de ses travaux (`received_on`, `warranty_insurer`, `attestation` : un papier du logement, dans `attachments`), et une tâche d'un projet la durée de la garantie qu'elle rappelle (`warranty_years`)."
 
 msgid "`calendar`"
 msgstr "`calendar`"
