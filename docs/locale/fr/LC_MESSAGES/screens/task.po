@@ -36,8 +36,8 @@ msgstr "**La carte du haut** commence par la pièce et l'équipement (tous deux 
 msgid "**Done**: done today; a repeating task comes back at its next date. The stock items of **What you need** are taken from the stock; if it held less, the task is done anyway and a message says what was missing. A banner offers **Undo**, which brings back the occurrence, removes the one that was created and puts the stock back."
 msgstr "**Fait** : fait aujourd'hui ; une tâche qui se répète revient à sa date suivante. Les articles de **Il faut** sont pris dans le stock ; s'il en contenait moins, la tâche est faite quand même et un message dit ce qui manquait. Un bandeau propose **Annuler**, qui ramène la tâche, supprime la fois suivante qui a été créée et remet le stock."
 
-msgid "**Postpone** asks for a new date, which cannot be in the past. The occurrence keeps the status *postponed* and the page shows the date it was moved from."
-msgstr "**Reporter** demande une nouvelle date, qui ne peut pas être passée. L'occurrence garde le statut *reportée* et la page indique la date d'où elle a été déplacée."
+msgid "**Postpone** asks for a new date, which cannot be in the past. The occurrence keeps the status *postponed* and the page shows the date it was moved from. A banner offers **Undo**, which puts the date back as it was; it is refused once the task has been moved again or closed since."
+msgstr "**Reporter** demande une nouvelle date, qui ne peut pas être passée. L'occurrence garde le statut *reportée* et la page indique la date d'où elle a été déplacée. Un bandeau propose **Annuler**, qui remet la date comme elle était ; c'est refusé une fois la tâche reportée de nouveau ou close depuis."
 
 msgid "**Skip this time** closes the occurrence without doing it; the next one is created as for **Done**, and **Undo** is offered too."
 msgstr "**Ignorer cette fois** clôt l'occurrence sans la faire ; la suivante est créée comme pour **Fait**, et **Annuler** est proposé aussi."

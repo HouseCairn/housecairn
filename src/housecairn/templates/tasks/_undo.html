@@ -1,4 +1,4 @@
-{% load i18n dates %}{# The content of the undo region of base.html (#undo-region, aria-live): the banner after a task was marked done, skipped or postponed, one tap takes it back, and it names the task (and the new date); or a single line (`notice`). `undo` is the occurrence, `undo_return` the page to come back to; `restore` holds what a postponement changed (due date, status, date it was first postponed from); `in_place` when it came with the row, so that Undo answers in place too. Never from the address (NAV-12). #}
+{% load i18n dates %}{# The content of the undo region of base.html (#undo-region, aria-live): the banner after a task was marked done, skipped or postponed, one tap takes it back, and it names the task (and the new date); or a single line (`notice`). `undo` is the occurrence, `undo_return` the page to come back to; `restore` holds what a postponement changed, `restore_token` that (due date, status, date it was first postponed from) signed and tied to the occurrence: the form posts only the token; `in_place` when it came with the row, so that Undo answers in place too. Never from the address (NAV-12). #}
 {% if undo %}
   <div class="undo-banner">
     <span>{% if restore %}{% blocktranslate with title=undo.task.title date=undo.due_on|day %}Postponed to {{ date }}: {{ title }}{% endblocktranslate %}{% elif undo.status == "done" %}{% blocktranslate with title=undo.task.title %}Done: {{ title }}{% endblocktranslate %}{% else %}{% blocktranslate with title=undo.task.title %}Skipped this time: {{ title }}{% endblocktranslate %}{% endif %}{% if notice %} {{ notice }}{% endif %}</span>
@@ -6,7 +6,7 @@
     <form method="post" action="{{ undo_url }}"{% if in_place %} hx-post="{{ undo_url }}" hx-target="#undo-region" hx-swap="innerHTML" hx-disabled-elt="find button"{% endif %}>
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ undo_return }}">
-      {% if restore %}<input type="hidden" name="due_on" value="{{ restore.due_on }}"><input type="hidden" name="status" value="{{ restore.status }}"><input type="hidden" name="postponed_from" value="{{ restore.postponed_from }}">{% endif %}
+      {% if restore %}<input type="hidden" name="restore" value="{{ restore_token }}">{% endif %}
       {% if in_place %}<input type="hidden" name="in_place" value="banner">{% endif %}
       <button type="submit" class="button-secondary button-small">{% translate "Undo" %}</button>
     </form>

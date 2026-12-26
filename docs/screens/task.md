@@ -20,7 +20,9 @@ column holds **When**, the cost and the **History**. Its buttons:
   **Undo**, which brings back the occurrence, removes the one that was created and puts
   the stock back.
 - **Postpone** asks for a new date, which cannot be in the past. The occurrence
-  keeps the status *postponed* and the page shows the date it was moved from.
+  keeps the status *postponed* and the page shows the date it was moved from. A banner offers
+  **Undo**, which puts the date back as it was; it is refused once the task has been moved again
+  or closed since.
 - **Skip this time** closes the occurrence without doing it; the next one is
   created as for **Done**, and **Undo** is offered too.
 - **I take care of it** marks the time as yours: the page says who takes care of it and the row on

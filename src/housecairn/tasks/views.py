@@ -755,7 +755,11 @@ class OccurrenceReleaseView(OccurrenceActionView):
 
 
 class OccurrenceUnpostponeView(HomeTasksMixin, View):
-    """The Undo of a postponement: the date, the status and the first date as they were."""
+    """The Undo of a postponement: the date, the status and the first date as they were.
+
+    What to put back is the signed token of the banner, tied to this occurrence, and it is
+    refused once the occurrence has moved again since the postponement it belongs to.
+    """
 
     require_write = True
     http_method_names = ["post"]
@@ -766,14 +770,16 @@ class OccurrenceUnpostponeView(HomeTasksMixin, View):
             request, _url("detail", home_id=self.home.id, task_id=occurrence.task_id)
         )
         try:
-            due_on = _parse_date(request.POST.get("due_on", ""))
-            first = _parse_date(request.POST.get("postponed_from", ""))
+            kept = in_place.unseal(request.POST.get(in_place.RESTORE_FIELD, ""), occurrence.pk)
+            if kept is None:
+                raise ValidationError(_("This postponement can no longer be undone."))
             services.unpostpone(
                 request.user,
                 occurrence,
-                due_on=due_on,
-                status=request.POST.get("status", ""),
-                postponed_from=first,
+                due_on=_parse_date(kept["due_on"]),
+                status=kept["status"],
+                postponed_from=_parse_date(kept["postponed_from"]),
+                posted_on=_parse_date(kept["posted_on"]),
             )
         except ValidationError as exc:
             messages.error(request, " ".join(exc.messages))
@@ -860,6 +866,8 @@ class OccurrencePostponeView(HomeTasksMixin, FormView[Any]):
         except ValidationError as exc:
             _errors(form, exc)
             return self.form_invalid(form)
+        # The date the postponement set: Undo only takes back this one, not a later one.
+        before["posted_on"] = moved.due_on.isoformat() if moved.due_on else ""
         in_place.remember(
             self.request,
             moved,

@@ -892,6 +892,9 @@ msgstr "Choisissez une date qui n'est pas passée."
 msgid "Only a postponed task can be put back to its date."
 msgstr "Seule une tâche reportée peut revenir à sa date."
 
+msgid "This postponement can no longer be undone."
+msgstr "Ce report ne peut plus être annulé."
+
 msgid "Only a task marked done or skipped can be undone."
 msgstr "Seule une tâche faite ou passée peut être annulée."
 
