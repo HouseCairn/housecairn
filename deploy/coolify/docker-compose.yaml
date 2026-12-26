@@ -13,17 +13,20 @@
 #     SERVICE_FQDN_*), set from the resource's Domains;
 #   - every other setting is an environment variable Coolify shows in its
 #     interface, with the default written here.
-# Same image and same hardening as compose.yaml: tests/test_coolify_compose.py
-# fails when they differ.
+# Same hardening as compose.yaml: tests/test_coolify_compose.py fails when they
+# differ. Not the same image: compose.yaml pins a release, this file follows
+# `edge`.
 
 services:
   housecairn:
-    # A released version pinned by its digest, the same as in compose.yaml.
+    # `edge`: the image of the latest commit on `main`, the development version,
+    # not a release. To run a release, write the `image:` line of compose.yaml
+    # here (a version and its digest) and set `pull_policy: missing`
+    # (docs/administration/coolify.md#version-of-the-image).
     image: ghcr.io/housecairn/housecairn:edge
-    # The digest cannot move: pull only when the image is missing. With a moving
-    # tag (`edge`, `latest`) instead, set `always`, or Coolify keeps the image
-    # it already has.
-    pull_policy: missing
+    # `edge` moves with every merge: pull it at each deployment, or Coolify
+    # keeps the image it already has.
+    pull_policy: always
     restart: unless-stopped
     environment:
       # Coolify routes the domain set in Domains to port 8000 of this service.

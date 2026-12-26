@@ -1,10 +1,12 @@
 """The Compose file for Coolify (docs/administration/coolify.md) against compose.yaml.
 
-`deploy/coolify/docker-compose.yaml` must run the same image as the example
-`compose.yaml`, with the same hardening, and keep out what breaks under Coolify:
-a published port, an `env_file`, a fixed network range, a project name. The
-`Container image` job of `.github/workflows/image.yml` also runs
-`docker compose config` on it.
+`deploy/coolify/docker-compose.yaml` must have the same hardening as the example
+`compose.yaml`, and keep out what breaks under Coolify: a published port, an
+`env_file`, a fixed network range, a project name. Its image is not the same:
+the maintainer decided that the Coolify file follows `edge`, the development
+version, pulled at each deployment, while `compose.yaml` stays pinned on a
+release and its digest. The `Container image` job of
+`.github/workflows/image.yml` also runs `docker compose config` on it.
 """
 
 import json
@@ -22,9 +24,15 @@ REPO = Path(__file__).resolve().parents[1]
 COMPOSE = REPO / "compose.yaml"
 COOLIFY = REPO / "deploy" / "coolify" / "docker-compose.yaml"
 SERVICE = "housecairn"
+REPOSITORY = "ghcr.io/housecairn/housecairn"
+# compose.yaml: a release (or a pre-release) pinned by its digest.
+RELEASE_IMAGE = re.compile(
+    rf"{re.escape(REPOSITORY)}:\d+\.\d+\.\d+(?:-rc\.\d+)?@sha256:[0-9a-f]{{64}}"
+)
+# The Coolify file: the development version, pulled again at each deployment.
+COOLIFY_IMAGE = f"{REPOSITORY}:edge"
 # What the two files must set identically on the HouseCairn service.
 SHARED_KEYS = (
-    "image",
     "restart",
     "read_only",
     "tmpfs",
@@ -72,6 +80,19 @@ def divergences(compose: dict[str, Any], coolify: dict[str, Any]) -> list[str]:
     return [key for key in SHARED_KEYS if ours.get(key) != theirs.get(key)]
 
 
+def image_problems(compose: dict[str, Any], coolify: dict[str, Any]) -> list[str]:
+    """compose.yaml pinned on a release, the Coolify file on `edge` pulled every time."""
+    problems = []
+    if not RELEASE_IMAGE.fullmatch(str(_service(compose).get("image"))):
+        problems.append("compose.yaml: not a release pinned by its digest")
+    service = _service(coolify)
+    if service.get("image") != COOLIFY_IMAGE:
+        problems.append(f"Coolify file: not {COOLIFY_IMAGE}")
+    if service.get("pull_policy") != "always":
+        problems.append("Coolify file: pull_policy is not always")
+    return problems
+
+
 def coolify_problems(coolify: dict[str, Any]) -> list[str]:
     """What would break a deployment under Coolify, or two instances on one server."""
     problems = []
@@ -97,23 +118,54 @@ def coolify() -> dict[str, Any]:
     return _load(COOLIFY)
 
 
-def test_same_image_and_hardening(compose: dict[str, Any], coolify: dict[str, Any]) -> None:
+def test_same_hardening(compose: dict[str, Any], coolify: dict[str, Any]) -> None:
     assert divergences(compose, coolify) == []
     service = _service(coolify)
-    assert "@sha256:" in service["image"]
     assert service["cap_drop"] == ["ALL"]
     assert service["read_only"] is True
+
+
+def test_compose_pins_a_release_and_coolify_follows_edge(
+    compose: dict[str, Any], coolify: dict[str, Any]
+) -> None:
+    assert image_problems(compose, coolify) == []
+    assert _service(compose)["image"] != _service(coolify)["image"]
+
+
+@pytest.mark.parametrize(
+    ("file", "key", "value"),
+    [
+        # The Coolify file pinned again on a release, or on another moving tag.
+        (
+            "coolify",
+            "image",
+            f"{REPOSITORY}:0.7.0@sha256:{'0' * 64}",
+        ),
+        ("coolify", "image", f"{REPOSITORY}:latest"),
+        # A redeployment would keep the image already on the server.
+        ("coolify", "pull_policy", "missing"),
+        ("coolify", "pull_policy", None),
+        # compose.yaml moved to `edge`, or a version without its digest.
+        ("compose", "image", COOLIFY_IMAGE),
+        ("compose", "image", f"{REPOSITORY}:0.7.0"),
+    ],
+)
+def test_a_wrong_image_is_caught(
+    compose: dict[str, Any], coolify: dict[str, Any], file: str, key: str, value: object
+) -> None:
+    mutants = {"compose": compose, "coolify": coolify}
+    mutant = yaml.safe_load(yaml.safe_dump(mutants[file]))
+    if value is None:
+        del mutant["services"][SERVICE][key]
+    else:
+        mutant["services"][SERVICE][key] = value
+    mutants[file] = mutant
+    assert len(image_problems(mutants["compose"], mutants["coolify"])) == 1
 
 
 @pytest.mark.parametrize(
     ("key", "value"),
     [
-        (
-            "image",
-            "ghcr.io/housecairn/housecairn:0.1.0@sha256:"
-            "0000000000000000000000000000000000000000000000000000000000000000",
-        ),
-        ("image", "ghcr.io/housecairn/housecairn:0.0.9"),
         ("cap_drop", None),
         ("read_only", None),
         ("tmpfs", ["/tmp:rw,size=64m"]),  # noqa: S108 - a mount option, not a file
@@ -186,7 +238,6 @@ def test_health_check_without_curl(coolify: dict[str, Any]) -> None:
     healthcheck = _service(coolify)["healthcheck"]
     assert healthcheck["test"] == ["CMD", "python", "-m", "housecairn.entrypoint", "healthcheck"]
     assert healthcheck["start_period"]
-    assert _service(coolify)["pull_policy"] == "missing"
 
 
 def test_template_header() -> None:
@@ -206,6 +257,10 @@ def test_kept_up_to_date_by_dependabot() -> None:
     compose_updates = [u for u in config["updates"] if u["package-ecosystem"] == "docker-compose"]
     assert len(compose_updates) == 1
     assert "/deploy/coolify" in compose_updates[0]["directories"]
+    # HouseCairn's own image is left alone: Dependabot neither pins `edge` in the
+    # Coolify file nor moves the release of compose.yaml (changed by hand at each release).
+    ignored = {rule["dependency-name"] for rule in compose_updates[0]["ignore"]}
+    assert REPOSITORY in ignored
 
 
 def documented_variables() -> set[str]:

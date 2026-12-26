@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Deploy with Coolify"
 msgstr "Déployer avec Coolify"
@@ -24,8 +24,8 @@ msgstr "Déployer avec Coolify"
 msgid "[Coolify](https://coolify.io/docs/) deploys Docker Compose files, but the example `compose.yaml` of the repository is written for plain Docker Compose with a reverse proxy on the host: it reads `deploy/production.env`, publishes port 8000 on the host and fixes the range of its network. Under Coolify, these break the deployment or the trust in Coolify's proxy. The repository therefore has a second file for Coolify, [`deploy/coolify/docker-compose.yaml`](https://github.com/HouseCairn/housecairn/blob/main/deploy/coolify/docker-compose.yaml):"
 msgstr "[Coolify](https://coolify.io/docs/) déploie des fichiers Docker Compose, mais le `compose.yaml` d'exemple du dépôt est écrit pour Docker Compose seul, avec un reverse proxy sur l'hôte : il lit `deploy/production.env`, publie le port 8000 sur l'hôte et fixe la plage de son réseau. Sous Coolify, cela fait échouer le déploiement ou la confiance dans le proxy de Coolify. Le dépôt a donc un second fichier pour Coolify, [`deploy/coolify/docker-compose.yaml`](https://github.com/HouseCairn/housecairn/blob/main/deploy/coolify/docker-compose.yaml) :"
 
-msgid "the same image, version and digest, and the same hardening as `compose.yaml` (a test of the repository fails when they differ);"
-msgstr "la même image, version et condensat, et le même durcissement que `compose.yaml` (un test du dépôt échoue s'ils diffèrent) ;"
+msgid "the same hardening as `compose.yaml` (a test of the repository fails when they differ), but not the same image: the file follows `edge`, the development version (see [Version of the image](#version-of-the-image));"
+msgstr "le même durcissement que `compose.yaml` (un test du dépôt échoue s'ils diffèrent), mais pas la même image : le fichier suit `edge`, la version de développement (voyez [Version de l'image](#version-of-the-image)) ;"
 
 msgid "no published port: Coolify's proxy reaches the container over the resource's network;"
 msgstr "aucun port publié : le proxy de Coolify joint le conteneur par le réseau de la ressource ;"
@@ -51,11 +51,29 @@ msgstr "**Build Pack** : **Docker Compose**. **Base Directory** : `/deploy/cooli
 msgid "Save: Coolify reads the file and lists the `housecairn` service and its variables."
 msgstr "Enregistrez : Coolify lit le fichier et liste le service `housecairn` et ses variables."
 
-msgid "Or without Git: **+ New**, then **Docker Compose Empty**, and paste the content of `deploy/coolify/docker-compose.yaml`. You then update the image yourself (see [Update](#update))."
-msgstr "Ou sans Git : **+ New**, puis **Docker Compose Empty**, et collez le contenu de `deploy/coolify/docker-compose.yaml`. Vous mettez alors l'image à jour vous-même (voyez [Mise à jour](#update))."
+msgid "Or without Git: **+ New**, then **Docker Compose Empty**, and paste the content of `deploy/coolify/docker-compose.yaml`. You then update the file yourself (see [Update](#update)); this is also the way to pin a release (see [Version of the image](#version-of-the-image))."
+msgstr "Ou sans Git : **+ New**, puis **Docker Compose Empty**, et collez le contenu de `deploy/coolify/docker-compose.yaml`. Vous mettez alors le fichier à jour vous-même (voyez [Mise à jour](#update)) ; c'est aussi le moyen d'épingler une version publiée (voyez [Version de l'image](#version-of-the-image))."
 
 msgid "Leave **Raw (deploy file as-is)** off: Coolify must add its proxy labels and its network."
 msgstr "Laissez **Raw (deploy file as-is)** désactivé : Coolify doit ajouter les labels de son proxy et son réseau."
+
+msgid "Version of the image"
+msgstr "Version de l'image"
+
+msgid "The file runs `ghcr.io/housecairn/housecairn:edge` with `pull_policy: always`: each deployment pulls the image of the latest commit on `main`, the development version. It is not a release:"
+msgstr "Le fichier lance `ghcr.io/housecairn/housecairn:edge` avec `pull_policy: always` : chaque déploiement télécharge l'image du dernier commit de `main`, la version de développement. Ce n'est pas une version publiée :"
+
+msgid "it is not published as a version: no release notes, no `X.Y.Z` tag, and the `edge` tag moves to a new image at every merge, migrations included;"
+msgstr "elle n'est pas publiée comme une version : pas de notes de version, pas d'étiquette `X.Y.Z`, et l'étiquette `edge` passe à une nouvelle image à chaque fusion, migrations comprises ;"
+
+msgid "it is not signed as a version: like every image the project publishes, it carries a signed build provenance and SBOM, but its provenance names the `main` branch and a commit, not a release tag ([Verify the image](../security/verify-image.md))."
+msgstr "elle n'est pas signée comme une version : comme toute image que publie le projet, elle porte une provenance de construction et un SBOM signés, mais sa provenance indique la branche `main` et un commit, pas l'étiquette d'une version ([Vérifier l'image](../security/verify-image.md))."
+
+msgid "To run a release instead, as `compose.yaml` does, create the resource with **Docker Compose Empty**, paste the file, and replace its two lines with the `image:` line of `compose.yaml` (a version and its digest) and `pull_policy: missing`:"
+msgstr "Pour lancer plutôt une version publiée, comme le fait `compose.yaml`, créez la ressource avec **Docker Compose Empty**, collez le fichier, et remplacez ses deux lignes par la ligne `image:` de `compose.yaml` (une version et son condensat) et `pull_policy: missing` :"
+
+msgid "A digest is read with `docker buildx imagetools inspect ghcr.io/housecairn/housecairn:X.Y.Z`. [Verify the image](../security/verify-image.md) before you deploy it. An instance that already ran `edge` may hold migrations that the latest release does not have yet: moving it to that release needs the [backup](backup.md) made before, or waiting for the next release."
+msgstr "Le condensat se lit avec `docker buildx imagetools inspect ghcr.io/housecairn/housecairn:X.Y.Z`. [Vérifiez l'image](../security/verify-image.md) avant de la déployer. Une instance qui a déjà tourné sur `edge` peut porter des migrations que la dernière version publiée n'a pas encore : la passer sur cette version demande la [sauvegarde](backup.md) faite avant, ou d'attendre la version suivante."
 
 msgid "Domain"
 msgstr "Domaine"
@@ -360,14 +378,17 @@ msgstr "Sauvegardez la base avec `pg_dump` dans le conteneur `postgres`, comme d
 msgid "Update"
 msgstr "Mise à jour"
 
-msgid "The file names the latest released version and its digest, changed together with `compose.yaml`. From the repository, a new deployment in Coolify reads the file again and takes the new image. Read the [release notes](../release-notes.md) and [back up](backup.md) first, as in [Update](update.md). With **Docker Compose Empty**, change the image line yourself, and [verify the image](../security/verify-image.md)."
-msgstr "Le fichier nomme la dernière version publiée et son condensat, changés en même temps que dans `compose.yaml`. Depuis le dépôt, un nouveau déploiement dans Coolify relit le fichier et prend la nouvelle image. Lisez d'abord les [notes de version](../release-notes.md) et [sauvegardez](backup.md), comme dans [Mise à jour](update.md). Avec **Docker Compose Empty**, changez vous-même la ligne de l'image, et [vérifiez l'image](../security/verify-image.md)."
+msgid "From the repository, a new deployment in Coolify reads the file again and pulls `edge`: the latest commit on `main`, whose migrations run at start. [Back up](backup.md) first, as in [Update](update.md); the unreleased changes are under **Unreleased** in the [release notes](../release-notes.md)."
+msgstr "Depuis le dépôt, un nouveau déploiement dans Coolify relit le fichier et télécharge `edge` : le dernier commit de `main`, dont les migrations s'exécutent au démarrage. [Sauvegardez](backup.md) d'abord, comme dans [Mise à jour](update.md) ; les changements pas encore publiés sont sous **Version à venir** dans les [notes de version](../release-notes.md)."
+
+msgid "Pinned on a release with **Docker Compose Empty**, change the image line yourself to the version and digest of the new release, as in `compose.yaml`: read its [release notes](../release-notes.md), back up, and [verify the image](../security/verify-image.md)."
+msgstr "Épinglé sur une version publiée avec **Docker Compose Empty**, changez vous-même la ligne de l'image pour la version et le condensat de la nouvelle version, comme dans `compose.yaml` : lisez ses [notes de version](../release-notes.md), sauvegardez, et [vérifiez l'image](../security/verify-image.md)."
 
 msgid "Pitfalls"
 msgstr "Pièges"
 
-msgid "**`pull_policy: missing`**: the file pins a digest, which cannot move, so Coolify pulls the image only when the server does not have it. If you replace it with a moving tag (`edge`, `latest`, `X.Y`), set `pull_policy: always`, or each deployment keeps the image already on the server."
-msgstr "**`pull_policy: missing`** : le fichier épingle un condensat, qui ne peut pas bouger, donc Coolify ne télécharge l'image que si le serveur ne l'a pas. Si vous la remplacez par une étiquette mobile (`edge`, `latest`, `X.Y`), mettez `pull_policy: always`, sinon chaque déploiement garde l'image déjà présente sur le serveur."
+msgid "**`pull_policy: always`**: `edge` is a moving tag, so the file pulls it at each deployment; without it, each deployment keeps the image already on the server. With a version pinned by its digest, which cannot move, `pull_policy: missing` is enough."
+msgstr "**`pull_policy: always`** : `edge` est une étiquette mobile, le fichier la télécharge donc à chaque déploiement ; sans cela, chaque déploiement garde l'image déjà présente sur le serveur. Avec une version épinglée par son condensat, qui ne peut pas bouger, `pull_policy: missing` suffit."
 
 msgid "**Too many redirects**: `HOUSECAIRN_FORWARDED_ALLOW_IPS` does not cover the proxy's address (see [Trusted proxy](#trusted-proxy))."
 msgstr "**Trop de redirections** : `HOUSECAIRN_FORWARDED_ALLOW_IPS` ne couvre pas l'adresse du proxy (voyez [Proxy de confiance](#trusted-proxy))."
@@ -380,3 +401,13 @@ msgstr "**Aucun port publié** : n'ajoutez pas `ports:` pour joindre le conteneu
 
 msgid "This page follows Coolify's documentation of Docker Compose. The file is validated by the repository's CI (`docker compose config` with the variables Coolify sets), but not by a deployment on a real Coolify server: try it on a test instance before you rely on it."
 msgstr "Cette page suit la documentation de Coolify sur Docker Compose. Le fichier est validé par la CI du dépôt (`docker compose config` avec les variables que pose Coolify), mais pas par un déploiement sur un vrai serveur Coolify : essayez-le sur une instance de test avant de vous y fier."
+
+#~ msgid "the same image, version and digest, and the same hardening as `compose.yaml` (a test of the repository fails when they differ);"
+#~ msgstr "la même image, version et condensat, et le même durcissement que `compose.yaml` (un test du dépôt échoue s'ils diffèrent) ;"
+
+#~ msgid "The file names the latest released version and its digest, changed together with `compose.yaml`. From the repository, a new deployment in Coolify reads the file again and takes the new image. Read the [release notes](../release-notes.md) and [back up](backup.md) first, as in [Update](update.md). With **Docker Compose Empty**, change the image line yourself, and [verify the image](../security/verify-image.md)."
+#~ msgstr "Le fichier nomme la dernière version publiée et son condensat, changés en même temps que dans `compose.yaml`. Depuis le dépôt, un nouveau déploiement dans Coolify relit le fichier et prend la nouvelle image. Lisez d'abord les [notes de version](../release-notes.md) et [sauvegardez](backup.md), comme dans [Mise à jour](update.md). Avec **Docker Compose Empty**, changez vous-même la ligne de l'image, et [vérifiez l'image](../security/verify-image.md)."
+
+#~ msgid "**`pull_policy: missing`**: the file pins a digest, which cannot move, so Coolify pulls the image only when the server does not have it. If you replace it with a moving tag (`edge`, `latest`, `X.Y`), set `pull_policy: always`, or each deployment keeps the image already on the server."
+#~ msgstr "**`pull_policy: missing`** : le fichier épingle un condensat, qui ne peut pas bouger, donc Coolify ne télécharge l'image que si le serveur ne l'a pas. Si vous la remplacez par une étiquette mobile (`edge`, `latest`, `X.Y`), mettez `pull_policy: always`, sinon chaque déploiement garde l'image déjà présente sur le serveur."
+
