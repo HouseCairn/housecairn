@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "Add" %}{% endblock head_title %}
+{% block content %}
+  {% url 'tasks:today' home_id=home.id as parent %}{% back_link parent %}
+  <h1>{% translate "Add" %}</h1>
+  {% include "shell/add_entries.html" with entries=add_menu.entries %}
+{% endblock content %}

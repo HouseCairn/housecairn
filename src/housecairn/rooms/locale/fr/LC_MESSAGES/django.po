@@ -342,6 +342,28 @@ msgstr "Photo ajoutée."
 msgid "Photo deleted."
 msgstr "Photo supprimée."
 
+msgid "Also in this home"
+msgstr "Dans ce logement aussi"
+
+msgctxt "tab"
+msgid "Equipment"
+msgstr "Équipements"
+
+msgid "Appliances and surfaces, with their warranty and tasks"
+msgstr "Appareils et revêtements, avec leur garantie et leurs tâches"
+
+msgid "Projects"
+msgstr "Projets"
+
+msgid "Several tasks and a budget"
+msgstr "Plusieurs tâches et un budget"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Planned, committed and paid"
+msgstr "Prévu, engagé et payé"
+
 #, python-format
 msgid "Photo of %(name)s"
 msgstr "Photo de %(name)s"
@@ -502,10 +524,6 @@ msgstr "Ajouter l'équipement"
 
 msgid "Delete the item"
 msgstr "Supprimer l'équipement"
-
-msgctxt "tab"
-msgid "Equipment"
-msgstr "Équipements"
 
 msgid "Search by name, brand, model or serial number"
 msgstr "Rechercher par nom, marque, modèle ou numéro de série"

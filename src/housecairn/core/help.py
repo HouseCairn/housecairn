@@ -171,6 +171,8 @@ HELP_PAGES: dict[str, str] = {
     "reports:close": "screens/report/",
     "reports:reopen": "screens/report/",
     "more": "screens/more/",
+    "more-advanced": "screens/more-advanced/",
+    "add": "screens/add/",
     "more-security": "screens/security-and-sign-in/",
     "usersessions_list": "screens/sessions/",
     "account_activity": "screens/account-activity/",

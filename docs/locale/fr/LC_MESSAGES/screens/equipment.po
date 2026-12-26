@@ -21,8 +21,8 @@ msgstr ""
 msgid "Equipment"
 msgstr "Équipements"
 
-msgid "Every item of a home, all rooms together, at `/h/<home id>/items/`. It is the **Equipment** tab of **Rooms** in the navigation, between **Rooms** and **Stock**. The items are listed by room, in the order of the rooms, then by name. Each row shows the name of the item, its room and its brand, its next task and its manufacturer's warranty; a row opens the [item](item.md)."
-msgstr "Tous les éléments d'un logement, toutes pièces confondues, à `/h/<home id>/items/`. C'est l'onglet **Équipements** de **Pièces** dans la navigation, entre **Pièces** et **Matériel**. Les éléments sont listés par pièce, dans l'ordre des pièces, puis par nom. Chaque ligne montre le nom de l'élément, sa pièce et sa marque, sa prochaine tâche et sa garantie constructeur ; une ligne ouvre l'[élément](item.md)."
+msgid "Every item of a home, all rooms together, at `/h/<home id>/items/`. It is the **Equipment** tab of **Home** in the navigation, next to **Rooms**, and it is linked from the rooms page. The items are listed by room, in the order of the rooms, then by name. Each row shows the name of the item, its room and its brand, its next task and its manufacturer's warranty; a row opens the [item](item.md)."
+msgstr "Tous les équipements d'un logement, toutes pièces confondues, à `/h/<id du logement>/items/`. C'est l'onglet **Équipements** de **Maison** dans la navigation, à côté de **Pièces**, et il est relié depuis la page des pièces. Les équipements sont listés par pièce, dans l'ordre des pièces, puis par nom. Chaque ligne montre le nom de l'équipement, sa pièce et sa marque, sa prochaine tâche et sa garantie constructeur ; une ligne ouvre l'[équipement](item.md)."
 
 msgid "**Next** is the soonest open task of the item, a late one first, with its date; *No task to come* when it has none."
 msgstr "**Prochaine** est la tâche ouverte la plus proche de l'élément, une tâche en retard d'abord, avec sa date ; *Aucune tâche à venir* quand il n'en a pas."

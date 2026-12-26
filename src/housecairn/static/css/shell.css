@@ -252,52 +252,95 @@
   font-weight: var(--hc-font-weight-heavy);
 }
 
-/* The content of More, unfolded in the column of a computer only. */
-.nav-drawer {
-  display: none;
+/* The "+": a round button in the middle of the bar on a phone, its label for screen readers;
+   in the column of a computer it is a plain entry, labelled. */
+.nav-link-add {
+  align-self: center;
+  justify-self: center;
+  width: var(--hc-layout-touch-target-lg);
+  height: var(--hc-layout-touch-target-lg);
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--hc-radius-pill);
+  background: var(--hc-color-primary);
+  color: var(--hc-color-text-inverse);
 }
 
-.nav-group {
-  margin: var(--hc-space-4) var(--hc-space-3) var(--hc-space-1);
-  font-size: var(--hc-font-size-xs);
-  font-weight: var(--hc-font-weight-bold);
-  letter-spacing: var(--hc-font-tracking-caps);
-  text-transform: uppercase;
-  color: var(--hc-color-stone);
+.nav-link-add:hover {
+  background: var(--hc-color-primary-hover);
+  color: var(--hc-color-text-inverse);
 }
 
-.nav-sublist {
+.nav-link-add .nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The sheet of what can be added (templates/shell/navigation.html): a dialog from the bottom
+   of a phone, a card in the middle of a computer. Without script the "+" opens a page. */
+.add-sheet {
+  width: 100%;
+  max-width: 28rem;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: var(--hc-space-4);
+  border: 0;
+  border-radius: var(--hc-radius-lg) var(--hc-radius-lg) 0 0;
+  background: var(--hc-color-surface);
+  color: var(--hc-color-text);
+  overflow-y: auto;
+}
+
+.add-sheet::backdrop {
+  background: var(--hc-color-overlay);
+}
+
+.add-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hc-space-3);
+}
+
+.add-sheet-head h2 {
   margin: 0;
+}
+
+.add-list {
+  margin: var(--hc-space-2) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.nav-sublink {
+.add-entry {
   display: flex;
   align-items: center;
-  width: 100%;
-  min-height: var(--hc-layout-touch-target);
-  padding: var(--hc-space-2) var(--hc-space-3);
-  border-radius: var(--hc-radius-sm);
-  font-size: var(--hc-font-size-sm);
-  font-weight: var(--hc-font-weight-medium);
-  color: var(--hc-color-text-muted);
+  gap: var(--hc-space-3);
+  min-height: var(--hc-layout-touch-target-lg);
+  padding: var(--hc-space-2);
+  border-radius: var(--hc-radius-md);
+  color: var(--hc-color-text);
   text-decoration: none;
 }
 
-.nav-sublink:hover {
-  color: var(--hc-color-primary);
+.add-entry:hover {
+  color: var(--hc-color-text);
   background: var(--hc-color-sand-soft);
 }
 
-.nav-sublink[aria-current="page"] {
-  color: var(--hc-color-primary);
-  font-weight: var(--hc-font-weight-heavy);
+.add-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--hc-radius-md);
   background: var(--hc-color-sage-soft);
-}
-
-.nav-signout {
-  margin-top: var(--hc-space-4);
+  color: var(--hc-color-primary);
 }
 
 .icon {
@@ -454,18 +497,6 @@
     border-right: 1px solid var(--hc-color-border);
   }
 
-  /* More has no page of its own here: its content is unfolded under the sections. */
-  .has-nav .nav-more {
-    display: none;
-  }
-
-  .has-nav .nav-drawer {
-    display: block;
-    margin-top: var(--hc-space-3);
-    padding-top: var(--hc-space-1);
-    border-top: 1px solid var(--hc-color-border);
-  }
-
   .has-nav .nav-list {
     display: flex;
     flex-direction: column;
@@ -483,6 +514,37 @@
 
   .nav-link[aria-current="page"] {
     background: var(--hc-color-sage-soft);
+  }
+
+  /* In the column the "+" is an entry like the others, with its label. */
+  .nav-link-add {
+    width: auto;
+    height: auto;
+    min-height: var(--hc-layout-touch-target);
+    padding: var(--hc-space-2) var(--hc-space-3);
+    border-radius: var(--hc-radius-sm);
+    background: transparent;
+    color: var(--hc-color-primary);
+    font-weight: var(--hc-font-weight-bold);
+  }
+
+  .nav-link-add:hover {
+    background: var(--hc-color-sand-soft);
+    color: var(--hc-color-primary);
+  }
+
+  .nav-link-add .nav-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .add-sheet {
+    margin: auto;
+    border-radius: var(--hc-radius-lg);
   }
 
   .has-nav .content {

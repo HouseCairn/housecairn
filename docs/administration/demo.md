@@ -29,7 +29,7 @@ reserved for examples: no mail is ever delivered there.
 At 03:00, Paris time (Europe/Paris, whatever the time zone of the instance), the task worker
 runs `reset_demo`: it erases the accounts, the homes and what they hold, the settings saved in
 the interface, the sessions, the audit log and the uploaded files, then creates the two
-accounts and the home again. The dates of the home are relative to that day, so that Today
+accounts and the home again. The dates of the home are relative to that day, so that To do
 always has something overdue, due and coming.
 
 To reset by hand: `docker compose exec housecairn python -m housecairn.entrypoint manage reset_demo`. The command

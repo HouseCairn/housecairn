@@ -8,12 +8,12 @@ through a provider you did not use in this session is marked, for example
 "Company SSO required".
 
 A home that a manager [archived](home.md) is listed apart, under **Archived**, below the
-others: it is hidden from Today and from the home selector, and sends no reminder. Open it
+others: it is hidden from To do and from the home selector, and sends no reminder. Open it
 to change it or to bring it back.
 
 The example home of the [guide](guide.md), if you have one, comes after your other homes,
 marked **Example**. It is the only list of homes that shows it: the home selector, All homes of
-Today and the lists of the connected apps leave it out.
+To do and the lists of the connected apps leave it out.
 
 The page **Restore a home** asks for the archive and how to restore it. **Restore**
 brings the home back with its identifiers, and is refused while that home is on the

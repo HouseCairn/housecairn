@@ -1,6 +1,6 @@
 # Display preferences
 
-How the [Today](today.md) screen is laid out for you, at `/me/preferences/`
+How the [To do](today.md) screen is laid out for you, at `/me/preferences/`
 (**More**, then **Display preferences**, in the **Me** group). They belong to you, for all your homes: the other people of a home keep their own.
 
 - **Group by**: **Urgency** (today, then coming up), **Room**, **Person** or

@@ -6,7 +6,7 @@ title is required, so you can start with an idea and fill in the rest as it firm
 
 ## Start a project
 
-Open **Projects** in the navigation, then **Add a project**. Say
+Open **Home** in the navigation, then **Projects**, then **Add a project** (or tap **+** and choose **A project**). Say
 what it is, its status (idea, planned, in progress, finished, abandoned) and, if you
 already know it, the **budget**: for "redo the bathroom, 5000 euros", type 5000. The
 amount is in the currency of the home and becomes the first budget line.
@@ -18,7 +18,7 @@ to compare projects later. The season follows the hemisphere of the home.
 
 On the page of the project, **Add a task to the project** makes a task with a title, an
 optional date and an optional room. It is a normal task: it shows in the task list and on
-Today, you tick it done like any other, and its page names the project. A task you already
+To do, you tick it done like any other, and its page names the project. A task you already
 have can be put into a project with **Put an existing task in the project**; a task is in
 one project at most, and taking it out keeps it.
 

@@ -57,8 +57,8 @@ msgstr "Refaire la salle de bain"
 msgid "A project with an end, in the same home."
 msgstr "Un projet qui a une fin, dans le même logement."
 
-msgid "**Its tasks.** *Choose the tiles* and *Remove the old bathtub*, each with a date, show on Today like any other task."
-msgstr "**Ses tâches.** *Choisir le carrelage* et *Déposer l'ancienne baignoire*, chacune avec une date, apparaissent dans Aujourd'hui comme toute autre tâche."
+msgid "**Its tasks.** *Choose the tiles* and *Remove the old bathtub*, each with a date, show on To do like any other task."
+msgstr "**Ses tâches.** *Choisir le carrelage* et *Déposer l'ancienne baignoire*, chacune avec une date, apparaissent dans À faire comme toute autre tâche."
 
 msgid "**Two quotes compared.** Two plumbers sent a quote; the one at 2,850 is accepted on the *Plumber (shower)* budget line, the other one, at 3,400, stays received."
 msgstr "**Deux devis comparés.** Deux plombiers ont envoyé un devis ; celui à 2 850 est accepté sur la ligne de budget *Plombier (douche)*, l'autre, à 3 400, reste reçu."

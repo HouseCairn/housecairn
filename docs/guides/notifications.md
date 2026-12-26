@@ -108,7 +108,7 @@ with no other application: HouseCairn sends them through the push service of you
 `HOUSECAIRN_WEBPUSH_ENABLED=true`), on top of notifications themselves.
 
 When Web Push is on, HouseCairn offers it to you: a banner at the top of
-[Today](../screens/today.md), **Receive the reminders on this device?**, shown in the browser
+[To do](../screens/today.md), **Receive the reminders on this device?**, shown in the browser
 and when you open the installed application.
 
 1. Select **Turn on**. The browser asks whether the site may show notifications: allow it. It

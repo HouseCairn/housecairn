@@ -1,6 +1,7 @@
 """Today, My home, History and display preferences: layout, isolation, roles, API."""
 
 import datetime
+import re
 from collections.abc import Callable
 from datetime import timedelta
 from decimal import Decimal
@@ -440,7 +441,9 @@ class TestScreens:
     def test_navigation_leads_home(self, signed_in: Client, alice_home: Home) -> None:
         content = signed_in.get(reverse("more")).content.decode()
         assert f'href="{reverse("index")}"' in content
-        assert content.split('<div class="nav-drawer">')[0].count('aria-current="page"') == 1
+        nav = re.search(r'<nav class="nav".*?</nav>', content, re.S)
+        assert nav
+        assert nav[0].count('aria-current="page"') == 1
         anonymous = Client().get(reverse("index")).content.decode()
         assert 'class="nav' not in anonymous
 

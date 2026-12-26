@@ -34,7 +34,7 @@ may write.
 
 Managers see **Archive this home** above **Delete this home**. A page asks for a confirmation
 first. An archived home is not deleted: it is **listed apart** on
-[My homes](homes.md), under **Archived**; it leaves [Today](today.md), the
+[My homes](homes.md), under **Archived**; it leaves [To do](today.md), the
 [calendar](../guides/calendar.md) and the home selector; it **sends no reminder** and no
 alert of a new report; and its [calendar feeds](../guides/calendar.md) keep their address
 but hold no event, and it gets no new feed. Opening it from the list shows its page, marked

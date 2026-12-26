@@ -235,7 +235,7 @@ the proxy. If the proxy lets some paths through without a sign-in, the manifest
 (`/manifest.webmanifest`) and the service worker (`/service-worker.js`) do not need to be
 among them.
 
-The service worker keeps Today and the task list of the person for reading offline
+The service worker keeps To do and the task list of the person for reading offline
 ([Install on a phone](../getting-started/phone.md)). Whatever the proxy, it never keeps a
 page whose answer is `Cache-Control: no-store`: a proxy that adds that header to every page
 turns offline reading off.

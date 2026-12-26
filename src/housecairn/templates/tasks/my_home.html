@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load i18n tasks_extras navigation tabs dates %}
-{% block head_title %}{% translate "Today" %}{% endblock head_title %}
+{% block head_title %}{% translate "To do" context "section" %}{% endblock head_title %}
 {% block content %}
-  <h1>{% translate "Today" %}</h1>
+  <h1>{% translate "To do" context "section" %}</h1>
   {% load notifications_extras %}{% device_banner %}
   {% tab_bar "today" %}
   {% for digest in digests %}

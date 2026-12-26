@@ -2,7 +2,7 @@
 {% load i18n navigation %}
 {% block head_title %}{% translate "My homes" %}{% endblock head_title %}
 {% block content %}
-  {% url 'more' as parent %}{% back_link parent %}
+  {% url 'more-advanced' as parent %}{% back_link parent %}
   <h1>{% translate "My homes" %}</h1>
   {% if rows or example %}
     <ul class="card-list">

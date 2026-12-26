@@ -1,7 +1,7 @@
 # Projects
 
-The projects of a home, at `/h/<home id>/projects/`. **Projects** in the navigation opens
-it; `/projects/` opens the [current home](my-home.md#the-current-home) when you belong to
+The projects of a home, at `/h/<home id>/projects/`. It is linked from [Home](rooms.md), under the rooms, and **Home** stays marked in the
+navigation; `/projects/` opens the [current home](my-home.md#the-current-home) when you belong to
 several.
 
 A project is a piece of work with an end, such as redoing the bathroom. Three tabs split the

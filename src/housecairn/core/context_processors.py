@@ -1,8 +1,9 @@
-"""Context of the application shell: the five sections of the navigation (docs/adr/0017).
+"""Context of the application shell: the entries of the navigation (docs/adr/0017, 0104).
 
 The bar at the bottom of a phone and the column on the left of a computer carry the same
-sections, Today, Rooms, Projects, Budget and More. The entry marked as current follows
-the tree of the application: a page belongs to the section whose root leads to it.
+entries: To do, Home, the "+" that opens the sheet of what can be added, Stock and More.
+The entry marked as current follows the tree of the application: a page belongs to the
+entry whose root leads to it. Projects and Budget are pages of Home.
 """
 
 from typing import Any
@@ -10,18 +11,36 @@ from typing import Any
 from django.http import HttpRequest
 from django.urls import Resolver404, ResolverMatch, reverse
 
-from housecairn.core import more, navigation
+from housecairn.core import add_menu, navigation
 from housecairn.core.prefix import resolve_url
 
-# Sections of the signed-in navigation, in display order.
-TODAY, ROOMS, PROJECTS, BUDGET, MORE = "today", "rooms", "projects", "budget", "more"
+# Sections of the tree of the application. The bar has fewer entries: Projects and Budget
+# are pages of Home (`BAR_ENTRY`), while the selector of the homes still opens each on its root.
+TODAY, ROOMS, STOCK, PROJECTS, BUDGET, MORE = (
+    "today",
+    "rooms",
+    "stock",
+    "projects",
+    "budget",
+    "more",
+)
+
+# The entry of the bar that marks each section.
+BAR_ENTRY = {
+    TODAY: "todo",
+    ROOMS: "home",
+    PROJECTS: "home",
+    BUDGET: "home",
+    STOCK: "stock",
+    MORE: "more",
+}
 
 # Pages of an application namespace that belong to More rather than to its section:
 # the contractors of a home (More, Home), the display preferences and the calendar
 # feeds of the person (More, Me).
 _IN_MORE = ("tasks:contractor", "calendar:feeds", "calendar:regenerate", "calendar:revoke")
 
-# The roots of the five sections and their tabs, the pages without a back link (design
+# The roots of the sections and their tabs, the pages without a back link (design
 # guide, Return rule), and the entry pages that lead to them. On a phone only these keep
 # the brand in the app bar; every other page starts with its back link, then its title
 # (design/patterns.md, Header).
@@ -52,7 +71,7 @@ SECTION_ROOTS = frozenset(
 
 
 def nav_section(request: HttpRequest) -> str:
-    """The navigation entry that matches the page being shown ("" on an error page).
+    """The section of the tree that matches the page being shown ("" on an error page).
 
     With a safe `next`, the section is that of the origin: a room opened from the budget
     keeps Budget marked, so the bar never changes tab under the finger (design guide,
@@ -77,7 +96,9 @@ def section_of(match: ResolverMatch) -> str:
         return MORE
     if view in ("index", "tasks") or match.namespace in ("tasks", "calendar"):
         return TODAY
-    if match.namespace in ("rooms", "stock") or view in ("rooms", "stock"):
+    if match.namespace == "stock" or view == "stock":
+        return STOCK
+    if match.namespace == "rooms" or view == "rooms":
         return ROOMS
     if match.namespace == "projects" or view == "projects":
         return PROJECTS
@@ -111,7 +132,7 @@ def _entry(request: HttpRequest, route: str, entry: str) -> str:
 
 
 def today_url(request: HttpRequest) -> str:
-    """Address of the Today entry: Today in the home being viewed, else the home page."""
+    """Address of the To do entry: its page in the home being viewed, else the index."""
     home_id = _home_id(request)
     if home_id:
         return reverse("tasks:today", kwargs={"home_id": home_id})
@@ -119,39 +140,13 @@ def today_url(request: HttpRequest) -> str:
 
 
 def rooms_url(request: HttpRequest) -> str:
-    """Address of the Rooms entry: the rooms of the home being viewed, else the entry page."""
+    """Address of the Home entry: the rooms of the home being viewed, else the entry page."""
     return _entry(request, "rooms:list", "rooms")
 
 
-def projects_url(request: HttpRequest) -> str:
-    """Address of the Projects entry: the projects of the home being viewed, else the entry."""
-    return _entry(request, "projects:list", "projects")
-
-
-def budget_url(request: HttpRequest) -> str:
-    """Address of the Budget entry: the budget of the home being viewed, else the entry."""
-    return _entry(request, "budget:overview", "budget")
-
-
 def stock_url(request: HttpRequest) -> str:
-    """Address of the stock (a tab of Rooms): that of the home being viewed, else the entry."""
+    """Address of the Stock entry: the stock of the home being viewed, else the entry page."""
     return _entry(request, "stock:list", "stock")
-
-
-def more_groups(request: HttpRequest) -> list[dict[str, Any]]:
-    """The content of More, unfolded in the column of a computer (signed in only)."""
-    user = getattr(request, "user", None)
-    if user is None or not user.is_authenticated:
-        return []
-    from housecairn.homes import current
-    from housecairn.reports.services import waiting_for
-
-    match = getattr(request, "resolver_match", None)
-    home = current.for_request(request).home
-    home_id = _home_id(request) or (home.pk if home else None)
-    return more.for_page(
-        user, home_id, match.view_name if match else "", waiting_for(request, home_id)
-    )
 
 
 def home_switcher(request: HttpRequest, section: str) -> dict[str, Any] | None:
@@ -187,16 +182,14 @@ def home_switcher(request: HttpRequest, section: str) -> dict[str, Any] | None:
 
 
 def shell(request: HttpRequest) -> dict[str, Any]:
-    """Context of the application shell: the current section and the entry addresses."""
+    """Context of the application shell: the entry marked as current and the addresses."""
     section = nav_section(request)
     return {
         "home_switcher": home_switcher(request, section),
-        "nav_more": more_groups(request),
-        "nav_section": section,
+        "nav_section": BAR_ENTRY.get(section, "more"),
         "section_root": is_section_root(request),
         "today_url": today_url(request),
         "rooms_url": rooms_url(request),
-        "projects_url": projects_url(request),
-        "budget_url": budget_url(request),
         "stock_url": stock_url(request),
+        "add_menu": add_menu.for_request(request),
     }

@@ -1115,6 +1115,10 @@ msgstr "Intervenants"
 msgid "No contractor yet."
 msgstr "Pas encore d'intervenant."
 
+msgctxt "section"
+msgid "To do"
+msgstr "À faire"
+
 msgid "Report a problem"
 msgstr "Signaler un problème"
 

@@ -1,7 +1,7 @@
 # Budget
 
-The budget of a home, at `/h/<home id>/budget/`. **Budget** in the navigation opens it,
-with its tabs **Summary**, **Rooms**, **Projects** and **Upkeep**. `/budget/` goes straight to the budget of the
+The budget of a home, at `/h/<home id>/budget/`. It is linked from [Home](rooms.md), under the rooms, and **Home** stays marked in the
+navigation, with its tabs **Summary**, **Rooms**, **Projects** and **Upkeep**. `/budget/` goes straight to the budget of the
 [current home](my-home.md#the-current-home), without asking which home.
 
 The page is figures only: nothing on it changes your data, so everyone who can open the home

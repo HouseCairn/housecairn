@@ -37,7 +37,9 @@ urlpatterns = [
     path("offline/", core_views.offline_page, name="offline"),
     # Signed out, the language of the pages (docs/adr/0074).
     path("language/", set_language, name="set_language"),
+    path("h/<uuid:home_id>/add/", core_views.AddView.as_view(), name="add"),
     path("more/", core_views.MoreView.as_view(), name="more"),
+    path("more/advanced/", core_views.MoreAdvancedView.as_view(), name="more-advanced"),
     path("more/security/", core_views.SecurityView.as_view(), name="more-security"),
     path("about/", core_views.AboutView.as_view(), name="about"),
     # The interactive guide, on an example home (docs/adr/0084).

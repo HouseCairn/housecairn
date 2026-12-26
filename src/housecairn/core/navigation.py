@@ -137,7 +137,7 @@ class Record:
 # Route name -> a fixed label, or the record whose field names it. A route missing here
 # has no label: a back link to it falls back to its default.
 LABELS: dict[str, Any] = {
-    "tasks:today": _("Today"),
+    "tasks:today": pgettext_lazy("section", "To do"),
     "tasks:list": _("Tasks"),
     "tasks:history": _("History"),
     "tasks:detail": Record("tasks.Task", "task_id", "title"),
@@ -166,8 +166,10 @@ LABELS: dict[str, Any] = {
     "reports:detail": Record("reports.Report", "report_id", "title"),
     "labels:list": _("QR labels"),
     "labels:detail": _("QR label"),
-    "index": _("Today"),
+    "index": pgettext_lazy("section", "To do"),
     "more": _("More"),
+    "more-advanced": _("Advanced settings"),
+    "add": _("Add"),
     "guide:index": _("Guide"),
     "guide:scenario": _("Guide"),
 }
@@ -299,7 +301,6 @@ PARENTS: dict[str, Callable[[dict[str, Any]], tuple[str, dict[str, Any]] | None]
     "rooms:item-detail": _room_of_item,
     "rooms:items": lambda kw: ("rooms:list", _home(kw)),
     "stock:detail": lambda kw: ("stock:list", _home(kw)),
-    "stock:list": lambda kw: ("rooms:list", _home(kw)),
     "tasks:detail": lambda kw: ("tasks:list", _home(kw)),
     "tasks:list": lambda kw: ("tasks:today", _home(kw)),
     "projects:detail": lambda kw: ("projects:list", _home(kw)),
@@ -312,6 +313,7 @@ PARENTS: dict[str, Callable[[dict[str, Any]], tuple[str, dict[str, Any]] | None]
     "homes:household": lambda kw: ("homes:detail", _home(kw)),
     "budget:room": lambda kw: ("budget:rooms", _home(kw)),
     "guide:scenario": lambda kw: ("guide:index", {}),
+    "more-advanced": lambda kw: ("more", {}),
     "api-tokens:new": lambda kw: ("api-tokens:list", {}),
     "api-tokens:revoke": lambda kw: ("api-tokens:list", {}),
 }

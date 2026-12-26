@@ -2,7 +2,7 @@
 {% load i18n navigation %}
 {% block head_title %}{% translate "Security and sign-in" %}{% endblock head_title %}
 {% block content %}
-  {% url 'more' as parent %}{% back_link parent %}
+  {% url 'more-advanced' as parent %}{% back_link parent %}
   <h1>{% translate "Security and sign-in" %}</h1>
   <div class="list">
     <a class="row" href="{% url 'mfa_index' %}">

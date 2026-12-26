@@ -247,9 +247,11 @@ class TestScreens:
     @pytest.mark.django_db
     def test_current_navigation_entry_is_marked(self, client: Client, alice: object) -> None:
         client.force_login(alice)  # type: ignore[arg-type]
-        for name, label in (("index", "Today"), ("homes:list", "More"), ("more", "More")):
+        for name, label in (("index", "To do"), ("homes:list", "More"), ("more", "More")):
             html = _page(client, name).text
-            bar = html.split('<div class="nav-drawer">')[0]
+            nav = re.search(r'<nav class="nav".*?</nav>', html, re.S)
+            assert nav, name
+            bar = nav[0]
             assert bar.count('aria-current="page"') == 1, name
             current = bar.split('aria-current="page"')[1].split("</a>")[0]
             assert label in current, name

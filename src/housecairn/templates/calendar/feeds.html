@@ -2,7 +2,7 @@
 {% load i18n navigation dates %}
 {% block head_title %}{% translate "Calendar feeds" %}{% endblock head_title %}
 {% block content %}
-  {% url 'more' as parent %}{% back_link parent %}
+  {% url 'more-advanced' as parent %}{% back_link parent %}
   <h1>{% translate "Calendar feeds" %}</h1>
   <p class="small">{% translate "Show your tasks in a calendar app. Keep the address secret: anyone with it sees the tasks." %}</p>
   {% translate "What a feed shows" as summary %}{% translate "Titles, home, room, date and status; never notes, costs or files." as text %}{% include "components/how_counted.html" with summary=summary text=text only %}
