@@ -50,7 +50,7 @@ from housecairn.tasks import agenda, costs, forms, in_place, services
 from housecairn.tasks import materials as material_services
 from housecairn.tasks.files import attachment_response
 from housecairn.tasks.forms.materials import BaseMaterialFormSet, MaterialLineForm
-from housecairn.tasks.models import Attachment, Occurrence, Status, Task
+from housecairn.tasks.models import Attachment, Occurrence, PaperKind, Status, Task
 
 PAGE_SIZE = 30
 # The button "Add a line" of the materials, for the form without script.
@@ -410,6 +410,10 @@ class TaskDetailView(HomeTasksMixin, TemplateView):
             .order_by("-completed_on", "-updated_at", "-id")[:20]
         )
         attachments = list(task.attachments.all())
+        # The proof of a time is shown under it in the history (docs/adr/0106).
+        for done in closed:
+            proofs = [a for a in attachments if a.occurrence_id == done.id]
+            done.proofs = proofs  # type: ignore[attr-defined]
         place = task.item or task.room
         prefetch_related_objects(
             [task], report_services.reports_of_task(self.home, self.request.user)
@@ -694,8 +698,16 @@ class OccurrencePostponeView(HomeTasksMixin, FormView[Any]):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         occurrence = self.get_occurrence()
+        proofs = list(occurrence.attachments.all())
         return super().get_context_data(
-            **self.page(task=occurrence.task, occurrence=occurrence), **kwargs
+            **self.page(
+                task=occurrence.task,
+                occurrence=occurrence,
+                proofs=proofs,
+                proof_images=[a for a in proofs if a.is_image],
+                proof_documents=[a for a in proofs if not a.is_image],
+            ),
+            **kwargs,
         )
 
     def get_initial(self) -> dict[str, Any]:
@@ -727,8 +739,16 @@ class OccurrenceEditView(HomeTasksMixin, FormView[Any]):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         occurrence = self.get_occurrence()
+        proofs = list(occurrence.attachments.all())
         return super().get_context_data(
-            **self.page(task=occurrence.task, occurrence=occurrence), **kwargs
+            **self.page(
+                task=occurrence.task,
+                occurrence=occurrence,
+                proofs=proofs,
+                proof_images=[a for a in proofs if a.is_image],
+                proof_documents=[a for a in proofs if not a.is_image],
+            ),
+            **kwargs,
         )
 
     def form_valid(self, form: forms.CompletionForm) -> HttpResponse:
@@ -950,9 +970,30 @@ class PreferencesView(LoginRequiredMixin, FormView[Any]):
 
 
 class AttachmentAddView(HomeTasksMixin, FormView[Any]):
+    """Keep photos and files with a task, one of its occurrences (as a proof) or a piece of
+    equipment (docs/adr/0034, 0106)."""
+
     require_write = True
     template_name = "tasks/attachment_form.html"
     form_class = forms.AttachmentForm
+
+    @cached_property
+    def target(self) -> tuple[Task | None, Item | None, Occurrence | None]:
+        """What the papers are for, from the address: a task, an occurrence of it, or an item."""
+        if "item_id" in self.kwargs:
+            item = get_object_or_404(services.items_for_forms(self.home), id=self.kwargs["item_id"])
+            return None, item, None
+        task = self.get_task()
+        occurrence = self.get_occurrence() if "occurrence_id" in self.kwargs else None
+        return task, None, occurrence
+
+    def parent(self) -> tuple[str, str]:
+        """The page the papers belong to, and its name: where Back and a success lead."""
+        task, item, _occurrence = self.target
+        if item is not None:
+            return _item_url(self.home, item), item.name
+        task = cast(Task, task)
+        return _url("detail", home_id=self.home.id, task_id=task.id), task.title
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         # Refuse an oversized body before reading any of it (files of a few MB each).
@@ -961,17 +1002,37 @@ class AttachmentAddView(HomeTasksMixin, FormView[Any]):
             return HttpResponse(_("This file is too large."), status=413, content_type="text/plain")
         return super().post(request, *args, **kwargs)
 
+    def get_initial(self) -> dict[str, Any]:
+        # A file joined to one time of a task is its proof.
+        return {"kind": PaperKind.PROOF} if self.target[2] is not None else {}
+
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        url, title = self.parent()
+        _task, _item, occurrence = self.target
         return super().get_context_data(
-            **self.page(task=self.get_task(), max_bytes=conf.photo_max_bytes()), **kwargs
+            **self.page(
+                parent_url=url,
+                parent_title=title,
+                proof=occurrence is not None,
+                max_bytes=conf.photo_max_bytes(),
+            ),
+            **kwargs,
         )
 
     def form_valid(self, form: forms.AttachmentForm) -> HttpResponse:
-        task = self.get_task()
+        task, item, occurrence = self.target
         added = 0
         for upload in form.cleaned_data["uploads"]:
             try:
-                services.add_attachment(self.request.user, task, upload=upload)
+                services.add_attachment(
+                    self.request.user,
+                    task,
+                    upload=upload,
+                    occurrence=occurrence,
+                    item=item,
+                    kind=form.cleaned_data["kind"],
+                    home=self.home,
+                )
                 added += 1
             except ValidationError as exc:
                 form.add_error("uploads", f"{upload.name}: {' '.join(exc.messages)}")
@@ -982,7 +1043,11 @@ class AttachmentAddView(HomeTasksMixin, FormView[Any]):
                 )
             return self.form_invalid(form)
         messages.success(self.request, _("Files added."))
-        return redirect("tasks:detail", home_id=self.home.id, task_id=task.id)
+        return redirect(navigation.back_url(self.request, self.parent()[0]))
+
+
+def _item_url(home: Home, item: Item) -> str:
+    return reverse("rooms:item-detail", kwargs={"home_id": home.id, "item_id": item.id})
 
 
 class AttachmentFileView(HomeTasksMixin, View):
@@ -1012,7 +1077,13 @@ class AttachmentDeleteView(HomeTasksMixin, View):
         )
         services.delete_attachment(request.user, attachment)
         messages.success(request, _("File deleted."))
-        return redirect("tasks:detail", home_id=self.home.id, task_id=attachment.task_id)
+        if attachment.task_id is not None:
+            default = _url("detail", home_id=self.home.id, task_id=attachment.task_id)
+        elif attachment.item is not None:
+            default = _item_url(self.home, attachment.item)
+        else:
+            default = _url("today", home_id=self.home.id)
+        return redirect(navigation.back_url(request, default))
 
 
 class TemplateAddView(HomeTasksMixin, FormView[Any]):

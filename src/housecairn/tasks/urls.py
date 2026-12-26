@@ -32,6 +32,16 @@ urlpatterns = [
         name="attachment-add",
     ),
     path(
+        "items/<uuid:item_id>/papers/new/",
+        views.AttachmentAddView.as_view(),
+        name="paper-add",
+    ),
+    path(
+        "tasks/<uuid:task_id>/occurrences/<uuid:occurrence_id>/proof/new/",
+        views.AttachmentAddView.as_view(),
+        name="proof-add",
+    ),
+    path(
         "tasks/<uuid:task_id>/occurrences/<uuid:occurrence_id>/complete/",
         views.OccurrenceCompleteView.as_view(),
         name="complete",

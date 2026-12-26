@@ -1,4 +1,4 @@
-"""API v1 of task attachments (docs/adr/0034)."""
+"""API v1 of papers: the photos and files of tasks, equipment and homes (docs/adr/0034, 0106)."""
 
 from typing import Any
 
@@ -27,17 +27,22 @@ from housecairn.rooms.api import (
     _uuid_param,
     _validation,
 )
+from housecairn.rooms.models import Item
 from housecairn.tasks import files, services
 from housecairn.tasks.models import (
     Attachment,
     Occurrence,
+    PaperKind,
     Task,
 )
 
 
 class AttachmentSerializer(serializers.ModelSerializer[Attachment]):
     task: serializers.PrimaryKeyRelatedField[Task] = serializers.PrimaryKeyRelatedField(
-        read_only=True
+        read_only=True, allow_null=True
+    )
+    item: serializers.PrimaryKeyRelatedField[Item] = serializers.PrimaryKeyRelatedField(
+        read_only=True, allow_null=True
     )
     occurrence: serializers.PrimaryKeyRelatedField[Occurrence] = serializers.PrimaryKeyRelatedField(
         read_only=True, allow_null=True
@@ -53,6 +58,8 @@ class AttachmentSerializer(serializers.ModelSerializer[Attachment]):
             "id",
             "task",
             "occurrence",
+            "item",
+            "kind",
             "name",
             "content_type",
             "is_image",
@@ -99,8 +106,14 @@ class AttachmentUploadSerializer(serializers.Serializer[Any]):
     file = serializers.FileField(
         help_text="A JPEG, PNG or WebP image, or a PDF, text, Word, Excel or OpenDocument file."
     )
-    task = serializers.UUIDField()
+    task = serializers.UUIDField(
+        required=False, help_text="A task. With neither `task` nor `item`, the home."
+    )
+    item = serializers.UUIDField(required=False, help_text="A piece of equipment.")
     occurrence = serializers.UUIDField(required=False, help_text="One of the task's occurrences.")
+    kind = serializers.ChoiceField(
+        choices=PaperKind.choices, required=False, allow_blank=True, default=""
+    )
     name = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
 
 
@@ -131,8 +144,11 @@ class AttachmentViewSet(
         rows = services.attachments_of(self.get_home())
         task = _uuid_param(self.request, "task")
         occurrence = _uuid_param(self.request, "occurrence")
+        item = _uuid_param(self.request, "item")
         if task is not None:
             rows = rows.filter(task_id=task)
+        if item is not None:
+            rows = rows.filter(item_id=item)
         if occurrence is not None:
             rows = rows.filter(occurrence_id=occurrence)
         return rows
@@ -140,6 +156,7 @@ class AttachmentViewSet(
     @extend_schema(
         parameters=[
             OpenApiParameter("task", OpenApiTypes.UUID),
+            OpenApiParameter("item", OpenApiTypes.UUID),
             OpenApiParameter("occurrence", OpenApiTypes.UUID),
         ]
     )
@@ -158,13 +175,25 @@ class AttachmentViewSet(
         serializer = AttachmentUploadSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
-        task: Task = get_object_or_404(services.tasks_of(home), id=data["task"])
+        task: Task | None = None
+        item: Item | None = None
+        if "task" in data:
+            task = get_object_or_404(services.tasks_of(home), id=data["task"])
+        if "item" in data:
+            item = get_object_or_404(services.items_for_forms(home), id=data["item"])
         occurrence: Occurrence | None = None
         if "occurrence" in data:
             occurrence = get_object_or_404(services.occurrences_of(home), id=data["occurrence"])
         try:
             attachment = services.add_attachment(
-                request.user, task, upload=data["file"], occurrence=occurrence, name=data["name"]
+                request.user,
+                task,
+                upload=data["file"],
+                occurrence=occurrence,
+                name=data["name"],
+                kind=data["kind"],
+                item=item,
+                home=home,
             )
         except DjangoValidationError as exc:
             raise _validation(exc) from exc
@@ -179,6 +208,7 @@ class AttachmentViewSet(
                 request.user,
                 attachment,
                 name=serializer.validated_data.get("name", attachment.name),
+                kind=serializer.validated_data.get("kind"),
             )
         except DjangoValidationError as exc:
             raise _validation(exc) from exc

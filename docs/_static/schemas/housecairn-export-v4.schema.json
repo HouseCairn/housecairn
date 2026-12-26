@@ -1121,7 +1121,10 @@
                       "format": "date-time"
                     },
                     "task": {
-                      "type": "string",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
                       "format": "uuid"
                     },
                     "occurrence": {
@@ -1130,6 +1133,31 @@
                         "null"
                       ],
                       "format": "uuid"
+                    },
+                    "item": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "maxLength": 10,
+                      "enum": [
+                        "",
+                        "invoice",
+                        "manual",
+                        "other",
+                        "proof",
+                        "warranty"
+                      ]
+                    },
+                    "paperless_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     },
                     "name": {
                       "type": "string",

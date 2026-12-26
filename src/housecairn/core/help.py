@@ -150,6 +150,8 @@ HELP_PAGES: dict[str, str] = {
     "tasks:contractor-edit": "screens/contractor-form/",
     "tasks:contractor-delete": "screens/contractor/",
     "tasks:attachment-add": "screens/task-files/",
+    "tasks:paper-add": "screens/task-files/",
+    "tasks:proof-add": "screens/task-files/",
     "tasks:attachment": "screens/task-files/",
     "tasks:attachment-thumbnail": "screens/task-files/",
     "tasks:attachment-delete": "screens/task-files/",
