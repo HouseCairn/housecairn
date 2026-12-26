@@ -53,9 +53,10 @@ winter mean for the [tasks](task-form.md): it is never guessed from a place.
 Changing it moves the window of the tasks that use a predefined season. View-only members
 do not see the row.
 
-Under **Settings**, two rows lead to the [QR labels](qr-labels.md) and to the
-[reports](reports.md) of the home; the second shows how many reports wait when you
-may write.
+Under **Settings**, three rows lead to the [QR labels](qr-labels.md), to the
+[reports](reports.md) of the home and to its [logbook as a PDF](logbook.md); the second shows
+how many reports wait when you may write. Every member sees the third, view-only members
+included; the example home has none.
 
 ## Archive a home
 

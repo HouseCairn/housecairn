@@ -144,6 +144,7 @@
     <div class="button-row">
       {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'rooms:edit' home_id=home.id room_id=room.id %}">{% translate "Edit the room" %}</a>{% endif %}
       {% object_tools "room" room %}
+      {% load logbook_extras %}{% claim_action "room" room %}
     </div>
   </section>
 

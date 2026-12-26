@@ -1,0 +1,128 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Logbook (PDF)"
+msgstr "Carnet PDF"
+
+msgid "The logbook of a home as one PDF file to hand over, at `/h/<home id>/logbook/`, opened by **Logbook (PDF)** under **Settings** on the [page of the home](home.md), or by **Prepare a claim file** on the page of a [room](room.md) or an [item](item.md). Every member makes one, view-only members included: it holds only what they can already read. The example home of the guide has none ([ADR 0084](../adr/0084-interactive-guide-and-example-home.md))."
+msgstr "Le carnet d'un logement en un seul fichier PDF à remettre, à `/h/<id du logement>/logbook/`, ouvert par **Carnet PDF** sous **Réglages** sur la [page du logement](home.md), ou par **Préparer un dossier sinistre** sur la page d'une [pièce](room.md) ou d'un [équipement](item.md). Chaque membre en fait un, membres en consultation compris : il ne contient que ce qu'ils peuvent déjà lire. Le logement d'exemple du guide n'en a pas ([ADR 0084](../adr/0084-interactive-guide-and-example-home.md))."
+
+msgid "The page lists the uses. Choosing one opens its form, with **Make the PDF**, which downloads `housecairn-<use>.pdf`. The file is made on the server, in the language of the page, on A4 paper; it carries no link and nothing is fetched to make it."
+msgstr "La page liste les usages. En choisir un ouvre son formulaire, avec **Faire le PDF**, qui télécharge `housecairn-<usage>.pdf`. Le fichier est fait sur le serveur, dans la langue de la page, au format A4 ; il ne contient aucun lien et rien n'est téléchargé pour le faire."
+
+msgid "Use"
+msgstr "Usage"
+
+msgid "What the PDF holds, in this order"
+msgstr "Ce que contient le PDF, dans cet ordre"
+
+msgid "Sale"
+msgstr "Vente"
+
+msgid "The home, the diagnostics, the works received with the end of their ten-year warranty, the equipment, the upkeep done, the papers."
+msgstr "Le logement, les diagnostics, les travaux réceptionnés avec la fin de leur garantie décennale, les équipements, l'entretien fait, les papiers."
+
+msgid "Insurance"
+msgstr "Assurance"
+
+msgid "The home, the equipment with its purchase date, the invoices, warranties and proofs, and, when you include them, the serial numbers, the prices with their total, and the photos of the equipment."
+msgstr "Le logement, les équipements avec leur date d'achat, les factures, garanties et preuves, et, quand vous les incluez, les numéros de série, les prix avec leur total et les photos des équipements."
+
+msgid "Tenant"
+msgstr "Location"
+
+msgid "The home, where to cut the water, the gas and the power, the contractors (when you include them), the diagnostics, the equipment, its manuals."
+msgstr "Le logement, où couper l'eau, le gaz et l'électricité, les intervenants (quand vous les incluez), les diagnostics, les équipements, leurs notices."
+
+msgid "Year in review"
+msgstr "Bilan de l'année"
+
+msgid "For the **Year** chosen: what was done and skipped, the real cost (when you include it), the upkeep done, the works received, the diagnostics made."
+msgstr "Pour l'**Année** choisie : ce qui a été fait et passé, le coût réel (quand vous l'incluez), l'entretien fait, les travaux réceptionnés, les diagnostics réalisés."
+
+msgid "Emergency sheet"
+msgstr "Fiche d'urgence"
+
+msgid "Where to cut the water, the gas and the power, then, when you include them, the emergency notes and the contractors with their phone; then the home."
+msgstr "Où couper l'eau, le gaz et l'électricité, puis, quand vous les incluez, les notes d'urgence et les intervenants avec leur téléphone ; puis le logement."
+
+msgid "Claim file"
+msgstr "Dossier sinistre"
+
+msgid "See [below](#claim-file)."
+msgstr "Voir [plus bas](#claim-file)."
+
+msgid "A block with nothing in it is left out, and a block lists its 200 most recent rows, then says how many more there are; a claim file or an insurance inventory holds 24 photos at most. Items that were retired are left out, except the one a claim file is about. In France, the logbook does not replace the *carnet d'information du logement* (CIL) that the law asks for after some works; the sale, insurance, tenant and year PDFs say so at their end."
+msgstr "Un bloc vide n'apparaît pas, et un bloc liste ses 200 lignes les plus récentes, puis dit combien il en reste ; un dossier sinistre ou un inventaire pour l'assureur contient 24 photos au plus. Les équipements retirés n'apparaissent pas, sauf celui dont parle un dossier sinistre. En France, le carnet ne remplace pas le *carnet d'information du logement* (CIL) que la loi demande après certains travaux ; les PDF de vente, d'assurance, de location et de bilan le disent à la fin."
+
+msgid "What is personal"
+msgstr "Ce qui est personnel"
+
+msgid "**Include names, contacts, amounts, notes and photos** is not ticked. Unticked, the PDF holds no name of a person or a contractor, no phone, e-mail or address, no price or cost, no serial or contract number, no note (the emergency notes included), no name of a paper (only its type), no photo, and not the name of the home; its last line says so. Tick it to give them, for an insurer or a person you trust."
+msgstr "**Inclure noms, coordonnées, montants, notes et photos** n'est pas coché. Décoché, le PDF ne contient aucun nom de personne ni d'intervenant, aucun téléphone, e-mail ni adresse, aucun prix ni coût, aucun numéro de série ni de contrat, aucune note (notes d'urgence comprises), aucun nom de papier (seulement son type), aucune photo, ni le nom du logement ; sa dernière ligne le dit. Cochez-le pour les donner, à un assureur ou à une personne de confiance."
+
+msgid "Every logbook made is an entry `home.logbook` of the [activity log](audit.md), with its use and whether the box was ticked."
+msgstr "Chaque carnet fait est une entrée `home.logbook` du [journal d'activité](audit.md), avec son usage et si la case était cochée."
+
+msgid "From a room, the file is about that room and its equipment; from an item, about that item alone; from the page of the home, about the whole home. **What happened** sets the deadline written at its top, as Service-Public states it for France:"
+msgstr "Depuis une pièce, le dossier porte sur cette pièce et ses équipements ; depuis un équipement, sur ce seul équipement ; depuis la page du logement, sur tout le logement. **Ce qui s'est passé** fixe le délai écrit en tête, tel que Service-Public l'indique pour la France :"
+
+msgid "What happened"
+msgstr "Ce qui s'est passé"
+
+msgid "Deadline written at the top"
+msgstr "Délai écrit en tête"
+
+msgid "Water damage"
+msgstr "Dégât des eaux"
+
+msgid "5 working days from finding it, or the longer time of the contract"
+msgstr "5 jours ouvrés après sa découverte, ou le délai plus long du contrat"
+
+msgid "Fire or explosion"
+msgstr "Incendie ou explosion"
+
+msgid "5 working days, or the longer time of the contract"
+msgstr "5 jours ouvrés, ou le délai plus long du contrat"
+
+msgid "Theft or break-in"
+msgstr "Vol ou cambriolage"
+
+msgid "2 working days from finding it, with a complaint"
+msgstr "2 jours ouvrés après sa découverte, avec une plainte"
+
+msgid "Natural disaster"
+msgstr "Catastrophe naturelle"
+
+msgid "30 days from the decree in the *Journal officiel*"
+msgstr "30 jours après l'arrêté au *Journal officiel*"
+
+msgid "Other damage"
+msgstr "Autre sinistre"
+
+msgid "The time of the contract"
+msgstr "Le délai du contrat"
+
+msgid "Then come what is concerned, the equipment, its photos (when you include them), its papers and the upkeep done there."
+msgstr "Viennent ensuite ce qui est concerné, les équipements, leurs photos (quand vous les incluez), leurs papiers et l'entretien qui y a été fait."
+
+#~ msgid "Then come what is concerned, the equipment, its photos and papers (when you include them, with their names), and the upkeep done there."
+#~ msgstr ""
+

@@ -340,6 +340,12 @@ msgstr "`home.exported`"
 msgid "The home was exported: the version of the archive, and whether the worker made it in the background."
 msgstr "Le logement a été exporté : la version de l'archive, et si le worker l'a faite en arrière-plan."
 
+msgid "`home.logbook`"
+msgstr "`home.logbook`"
+
+msgid "A [logbook](../screens/logbook.md) was made as a PDF: its use, and whether it holds the names, contacts, amounts, notes and photos (`personal`) or leaves them out (`masked`)."
+msgstr "Un [carnet](../screens/logbook.md) a été fait en PDF : son usage, et s'il contient les noms, coordonnées, montants, notes et photos (`personal`) ou les retire (`masked`)."
+
 msgid "`home.archived`"
 msgstr "`home.archived`"
 

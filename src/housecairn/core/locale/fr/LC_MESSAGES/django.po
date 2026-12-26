@@ -239,6 +239,9 @@ msgstr "Coûts"
 msgid "QR label"
 msgstr "Étiquette QR"
 
+msgid "Logbook (PDF)"
+msgstr "Carnet PDF"
+
 msgid "More"
 msgstr "Plus"
 

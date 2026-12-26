@@ -70,7 +70,7 @@
       </span>
       {% include "components/icon.html" with name="chevron" class="chevron" %}
     </a>
-    {% load labels_extras reports_extras %}{% labels_row home %}{% reports_row home %}
+    {% load labels_extras reports_extras logbook_extras %}{% labels_row home %}{% reports_row home %}{% logbook_row home %}
   </div>
   {% if role == "owner" %}
     <h2>{% translate "Your data" %}</h2>

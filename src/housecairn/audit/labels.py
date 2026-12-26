@@ -23,6 +23,7 @@ LABELS: dict[str, Promise] = {
     "second_factor.required": _("Second factor required of the members"),
     "second_factor.lifted": _("Second factor requirement removed"),
     "home.exported": _("Home exported"),
+    "home.logbook": _("Logbook made"),
     "home.archived": _("Home archived"),
     "home.unarchived": _("Home brought back from the archive"),
     "home.restored": _("Home restored from an archive"),

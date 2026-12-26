@@ -1,0 +1,245 @@
+# French translation of HouseCairn.
+# This file is distributed under the same license as HouseCairn (AGPL-3.0-only).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Logbook"
+msgstr "Carnet"
+
+msgid "Logbook for the buyer"
+msgstr "Carnet pour l'acheteur"
+
+msgid "Inventory for the insurer"
+msgstr "Inventaire pour l'assureur"
+
+msgid "Logbook for the tenant"
+msgstr "Carnet pour le locataire"
+
+#, python-format
+msgid "Year in review %(year)s"
+msgstr "Bilan de l'année %(year)s"
+
+msgid "Emergency sheet"
+msgstr "Fiche d'urgence"
+
+msgid "Claim file"
+msgstr "Dossier sinistre"
+
+msgid "What happened"
+msgstr "Ce qui s'est passé"
+
+msgid "Equipment"
+msgstr "Équipement"
+
+msgid "Room"
+msgstr "Pièce"
+
+msgid "The whole home"
+msgstr "Tout le logement"
+
+msgid "Tasks done"
+msgstr "Tâches faites"
+
+msgid "Tasks skipped"
+msgstr "Tâches passées"
+
+msgid "Real cost"
+msgstr "Coût réel"
+
+msgid "Works received"
+msgstr "Travaux réceptionnés"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Trade"
+msgstr "Métier"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Made on"
+msgstr "Réalisé le"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Runs out on"
+msgstr "Expire le"
+
+msgid "Project"
+msgstr "Projet"
+
+msgid "Date of reception"
+msgstr "Date de réception"
+
+msgid "Ten-year warranty until"
+msgstr "Décennale jusqu'au"
+
+msgid "Insurer of the contractor"
+msgstr "Assureur de l'intervenant"
+
+msgid "Brand, model"
+msgstr "Marque, modèle"
+
+msgid "Since"
+msgstr "Depuis"
+
+msgid "Warranty until"
+msgstr "Garantie jusqu'au"
+
+msgid "Serial number"
+msgstr "Numéro de série"
+
+msgid "Price"
+msgstr "Prix"
+
+#, python-format
+msgid "Total of the prices: %(total)s"
+msgstr "Total des prix : %(total)s"
+
+msgid "Done on"
+msgstr "Fait le"
+
+msgid "Task"
+msgstr "Tâche"
+
+msgid "Where"
+msgstr "Où"
+
+msgid "By"
+msgstr "Par"
+
+msgid "Cost"
+msgstr "Coût"
+
+msgid "For"
+msgstr "Pour"
+
+msgid "Added on"
+msgstr "Ajouté le"
+
+msgid "Paper"
+msgstr "Papier"
+
+msgid "The home"
+msgstr "Le logement"
+
+#, python-format
+msgid "Made with HouseCairn on %(day)s."
+msgstr "Fait avec HouseCairn le %(day)s."
+
+msgid "In France, this logbook does not replace the carnet d'information du logement (CIL)."
+msgstr "En France, ce carnet ne remplace pas le carnet d'information du logement (CIL)."
+
+msgid "Names, contacts, amounts, notes and photos are left out."
+msgstr "Noms, coordonnées, montants, notes et photos sont retirés."
+
+msgid "Year"
+msgstr "Année"
+
+msgid "Include names, contacts, amounts, notes and photos"
+msgstr "Inclure noms, coordonnées, montants, notes et photos"
+
+msgid "Choose a year."
+msgstr "Choisissez une année."
+
+#, python-format
+msgid "And %(count)s more, not listed."
+msgstr "Et %(count)s de plus, non listés."
+
+msgid "Sale"
+msgstr "Vente"
+
+msgid "Insurance"
+msgstr "Assurance"
+
+msgid "Tenant"
+msgstr "Location"
+
+msgid "Year in review"
+msgstr "Bilan de l'année"
+
+msgid "Declaring the damage"
+msgstr "Déclarer le sinistre"
+
+msgid "Concerned"
+msgstr "Concerné"
+
+msgid "The year"
+msgstr "L'année"
+
+msgid "In an emergency"
+msgstr "En cas d'urgence"
+
+msgid "Contractors"
+msgstr "Intervenants"
+
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+msgid "Upkeep done"
+msgstr "Entretien fait"
+
+msgid "Papers"
+msgstr "Papiers"
+
+msgid "Photos"
+msgstr "Photos"
+
+msgid "Water damage"
+msgstr "Dégât des eaux"
+
+msgid "Fire or explosion"
+msgstr "Incendie ou explosion"
+
+msgid "Theft or break-in"
+msgstr "Vol ou cambriolage"
+
+msgid "Natural disaster"
+msgstr "Catastrophe naturelle"
+
+msgid "Other damage"
+msgstr "Autre sinistre"
+
+msgid "In France, declare it to your insurer within 5 working days of finding it, or the longer time of your contract."
+msgstr "En France, déclarez-le à votre assureur dans les 5 jours ouvrés après sa découverte, ou le délai plus long du contrat."
+
+msgid "In France, declare it to your insurer within 5 working days, or the longer time of your contract."
+msgstr "En France, déclarez-le à votre assureur dans les 5 jours ouvrés, ou le délai plus long du contrat."
+
+msgid "In France, declare it to your insurer within 2 working days of finding it, and file a complaint."
+msgstr "En France, déclarez-le à votre assureur dans les 2 jours ouvrés après sa découverte, et portez plainte."
+
+msgid "In France, declare it to your insurer within 30 days of the decree in the Journal officiel."
+msgstr "En France, déclarez-le à votre assureur dans les 30 jours après l'arrêté au Journal officiel."
+
+msgid "Declare it to your insurer within the time of your contract."
+msgstr "Déclarez-le à votre assureur dans le délai de votre contrat."
+
+msgid "Prepare a claim file"
+msgstr "Préparer un dossier sinistre"
+
+msgid "Logbook (PDF)"
+msgstr "Carnet PDF"
+
+msgid "Make the PDF"
+msgstr "Faire le PDF"
+
+msgid "One PDF to hand over; personal details stay out unless you ask."
+msgstr "Un PDF à remettre, sans données personnelles sauf si vous le demandez."
