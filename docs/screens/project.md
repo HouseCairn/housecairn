@@ -24,6 +24,11 @@ One [project](projects.md), at `/h/<home id>/projects/<project id>/`.
   amount on the line chosen next to the button; **Mark as received** and **Reject the quote**
   change its status; rejecting an accepted quote releases the line. **Add a quote** and
   **Edit the quote** open the [quote form](quote-form.md).
+- **Reception of the works** is for a project that has an accepted quote, and for one that was
+  received; with neither it is not shown, and a member who may only read sees it once the works
+  are received. **Record the reception of the works** opens its [form](project-reception.md);
+  once recorded, the block says the day, the insurer, the attestation (a paper of the home that
+  opens from here) and when each warranty ends.
 - **Inspiration** lists the links added to the project, each with the title and the picture
   of the page when the instance reads previews (the picture is a copy kept by HouseCairn,
   never the remote one). **Add the link** takes an address and an optional title, saves the link at

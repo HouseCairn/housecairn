@@ -1,0 +1,44 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Reception of the works"
+msgstr "Réception des travaux"
+
+msgid "Records the day the works of a [project](project.md) were received (`/h/<home id>/projects/<project id>/reception/`), and what follows from it. Offered on the project once a quote is accepted; open it again to correct it."
+msgstr "Enregistre le jour où les travaux d'un [projet](project.md) ont été reçus (`/h/<id du logement>/projects/<id du projet>/reception/`), et ce qui en découle. Proposée sur le projet dès qu'un devis est accepté ; rouvrez-la pour la corriger."
+
+msgid "**Received on** is the day of the report of reception. It cannot be in the future."
+msgstr "**Reçu le** est le jour du procès-verbal de réception. Il ne peut pas être dans le futur."
+
+msgid "**Insurer of the contractor** is optional: the one written on the attestation."
+msgstr "**Assureur de l'intervenant** est facultatif : celui qui figure sur l'attestation."
+
+msgid "**Attestation of insurance** is optional: an image or a document, kept as a **warranty paper of the home** like any [paper](task-files.md); a new file replaces the old one, and the old one is erased."
+msgstr "**Attestation d'assurance** est facultative : une image ou un document, gardé comme un **papier de garantie du logement**, comme tout [papier](task-files.md) ; un nouveau fichier remplace l'ancien, qui est effacé."
+
+msgid "**Remind me before the end of** ticks the warranties to be reminded of: one year (completion), two years (equipment) and ten years (structure). Each makes a task of the project, due a month before the warranty ends (today, if that day is past), whose notes say what the warranty covers and to write to the contractor by registered letter. A warranty that has already ended gets none. These are the rules of France, from Service-Public.fr (pages F2958 and F2034, read on 26 December 2026); elsewhere, untick the terms that do not apply."
+msgstr "**Me rappeler avant la fin de** coche les garanties à rappeler : un an (parfait achèvement), deux ans (équipements) et dix ans (structure). Chacune crée une tâche du projet, prévue un mois avant la fin de la garantie (aujourd'hui, si ce jour est passé), dont les notes disent ce que la garantie couvre et qu'il faut écrire à l'intervenant par lettre recommandée. Une garantie déjà terminée n'en reçoit pas. Ce sont les règles de la France, d'après Service-Public.fr (pages F2958 et F2034, lues le 26 décembre 2026) ; ailleurs, décochez les durées qui ne s'appliquent pas."
+
+msgid "Saving again with another day moves the reminders that are still open, and leaves the ones you did. Unticking a term removes its reminder: the task goes if it was open, and a done one stays, out of the project. **Take the reception back**, on the project, asks for confirmation; it forgets the day, the insurer and the attestation, and removes the reminders that are not done."
+msgstr "Enregistrer de nouveau avec un autre jour déplace les rappels encore ouverts, et laisse ceux que vous avez faits. Décocher une durée supprime son rappel : la tâche disparaît si elle était ouverte, et une tâche faite reste, hors du projet. **Annuler la réception**, sur le projet, demande confirmation ; elle oublie le jour, l'assureur et l'attestation, et supprime les rappels non faits."
+
+msgid "Members and managers write; a view-only member sees the block on the project and none of the buttons. The reception is not carried by the sync protocol: a phone does not show it yet."
+msgstr "Les membres et les gestionnaires écrivent ; un membre en consultation voit le bloc sur le projet et aucun bouton. La réception n'est pas portée par le protocole de synchronisation : un téléphone ne l'affiche pas encore."
+

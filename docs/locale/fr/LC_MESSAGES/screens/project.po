@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Project"
 msgstr "Projet"
@@ -35,6 +35,9 @@ msgstr "**Budget** est un tableau de lignes de budget, dans la devise du logemen
 
 msgid "**Quotes** lists the quotes with the contractor, the amount, the status (requested, received, accepted, rejected), the line an accepted quote is committed on, the dates, the files and the Paperless-ngx document if one is noted. **Accept the quote** commits its amount on the line chosen next to the button; **Mark as received** and **Reject the quote** change its status; rejecting an accepted quote releases the line. **Add a quote** and **Edit the quote** open the [quote form](quote-form.md)."
 msgstr "**Devis** liste les devis avec l'intervenant, le montant, le statut (demandé, reçu, accepté, refusé), la ligne sur laquelle un devis accepté est engagé, les dates, les fichiers et le document Paperless-ngx s'il est noté. **Accepter le devis** engage son montant sur la ligne choisie à côté du bouton ; **Marquer comme reçu** et **Refuser le devis** changent son statut ; refuser un devis accepté libère la ligne. **Ajouter un devis** et **Modifier le devis** ouvrent le [formulaire de devis](quote-form.md)."
+
+msgid "**Reception of the works** is for a project that has an accepted quote, and for one that was received; with neither it is not shown, and a member who may only read sees it once the works are received. **Record the reception of the works** opens its [form](project-reception.md); once recorded, the block says the day, the insurer, the attestation (a paper of the home that opens from here) and when each warranty ends."
+msgstr "**Réception des travaux** concerne un projet qui a un devis accepté, ou dont les travaux ont été reçus ; sans l'un ni l'autre, le bloc n'apparaît pas, et un membre en consultation ne le voit qu'une fois les travaux reçus. **Enregistrer la réception des travaux** ouvre son [formulaire](project-reception.md) ; une fois enregistrée, le bloc dit le jour, l'assureur, l'attestation (un papier du logement, qui s'ouvre d'ici) et la fin de chaque garantie."
 
 msgid "**Inspiration** lists the links added to the project, each with the title and the picture of the page when the instance reads previews (the picture is a copy kept by HouseCairn, never the remote one). **Add the link** takes an address and an optional title, saves the link at once and has the page read once in the background: the row says \"Reading the page…\" and, in a few seconds, shows the title and the picture (reload the page if it does not change by itself, as it does not without JavaScript). If the page cannot be read, or has not been read after 30 seconds, the link keeps its address and says so. **Delete** removes the link and its picture."
 msgstr "**Inspiration** liste les liens ajoutés au projet, chacun avec le titre et l'image de la page quand l'instance lit les aperçus (l'image est une copie conservée par HouseCairn, jamais l'image distante). **Ajouter le lien** prend une adresse et un titre facultatif, enregistre le lien tout de suite et fait lire la page une seule fois en arrière-plan : la ligne dit « Lecture de la page… » puis, quelques secondes plus tard, montre le titre et l'image (rechargez la page si elle ne change pas d'elle-même, ce qu'elle ne fait pas sans JavaScript). Si la page ne peut pas être lue, ou n'a pas été lue au bout de 30 secondes, le lien garde son adresse et le dit. **Supprimer** retire le lien et son image."

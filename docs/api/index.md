@@ -195,7 +195,13 @@ web interface: every request only sees the homes of its user
   in the project, with optional `due_on` and `room`) or a `task` (an existing one that is
   in no project); deleting a row takes the task out and keeps it. `project-files` takes
   `file` (multipart), with `quote` for the file of a quote, and `GET .../content/` and
-  `.../thumbnail/` return the file. `project-links` takes a `url` (http or https) and an
+  `.../thumbnail/` return the file. `received_on`, `warranty_insurer` and `attestation` (the id of
+  a paper of the home) are read-only on a project; `POST .../projects/<id>/reception/` records or
+  corrects the reception of the works (`received_on`, optional `insurer`, `terms` among 1, 2 and 10
+  years, all three when left out; an empty list, in JSON only, asks for none, and multipart cannot send one;
+  optional `attestation` file, multipart) and `DELETE` takes it back
+  ([ADR 0111](../adr/0111-reception-of-the-works-and-projects-to-start-from.md)).
+  `project-links` takes a `url` (http or https) and an
   optional `title`; when the instance reads previews, the page is read once, by the background worker,
   just after creation (`preview_state`: `running`, then `done` when the page was read, `failed` when it could not be (unreachable, refused, not a
   web page) or has not ended 30 seconds after it started; empty if the instance does not read pages),

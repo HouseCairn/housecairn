@@ -53,6 +53,12 @@ urlpatterns = [
         views.QuoteDeleteView.as_view(),
         name="quote-delete",
     ),
+    path("projects/<uuid:project_id>/reception/", views.ReceptionView.as_view(), name="reception"),
+    path(
+        "projects/<uuid:project_id>/reception/remove/",
+        views.ReceptionRemoveView.as_view(),
+        name="reception-remove",
+    ),
     path("projects/<uuid:project_id>/photos/new/", views.FileAddView.as_view(), name="file-add"),
     path("projects/<uuid:project_id>/links/new/", views.LinkAddView.as_view(), name="link-add"),
     path(

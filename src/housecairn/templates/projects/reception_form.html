@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n navigation %}
+{% block head_title %}{% translate "Reception of the works" %}{% endblock head_title %}
+{% block content %}
+  {% url 'projects:detail' home_id=home.id project_id=project.id as parent %}{% back_link parent project.title %}
+  <h1>{% translate "Reception of the works" %}</h1>
+  <form method="post" class="card" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% next_field %}
+    {% include "components/form_errors.html" with form=form only %}
+    {% include "tasks/_field.html" with field=form.received_on %}
+    {% include "tasks/_field.html" with field=form.insurer %}
+    {% if attestation %}<p class="small">{% blocktranslate with name=attestation.name %}Attestation kept: {{ name }}. A new file replaces it.{% endblocktranslate %}</p>{% endif %}
+    {% include "tasks/_field.html" with field=form.attestation %}
+    {% include "components/upload_help.html" with max_bytes=max_bytes documents=True only %}
+    {% include "tasks/_field.html" with field=form.terms %}
+    <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
+  </form>
+{% endblock content %}

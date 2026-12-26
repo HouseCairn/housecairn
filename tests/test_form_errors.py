@@ -224,6 +224,11 @@ CASES: list[Case] = [
         lambda c: reverse("projects:quote-create", args=[c["home"].id, c["project"].id]),
         {"contractor_name": ""},
     ),
+    (
+        "reception",
+        lambda c: reverse("projects:reception", args=[c["home"].id, c["project"].id]),
+        {"received_on": ""},
+    ),
     ("envelope", lambda c: reverse("projects:envelope", args=[c["home"].id]), {"amount": "x"}),
     ("article-create", lambda c: reverse("stock:create", args=[c["home"].id]), {"name": ""}),
     (
@@ -571,6 +576,7 @@ TEMPLATE_CASES: dict[str, list[str]] = {
     ],
     "projects/project_form.html": ["project-create", "project-edit-folded"],
     "projects/quote_form.html": ["quote-create"],
+    "projects/reception_form.html": ["reception"],
     "reports/report_form.html": ["report-create"],
     "rooms/item_form.html": ["item-create", "item-edit"],
     "rooms/item_replace.html": ["item-replace"],

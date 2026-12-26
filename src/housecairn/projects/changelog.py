@@ -33,6 +33,10 @@ Stored = tuple[Values, datetime.datetime | None]
 _SKIPPED = frozenset({"id", "home", "created_at", "updated_at", "deleted_at"})
 # Columns of a model that are not data of the protocol, with the reason above.
 NOT_CARRIED: dict[str, frozenset[str]] = {
+    # The reception of the works is kept by the server and shown by the web and the API
+    # only; the protocol is unchanged (docs/adr/0111).
+    "projects.project": frozenset({"received_on", "warranty_insurer", "attestation"}),
+    "projects.projecttask": frozenset({"warranty_years"}),
     "projects.projectfile": frozenset(
         {"file", "thumbnail", "content_type", "size_bytes", "width", "height"}
     ),

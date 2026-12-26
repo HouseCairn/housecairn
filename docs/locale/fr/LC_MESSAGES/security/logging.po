@@ -553,6 +553,24 @@ msgstr "`project.deleted`"
 msgid "A project was deleted: its title."
 msgstr "Un projet a été supprimé : son titre."
 
+msgid "`project.received`"
+msgstr "`project.received`"
+
+msgid "The reception of the works of a project was recorded or corrected: the title of the project, not the insurer."
+msgstr "La réception des travaux d'un projet a été enregistrée ou corrigée : le titre du projet, pas l'assureur."
+
+msgid "`project.reception_removed`"
+msgstr "`project.reception_removed`"
+
+msgid "The reception of the works of a project was taken back: the title of the project."
+msgstr "La réception des travaux d'un projet a été annulée : le titre du projet."
+
+msgid "`project.from_template`"
+msgstr "`project.from_template`"
+
+msgid "A project was made from a template (moving in, preparing a sale): its title."
+msgstr "Un projet a été créé à partir d'un modèle (emménager, préparer une vente) : son titre."
+
 msgid "`project.task_added`"
 msgstr "`project.task_added`"
 
