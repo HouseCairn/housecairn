@@ -26,12 +26,12 @@ For example:
   and paid.
 
 ::::{container} hc-status
-**Alpha**
+**Beta**
 
-HouseCairn is released as 0.x versions and has not been used in a real home for
-any length of time yet: what it stores can still change between versions. Try
-it, and keep a backup of what you enter. These pages describe only what exists
-today.
+HouseCairn is released as betas of version 1.0 and has not been used in a real
+home for any length of time yet: what it stores can still change between
+versions. Try it, and keep a backup of what you enter. These pages describe only
+what exists today.
 ::::
 
 ::::::{container} hc-cards

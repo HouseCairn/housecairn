@@ -157,8 +157,15 @@ grep -q 'Se connecter' "$french" || fail "the French sign-in page is not transla
 pass "GET /accounts/login/ with Accept-Language: fr is served in French (compiled catalog in the image)"
 
 # The About screen shows the version of pyproject.toml, the only source of the
-# number, although the image does not install the project as a package.
-expected=$(python3 -c 'import sys, tomllib; print(tomllib.load(open(sys.argv[1], "rb"))["project"]["version"])' \
+# number, although the image does not install the project as a package. A
+# pre-release is shown as its tag names it, 1.0.0b1 as 1.0.0-beta.1
+# (src/housecairn/core/version.py).
+expected=$(python3 -c '
+import re, sys, tomllib
+number = tomllib.load(open(sys.argv[1], "rb"))["project"]["version"]
+pre = re.fullmatch(r"(\d+\.\d+\.\d+)(a|b|rc)(\d+)", number)
+labels = {"a": "alpha", "b": "beta", "rc": "rc"}
+print(f"{pre[1]}-{labels[pre[2]]}.{pre[3]}" if pre else number)' \
   "$(dirname "$0")/../../pyproject.toml")
 case "$expected" in "" | dev) fail "no version in pyproject.toml" ;; esac
 about=$(mktemp)

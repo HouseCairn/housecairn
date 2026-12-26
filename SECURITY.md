@@ -2,9 +2,9 @@
 
 ## Supported versions
 
-HouseCairn is in beta (0.x). Only the latest release receives security fixes,
-in a new patch version; the `main` branch and the `edge` image are for testing
-only.
+HouseCairn is in beta (1.0.0-beta.N). Only the latest release receives
+security fixes, in a new patch version; the `main` branch and the `edge` image
+are for testing only.
 
 | Version | Supported |
 | ------- | --------- |
