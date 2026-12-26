@@ -182,6 +182,8 @@ PARITY: dict[str, tuple[str, ...]] = {
     "projects:quote-accept": ("api-v1:home-quote-accept",),
     "projects:quote-status": ("api-v1:home-quote-detail",),
     "projects:quote-delete": ("api-v1:home-quote-detail",),
+    "projects:reception": ("api-v1:home-project-reception",),
+    "projects:reception-remove": ("api-v1:home-project-reception",),
     "projects:link-add": ("api-v1:home-project-link-list",),
     "projects:link-delete": ("api-v1:home-project-link-detail",),
     "projects:link-status": ("api-v1:home-project-link-detail",),

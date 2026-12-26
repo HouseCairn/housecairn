@@ -144,6 +144,14 @@ def fill_home(owner: User, member: User, home: Home) -> dict[str, Any]:
         home=home, project=project, url="https://example.com/idea", title="Idea"
     )
     project_services.add_task(owner, project, title="Sand the walls", room=other_room)
+    project_services.receive_works(
+        owner,
+        project,
+        received_on=datetime.date.today(),
+        insurer="Mutual A",
+        terms=[10],  # the only one that never ends before the test does
+        attestation=upload(PDF, "attestation.pdf", "application/pdf"),
+    )
     project_services.set_envelope(owner, home, year=2026, amount=Decimal("3000.00"))
     label, _created = label_services.create_label(owner, home, kind="room", target_id=room.id)
     revoked, _created = label_services.create_label(owner, home, kind="item", target_id=item.id)

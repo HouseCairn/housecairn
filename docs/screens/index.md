@@ -64,6 +64,7 @@ report
 projects
 project
 project-form
+project-reception
 project-compare
 budget-line-form
 quote-form

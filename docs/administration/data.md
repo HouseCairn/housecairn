@@ -63,7 +63,7 @@ published with this documentation (the ones of [version 3](../_static/schemas/ho
 | `rooms` | `rooms` (with the room memory), `items`, `photos`. |
 | `stock` | `stock_items`, `stock_suppliers`, `stock_movements`. The quantity in stock is the sum of the movements. |
 | `tasks` | `contractors`, `tasks`, `task_materials`, `occurrences` (the history: done, skipped, planned), `stock_draws`, `attachments`. |
-| `projects` | `projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes. |
+| `projects` | `projects`, `project_budget_lines`, `project_quotes`, `project_files`, `project_links`, `project_tasks`, `project_envelopes`. What a line has committed is the sum of its accepted quotes. A project holds the reception of its works (`received_on`, `warranty_insurer`, `attestation`: a paper of the home, in `attachments`), and a task of a project the term of the warranty it reminds of (`warranty_years`). |
 | `calendar` | `calendar_feeds`: that a feed exists and when; never its address or the digest of its secret. |
 | `labels` | `labels`: the `code` an active QR label carries, so that the stickers still open the right page after a restore; `null` for a revoked one. |
 | `reports` | `reports`, with their photo. |

@@ -134,6 +134,8 @@ HELP_PAGES: dict[str, str] = {
     "projects:quote-accept": "screens/project/",
     "projects:quote-status": "screens/project/",
     "projects:quote-delete": "screens/quote-form/",
+    "projects:reception": "screens/project-reception/",
+    "projects:reception-remove": "screens/project-reception/",
     "projects:link-add": "screens/project/",
     "projects:link-delete": "screens/project/",
     "projects:link-status": "screens/project/",

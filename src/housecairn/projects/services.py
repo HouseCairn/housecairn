@@ -26,12 +26,13 @@ from housecairn.audit import services as audit
 from housecairn.homes import quotas
 from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
-from housecairn.projects import changelog
+from housecairn.projects import changelog, starts, warranties
 from housecairn.projects.models import (
     ACTIVE_STATUSES,
     MAX_FILES_PER_QUOTE,
     MAX_PHOTOS_PER_PROJECT,
     STATUS_ORDER,
+    WARRANTY_YEARS,
     ZERO,
     AnnualEnvelope,
     BudgetLine,
@@ -52,7 +53,7 @@ from housecairn.sync import rows as sync_rows
 from housecairn.tasks import files as task_files
 from housecairn.tasks import recurrence
 from housecairn.tasks import services as task_services
-from housecairn.tasks.models import Contractor, Season, Task
+from housecairn.tasks.models import Attachment, Contractor, PaperKind, Season, Task
 
 logger = logging.getLogger(__name__)
 
@@ -438,6 +439,10 @@ def delete_project(actor: AnyUser, project: Project) -> None:
     """Soft-delete the project with its lines, quotes and files; its tasks stay, unlinked."""
     _require_write(actor, project.home)
     doomed = list(ProjectFile.objects.filter(project=project))
+    # The attestation is a paper of the home: it goes with the project that holds it.
+    attestation = _paper_of(project)
+    if attestation is not None:
+        task_services.delete_attachment(actor, attestation)
     # The links to tasks go for good, each leaving its tombstone (docs/adr/0077, need 4).
     changelog.hard_delete(ProjectTask.objects.filter(project=project))
     changelog.soft_delete(ProjectLink.objects.filter(project=project))
@@ -450,6 +455,196 @@ def delete_project(actor: AnyUser, project: Project) -> None:
     audit.record_object(
         "project.deleted", actor=actor, home_id=project.home_id, title=project.title
     )
+
+
+@transaction.atomic
+def create_project_from_start(
+    actor: AnyUser, home: Home, start: starts.Start, **fields: Any
+) -> Project:
+    """Create a project like `create_project`, then the dated tasks of the start in it."""
+    project = create_project(actor, home, **fields)
+    today = task_services.today()
+    for step in start.steps:
+        add_task(
+            actor, project, due_on=today + datetime.timedelta(days=step.days), title=str(step.title)
+        )
+    audit.record_object("project.from_template", actor=actor, home_id=home.id, title=project.title)
+    return project
+
+
+# ---------- reception of the works ----------
+
+
+def _paper_of(project: Project) -> Attachment | None:
+    return (
+        Attachment.objects.filter(pk=project.attestation_id).first()
+        if project.attestation_id
+        else None
+    )
+
+
+def attestation_of(project: Project) -> Attachment | None:
+    """The attestation kept as a paper of the home, if there is one and it was not deleted."""
+    return _paper_of(project)
+
+
+@dataclass
+class Reception:
+    """What the page of a project says of the reception of its works."""
+
+    project: Project
+    attestation: Attachment | None
+    reminders: list[ProjectTask]
+    accepted: bool
+
+    @property
+    def shown(self) -> bool:
+        """The block is for a project that has an accepted quote or was received."""
+        return self.project.received_on is not None or self.accepted
+
+    @property
+    def ends(self) -> list[tuple[str, datetime.date]]:
+        """Each warranty a reminder stands for: its name and the day it ends."""
+        received = self.project.received_on
+        if received is None:
+            return []
+        return [
+            (
+                warranties.label(link.warranty_years),
+                warranties.ends_on(received, link.warranty_years),
+            )
+            for link in self.reminders
+            if link.warranty_years is not None
+        ]
+
+
+def reception_of(project: Project) -> Reception:
+    return Reception(
+        project=project,
+        attestation=_paper_of(project),
+        reminders=[link for link in tasks_of(project) if link.warranty_years is not None],
+        accepted=Quote.objects.filter(project=project, status=QuoteStatus.ACCEPTED).exists(),
+    )
+
+
+def _sync_warranty_reminders(
+    actor: AnyUser, project: Project, terms: Iterable[int], received_on: datetime.date
+) -> None:
+    """One reminder task per warranty still running, none for a term ended or unticked.
+
+    A reminder that is still open follows the date of the reception; one that was done is
+    left as it is, and a reminder no longer wanted goes (a done one stays, out of the project).
+    """
+    today = task_services.today()
+    wanted = {
+        years: warranties.ends_on(received_on, years)
+        for years in terms
+        if warranties.ends_on(received_on, years) > today
+    }
+    found = list(
+        ProjectTask.objects.filter(project=project, warranty_years__isnull=False)
+        .select_related("task")
+        .order_by("created_at")
+    )
+    # A reminder deleted from the to-do list leaves its link behind: that link counts as
+    # no reminder at all, so a term still ticked makes a new one.
+    for link in found:
+        if link.task.deleted_at is not None:
+            detach_task(actor, link)
+    links = {link.warranty_years: link for link in found if link.task.deleted_at is None}
+    for years, link in links.items():
+        if years in wanted:
+            continue
+        if task_services.open_occurrence_of(link.task) is not None:
+            task_services.delete_task(actor, link.task)
+        detach_task(actor, link)
+    for years, end in wanted.items():
+        fields: dict[str, Any] = {
+            "title": warranties.title(years, end, project.title),
+            "notes": warranties.notes(years, end),
+        }
+        link = links.get(years)
+        if link is None:
+            task = task_services.create_task(
+                actor, project.home, due_on=warranties.reminder_day(end, today), **fields
+            )
+            created = ProjectTask.objects.create(
+                home=project.home, project=project, task=task, warranty_years=years
+            )
+            changelog.saved(created)
+            continue
+        if task_services.open_occurrence_of(link.task) is None:
+            task_services.update_task(actor, link.task, **fields)
+        else:
+            task_services.update_task(
+                actor, link.task, due_on=warranties.reminder_day(end, today), **fields
+            )
+
+
+@transaction.atomic
+def receive_works(
+    actor: AnyUser,
+    project: Project,
+    *,
+    received_on: datetime.date,
+    insurer: str = "",
+    terms: Iterable[int] = WARRANTY_YEARS,
+    attestation: UploadedFile | None = None,
+) -> Project:
+    """Record the reception of the works: the date, the insurer, the attestation, the reminders.
+
+    Called again, it corrects them: the open reminders follow the new date, and a new
+    attestation replaces the old one (docs/adr/0111).
+    """
+    _require_write(actor, project.home)
+    chosen = sorted(set(terms))
+    if not set(chosen) <= set(WARRANTY_YEARS):
+        raise ValidationError({"terms": _("This warranty is not offered.")})
+    if received_on > task_services.today():
+        raise ValidationError({"received_on": _("The reception cannot be in the future.")})
+    before = changelog.stored(project)
+    project.received_on = received_on
+    project.warranty_insurer = insurer.strip()
+    project.full_clean(exclude=["attestation"])
+    old = _paper_of(project)
+    if attestation is not None:
+        project.attestation = task_services.add_attachment(
+            actor,
+            None,
+            upload=attestation,
+            home=project.home,
+            kind=PaperKind.WARRANTY,
+            name=_("Attestation of the contractor's insurance"),
+        )
+    project.save()
+    changelog.saved(project, before)
+    if attestation is not None and old is not None:
+        task_services.delete_attachment(actor, old)
+    _sync_warranty_reminders(actor, project, chosen, received_on)
+    audit.record_object(
+        "project.received", actor=actor, home_id=project.home_id, title=project.title
+    )
+    return project
+
+
+@transaction.atomic
+def clear_reception(actor: AnyUser, project: Project) -> Project:
+    """Take the reception back: the date, the insurer, the attestation and the reminders go."""
+    _require_write(actor, project.home)
+    before = changelog.stored(project)
+    old = _paper_of(project)
+    project.received_on = None
+    project.warranty_insurer = ""
+    project.attestation = None
+    project.save()
+    changelog.saved(project, before)
+    if old is not None:
+        task_services.delete_attachment(actor, old)
+    _sync_warranty_reminders(actor, project, (), task_services.today())
+    audit.record_object(
+        "project.reception_removed", actor=actor, home_id=project.home_id, title=project.title
+    )
+    return project
 
 
 # ---------- tasks ----------
