@@ -4,7 +4,6 @@
 {% block head_title %}{% translate "Stock" %}{% endblock head_title %}
 {% block content %}
   <h1>{% translate "Stock" %}</h1>
-  {% tab_bar "rooms" %}
   {% if to_buy_rows or rows and everything %}
     {% include "stock/_to_buy.html" %}
     <h2>{% translate "All stock" %}</h2>

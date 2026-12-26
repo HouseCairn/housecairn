@@ -708,8 +708,8 @@ def test_adding_what_the_earlier_scenarios_make_needs_the_token_the_page_carries
 # ---------- the entries ----------
 
 
-def test_more_has_the_guide_in_help(alice_client: Client) -> None:
-    html = alice_client.get(reverse("more")).content.decode()
+def test_advanced_settings_have_the_guide_in_help(alice_client: Client) -> None:
+    html = alice_client.get(reverse("more-advanced")).content.decode()
     assert f'href="{reverse("guide:index")}"' in html
 
 

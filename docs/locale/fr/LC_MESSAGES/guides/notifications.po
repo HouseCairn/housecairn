@@ -129,8 +129,8 @@ msgstr "Sur cet appareil"
 msgid "Reminders and problem reports can also appear on your phone or computer as notifications, with no other application: HouseCairn sends them through the push service of your browser (Web Push). An instance administrator turns this on with **Notifications on the device** (**Instance administration, Settings, Notifications**, or `HOUSECAIRN_WEBPUSH_ENABLED=true`), on top of notifications themselves."
 msgstr "Les rappels et les signalements de problème peuvent aussi s'afficher en notifications sur votre téléphone ou votre ordinateur, sans autre application : HouseCairn les envoie par le service push de votre navigateur (Web Push). Un administrateur de l'instance l'active avec **Notifications sur l'appareil** (**Administration de l'instance, Réglages, Notifications**, ou `HOUSECAIRN_WEBPUSH_ENABLED=true`), en plus des notifications elles-mêmes."
 
-msgid "When Web Push is on, HouseCairn offers it to you: a banner at the top of [Today](../screens/today.md), **Receive the reminders on this device?**, shown in the browser and when you open the installed application."
-msgstr "Quand Web Push est activé, HouseCairn vous le propose : une bannière en haut d'[Aujourd'hui](../screens/today.md), **Recevoir les rappels sur cet appareil ?**, affichée dans le navigateur et à l'ouverture de l'application installée."
+msgid "When Web Push is on, HouseCairn offers it to you: a banner at the top of [To do](../screens/today.md), **Receive the reminders on this device?**, shown in the browser and when you open the installed application."
+msgstr "Quand Web Push est activé, HouseCairn vous le propose : une bannière en haut d'[À faire](../screens/today.md), **Recevoir les rappels sur cet appareil ?**, affichée dans le navigateur et à l'ouverture de l'application installée."
 
 msgid "Select **Turn on**. The browser asks whether the site may show notifications: allow it. It asks only then, never on its own."
 msgstr "Choisissez **Activer**. Le navigateur demande si le site peut afficher des notifications : autorisez-le. Il ne le demande qu'à ce moment, jamais de lui-même."

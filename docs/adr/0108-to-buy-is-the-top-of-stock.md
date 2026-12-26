@@ -1,4 +1,4 @@
-# 0104. To buy is the top of Stock, worked out, with stock items only
+# 0108. To buy is the top of Stock, worked out, with stock items only
 
 - Status: accepted
 - Date: 2026-12-26

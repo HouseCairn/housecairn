@@ -75,6 +75,7 @@ PARITY: dict[str, tuple[str, ...]] = {
     "rooms:item-detail": ("api-v1:home-item-detail",),
     "rooms:item-edit": ("api-v1:home-item-detail",),
     "rooms:item-delete": ("api-v1:home-item-detail",),
+    "rooms:item-replace": ("api-v1:home-item-replace",),
     "rooms:room-photo-add": ("api-v1:home-photo-list",),
     "rooms:item-photo-add": ("api-v1:home-photo-list",),
     "rooms:photo": ("api-v1:home-photo-content",),
@@ -122,7 +123,7 @@ PARITY: dict[str, tuple[str, ...]] = {
     "stock:delete": ("api-v1:home-article-detail",),
     "stock:label": ("api-v1:home-article-label",),
     "stock:movement-add": ("api-v1:home-movement-list",),
-    # To buy (docs/adr/0104): Bought is an entry in the ledger, the rest sets `wanted_quantity`.
+    # To buy (docs/adr/0108): Bought is an entry in the ledger, the rest sets `wanted_quantity`.
     "stock:bought": ("api-v1:home-movement-list",),
     "stock:bought-undo": ("api-v1:home-movement-list",),
     "stock:want": ("api-v1:home-article-detail",),
@@ -223,6 +224,8 @@ PARITY: dict[str, tuple[str, ...]] = {
     "calendar:regenerate": ("api-v1:calendar-feed-regenerate",),
     "calendar:revoke": ("api-v1:calendar-feed-detail",),
     "tasks:attachment-add": ("api-v1:home-attachment-list",),
+    "tasks:paper-add": ("api-v1:home-paper-list",),
+    "tasks:proof-add": ("api-v1:home-paper-list",),
     "tasks:attachment": ("api-v1:home-attachment-content",),
     "tasks:attachment-thumbnail": ("api-v1:home-attachment-thumbnail",),
     "tasks:attachment-delete": ("api-v1:home-attachment-detail",),
@@ -239,6 +242,8 @@ EXEMPT: dict[str, str] = {
     "offline": "page shown offline for a page that was not kept, holds no data",
     "set_language": "language cookie of the signed-out pages; the API reads the person's choice",
     "more": "navigation page that links to other screens",
+    "more-advanced": "navigation page that links to the technical settings",
+    "add": "sheet of the + as a page: links to the forms of the other screens",
     "homes:current": "choice of the home a section opens on, kept in the web session only",
     "more-security": "navigation page that links to the account security screens",
     # docs/adr/0097: like the security screens of allauth it sits with, which the API leaves

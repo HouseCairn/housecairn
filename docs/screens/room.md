@@ -16,7 +16,7 @@ The parts, in this order:
 - **Projects**: the [projects](project.md) that concern the room and are still to do (going
   on, planned or an idea; the finished and the abandoned ones are left out), the ones going
   on first, each with its status;
-- **Items** in the room, with **Add an item**;
+- **Items** in the room, with **Add an item** (an item that was retired is not listed);
 - **Paint and coverings**: paint (colour, brand, reference, batch, and the tin left over
   with its quantity and place, from the [stock](stock.md)), floor and wall coverings and
   free notes, with **Edit paint and coverings**. Nothing in it is required;

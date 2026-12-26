@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Start page"
 msgstr "Page d'accueil"
@@ -27,11 +27,11 @@ msgstr "L'adresse racine de l'instance, `/`. Ce qu'elle montre dépend de qui l'
 msgid "**Signed out**: the name of the application and **Sign in**."
 msgstr "**Déconnecté** : le nom de l'application et **Se connecter**."
 
-msgid "**Signed in with one home**: it opens the [Today](today.md) of that home. The logo, **Today** in the navigation, the address an installed application starts on and the page you reach after signing in all lead here, so the day always starts on Today."
-msgstr "**Connecté avec un logement** : elle ouvre l'[Aujourd'hui](today.md) de ce logement. Le logo, **Aujourd'hui** dans la navigation, l'adresse sur laquelle démarre une application installée et la page où l'on arrive après la connexion mènent toutes ici : la journée commence toujours sur Aujourd'hui."
+msgid "**Signed in with one home**: it opens the [To do](today.md) of that home. The logo, **To do** in the navigation, the address an installed application starts on and the page you reach after signing in all lead here, so the day always starts on To do."
+msgstr "**Connecté avec un logement** : elle ouvre l'écran [À faire](today.md) de ce logement. Le logo, **À faire** dans la navigation, l'adresse sur laquelle démarre une application installée et la page où l'on arrive après la connexion mènent toutes ici : la journée commence toujours sur À faire."
 
-msgid "**Signed in with several homes**: the [Today](today.md) of the [current home](my-home.md#the-current-home), or [Today in several homes](my-home.md) when you chose **All homes** (and before you chose a home)."
-msgstr "**Connecté avec plusieurs logements** : l'[Aujourd'hui](today.md) du [logement courant](my-home.md#the-current-home), ou [Aujourd'hui avec plusieurs logements](my-home.md) quand vous avez choisi **Tous les logements** (et avant que vous ayez choisi un logement)."
+msgid "**Signed in with several homes**: the [To do](today.md) of the [current home](my-home.md#the-current-home), or [To do in several homes](my-home.md) when you chose **All homes** (and before you chose a home)."
+msgstr "**Connecté avec plusieurs logements** : l'écran [À faire](today.md) du [logement courant](my-home.md#the-current-home), ou [À faire avec plusieurs logements](my-home.md) quand vous avez choisi **Tous les logements** (et avant que vous ayez choisi un logement)."
 
 msgid "**Signed in with no home to open**: the welcome page, with **Add a home** and **My homes**, and a card **Guide** whose **Open the guide** leads to the [guide](guide.md), to try the application on an example home. The example home does not count as a home to open here: with it alone, the welcome page stays."
 msgstr "**Connecté, sans logement à ouvrir** : la page d'accueil, avec **Ajouter un logement** et **Mes logements**, et une carte **Guide** dont **Ouvrir le guide** mène au [guide](guide.md), pour essayer l'application sur un logement d'exemple. Le logement d'exemple ne compte pas ici comme un logement à ouvrir : avec lui seul, la page d'accueil reste."
@@ -47,3 +47,4 @@ msgstr "**Connecté, sans logement à ouvrir** : la page d'accueil, avec **Ajout
 
 #~ msgid "**Signed in with no home to open**: the welcome page, with **Add a home** and **My homes**."
 #~ msgstr "**Connecté sans logement à ouvrir** : la page de bienvenue, avec **Ajouter un logement** et **Mes logements**."
+

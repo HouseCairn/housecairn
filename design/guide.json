@@ -194,8 +194,8 @@
           "id": "create-home.3",
           "title": { "en": "Find your way around", "fr": "S'y retrouver" },
           "explain": {
-            "en": "Four sections: {{today}} for what to do, {{rooms}} for where, {{projects}} for the works, {{budget}} for how much.",
-            "fr": "Quatre sections : {{today}} pour quoi faire, {{rooms}} pour où, {{projects}} pour les travaux, {{budget}} pour combien."
+            "en": "Five entries: {{today}} for what to do, Home for where, + to add something, {{stock}} for what is kept, {{more}} for the rest.",
+            "fr": "Cinq entrées : {{today}} pour quoi faire, Maison pour où, + pour ajouter, {{stock}} pour ce qu'on garde, {{more}} pour le reste."
           },
           "screen": "today",
           "manual": true

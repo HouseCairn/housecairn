@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load i18n navigation %}
-{% block head_title %}{% translate "Add photos and files" %}{% endblock head_title %}
+{% block head_title %}{% if proof %}{% translate "Attach a proof" %}{% else %}{% translate "Add photos and files" %}{% endif %}{% endblock head_title %}
 {% block content %}
-  {% url 'tasks:detail' home_id=home.id task_id=task.id as parent %}{% back_link parent task.title %}
-  <h1>{% translate "Add photos and files" %}</h1>
+  {% back_link parent_url parent_title %}
+  <h1>{% if proof %}{% translate "Attach a proof" %}{% else %}{% translate "Add photos and files" %}{% endif %}</h1>
   <form method="post" enctype="multipart/form-data" class="card">
     {% csrf_token %}
     {% next_field %}

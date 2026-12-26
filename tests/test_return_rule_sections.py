@@ -47,7 +47,8 @@ def back_links(html: str) -> list[tuple[str, str]]:
 
 def href_of(html: str, path: str) -> str:
     """The first link of the page whose address starts with `path`."""
-    match = re.search(rf'href="({re.escape(path)}[^"]*)"', html)
+    # In the content of the page: the sheet of the "+" in the bar links to the same forms.
+    match = re.search(rf'href="({re.escape(path)}[^"]*)"', html.split("<main", 1)[-1])
     assert match, path
     return match.group(1).replace("&amp;", "&")
 
@@ -101,7 +102,7 @@ class TestRoomBudget:
         assert query(link)["next"] == [listing]
         page = signed_in.get(link)
         body = page.content.decode()
-        assert page.context["nav_section"] == "budget"
+        assert page.context["nav_section"] == "home"
         assert back_links(body) == [(listing, "Budget")]
         project_url = url("projects:detail", home_id=alice_home.id, project_id=room_project.id)
         assert query(href_of(body, project_url))["next"] == [
@@ -118,7 +119,7 @@ class TestRoomBudget:
         link = href_of(html, room_url)
         assert query(link)["next"] == [detail]
         page = signed_in.get(link)
-        assert page.context["nav_section"] == "budget"
+        assert page.context["nav_section"] == "home"
         assert back_links(page.content.decode()) == [(detail, "Budget")]
 
     def test_a_room_of_another_home_has_no_budget_page(
@@ -148,7 +149,7 @@ class TestProjectFromBudget:
         link = href_of(html, project_url)
         assert query(link)["next"] == [listing]
         page = signed_in.get(link)
-        assert page.context["nav_section"] == "budget"
+        assert page.context["nav_section"] == "home"
         assert back_links(page.content.decode()) == [(listing, "Budget")]
 
     def test_an_action_in_place_keeps_the_origin_of_the_project(
@@ -286,7 +287,7 @@ class TestHostileNext:
         page, default = routes[app]()
         safe = url("tasks:today", home_id=alice_home.id)
         html = signed_in.get(page, {"next": safe}).content.decode()
-        assert back_links(html)[0] == (safe, "Today")
+        assert back_links(html)[0] == (safe, "To do")
         for hostile in HOSTILE:
             html = signed_in.get(page, {"next": hostile}).content.decode()
             assert back_links(html)[0][0] == default

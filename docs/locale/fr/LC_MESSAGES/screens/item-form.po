@@ -60,11 +60,17 @@ msgstr "Modèle, numéro de série"
 msgid "Free text, 120 characters at most each."
 msgstr "Texte libre, 120 caractères au plus chacun."
 
-msgid "Purchased on, installed on"
-msgstr "Acheté le, posé le"
+msgid "Purchased on, price, purchased at"
+msgstr "Acheté le, prix, acheté à"
 
-msgid "Dates."
-msgstr "Dates."
+msgid "Folded under **Purchase**. The date; the price, in the currency of the home, not negative, two decimals at most; the shop or the place, 120 characters at most. The sheet adds the price to the real cost of the tasks."
+msgstr "Replié sous **Achat**. La date ; le prix, dans la devise du logement, positif ou nul, deux décimales au plus ; le magasin ou le lieu, 120 caractères au plus. La page de l'équipement ajoute le prix au coût réel des tâches."
+
+msgid "Installed on"
+msgstr "Posé le"
+
+msgid "A date."
+msgstr "Une date."
 
 msgid "Manufacturer's warranty"
 msgstr "Garantie constructeur"
@@ -102,8 +108,14 @@ msgstr "Notes"
 msgid "Free text, 4,000 characters at most."
 msgstr "Texte libre, 4 000 caractères au plus."
 
-msgid "Only the name is required. The manufacturer's warranty, the maintenance contract, and the links and notes are folded under their title, as the optional parts of the [task form](task-form.md) are; a part opens by itself when one of its fields has a value or an error."
-msgstr "Seul le nom est obligatoire. La garantie du fabricant, le contrat d'entretien, et les liens et notes sont repliés sous leur titre, comme les parties facultatives du [formulaire de tâche](task-form.md) ; une partie s'ouvre d'elle-même quand l'un de ses champs a une valeur ou une erreur."
+msgid "Retired on"
+msgstr "Retiré le"
+
+msgid "Folded under **End of life**. The day the item stopped being used; it then leaves the lists, and its sheet and history stay. Take the date off to bring it back. To replace it by another item in one go, use **Replace** on its [sheet](item.md)."
+msgstr "Replié sous **Fin de vie**. Le jour où l'équipement a cessé d'être utilisé ; il quitte alors les listes, sa page et son historique restent. Retirez la date pour le remettre. Pour le remplacer par un autre équipement en une fois, utilisez **Remplacer** sur sa [page](item.md)."
+
+msgid "Only the name is required. The purchase, the manufacturer's warranty, the maintenance contract, the end of life, and the links and notes are folded under their title, as the optional parts of the [task form](task-form.md) are; a part opens by itself when one of its fields has a value or an error."
+msgstr "Seul le nom est obligatoire. L'achat, la garantie constructeur, le contrat d'entretien, la fin de vie, et les liens et notes sont repliés sous leur titre, comme les parties facultatives du [formulaire de tâche](task-form.md) ; une partie s'ouvre d'elle-même quand l'un de ses champs a une valeur ou une erreur."
 
 msgid "The link at the top and the form once sent lead back to the screen the form was opened from: an item added from its room goes back to the room, with the message **Item added · Open**. Saved changes go back to where the form was opened."
 msgstr "Le lien du haut et le formulaire une fois envoyé ramènent à l'écran d'où le formulaire a été ouvert : un élément ajouté depuis sa pièce revient à la pièce, avec le message **Élément ajouté · Ouvrir**. Les modifications enregistrées ramènent là où le formulaire a été ouvert."

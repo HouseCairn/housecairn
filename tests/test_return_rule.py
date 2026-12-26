@@ -55,7 +55,8 @@ def back_links(html: str) -> list[tuple[str, str]]:
 
 def href_of(html: str, path: str) -> str:
     """The first link of the page whose address starts with `path`."""
-    match = re.search(rf'href="({re.escape(path)}[^"]*)"', html)
+    # In the content of the page: the sheet of the "+" in the bar links to the same forms.
+    match = re.search(rf'href="({re.escape(path)}[^"]*)"', html.split("<main", 1)[-1])
     assert match, path
     return match.group(1).replace("&amp;", "&")
 
@@ -234,7 +235,7 @@ class TestTaskFromToday:
         today = tasks("today", home_id=alice_home.id)
         detail = tasks("detail", home_id=alice_home.id, task_id=owner_task.id)
         html = signed_in.get(f"{detail}?next={quote(today)}").content.decode()
-        assert back_links(html) == [(today, "Today")]
+        assert back_links(html) == [(today, "To do")]
 
     def test_without_next_the_back_link_is_the_parent(
         self, signed_in: Client, alice_home: Home, owner_task: Task
@@ -381,16 +382,17 @@ class TestDeletion:
 
 
 class TestMoreAndLandmarks:
-    def test_a_link_back_to_more_is_for_the_phone_only(self, signed_in: Client) -> None:
-        html = signed_in.get(reverse("more-security")).content.decode()
-        assert re.search(r'<a class="back-link" href="/more/" data-phone-only>', html)
+    def test_a_link_back_to_more_is_for_every_screen_size(self, signed_in: Client) -> None:
+        # More has a page on a computer too, so the link back to it shows at every size (ADR 0104).
+        html = signed_in.get(reverse("notifications:index")).content.decode()
+        assert re.search(r'<a class="back-link" href="/more/">', html)
 
     def test_a_page_of_more_opened_from_elsewhere_goes_back_there(
         self, signed_in: Client, alice_home: Home
     ) -> None:
         today = tasks("today", home_id=alice_home.id)
         html = signed_in.get(reverse("notifications:index"), {"next": today}).content.decode()
-        assert back_links(html) == [(today, "Today")]
+        assert back_links(html) == [(today, "To do")]
         assert "data-phone-only" not in html.split('class="back-link"', 1)[1].split(">", 1)[0]
 
     def test_the_two_searches_of_the_done_filter_have_distinct_names(

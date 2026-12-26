@@ -544,7 +544,7 @@ def _append(
 
 
 def _clear_wanted(article: Article) -> None:
-    """What came into stock settles the request to buy it made by hand (docs/adr/0104)."""
+    """What came into stock settles the request to buy it made by hand (docs/adr/0108)."""
     if not Article.objects.filter(pk=article.pk, wanted_quantity__isnull=False).exists():
         return
     before = changelog.read(Article, article.pk)

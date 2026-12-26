@@ -1,10 +1,19 @@
 # Rooms
 
-The rooms of a home, at `/h/<home id>/rooms/`. **Rooms** in the navigation
+The rooms of a home, at `/h/<home id>/rooms/`. **Home** in the navigation
 opens it directly (`/rooms/`); with several homes, on the
-[current home](my-home.md#the-current-home). Each row shows the name of the room, its type and
-how many items it holds; a row opens the [room](room.md). The tabs **Equipment** and **Stock**
-list [every item of the home](equipment.md) and its [stock](stock.md).
+[current home](my-home.md#the-current-home). Each room is a tile: its name, its type, how
+many items it holds, its state and its next task; a tile opens the [room](room.md). The tab **Equipment** lists
+[every item of the home](equipment.md). Under the rooms, **Also in this home** links to the
+equipment, to the [projects](projects.md) and to the [budget](budget.md); the navigation keeps
+**Home** marked on all of them. The [stock](stock.md) has its own entry in the navigation.
+
+The state of a tile comes from the open tasks of the room that have a date: **N overdue** in red
+when one is past its date, **Soon** when the nearest falls within seven days, **Up to date** when
+it is further away. A room with no dated task shows no state and no next task. **Next:** gives
+the title and the date of the nearest one. Under the title, **N tasks overdue** counts the
+arrears of the whole home; it is absent when there are none. Tasks of a retired item,
+and tasks hidden until a later day, are not counted.
 
 - **Add a room** opens the [room form](room-form.md). Only the name is
   required.

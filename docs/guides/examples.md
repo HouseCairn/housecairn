@@ -30,7 +30,7 @@ The [stock guide](stock.md) and the [budget guide](budget.md) explain each step.
 A project with an end, in the same home.
 
 - **Its tasks.** *Choose the tiles* and *Remove the old bathtub*, each with a date, show
-  on Today like any other task.
+  on To do like any other task.
 - **Two quotes compared.** Two plumbers sent a quote; the one at 2,850 is accepted on the
   *Plumber (shower)* budget line, the other one, at 3,400, stays received.
 - **Inspiration links.** Two pages kept on the project, with their titles.

@@ -2,7 +2,7 @@
 {% load i18n navigation %}
 {% block head_title %}{% translate "My homes" %}{% endblock head_title %}
 {% block content %}
-  {% url 'more' as parent %}{% back_link parent %}
+  {% url 'more-advanced' as parent %}{% back_link parent %}
   <h1>{% translate "My homes" %}</h1>
   {% if rows or example %}
     <ul class="card-list">
@@ -37,7 +37,7 @@
   {% endif %}
   {% if archived_rows %}
     <h2>{% translate "Archived" %}</h2>
-    <p class="small">{% translate "Hidden from Today and the home selector, with no reminder. Open one to change it or bring it back." %}</p>
+    <p class="small">{% translate "Hidden from To do and the home selector, with no reminder. Open one to change it or bring it back." %}</p>
     <ul class="card-list">
       {% for row in archived_rows %}
         <li>

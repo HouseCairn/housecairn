@@ -16,22 +16,22 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-msgid "Today and history"
-msgstr "Aujourd'hui et historique"
+msgid "To do and history"
+msgstr "À faire et historique"
 
 msgid "Three screens to look at your tasks without setting anything up, and one setting to make them yours."
 msgstr "Trois écrans pour regarder vos tâches sans rien configurer, et un réglage pour les rendre vôtres."
 
-msgid "Start the day on Today"
-msgstr "Commencer la journée sur Aujourd'hui"
+msgid "Start the day on To do"
+msgstr "Commencer la journée sur À faire"
 
-msgid "The application opens on [Today](../screens/today.md), whichever way you come in: the logo, **Today** in the navigation, the installed application and signing in lead to it. With several homes, [one page](../screens/my-home.md) shows what is assigned to you, what is late in each home, what nobody has taken yet and the warranties that end soon; pick a home there to open its Today."
-msgstr "L'application s'ouvre sur [Aujourd'hui](../screens/today.md), quelle que soit l'entrée : le logo, **Aujourd'hui** dans la navigation, l'application installée et la connexion y mènent. Avec plusieurs logements, [une page](../screens/my-home.md) montre ce qui vous est confié, ce qui est en retard dans chaque logement, ce que personne n'a encore pris et les garanties qui se terminent bientôt ; choisissez-y un logement pour ouvrir son Aujourd'hui."
+msgid "The application opens on [To do](../screens/today.md), whichever way you come in: the logo, **To do** in the navigation, the installed application and signing in lead to it. With several homes, [one page](../screens/my-home.md) shows what is assigned to you, what is late in each home, what nobody has taken yet and the warranties that end soon; pick a home there to open its To do."
+msgstr "L'application s'ouvre sur [À faire](../screens/today.md), quelle que soit l'entrée : le logo, **À faire** dans la navigation, l'application installée et la connexion y mènent. Avec plusieurs logements, [une page](../screens/my-home.md) montre ce qui vous est confié, ce qui est en retard dans chaque logement, ce que personne n'a encore pris et les garanties qui se terminent bientôt ; choisissez-y un logement pour ouvrir son À faire."
 
-msgid "Do the day on Today"
-msgstr "Faire la journée sur Aujourd'hui"
+msgid "Do the day on To do"
+msgstr "Faire la journée sur À faire"
 
 msgid "The arrears are on top; then what comes up in the next days; then what is in season. **Done** is on every row: one tap, and a banner offers **Undo** if it was a mistake."
 msgstr "L'arriéré est en tête ; puis ce qui arrive dans les prochains jours ; puis ce qui est de saison. **Fait** est sur chaque ligne : un geste, et un bandeau propose **Annuler** en cas d'erreur."

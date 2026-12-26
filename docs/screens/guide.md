@@ -1,7 +1,7 @@
 # Guide
 
 The interactive guide, at `/guide/`, opened from **Guide** in the Help group of [More](more.md),
-from the [welcome page](start-page.md) and from an empty [Today](today.md). It lists five
+from the [welcome page](start-page.md) and from an empty [To do](today.md). It lists five
 scenarios, each a short walk done for real on an **example home** with fictional values
 ([ADR 0084](../adr/0084-interactive-guide-and-example-home.md)); the
 [Guide](../getting-started/guide.md) page of this documentation prints the same text.

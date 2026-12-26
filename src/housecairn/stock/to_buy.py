@@ -3,7 +3,7 @@
 The list is worked out on each reading, never stored: an item is on it when its quantity is
 at or below its threshold, when the tasks due in the next days need more than there is, or
 when `wanted_quantity` was set by hand. Only stock items can be on it, never free text, so
-that what is noted is what a task later draws from the stock (docs/adr/0104).
+that what is noted is what a task later draws from the stock (docs/adr/0108).
 """
 
 import datetime

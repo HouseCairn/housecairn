@@ -1,42 +1,42 @@
-{% load i18n %}{# Main navigation of signed-in pages (docs/adr/0017): five sections in the bar at the bottom of a phone; on a computer, the column on the left shows the first four and the content of More unfolded (static/css/shell.css). #}
+{% load i18n %}{# Main navigation of signed-in pages (docs/adr/0017, 0104): To do, Home, "+", Stock and More, in the bar at the bottom of a phone and in the column on the left of a computer. The "+" is a link to the page of the sheet; with script, a dialog shows the same entries (static/js/add-sheet.js). #}
 <nav class="nav" aria-label="{% translate 'Main navigation' %}">
   <ul class="nav-list">
     <li>
-      <a class="nav-link" href="{{ today_url }}"{% if nav_section == "today" %} aria-current="page"{% endif %}>
-        {% include "components/icon.html" with name="today" %}{% translate "Today" %}
+      <a class="nav-link" href="{{ today_url }}"{% if nav_section == "todo" %} aria-current="page"{% endif %}>
+        {% include "components/icon.html" with name="today" %}{% translate "To do" context "section" %}
       </a>
     </li>
     <li>
-      <a class="nav-link" href="{{ rooms_url }}"{% if nav_section == "rooms" %} aria-current="page"{% endif %}>
-        {% include "components/icon.html" with name="rooms" %}{% translate "Rooms" %}
+      <a class="nav-link" href="{{ rooms_url }}"{% if nav_section == "home" %} aria-current="page"{% endif %}>
+        {% include "components/icon.html" with name="home" %}{% translate "Home" context "navigation" %}
+      </a>
+    </li>
+    {% if add_menu %}
+      <li class="nav-add">
+        <a class="nav-link nav-link-add" href="{{ add_menu.url }}" data-add-sheet="add-sheet">
+          {% include "components/icon.html" with name="plus" %}<span class="nav-label">{% translate "Add" %}</span>
+        </a>
+      </li>
+    {% endif %}
+    <li>
+      <a class="nav-link" href="{{ stock_url }}"{% if nav_section == "stock" %} aria-current="page"{% endif %}>
+        {% include "components/icon.html" with name="stock" %}{% translate "Stock" %}
       </a>
     </li>
     <li>
-      <a class="nav-link" href="{{ projects_url }}"{% if nav_section == "projects" %} aria-current="page"{% endif %}>
-        {% include "components/icon.html" with name="projects" %}{% translate "Projects" %}
-      </a>
-    </li>
-    <li>
-      <a class="nav-link" href="{{ budget_url }}"{% if nav_section == "budget" %} aria-current="page"{% endif %}>
-        {% include "components/icon.html" with name="budget" %}{% translate "Budget" %}
-      </a>
-    </li>
-    <li class="nav-more">
       <a class="nav-link" href="{% url 'more' %}"{% if nav_section == "more" %} aria-current="page"{% endif %}>
         {% include "components/icon.html" with name="more" %}{% translate "More" %}
       </a>
     </li>
   </ul>
-  <div class="nav-drawer">
-    {% for group in nav_more %}
-      <p class="nav-group" id="nav-group-{{ group.key }}">{{ group.label }}</p>
-      <ul class="nav-sublist" aria-labelledby="nav-group-{{ group.key }}">
-        {% for entry in group.entries %}
-          <li><a class="nav-sublink" href="{{ entry.url }}"{% if entry.external %} target="_blank" rel="noopener noreferrer"{% endif %}{% if entry.current %} aria-current="page"{% endif %}>{{ entry.label }}{% if entry.badge %} ({{ entry.badge }}){% endif %}{% if entry.external %}<span class="sr-only"> {% translate "(opens in a new tab)" %}</span>{% endif %}</a></li>
-        {% endfor %}
-      </ul>
-    {% endfor %}
-    {# A link to the sign-out page, which asks for the confirmation: no form, so no anti-forgery token on every page. #}
-    <a class="nav-sublink nav-signout" href="{% url 'account_logout' %}">{% translate "Sign out" %}</a>
-  </div>
+  {% if add_menu %}
+    {# Closed until script opens it; without script the "+" leads to the same list on its own page. #}
+    <dialog id="add-sheet" class="add-sheet" aria-labelledby="add-sheet-title">
+      <div class="add-sheet-head">
+        <h2 id="add-sheet-title">{% translate "Add" %}</h2>
+        <button type="button" class="button-secondary button-small" data-add-sheet-close>{% translate "Close" %}</button>
+      </div>
+      {% include "shell/add_entries.html" with entries=add_menu.entries %}
+    </dialog>
+  {% endif %}
 </nav>

@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Advanced settings"
+msgstr "Réglages avancés"
+
+msgid "The settings that are not a daily gesture, at `/more/advanced/`, from the last row of [More](more.md). Each entry has its icon, a title and a line that says what it opens. The entries come in four groups, and the page leads back to More:"
+msgstr "Les réglages qui ne sont pas un geste quotidien, sur `/more/advanced/`, depuis la dernière ligne de [Plus](more.md). Chaque entrée a son icône, un titre et une ligne qui dit ce qu'elle ouvre. Les entrées forment quatre groupes, et la page ramène à Plus :"
+
+msgid "**Home**, about the home you are viewing: [QR labels](qr-labels.md), and **My homes**, which lists your [homes](homes.md), to add one or open another."
+msgstr "**Logement**, à propos du logement que vous consultez : les [étiquettes QR](qr-labels.md), et **Mes logements**, qui liste vos [logements](homes.md), pour en ajouter un ou en ouvrir un autre."
+
+msgid "**Me**: your [display preferences](display-preferences.md), the [calendar in another application](calendar.md) (secret feeds), [API tokens](api-tokens.md) (for Home Assistant or another tool) and [Security and sign-in](security-and-sign-in.md)."
+msgstr "**Moi** : vos [préférences d'affichage](display-preferences.md), le [calendrier dans une autre application](calendar.md) (flux secrets), les [jetons d'API](api-tokens.md) (pour Home Assistant ou un autre outil) et [Sécurité et connexion](security-and-sign-in.md)."
+
+msgid "**Instance**, for an administrator only: [instance administration](instance.md)."
+msgstr "**Instance**, pour un administrateur seulement : l'[administration de l'instance](instance.md)."
+
+msgid "**Help**: the interactive [Guide](guide.md) (five scenarios on an example home), the documentation of the API, **iOS app (TestFlight beta)** (opens the page to join the beta in a new tab; see [Install on a phone](../getting-started/phone.md)) and the [About](about.md) page."
+msgstr "**Aide** : le [Guide](guide.md) interactif (cinq scénarios sur un logement d'exemple), la documentation de l'API, **Application iOS (bêta TestFlight)** (ouvre la page pour rejoindre la bêta dans un nouvel onglet ; voir [Installer sur un téléphone](../getting-started/phone.md)) et la page [À propos](about.md)."
+
+msgid "The actions that cannot be taken back, deleting your account or a home, are not here: they are at the bottom of their own page."
+msgstr "Les actions irréversibles, supprimer votre compte ou un logement, ne sont pas ici : elles sont en bas de leur propre page."
+

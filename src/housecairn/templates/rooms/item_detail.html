@@ -11,6 +11,7 @@
       {% if item.serial_number %}<div><dt>{% translate "Serial number" %}</dt><dd class="mono">{{ item.serial_number }}</dd></div>{% endif %}
       {% if item.ean %}<div><dt>{% translate "Barcode (EAN)" %}</dt><dd class="mono">{{ item.ean }}</dd></div>{% endif %}
       {% if item.purchased_on %}<div><dt>{% translate "Purchased on" %}</dt><dd>{{ item.purchased_on|day }}</dd></div>{% endif %}
+      {% include "rooms/_life.html" %}
       {% if item.installed_on %}<div><dt>{% translate "Installed on" %}</dt><dd>{{ item.installed_on|day }}</dd></div>{% endif %}
       {% if item.warranty_ends_on or item.warranty_duration %}
         <div>
@@ -32,6 +33,7 @@
     <div class="button-row">
       {% if can_write %}<a class="button button-secondary button-small" href="{% url_with_next 'rooms:item-edit' home_id=home.id item_id=item.id %}">{% translate "Edit the item" %}</a>{% endif %}
       {% object_tools "item" item %}
+      {% include "rooms/_replace_action.html" %}
     </div>
   </section>
 
@@ -121,6 +123,8 @@
       <a class="button button-secondary button-block" href="{% url 'rooms:item-photo-add' home_id=home.id item_id=item.id %}">{% translate "Add a photo" %}</a>
     {% endif %}
   {% endif %}
+
+  {% include "tasks/_papers.html" %}
 
   {# Done on this item, most recent first, with the real cost of each (docs/screens/item.md). #}
   {% if journal %}

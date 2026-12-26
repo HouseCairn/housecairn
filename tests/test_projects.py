@@ -1175,10 +1175,13 @@ class TestAccess:
             with pytest.raises(PermissionDenied):
                 check()
 
-    def test_the_navigation_marks_projects(self, signed_in: Client, alice_home: Home) -> None:
+    def test_the_navigation_marks_home_on_projects(
+        self, signed_in: Client, alice_home: Home
+    ) -> None:
+        # Projects are a page of Home (docs/adr/0104).
         html = signed_in.get(url("list", alice_home)).content.decode()
         assert re.search(
-            r'class="nav-link"[^>]*aria-current="page">\s*<svg.*?</svg>\s*Projects', html, re.S
+            r'class="nav-link"[^>]*aria-current="page">\s*<svg.*?</svg>\s*Home', html, re.S
         )
 
 

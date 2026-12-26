@@ -31,6 +31,7 @@ room-memory
 equipment
 item
 item-form
+item-replace
 photo-form
 search
 my-home
@@ -68,7 +69,9 @@ budget
 budget-rooms
 budget-projects
 budget-tasks
+add
 more
+more-advanced
 security-and-sign-in
 sessions
 account-activity

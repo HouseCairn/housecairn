@@ -58,8 +58,8 @@ msgstr "Les données d'une partie de l'application : `{\"app\": ..., \"sections\
 msgid "`files/<folder>/<id>.<extension>`"
 msgstr "`files/<dossier>/<id>.<extension>`"
 
-msgid "The files: `photos/`, `attachments/` (files of tasks), `stock/` (labels of stock items), `projects/` (photos, link pictures, quotes) and `reports/`."
-msgstr "Les fichiers : `photos/`, `attachments/` (fichiers des tâches), `stock/` (étiquettes des articles en stock), `projects/` (photos, images des liens, devis) et `reports/`."
+msgid "The files: `photos/`, `attachments/` (papers: files of tasks, of equipment and of the home), `stock/` (labels of stock items), `projects/` (photos, link pictures, quotes) and `reports/`."
+msgstr "Les fichiers : `photos/`, `attachments/` (papiers : fichiers des tâches, des équipements et du logement), `stock/` (étiquettes des articles en stock), `projects/` (photos, images des liens, devis) et `reports/`."
 
 msgid "`README.txt`"
 msgstr "`README.txt`"
@@ -268,6 +268,15 @@ msgstr "`\"year\"`"
 msgid "`purchased_on`, `warranty_duration`, `warranty_starts_on`"
 msgstr "`purchased_on`, `warranty_duration`, `warranty_starts_on`"
 
+msgid "`purchase_price`, `retired_on`, `replaced_by`"
+msgstr "`purchase_price`, `retired_on`, `replaced_by`"
+
+msgid "every version, made by 0.7.0 or earlier"
+msgstr "toutes les versions, faites par la 0.7.0 ou avant"
+
+msgid "`purchase_place`"
+msgstr "`purchase_place`"
+
 msgid "`photos`"
 msgstr "`photos`"
 
@@ -447,8 +456,8 @@ msgstr "Suppression d'un logement"
 msgid "A manager deletes the home from its page (**Delete this home**): type its exact name. The home and everything in it go for good, for all its members: members, invitations, events, calendar feeds, its audit log and its files; an API token left without a home is revoked. **There is no grace period and no way back**: export first. The audit log of the instance records that a home was deleted, without its name. The instance also keeps the identifier of the home, the time it was deleted and the identifiers of the connected apps that were linked to it, nothing else, so that the mobile app can tell that a home it knew is gone."
 msgstr "Un gestionnaire supprime le logement depuis sa page (**Supprimer ce logement**) : saisissez son nom exact. Le logement et tout ce qu'il contient disparaissent définitivement, pour tous ses membres : membres, invitations, événements, flux de calendrier, son journal d'activité et ses fichiers ; un jeton d'API resté sans logement est révoqué. **Il n'y a ni délai de grâce ni retour en arrière** : exportez d'abord. Le journal d'activité de l'instance enregistre qu'un logement a été supprimé, sans son nom. L'instance garde aussi l'identifiant du logement, le moment de sa suppression et les identifiants des applications connectées qui y étaient liées, rien d'autre, pour que l'application mobile puisse savoir qu'un logement qu'elle connaissait a disparu."
 
-msgid "The photos, the labels of stock items, the photos, link pictures and quote files of projects, the photos of reports and the files attached to tasks are erased from the disk with the home (photos deleted one by one included). If the disk refuses (permissions, a full or read-only volume), the home is still deleted and the error is logged by `housecairn.files` with the path of the directory (`photos/<home id>`, `attachments/<home id>`, `stock/<home id>`, `projects/<home id>`, `reports/<home id>` or `exports/<home id>`, the archives made in the background): remove that directory by hand."
-msgstr "Les photos, les étiquettes des articles en stock, les photos, images de liens et fichiers de devis des projets, les photos des signalements et les fichiers joints aux tâches sont effacés du disque avec le logement (y compris les photos supprimées une à une). Si le disque refuse (droits, volume plein ou en lecture seule), le logement est tout de même supprimé et l'erreur est journalisée par `housecairn.files` avec le chemin du dossier (`photos/<id du logement>`, `attachments/<id du logement>`, `stock/<id du logement>`, `projects/<id du logement>`, `reports/<id du logement>` ou `exports/<id du logement>`, les archives préparées en tâche de fond) : supprimez ce dossier à la main."
+msgid "The photos, the labels of stock items, the photos, link pictures and quote files of projects, the photos of reports and the papers (files of tasks, of equipment and of the home) are erased from the disk with the home (photos deleted one by one included). If the disk refuses (permissions, a full or read-only volume), the home is still deleted and the error is logged by `housecairn.files` with the path of the directory (`photos/<home id>`, `attachments/<home id>`, `stock/<home id>`, `projects/<home id>`, `reports/<home id>` or `exports/<home id>`, the archives made in the background): remove that directory by hand."
+msgstr "Les photos, les étiquettes des articles en stock, les photos, images de liens et fichiers de devis des projets, les photos des signalements et les papiers (fichiers des tâches, des équipements et du logement) sont effacés du disque avec le logement (y compris les photos supprimées une à une). Si le disque refuse (droits, volume plein ou en lecture seule), le logement est tout de même supprimé et l'erreur est journalisée par `housecairn.files` avec le chemin du dossier (`photos/<id du logement>`, `attachments/<id du logement>`, `stock/<id du logement>`, `projects/<id du logement>`, `reports/<id du logement>` ou `exports/<id du logement>`, les archives préparées en tâche de fond) : supprimez ce dossier à la main."
 
 msgid "The budget screens (by room, by project, by task, the envelope) keep no data of their own: they are worked out from the projects, tasks and envelopes above, so they are in the export and go with the home."
 msgstr "Les écrans du budget (par pièce, par projet, par tâche, l'enveloppe) ne gardent aucune donnée à eux : ils sont calculés à partir des projets, des tâches et des enveloppes ci-dessus, donc ils sont dans l'export et partent avec le logement."

@@ -1008,6 +1008,7 @@ class InvitationView(View):
 _SECTION_ROOTS = {
     "today": "tasks:today",
     "rooms": "rooms:list",
+    "stock": "stock:list",
     "projects": "projects:list",
     "budget": "budget:overview",
 }
@@ -1046,8 +1047,6 @@ def _switched(request: HttpRequest, target: Home | None) -> str:
         return urlunsplit(parts._replace(query=urlencode(query)))
     if set(match.kwargs) == {"home_id"}:
         return reverse(match.view_name, kwargs={"home_id": target.pk})
-    if match.view_name.startswith("stock:"):
-        return reverse("stock:list", kwargs={"home_id": target.pk})
     root = _SECTION_ROOTS.get(section_of(match))
     if root is None:
         return reverse("more")

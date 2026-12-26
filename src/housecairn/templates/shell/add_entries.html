@@ -1,0 +1,14 @@
+{% load i18n %}{# The entries of the sheet of the "+" (core/add_menu.py): the same list in the dialog of the bar and on its own page. #}
+<ul class="add-list">
+  {% for entry in entries %}
+    <li>
+      <a class="add-entry" href="{{ entry.url }}">
+        <span class="add-icon">{% include "components/icon.html" with name=entry.icon %}</span>
+        <span class="row-body">
+          <span class="row-title">{{ entry.label }}</span>
+          <span class="row-text">{{ entry.text }}</span>
+        </span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

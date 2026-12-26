@@ -448,6 +448,17 @@
                       ],
                       "format": "date"
                     },
+                    "purchase_price": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^-?\\d+(\\.\\d+)?$"
+                    },
+                    "purchase_place": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
                     "installed_on": {
                       "type": [
                         "string",
@@ -515,6 +526,20 @@
                     "links": {},
                     "notes": {
                       "type": "string"
+                    },
+                    "retired_on": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
+                    },
+                    "replaced_by": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
                     }
                   },
                   "required": [
@@ -1121,7 +1146,10 @@
                       "format": "date-time"
                     },
                     "task": {
-                      "type": "string",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
                       "format": "uuid"
                     },
                     "occurrence": {
@@ -1130,6 +1158,31 @@
                         "null"
                       ],
                       "format": "uuid"
+                    },
+                    "item": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "maxLength": 10,
+                      "enum": [
+                        "",
+                        "invoice",
+                        "manual",
+                        "other",
+                        "proof",
+                        "warranty"
+                      ]
+                    },
+                    "paperless_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     },
                     "name": {
                       "type": "string",

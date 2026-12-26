@@ -88,8 +88,10 @@ class TestOneLanguageForWhatIsSent:
 
 
 class TestTheChoiceIsFound:
-    def test_more_says_where_the_language_is(self, signed_in: Client) -> None:
-        content = signed_in.get(reverse("more"), HTTP_ACCEPT_LANGUAGE="en").content.decode()
+    def test_advanced_settings_say_where_the_language_is(self, signed_in: Client) -> None:
+        content = signed_in.get(
+            reverse("more-advanced"), HTTP_ACCEPT_LANGUAGE="en"
+        ).content.decode()
         assert "Language and layout" in content
 
     def test_the_profile_leads_to_it(self, signed_in: Client, alice: User) -> None:

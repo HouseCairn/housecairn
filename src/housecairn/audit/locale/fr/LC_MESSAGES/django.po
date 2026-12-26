@@ -101,6 +101,10 @@ msgid "Item deleted: %(title)s"
 msgstr "Équipement supprimé : %(title)s"
 
 #, python-format
+msgid "Item replaced: %(title)s"
+msgstr "Équipement remplacé : %(title)s"
+
+#, python-format
 msgid "Contractor added: %(title)s"
 msgstr "Intervenant ajouté : %(title)s"
 

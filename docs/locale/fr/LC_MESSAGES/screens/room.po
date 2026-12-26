@@ -36,8 +36,8 @@ msgstr "**À faire ici** : les tâches ouvertes de la pièce, la date la plus an
 msgid "**Projects**: the [projects](project.md) that concern the room and are still to do (going on, planned or an idea; the finished and the abandoned ones are left out), the ones going on first, each with its status;"
 msgstr "**Projets** : les [projets](project.md) qui concernent la pièce et restent à faire (en cours, prévus ou à l'état d'idée ; les terminés et les abandonnés n'y figurent pas), ceux en cours d'abord, chacun avec son état ;"
 
-msgid "**Items** in the room, with **Add an item**;"
-msgstr "les **équipements** de la pièce, avec **Ajouter un équipement** ;"
+msgid "**Items** in the room, with **Add an item** (an item that was retired is not listed);"
+msgstr "**Équipements** de la pièce, avec **Ajouter un équipement** (un équipement retiré n'est pas listé) ;"
 
 msgid "**Paint and coverings**: paint (colour, brand, reference, batch, and the tin left over with its quantity and place, from the [stock](stock.md)), floor and wall coverings and free notes, with **Edit paint and coverings**. Nothing in it is required;"
 msgstr "**Peintures et revêtements** : peinture (couleur, marque, référence, lot, et le pot restant avec sa quantité et son emplacement, tirés du [stock](stock.md)), revêtements de sol et de mur et notes libres, avec **Modifier peintures et revêtements**. Rien n'y est obligatoire ;"

@@ -1,7 +1,7 @@
 # Stock
 
-The stock of a home, at `/h/<home id>/stock/`. It is the **Stock** tab of
-**Rooms** in the navigation; `/stock/` opens it directly, on the
+The stock of a home, at `/h/<home id>/stock/`. **Stock** in the
+navigation opens it; `/stock/` opens it directly, on the
 [current home](my-home.md#the-current-home) when you belong to several. Each row shows the name of the item, its current quantity with
 its unit and where it is stored; a **To buy** label appears when the quantity has
 fallen to the threshold or below. A row opens the [stock item](stock-item.md).

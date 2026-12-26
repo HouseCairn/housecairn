@@ -105,10 +105,16 @@ class TestTabs:
 
     def test_the_state_of_the_task_list_is_tabs(self, signed_in: Client, alice_home: Home) -> None:
         html = page(signed_in, "tasks:list", alice_home)
-        assert tabs_of(html)[-2:] == [("To do", True), ("Done", False)]
+        assert tabs_of(html)[-2:] == [("Not done", True), ("Done", False)]
         assert 'id="filter-status"' not in html
         done = page(signed_in, "tasks:list", alice_home, status="done")
-        assert tabs_of(done)[-2:] == [("To do", False), ("Done", True)]
+        assert tabs_of(done)[-2:] == [("Not done", False), ("Done", True)]
+
+    def test_the_task_list_does_not_say_to_do_twice(
+        self, signed_in: Client, alice_home: Home
+    ) -> None:
+        labels = [label for label, _ in tabs_of(page(signed_in, "tasks:list", alice_home))]
+        assert labels.count("To do") == 1
 
     def test_the_stock_filter_is_tabs_and_keeps_the_words_searched(
         self, signed_in: Client, alice: User, alice_home: Home

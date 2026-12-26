@@ -33,6 +33,36 @@ msgstr "Application mobile"
 msgid "iOS app (TestFlight beta)"
 msgstr "Application iOS (bêta TestFlight)"
 
+msgid "A task"
+msgstr "Une tâche"
+
+msgid "To do once or on a schedule"
+msgstr "À faire une fois ou régulièrement"
+
+msgid "A problem to report"
+msgstr "Un problème à signaler"
+
+msgid "Something is broken or leaking"
+msgstr "Quelque chose est cassé ou fuit"
+
+msgid "A piece of equipment"
+msgstr "Un équipement"
+
+msgid "Boiler, ventilation, washing machine…"
+msgstr "Chaudière, VMC, lave-linge…"
+
+msgid "A project"
+msgstr "Un projet"
+
+msgid "Several tasks and a budget"
+msgstr "Plusieurs tâches et un budget"
+
+msgid "Something to restock"
+msgstr "Un article à racheter"
+
+msgid "Filter, batteries, bulbs… for the home"
+msgstr "Filtres, piles, ampoules… pour le logement"
+
 msgid "Core"
 msgstr "Cœur"
 
@@ -96,8 +126,8 @@ msgstr "Mes logements"
 msgid "Switch or add a home"
 msgstr "Changer ou ajouter un logement"
 
-msgid "Profile"
-msgstr "Profil"
+msgid "My account"
+msgstr "Mon compte"
 
 msgid "Your display name"
 msgstr "Votre nom d'affichage"
@@ -172,8 +202,9 @@ msgstr "Bêta sur votre iPhone"
 msgid "About"
 msgstr "À propos"
 
-msgid "Today"
-msgstr "Aujourd'hui"
+msgctxt "section"
+msgid "To do"
+msgstr "À faire"
 
 msgid "Tasks"
 msgstr "Tâches"
@@ -210,6 +241,12 @@ msgstr "Étiquette QR"
 msgid "More"
 msgstr "Plus"
 
+msgid "Advanced settings"
+msgstr "Réglages avancés"
+
+msgid "Add"
+msgstr "Ajouter"
+
 msgid "Welcome"
 msgstr "Bienvenue"
 
@@ -230,6 +267,9 @@ msgstr "Ajouter un équipement"
 
 msgid "Edit the item"
 msgstr "Modifier l'équipement"
+
+msgid "Replace the item"
+msgstr "Remplacer l'équipement"
 
 msgid "Add a stock item"
 msgstr "Ajouter un article"
@@ -587,14 +627,17 @@ msgstr "Vous découvrez HouseCairn ? Essayez-le sur un logement d'exemple, puis 
 msgid "Open the guide"
 msgstr "Ouvrir le guide"
 
+msgid "API, external calendar, QR labels, administration"
+msgstr "API, calendrier externe, étiquettes QR, administration"
+
 msgid "Sign out"
 msgstr "Se déconnecter"
 
 msgid "Offline"
 msgstr "Hors ligne"
 
-msgid "This page isn't available offline. Open Today and your tasks online to read them offline."
-msgstr "Page non disponible hors ligne. Ouvrez Aujourd'hui et vos tâches en ligne pour les lire hors ligne."
+msgid "This page isn't available offline. Open To do and your tasks online to read them offline."
+msgstr "Page non disponible hors ligne. Ouvrez À faire et vos tâches en ligne pour les lire hors ligne."
 
 msgid "Try again"
 msgstr "Réessayer"
@@ -652,6 +695,13 @@ msgstr "Langue"
 
 msgid "Main navigation"
 msgstr "Navigation principale"
+
+msgctxt "navigation"
+msgid "Home"
+msgstr "Maison"
+
+msgid "Close"
+msgstr "Fermer"
 
 #, python-format
 msgid "Offline: data from %(when)s"

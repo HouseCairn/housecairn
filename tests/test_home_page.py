@@ -45,7 +45,7 @@ class TestTheStartPage:
         response = signed_in.get(reverse("index"))
         assert response.status_code == 200
         html = response.content.decode()
-        assert "<h1>Today</h1>" in html
+        assert "<h1>To do</h1>" in html
         assert "My home<" not in html
         assert today(alice_home) in html
         assert today(second_home) in html
@@ -173,16 +173,17 @@ class TestReportsCount:
         reports = [q for q in queries.captured_queries if 'FROM "reports_report"' in q["sql"]]
         return html, len(reports)
 
-    def test_the_column_and_more_show_the_count_to_who_may_write(
+    def test_more_shows_the_count_to_who_may_write(
         self, signed_in: Client, alice: User, reader: User, alice_home: Home
     ) -> None:
         report_services.create_report(reader, alice_home, title="The tap drips")
         report_services.create_report(reader, alice_home, title="The door sticks")
-        html, _ = self.count_queries(signed_in, today(alice_home))
+        html, _ = self.count_queries(signed_in, reverse("more"))
         assert "Problems (2)" in html
+        # Not in the bar, which has no count: the other pages do not carry it.
         elsewhere = reverse("tasks:list", kwargs={"home_id": alice_home.id})
         html, _ = self.count_queries(signed_in, elsewhere)
-        assert "Problems (2)" in html
+        assert "Problems (2)" not in html
 
     def test_a_reader_sees_no_count(self, client: Client, reader: User, alice_home: Home) -> None:
         report_services.create_report(reader, alice_home, title="The tap drips")
@@ -198,12 +199,12 @@ class TestReportsCount:
         self, signed_in: Client, reader: User, alice_home: Home
     ) -> None:
         report_services.create_report(reader, alice_home, title="The tap drips")
-        # The line of Today and the entry of the column share one query.
+        # The line of To do is one query; the bar has no count, so other pages read none.
         _, on_today = self.count_queries(signed_in, today(alice_home))
         assert on_today == 1
         _, elsewhere = self.count_queries(
             signed_in, reverse("rooms:list", kwargs={"home_id": alice_home.id})
         )
-        assert elsewhere == 1
+        assert elsewhere == 0
         _, on_more = self.count_queries(signed_in, reverse("more"))
         assert on_more == 1

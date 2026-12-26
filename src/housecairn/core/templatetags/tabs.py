@@ -2,7 +2,7 @@
 
 One component for every sub-navigation, so that the current tab, the touch targets and
 the focus ring are the same everywhere. Tabs switch between sister views of one section,
-four at most, all visible at 360 px: Today, All, Calendar; Rooms, Equipment, Stock; In progress,
+four at most, all visible at 360 px: To do, All, Calendar; Rooms, Equipment; In progress,
 Ideas, Finished; Summary, Rooms, Projects, Upkeep. A group names the tabs of a section;
 a tab is shown only to the people who may open it.
 """
@@ -72,7 +72,7 @@ def _all_homes(request: HttpRequest, view: str, on_calendar: bool) -> list[Tab]:
     if not current.for_request(request).all_homes:
         return []
     return [
-        Tab(_("Today"), reverse("index"), view == "index"),
+        Tab(pgettext_lazy("section", "To do"), reverse("index"), view == "index"),
         Tab(_("Calendar"), reverse("calendar:week"), on_calendar),
     ]
 
@@ -84,7 +84,11 @@ def _today(context: template.Context, request: HttpRequest, view: str) -> list[T
         return _all_homes(request, view, on_calendar) if on_calendar or view == "index" else []
     kwargs = {"home_id": home_id}
     return [
-        Tab(_("Today"), reverse("tasks:today", kwargs=kwargs), view == "tasks:today"),
+        Tab(
+            pgettext_lazy("section", "To do"),
+            reverse("tasks:today", kwargs=kwargs),
+            view == "tasks:today",
+        ),
         Tab(
             pgettext_lazy("tasks", "All"),
             reverse("tasks:list", kwargs=kwargs),
@@ -106,7 +110,6 @@ def _rooms(context: template.Context, request: HttpRequest, view: str) -> list[T
             reverse("rooms:items", kwargs=kwargs),
             view == "rooms:items",
         ),
-        Tab(_("Stock"), reverse("stock:list", kwargs=kwargs), view == "stock:list"),
     ]
 
 
@@ -194,7 +197,7 @@ def _instance(context: template.Context, request: HttpRequest, view: str) -> lis
 
 
 _GROUPS = {
-    "today": (_("Today"), _today),
+    "today": (pgettext_lazy("section", "To do"), _today),
     "rooms": (_("Rooms"), _rooms),
     "projects": (_("Projects"), _projects),
     "budget": (_("Budget"), _budget),

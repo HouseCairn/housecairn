@@ -33,9 +33,9 @@ class TestSectionTabs:
     """Four tabs at most per section, sister views of one content (docs/adr/0017)."""
 
     def test_today(self, signed_in: Client, alice_home: Home) -> None:
-        for view, label in [("tasks:today", "Today"), ("tasks:list", "All")]:
+        for view, label in [("tasks:today", "To do"), ("tasks:list", "All")]:
             html = signed_in.get(reverse(view, kwargs={"home_id": alice_home.id})).text
-            assert [t for t, _ in tabs_of(html)] == ["Today", "All", "Calendar"]
+            assert [t for t, _ in tabs_of(html)] == ["To do", "All", "Calendar"]
             assert current(html) == [label]
         done = signed_in.get(
             reverse("tasks:list", kwargs={"home_id": alice_home.id}), {"status": "done"}
@@ -44,7 +44,7 @@ class TestSectionTabs:
 
     def test_the_calendar_is_a_tab_of_today(self, signed_in: Client, alice_home: Home) -> None:
         html = signed_in.get(reverse("calendar:week")).text
-        assert [t for t, _ in tabs_of(html)] == ["Today", "All", "Calendar"]
+        assert [t for t, _ in tabs_of(html)] == ["To do", "All", "Calendar"]
         assert current(html) == ["Calendar"]
         assert f"{reverse('calendar:week')}?home={alice_home.id}" in html
 
@@ -56,7 +56,7 @@ class TestSectionTabs:
         home_services.create_home(alice, name="Cottage")
         # Before a home is chosen, the calendar shows all homes, with its way back.
         every = signed_in.get(reverse("calendar:week")).text
-        assert [t for t, _ in tabs_of(every)] == ["Today", "Calendar"]
+        assert [t for t, _ in tabs_of(every)] == ["To do", "Calendar"]
         assert current(every) == ["Calendar"]
         one = signed_in.get(reverse("calendar:week"), {"home": str(alice_home.id)}).text
         assert current(one) == ["Calendar"]
@@ -65,11 +65,15 @@ class TestSectionTabs:
         for view, label in [
             ("rooms:list", "Rooms"),
             ("rooms:items", "Equipment"),
-            ("stock:list", "Stock"),
         ]:
             html = signed_in.get(reverse(view, kwargs={"home_id": alice_home.id})).text
-            assert [t for t, _ in tabs_of(html)] == ["Rooms", "Equipment", "Stock"]
+            assert [t for t, _ in tabs_of(html)] == ["Rooms", "Equipment"]
             assert current(html) == [label]
+
+    def test_the_stock_has_no_tabs(self, signed_in: Client, alice_home: Home) -> None:
+        # It is an entry of the bar, not a tab of Home (docs/adr/0104).
+        html = signed_in.get(reverse("stock:list", kwargs={"home_id": alice_home.id})).text
+        assert 'aria-label="Rooms"' not in html
 
     def test_projects(self, signed_in: Client, alice_home: Home) -> None:
         base = reverse("projects:list", kwargs={"home_id": alice_home.id})
@@ -107,7 +111,7 @@ class TestSectionTabs:
                 signed_in.get(reverse("tasks:today", kwargs=kwargs), headers=fr).text
             )
         ] == [
-            "Aujourd&#x27;hui",
+            "À faire",
             "Toutes",
             "Calendrier",
         ]
@@ -119,7 +123,6 @@ class TestSectionTabs:
         ] == [
             "Pièces",
             "Équipements",
-            "Stock",
         ]
         projects = signed_in.get(reverse("projects:list", kwargs=kwargs), headers=fr).text
         assert [t for t, _ in tabs_of(projects)] == ["En cours", "Idées", "Terminés"]
@@ -137,7 +140,7 @@ class TestSectionTabs:
         self, signed_in: Client, alice_home: Home
     ) -> None:
         html = signed_in.get(reverse("tasks:today", kwargs={"home_id": alice_home.id})).text
-        assert '<nav class="tabs tabs-fit" aria-label="Today">' in html
+        assert '<nav class="tabs tabs-fit" aria-label="To do">' in html
 
 
 class TestHomeTabs:

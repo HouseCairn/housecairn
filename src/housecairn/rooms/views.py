@@ -27,7 +27,7 @@ from housecairn.homes.models import Home
 from housecairn.homes.scoping import WebHomeScopedMixin
 from housecairn.projects import services as project_services
 from housecairn.projects.models import ACTIVE_STATUSES
-from housecairn.rooms import conf, forms, services
+from housecairn.rooms import conf, forms, overview, services
 from housecairn.rooms.files import photo_response
 from housecairn.rooms.models import BEHIND_WALLS_HELP, Item, Photo, PhotoCategory, Room
 from housecairn.tasks import agenda as tasks_agenda
@@ -111,9 +111,16 @@ class RoomListView(HomeRoomsMixin, TemplateView):
         # What is typed in the search field replaces the list in place, rooms and items together
         # (the same answer as the Search page, which the form still opens without script).
         query = self.request.GET.get("q", "").strip()[:120]
+        showing = not query and not reorder
+        summary = overview.overview(self.home) if showing and rooms else None
         return super().get_context_data(
             **self.page(
                 rooms=rooms,
+                late=summary.late if summary else 0,
+                tiles=[
+                    (room, summary.rooms.get(room.id, overview.RoomState()) if summary else None)
+                    for room in rooms
+                ],
                 reorder=reorder,
                 query=query,
                 results=services.search(self.home, query) if query else None,
@@ -164,7 +171,7 @@ class RoomDetailView(HomeRoomsMixin, TemplateView):
         return super().get_context_data(
             **self.page(
                 room=room,
-                items=room.items.order_by("name", "id"),
+                items=room.items.filter(retired_on__isnull=True).order_by("name", "id"),
                 projects=list(
                     project_services.search_projects(self.home, room=room.id).filter(
                         status__in=ACTIVE_STATUSES
@@ -374,7 +381,11 @@ class ItemDetailView(HomeRoomsMixin, TemplateView):
 
     def history_of(self, item: Item) -> dict[str, Any]:
         """What was done on the item, with the real cost of each and the yearly average."""
-        rows = tasks_agenda.history(self.home, tasks_agenda.HistoryFilter(item=item.id))
+        chain, until = services.history_scope(item)
+        rows = tasks_agenda.history(
+            self.home,
+            tasks_agenda.HistoryFilter(items=tuple(i.id for i in chain), before=until),
+        )
         journal = tasks_costs.attach(rows.select_related("task")[:HISTORY_ROWS])
         total = tasks_agenda.cost_of(rows)
         per_year = None
@@ -431,6 +442,38 @@ class ItemEditView(PrefillMixin, AutosaveMixin, ItemFormMixin):
                 self.request, _url("item-detail", home_id=self.home.id, item_id=item.id)
             )
         )
+
+
+class ItemReplaceView(RoomFormMixin):
+    """Replace an item by a new one: the old is retired, its open tasks move (docs/adr/0107)."""
+
+    template_name = "rooms/item_replace.html"
+    form_class = forms.ItemReplaceForm
+
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        item = self.get_item()
+        if item.is_retired:
+            raise PermissionDenied
+        return super().get(request, *args, **kwargs)
+
+    def get_form_kwargs(self) -> dict[str, Any]:
+        kwargs = super().get_form_kwargs()
+        kwargs["brands"] = services.brands_of(self.home)
+        return kwargs
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        return super().get_context_data(item=self.get_item(), **kwargs)
+
+    def form_valid(self, form: forms.ItemReplaceForm) -> HttpResponse:
+        item = self.get_item()
+        data = dict(form.cleaned_data)
+        try:
+            new = services.replace_item(self.request.user, item, **data)
+        except ValidationError as exc:
+            _errors(form, exc)
+            return self.form_invalid(form)
+        messages.success(self.request, _("Item replaced."))
+        return redirect(_url("item-detail", home_id=self.home.id, item_id=new.id))
 
 
 class ItemDeleteView(ConfirmDeleteView):

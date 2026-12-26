@@ -34,23 +34,28 @@ it, in the same pull request.
 
 ## Information architecture
 
-### Five sections
+### Five entries
 
 The application answers one question: what to do in the home, where, when, with what
-and for how much. Each of the first four sections answers one part of it, and More
-holds the rest.
+and for how much. The bar has five entries ([ADR 0104](../adr/0104-bar-with-a-plus-and-a-sheet-of-additions.md)):
+three open a section, the "+" adds, and More holds the rest.
 
-| Section | Question | Tabs |
+| Entry | Question | Tabs |
 | --- | --- | --- |
-| Today | What to do, and when | Today · All · Calendar |
-| Rooms | Where, and with what | Rooms · Stock |
-| Projects | Which works | In progress · Ideas · Finished |
-| Budget | For how much | Summary · Rooms · Projects · Upkeep |
-| More | Everything else | none: groups of links |
+| To do | What to do, and when | To do · All · Calendar |
+| Home | Where, with what, for how much | Rooms · Equipment; linked from it: Projects (In progress · Ideas · Finished) and Budget (Summary · Rooms · Projects · Upkeep) |
+| + | Add something | none: a sheet, and its page |
+| Stock | What the home keeps | none |
+| More | Everything else | none: seven entries and Advanced settings |
 
 - The main navigation **must** have these five entries, in this order. Material 3
   and Apple's guidelines put three to five destinations in a bar; a sixth entry
   pushed Projects and Budget out of sight.
+- Projects and Budget are pages of Home: they keep their addresses and their tabs, and the
+  bar marks Home on them (`BAR_ENTRY` in `core/context_processors.py`).
+- The "+" **must** be a link to its page (`add`), so that it works without script; the dialog
+  is an enhancement (`static/js/add-sheet.js`). Its entries are built in `core/add_menu.py`,
+  by role, never in a template: a role that cannot write sees only the report of a problem.
 - A new entry **must not** be added to the bar without a new decision record. The
   bar is the map of the product; every entry added makes the others harder to find.
 - A section **must** have four tabs at most, all visible at 360 px. A tab hidden by
@@ -65,8 +70,9 @@ holds the rest.
   first screen.
 - The history of the tasks is the **Done** filter of All, and each task shows its own
   history; it **must not** become a tab. A fourth tab of Today does not fit at 360 px.
-- The calendar is a tab of Today, and the stock a tab of Rooms. The calendar is another
-  view of the same occurrences; the stock is what is in the home, like the items.
+- The calendar is a tab of To do, and the stock has its own entry in the bar. The calendar is
+  another view of the same occurrences; the stock is what the home keeps, one tap from the
+  bar for the person in front of a shelf or in a shop.
 
 ### One home page: Today
 
@@ -101,89 +107,85 @@ and help.
 
 ```text
 App bar: [logo] Current home ▾ (from 2 homes)                        [search] [?]
-Bottom bar: Today · Rooms · Projects · Budget · More
+Bottom bar: To do · Home · + · Stock · More
 
-Today                       tabs: Today | All | Calendar
-├─ Today (root)             overdue, today, next 7 days; Report a problem; + Task
+To do                       tabs: To do | All | Calendar
+├─ To do (root)             overdue, today, next 7 days; Report a problem; + Task
 ├─ All                      filters: room, person, state ("Done" is the history)
 ├─ Calendar                 Week | Month | Year (segmented control)
 └─ Task ── Edit · Postpone · Details of completion · Files
 
-Rooms                       tabs: Rooms | Stock
+Home                        tabs: Rooms | Equipment; rows: Equipment · Projects · Budget
 ├─ Rooms (root) ── Room     Items · Tasks · Budget of the room · Photos · Memory
 │                  └─ Item  Tasks of the item · Compatible stock · Report
-└─ Stock ── Article         movements in place · Suppliers · Label
-
-Projects                    tabs: In progress | Ideas | Finished
-├─ Projects (root) ── Project   Quotes · Lines · Tasks · Links · Photos
+├─ Projects (root) ── Project   tabs: In progress | Ideas | Finished
+│                               Quotes · Lines · Tasks · Links · Photos
 │                               Compare (selection); Annual envelope → Budget
-└─ Quote (form) · Line (form)
+│                               └─ Quote (form) · Line (form)
+└─ Budget                   tabs: Summary | Rooms | Projects | Upkeep
+   ├─ Summary (root)        envelope of the year, variance, CSV export
+   ├─ Rooms ── Room         budget detail, link "Open the room"
+   ├─ Projects ── Project   link to the project
+   └─ Upkeep ── Task
 
-Budget                      tabs: Summary | Rooms | Projects | Upkeep
-├─ Summary (root)           envelope of the year, variance, CSV export
-├─ Rooms ── Room            budget detail, link "Open the room"
-├─ Projects ── Project      link to the project
-└─ Upkeep ── Task
++  (page: /h/<home id>/add/, sheet with script)
+   A task · A problem to report · A piece of equipment · A project · Something to restock
 
-More (root)
-├─ Home: Home settings (Your data: export, owner only; then the CSV tables;
-│        deletion at the bottom, owner only) · Household and roles
-│        · Reports (count) · Contractors · QR labels · My homes
-├─ Me: Profile · Notifications · Display preferences
-│      · Calendar in another application · API tokens
-│      · Security and sign-in (deleting the account at the bottom)
-├─ Instance (administrators only): Instance administration ── one page per section
-└─ Help: Help · API documentation · About                     [Sign out]
+Stock (root) ── Article     movements in place · Suppliers · Label
+
+More (root)                 seven entries, then Advanced settings and [Sign out]
+├─ Home settings · Household and roles · Problems (count) · Contractors
+├─ My account · Notifications · Help
+└─ Advanced settings (page)
+   ├─ Home: QR labels · My homes
+   ├─ Me: Display preferences · Calendar in another application · API tokens
+   │      · Security and sign-in (deleting the account at the bottom)
+   ├─ Instance (administrators only): Instance administration ── one page per section
+   └─ Help: Guide · API documentation · iOS app (beta) · About
 ```
 
 ### Computer: the column on the left
 
-From 56 rem the same `nav` becomes a column on the left. It lists the first four
-sections, then the content of More unfolded under them, without a page in between,
-and Sign out last.
+From 56 rem the same `nav` becomes a column on the left, with the same five entries in the
+same order; the "+" is labelled there, and opens the same sheet.
 
 ```text
 [logo]
 Current home ▾
 ─────────────
-Today
-Rooms
-Projects
-Budget
-─────────────
-Home        Home settings · Household and roles · Reports (2) · Contractors · QR labels
-Me          Profile · Notifications · API tokens · Security and sign-in
-Instance    Instance administration (administrators only)
-Help        Help · API documentation · About
-─────────────
-Sign out
+To do
+Home
+Add
+Stock
+More
 ```
-
-The diagram is indicative and does not show every entry; the entries are those of
-`housecairn/core/more.py`.
 
 - The phone bar and the computer column **must** be one `nav`, laid out by CSS.
   Two navigations drift apart, and a screen reader would announce both.
-- On a computer, More **must not** have its own page: its content is in the column.
-  The width is there; a page in between costs a click for nothing.
+- The column **must not** unfold More: a list of twenty links of the same weight hides the
+  five that matter. More is a page on a computer as on a phone.
 
 ### What goes in More
 
-More holds four groups, in this order: **Home** (about the home being viewed),
-**Me** (about the person), **Instance** (administrators only) and **Help**.
+More has seven entries and a row to **Advanced settings**, a page that holds the rest. Its
+entries come in four groups, in this order: **Home** (about the home being viewed), **Me**
+(about the person), **Instance** (administrators only) and **Help**.
 
-- An entry of More **must** belong to one of these groups. A flat list of eleven
-  entries does not read at a glance.
+- An entry of More **must** belong to one of these groups, and be flagged `main` in
+  `core/more.py` only if it is one of the seven everyone looks for (settings of the home,
+  household and roles, problems, contractors, account, notifications, help). The others are
+  on Advanced settings; nothing is left without a way in.
 - An action that cannot be taken back (deleting the account, a home) **must** be at
   the bottom of its own page, never on More. A dangerous action does not sit between
   two everyday settings.
-- An entry of More **must** be added in `housecairn/core/more.py`, in its group, with
-  its routes for the marking of the current entry, never in a template. The page of More
-  and the column both show it.
-- The bar marks More for every route outside the four sections
+- An entry of More **must** be added in `housecairn/core/more.py`, in its group, never in a
+  template. The page of More and Advanced settings both read it.
+- The bar marks More for every route outside the sections
   (`section_of` in `core/context_processors.py`). A page of More whose route is in the
   namespace of a section (the contractors, in `tasks`; the calendar feeds, in
   `calendar`) **must** be listed in `_IN_MORE` there, or the bar marks that section.
+- A page of Advanced settings **must** lead back to it (`{% url 'more-advanced' as parent %}`),
+  the pages of the seven entries to More.
 
 ### Where a new screen goes
 
@@ -202,10 +204,10 @@ Answer these questions in order, and stop at the first yes:
      it (the warranty of an item, on the page of the item). A list that is only read
      from its parent needs no screen of its own.
    - *A tab of an existing section*, when the list is another view of what the section
-     already shows, used often, and the section has fewer than four tabs. The stock is
-     a tab of Rooms for this reason.
-   - *More, group Home*, otherwise: the list is about the home but looked at now and
-     then, not a daily view.
+     already shows, used often, and the section has fewer than four tabs.
+   - *More*, otherwise: the list is about the home but looked at now and then, not a
+     daily view. It goes on the page of More when it is one of the seven entries, else
+     on [Advanced settings](../screens/more-advanced.md), in the group that fits.
 
    A section never gets a fifth tab: that needs a new decision record
    ([ADR 0053](../adr/0053-target-navigation-and-return-rule.md)). A record that
@@ -214,12 +216,10 @@ Answer these questions in order, and stop at the first yes:
    records with no other parent are pages under the list.
 4. **Is it a form that adds or changes a record?** It is opened from the page or the
    list it belongs to, with a `next` address (see the [return rule](#return-rule)).
-5. **Is it about the home but not daily use** (household, reports, labels,
-   contractors, settings of the home)? More, group Home.
-6. **Is it about the person** (profile, notifications, preferences, security)? More,
-   group Me.
-7. **Is it about the instance**? More, group Instance, shown to administrators only.
-8. **Is it help or information about the application**? More, group Help.
+5. **Is it about the home but not daily use** (household, reports, labels, contractors, settings of the home)? More when it is one of the seven entries (settings of the home, household, problems, contractors), else Advanced settings, group Home.
+6. **Is it about the person** (profile, notifications, preferences, security)? More for the account and the notifications, else Advanced settings, group Me.
+7. **Is it about the instance**? Advanced settings, group Instance, shown to administrators only.
+8. **Is it help or information about the application**? More for Help, else Advanced settings, group Help.
 
 A screen of a signed-in person **must** be reachable from the navigation, never only
 from an address typed by hand or a link in an email. A page nobody can reach again is
@@ -263,12 +263,12 @@ itself.
 | `after_create(request, record_url, section_list, added=…, saved=…)` | Where a creation goes: `next`, with the message "*added* · Open" linking to `record_url`; the record itself when `next` is missing or is the route `section_list` (the list of its own section). |
 | `after_delete(request, parent, gone)` | Where a deletion goes: `next`, unless its route names one of the ids in `gone` (the object and its children), else `parent`. |
 | `stay(request, page)` | `page` again after an action in place, still knowing where it was opened from: `page` with the safe `next` of the request, or without one. |
-| `breadcrumbs(request, default, default_label)` | The tree from the section down to the page, as a list of `Crumb` (url, label; no url for the page itself). Built from `default`, the parent of the page, and the parents of that parent (`PARENTS`); the last crumb is the title of the page (a record of `LABELS`, or `FORM_TITLES` for a form). Empty when the page or an ancestor has no label, and when the parent is More. |
+| `breadcrumbs(request, default, default_label)` | The tree from the section down to the page, as a list of `Crumb` (url, label; no url for the page itself). Built from `default`, the parent of the page, and the parents of that parent (`PARENTS`); the last crumb is the title of the page (a record of `LABELS`, or `FORM_TITLES` for a form). Empty when the page or an ancestor has no label. |
 | `label_for(url, request)` | The title of the screen a path leads to, from `LABELS`: a fixed label by route name, or a field of the record the route shows, read only in the homes the person may open. `None` for a route without a label. |
 
 | Tag | Use |
 | --- | --- |
-| `{% back_link default %}`, `{% back_link default label %}` | The back link of the page. It leads to the safe `next` when its route has a label, named after it, else to `default`, named `label` or after the route of `default`. A link to More is shown on a phone only. On a computer it also draws the breadcrumbs of the page, and keeps the link only on a form or when the origin is not the parent. |
+| `{% back_link default %}`, `{% back_link default label %}` | The back link of the page. It leads to the safe `next` when its route has a label, named after it, else to `default`, named `label` or after the route of `default`. On a computer it also draws the breadcrumbs of the page, and keeps the link only on a form or when the origin is not the parent. |
 | `{% back_href default %}`, `{% back_href default as cancel %}` | The same address without the link, for a Cancel button. |
 | `{% url_with_next 'rooms:item-create' home_id=home.id room_id=room.id %}` | The address of a route with `next=<this page>`. A keyword prefixed with `q_` goes to the query: `q_item=item.id` gives `?item=…`. |
 | `{% next_field %}` | The hidden `next` field of a form, with the safe `next` only. |
@@ -334,7 +334,7 @@ to it. The page of the room leads to its budget by its block "Budget of the room
 
 | Level | Phone | Computer (from 56 rem) |
 | --- | --- | --- |
-| Section root (Today, Rooms, Projects, Budget, More) | no back link | no breadcrumbs |
+| Section root (To do, Rooms, Projects, Budget, Stock, More) | no back link | no breadcrumbs |
 | Tab of a section (All, Stock, Ideas, budget by room) | no back link, the tab is marked | no breadcrumbs |
 | Record (room, task, article, project) | `‹ <origin>` | `Section › … › Record` |
 | Form | `‹ <origin>`, main action at the bottom | breadcrumbs, and the back link `‹ <origin>` |
@@ -879,9 +879,9 @@ holds. The review checks the same list.
 - [ ] The screen has its place in the tree, found with
   [Where a new screen goes](#where-a-new-screen-goes), and is reachable from the
   navigation.
-- [ ] A new entry of More is added in `housecairn/core/more.py`, in its group, with its
-  routes for the marking, and in no template; a page of More in the namespace of a
-  section is in `_IN_MORE`.
+- [ ] A new entry of More is added in `housecairn/core/more.py`, in its group (`main` only if
+  it is one of the seven, else on Advanced settings), and in no template; a page of More in
+  the namespace of a section is in `_IN_MORE`.
 - [ ] A record reachable from two places has one parent, named in its screen reference
   page; without `next`, its back link leads to it.
 - [ ] A date to act on is a task; a date that informs is a list of the agenda digest; an event
@@ -969,12 +969,12 @@ phone), and the rules on amounts, deletions and lists.
 
 | Finding | Severity | What the audit saw | Rule that answers it |
 | --- | --- | --- | --- |
-| NAV-01 | blocking | Six entries in the bar; Projects and Budget were tabs of Tasks, off screen at 375 px. | [Five sections](#five-sections) |
+| NAV-01 | blocking | Six entries in the bar; Projects and Budget were tabs of Tasks, off screen at 375 px. | [Five entries](#five-entries) |
 | NAV-02 | blocking | Every back link pointed to a fixed parent, every form to the new record: a task added from an item left the person three taps from the item. | [Return rule](#return-rule) |
 | NAV-03 | important | Three contradictory signs of position on one screen: the back link, the marked entry, the title. | [Back link and breadcrumbs](#back-link-and-breadcrumbs) |
 | NAV-04 | important | Three home screens; the installed application opened on the least useful. | [One home page](#one-home-page-today) ([ADR 0053](../adr/0053-target-navigation-and-return-rule.md)) |
 | NAV-05 | important | Done reloaded the page and sent it back to the top; the undo banner was far from the finger. | [Actions in place](#actions-in-place) |
-| NAV-06 | important | Eight tabs of Tasks mixing views, other sections and a setting. | [Five sections](#five-sections) |
+| NAV-06 | important | Eight tabs of Tasks mixing views, other sections and a setting. | [Five entries](#five-entries) |
 | NAV-07 | important | Six taps for a read-only person to report a problem. | [One home page](#one-home-page-today): Report a problem on Today, the count in More |
 | NAV-08 | important | With two homes, every section asked again which home. | [Current home](#current-home) |
 | NAV-09 | important | More was a flat list of eleven entries, deleting the account among them. | [What goes in More](#what-goes-in-more) |

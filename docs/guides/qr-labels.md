@@ -43,11 +43,11 @@ its content, stripped of its location and counts in the storage of the home.
 
 A report is not a task: it has no date and no manager, and may stay open as long as nobody
 decides. A person who may write opens it on the **Problems** screen, or from the line on
-**Today**, and chooses:
+**To do**, and chooses:
 
 - **Make it a task**: a task with the same title, place and no date, linked to the report.
   The page of the task then shows the report it comes from (who reported, when, the text
-  and the photo as a thumbnail that opens it full size), and the task list and Today mark
+  and the photo as a thumbnail that opens it full size), and the task list and To do mark
   such a task with a **Photo** label when the report has one;
 - **Mark as resolved** or **Close without action**;
 - **Reopen**, if a closed report comes back.
@@ -62,7 +62,7 @@ When a report is sent, a message goes to the members who may write, whose accoun
 active and who added a notification channel (see [Notifications](notifications.md)),
 except the person who reported. It holds the title typed by the reporter, the name of the
 home and, when the instance has a public address, a link. Quiet hours apply: the message
-is not sent during them, and the report is on Today in the morning. Nothing is sent when
+is not sent during them, and the report is on To do in the morning. Nothing is sent when
 notifications are off on the instance.
 
 ## Scripts

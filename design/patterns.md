@@ -162,7 +162,9 @@ HOW TO DO IT
 
 ## More
 
-More holds groups, in the order of the web: **Home**, **Me**, **Instance** (administrators
+On the web the page of More holds seven of the entries below and a row to Advanced settings, a
+page that holds the others, in the same groups ([ADR 0104](../docs/adr/0104-bar-with-a-plus-and-a-sheet-of-additions.md));
+the app follows in its own change. More holds groups, in the order of the web: **Home**, **Me**, **Instance** (administrators
 only, web) and **Help**. The app shows the same groups, in the same order, with the same
 entries where it has the feature, then **one group of its own, last** (decision of the
 maintainer, 2026-11-15).
@@ -245,7 +247,7 @@ state of one report (*Ouvert*).
 
 | Term | English | French | Concept |
 | --- | --- | --- | --- |
-| `today` | Today | Aujourd'hui | Section: what to do, and when |
+| `today` | To do | À faire | Section: what to do, and when |
 | `rooms` | Rooms | Pièces | Section: where, and with what |
 | `projects` | Projects | Projets | Section: the works |
 | `budget` | Budget | Budget | Section: for how much |

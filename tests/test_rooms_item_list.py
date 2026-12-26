@@ -49,12 +49,13 @@ class TestTheList:
         assert "Living room" in page
         assert "Kitchen" in page
 
-    def test_it_is_a_tab_of_rooms_beside_stock(
+    def test_it_is_a_tab_of_home_beside_rooms(
         self, signed_in: Client, alice_home: Home, two_rooms: tuple[Room, Room]
     ) -> None:
         page = signed_in.get(url(alice_home)).text
         tabs = page.split('class="tabs-list"')[1].split("</ul>")[0]
-        assert tabs.index(">Rooms<") < tabs.index(">Equipment<") < tabs.index(">Stock<")
+        assert tabs.index(">Rooms<") < tabs.index(">Equipment<")
+        assert ">Stock<" not in tabs
         assert 'aria-current="page">Equipment<' in tabs
         rooms = signed_in.get(reverse("rooms:list", kwargs={"home_id": alice_home.id})).text
         assert url(alice_home) in rooms

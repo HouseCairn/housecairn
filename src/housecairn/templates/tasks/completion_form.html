@@ -12,4 +12,14 @@
     {{ form.as_p }}
     <div class="form-submit"><button type="submit" class="button-block">{% translate "Save" %}</button></div>
   </form>
+  {# What proves it was done: the certificate of the year, the receipt (docs/adr/0106). Folded; never required. #}
+  {% if proofs or can_write %}
+    <details class="card"{% if proofs %} open{% endif %}>
+      <summary>{% translate "Attach a proof" %}</summary>
+      {% include "tasks/_attachments.html" with images=proof_images documents=proof_documents %}
+      {% if can_write %}
+        <a class="button button-secondary button-block" href="{% url_with_next 'tasks:proof-add' home_id=home.id task_id=task.id occurrence_id=occurrence.id %}">{% translate "Add a proof" %}</a>
+      {% endif %}
+    </details>
+  {% endif %}
 {% endblock content %}

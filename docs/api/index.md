@@ -72,6 +72,10 @@ web interface: every request only sees the homes of its user
   that writes. Rooms and items can be filtered with `q` (name); items with
   `room`; photos with `room`, `item` and `category` (`general`, `behind_walls`, `before`,
   `after` or `other`, [ADR 0045](../adr/0045-generic-lists-with-other-tabs-and-audit-of-content.md)).
+  An item carries its `purchase_price` and `purchase_place`, `retired_on` and `replaced_by`
+  (an item of the same home; it needs `retired_on`), and `POST .../items/<id>/replace/` replaces
+  it by a new item in one go: it retires the item, moves its open tasks to the new item and
+  returns the new item ([ADR 0107](../adr/0107-the-life-of-an-item-its-price-and-its-replacement.md)).
   An item carries `contract_contractor` (the id of one of the contractors of the home, or
   `null`) and `contract_number`. Up to 0.1.0 the provider of the contract was a text,
   `contract_provider`; it is gone ([ADR 0058](../adr/0058-contract-provider-is-a-contractor.md)).
@@ -91,7 +95,13 @@ web interface: every request only sees the homes of its user
   `.../attachments/`
   ([ADR 0031](../adr/0031-tasks-occurrences-and-recurrence.md),
   [ADR 0033](../adr/0033-done-with-undo.md),
-  [ADR 0034](../adr/0034-task-attachments.md)). Only `title` is required to create
+  [ADR 0034](../adr/0034-task-attachments.md),
+  [ADR 0106](../adr/0106-papers-are-attachments-with-a-target-and-a-type.md)): `attachments`
+  lists the files of tasks, with their `kind` (`invoice`, `manual`, `warranty`, `proof`,
+  `other` or empty); `.../papers/` is the same files seen whole, with `item` (a piece of
+  equipment) and a `task` that may be null: a paper of the home has neither. It takes
+  `task`, `item` or neither at upload, and lists with `?task=`, `?item=` and `?occurrence=`.
+  Only `title` is required to create
   a task; `due_on` is the date of its open occurrence. `season` is `spring`, `summer`,
   `autumn`, `winter` (the months follow the `hemisphere` of the home), `custom`
   (with `season_start_month` and `season_end_month`) or empty; `heating`, no longer

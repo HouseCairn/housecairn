@@ -42,7 +42,8 @@ class TestTheButton:
     def test_a_home_with_no_room_offers_the_room_first(
         self, signed_in: Client, alice_home: Home
     ) -> None:
-        html = signed_in.get(listing(alice_home)).content.decode()
+        # The page itself: the sheet of the "+" in the bar links to the same form.
+        html = signed_in.get(listing(alice_home)).content.decode().split("<main", 1)[1]
         assert add_url(alice_home) not in html
         assert reverse("rooms:create", kwargs={"home_id": alice_home.id}) in html
 
@@ -50,6 +51,7 @@ class TestTheButton:
         self, signed_in: Client, alice_home: Home, owner_room: Room
     ) -> None:
         html = signed_in.get(listing(alice_home), {"room": str(owner_room.id)}).content.decode()
+        html = html.split("<main", 1)[1]
         assert f"room={owner_room.id}" in html.split(add_url(alice_home))[1].split('"')[0]
 
 
