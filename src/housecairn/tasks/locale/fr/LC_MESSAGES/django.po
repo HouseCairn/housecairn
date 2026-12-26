@@ -206,6 +206,12 @@ msgstr "Nouvelle date"
 msgid "Photos and files"
 msgstr "Photos et fichiers"
 
+msgid "Type"
+msgstr "Type"
+
+msgid "Not specified"
+msgstr "Non précisé"
+
 msgid "Choose at least one file."
 msgstr "Choisissez au moins un fichier."
 
@@ -645,6 +651,24 @@ msgstr "préférence d'affichage"
 msgid "display preferences"
 msgstr "préférences d'affichage"
 
+msgid "Invoice"
+msgstr "Facture"
+
+msgid "Manual"
+msgstr "Notice"
+
+msgid "Warranty"
+msgstr "Garantie"
+
+msgid "Proof"
+msgstr "Preuve"
+
+msgid "type"
+msgstr "type"
+
+msgid "Paperless document number"
+msgstr "Numéro du document Paperless"
+
 msgid "attachment"
 msgstr "pièce jointe"
 
@@ -749,12 +773,21 @@ msgstr "La fois suivante a été modifiée depuis : l'annulation n'est plus poss
 msgid "The details can be filled in once the task is done."
 msgstr "Les détails se renseignent une fois la tâche faite."
 
+msgid "A paper belongs to a task or to a piece of equipment, not both."
+msgstr "Un papier appartient à une tâche ou à un équipement, pas aux deux."
+
+msgid "This paper does not belong to this home."
+msgstr "Ce papier n'appartient pas à ce logement."
+
 msgid "This time does not belong to this task."
 msgstr "Cette fois n'appartient pas à cette tâche."
 
+msgid "This type of paper is not offered."
+msgstr "Ce type de papier n'est pas proposé."
+
 #, python-format
-msgid "At most %(max)d attachments for a task."
-msgstr "%(max)d pièces jointes au plus pour une tâche."
+msgid "At most %(max)d papers for one task, one piece of equipment or the home."
+msgstr "%(max)d papiers au plus pour une tâche, un équipement ou le logement."
 
 #, python-format
 msgid "What you need: %(list)s."
@@ -1025,6 +1058,15 @@ msgctxt "reported problem"
 msgid "Photo"
 msgstr "Photo"
 
+msgid "Papers"
+msgstr "Papiers"
+
+msgid "No paper yet."
+msgstr "Aucun papier pour l'instant."
+
+msgid "Add a paper"
+msgstr "Ajouter un papier"
+
 #, python-format
 msgid "every day"
 msgid_plural "every %(count)s days"
@@ -1058,6 +1100,9 @@ msgstr "Passée cette fois."
 msgid "Undo"
 msgstr "Annuler"
 
+msgid "Attach a proof"
+msgstr "Joindre une preuve"
+
 msgid "Add photos and files"
 msgstr "Ajouter des photos et des fichiers"
 
@@ -1075,6 +1120,9 @@ msgstr "Ajouter un logement"
 
 msgid "Details of what was done"
 msgstr "Détails de ce qui a été fait"
+
+msgid "Add a proof"
+msgstr "Ajouter une preuve"
 
 #, python-format
 msgid "Delete %(name)s?"
@@ -1244,6 +1292,10 @@ msgstr "dont stock utilisé %(amount)s"
 
 msgid "as planned, nothing typed"
 msgstr "comme prévu, rien de saisi"
+
+#, python-format
+msgid "Proof: %(name)s"
+msgstr "Preuve : %(name)s"
 
 msgid "Add a task"
 msgstr "Ajouter une tâche"

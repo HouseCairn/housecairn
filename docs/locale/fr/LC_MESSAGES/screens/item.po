@@ -45,6 +45,9 @@ msgstr "les **liens** de l'équipement ;"
 msgid "**Photos**; an item with no photo shows a dashed frame, *No photo yet.*, and **Add a photo** under it;"
 msgstr "**Photos** ; un équipement sans photo montre un cadre en pointillés, *Aucune photo pour l'instant.*, avec **Ajouter une photo** dessous ;"
 
+msgid "**Papers**: the invoice, the manual, the warranty and any other file kept with the item, each with its type, its date and its size, oldest first (see [Papers](task-files.md)); **Add a paper** opens the form, and a member who may only read sees the block only when it holds something;"
+msgstr "**Papiers** : la facture, la notice, la garantie et tout autre fichier gardé avec l'équipement, chacun avec son type, sa date et sa taille, le plus ancien d'abord (voir [Papiers](task-files.md)) ; **Ajouter un papier** ouvre le formulaire, et un membre qui ne peut que lire ne voit le bloc que s'il contient quelque chose ;"
+
 msgid "**History**: what was done on the item, the most recent first (up to twenty entries), each with its date, its outcome and its real cost, under one line: the number of entries and the real cost they add up to. Once the oldest entry is a year old or more, the line adds the yearly average. It is the same real cost as in the [history of the tasks](history.md)."
 msgstr "**Historique** : ce qui a été fait sur l'équipement, le plus récent d'abord (vingt entrées au plus), chacune avec sa date, son issue et son coût réel, sous une ligne : le nombre d'entrées et le coût réel qu'elles totalisent. Dès que l'entrée la plus ancienne a un an ou plus, la ligne ajoute la moyenne par an. C'est le même coût réel que dans l'[historique des tâches](history.md)."
 

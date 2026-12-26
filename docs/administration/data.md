@@ -26,7 +26,7 @@ The archive is a zip:
 | --- | --- |
 | `manifest.json` | `format` (`"housecairn-export"`), `version` (`4`), `application_version`, `exported_at`, `home` (its id), `apps` (the documents below) and `entries`: the SHA-256 digest and the size of every other file of the archive. |
 | `data/<app>.json` | The data of one part of the application: `{"app": ..., "sections": {<section>: [objects]}}`. |
-| `files/<folder>/<id>.<extension>` | The files: `photos/`, `attachments/` (files of tasks), `stock/` (labels of stock items), `projects/` (photos, link pictures, quotes) and `reports/`. |
+| `files/<folder>/<id>.<extension>` | The files: `photos/`, `attachments/` (papers: files of tasks, of equipment and of the home), `stock/` (labels of stock items), `projects/` (photos, link pictures, quotes) and `reports/`. |
 | `README.txt` | A reminder of the format. |
 
 Its [JSON Schema](../_static/schemas/housecairn-export-v4.schema.json) is
@@ -318,7 +318,7 @@ The audit log of the instance records that a home was deleted, without its
 name. The instance also keeps the identifier of the home, the time it was deleted and the
 identifiers of the connected apps that were linked to it, nothing else, so that the mobile app can tell that a home it knew is gone.
 
-The photos, the labels of stock items, the photos, link pictures and quote files of projects, the photos of reports and the files attached to tasks are erased from the disk with the home
+The photos, the labels of stock items, the photos, link pictures and quote files of projects, the photos of reports and the papers (files of tasks, of equipment and of the home) are erased from the disk with the home
 (photos deleted one by one included). If the disk refuses (permissions, a full or
 read-only volume), the home is still deleted and the error is logged by
 `housecairn.files` with the path of the directory (`photos/<home id>`,

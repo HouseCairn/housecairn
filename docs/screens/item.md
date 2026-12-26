@@ -23,6 +23,10 @@ Below the card, in this order:
 - the **links** of the item;
 - **Photos**; an item with no photo shows a dashed frame, *No photo yet.*, and **Add a photo**
   under it;
+- **Papers**: the invoice, the manual, the warranty and any other file kept with the item, each
+  with its type, its date and its size, oldest first (see [Papers](task-files.md)); **Add a
+  paper** opens the form, and a member who may only read sees the block only when it holds
+  something;
 - **History**: what was done on the item, the most recent first (up to twenty entries), each
   with its date, its outcome and its real cost, under one line: the number of entries and the
   real cost they add up to. Once the oldest entry is a year old or more, the line adds the

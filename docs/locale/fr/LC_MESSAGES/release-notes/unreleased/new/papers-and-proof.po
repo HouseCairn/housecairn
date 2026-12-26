@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Papers with the equipment, proof with the task.** A piece of equipment keeps its invoice, its manual and its warranty under **Papers**, on its sheet; the details of a time that is done offer **Attach a proof**, shown under that time in the task's history. Each paper may say what it is (invoice, manual, warranty, proof, other). The files are the ones a task already held, with the same checks, limits and erasure; the API takes `item` and `kind`, and the export holds both. See [Papers](../../../screens/task-files.md) and [ADR 0106](../../../adr/0106-papers-are-attachments-with-a-target-and-a-type.md)."
+msgstr "**Des papiers avec l'équipement, la preuve avec la tâche.** Un équipement garde sa facture, sa notice et sa garantie sous **Papiers**, sur sa fiche ; le détail d'une fois faite propose **Joindre une preuve**, affichée sous cette fois dans l'historique de la tâche. Chaque papier peut dire ce qu'il est (facture, notice, garantie, preuve, autre). Les fichiers sont ceux qu'une tâche gardait déjà, avec les mêmes contrôles, limites et effacement ; l'API accepte `item` et `kind`, et l'export contient les deux. Voir [Papiers](../../../screens/task-files.md) et [ADR 0106](../../../adr/0106-papers-are-attachments-with-a-target-and-a-type.md)."
+
