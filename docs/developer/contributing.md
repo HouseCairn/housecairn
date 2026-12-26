@@ -109,8 +109,8 @@ changes at each release and only then. Remove the lines of
 the changes they allowed. Run the command twice: the second run changes nothing.
 
 Pin the new version and its digest in `compose.yaml` in the same pull request.
-`deploy/coolify/docker-compose.yaml` stays on `edge` with `pull_policy: always`
-(the maintainer's choice: the Coolify file follows the development version);
+`deploy/coolify/docker-compose.yaml` stays on `beta` with `pull_policy: always`
+(the maintainer's choice: the Coolify file follows the newest pre-release or release);
 `tests/test_coolify_compose.py` fails if it is pinned on a release, or if
 `compose.yaml` is not.
 
@@ -133,7 +133,7 @@ of a pre-release differs from the one of a release in three places:
 - The reference schema of the API and `scripts/api_contract/exceptions.txt` do
   not change: a pull request is compared with the schema of the last release,
   not of a pre-release. `compose.yaml` stays pinned on the last release, and the
-  Coolify file stays on `edge`.
+  Coolify file stays on `beta`.
 
 Push one version tag at a time: wait until the Image run of a tag has finished
 before pushing the next one, otherwise an older run can move `beta` back.

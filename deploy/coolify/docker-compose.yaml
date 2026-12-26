@@ -15,17 +15,17 @@
 #     interface, with the default written here.
 # Same hardening as compose.yaml: tests/test_coolify_compose.py fails when they
 # differ. Not the same image: compose.yaml pins a release, this file follows
-# `edge`.
+# `beta`.
 
 services:
   housecairn:
-    # `edge`: the image of the latest commit on `main`, the development version,
-    # not a release. To run a release, write the `image:` line of compose.yaml
-    # here (a version and its digest) and set `pull_policy: missing`
+    # `beta`: the newest beta pre-release or release, never older than the latest
+    # release. To run a release, write the `image:` line of compose.yaml here (a
+    # version and its digest) and set `pull_policy: missing`
     # (docs/administration/coolify.md#version-of-the-image).
-    image: ghcr.io/housecairn/housecairn:edge
-    # `edge` moves with every merge: pull it at each deployment, or Coolify
-    # keeps the image it already has.
+    image: ghcr.io/housecairn/housecairn:beta
+    # `beta` moves with every pre-release and release: pull it at each deployment,
+    # or Coolify keeps the image it already has.
     pull_policy: always
     restart: unless-stopped
     environment:
