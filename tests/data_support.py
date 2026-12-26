@@ -22,6 +22,7 @@ from housecairn.reports import services as report_services
 from housecairn.rooms import services as room_services
 from housecairn.stock import services as stock_services
 from housecairn.tasks import services as task_services
+from housecairn.tasks import usage as task_usage
 from housecairn.tasks.models import TaskMaterial
 from tests.rooms_support import image_bytes, upload
 
@@ -167,6 +168,17 @@ def fill_home(owner: User, member: User, home: Home) -> dict[str, Any]:
         owner, home, dwelling="house", built_year=1987, heating="pellets", has_pool=True
     )
     diagnostics.create_diagnostic(owner, home, kind="dpe", done_on=datetime.date(2026, 1, 10))
+    # A task by use and the readings of its counter (docs/adr/0113).
+    by_use = task_services.create_task(
+        owner,
+        home,
+        title="Clean the filter",
+        item=item,
+        usage_threshold=Decimal("500"),
+        usage_unit="hour",
+    )
+    task_usage.record_reading(owner, by_use, value=Decimal("1200"))
+    task_usage.record_reading(owner, by_use, value=Decimal("1250.50"), key="sensor-1")
     home_services.invite(owner, home, email="new@example.com", role="member", delivery=NO_DELIVERY)
     return {
         "room": room,

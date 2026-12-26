@@ -1,5 +1,6 @@
 """The task form. Validation only; rules live in `services`."""
 
+from decimal import Decimal
 from typing import Any
 
 from django import forms
@@ -8,7 +9,7 @@ from django.utils.dates import MONTHS
 from django.utils.translation import gettext_lazy as _
 
 from housecairn.accounts.models import User
-from housecairn.core.forms import LabelAboveMixin, MoneyField
+from housecairn.core.forms import DecimalMarkField, LabelAboveMixin, MoneyField
 from housecairn.rooms.models import Item, Room, RoomKind
 from housecairn.tasks import durations, files, recurrence, repeat_text, services
 from housecairn.tasks.forms.contractor import clean_new_contractor, new_contractor_fields
@@ -23,10 +24,12 @@ from housecairn.tasks.forms.fields import (
     season_help,
 )
 from housecairn.tasks.models import (
+    USAGE_MAX,
     Contractor,
     RepeatMode,
     Season,
     Task,
+    UsageUnit,
 )
 
 # "Count from": the two ways a task repeats, said as the end of the sentence.
@@ -70,7 +73,12 @@ def repeat_summary(form: forms.BaseForm, home: Any) -> str:
         window = (first, last) if first and last else None
     elif season:
         window = recurrence.season_window(season, home.hemisphere)
+    use = None
+    threshold = _shown(form, "usage_threshold")
+    if _shown(form, "by_use") and threshold is not None:
+        use = (threshold, _shown(form, "usage_unit") or UsageUnit.HOUR)
     return repeat_text.summary(
+        use=use,
         mode=mode,
         unit=_shown(form, "repeat_unit") or "",
         interval=_shown(form, "repeat_interval"),
@@ -132,6 +140,23 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
         label=_("Starting on"),
         required=False,
         widget=_DATE,
+    )
+    # By use (docs/adr/0113): a counter and how far it goes before the task comes back; with
+    # the repetition above as well, at the first of the two.
+    by_use = forms.BooleanField(label=_("By use"), required=False)
+    usage_threshold = DecimalMarkField(
+        label=_("Comes back after"),
+        required=False,
+        min_value=Decimal("0.01"),
+        max_value=USAGE_MAX,
+        max_digits=12,
+        decimal_places=2,
+    )
+    usage_unit = forms.ChoiceField(
+        label=_("Unit of use"),
+        required=False,
+        choices=UsageUnit.choices,
+        initial=UsageUnit.HOUR,
     )
     season = forms.ChoiceField(
         label=_("Season"),
@@ -201,6 +226,9 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
         "repeat_unit",
         "repeat_from",
         "repeat_start",
+        "by_use",
+        "usage_threshold",
+        "usage_unit",
         "season",
         "season_start_month",
         "season_end_month",
@@ -259,6 +287,15 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
         self.initial.setdefault("repeats", task.repeat_mode != RepeatMode.ONCE)
         if task.repeat_mode != RepeatMode.ONCE:
             self.initial.setdefault("repeat_from", task.repeat_mode)
+        self.initial.setdefault("by_use", task.counts_use)
+        if task.usage_threshold is not None:
+            threshold = task.usage_threshold
+            # "500", not "500,00": a whole threshold is shown whole.
+            whole = threshold == threshold.to_integral_value()
+            self.initial.setdefault(
+                "usage_threshold", Decimal(int(threshold)) if whole else threshold
+            )
+            self.initial.setdefault("usage_unit", task.usage_unit)
         if task.pk:
             current = services.open_occurrence_of(task)
             self.initial.setdefault("due_on", current.due_on if current else None)
@@ -294,6 +331,7 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
         self._clean_new_room(data)
         self._clean_new_item(data)
         self._clean_repeat(data)
+        self._clean_use(data)
         if (
             not data.get("season")
             and data.get("season_start_month")
@@ -393,6 +431,17 @@ class TaskForm(LabelAboveMixin, forms.ModelForm[Task]):
             data["due_on"] = start
         elif start_changed and start != data.get("due_on"):
             self.add_error("repeat_start", _("Give the same date as the due date."))
+
+    def _clean_use(self, data: dict[str, Any]) -> None:
+        """By use: a threshold and its unit; unticked, the task does not count use."""
+        if not data.pop("by_use", False):
+            data["usage_threshold"] = None
+            data["usage_unit"] = ""
+            return
+        if data.get("usage_threshold") is None and "usage_threshold" not in self.errors:
+            self.add_error("usage_threshold", _("Give how much use brings the task back."))
+        if not data.get("usage_unit"):
+            data["usage_unit"] = UsageUnit.HOUR
 
     def summary(self) -> str:
         """The repetition in one sentence, from the values shown (`repeat_text`)."""

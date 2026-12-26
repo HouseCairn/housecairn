@@ -114,6 +114,8 @@ PARITY: dict[str, tuple[str, ...]] = {
     "tasks:release": ("api-v1:home-occurrence-release",),
     "tasks:appointment": ("api-v1:home-occurrence-appointment",),
     "tasks:occurrence-edit": ("api-v1:home-occurrence-detail",),
+    # A reading of the counter of a task by use (docs/adr/0113).
+    "tasks:reading-add": ("api-v1:home-reading-list",),
     # Today, My home, History and the display preferences (docs/adr/0037).
     "tasks:today": ("api-v1:home-today",),
     "tasks:history": ("api-v1:home-occurrence-list", "api-v1:home-occurrence-cost"),

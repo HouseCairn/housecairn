@@ -17,7 +17,7 @@ leaving the form (see [Adding a room or an item](#adding-a-room-or-an-item)):
 
 | Section | Content |
 | --- | --- |
-| Repeat (open when the task is added from an item, or when it repeats) | One sentence: **Repeat this task**, **Repeat every** N days, weeks, months or years, **Count from** the due date or the day it is done (see below). A **season** outside of which nothing falls (see below), the number of days before the date from which the task shows, and the repetition said in plain words. |
+| Repeat (open when the task is added from an item, or when it repeats) | One sentence: **Repeat this task**, **Repeat every** N days, weeks, months or years, **Count from** the due date or the day it is done (see below). **By use**: a threshold of a counter. A **season** outside of which nothing falls (see below), the number of days before the date from which the task shows, and the repetition said in plain words. |
 | Who | Priority, the person in charge (a member of the home, shown by name) and the contractor, chosen in the list of the contractors of the home; its last choice, **Add a contractor…**, adds one without leaving the form (see below). The dash removes the contractor. |
 | Time and budget | Estimated duration (a number and a unit: minutes, hours, days, weeks, months or years), labour and materials budgets, in the currency of the home. With a priced stock item in **What you need**, the materials budget is calculated from the stock and shown in place of its field. |
 | What you need | The stock items the task needs, one line each: the stock item and the quantity; the last choice of the list, **Add a stock item…**, adds one. One empty line is offered; **+** adds a line and **−** removes one, up to 50 (see [What you need](#what-you-need)). Marking the task done takes these quantities from the stock. |
@@ -41,6 +41,12 @@ type: "Next time: 3 months after the last time", "Day 15 of every quarter, from
 01/15/2027", with the months of the season if there is one. A task set on the 31st falls on
 the last day of shorter months, one set on 29 February on 28 February in other years: the
 sentence says so.
+
+**By use**, folded under the repetition, brings the task back once a counter has gone a
+given way: **Comes back after** a number, in hours, cycles, uses, litres or cubic metres. Alone,
+the task has no date until its use reaches the threshold; with **Repeat this task**, the first of
+the two wins, and **In short** says so: "Or after 500 hours, whichever comes first." Unticked, the
+threshold is not kept ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md)).
 
 Without script, every field stays visible and nothing is lost: the server ignores what the
 choices do not use (the interval of a task done once, the date field when counting from the

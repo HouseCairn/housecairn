@@ -1,0 +1,23 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Tasks by use.** A task can come back once a counter has gone far enough (500 hours of a heat pump, 200 cycles of a coffee machine), alone or with a date: the first of the two wins. The counter is read on the page of the task, on the sheet of a time done, or sent by Home Assistant with a token of the `events` scope ([Tasks and recurrence](../../../guides/tasks-and-recurrence.md#by-use)). The phone app shows these tasks by their date and does not take readings yet."
+msgstr "**Tâches selon l'usage.** Une tâche peut revenir quand un compteur a assez avancé (500 heures d'une pompe à chaleur, 200 cycles d'une machine à café), seule ou avec une date : la première des deux l'emporte. Le compteur se relève sur la page de la tâche, sur la fiche d'une fois faite, ou s'envoie depuis Home Assistant avec un jeton de portée `events` ([Tâches et récurrence](../../../guides/tasks-and-recurrence.md#by-use)). L'application du téléphone affiche ces tâches par leur date et ne prend pas encore de relevé."
+

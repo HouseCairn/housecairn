@@ -33,7 +33,7 @@
       </fieldset>
       {% include "tasks/_field.html" with field=form.due_on %}
     </div>
-    <details class="form-section"{% if form.repeat_interval.errors or form.repeat_start.errors or form.season.errors or form.season_start_month.errors or form.hide_days_before.errors or form.repeat_unit.errors or form.repeat_from.errors or form.season_end_month.errors or form.repeats.errors or form.repeats.value or not task and form.item.value %} open{% endif %}>
+    <details class="form-section"{% if form.repeat_interval.errors or form.repeat_start.errors or form.season.errors or form.season_start_month.errors or form.hide_days_before.errors or form.repeat_unit.errors or form.repeat_from.errors or form.season_end_month.errors or form.repeats.errors or form.repeats.value or form.by_use.value or form.usage_threshold.errors or form.usage_unit.errors or not task and form.item.value %} open{% endif %}>
       <summary>{% translate "Repeat" %}</summary>
       {# One sentence: repeat every N units, counting from the due date or the day it is done. With script, the fields a choice does not use are hidden (static/js/task-form.js) and the summary follows the fields; without it, every field shows and the server ignores the unused ones. #}
       <div id="repeat-fields" hx-get="{% url 'tasks:repeat-summary' home_id=home.id %}" hx-trigger="change, input delay:400ms, change from:#{{ form.due_on.id_for_label }}" hx-include="#repeat-fields input, #repeat-fields select, #{{ form.due_on.id_for_label }}" hx-target="#repeat-summary" hx-swap="innerHTML">
@@ -52,6 +52,15 @@
           <div data-shown-when="repeat_from=fixed">
             {% include "tasks/_field.html" with field=form.repeat_start %}
           </div>
+        </div>
+        {# By use (docs/adr/0113): a threshold of a counter; with the repetition above as well, the first of the two. #}
+        {% include "tasks/_field.html" with field=form.by_use %}
+        <div data-shown-when="by_use">
+          <p>
+            {{ form.usage_threshold.errors }}{{ form.usage_unit.errors }}
+            <label for="{{ form.usage_threshold.id_for_label }}">{{ form.usage_threshold.label }}</label>
+            <span class="field-pair">{{ form.usage_threshold }}<label class="sr-only" for="{{ form.usage_unit.id_for_label }}">{{ form.usage_unit.label }}</label>{{ form.usage_unit }}</span>
+          </p>
         </div>
         {% include "tasks/_field.html" with field=form.season %}
         <div data-shown-when="season=custom">

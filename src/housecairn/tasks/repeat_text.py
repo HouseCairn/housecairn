@@ -8,6 +8,7 @@ set on the 31st falls on the last day of shorter months, one set on 29 February 
 """
 
 import datetime
+from decimal import Decimal
 
 from django.utils import formats
 from django.utils.dates import MONTHS
@@ -15,7 +16,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 
 from housecairn.core import dates
-from housecairn.tasks import recurrence
+from housecairn.tasks import recurrence, usage
 
 
 def _short(day: datetime.date) -> str:
@@ -110,9 +111,15 @@ def summary(
     interval: int | None,
     start: datetime.date | None,
     season: tuple[int, int] | None = None,
+    use: tuple[Decimal, str] | None = None,
 ) -> str:
-    """The sentence under the fields: when the task comes back, and in which months."""
+    """The sentence under the fields: when the task comes back, and in which months.
+
+    `use` is the threshold and the unit of a task by use (docs/adr/0113).
+    """
     if mode not in (recurrence.FIXED, recurrence.AFTER_LAST):
+        if use is not None:
+            return usage.rule_text(*use, with_calendar=False)
         return _("Not repeated: the task is done once.")
     if unit not in recurrence.UNITS or not interval or interval < 1:
         return _("Give how often the task comes back.")
@@ -124,5 +131,7 @@ def summary(
         text = _("Give the date to count from.")
     else:
         text = _fixed(unit, interval, start)
+    if use is not None:
+        text = f"{text} {usage.rule_text(*use, with_calendar=True)}"
     extra = _season(season)
     return f"{text} {extra}" if extra else text

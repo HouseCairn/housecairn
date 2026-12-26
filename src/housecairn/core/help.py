@@ -173,6 +173,7 @@ HELP_PAGES: dict[str, str] = {
     "tasks:attachment-delete": "screens/task-files/",
     "tasks:material-save": "screens/task/",
     "tasks:material-remove": "screens/task/",
+    "tasks:reading-add": "screens/task/",
     "label-open": "screens/qr-labels/",
     "labels:list": "screens/qr-labels/",
     "labels:create": "screens/qr-labels/",

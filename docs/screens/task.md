@@ -51,7 +51,11 @@ task was made from; a view-only member sees their own only. The section is absen
 task that does not come from a report.
 
 **When** gives the rule of repetition, the date, the appointment, the masking delay and the next
-three dates, were each occurrence done on time. **How to do it** shows the
+three dates, were each occurrence done on time. For a task by use only, it also gives the use
+since last time against the threshold ("312 hours of 500 hours", **Reached** once there), the last
+reading and its date, and, to a member who may write, a **Counter** field with **Save the
+reading** ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md)). The sheet of a time done of
+such a task asks for the counter when it was done, until a reading comes in for the next time. **How to do it** shows the
 procedure written in Markdown: the text is shown as written (HTML is not
 interpreted), links to web pages are kept, images are never loaded.
 **Details** lists the estimated duration, the budgets, the contractor (with its verdict, if

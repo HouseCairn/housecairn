@@ -200,6 +200,16 @@ msgstr "Utilisé : %(name)s"
 msgid "Taken from the stock when the task was marked done."
 msgstr "Pris dans le stock quand la tâche a été marquée faite."
 
+#, python-format
+msgid "Counter (%(unit)s)"
+msgstr "Compteur (%(unit)s)"
+
+msgid "Counter"
+msgstr "Compteur"
+
+msgid "The value the counter shows now."
+msgstr "Ce qu'affiche le compteur."
+
 msgid "New date"
 msgstr "Nouvelle date"
 
@@ -269,6 +279,15 @@ msgstr "Compter depuis"
 msgid "Starting on"
 msgstr "À partir du"
 
+msgid "By use"
+msgstr "Selon l'usage"
+
+msgid "Comes back after"
+msgstr "Revient après"
+
+msgid "Unit of use"
+msgstr "Unité d'usage"
+
 msgid "Season"
 msgstr "Saison"
 
@@ -334,6 +353,9 @@ msgstr "Indiquez tous les combien la tâche revient."
 msgid "Give the same date as the due date."
 msgstr "Indiquez la même date que la date prévue."
 
+msgid "Give how much use brings the task back."
+msgstr "Indiquez l'usage qui ramène la tâche."
+
 msgid "Common tasks"
 msgstr "Tâches courantes"
 
@@ -391,6 +413,18 @@ msgstr "Date fixe"
 
 msgid "After the last time"
 msgstr "Après la dernière fois"
+
+msgid "cycles"
+msgstr "cycles"
+
+msgid "uses"
+msgstr "utilisations"
+
+msgid "litres"
+msgstr "litres"
+
+msgid "cubic metres"
+msgstr "mètres cubes"
 
 msgid "Spring"
 msgstr "Printemps"
@@ -543,6 +577,12 @@ msgstr "afficher à partir de ce nombre de jours avant"
 msgid "0 shows the task as soon as it exists."
 msgstr "0 affiche la tâche dès qu'elle existe."
 
+msgid "comes back after"
+msgstr "revient après"
+
+msgid "unit of use"
+msgstr "unité d'usage"
+
 msgid "task"
 msgstr "tâche"
 
@@ -563,6 +603,9 @@ msgstr "Cet intervalle est hors limites."
 
 msgid "Give the first and the last month of the season."
 msgstr "Indiquez le premier et le dernier mois de la saison."
+
+msgid "Choose what the counter counts."
+msgstr "Choisissez ce que compte le compteur."
 
 msgid "stock item"
 msgstr "article"
@@ -665,6 +708,24 @@ msgstr "préférence d'affichage"
 
 msgid "display preferences"
 msgstr "préférences d'affichage"
+
+msgid "Entered"
+msgstr "Saisi"
+
+msgid "Sent by an application"
+msgstr "Envoyé par une application"
+
+msgid "counter"
+msgstr "compteur"
+
+msgid "read at"
+msgstr "relevé le"
+
+msgid "reading"
+msgstr "relevé"
+
+msgid "readings"
+msgstr "relevés"
 
 msgid "Invoice"
 msgstr "Facture"
@@ -874,6 +935,79 @@ msgstr[1] "%(n)d ans après la dernière fois"
 msgid "from %(start)s to %(end)s"
 msgstr "de %(start)s à %(end)s"
 
+#, python-format
+msgid "At most %(max)d characters."
+msgstr "%(max)d caractères au plus."
+
+#, python-format
+msgid "Give the counter as a number from 0 to %(max)s."
+msgstr "Donnez le compteur, un nombre de 0 à %(max)s."
+
+msgid "The reading cannot be in the future."
+msgstr "Le relevé ne peut pas être dans le futur."
+
+msgid "This date is too far in the past."
+msgstr "Cette date est trop ancienne."
+
+msgid "A later reading is already there: send the readings in the order they were taken."
+msgstr "Un relevé plus récent existe : envoyez les relevés dans l'ordre où ils ont été pris."
+
+msgid "This time of the task has counted as much use as it can: mark it done."
+msgstr "Cette fois a compté tout l'usage possible : marquez-la faite."
+
+msgid "This task does not come back by use."
+msgstr "Cette tâche ne revient pas selon l'usage."
+
+msgid "Give the time zone of the reading."
+msgstr "Donnez le fuseau horaire du relevé."
+
+msgid "This key was already sent with another value."
+msgstr "Cette clé a déjà été envoyée avec une autre valeur."
+
+msgid "The counter of a time can be given once it is done."
+msgstr "Le compteur se donne une fois la tâche faite."
+
+msgid "Readings came in since this time was done: give the counter on the page of the task."
+msgstr "Des relevés sont arrivés depuis : donnez le compteur sur la page de la tâche."
+
+#, python-format
+msgid "%(n)s hour"
+msgid_plural "%(n)s hours"
+msgstr[0] "%(n)s heure"
+msgstr[1] "%(n)s heures"
+
+#, python-format
+msgid "%(n)s cycle"
+msgid_plural "%(n)s cycles"
+msgstr[0] "%(n)s cycle"
+msgstr[1] "%(n)s cycles"
+
+#, python-format
+msgid "%(n)s use"
+msgid_plural "%(n)s uses"
+msgstr[0] "%(n)s utilisation"
+msgstr[1] "%(n)s utilisations"
+
+#, python-format
+msgid "%(n)s litre"
+msgid_plural "%(n)s litres"
+msgstr[0] "%(n)s litre"
+msgstr[1] "%(n)s litres"
+
+#, python-format
+msgid "%(n)s cubic metre"
+msgid_plural "%(n)s cubic metres"
+msgstr[0] "%(n)s mètre cube"
+msgstr[1] "%(n)s mètres cubes"
+
+#, python-format
+msgid "Or after %(amount)s, whichever comes first."
+msgstr "Ou après %(amount)s, au premier atteint."
+
+#, python-format
+msgid "Comes back after %(amount)s."
+msgstr "Revient après %(amount)s."
+
 msgctxt "task filter"
 msgid "Not done"
 msgstr "Pas faites"
@@ -900,6 +1034,9 @@ msgstr "Tâche supprimée."
 
 msgid "Stock item saved on the task."
 msgstr "Article enregistré sur la tâche."
+
+msgid "Reading saved."
+msgstr "Relevé enregistré."
 
 msgid "Stock item removed from the task."
 msgstr "Article retiré de la tâche."
@@ -1321,6 +1458,22 @@ msgstr[1] "%(counter)s jours avant la date"
 
 msgid "Then"
 msgstr "Ensuite"
+
+msgid "Use since last time"
+msgstr "Usage depuis la dernière fois"
+
+#, python-format
+msgid "%(used)s of %(threshold)s"
+msgstr "%(used)s sur %(threshold)s"
+
+msgid "Reached"
+msgstr "Atteint"
+
+msgid "Last reading"
+msgstr "Dernier relevé"
+
+msgid "Save the reading"
+msgstr "Enregistrer le relevé"
 
 msgid "What you need"
 msgstr "Il faut"

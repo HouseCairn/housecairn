@@ -78,8 +78,20 @@ msgstr "Avec **Date fixe**, le premier jour d'une saison est une date de plus de
 msgid "Dates stay within 100 years of today: a task cannot be dated 1850 or 2300."
 msgstr "Les dates restent à moins de 100 ans d'aujourd'hui : une tâche ne peut pas être datée de 1850 ou de 2300."
 
-msgid "**Hide until** keeps a task off the list until a number of days before its date, for what you do not want to see a year ahead; the list tells how many tasks are hidden. Repeating on usage (litres, hours) or from a sensor does not exist yet."
-msgstr "**Masquer jusqu'à** garde une tâche hors de la liste jusqu'à un certain nombre de jours avant sa date, pour ce qu'on ne veut pas voir un an à l'avance ; la liste indique combien de tâches sont masquées. La répétition selon l'usage (litres, heures) ou depuis un capteur n'existe pas encore."
+msgid "**Hide until** keeps a task off the list until a number of days before its date, for what you do not want to see a year ahead; the list tells how many tasks are hidden."
+msgstr "**Masquer jusqu'à** garde une tâche hors de la liste jusqu'à un certain nombre de jours avant sa date, pour ce qu'on ne veut pas voir un an à l'avance ; la liste indique combien de tâches sont masquées."
+
+msgid "By use"
+msgstr "Selon l'usage"
+
+msgid "Some upkeep follows use, not the calendar: the filter of a heat pump every 500 hours, the descaling of a coffee machine every 200 cycles. In **Repeat**, tick **By use** and give how far the counter goes (**Comes back after**) and what it counts: hours, cycles, uses, litres or cubic metres. With **Repeat this task** ticked as well, the task comes back at **the first of the two**: the date of the calendar, or the use reaching its threshold."
+msgstr "Certains entretiens suivent l'usage, pas le calendrier : le filtre d'une pompe à chaleur toutes les 500 heures, le détartrage d'une machine à café tous les 200 cycles. Dans **Répétition**, cochez **Selon l'usage** et indiquez jusqu'où va le compteur (**Revient après**) et ce qu'il compte : heures, cycles, utilisations, litres ou mètres cubes. Avec **Répéter cette tâche** coché aussi, la tâche revient **au premier des deux** : la date du calendrier, ou l'usage qui atteint son seuil."
+
+msgid "The counter is read on the page of the task (**When**, then **Save the reading**), on the sheet of a time done (the counter when it was done, the start of the next count), or sent by Home Assistant ([readings](../api/index.md)). Each reading adds what the counter went up by since the last one; a counter that starts again from zero (a device reset) counts from zero. The first reading only starts the count. Once the use reaches the threshold, the task is due that day and shows on **To do**."
+msgstr "Le compteur se relève sur la page de la tâche (**Quand**, puis **Enregistrer le relevé**), sur la fiche d'une fois faite (le compteur au moment où elle a été faite, le départ du compte suivant), ou s'envoie depuis Home Assistant ([relevés](../api/index.md)). Chaque relevé ajoute ce dont le compteur a monté depuis le précédent ; un compteur qui repart de zéro (remise à zéro de l'appareil) compte depuis zéro. Le premier relevé ne fait que lancer le compte. Quand l'usage atteint le seuil, la tâche est à faire le jour même et s'affiche dans **À faire**."
+
+msgid "The phone app shows a task by use by its date, and does not take readings yet: type them on the web, or let Home Assistant send them ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md))."
+msgstr "L'application du téléphone affiche une tâche selon l'usage par sa date et ne prend pas encore de relevé : saisissez-les sur le web, ou laissez Home Assistant les envoyer ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md))."
 
 msgid "Dates are days, with no time of day, so a change to summer or winter time never moves a task. \"Today\" is the day in the time zone of the instance (`TIME_ZONE`, see [Variables](../administration/variables.md))."
 msgstr "Les dates sont des jours, sans heure, donc un passage à l'heure d'été ou d'hiver ne déplace jamais une tâche. « Aujourd'hui » est le jour dans le fuseau horaire de l'instance (`TIME_ZONE`, voir [Variables](../administration/variables.md))."
