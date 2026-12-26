@@ -293,9 +293,18 @@ def update_contractor(actor: AnyUser, contractor: Contractor, **changes: Any) ->
     return contractor
 
 
+def _drop_appointments(occurrences: models.QuerySet[Occurrence]) -> None:
+    """Take back the appointment of the open times of tasks that have no contractor to come."""
+    changelog.update_queryset(
+        occurrences.filter(status__in=OPEN_STATUSES, appointment_on__isnull=False),
+        appointment_on=None,
+    )
+
+
 @transaction.atomic
 def delete_contractor(actor: AnyUser, contractor: Contractor) -> None:
     _require_write(actor, contractor.home)
+    _drop_appointments(Occurrence.objects.filter(task__contractor=contractor))
     changelog.update_queryset(Task.objects.filter(contractor=contractor), contractor=None)
     # The contract of an item loses its provider and keeps its number and its link.
     room_services.clear_contract_contractor(contractor)
@@ -487,6 +496,12 @@ def update_task(
     task.full_clean()
     task.save()
     changelog.record_saved(task, before)
+    if task.contractor_id is None:
+        # An appointment is the day a contractor comes: with none, it has no meaning and the
+        # screen no longer offers the button to take it back.
+        _drop_appointments(Occurrence.objects.filter(task=task))
+        if current is not None:
+            current.appointment_on = None
     if current is None:
         # A task that was done for good comes back when it gets a date or a rule.
         if new_due is not None or task.repeats:

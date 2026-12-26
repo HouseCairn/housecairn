@@ -332,7 +332,7 @@ def message_for(kind: str, title: str, body: str) -> tuple[str, str]:
         "reminder": _("A task is due."),
         "digest": _("Tasks are due."),
         "recap": _("Tasks are late."),
-        "booking": _("An appointment is to book."),
+        "booking": _("An appointment needs booking."),
         "report": _("A problem was reported."),
         "test": _("This device receives your notifications."),
     }

@@ -149,6 +149,27 @@ class TestTaking:
         owner_occurrence.refresh_from_db()
         assert owner_occurrence.taken_by == alice
 
+    def test_the_button_speaks_for_the_holder_only(
+        self,
+        client: Client,
+        alice: User,
+        member: User,
+        alice_home: Home,
+        owner_task: Task,
+        owner_occurrence: Occurrence,
+    ) -> None:
+        # Someone else has it: the button frees the task, it does not say "I let go".
+        services.take(member, owner_occurrence)
+        client.force_login(alice)
+        page = client.get(detail(alice_home, owner_task)).content.decode()
+        assert "Free the task" in page
+        assert "Let go" not in page
+        # Their own task: the button says so.
+        client.force_login(member)
+        page = client.get(detail(alice_home, owner_task)).content.decode()
+        assert "Let go" in page
+        assert "Free the task" not in page
+
     def test_the_row_of_today_names_who_is_on_it(
         self,
         client: Client,
@@ -248,6 +269,34 @@ class TestAppointment:
         services.complete(alice, occurrence)
         with pytest.raises(ValidationError):
             services.set_appointment(alice, occurrence, due_in(3))
+
+    def test_it_is_taken_back_when_the_task_loses_its_contractor(
+        self, alice: User, alice_home: Home, pipes: Contractor
+    ) -> None:
+        occurrence = booked_task(alice, alice_home, pipes)
+        services.set_appointment(alice, occurrence, due_in(10))
+        services.update_task(alice, occurrence.task, contractor=None)
+        occurrence.refresh_from_db()
+        assert occurrence.appointment_on is None
+
+    def test_it_is_taken_back_when_the_contractor_is_deleted(
+        self, alice: User, alice_home: Home, pipes: Contractor
+    ) -> None:
+        occurrence = booked_task(alice, alice_home, pipes)
+        services.set_appointment(alice, occurrence, due_in(10))
+        services.delete_contractor(alice, pipes)
+        occurrence.refresh_from_db()
+        assert occurrence.task.contractor_id is None
+        assert occurrence.appointment_on is None
+
+    def test_a_task_keeping_its_contractor_keeps_the_appointment(
+        self, alice: User, alice_home: Home, pipes: Contractor
+    ) -> None:
+        occurrence = booked_task(alice, alice_home, pipes)
+        services.set_appointment(alice, occurrence, due_in(10))
+        services.update_task(alice, occurrence.task, title="Service the boiler again")
+        occurrence.refresh_from_db()
+        assert occurrence.appointment_on == due_in(10)
 
     def test_it_stays_when_the_task_is_postponed(
         self, alice: User, alice_home: Home, pipes: Contractor

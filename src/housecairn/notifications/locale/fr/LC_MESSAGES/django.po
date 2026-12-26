@@ -119,7 +119,7 @@ msgstr "Des tâches sont à faire."
 msgid "Tasks are late."
 msgstr "Des tâches sont en retard."
 
-msgid "An appointment is to book."
+msgid "An appointment needs booking."
 msgstr "Un rendez-vous est à prendre."
 
 msgid "A problem was reported."

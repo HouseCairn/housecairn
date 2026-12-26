@@ -1273,6 +1273,9 @@ msgstr "%(person)s s'en occupe."
 msgid "Let go"
 msgstr "Je ne m'en occupe plus"
 
+msgid "Free the task"
+msgstr "Libérer la tâche"
+
 msgid "I take care of it"
 msgstr "Je m'en occupe"
 
