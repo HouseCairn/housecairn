@@ -1,0 +1,68 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Connect Home Assistant"
+msgstr "Relier Home Assistant"
+
+msgid "Home Assistant is optional. HouseCairn works fully without it."
+msgstr "Home Assistant est facultatif. HouseCairn fonctionne très bien sans lui."
+
+msgid "Two ways to use them together"
+msgstr "Deux façons de les utiliser ensemble"
+
+msgid "**The Home Assistant app** runs HouseCairn inside Home Assistant and opens it in the sidebar. See the [Home Assistant app](https://github.com/HouseCairn/home-assistant-addons)."
+msgstr "**L'application Home Assistant** fait tourner HouseCairn dans Home Assistant et l'ouvre dans le menu latéral. Voir l'[application Home Assistant](https://github.com/HouseCairn/home-assistant-addons)."
+
+msgid "**The integration**, installed with HACS, shows the tasks of a home as sensors and a to-do list in Home Assistant, and can mark a task done. See the [integration](https://github.com/HouseCairn/home-assistant-housecairn)."
+msgstr "**L'intégration**, installée avec HACS, montre les tâches d'un logement comme des capteurs et une liste de choses à faire dans Home Assistant, et peut marquer une tâche faite. Voir l'[intégration](https://github.com/HouseCairn/home-assistant-housecairn)."
+
+msgid "Give it a token"
+msgstr "Lui donner un jeton"
+
+msgid "The integration needs a token that you create in HouseCairn."
+msgstr "L'intégration a besoin d'un jeton que vous créez dans HouseCairn."
+
+msgid "Open **More**, then **API tokens**, and create a token (see [API tokens](../screens/api-tokens.md))."
+msgstr "Ouvrez **Plus**, puis **Jetons d'API**, et créez un jeton (voir [Jetons d'API](../screens/api-tokens.md))."
+
+msgid "Name it, for example *Home Assistant*, and choose the home it may open."
+msgstr "Donnez-lui un nom, par exemple *Home Assistant*, et choisissez le logement qu'il peut ouvrir."
+
+msgid "Tick **Read** to show the tasks. Add **Write** to mark them done from Home Assistant."
+msgstr "Cochez **Lecture** pour afficher les tâches. Ajoutez **Écriture** pour les marquer faites depuis Home Assistant."
+
+msgid "The token never does more than you. Revoke it on the same page if you stop using it."
+msgstr "Le jeton ne fait jamais plus que vous. Révoquez-le sur la même page si vous ne l'utilisez plus."
+
+msgid "Count by use"
+msgstr "Compter à l'usage"
+
+msgid "A task can come back by use: every 500 hours of a heat pump, for example. An automation of Home Assistant can send the counter of the device to the task, with a token that has **Post events** only. Send a counter that only goes up: a lower value is read as a reset."
+msgstr "Une tâche peut revenir selon l'usage : toutes les 500 heures d'une pompe à chaleur, par exemple. Une automatisation de Home Assistant peut envoyer le compteur de l'appareil à la tâche, avec un jeton qui a **Envoi d'événements** seulement. Envoyez un compteur qui ne fait que monter : une valeur plus basse est lue comme une remise à zéro."
+
+msgid "Reminders"
+msgstr "Rappels"
+
+msgid "Reminders do not go through Home Assistant. See [Be reminded](../guides/notifications.md)."
+msgstr "Les rappels ne passent pas par Home Assistant. Voir [Recevoir les rappels](../guides/notifications.md)."
+
+msgid "More on [integrations](../integrations/index.md)."
+msgstr "Plus sur les [intégrations](../integrations/index.md)."
+

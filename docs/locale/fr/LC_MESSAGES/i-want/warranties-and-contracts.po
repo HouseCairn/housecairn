@@ -1,0 +1,65 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Track warranties and contracts"
+msgstr "Suivre garanties et contrats"
+
+msgid "Each piece of equipment keeps its warranty and its maintenance contract, so you find them when something breaks."
+msgstr "Chaque équipement garde sa garantie et son contrat d'entretien : vous les retrouvez quand quelque chose tombe en panne."
+
+msgid "Add a warranty"
+msgstr "Ajouter une garantie"
+
+msgid "Open the equipment, then **Edit the item**."
+msgstr "Ouvrez l'équipement, puis **Modifier l'équipement**."
+
+msgid "In **Manufacturer's warranty**, give the **Duration** (in months or years) and who gives it: the manufacturer or the shop, with its name."
+msgstr "Dans **Garantie constructeur**, indiquez la **Durée** (en mois ou en années) et qui la donne : le fabricant ou le magasin, avec son nom."
+
+msgid "**Starts on** can stay empty: the purchase date is used. HouseCairn works out the day the warranty ends and shows it."
+msgstr "**Départ le** peut rester vide : la date d'achat est utilisée. HouseCairn calcule le jour où la garantie se termine et l'affiche."
+
+msgid "The page of the equipment then says whether the warranty is still running."
+msgstr "La page de l'équipement dit alors si la garantie court encore."
+
+msgid "Add a maintenance contract"
+msgstr "Ajouter un contrat d'entretien"
+
+msgid "In **Maintenance contract**, choose who services the equipment among your contractors, or add one on the spot. Note the contract number to quote when you call, and a link to the contract if it is online."
+msgstr "Dans **Contrat d'entretien**, choisissez qui entretient l'équipement parmi vos intervenants, ou ajoutez-en un sur place. Notez le numéro de contrat à donner quand vous appelez, et un lien vers le contrat s'il est en ligne."
+
+msgid "See what ends soon"
+msgstr "Voir ce qui se termine bientôt"
+
+msgid "**Warranties ending soon** lists the equipment whose warranty ends within 60 days. It is on the page of all your homes, which is shown when you belong to several homes and choose **All homes**."
+msgstr "**Garanties qui se terminent bientôt** liste les équipements dont la garantie se termine dans les 60 jours. La liste est sur la page de tous vos logements, affichée quand vous avez plusieurs logements et choisissez **Tous les logements**."
+
+msgid "See also"
+msgstr "Voir aussi"
+
+msgid "[Rooms and items](../guides/rooms-and-items.md#add-the-items)"
+msgstr "[Pièces et équipements](../guides/rooms-and-items.md#add-the-items)"
+
+msgid "[Equipment form](../screens/item-form.md)"
+msgstr "[Formulaire d'équipement](../screens/item-form.md)"
+
+msgid "[A contractor](../screens/contractor.md)"
+msgstr "[Un intervenant](../screens/contractor.md)"
+

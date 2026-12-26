@@ -12,6 +12,8 @@ the [task](task.md); **Done** on the right of the row marks it done in one tap,
 for every task, without reloading the page, and a banner at the bottom offers
 **Undo** right after, as on [To do](today.md).
 
+## Tabs and filters
+
 - Two tabs, **Not done** and **Done**, switch between what is to do and the
   [history](history.md): what was done or skipped, the most recent first, with its
   filters and its real cost. With **Not done**, **Filters** keeps the tasks of one room;

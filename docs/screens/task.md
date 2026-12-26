@@ -6,6 +6,8 @@ The link at the top leads back to the screen the task was opened from, and names
 an item, a room, a contractor. Opened from nowhere known, it leads to the
 task list.
 
+## Done, postpone, skip
+
 **The top card** starts with the room and the item (both link to their page, joined by ›) and
 the person it is assigned to, then the title, then the state of the occurrence to do now (late,
 today, the date, postponed), the priority and how the task repeats. **Done** takes the whole
@@ -44,6 +46,8 @@ phone they follow. A section with nothing in it is not shown, to anyone: members
 find what fills it in the fold of the card (**Add photos or files**) or of **What you need**
 (**Add what you need**).
 
+## Reported problem
+
 **Reported problem** appears when the task was made from a report ([Make it a
 task](report.md)). For each report, the most recent first, it gives the date and who
 reported, the text of the report, which opens the [report](report.md), and its photo as a
@@ -52,6 +56,8 @@ without the thumbnail. The photo is served by the same protected address as on t
 a member of the home sees it, nobody else does. Members who may write see every report the
 task was made from; a view-only member sees their own only. The section is absent for a
 task that does not come from a report.
+
+## When and how to do it
 
 **When** gives the rule of repetition, the date, the appointment, the masking delay and the next
 three dates, were each occurrence done on time. For a task by use only, it also gives the use
@@ -69,6 +75,8 @@ first six photos of the item or room the task is linked to, with a link to its s
 they are managed; the section is absent when there is none. Photos of another home are
 never shown.
 
+## What you need
+
 **What you need** lists the stock items the task needs (*1 × Ventilation filter*), what is in
 stock, the unit price of the stock item when it has one, and a label when it is not enough, with
 **Bought** on the line when the home lacks it (the quantity comes into the stock, as on
@@ -77,6 +85,8 @@ changes: **Remove** takes one off, the quantity field changes it and **Add the s
 one. On a phone the quantity field moves
 under the name, which keeps its full width. The choice of the stock item in the add form
 starts on a dash.
+
+## History and cost
 
 **History** lists the occurrences done or skipped, the most recent first, with the
 real cost (*of which stock used* when the closing took stock of value, *as planned, nothing

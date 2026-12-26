@@ -31,7 +31,14 @@ def all_routes() -> list[str]:
 
 
 def pages() -> list[str]:
-    return sorted({*help_links.HELP_PAGES.values(), *help_links.HELP_PREFIXES.values()})
+    values = {*help_links.HELP_PAGES.values(), *help_links.HELP_PREFIXES.values()}
+    return sorted({value.partition("#")[0] for value in values})
+
+
+def anchors() -> list[tuple[str, str]]:
+    """The (page, anchor) pairs of the links that point into a page."""
+    values = {*help_links.HELP_PAGES.values(), *help_links.HELP_PREFIXES.values()}
+    return sorted(tuple(value.split("#", 1)) for value in values if "#" in value)
 
 
 def test_every_route_is_a_screen_with_help_or_declared_otherwise() -> None:
@@ -61,6 +68,21 @@ def test_help_page_has_a_source_page(page: str) -> None:
 def test_help_page_exists_in_the_built_site(prefix: str, page: str) -> None:
     assert BUILT_SITE
     assert (Path(BUILT_SITE) / prefix / page / "index.html").is_file()
+
+
+@pytest.mark.skipif(not BUILT_SITE, reason="HOUSECAIRN_DOCS_SITE is not set")
+@pytest.mark.parametrize(("page", "anchor"), anchors())
+@pytest.mark.parametrize("prefix", sorted(help_links.DOCS_LANGUAGES.values()))
+def test_help_anchor_exists_in_the_built_site(prefix: str, page: str, anchor: str) -> None:
+    assert BUILT_SITE
+    html = (Path(BUILT_SITE) / prefix / page / "index.html").read_text(encoding="utf-8")
+    assert f'id="{anchor}"' in html
+
+
+def test_help_url_keeps_the_anchor() -> None:
+    assert help_links.help_url("tasks:complete", "fr") == (
+        "https://docs.housecairn.app/fr/screens/task/#done-postpone-skip"
+    )
 
 
 def test_help_url_follows_the_language() -> None:

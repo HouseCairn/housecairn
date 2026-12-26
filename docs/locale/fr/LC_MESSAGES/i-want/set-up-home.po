@@ -1,0 +1,56 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Set up my home in 10 minutes"
+msgstr "Préparer mon logement en 10 minutes"
+
+msgid "**Add a home** asks three short questions. Each one can be skipped and opened again later."
+msgstr "**Ajouter un logement** pose trois questions courtes. Chacune peut être passée et rouverte plus tard."
+
+msgid "**What do you call your home?** Give it a name. The currency and the seasons come from your browser; change them in the fold if they are wrong."
+msgstr "**Comment appelez-vous votre logement ?** Donnez-lui un nom. La devise et les saisons viennent de votre navigateur ; modifiez-les dans le volet si elles sont fausses."
+
+msgid "**Which rooms does it have?** Tick the rooms, and say how many bedrooms."
+msgstr "**Quelles pièces a-t-il ?** Cochez les pièces et indiquez le nombre de chambres."
+
+msgid "**What do you have at home?** Tick the common equipment: smoke alarms, boiler, ventilation, gutters and so on. Each one becomes a piece of equipment in its room, with its usual upkeep tasks."
+msgstr "**Qu'avez-vous chez vous ?** Cochez les équipements courants : détecteurs de fumée, chaudière, ventilation, gouttières, etc. Chacun devient un équipement dans sa pièce, avec ses tâches d'entretien habituelles."
+
+msgid "The tasks get a first date, spread over the next two months, so that nothing is late on day one and not everything falls on the same day. A task that comes back less than once a year, such as replacing the smoke alarms, has no date: give it one when you know it."
+msgstr "Les tâches reçoivent une première date, répartie sur les deux mois à venir : rien n'est en retard dès le premier jour et tout ne tombe pas le même jour. Une tâche qui revient moins d'une fois par an, comme le remplacement des détecteurs de fumée, n'a pas de date : donnez-lui-en une quand vous la connaissez."
+
+msgid "You land on **To do**, with your first tasks. Change or delete them like any other task."
+msgstr "Vous arrivez sur **À faire**, avec vos premières tâches. Modifiez-les ou supprimez-les comme n'importe quelle tâche."
+
+msgid "To go further:"
+msgstr "Pour aller plus loin :"
+
+msgid "add equipment that was not in the list with **Add common tasks** ([task library](../screens/task-templates.md));"
+msgstr "ajoutez un équipement absent de la liste avec **Ajouter des tâches courantes** ([bibliothèque de tâches](../screens/task-templates.md)) ;"
+
+msgid "[add rooms and equipment](../guides/rooms-and-items.md) one by one, with brand, model and photos;"
+msgstr "[ajoutez pièces et équipements](../guides/rooms-and-items.md) un par un, avec marque, modèle et photos ;"
+
+msgid "[invite your household](../screens/household.md#invite-someone)."
+msgstr "[invitez votre foyer](../screens/household.md#invite-someone)."
+
+msgid "The details of each step are on [Add a home](../screens/new-home.md)."
+msgstr "Le détail de chaque étape est sur [Ajouter un logement](../screens/new-home.md)."
+

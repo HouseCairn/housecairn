@@ -1,0 +1,68 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Know what to buy"
+msgstr "Savoir quoi racheter"
+
+msgid "The **Stock** screen opens on **To buy**: what to get before you run out."
+msgstr "L'écran **Stock** s'ouvre sur **À racheter** : ce qu'il faut prendre avant d'en manquer."
+
+msgid "What lands on the list"
+msgstr "Ce qui arrive sur la liste"
+
+msgid "A stock item at or below its **threshold**. Set a threshold on each item you want watched."
+msgstr "Un article au seuil ou en dessous. Fixez un seuil sur chaque article à surveiller."
+
+msgid "A stock item that a task due in the next 30 days needs more of than you have. The row says which task."
+msgstr "Un article dont une tâche à faire dans les 30 jours a besoin de plus que vous n'en avez. La ligne dit quelle tâche."
+
+msgid "A stock item you add yourself with **Something to restock**, or with **Add to To buy** on its page."
+msgstr "Un article que vous ajoutez vous-même avec **Un article à racheter**, ou avec **Ajouter à la liste À racheter** sur sa page."
+
+msgid "Each row shows the quantity in stock and how many to get."
+msgstr "Chaque ligne montre la quantité en stock et combien en prendre."
+
+msgid "At the shop"
+msgstr "Au magasin"
+
+msgid "Press **Bought** on a row, with the quantity you bought. It goes into the stock and the item leaves the list. **Undo**, in the banner, takes it back."
+msgstr "Appuyez sur **Acheté** sur une ligne, avec la quantité achetée. Elle entre dans le stock et l'article quitte la liste. **Annuler**, dans le bandeau, reprend l'achat."
+
+msgid "**Share the list** gives the list as text, to copy and send."
+msgstr "**Partager la liste** donne la liste en texte, à copier et envoyer."
+
+msgid "Let the tasks ask for what they need"
+msgstr "Laisser les tâches dire ce qu'il leur faut"
+
+msgid "For the list to be right, say what each task uses. In **What you need**, add the stock items and the quantity. When the task is done, they are taken from the stock, and the list follows. See [Let the tasks use the stock](../guides/stock.md#let-the-tasks-use-the-stock)."
+msgstr "Pour que la liste soit juste, dites ce que chaque tâche utilise. Dans **Il faut**, ajoutez les articles et la quantité. Quand la tâche est faite, ils sont pris dans le stock et la liste suit. Voir [Laisser les tâches utiliser le stock](../guides/stock.md#let-the-tasks-use-the-stock)."
+
+msgid "**To do** also says when a task due within the week lacks stock."
+msgstr "**À faire** dit aussi quand une tâche prévue dans la semaine manque de stock."
+
+msgid "See also"
+msgstr "Voir aussi"
+
+msgid "[Stock and supplies](../guides/stock.md)"
+msgstr "[Stock et fournitures](../guides/stock.md)"
+
+msgid "[Stock screen](../screens/stock.md#to-buy)"
+msgstr "[Écran Stock](../screens/stock.md#to-buy)"
+

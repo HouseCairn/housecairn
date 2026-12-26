@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "I want…"
+msgstr "Je veux…"
+
+msgid "Start from what you want to do. Each line leads to a short page or to the right section of a guide."
+msgstr "Partez de ce que vous voulez faire. Chaque ligne mène à une page courte ou à la bonne section d'un guide."
+
+msgid "Get started"
+msgstr "Démarrer"
+
+msgid "[Try it without installing](try-it.md)"
+msgstr "[Essayer sans installer](try-it.md)"
+
+msgid "[Set up my home in 10 minutes](set-up-home.md)"
+msgstr "[Préparer mon logement en 10 minutes](set-up-home.md)"
+
+msgid "[Find my way around](../getting-started/guide.md): the interactive guide walks through the application on an example home."
+msgstr "[M'y retrouver](../getting-started/guide.md) : le guide interactif parcourt l'application sur un logement d'exemple."
+
+msgid "Every day"
+msgstr "Au quotidien"
+
+msgid "[See what to do today](../guides/today-and-history.md#start-the-day-on-to-do)"
+msgstr "[Voir quoi faire aujourd'hui](../guides/today-and-history.md#start-the-day-on-to-do)"
+
+msgid "[Mark a task done, or undo](../guides/tasks-and-recurrence.md#done-in-one-tap), and [postpone it or skip this time](../screens/task.md#done-postpone-skip)"
+msgstr "[Marquer fait, ou annuler](../guides/tasks-and-recurrence.md#done-in-one-tap), et [reporter ou passer cette fois](../screens/task.md#done-postpone-skip)"
+
+msgid "[Make a task come back](../guides/tasks-and-recurrence.md#how-a-task-repeats)"
+msgstr "[Faire revenir une tâche](../guides/tasks-and-recurrence.md#how-a-task-repeats)"
+
+msgid "[Be reminded](../guides/notifications.md)"
+msgstr "[Recevoir les rappels](../guides/notifications.md)"
+
+msgid "[Find when it was last done](../guides/today-and-history.md#remember-what-was-done)"
+msgstr "[Retrouver quand ça a été fait](../guides/today-and-history.md#remember-what-was-done)"
+
+msgid "The home"
+msgstr "Le logement"
+
+msgid "[Add rooms and equipment](../guides/rooms-and-items.md#add-the-rooms)"
+msgstr "[Ajouter pièces et équipements](../guides/rooms-and-items.md#add-the-rooms)"
+
+msgid "[Keep the paint and what is behind the walls](../guides/rooms-and-items.md#write-down-the-room-memory)"
+msgstr "[Garder la peinture et ce qu'il y a derrière les murs](../guides/rooms-and-items.md#write-down-the-room-memory)"
+
+msgid "[Track warranties and contracts](warranties-and-contracts.md)"
+msgstr "[Suivre garanties et contrats](warranties-and-contracts.md)"
+
+msgid "[Label things with QR codes](../guides/qr-labels.md#print-stickers)"
+msgstr "[Étiqueter avec des QR](../guides/qr-labels.md#print-stickers)"
+
+msgid "Buy"
+msgstr "Acheter"
+
+msgid "[Know what to buy](what-to-buy.md)"
+msgstr "[Savoir quoi racheter](what-to-buy.md)"
+
+msgid "[Note what a task needs](../guides/stock.md#let-the-tasks-use-the-stock)"
+msgstr "[Noter ce qu'il faut pour une tâche](../guides/stock.md#let-the-tasks-use-the-stock)"
+
+msgid "Share"
+msgstr "Partager"
+
+msgid "[Invite my household](../screens/household.md#invite-someone)"
+msgstr "[Inviter mon foyer](../screens/household.md#invite-someone)"
+
+msgid "[Report a problem](../guides/qr-labels.md#report-a-problem)"
+msgstr "[Signaler un problème](../guides/qr-labels.md#report-a-problem)"
+
+msgid "[See tasks in my calendar](../guides/calendar.md)"
+msgstr "[Voir mes tâches dans mon agenda](../guides/calendar.md)"
+
+msgid "Projects and costs"
+msgstr "Projets et coûts"
+
+msgid "[Know what upkeep costs](../guides/budget.md#planned-committed-paid-left)"
+msgstr "[Savoir ce que coûte l'entretien](../guides/budget.md#planned-committed-paid-left)"
+
+msgid "[Plan works with quotes](../guides/projects.md)"
+msgstr "[Préparer des travaux avec devis](../guides/projects.md)"
+
+msgid "[Set a yearly budget](../guides/budget.md#the-yearly-budget-years-and-the-last-12-months)"
+msgstr "[Fixer un budget de l'année](../guides/budget.md#the-yearly-budget-years-and-the-last-12-months)"
+
+msgid "On my phone"
+msgstr "Sur mon téléphone"
+
+msgid "[Use HouseCairn on my phone](../getting-started/phone.md)"
+msgstr "[Utiliser HouseCairn sur mon téléphone](../getting-started/phone.md)"
+
+msgid "Host it"
+msgstr "Héberger"
+
+msgid "[Install on my server](../getting-started/install.md)"
+msgstr "[Installer sur mon serveur](../getting-started/install.md)"
+
+msgid "[Back up](../administration/backup.md) and [update](../administration/update.md)"
+msgstr "[Sauvegarder](../administration/backup.md) et [mettre à jour](../administration/update.md)"
+
+msgid "[Connect Home Assistant](home-assistant.md)"
+msgstr "[Relier Home Assistant](home-assistant.md)"
+

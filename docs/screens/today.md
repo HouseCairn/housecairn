@@ -19,6 +19,8 @@ On a computer, a second column stands beside the tasks: the projects going on (t
 each with its room, how many of its tasks are done and a bar, and its planned amount) and the first six rooms of the [home](rooms.md), as tiles. A phone shows
 the tasks only.
 
+## Sections
+
 The page is made of sections, in this order:
 
 - **Overdue**: the arrears, oldest first, whatever the layout you chose. They are
@@ -32,6 +34,8 @@ The page is made of sections, in this order:
   have no date. Any other task with no date is not on this page: find it in **All**, or
   give it a date. When nothing else is to do, the page says how many tasks have no date and
   offers **Plan them**.
+
+## Mark a task done
 
 Each row shows the task, its room and item, and its state; a repeated task also says how
 often it comes back (*every 6 months*). A task made from a report that has a photo also carries a
@@ -47,6 +51,8 @@ refused before doing anything (a refusal such as the security check, or a sessio
 ended); after a server error, a lost connection or a delay with no answer, the server may
 have done the work, so it says to reload the page to see whether it was saved.
 A row opens the [task](task.md).
+
+## Tabs and shortcuts
 
 - The **tabs** after the lists switch between the three views of the To do section:
   **To do**, **All** (the [task list](tasks.md)) and **Calendar** (the

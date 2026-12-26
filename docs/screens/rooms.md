@@ -10,11 +10,15 @@ the navigation keeps **Home** marked on all of them, and the row of four heads e
 name, its state and its next task; a tile opens the [room](room.md). On a computer the tiles fill
 the width of the screen (five or six a row). The [stock](stock.md) has its own entry in the navigation.
 
+## Tiles
+
 The state of a tile comes from the open tasks of the room that have a date: **N overdue** in red
 when one is past its date, **Soon** when the nearest falls within seven days, **Up to date** when
 it is further away. A room with no dated task counts as up to date and says **Nothing planned**.
 **Next:** gives the title and the date of the nearest one. Tasks of a retired item,
 and tasks hidden until a later day, are not counted.
+
+## Add, reorder, search
 
 - **Add a room** opens the [room form](room-form.md). Only the name is
   required.

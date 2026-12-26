@@ -24,6 +24,9 @@ msgstr "Pièce"
 msgid "One room, at `/h/<home id>/rooms/<room id>/`. The address stays the same when the room is renamed or reordered, so it can be printed on a label."
 msgstr "Une pièce, sur `/h/<home id>/rooms/<room id>/`. L'adresse reste la même quand la pièce est renommée ou déplacée dans la liste : on peut donc l'imprimer sur une étiquette."
 
+msgid "What the page shows"
+msgstr "Ce que montre la page"
+
 msgid "The title carries the icon of the type of room. The page shows what is to do first, then what describes the room, then its photos. A block with nothing in it is not shown, and there is one button on the page, **Add a task here**: the other actions that fill the room are under **More actions**, a fold at the end of the left column. On a computer the page has two columns: the tasks, the equipment and the photos on the left; the paint and coverings, the stock, the costs and the description of the room on the right. On a phone the right column follows the left one. The parts, in this order:"
 msgstr "Le titre porte l'icône du type de pièce. La page montre d'abord ce qui est à faire, puis ce qui décrit la pièce, puis ses photos. Un bloc vide ne s'affiche pas, et il n'y a qu'un bouton sur la page, **Ajouter une tâche ici** : les autres actions qui remplissent la pièce sont sous **Autres actions**, un repli en bas de la colonne de gauche. Sur ordinateur, la page a deux colonnes : les tâches, les équipements et les photos à gauche ; la peinture et les revêtements, le stock, les coûts et la description de la pièce à droite. Sur téléphone, la colonne de droite suit celle de gauche. Les parties, dans cet ordre :"
 
@@ -51,6 +54,9 @@ msgstr "**Coûts de la pièce** (plus bas) ;"
 msgid "last, the **type** and the **notes** of the room."
 msgstr "enfin, le **type** et les **notes** de la pièce."
 
+msgid "Delete a room"
+msgstr "Supprimer une pièce"
+
 msgid "**Delete the room** (in the edit form) asks for confirmation. Deleting a room also deletes its items and their photos; they disappear from every screen and from the API."
 msgstr "**Supprimer la pièce** (dans le formulaire de modification) demande confirmation. Supprimer une pièce supprime aussi ses éléments et leurs photos ; ils disparaissent de tous les écrans et de l'API."
 
@@ -59,6 +65,9 @@ msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cette pièce ; **
 
 msgid "The link at the top leads back to the screen the room was opened from, and to the list of rooms otherwise. A task or an item added from this page comes back to it."
 msgstr "Le lien du haut ramène à l'écran d'où la pièce a été ouverte, et à la liste des pièces sinon. Une tâche ou un élément ajouté depuis cette page y revient."
+
+msgid "Costs of the room"
+msgstr "Coûts de la pièce"
 
 msgid "**Costs of the room**, in the right column (at the bottom on a phone), shows, when there is something to count, what is planned for the room this year and what is used of it: its share of the projects counted this year, and the upkeep of its tasks. **See the costs** opens the [costs of the room](budget-rooms.md#budget-of-one-room), whose link at the top comes back here."
 msgstr "Les **coûts de la pièce**, dans la colonne de droite (en bas sur téléphone), montrent, quand il y a quelque chose à compter, ce qui est prévu pour la pièce cette année et ce qui en est utilisé : sa part des projets comptés cette année, et l'entretien de ses tâches. **Voir les coûts** ouvre les [coûts de la pièce](budget-rooms.md#budget-of-one-room), dont le lien du haut revient ici."

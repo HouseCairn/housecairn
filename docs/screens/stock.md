@@ -8,6 +8,8 @@ of **All stock** shows the name of the item, its current quantity with its unit 
 stored; a **To buy** label appears when the quantity has fallen to the threshold or below. A row
 opens the [stock item](stock-item.md).
 
+## To buy
+
 - **To buy** opens the page. It lists what is to buy, with why: the item is **running low**
   (at or below its threshold), a task due within 30 days **needs** more than there is
   (*For “Change the filter”, 14 Jan*), or it was **added by hand**. Running low comes first,
@@ -29,6 +31,8 @@ opens the [stock item](stock-item.md).
   items only, never a shopping list of free text. The section is hidden while you search or
   filter, and when the home has no stock item yet. View-only members see the list and none of the
   buttons.
+## All stock and search
+
 - **All stock**, below, is the list of every item; the **+** at the end of a row puts the item on
   To buy (hidden for an item already there). **Add a stock item** opens the [stock item form](stock-item-form.md). Only the
   name is required.

@@ -2,10 +2,14 @@
 
 One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`.
 
+## Quantity and To buy
+
 - **The quantity** at the top is the sum of the movements below; it is stored
   nowhere else. A **To buy** label shows when it is at or below the threshold or was added to To buy by hand;
   **Add to To buy** (for members who may write) puts it there, and the next entry in stock takes it off. The
   **Unit price** is shown with the threshold when there is one.
+## Record a movement
+
 - **Record a movement** takes a quantity, a date (today by default) and a note, then
   one button: **Add to stock** (an entry), **Take from stock** (an exit) or **Set the
   count** (an inventory: you state what you counted on the shelf and the stock is
@@ -16,6 +20,8 @@ One item of the [stock](stock.md), at `/h/<home id>/stock/<item id>/`.
 - **Compatible items** lists the equipment or surfaces of the home this fits; each
   one opens its [item page](item.md). The link can also be made and removed from the item
   page, in its **Stock items** section.
+## Suppliers
+
 - **Suppliers** lists where to buy it: name, supplier reference, purchase link and
   the last price paid, in the currency of the home. **Add a supplier** and **Edit
   the supplier** open the [supplier form](supplier-form.md). The purchase link is a
