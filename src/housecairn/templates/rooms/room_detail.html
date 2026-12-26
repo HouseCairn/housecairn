@@ -16,7 +16,7 @@
     </div>
   </section>
 
-  {# What is to do first, then what describes the room, then its papers, then its history (docs/adr/0050). #}
+  {# What is to do first, then what describes the room, then its photos (docs/screens/room.md). #}
   {% open_occurrences_for room as task_rows %}
   {% if task_rows or can_write %}
     <h2>{% translate "To do here" %}</h2>
@@ -128,6 +128,7 @@
     </ul>
   {% endif %}
 
+  {% if photos or categories or can_write %}
   <h2>{% translate "Photos" %}</h2>
   {% if categories %}
     <nav class="chips" aria-label="{% translate 'Photo categories' %}">
@@ -143,10 +144,12 @@
   {% elif category %}
     <p class="empty">{% translate "No photo in this category." %}</p>
   {% endif %}
+  {% if not photos and not categories %}
+    <p class="empty">{% translate "No photo yet." %}</p>
+  {% endif %}
   {% if can_write %}
     <a class="button button-secondary button-block" href="{% url 'rooms:room-photo-add' home_id=home.id room_id=room.id %}">{% translate "Add a photo" %}</a>
-  {% elif not categories %}
-    <p class="empty">{% translate "No photo yet." %}</p>
+  {% endif %}
   {% endif %}
 
   {% load budget_extras %}{% room_budget room %}

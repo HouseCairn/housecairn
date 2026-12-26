@@ -13,8 +13,9 @@ The parts, in this order:
 - **To do here**: the open tasks of the room, oldest date first, with **Add a task** and
   **Add common tasks**, which opens the [library of templates](task-templates.md) with this
   room already chosen;
-- **Projects**: the [projects](project.md) that concern the room, the ones going on first,
-  each with its status;
+- **Projects**: the [projects](project.md) that concern the room and are still to do (going
+  on, planned or an idea; the finished and the abandoned ones are left out), the ones going
+  on first, each with its status;
 - **Items** in the room, with **Add an item**;
 - **Paint and coverings**: paint (colour, brand, reference, batch, and the tin left over
   with its quantity and place, from the [stock](stock.md)), floor and wall coverings and

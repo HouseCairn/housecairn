@@ -1229,11 +1229,11 @@ msgstr "Toutes les photos de l'équipement"
 msgid "All photos of the room"
 msgstr "Toutes les photos de la pièce"
 
-msgid "Add photos or files"
-msgstr "Ajouter des photos ou des fichiers"
-
 msgid "No file yet."
 msgstr "Pas encore de fichier."
+
+msgid "Add photos or files"
+msgstr "Ajouter des photos ou des fichiers"
 
 msgid "History"
 msgstr "Historique"

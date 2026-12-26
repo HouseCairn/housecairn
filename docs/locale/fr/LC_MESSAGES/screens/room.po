@@ -33,8 +33,8 @@ msgstr "le **type** et les **notes** de la pièce, puis une rangée d'actions, c
 msgid "**To do here**: the open tasks of the room, oldest date first, with **Add a task** and **Add common tasks**, which opens the [library of templates](task-templates.md) with this room already chosen;"
 msgstr "**À faire ici** : les tâches ouvertes de la pièce, la date la plus ancienne d'abord, avec **Ajouter une tâche** et **Ajouter des tâches courantes**, qui ouvre la [bibliothèque de tâches courantes](task-templates.md) avec cette pièce déjà choisie ;"
 
-msgid "**Projects**: the [projects](project.md) that concern the room, the ones going on first, each with its status;"
-msgstr "**Projets** : les [projets](project.md) qui concernent la pièce, ceux en cours d'abord, chacun avec son état ;"
+msgid "**Projects**: the [projects](project.md) that concern the room and are still to do (going on, planned or an idea; the finished and the abandoned ones are left out), the ones going on first, each with its status;"
+msgstr "**Projets** : les [projets](project.md) qui concernent la pièce et restent à faire (en cours, prévus ou à l'état d'idée ; les terminés et les abandonnés n'y figurent pas), ceux en cours d'abord, chacun avec son état ;"
 
 msgid "**Items** in the room, with **Add an item**;"
 msgstr "les **équipements** de la pièce, avec **Ajouter un équipement** ;"

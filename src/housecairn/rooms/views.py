@@ -26,6 +26,7 @@ from housecairn.homes import services as home_services
 from housecairn.homes.models import Home
 from housecairn.homes.scoping import WebHomeScopedMixin
 from housecairn.projects import services as project_services
+from housecairn.projects.models import ACTIVE_STATUSES
 from housecairn.rooms import conf, forms, services
 from housecairn.rooms.files import photo_response
 from housecairn.rooms.models import BEHIND_WALLS_HELP, Item, Photo, PhotoCategory, Room
@@ -164,7 +165,11 @@ class RoomDetailView(HomeRoomsMixin, TemplateView):
             **self.page(
                 room=room,
                 items=room.items.order_by("name", "id"),
-                projects=list(project_services.search_projects(self.home, room=room.id)[:20]),
+                projects=list(
+                    project_services.search_projects(self.home, room=room.id).filter(
+                        status__in=ACTIVE_STATUSES
+                    )[:20]
+                ),
                 photos=photos,
                 category=chosen,
                 categories=[
@@ -376,9 +381,9 @@ class ItemDetailView(HomeRoomsMixin, TemplateView):
         oldest = rows.last()
         if total.with_cost and oldest is not None:
             closed_on = oldest.closed_on  # type: ignore[attr-defined]
-            years = (timezone.localdate() - closed_on).days // 365
-            if years >= 1:
-                per_year = (total.total / years).quantize(tasks_costs.CENT)
+            days = (timezone.localdate() - closed_on).days
+            if days >= 365:
+                per_year = (total.total * 365 / days).quantize(tasks_costs.CENT)
         return {"journal": journal, "journal_cost": total, "journal_per_year": per_year}
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:

@@ -29,8 +29,9 @@ above its title, with **Take out** for members who may write.
 
 The sections follow one order: what is to do (the card, the **Reported problem**, **When**,
 **What you need**), then what describes the task (**How to do it**, **Details**, the cost),
-then its photos and files, then its **History**. A section with nothing in it is not shown,
-except **What you need** and **Photos and files**, which carry the button that fills them.
+then its photos and files, then its **History**. A section with nothing in it is not shown to
+a view-only member. Members who may write keep **What you need** and **Photos and files**
+with their empty sentence and the button that fills them.
 
 **Reported problem** appears when the task was made from a report ([Make it a
 task](report.md)). For each report, the most recent first, it gives the date and who

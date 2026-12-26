@@ -191,14 +191,14 @@ class TestItemPage:
         frame = photos.index('<p class="empty">No photo yet.</p>')
         assert frame < photos.index("Add a photo")
 
-    def test_a_reader_sees_the_frame_without_the_action(
+    def test_a_reader_sees_no_empty_photo_block(
         self, client: Client, reader: User, owner_item: Item
     ) -> None:
         client.force_login(reader)
-        photos = client.get(self.page(owner_item)).text.split("<h2>Photos</h2>", 1)[1]
-        photos = photos.split("<h2>", 1)[0]
-        assert '<p class="empty">No photo yet.</p>' in photos
-        assert "Add a photo" not in photos
+        html = client.get(self.page(owner_item)).text
+        assert "<h2>Photos</h2>" not in html
+        assert "No photo yet." not in html
+        assert "Add a photo" not in html
 
 
 class TestPlannedOnBudgetLines:

@@ -2,6 +2,7 @@
 
 import datetime
 import re
+from decimal import Decimal
 
 import pytest
 from django.test import Client
@@ -67,8 +68,34 @@ class TestRoomSheet:
     ) -> None:
         client.force_login(reader)
         page = client.get(room_page(alice_home, owner_room)).text
-        for gone in ("To do here", "Items", "Paint and coverings", "Stock"):
+        for gone in ("To do here", "Items", "Paint and coverings", "Stock", "Photos"):
             assert gone not in headings(page)
+        assert "No photo yet." not in page
+
+    def test_a_member_keeps_the_empty_photo_block(
+        self, signed_in: Client, alice_home: Home, owner_room: Room
+    ) -> None:
+        page = signed_in.get(room_page(alice_home, owner_room)).text
+        assert "Photos" in headings(page)
+        assert "No photo yet." in page
+        assert "Add a photo" in page
+
+    def test_only_the_projects_still_to_do_are_listed(
+        self, signed_in: Client, alice: User, alice_home: Home, owner_room: Room
+    ) -> None:
+        for title, status in (
+            ("Going on", "in_progress"),
+            ("Finished one", "done"),
+            ("Dropped one", "abandoned"),
+        ):
+            project = project_services.create_project(
+                alice, alice_home, title=title, rooms=[owner_room]
+            )
+            project_services.update_project(alice, project, status=status)
+        page = signed_in.get(room_page(alice_home, owner_room)).text
+        assert "Going on" in page
+        assert "Finished one" not in page
+        assert "Dropped one" not in page
 
     def test_a_member_keeps_the_buttons_of_an_empty_block(
         self, signed_in: Client, alice_home: Home, owner_room: Room
@@ -116,6 +143,40 @@ class TestItemSheet:
         page = signed_in.get(item_page(alice_home, owner_item)).text
         assert "a year" in page.split("<h2>History</h2>", 1)[1]
 
+    @pytest.mark.parametrize(("days", "expected"), [(730, "50.00"), (400, "91.25")])
+    def test_the_yearly_average_divides_by_the_real_time_span(
+        self,
+        signed_in: Client,
+        alice: User,
+        alice_home: Home,
+        owner_item: Item,
+        owner_task: Task,
+        days: int,
+        expected: str,
+    ) -> None:
+        occurrence = task_services.open_occurrence_of(owner_task)
+        assert occurrence is not None
+        long_ago = datetime.date.today() - datetime.timedelta(days=days)
+        task_services.complete(alice, occurrence, on=long_ago, actual_cost=100)  # type: ignore[arg-type]
+        response = signed_in.get(item_page(alice_home, owner_item))
+        assert response.context["journal_per_year"] == Decimal(expected)
+
+    def test_a_reader_sees_no_empty_photo_block(
+        self, client: Client, reader: User, alice_home: Home, owner_item: Item
+    ) -> None:
+        client.force_login(reader)
+        page = client.get(item_page(alice_home, owner_item)).text
+        assert "Photos" not in headings(page)
+        assert "No photo yet." not in page
+
+    def test_a_member_keeps_the_empty_photo_block(
+        self, signed_in: Client, alice_home: Home, owner_item: Item
+    ) -> None:
+        page = signed_in.get(item_page(alice_home, owner_item)).text
+        assert "Photos" in headings(page)
+        assert "No photo yet." in page
+        assert "Add a photo" in page
+
     def test_the_history_of_another_item_is_not_shown(
         self,
         signed_in: Client,
@@ -143,6 +204,32 @@ class TestTaskSheet:
         ).text
         assert page.index("Part of the project") < page.index("<h1>")
         assert "Repaint the living room" in page
+
+    def test_a_reader_sees_no_empty_block(
+        self, client: Client, reader: User, alice_home: Home, owner_task: Task
+    ) -> None:
+        client.force_login(reader)
+        page = client.get(
+            reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
+        ).text
+        shown = headings(page)
+        assert "What you need" not in shown
+        assert "Photos and files" not in shown
+        assert "Nothing needed." not in page
+        assert "No file yet." not in page
+
+    def test_a_member_keeps_the_empty_blocks_and_their_buttons(
+        self, signed_in: Client, alice_home: Home, owner_task: Task
+    ) -> None:
+        page = signed_in.get(
+            reverse("tasks:detail", kwargs={"home_id": alice_home.id, "task_id": owner_task.id})
+        ).text
+        shown = headings(page)
+        assert "What you need" in shown
+        assert "Photos and files" in shown
+        assert "Nothing needed." in page
+        assert "No file yet." in page
+        assert "Add photos or files" in page
 
     def test_what_you_need_comes_before_how_to_do_it(
         self, signed_in: Client, alice: User, alice_home: Home, owner_task: Task

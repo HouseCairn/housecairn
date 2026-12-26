@@ -110,17 +110,19 @@
     </ul>
   {% endif %}
 
-  <h2>{% translate "Photos" %}</h2>
-  {% if photos %}
-    {% include "rooms/_photos.html" with photos=photos label=item.name %}
-  {% else %}
-    <p class="empty">{% translate "No photo yet." %}</p>
-  {% endif %}
-  {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url 'rooms:item-photo-add' home_id=home.id item_id=item.id %}">{% translate "Add a photo" %}</a>
+  {% if photos or can_write %}
+    <h2>{% translate "Photos" %}</h2>
+    {% if photos %}
+      {% include "rooms/_photos.html" with photos=photos label=item.name %}
+    {% else %}
+      <p class="empty">{% translate "No photo yet." %}</p>
+    {% endif %}
+    {% if can_write %}
+      <a class="button button-secondary button-block" href="{% url 'rooms:item-photo-add' home_id=home.id item_id=item.id %}">{% translate "Add a photo" %}</a>
+    {% endif %}
   {% endif %}
 
-  {# Done on this item, most recent first, with the real cost of each (docs/adr/0050). #}
+  {# Done on this item, most recent first, with the real cost of each (docs/screens/item.md). #}
   {% if journal %}
     <h2>{% translate "History" %}</h2>
     <p class="history-total">

@@ -69,8 +69,10 @@
     </dl>
   </section>
 
-  <h2>{% translate "What you need" %}</h2>
-  {% include "tasks/_materials.html" %}
+  {% if materials or can_write %}
+    <h2>{% translate "What you need" %}</h2>
+    {% include "tasks/_materials.html" %}
+  {% endif %}
 
   {% if task.procedure %}
     <h2>{% translate "How to do it" %}</h2>
@@ -99,12 +101,15 @@
     <p class="small"><a href="{% if place_is_item %}{% url_with_next 'rooms:item-detail' home_id=home.id item_id=place.id %}{% else %}{% url_with_next 'rooms:detail' home_id=home.id room_id=place.id %}{% endif %}">{% if place_is_item %}{% translate "All photos of the item" %}{% else %}{% translate "All photos of the room" %}{% endif %}</a></p>
   {% endif %}
 
-  <h2>{% translate "Photos and files" %}</h2>
-  {% include "tasks/_attachments.html" %}
-  {% if can_write %}
-    <a class="button button-secondary button-block" href="{% url_with_next 'tasks:attachment-add' home_id=home.id task_id=task.id %}">{% translate "Add photos or files" %}</a>
-  {% elif not images and not documents %}
-    <p class="empty">{% translate "No file yet." %}</p>
+  {% if images or documents or can_write %}
+    <h2>{% translate "Photos and files" %}</h2>
+    {% include "tasks/_attachments.html" %}
+    {% if not images and not documents %}
+      <p class="empty">{% translate "No file yet." %}</p>
+    {% endif %}
+    {% if can_write %}
+      <a class="button button-secondary button-block" href="{% url_with_next 'tasks:attachment-add' home_id=home.id task_id=task.id %}">{% translate "Add photos or files" %}</a>
+    {% endif %}
   {% endif %}
 
   {% if history %}
