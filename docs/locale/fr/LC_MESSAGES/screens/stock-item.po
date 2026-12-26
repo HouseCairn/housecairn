@@ -45,15 +45,14 @@ msgstr "**L'historique** liste les mouvements, le plus récent en premier."
 msgid "**The photo of the label** is shown when there is one. Its address, `/h/<home id>/stock/<item id>/label/`, opens for the members of the home only."
 msgstr "**La photo de l'étiquette** s'affiche s'il y en a une. Son adresse, `/h/<id du logement>/stock/<id de l'article>/label/`, ne s'ouvre que pour les membres du logement."
 
-#, fuzzy
 msgid "**Edit the stock item**, in the **More actions** fold, opens the [form](stock-item-form.md), where **Delete the stock item** asks for confirmation and removes the item, its suppliers and its movements from the screens and the API."
-msgstr "**Modifier l'article** ouvre le [formulaire](stock-item-form.md), où **Supprimer l'article** demande confirmation et retire l'article, ses fournisseurs et ses mouvements des écrans et de l'API."
+msgstr "**Modifier l'article**, dans le repli **Autres actions**, ouvre le [formulaire](stock-item-form.md), où **Supprimer l'article** demande confirmation et retire l'article, ses fournisseurs et ses mouvements des écrans et de l'API."
 
 msgid "**QR label** opens the [label](qr-label.md) of this stock item; **Make a QR label** makes it when there is none, for members who may write. View-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with this stock item as the place; every member sees it, view-only members included."
 msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet article ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en consultation voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec cet article comme lieu ; chaque membre le voit, membres en consultation compris."
 
 msgid "A block with nothing in it (compatible items, suppliers, movements) is not drawn; **Add a supplier** is a plain link. On a computer the quantity and the movement are the left column, the rest the right one. View-only members see everything and none of the buttons that change it."
-msgstr ""
+msgstr "Un bloc sans contenu (équipements compatibles, fournisseurs, mouvements) n'est pas dessiné ; **Ajouter un fournisseur** est un simple lien. Sur ordinateur, la quantité et le mouvement forment la colonne de gauche, le reste celle de droite. Les membres en lecture seule voient tout et aucun des boutons qui modifient."
 
 msgid "The link at the top leads back to the screen the stock item was opened from (a room, an item, a task, the stock), and to the stock otherwise. Recording a movement brings you back to the same place on the page, and the link at the top still leads to that screen. Deleting the stock item leads back to that screen too, or to the stock when it was the stock item itself."
 msgstr "Le lien du haut ramène à l'écran d'où l'article a été ouvert (une pièce, un élément, une tâche, le stock), et au stock sinon. Enregistrer un mouvement vous ramène au même endroit de la page, et le lien du haut mène toujours à cet écran. Supprimer l'article ramène aussi à cet écran, ou au stock quand c'était l'article lui-même."
