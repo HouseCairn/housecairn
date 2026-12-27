@@ -254,7 +254,7 @@ msgid "warranty ends on"
 msgstr "fin de garantie"
 
 msgid "maintenance contract: provider"
-msgstr "contrat d'entretien : prestataire"
+msgstr "contrat d'entretien : intervenant"
 
 msgid "Who services it, from the contractors of the home. Example: Acme Heating."
 msgstr "Qui l'entretient, parmi les intervenants du logement. Exemple : Acme Chauffage."

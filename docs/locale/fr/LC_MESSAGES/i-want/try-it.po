@@ -1,0 +1,44 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Try it without installing"
+msgstr "Essayer sans installer"
+
+msgid "A demonstration server lets you look around before you install anything. Nothing you enter there is kept: it goes back to the same state every night."
+msgstr "Un serveur de démonstration permet de tout regarder avant d'installer quoi que ce soit. Rien de ce que vous y saisissez n'est gardé : il revient au même état chaque nuit."
+
+msgid "Open <https://demo.housecairn.app>."
+msgstr "Ouvrez <https://demo.housecairn.app>."
+
+msgid "Sign in with `user@example.com` and the password `housecairn-demo`."
+msgstr "Connectez-vous avec `user@example.com` et le mot de passe `housecairn-demo`."
+
+msgid "Look at **To do**, then the rooms under **Home** and the **Stock**."
+msgstr "Regardez **À faire**, puis les pièces sous **Maison** et le **Stock**."
+
+msgid "The home is fictional, and its dates move with the day, so there is always something late, due and coming. The account is a member of the household: it can add and change things. The demonstration sends no email and no reminder."
+msgstr "Le logement est fictif et ses dates suivent le jour : il y a toujours une tâche en retard, une à faire et une à venir. Le compte est membre du foyer : il peut ajouter et modifier. La démonstration n'envoie ni mail ni rappel."
+
+msgid "Prefer a walk with explanations? The [guide](../getting-started/guide.md) does the same on an example home of your own server."
+msgstr "Vous préférez une visite expliquée ? Le [guide](../getting-started/guide.md) fait la même chose sur un logement d'exemple de votre propre serveur."
+
+msgid "When you are ready, [install HouseCairn on your server](../getting-started/install.md)."
+msgstr "Quand vous êtes prêt, [installez HouseCairn sur votre serveur](../getting-started/install.md)."
+

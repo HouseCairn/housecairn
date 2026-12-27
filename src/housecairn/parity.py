@@ -109,6 +109,9 @@ PARITY: dict[str, tuple[str, ...]] = {
     "tasks:undo": ("api-v1:home-occurrence-undo",),
     "tasks:skip": ("api-v1:home-occurrence-skip",),
     "tasks:postpone": ("api-v1:home-occurrence-postpone",),
+    # The Undo of a postponement puts back the date, status and first date; a client puts a
+    # date back by postponing again (to today or later: a date in the past is not accepted).
+    "tasks:unpostpone": ("api-v1:home-occurrence-postpone",),
     # Taking a task in charge and the appointment of a contractor (docs/adr/0110).
     "tasks:take": ("api-v1:home-occurrence-take",),
     "tasks:release": ("api-v1:home-occurrence-release",),

@@ -32,6 +32,6 @@ closing the tasks; an entry without a cost is not counted.
 
 ## For scripts
 
-The [API](../api/index.md) has the same three views: `GET /api/v1/me/home/`,
+Scripts read the same three views through the [API](../api/index.md): `GET /api/v1/me/home/`,
 `GET /api/v1/homes/<home id>/today/` and the occurrences with `ordering=recent`.
 `GET`/`PATCH /api/v1/me/display-preferences/` reads and changes the layout.

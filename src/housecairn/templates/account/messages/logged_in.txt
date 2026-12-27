@@ -1,0 +1,1 @@
+{% load i18n people %}{% person user as name %}{% blocktranslate trimmed %}Welcome, {{ name }}.{% endblocktranslate %}

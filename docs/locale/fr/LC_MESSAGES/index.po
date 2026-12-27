@@ -57,6 +57,12 @@ msgstr "[Démarrer](getting-started/index.md)"
 msgid "Install HouseCairn with Docker Compose and sign in for the first time."
 msgstr "Installer HouseCairn avec Docker Compose et se connecter pour la première fois."
 
+msgid "[I want…](i-want/index.md)"
+msgstr "[Je veux…](i-want/index.md)"
+
+msgid "Start from what you want to do: try it, set up your home, know what to buy."
+msgstr "Partez de ce que vous voulez faire : essayer, préparer votre logement, savoir quoi racheter."
+
 msgid "[Guides](guides/index.md)"
 msgstr "[Guides](guides/index.md)"
 

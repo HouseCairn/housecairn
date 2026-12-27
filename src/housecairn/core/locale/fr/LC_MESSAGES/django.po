@@ -196,8 +196,8 @@ msgstr "Essayer un logement d'exemple"
 msgid "API documentation"
 msgstr "Documentation de l'API"
 
-msgid "OpenAPI schema and test interface"
-msgstr "Schéma OpenAPI et interface de test"
+msgid "For developers"
+msgstr "Pour les développeurs"
 
 msgid "Beta on your iPhone"
 msgstr "Bêta sur votre iPhone"
@@ -380,7 +380,7 @@ msgstr "Réglages"
 
 msgctxt "tab"
 msgid "Sign-in providers"
-msgstr "SSO"
+msgstr "Accès"
 
 msgid "Instance activity log"
 msgstr "Journal d'activité de l'instance"
@@ -405,6 +405,9 @@ msgstr "Retour à l'accueil"
 
 msgid "Access denied"
 msgstr "Accès refusé"
+
+msgid "You can view this home but not change it. Ask a manager of the home."
+msgstr "Vous pouvez consulter ce logement, pas le modifier. Demandez à un gestionnaire."
 
 msgid "You do not have permission to see this page."
 msgstr "Vous n'avez pas le droit de voir cette page."
@@ -470,6 +473,10 @@ msgstr "Pas encore de compte ?"
 
 msgid "Create an account"
 msgstr "Créer un compte"
+
+#, python-format
+msgid "Welcome, %(name)s."
+msgstr "Bienvenue, %(name)s."
 
 msgid "Already have an account?"
 msgstr "Vous avez déjà un compte ?"
@@ -732,8 +739,8 @@ msgstr "Fermer"
 msgid "Offline: data from %(when)s"
 msgstr "Hors ligne : données du %(when)s"
 
-msgid "Changes are off until the connection is back."
-msgstr "Les modifications sont désactivées jusqu'au retour de la connexion."
+msgid "You can look, not change. Reload when you are back online."
+msgstr "Vous pouvez regarder, pas modifier. Rechargez au retour du réseau."
 
 msgid "End a session you don't recognise. Phones are under Connected apps."
 msgstr "Fermez une session inconnue. Les téléphones sont dans Applications connectées."

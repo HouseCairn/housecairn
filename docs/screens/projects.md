@@ -11,6 +11,8 @@ abandoned, `?view=finished`). Within a tab the list groups the projects by statu
 planned budget and, in words, where the budget stands: **... left**, **Over budget by ...** or
 **On budget** (and **High priority** when it is). A row opens the [project](project.md).
 
+## Search and filters
+
 - **The search field** at the head looks in the title and the goal. It has a magnifier and no
   button: the list follows what you type, after a short pause, and the address keeps the
   words (`/h/<home id>/projects/?q=<text>`), so that Back and a bookmark find them. Without
@@ -25,6 +27,8 @@ planned budget and, in words, where the budget stands: **... left**, **Over budg
   [comparison](project-compare.md); **Cancel** goes back to the plain list.
 - **Add a project**, the one button of the screen, opens the [project form](project-form.md). The other
   gestures are in the **More actions** fold under it.
+## The yearly budget
+
 - **The yearly budget** at the top, shown once it is set as two figures, is what the household wants to spend
   this year. Its **Left** is the one of the [costs](budget.md): the yearly budget less what is
   committed or paid, projects and upkeep together, and **Over by ...** when it is passed. **See the

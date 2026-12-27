@@ -3,6 +3,8 @@
 One room, at `/h/<home id>/rooms/<room id>/`. The address stays the same when
 the room is renamed or reordered, so it can be printed on a label.
 
+## What the page shows
+
 The title carries the icon of the type of room. The page shows what is to do first, then what
 describes the room, then its photos. A block with nothing in it is not shown, and there is one
 button on the page, **Add a task here**: the other actions that fill the room are under **More
@@ -37,6 +39,8 @@ parts, in this order:
 - **Costs of the room** (below);
 - last, the **type** and the **notes** of the room.
 
+## Delete a room
+
 **Delete the room** (in the edit form) asks for confirmation. Deleting a room
 also deletes its items and their photos; they disappear from every screen and
 from the API.
@@ -51,6 +55,8 @@ example home has none.
 
 The link at the top leads back to the screen the room was opened from, and to the
 list of rooms otherwise. A task or an item added from this page comes back to it.
+
+## Costs of the room
 
 **Costs of the room**, in the right column (at the bottom on a phone), shows, when there is something to count, what is planned for the room this
 year and what is used of it: its share of the projects counted this year, and the upkeep

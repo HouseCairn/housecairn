@@ -889,6 +889,12 @@ msgstr "La date ne peut pas être dans le futur."
 msgid "Choose a date that is not in the past."
 msgstr "Choisissez une date qui n'est pas passée."
 
+msgid "Only a postponed task can be put back to its date."
+msgstr "Seule une tâche reportée peut revenir à sa date."
+
+msgid "This postponement can no longer be undone."
+msgstr "Ce report ne peut plus être annulé."
+
 msgid "Only a task marked done or skipped can be undone."
 msgstr "Seule une tâche faite ou passée peut être annulée."
 
@@ -1067,6 +1073,10 @@ msgctxt "task filter"
 msgid "Done"
 msgstr "Faites"
 
+#, python-format
+msgid "Task added, due %(date)s"
+msgstr "Tâche ajoutée, pour le %(date)s"
+
 msgid "Task added"
 msgstr "Tâche ajoutée"
 
@@ -1080,8 +1090,9 @@ msgstr "Fichier non ajouté : %(reason)s"
 msgid "Task saved."
 msgstr "Tâche enregistrée."
 
-msgid "Task deleted."
-msgstr "Tâche supprimée."
+#, python-format
+msgid "Task deleted: %(title)s"
+msgstr "Tâche supprimée : %(title)s"
 
 msgid "Stock item saved on the task."
 msgstr "Article enregistré sur la tâche."
@@ -1100,8 +1111,9 @@ msgstr "%(name)s : %(drawn)s sur %(wanted)s"
 msgid "Not enough in stock, the stock is at zero: %(list)s."
 msgstr "Stock insuffisant, le stock est à zéro : %(list)s."
 
-msgid "Undone."
-msgstr "Annulé."
+#, python-format
+msgid "Undone: %(title)s is back to do."
+msgstr "Annulé : %(title)s est de nouveau à faire."
 
 msgid "You take care of this task."
 msgstr "Vous vous occupez de cette tâche."
@@ -1109,11 +1121,11 @@ msgstr "Vous vous occupez de cette tâche."
 msgid "Nobody takes care of this task now."
 msgstr "Personne ne s'occupe plus de cette tâche."
 
+msgid "Enter a valid date."
+msgstr "Saisissez une date valide."
+
 msgid "Appointment saved."
 msgstr "Rendez-vous enregistré."
-
-msgid "Task postponed."
-msgstr "Tâche reportée."
 
 msgid "Details saved."
 msgstr "Détails enregistrés."
@@ -1292,6 +1304,9 @@ msgctxt "reported problem"
 msgid "Photo"
 msgstr "Photo"
 
+msgid "Undo"
+msgstr "Annuler"
+
 #, python-format
 msgid "Document %(number)s"
 msgstr "Document %(number)s"
@@ -1385,14 +1400,17 @@ msgctxt "navigation"
 msgid "Home"
 msgstr "Maison"
 
-msgid "Marked done."
-msgstr "Marquée comme faite."
+#, python-format
+msgid "Postponed to %(date)s: %(title)s"
+msgstr "Reportée au %(date)s : %(title)s"
 
-msgid "Skipped this time."
-msgstr "Passée cette fois."
+#, python-format
+msgid "Done: %(title)s"
+msgstr "Fait : %(title)s"
 
-msgid "Undo"
-msgstr "Annuler"
+#, python-format
+msgid "Skipped this time: %(title)s"
+msgstr "Passée cette fois : %(title)s"
 
 msgid "Appointment"
 msgstr "Rendez-vous"

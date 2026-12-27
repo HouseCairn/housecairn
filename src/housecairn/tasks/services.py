@@ -737,6 +737,43 @@ def postpone(actor: AnyUser, occurrence: Occurrence, to: datetime.date) -> Occur
     return locked
 
 
+@transaction.atomic
+def unpostpone(
+    actor: AnyUser,
+    occurrence: Occurrence,
+    *,
+    due_on: datetime.date | None,
+    status: str,
+    postponed_from: datetime.date | None,
+    posted_on: datetime.date | None,
+) -> Occurrence:
+    """Take back a `postpone`: the date, the status and the first date come back as they were.
+
+    Only for an occurrence that is still postponed, and still on `posted_on`, the date that
+    postponement set: one closed or moved again since stays as it is. The dates held to the
+    same rules as everywhere else.
+    """
+    _require_write(actor, occurrence.home)
+    locked = _lock(occurrence)
+    if locked.status != Status.POSTPONED:
+        raise ValidationError(_("Only a postponed task can be put back to its date."))
+    if status not in (Status.PLANNED, Status.POSTPONED):
+        raise ValidationError(_("Only a postponed task can be put back to its date."))
+    if locked.due_on != posted_on:
+        raise ValidationError(_("This postponement can no longer be undone."))
+    _check_date(due_on, "due_on")
+    _check_date(postponed_from, "postponed_from")
+    _check_due(locked.task, due_on)
+    before = changelog.before(locked)
+    locked.due_on = due_on
+    locked.status = status
+    locked.postponed_from = postponed_from
+    locked.visible_from = _visible_from(locked.task, due_on)
+    locked.save()
+    changelog.record_saved(locked, before)
+    return locked
+
+
 def _untouched(occurrence: Occurrence) -> bool:
     """The occurrence made by a closing has not been changed since: it can go away."""
     return (

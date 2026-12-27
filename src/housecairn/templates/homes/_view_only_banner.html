@@ -1,0 +1,6 @@
+{% load i18n %}{# On every page of a home, for a View only member: they see it, they change nothing, and the buttons that change are not there (design guide, "Roles"). #}
+{% if home %}
+  <div class="alert alert-info view-only-banner" role="note">
+    <p>{% translate "View only: you can see this home, not change it." %}</p>
+  </div>
+{% endif %}

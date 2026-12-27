@@ -41,6 +41,12 @@ what exists today.
 Install HouseCairn with Docker Compose and sign in for the first time.
 :::::
 
+:::::{container} hc-card hc-card-iwant
+[I want…](i-want/index.md)
+
+Start from what you want to do: try it, set up your home, know what to buy.
+:::::
+
 :::::{container} hc-card hc-card-guides
 [Guides](guides/index.md)
 
@@ -81,6 +87,7 @@ on [GitHub](https://github.com/HouseCairn/housecairn), with the
 :hidden:
 
 getting-started/index
+i-want/index
 guides/index
 screens/index
 api/index

@@ -28,7 +28,7 @@ msgid "You run the instance here and read no home: the page shows counts and inv
 msgstr "Vous faites fonctionner l'instance ici et ne lisez aucun logement : la page montre des totaux et des invitations, jamais un logement, un membre d'un logement, une tâche ou un document (voir [Administrateur de l'instance](../administration/instance.md))."
 
 msgid "The tabs at the top switch between the **Overview**, the **Settings**, the **Sign-in providers** and the **Instance audit log**, and are the same on each of those pages. **Files of the homes** is a page of the overview, reached by its link."
-msgstr "Les onglets en haut passent de la **Vue d'ensemble** aux **Réglages**, aux **Fournisseurs de connexion** et au **Journal d'audit de l'instance**, et sont les mêmes sur chacune de ces pages. Les **Fichiers des logements** sont une page de la vue d'ensemble, atteinte par son lien."
+msgstr "Les onglets en haut passent de la **Vue d'ensemble** aux **Réglages**, à l'onglet **Accès** (les fournisseurs de connexion) et au **Journal d'audit de l'instance**, et sont les mêmes sur chacune de ces pages. Les **Fichiers des logements** sont une page de la vue d'ensemble, atteinte par son lien."
 
 msgid "**Overview**: the number of accounts, whether open sign-up is on, whether outgoing email is configured and the sign-in providers the instance offers."
 msgstr "**Vue d'ensemble** : le nombre de comptes, si l'inscription libre est activée, si l'envoi d'e-mails est configuré et les fournisseurs de connexion que propose l'instance."

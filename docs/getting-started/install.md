@@ -39,8 +39,9 @@ On Coolify, use its own Compose file instead: see
      https://raw.githubusercontent.com/HouseCairn/housecairn/main/deploy/production.env.example
    ```
 
-2. Edit `deploy/production.env`: set `ALLOWED_HOSTS` and
-   `CSRF_TRUSTED_ORIGINS` to your host name (see
+2. Edit `deploy/production.env`: replace `housecairn.example.com` with your address in `ALLOWED_HOSTS` (the name
+   alone), `CSRF_TRUSTED_ORIGINS` and `HOUSECAIRN_SITE_URL` (both with `https://`; it
+   builds the links of QR labels and emails; see
    [Environment variables](../administration/variables.md)). Set `SECRET_KEY`
    to a key of your own,
    `python -c "import secrets; print(secrets.token_urlsafe(50))"`, and keep a

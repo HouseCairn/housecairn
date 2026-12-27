@@ -15,16 +15,16 @@ files (a photo of the label, the manual in PDF) can be added right away.
 ## Done, in one tap
 
 **Done**, a round button with a tick, is on every row of the list and on the page of every task, one-time or
-repeating. The occurrence is closed today and, if the task repeats, the next one
-appears at once. A banner offers **Undo**: it brings the task back exactly as it was
-and removes the occurrence that was created. Once you have worked on that next
-occurrence (postponed it, written a note, added a photo, done it), **Undo** is no
-longer possible for the previous one.
+repeating. It is marked done today and, if the task repeats, the next time
+appears at once. A banner names the task and offers **Undo**: it brings the task back exactly
+as it was and removes the next time that was created. Once you have worked on that next time
+(postponed it, written a note, added a photo, done it), **Undo** is no longer possible for
+the previous one.
 
 The real date, the cost and a note can be filled in afterwards, from **Details** in
-the history of the task. **Skip this time** closes an occurrence without doing it,
-for a season where the chore does not apply, and also creates the next one.
-**Postpone** moves the date; the occurrence stays on the list as *postponed*.
+the history of the task. **Skip this time** moves on to the next time without doing this one,
+for a season where the task does not apply. **Postpone** moves the date; the task shows
+*Postponed*, and a banner offers **Undo** that puts the date back.
 
 ## How a task repeats
 
@@ -53,9 +53,8 @@ then on 31 March, 30 April and 31 May again.
 
 Dates stay within 100 years of today: a task cannot be dated 1850 or 2300.
 
-**Hide until** keeps a task off the list until a number of days before its date,
-for what you do not want to see a year ahead; the list tells how many tasks are
-hidden.
+**Show from this many days before** keeps a task out of sight until close to its date,
+for what you do not want to see a year ahead; 0 shows it as soon as it exists.
 
 ## By use
 
@@ -122,7 +121,7 @@ years), up to one year. The person in charge is shown by their
 ## For scripts
 
 Everything above is available through the [API](../api/index.md): tasks,
-occurrences (with `complete`, `undo`, `skip` and `postpone`), contractors,
+times of a task (with `complete`, `undo`, `skip` and `postpone`), contractors,
 attachments and the materials of the tasks (`task-materials`). The answer to `complete`
 lists in `short` the stock items the stock could not give in full, and a `PATCH` of an
 occurrence takes `used`, the quantities really used.

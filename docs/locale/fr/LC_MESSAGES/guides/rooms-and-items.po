@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Rooms and items"
 msgstr "Pièces et éléments"
 
-msgid "A home is made of rooms, and a room holds items: the equipment (boiler, smoke detector, oven) and the surfaces (the north wall, the floor) that you will have to maintain, repair or replace one day. This guide shows how to describe them. Every field is optional except the name, so you can start with a name and complete the rest when you have the document in hand."
-msgstr "Un logement se compose de pièces, et une pièce contient des éléments : les équipements (chaudière, détecteur de fumée, four) et les surfaces (le mur nord, le sol) qu'il faudra un jour entretenir, réparer ou remplacer. Ce guide montre comment les décrire. Tous les champs sont facultatifs sauf le nom : on peut commencer par un nom et compléter le reste quand on a le document sous la main."
+msgid "A home has rooms; a room has its equipment (boiler, smoke detector, oven) and surfaces (the north wall, the floor) to look after. This guide shows how to describe them. Every field is optional except the name, so you can start with a name and complete the rest when you have the document in hand."
+msgstr "Un logement a des pièces ; une pièce a ses équipements (chaudière, détecteur de fumée, four) et ses revêtements (le mur nord, le sol) à entretenir. Ce guide montre comment les décrire. Tous les champs sont facultatifs sauf le nom : on peut commencer par un nom et compléter le reste quand on a le document sous la main."
 
 msgid "Add the rooms"
 msgstr "Ajouter les pièces"

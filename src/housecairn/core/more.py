@@ -185,7 +185,7 @@ def groups(user: Any, home_id: Any = None, reports_waiting: int = 0) -> list[Gro
                 Entry(
                     _("API documentation"),
                     reverse("api-docs"),
-                    _("OpenAPI schema and test interface"),
+                    _("For developers"),
                     icon="code",
                 ),
                 Entry(

@@ -21,6 +21,8 @@
   <noscript><link rel="stylesheet" href="{% static 'css/no-script.css' %}"></noscript>
   <script src="{% static 'vendor/htmx/htmx.min.js' %}" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg" defer></script>
   <script src="{% static 'js/form-errors.js' %}" defer></script>
+  <script src="{% static 'js/busy.js' %}" defer></script>
+  <script src="{% static 'js/escape-close.js' %}" defer></script>
   {% if user.is_authenticated %}<script src="{% static 'js/undo-region.js' %}" defer></script>
   <script src="{% static 'js/add-sheet.js' %}" defer></script>
   {# What a request in place says when it fails: the texts here, so that the catalogs hold them (static/js/request-errors.js). #}
@@ -47,7 +49,7 @@
     <main id="main" class="content {% block main_class %}{% endblock main_class %}" tabindex="-1">
       {% include "shell/offline_banner.html" %}
       {% include "demo/banner.html" %}
-      {% if user.is_authenticated %}{% load guide_extras %}{% example_banner %}{% load homes_extras %}{% archived_banner %}{% endif %}
+      {% if user.is_authenticated %}{% load guide_extras %}{% example_banner %}{% load homes_extras %}{% archived_banner %}{% view_only_banner %}{% endif %}
       {% if messages %}
         <ul class="messages" role="status">
           {% for message in messages %}<li class="message message-{{ message.tags }}">{{ message }}</li>{% endfor %}

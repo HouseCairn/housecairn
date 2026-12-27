@@ -762,8 +762,8 @@ msgstr "Trop d'invitations en peu de temps. Réessayez plus tard."
 msgid "Invitation sent."
 msgstr "Invitation envoyée."
 
-msgid "Invitation created: share its link."
-msgstr "Invitation créée : partagez son lien."
+msgid "This server sends no email: copy the link and send it yourself."
+msgstr "Ce serveur n'envoie pas d'e-mail : copiez le lien et envoyez-le vous-même."
 
 msgid "Invitation sent again."
 msgstr "Invitation renvoyée."
@@ -902,6 +902,9 @@ msgstr "membre · tâches, projets, marquer comme fait"
 
 msgid "view only · sees the home, changes nothing"
 msgstr "consultation · voit le logement, ne modifie rien"
+
+msgid "View only: you can see this home, not change it."
+msgstr "Consultation : vous voyez ce logement sans pouvoir le modifier."
 
 #, python-format
 msgid "%(home)s is archived: it can be read and exported, but not changed."

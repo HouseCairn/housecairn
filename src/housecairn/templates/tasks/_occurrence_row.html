@@ -18,5 +18,14 @@
       <input type="hidden" name="in_place" value="row">
       <button type="submit" class="check{% if occurrence.due_on and occurrence.due_on <= today %} check-urgent{% endif %}"{% if focus == "done" %} autofocus{% endif %}>{% include "components/icon.html" with name="today" %}<span class="visually-hidden">{% translate "Done" context "task" %} {{ occurrence.task.title }}</span></button>
     </form>
+  {% elif focus == "row" and can_write and not occurrence.is_open %}
+    {# Right after the row for the keyboard: the banner is after the whole page, and Tab would cross every row to reach its Undo. Seen only when it has the focus. #}
+    {% url 'tasks:undo' home_id=home.id task_id=occurrence.task_id occurrence_id=occurrence.id as undo %}
+    <form method="post" action="{{ undo }}" hx-post="{{ undo }}" hx-target="closest li" hx-swap="outerHTML" hx-disabled-elt="find button">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ row_next }}">
+      <input type="hidden" name="in_place" value="row">
+      <button type="submit" class="button-secondary button-small row-undo">{% translate "Undo" %}<span class="visually-hidden"> {{ occurrence.task.title }}</span></button>
+    </form>
   {% endif %}
 </li>

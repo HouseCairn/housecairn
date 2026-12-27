@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "QR labels and reports"
 msgstr "Étiquettes QR et signalements"
 
-msgid "Two things for the people who share a house: **stickers** that open the page of a boiler, a room or a shelf of the cellar when scanned, and a **report** that anyone, a tenant or a tradesman included, can send in two taps when something is wrong."
-msgstr "Deux outils pour les personnes qui partagent une maison : des **autocollants** qui ouvrent, une fois scannés, la page d'une chaudière, d'une pièce ou d'une étagère de la cave, et un **signalement** que tout le monde, locataire ou artisan compris, peut envoyer en deux gestes quand quelque chose ne va pas."
+msgid "Stick a label on the boiler: scanning it opens its page. Anyone in the household can report a problem in two taps."
+msgstr "Collez une étiquette sur la chaudière : la scanner ouvre sa page. Tout membre du foyer peut signaler un problème en deux gestes."
 
 msgid "Print stickers"
 msgstr "Imprimer des autocollants"
@@ -41,9 +41,6 @@ msgstr "Scanner ouvre `/l/<code>/`. Si vous n'êtes pas connecté, vous vous con
 
 msgid "A sticker that is lost, photographed or shared is replaced: open the label and press **Make a new label** (the old sticker stops opening anything) or **Revoke the label**."
 msgstr "Un autocollant perdu, photographié ou partagé se remplace : ouvrez l'étiquette et appuyez sur **Créer une nouvelle étiquette** (l'ancien autocollant n'ouvre plus rien) ou sur **Révoquer l'étiquette**."
-
-msgid "The address is built to work as a universal link of a future iOS application, which would claim `/l/*` through an `apple-app-site-association` file. That file is not served yet."
-msgstr "L'adresse est conçue pour servir de lien universel à une future application iOS, qui réclamerait `/l/*` par un fichier `apple-app-site-association`. Ce fichier n'est pas encore servi."
 
 msgid "Report a problem"
 msgstr "Signaler un problème"
@@ -80,4 +77,10 @@ msgstr "Les étiquettes et les signalements sont dans l'[API](../api/index.md) (
 
 #~ msgid "Stickers that open the page of a boiler, a room or a shelf of the cellar when scanned."
 #~ msgstr "Des autocollants qui ouvrent, une fois scannés, la page d'une chaudière, d'une pièce ou d'une étagère de la cave."
+
+#~ msgid "Two things for the people who share a house: **stickers** that open the page of a boiler, a room or a shelf of the cellar when scanned, and a **report** that anyone, a tenant or a tradesman included, can send in two taps when something is wrong."
+#~ msgstr "Deux outils pour les personnes qui partagent une maison : des **autocollants** qui ouvrent, une fois scannés, la page d'une chaudière, d'une pièce ou d'une étagère de la cave, et un **signalement** que tout le monde, locataire ou artisan compris, peut envoyer en deux gestes quand quelque chose ne va pas."
+
+#~ msgid "The address is built to work as a universal link of a future iOS application, which would claim `/l/*` through an `apple-app-site-association` file. That file is not served yet."
+#~ msgstr "L'adresse est conçue pour servir de lien universel à une future application iOS, qui réclamerait `/l/*` par un fichier `apple-app-site-association`. Ce fichier n'est pas encore servi."
 

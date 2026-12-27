@@ -94,12 +94,12 @@ def message(page: Page) -> str:
 def put_back(page: Page) -> None:
     """Undo the Done just made, so that the demo home keeps its rows for the next case."""
     page.locator("#undo-region button", has_text="Undo").click()
-    expect(page.locator("#undo-region")).not_to_contain_text("Marked done", timeout=5000)
+    expect(page.locator("#undo-region")).not_to_contain_text("Done: ", timeout=5000)
 
 
 def tries(page: Page, label: str, wait: int = 1500) -> None:
     """Press the first Done again: the message of the first try goes, one stands in its place."""
-    page.locator(".task-row form button").first.click()
+    page.locator(".task-row form button.check").first.click()
     page.wait_for_timeout(wait)
     count = page.locator("#undo-region [data-request-error]").count()
     check(count == 1, f"{label}: a second try leaves one message, not {count}")
@@ -135,7 +135,7 @@ def failing(browser: Browser, base: str) -> None:
         today(page, base)
         row = page.locator(".task-row").first
         before = row.inner_text()
-        done = page.locator(".task-row form button").first
+        done = page.locator(".task-row form button.check").first
         page.route("**/complete/", handler)
         done.click()
         expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
@@ -154,14 +154,14 @@ def failing(browser: Browser, base: str) -> None:
         check(row.inner_text() == before, f"{label}: the row is as it was")
         check(done.is_enabled(), f"{label}: the button is usable again")
         # The button was off while the request ran: the focus goes back to it, just after.
-        expect(page.locator(".task-row form button").first).to_be_focused(timeout=3000)
+        expect(page.locator(".task-row form button.check").first).to_be_focused(timeout=3000)
         check(True, f"{label}: the focus is back on the button")
         tries(page, label)
         # The server is back: the same gesture works, and the message goes with it.
         page.unroute("**/complete/")  # the stub never reached the server: nothing was done
-        page.locator(".task-row form button").first.click()
+        page.locator(".task-row form button.check").first.click()
         expect(page.locator("#undo-region .undo-banner").first).to_contain_text(
-            "Marked done", timeout=5000
+            "Done: ", timeout=5000
         )
         check(
             page.locator("#undo-region [data-request-error]").count() == 0,
@@ -178,7 +178,7 @@ def timeout(browser: Browser, base: str) -> None:
     today(page, base)
     page.evaluate("htmx.config.timeout = 1000")
     page.route("**/complete/", lambda route: None)  # never answered
-    page.locator(".task-row form button").first.click()
+    page.locator(".task-row form button.check").first.click()
     expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=8000)
     shown = message(page)
     check(
@@ -186,7 +186,7 @@ def timeout(browser: Browser, base: str) -> None:
         f"timeout: may have been saved: {shown!r}",
     )
     check(
-        page.locator(".task-row form button").first.is_enabled(),
+        page.locator(".task-row form button.check").first.is_enabled(),
         "timeout: the button is usable again",
     )
     context.close()
@@ -200,7 +200,7 @@ def session(browser: Browser, base: str) -> None:
     row = page.locator(".task-row").first
     before = row.inner_text()
     context.clear_cookies(name="sessionid")
-    page.locator(".task-row form button").first.click()
+    page.locator(".task-row form button.check").first.click()
     expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
     shown = message(page)
     check("session" in shown.lower() and "not saved" in shown.lower(), f"session: said: {shown!r}")
@@ -213,12 +213,10 @@ def keeps_undo(browser: Browser, base: str) -> None:
     page = context.new_page()
     sign_in(page, base)
     today(page, base)
-    page.locator(".task-row form button").first.click()
-    expect(page.locator("#undo-region .undo-banner").first).to_contain_text(
-        "Marked done", timeout=5000
-    )
+    page.locator(".task-row form button.check").first.click()
+    expect(page.locator("#undo-region .undo-banner").first).to_contain_text("Done: ", timeout=5000)
     page.route("**/complete/", lambda route: route.abort("connectionfailed"))
-    page.locator(".task-row form button").first.click()
+    page.locator(".task-row form button.check").first.click()
     expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
     undo = page.locator("#undo-region button", has_text="Undo")
     check(undo.count() == 1 and undo.is_visible(), "the banner of the first action keeps its Undo")
@@ -235,7 +233,7 @@ def covers_nothing(browser: Browser, base: str) -> None:
         sign_in(page, base)
         today(page, base)
         context.clear_cookies(name="sessionid")
-        page.locator(".task-row form button").first.click()
+        page.locator(".task-row form button.check").first.click()
         expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
         # The button takes the focus back after 50 ms (static/js/request-errors.js) and the browser
         # scrolls it into view: let that happen before scrolling to the end of the page.
@@ -270,7 +268,7 @@ def without_script(browser: Browser, base: str) -> None:
     sign_in(page, base)
     today(page, base)
     check(page.locator("#undo-region [data-request-error]").count() == 0, "no script: no message")
-    page.locator(".task-row form button").first.click()
+    page.locator(".task-row form button.check").first.click()
     page.wait_for_load_state("load")
     check(
         page.locator("#undo-region .undo-banner").count() == 1,
@@ -448,7 +446,7 @@ def acted_then_lost(browser: Browser, base: str) -> None:
         today(page, base)
         rows = page.locator(".task-row").count()
         page.route("**/complete/", _reach_then_lose(status))
-        page.locator(".task-row form button").first.click()
+        page.locator(".task-row form button.check").first.click()
         expect(page.locator("#undo-region [data-request-error]")).to_have_count(1, timeout=5000)
         shown = message(page)
         check(
@@ -457,7 +455,7 @@ def acted_then_lost(browser: Browser, base: str) -> None:
         )
         # The row is still there (nothing was swapped), but the server did close the occurrence.
         page.unroute("**/complete/")
-        page.locator(".task-row form button").first.click()
+        page.locator(".task-row form button.check").first.click()
         page.wait_for_timeout(1500)
         page.reload()
         page.wait_for_load_state("load")

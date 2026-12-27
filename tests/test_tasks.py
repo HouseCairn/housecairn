@@ -731,7 +731,7 @@ class TestScreens:
         # Back to the row, the banner kept for that page only, never in the address (NAV-12).
         assert response["Location"] == f"{url('list', alice_home)}#occ-{owner_occurrence.id}"
         page = signed_in.get(response["Location"])
-        assert "Marked done." in page.content.decode()
+        assert "Done: " in page.content.decode()
         undo = url("undo", alice_home, task_id=owner_task.id, occurrence_id=owner_occurrence.id)
         assert undo in page.content.decode()
         assert signed_in.post(undo, {"next": url("list", alice_home)}).status_code == 302

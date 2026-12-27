@@ -313,7 +313,7 @@ def in_place(browser: Browser, base: str) -> None:
         "the banner sits above the bar at the bottom",
     )
     check(
-        "Marked done." in (page.locator("#undo-region").text_content() or ""),
+        "Done: " in (page.locator("#undo-region").text_content() or ""),
         "the live region says what happened",
     )
     page.locator("#undo-region .undo-banner button").click()
@@ -324,7 +324,9 @@ def in_place(browser: Browser, base: str) -> None:
         and page.evaluate("document.activeElement.closest('li').id") == row_id,
         "after Undo the focus is on the Done button of the row",
     )
-    check("Undone." in (page.locator("#undo-region").text_content() or ""), "Undo is announced")
+    check(
+        "is back to do." in (page.locator("#undo-region").text_content() or ""), "Undo is announced"
+    )
     check(page.url == address, "Undo leaves the address as it was")
     reach_the_end_of_the_list(page, row_id)
     check(not errors, f"no error in the console (CSP included): {errors}")

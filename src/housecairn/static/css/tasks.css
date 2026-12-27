@@ -159,6 +159,20 @@ html:has(.undo-region .undo-banner) {
   text-decoration: line-through;
 }
 
+/* The Undo that the keyboard meets right after a closed row (the banner is after the whole
+   page): seen only while it has the focus; the banner stays the one everybody sees. */
+.row-undo:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+
 @media (min-width: 56rem) {
   .undo-region {
     left: calc(var(--hc-layout-nav-width) + var(--hc-space-4));

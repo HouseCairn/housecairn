@@ -21,6 +21,6 @@ msgstr ""
 msgid "Guides"
 msgstr "Guides"
 
-msgid "Step-by-step pages, written as the screens arrive. To install HouseCairn, see [Getting started](../getting-started/index.md)."
-msgstr "Des pages pas à pas, écrites à mesure que les écrans arrivent. Pour installer HouseCairn, voir [Démarrer](../getting-started/index.md)."
+msgid "What you want to do, step by step. To start from the goal instead, see [I want…](../i-want/index.md). To install HouseCairn, see [Getting started](../getting-started/index.md)."
+msgstr "Ce que vous voulez faire, pas à pas. Pour partir de ce que vous voulez accomplir, voir [Je veux…](../i-want/index.md). Pour installer HouseCairn, voir [Démarrer](../getting-started/index.md)."
 

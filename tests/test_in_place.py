@@ -61,14 +61,14 @@ class TestDoneInPlace:
         assert 'class="row" href="' in body
         assert "autofocus" in body
         assert '<div id="undo-region" hx-swap-oob="innerHTML">' in body
-        assert "Marked done." in body
+        assert "Done: " in body
         undo = act("undo", alice_home, owner_occurrence)
         assert f'hx-post="{undo}"' in body
         assert 'name="in_place" value="banner"' in body
         owner_occurrence.refresh_from_db()
         assert owner_occurrence.status == Status.DONE
         # Nothing is kept for a later page: the banner came with the answer.
-        assert "Marked done." not in signed_in.get(today).content.decode()
+        assert "Done: " not in signed_in.get(today).content.decode()
 
     def test_skip_in_place(
         self, signed_in: Client, alice_home: Home, owner_occurrence: Occurrence
@@ -79,7 +79,7 @@ class TestDoneInPlace:
             **HTMX,
         )
         assert response.status_code == 200
-        assert "Skipped this time." in response.content.decode()
+        assert "Skipped this time: " in response.content.decode()
         owner_occurrence.refresh_from_db()
         assert owner_occurrence.status == Status.SKIPPED
 
@@ -106,18 +106,18 @@ class TestDoneInPlace:
         assert response["Location"] == f"{listing}#occ-{owner_occurrence.id}"
         assert "undo" not in response["Location"]
         page = signed_in.get(listing).content.decode()
-        assert "Marked done." in page
+        assert "Done: " in page
         assert act("undo", alice_home, owner_occurrence) in page
         assert 'name="in_place" value="banner"' not in page  # a plain form, as the page
         # Read once: back on the page later, the banner is gone, as a message would be.
-        assert "Marked done." not in signed_in.get(listing).content.decode()
+        assert "Done: " not in signed_in.get(listing).content.decode()
 
     def test_an_old_undo_address_shows_nothing(
         self, signed_in: Client, alice: User, alice_home: Home, owner_occurrence: Occurrence
     ) -> None:
         services.complete(alice, owner_occurrence)
         page = signed_in.get(f"{url('list', alice_home)}?undo={owner_occurrence.id}")
-        assert "Marked done." not in page.content.decode()
+        assert "Done: " not in page.content.decode()
 
     def test_a_second_done_in_place_says_so_and_changes_nothing(
         self, signed_in: Client, alice_home: Home, owner_occurrence: Occurrence
@@ -146,7 +146,8 @@ class TestUndo:
         )
         assert response.status_code == 200
         body = response.content.decode()
-        assert body.lstrip().startswith('<div class="undo-banner"><span>Undone.</span></div>')
+        assert body.lstrip().startswith('<div class="undo-banner"><span>Undone: ')
+        assert "is back to do.</span></div>" in body
         assert f'<li id="occ-{owner_occurrence.id}" hx-swap-oob="true"' in body
         assert re.search(r'<button type="submit" class="check[^"]*" autofocus', body)
         owner_occurrence.refresh_from_db()
@@ -162,10 +163,10 @@ class TestUndo:
         response = signed_in.post(act("undo", alice_home, owner_occurrence), {"next": listing})
         assert response["Location"] == f"{listing}#occ-{owner_occurrence.id}"
         page = signed_in.get(listing).content.decode()
-        assert "Undone." in page
-        assert "Marked done." not in page
+        assert "is back to do." in page
+        assert "Done: " not in page
         # The browser's back button reloads the list: no stale banner, no second Undo.
-        assert "Marked done." not in signed_in.get(listing).content.decode()
+        assert "Done: " not in signed_in.get(listing).content.decode()
 
 
 class TestStock:

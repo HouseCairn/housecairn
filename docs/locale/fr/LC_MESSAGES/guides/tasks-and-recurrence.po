@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Tasks and recurrence"
 msgstr "Tâches et récurrence"
@@ -33,11 +33,11 @@ msgstr "Le **+** de la navigation, puis **Une tâche**. Depuis la page d'une pi�
 msgid "Done, in one tap"
 msgstr "Fait, en un geste"
 
-msgid "**Done**, a round button with a tick, is on every row of the list and on the page of every task, one-time or repeating. The occurrence is closed today and, if the task repeats, the next one appears at once. A banner offers **Undo**: it brings the task back exactly as it was and removes the occurrence that was created. Once you have worked on that next occurrence (postponed it, written a note, added a photo, done it), **Undo** is no longer possible for the previous one."
-msgstr "**Fait**, un bouton rond avec une coche, est sur chaque ligne de la liste et sur la page de chaque tâche, ponctuelle ou répétée. L'occurrence est close aujourd'hui et, si la tâche se répète, la suivante apparaît aussitôt. Un bandeau propose **Annuler** : il remet la tâche exactement comme elle était et supprime l'occurrence qui a été créée. Dès que vous avez travaillé sur cette occurrence suivante (reportée, annotée, ajout d'une photo, faite), **Annuler** n'est plus possible pour la précédente."
+msgid "**Done**, a round button with a tick, is on every row of the list and on the page of every task, one-time or repeating. It is marked done today and, if the task repeats, the next time appears at once. A banner names the task and offers **Undo**: it brings the task back exactly as it was and removes the next time that was created. Once you have worked on that next time (postponed it, written a note, added a photo, done it), **Undo** is no longer possible for the previous one."
+msgstr "**Fait**, un bouton rond avec une coche, est sur chaque ligne de la liste et sur la page de chaque tâche, ponctuelle ou répétée. Elle est notée faite aujourd'hui et, si la tâche se répète, la fois suivante apparaît aussitôt. Un bandeau nomme la tâche et propose **Annuler** : il remet la tâche exactement comme elle était et supprime la fois suivante qui a été créée. Dès que vous avez travaillé sur cette fois suivante (reportée, annotée, ajout d'une photo, faite), **Annuler** n'est plus possible pour la précédente."
 
-msgid "The real date, the cost and a note can be filled in afterwards, from **Details** in the history of the task. **Skip this time** closes an occurrence without doing it, for a season where the chore does not apply, and also creates the next one. **Postpone** moves the date; the occurrence stays on the list as *postponed*."
-msgstr "La date réelle, le coût et une note peuvent se renseigner ensuite, depuis **Détails** dans l'historique de la tâche. **Ignorer cette fois** clôt une occurrence sans la faire, pour une saison où la corvée ne s'applique pas, et crée aussi la suivante. **Reporter** déplace la date ; l'occurrence reste dans la liste, en *reportée*."
+msgid "The real date, the cost and a note can be filled in afterwards, from **Details** in the history of the task. **Skip this time** moves on to the next time without doing this one, for a season where the task does not apply. **Postpone** moves the date; the task shows *Postponed*, and a banner offers **Undo** that puts the date back."
+msgstr "La date réelle, le coût et une note peuvent se renseigner ensuite, depuis **Détails** dans l'historique de la tâche. **Passer cette fois** passe à la fois suivante sans faire celle-ci, pour une saison où la tâche ne s'applique pas. **Reporter** déplace la date ; la tâche affiche *Reportée*, et un bandeau propose **Annuler**, qui remet la date."
 
 msgid "How a task repeats"
 msgstr "Comment une tâche se répète"
@@ -78,8 +78,8 @@ msgstr "Avec **Date fixe**, le premier jour d'une saison est une date de plus de
 msgid "Dates stay within 100 years of today: a task cannot be dated 1850 or 2300."
 msgstr "Les dates restent à moins de 100 ans d'aujourd'hui : une tâche ne peut pas être datée de 1850 ou de 2300."
 
-msgid "**Hide until** keeps a task off the list until a number of days before its date, for what you do not want to see a year ahead; the list tells how many tasks are hidden."
-msgstr "**Masquer jusqu'à** garde une tâche hors de la liste jusqu'à un certain nombre de jours avant sa date, pour ce qu'on ne veut pas voir un an à l'avance ; la liste indique combien de tâches sont masquées."
+msgid "**Show from this many days before** keeps a task out of sight until close to its date, for what you do not want to see a year ahead; 0 shows it as soon as it exists."
+msgstr "**Afficher à partir de ce nombre de jours avant** garde une tâche hors de vue jusqu'à l'approche de sa date, pour ce qu'on ne veut pas voir un an à l'avance ; 0 l'affiche dès qu'elle existe."
 
 msgid "By use"
 msgstr "Selon l'usage"
@@ -129,8 +129,8 @@ msgstr "La durée estimée est un nombre et une unité (minutes, heures, jours, 
 msgid "For scripts"
 msgstr "Pour les scripts"
 
-msgid "Everything above is available through the [API](../api/index.md): tasks, occurrences (with `complete`, `undo`, `skip` and `postpone`), contractors, attachments and the materials of the tasks (`task-materials`). The answer to `complete` lists in `short` the stock items the stock could not give in full, and a `PATCH` of an occurrence takes `used`, the quantities really used."
-msgstr "Tout ce qui précède est disponible par l'[API](../api/index.md) : les tâches, les occurrences (avec `complete`, `undo`, `skip` et `postpone`), les prestataires, les pièces jointes et les fournitures des tâches (`task-materials`). La réponse à `complete` liste dans `short` les articles que le stock n'a pas pu fournir en entier, et un `PATCH` d'une occurrence accepte `used`, les quantités réellement utilisées."
+msgid "Everything above is available through the [API](../api/index.md): tasks, times of a task (with `complete`, `undo`, `skip` and `postpone`), contractors, attachments and the materials of the tasks (`task-materials`). The answer to `complete` lists in `short` the stock items the stock could not give in full, and a `PATCH` of an occurrence takes `used`, the quantities really used."
+msgstr "Tout ce qui précède est disponible par l'[API](../api/index.md) : les tâches, les fois d'une tâche (avec `complete`, `undo`, `skip` et `postpone`), les intervenants, les pièces jointes et les fournitures des tâches (`task-materials`). La réponse à `complete` liste dans `short` les articles que le stock n'a pas pu fournir en entier, et un `PATCH` d'une occurrence accepte `used`, les quantités réellement utilisées."
 
 #~ msgid "Name the person or the company on the task: pick one that the home already knows or type a new name and trade in the form. The API also lists and edits them."
 #~ msgstr "Nommez la personne ou l'entreprise sur la tâche : choisissez un intervenant que le logement connaît déjà ou saisissez un nouveau nom et un métier dans le formulaire. L'API les liste et les modifie aussi."

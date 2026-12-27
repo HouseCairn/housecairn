@@ -8,11 +8,15 @@ The page is figures only: nothing on it changes your data, so everyone who can o
 reads it, view-only members included. How the figures are worked out is in the
 [budget guide](../guides/budget.md).
 
+## Year and figures
+
 - **Year** picks the year of the figures: the page follows the choice, with no button (without
   JavaScript, a **Show** button appears). **Download as CSV**, a plain link at the end of the page,
   gives the same figures as a file, for the year shown, with every nature.
 - **The sentence under the figures** gives the year in one line: what the upkeep plans, what is
   committed or paid on projects, what is paid.
+## The yearly budget
+
 - **The yearly budget** is two figures and a gauge: what is set aside (the
   **yearly budget**, or **Planned** when none is set) and what is **Left**: the amount set
   aside less what is committed or paid, line by line, projects and upkeep together. This is the
@@ -21,6 +25,8 @@ reads it, view-only members included. How the figures are worked out is in the
   never the only signal. **Details of the year** (closed by default) holds the rest: planned
   against the yearly budget, what is left to plan, what is paid, projects and upkeep apart. **Set
   the yearly budget** (managers and members) leads to the projects screen.
+## By nature
+
 - **By nature** splits the year into materials, labour, rental and other, and lists only the
   natures that have a figure. The stock a task
   took when it was done, at its unit prices of that day, counts under *Materials*. A task
@@ -31,6 +37,8 @@ reads it, view-only members included. How the figures are worked out is in the
   against its own plan; with no estimate, it counts under *Other*
   ([ADR 0090](../adr/0090-real-cost-counts-the-stock-used.md),
   [ADR 0091](../adr/0091-a-task-done-with-nothing-typed-pays-its-plan.md)).
+## Where it goes
+
 - **Where it goes** has three folded blocks, **By room**, **By project** and **Upkeep**, each a
   short list with what is planned and paid and where it stands in words, and a button that opens
   the full table: [by room](budget-rooms.md), [by project](budget-projects.md) and
@@ -41,6 +49,8 @@ reads it, view-only members included. How the figures are worked out is in the
 
 A year with nothing to count says so in one sentence, and offers **Add a project** and **Set the yearly
 budget** to those who may write; nothing else is shown.
+
+## How it is counted
 
 **How it is counted**, at the foot of the page and closed by default, holds the rules above in
 short: what *Left* is, what goes under each nature, and why payments on projects are not in

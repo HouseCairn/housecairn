@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Stock and supplies"
 msgstr "Matériel et fournitures"
@@ -30,8 +30,8 @@ msgstr "Ajouter un article"
 msgid "Open **Stock** in the navigation, then **Add a stock item** (or tap **+** and choose **Something to restock**). Give it a name and, if you have them at hand, the manufacturer reference, the dimensions, the unit and where it is kept. A photo of the label saves typing the reference now and finding it again later: HouseCairn keeps the picture and nothing else (the location and every other piece of information hidden in the file are removed)."
 msgstr "Ouvrez **Stock** dans la navigation, puis **Ajouter un article** (ou touchez **+** et choisissez **Un article à racheter**). Donnez-lui un nom et, si vous les avez sous la main, la référence fabricant, les dimensions, l'unité et l'endroit où il est rangé. Une photo de l'étiquette évite de recopier la référence maintenant et de la rechercher plus tard : HouseCairn garde l'image et rien d'autre (la position et toute autre information cachée dans le fichier sont supprimées)."
 
-msgid "The **unit** comes from a list (piece, litre, millilitre, metre, kilogram, roll, box) plus **Other**, where you write your own (bag, pallet). Quantities are then written with it: *1 litre*, *2 litres*, *250 mL*. There is no conversion between units: a quantity is always in the unit of its item."
-msgstr "L'**unité** vient d'une liste (pièce, litre, millilitre, mètre, kilogramme, rouleau, boîte) plus **Autre**, où vous écrivez la vôtre (sac, palette). Les quantités s'écrivent ensuite avec elle : *1 litre*, *2 litres*, *250 mL*. Il n'y a pas de conversion entre unités : une quantité est toujours dans l'unité de son article."
+msgid "The **unit** comes from a list (unit, litre, millilitre, metre, kilogram, roll, box) plus **Other**, where you write your own (bag, pallet). Quantities are then written with it: *1 litre*, *2 litres*, *250 mL*. There is no conversion between units: a quantity is always in the unit of its item."
+msgstr "L'**unité** vient d'une liste (unité, litre, millilitre, mètre, kilogramme, rouleau, boîte) plus **Autre**, où vous écrivez la vôtre (sac, palette). Les quantités s'écrivent ensuite avec elle : *1 litre*, *2 litres*, *250 mL*. Il n'y a pas de conversion entre unités : une quantité est toujours dans l'unité de son article."
 
 msgid "Choose the **compatible items** when the part is made for a given piece of equipment, such as the boiler a filter fits, and the **rooms** where it is used: type in the field to narrow the list, pick one, and it becomes a chip you can remove. The links are shown on the page of the stock item, and the page of a room lists the stock items that concern it (listed on the room, compatible with one of its items, or its paint left over)."
 msgstr "Choisissez les **éléments compatibles** quand la pièce est faite pour un équipement précis, comme la chaudière à laquelle convient un filtre, et les **pièces** où elle sert : saisissez dans le champ pour réduire la liste, choisissez, et le choix devient une puce que vous pouvez retirer. Les liens s'affichent sur la page de l'article, et la page d'une pièce liste les articles qui la concernent (rattachés à la pièce, compatibles avec l'un de ses éléments, ou sa peinture restante)."
@@ -54,8 +54,8 @@ msgstr "Compter ce que l'on a"
 msgid "The quantity is never typed in: it is the sum of the movements. On the page of an item, enter a quantity and press **Add to stock** after a purchase, **Take from stock** when you use some, or **Count what's left** after counting the shelf, which corrects the stock to what you counted. A movement is never edited; a mistake is corrected by another one, so the history always explains the figure."
 msgstr "La quantité ne se saisit jamais : c'est la somme des mouvements. Sur la page d'un article, saisissez une quantité et appuyez sur **Ajouter au stock** après un achat, **Sortir du stock** quand vous en utilisez, ou **Faire l'inventaire** après avoir compté l'étagère, ce qui corrige le stock à ce que vous avez compté. Un mouvement ne se modifie jamais ; une erreur se corrige par un autre mouvement, de sorte que l'historique explique toujours le chiffre."
 
-msgid "A **count dated in the past** states what is on the shelf now: its difference is worked out against the whole stock at the moment you record it, wherever the date puts the line in the history. The date only places the line."
-msgstr "Un **compte daté dans le passé** dit ce qu'il y a sur l'étagère maintenant : son écart se calcule avec tout le stock au moment où vous l'enregistrez, quelle que soit la place que la date donne à la ligne dans l'historique. La date ne fait que placer la ligne."
+msgid "A count always sets what is on the shelf now, whatever its date: the date only places the line in the history."
+msgstr "Un comptage fixe toujours ce qu'il y a sur l'étagère maintenant, quelle que soit sa date : la date ne fait que placer la ligne dans l'historique."
 
 msgid "Set a **threshold** to see which items are running out: they carry a **To buy** label and go to the top of the **Stock** screen, in its **To buy** section."
 msgstr "Fixez un **seuil** pour voir ce qui va manquer : ces articles portent une étiquette **À racheter** et passent en tête de l'écran **Stock**, dans sa section **À racheter**."
@@ -92,4 +92,7 @@ msgstr "Partager"
 
 msgid "Everyone in the home sees the same stock; members and managers change it, view-only members change nothing. The same data is available to scripts through the [API](../api/index.md) (`articles`, `suppliers` and `movements`), with the `read` and `write` scopes of an API token. The stock, the materials of the tasks and what each closing took are part of the [export of the home](../administration/data.md), label photos included, and is erased with it."
 msgstr "Tout le monde dans le logement voit le même matériel ; les membres et les gestionnaires le modifient, les membres en consultation ne modifient rien. Les mêmes données sont disponibles pour les scripts par l'[API](../api/index.md) (`articles`, `suppliers` et `movements`), avec les portées `read` et `write` d'un jeton d'API. Le matériel, les fournitures des tâches et ce que chaque clôture a pris font partie de l'[export du logement](../administration/data.md), photos d'étiquettes comprises, et sont effacés avec lui."
+
+#~ msgid "A **count dated in the past** states what is on the shelf now: its difference is worked out against the whole stock at the moment you record it, wherever the date puts the line in the history. The date only places the line."
+#~ msgstr "Un **compte daté dans le passé** dit ce qu'il y a sur l'étagère maintenant : son écart se calcule avec tout le stock au moment où vous l'enregistrez, quelle que soit la place que la date donne à la ligne dans l'historique. La date ne fait que placer la ligne."
 

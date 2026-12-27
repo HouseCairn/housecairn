@@ -23,7 +23,7 @@ or use the **Filter** button of the sheet. All fields are optional:
 - **Search** looks in the task title and in the note written when it was closed.
 - **Room**, **Item**, **Contractor** and **Done by**.
 - **Outcome**: done or skipped (`?outcome=`).
-- **From** and **To**: the dates it was closed. A skipped occurrence has no
+- **From** and **To**: the dates it was closed. A task that was skipped has no
   completion date, so the day it was skipped is used.
 
 Above the list, a line gives the number of entries and their **real cost**. An entry with
@@ -31,4 +31,4 @@ no cost typed, no budget planned and no stock of value taken counts for nothing,
 the sum is that of the entries that have a cost. A cost typed as 0 is a cost of zero. The
 list shows 30 rows at a time, and the filters stay when you change page.
 
-Exporting the history (CSV, PDF file) comes with a later version.
+To keep the history in a spreadsheet, download its table from the settings of the home.

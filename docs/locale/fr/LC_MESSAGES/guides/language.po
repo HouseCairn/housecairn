@@ -30,8 +30,8 @@ msgstr "Choisir sa langue"
 msgid "Open **More**, then **Display preferences** (also reached from **Profile**, **Change the language**), and pick **Language**:"
 msgstr "Ouvrez **Plus**, puis **Préférences d'affichage** (aussi depuis **Profil**, **Changer de langue**), et choisissez **Langue** :"
 
-msgid "**Automatic**: the language of your browser, if HouseCairn ships it, else the default language of the instance, set by its administrator."
-msgstr "**Automatique** : la langue de votre navigateur, si HouseCairn la livre, sinon la langue par défaut de l'instance, réglée par son administrateur."
+msgid "**Automatic**: the language of your browser, else that of the server."
+msgstr "**Automatique** : la langue de votre navigateur, sinon celle du serveur."
 
 msgid "**English** or **Français**: that language, whatever your browser says, on every device you sign in from."
 msgstr "**English** ou **Français** : cette langue, quoi que dise votre navigateur, sur tous les appareils où vous vous connectez."

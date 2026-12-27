@@ -1,8 +1,8 @@
 # Examples
 
-Two jobs from the fictional demo home, from start to end. You can follow them on the
-[public demo](../administration/demo.md) or on your own instance with
-`manage.py load_demo_data`.
+Two jobs from the fictional demo home, from start to end. Follow them on the
+[public demo](../administration/demo.md), or open the Guide from **More** to try them on an
+example home.
 
 ## Descale the espresso machine
 

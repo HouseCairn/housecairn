@@ -9,9 +9,9 @@ people, change roles and set the sign-in rule.
 
 | Role | What it allows |
 | --- | --- |
-| Manager | Everything, the household included: invite, change roles, remove members. |
+| Manager | Everything, including inviting and removing members. |
 | Member | Tasks, projects, marking work done. |
-| View only | Sees the home and changes nothing: for a tenant or a contractor. |
+| View only | Sees everything, changes nothing, can report a problem. |
 
 A home always keeps at least one manager: the last manager can neither change
 their own role nor leave. Make someone else manager first.

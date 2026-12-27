@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Paint and coverings"
 msgstr "Peintures et revêtements"
@@ -54,9 +54,6 @@ msgstr "Notes de mémoire"
 msgid "What the walls and the floor hide, or anything else to remember. Free text, 4,000 characters at most."
 msgstr "Ce que cachent les murs et le sol, ou tout autre souvenir à garder. Texte libre, 4 000 caractères au plus."
 
-msgid "Before the stock was linked, this field was free text; it was kept, word for word, as a line `Paint left in stock: ...` of the memory notes."
-msgstr "Avant le lien avec le matériel, ce champ était un texte libre ; il a été conservé, mot pour mot, comme une ligne `Paint left in stock: ...` des notes de mémoire."
-
 msgid "Photos of what is behind the walls are added from the [room page](room.md), with the category **Behind the walls**."
 msgstr "Les photos de ce qui est derrière les murs s'ajoutent depuis la [page de la pièce](room.md), avec la catégorie **Derrière les murs**."
 
@@ -71,4 +68,7 @@ msgstr "Les photos de ce qui est derrière les murs s'ajoutent depuis la [page d
 
 #~ msgid "Room memory"
 #~ msgstr "Mémoire de la pièce"
+
+#~ msgid "Before the stock was linked, this field was free text; it was kept, word for word, as a line `Paint left in stock: ...` of the memory notes."
+#~ msgstr "Avant le lien avec le matériel, ce champ était un texte libre ; il a été conservé, mot pour mot, comme une ligne `Paint left in stock: ...` des notes de mémoire."
 

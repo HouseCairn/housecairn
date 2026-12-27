@@ -29,7 +29,7 @@ from django.views import View
 from django.views.generic import FormView, TemplateView
 
 from housecairn.accounts import names
-from housecairn.core import navigation, offline
+from housecairn.core import dates, navigation, offline
 from housecairn.core.autosave import AutosaveMixin
 from housecairn.core.form_errors import banner_messages
 from housecairn.core.language import instance_default
@@ -376,11 +376,16 @@ class TaskCreateView(PrefillMixin, TaskFormMixin):
                 services.add_attachment(self.request.user, task, upload=upload)
             except ValidationError as exc:
                 refused.append(f"{upload.name}: {' '.join(exc.messages)}")
+        first = services.open_occurrence_of(task)
+        due = first.due_on if first else None
         target = navigation.after_create(
             self.request,
             _url("detail", home_id=self.home.id, task_id=task.id),
             "tasks:list",
-            added=_("Task added"),
+            # Said where it is: the page the person comes back to may not show it.
+            added=_("Task added, due %(date)s") % {"date": dates.day(due)}
+            if due
+            else _("Task added"),
             saved=_("Task added."),
         )
         for line in refused:
@@ -554,8 +559,9 @@ class TaskDeleteView(HomeTasksMixin, TemplateView):
         task = self.get_task()
         gone = [task.id, *task.occurrences.values_list("id", flat=True)]
         gone += list(task.attachments.values_list("id", flat=True))
+        title = task.title
         services.delete_task(request.user, task)
-        messages.success(request, _("Task deleted."))
+        messages.success(request, _("Task deleted: %(title)s") % {"title": title})
         parent = _url("list", home_id=self.home.id)
         return redirect(navigation.after_delete(request, parent, gone))
 
@@ -731,7 +737,7 @@ class OccurrenceSkipView(OccurrenceActionView):
 class OccurrenceUndoView(OccurrenceActionView):
     def act(self, occurrence: Occurrence) -> tuple[Occurrence | None, str]:
         services.undo(self.request.user, occurrence)
-        return None, _("Undone.")
+        return None, _("Undone: %(title)s is back to do.") % {"title": occurrence.task.title}
 
 
 class OccurrenceTakeView(OccurrenceActionView):
@@ -746,6 +752,52 @@ class OccurrenceReleaseView(OccurrenceActionView):
     def act(self, occurrence: Occurrence) -> tuple[Occurrence | None, str]:
         services.release(self.request.user, occurrence)
         return None, _("Nobody takes care of this task now.")
+
+
+class OccurrenceUnpostponeView(HomeTasksMixin, View):
+    """The Undo of a postponement: the date, the status and the first date as they were.
+
+    What to put back is the signed token of the banner, tied to this occurrence, and it is
+    refused once the occurrence has moved again since the postponement it belongs to.
+    """
+
+    require_write = True
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        occurrence = self.get_occurrence()
+        back = navigation.back_url(
+            request, _url("detail", home_id=self.home.id, task_id=occurrence.task_id)
+        )
+        try:
+            kept = in_place.unseal(request.POST.get(in_place.RESTORE_FIELD, ""), occurrence.pk)
+            if kept is None:
+                raise ValidationError(_("This postponement can no longer be undone."))
+            services.unpostpone(
+                request.user,
+                occurrence,
+                due_on=_parse_date(kept["due_on"]),
+                status=kept["status"],
+                postponed_from=_parse_date(kept["postponed_from"]),
+                posted_on=_parse_date(kept["posted_on"]),
+            )
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+        else:
+            messages.success(
+                request, _("Undone: %(title)s is back to do.") % {"title": occurrence.task.title}
+            )
+        return redirect(back)
+
+
+def _parse_date(raw: str) -> datetime.date | None:
+    """A date posted back by a banner; empty is no date, a wrong one is refused."""
+    if not raw:
+        return None
+    try:
+        return datetime.date.fromisoformat(raw)
+    except ValueError:
+        raise ValidationError(_("Enter a valid date.")) from None
 
 
 class OccurrenceAppointmentView(HomeTasksMixin, FormView[Any]):
@@ -801,12 +853,27 @@ class OccurrencePostponeView(HomeTasksMixin, FormView[Any]):
 
     def form_valid(self, form: forms.PostponeForm) -> HttpResponse:
         occurrence = self.get_occurrence()
+        # What it was, for the Undo of the banner (the date, the status, the first date).
+        before = {
+            "due_on": occurrence.due_on.isoformat() if occurrence.due_on else "",
+            "status": str(occurrence.status),
+            "postponed_from": occurrence.postponed_from.isoformat()
+            if occurrence.postponed_from
+            else "",
+        }
         try:
-            services.postpone(self.request.user, occurrence, form.cleaned_data["due_on"])
+            moved = services.postpone(self.request.user, occurrence, form.cleaned_data["due_on"])
         except ValidationError as exc:
             _errors(form, exc)
             return self.form_invalid(form)
-        messages.success(self.request, _("Task postponed."))
+        # The date the postponement set: Undo only takes back this one, not a later one.
+        before["posted_on"] = moved.due_on.isoformat() if moved.due_on else ""
+        in_place.remember(
+            self.request,
+            moved,
+            _url("detail", home_id=self.home.id, task_id=occurrence.task_id),
+            restore=before,
+        )
         return redirect("tasks:detail", home_id=self.home.id, task_id=occurrence.task_id)
 
 
