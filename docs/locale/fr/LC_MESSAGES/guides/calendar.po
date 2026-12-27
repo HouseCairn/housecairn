@@ -21,53 +21,50 @@ msgstr ""
 msgid "Calendar and feeds"
 msgstr "Calendrier et flux"
 
-msgid "HouseCairn shows your tasks in a [calendar](../screens/calendar.md) and publishes them as an iCalendar feed (RFC 5545), so that the calendar you already use can show them."
-msgstr "HouseCairn affiche vos tâches dans un [calendrier](../screens/calendar.md) et les publie sous forme de flux iCalendar (RFC 5545), pour que le calendrier que vous utilisez déjà puisse les afficher."
+msgid "HouseCairn shows your tasks in a [calendar](../screens/calendar.md) and publishes them as a calendar feed (iCalendar), so the calendar you already use can show them."
+msgstr "HouseCairn affiche vos tâches dans un [calendrier](../screens/calendar.md) et les publie sous forme de flux de calendrier (iCalendar), pour que le calendrier que vous utilisez déjà puisse les afficher."
 
 msgid "Create a feed"
 msgstr "Créer un flux"
 
-msgid "Open **More**, then **Calendar in another application**, and press **Create** for a home or for all your homes. Copy the address that appears: it is shown once. It looks like `https://housecairn.example.com/calendar/feed/<secret>.ics`."
-msgstr "Ouvrez **Plus**, puis **Calendrier dans une autre application**, et appuyez sur **Créer** pour un logement ou pour tous vos logements. Copiez l'adresse qui apparaît : elle n'est affichée qu'une fois. Elle ressemble à `https://housecairn.example.com/calendar/feed/<secret>.ics`."
+msgid "Open **More**, then **Calendar in another application**, and press **Create** for a home or for all your homes. Copy the address that appears: it is shown once. It looks like `https://housecairn.example.com/calendar/feed/<secret>.ics`. It uses the public address of the server when the administrator has set one (see [Settings](../administration/settings.md)). Without it, the address is the one of the page you are on, which your calendar application may not reach."
+msgstr "Ouvrez **Plus**, puis **Calendrier dans une autre application**, et appuyez sur **Créer** pour un logement ou pour tous vos logements. Copiez l'adresse qui apparaît : elle n'est affichée qu'une fois. Elle ressemble à `https://housecairn.example.com/calendar/feed/<secret>.ics`. Elle reprend l'adresse publique du serveur quand l'administrateur en a défini une (voir [Réglages](../administration/settings.md)). Sans elle, l'adresse est celle de la page ouverte, que votre agenda ne peut pas forcément joindre."
 
-msgid "The address needs the public address of the instance (`HOUSECAIRN_SITE_URL`, see [Settings](../administration/settings.md)); without it the address uses the one of the page you are on, which may not be the one your calendar application can reach."
-msgstr "L'adresse a besoin de l'adresse publique de l'instance (`HOUSECAIRN_SITE_URL`, voir [Réglages](../administration/settings.md)) ; sans elle, elle reprend celle de la page où vous êtes, qui n'est pas forcément celle que votre application de calendrier peut joindre."
-
-msgid "The feed is **read only** and **updates by itself** as tasks change, but each application polls at its own pace: HouseCairn asks for a refresh every six hours, and applications are free to ignore it. Google Calendar in particular can take many hours to show a change. On the HouseCairn side a change shows in the feed at once; the document is only kept for five minutes at most, to spare the server when an application polls often."
-msgstr "Le flux est en **lecture seule** et **se met à jour tout seul** quand les tâches changent, mais chaque application l'interroge à son rythme : HouseCairn demande une actualisation toutes les six heures, et les applications sont libres de l'ignorer. Google Agenda en particulier peut mettre de nombreuses heures à montrer un changement. Côté HouseCairn, un changement apparaît dans le flux aussitôt ; le document n'est gardé que cinq minutes au plus, pour ménager le serveur quand une application l'interroge souvent."
+msgid "The feed is **read only** and **updates by itself** as tasks change. Each application checks at its own pace: HouseCairn suggests every six hours, and applications may ignore it. Google Calendar can take many hours to show a change. On the HouseCairn side a change shows at once, within five minutes at most."
+msgstr "Le flux est en **lecture seule** et **se met à jour tout seul** quand les tâches changent. Chaque application l'interroge à son rythme : HouseCairn suggère toutes les six heures, et les applications peuvent l'ignorer. Google Agenda peut mettre de nombreuses heures à montrer un changement. Côté HouseCairn, un changement apparaît aussitôt, au plus tard dans les cinq minutes."
 
 msgid "What a feed holds"
 msgstr "Ce que contient un flux"
 
-msgid "For each task of the homes in the feed, from 30 days ago to one year ahead: its title, home, room, date, status (planned, done, postponed, skipped, forecast) and a link to the task. The date is an all-day event, without a time. It holds no note, cost, procedure, file, person or email address, and it is not an API token: it opens this feed and nothing else."
-msgstr "Pour chaque tâche des logements du flux, de 30 jours en arrière à un an en avant : son titre, le logement, la pièce, la date, le statut (prévue, faite, reportée, ignorée, prévision) et un lien vers la tâche. La date est un événement sur toute la journée, sans heure. Le flux ne contient ni note, ni coût, ni mode opératoire, ni fichier, ni personne, ni adresse e-mail, et ce n'est pas un jeton d'API : il ouvre ce flux et rien d'autre."
+msgid "For each task of the homes in the feed, from 30 days ago to one year ahead: its title, home, room, date, status (planned, done, postponed, skipped, forecast) and a link to the task. The date is an all-day event. It holds no note, cost, procedure, file, person or email address, and it opens this feed and nothing else."
+msgstr "Pour chaque tâche des logements du flux, de 30 jours en arrière à un an en avant : son titre, le logement, la pièce, la date, le statut (prévue, faite, reportée, passée, prévision) et un lien vers la tâche. La date est un événement sur toute la journée. Le flux ne contient ni note, ni coût, ni mode opératoire, ni fichier, ni personne, ni adresse e-mail, et il n'ouvre que ce flux."
 
-msgid "An event keeps its identity when the task moves on: the forecast of a repeating task becomes the real occurrence when the previous one is done, and a postponed task keeps the identity of the date it was first due, so your calendar application updates the event instead of showing a new one. One case makes a new event: a task that repeats a set time after the last one, done on a day other than its due date, gets a next date that was not the forecast one."
-msgstr "Un événement garde son identité quand la tâche avance : la prévision d'une tâche récurrente devient l'occurrence réelle quand la précédente est faite, et une tâche reportée garde l'identité de la date à laquelle elle était d'abord due ; votre application de calendrier met donc l'événement à jour au lieu d'en afficher un nouveau. Un cas crée un nouvel événement : une tâche qui se répète un certain temps après la dernière fois, faite un autre jour que son échéance, a une prochaine date qui n'était pas celle de la prévision."
+msgid "An event keeps its identity when the task moves on, so your calendar updates it instead of adding a new one. One case makes a new event: a task that repeats a set time after the last one, done on a day other than its due date, gets a next date that was not the forecast one."
+msgstr "Un événement garde son identité quand la tâche avance : votre calendrier le met donc à jour au lieu d'en ajouter un nouveau. Un cas crée un nouvel événement : une tâche qui se répète un certain temps après la dernière fois, faite un autre jour que son échéance, a une prochaine date qui n'était pas celle de la prévision."
 
-msgid "The feed of a home that a manager [archived](../screens/home.md) keeps its address and stays valid, but holds no event; the combined feed leaves archived homes out. The events come back when the home is brought back. An archived home offers no **Create**, and a new feed of it is refused, from the page as from the API: bring the home back first. A feed it already has keeps its line, to get a new address or revoke it."
-msgstr "Le flux d'un logement qu'un gestionnaire a [archivé](../screens/home.md) garde son adresse et reste valable, mais ne contient aucun événement ; le flux combiné écarte les logements archivés. Les événements reviennent quand le logement est remis en service. Un logement archivé ne propose pas **Créer**, et un nouveau flux pour lui est refusé, depuis la page comme depuis l'API : remettez d'abord le logement en service. Un flux qu'il a déjà garde sa ligne, pour en obtenir une nouvelle adresse ou le révoquer."
+msgid "The feed of a home that a Manager [archived](../screens/home.md) keeps its address but holds no event, and the combined feed leaves it out. The events come back when the home is brought back. An archived home offers no **Create**: bring the home back first. A feed it already has keeps its line, to get a new address or revoke it."
+msgstr "Le flux d'un logement qu'un gestionnaire a [archivé](../screens/home.md) garde son adresse mais ne contient aucun événement, et le flux combiné l'écarte. Les événements reviennent quand le logement est remis en service. Un logement archivé ne propose pas **Créer** : remettez d'abord le logement en service. Un flux qu'il a déjà garde sa ligne, pour obtenir une nouvelle adresse ou le révoquer."
 
-msgid "It follows the time zone you chose in [Notifications](../screens/notifications.md) (the time zone of the instance when empty) and the language of your [display preferences](../screens/display-preferences.md)."
-msgstr "Il suit le fuseau horaire choisi dans [Notifications](../screens/notifications.md) (le fuseau de l'instance quand il est vide) et la langue de vos [préférences d'affichage](../screens/display-preferences.md)."
+msgid "The feed follows the time zone you chose in [Notifications](../screens/notifications.md) (the one of the server when empty) and the language of your [display preferences](../screens/display-preferences.md)."
+msgstr "Le flux suit le fuseau horaire choisi dans [Notifications](../screens/notifications.md) (celui du serveur quand il est vide) et la langue de vos [préférences d'affichage](../screens/display-preferences.md)."
 
 msgid "Subscribe"
 msgstr "S'abonner"
 
-msgid "The steps below are those of each application's own documentation. The project has not run them on every application: what was checked is that the document is valid iCalendar, read back by the `icalendar` library in the tests."
-msgstr "Les étapes ci-dessous sont celles de la documentation de chaque application. Le projet ne les a pas exécutées sur chacune : ce qui a été vérifié, c'est que le document est de l'iCalendar valide, relu par la bibliothèque `icalendar` dans les tests."
+msgid "These steps come from the documentation of each application. They have not been tried on every one."
+msgstr "Ces étapes viennent de la documentation de chaque application. Elles n'ont pas été essayées sur chacune."
 
-msgid "**Google Calendar**: in a browser on a computer, **Other calendars**, **+**, **From URL**, paste the address. A subscribed calendar is read only and Google refreshes it when it wants."
-msgstr "**Google Agenda** : dans un navigateur sur ordinateur, **Autres agendas**, **+**, **À partir de l'URL**, collez l'adresse. Un agenda auquel on s'abonne est en lecture seule et Google l'actualise quand il le décide."
+msgid "**Google Calendar**: on a computer, **Other calendars**, **+**, **From URL**, paste the address."
+msgstr "**Google Agenda** : sur ordinateur, **Autres agendas**, **+**, **À partir de l'URL**, collez l'adresse."
 
 msgid "**Apple Calendar**: on a Mac, **File**, **New Calendar Subscription**, paste the address, and choose how often to refresh. On an iPhone, **Settings**, **Calendar**, **Accounts**, **Add Account**, **Other**, **Add Subscribed Calendar**."
 msgstr "**Calendrier d'Apple** : sur un Mac, **Fichier**, **Nouvel abonnement à un calendrier**, collez l'adresse et choisissez la fréquence d'actualisation. Sur un iPhone, **Réglages**, **Calendrier**, **Comptes**, **Ajouter un compte**, **Autre**, **Ajouter un calendrier avec abonnement**."
 
-msgid "**Thunderbird**: **New Calendar**, **On the Network**, paste the address, format **iCalendar (ICS)**. No credentials are needed; the secret is in the address."
-msgstr "**Thunderbird** : **Nouvel agenda**, **Sur le réseau**, collez l'adresse, format **iCalendar (ICS)**. Aucun identifiant n'est nécessaire ; le secret est dans l'adresse."
+msgid "**Thunderbird**: **New Calendar**, **On the Network**, paste the address, format **iCalendar (ICS)**. No credentials: the secret is in the address."
+msgstr "**Thunderbird** : **Nouvel agenda**, **Sur le réseau**, collez l'adresse, format **iCalendar (ICS)**. Aucun identifiant : le secret est dans l'adresse."
 
-msgid "**Home Assistant**: **Settings**, **Devices & services**, **Add integration**, **Remote Calendar**, paste the address. What was checked: the page of the integration in the Home Assistant documentation says it reads a calendar from a URL and only reads it, and that its entity shows the next upcoming event. The same page says that Home Assistant leaves out canceled events (a skipped task, which the feed marks `STATUS:CANCELLED`, does not appear and triggers nothing) and, after the first fetch, polls the calendar every 24 hours, so a change reaches it with that delay, whatever the refresh the feed suggests. A task marked done stays in the feed, with `[Done]` in front of its title, and so stays visible to Home Assistant. Whether Home Assistant reads this feed was **not** tested."
-msgstr "**Home Assistant** : **Paramètres**, **Appareils et services**, **Ajouter une intégration**, **Remote Calendar**, collez l'adresse. Ce qui a été vérifié : la page de l'intégration dans la documentation de Home Assistant indique qu'elle lit un calendrier depuis une URL, en lecture seule, et que son entité montre le prochain événement. La même page dit que Home Assistant ignore les événements annulés (une tâche ignorée, que le flux marque `STATUS:CANCELLED`, n'apparaît pas et ne déclenche rien) et, après la première récupération, interroge le calendrier toutes les 24 heures : un changement l'atteint donc avec ce délai, quel que soit le rafraîchissement que suggère le flux. Une tâche marquée faite reste dans le flux, avec `[Fait]` devant son titre, et reste donc visible de Home Assistant. Que Home Assistant lise ce flux n'a **pas** été testé."
+msgid "**Home Assistant**: **Settings**, **Devices & services**, **Add integration**, **Remote Calendar**, paste the address. Home Assistant leaves out canceled events (a skipped task does not appear) and checks every 24 hours, so a change reaches it with that delay. A task done stays in the feed with `[Done]` before its title. This setup was not tested."
+msgstr "**Home Assistant** : **Paramètres**, **Appareils et services**, **Ajouter une intégration**, **Remote Calendar**, collez l'adresse. Home Assistant écarte les événements annulés (une tâche passée n'apparaît pas) et interroge le flux toutes les 24 heures : un changement l'atteint avec ce délai. Une tâche faite reste dans le flux, avec `[Done]` devant son titre. Cette configuration n'a pas été testée."
 
 msgid "Keep it secret"
 msgstr "La garder secrète"
@@ -78,18 +75,14 @@ msgstr "L'adresse est le seul secret : ne la publiez pas, et préférez un flux 
 msgid "**New address** on **Calendar feeds** stops the old one. **Revoke** deletes the feed."
 msgstr "**Nouvelle adresse** sur **Flux de calendrier** arrête l'ancienne. **Révoquer** supprime le flux."
 
-msgid "A feed stops working when the person leaves the home (that home's feed is revoked), when the account is deactivated or deleted, or when the home is deleted."
-msgstr "Un flux cesse de fonctionner quand la personne quitte le logement (le flux de ce logement est révoqué), quand le compte est désactivé ou supprimé, ou quand le logement est supprimé."
+msgid "A feed stops working when the person leaves the home, when their account is deactivated or deleted, or when the home is deleted."
+msgstr "Un flux cesse de fonctionner quand la personne quitte le logement, quand son compte est désactivé ou supprimé, ou quand le logement est supprimé."
 
-msgid "A home that requires a sign-in provider has no feed, since the address cannot prove which provider opened a session."
-msgstr "Un logement qui exige un fournisseur de connexion n'a pas de flux, car l'adresse ne peut pas prouver quel fournisseur a ouvert une session."
+msgid "A home that requires a sign-in provider or a second factor has no feed, since the address cannot prove either."
+msgstr "Un logement qui exige un fournisseur de connexion ou un second facteur n'a pas de flux : l'adresse ne peut prouver ni l'un ni l'autre."
 
-msgid "A home that requires a second factor has no feed either: the address proves no second factor."
-msgstr "Un logement qui exige un second facteur n'a pas de flux non plus : l'adresse ne prouve aucun second facteur."
+msgid "If a log held the address, treat it as leaked and make a new one."
+msgstr "Si un journal a gardé l'adresse, considérez-la comme divulguée et créez-en une nouvelle."
 
-msgid "The address is in the URL, so it can end up in logs. HouseCairn masks it itself: its access log and its warnings write `/calendar/feed/***.ics`. **Your reverse proxy writes it too**, and HouseCairn cannot change that: turn off or mask the access log of that path there (nginx example in [Reverse proxy](../administration/reverse-proxy.md)). Treat any log that held an address as a leak and regenerate the address."
-msgstr "L'adresse figure dans l'URL, elle peut donc finir dans des journaux. HouseCairn la masque lui-même : son journal d'accès et ses avertissements écrivent `/calendar/feed/***.ics`. **Votre proxy inverse l'écrit aussi**, et HouseCairn ne peut pas le changer : coupez ou masquez le journal d'accès de ce chemin chez lui (exemple nginx dans [Reverse proxy](../administration/reverse-proxy.md)). Considérez tout journal qui a contenu une adresse comme une fuite et renouvelez l'adresse."
-
-msgid "The address is rate limited (60 requests a minute per client address). An unknown address and a revoked one get the same answer."
-msgstr "L'adresse est soumise à une limite de débit (60 requêtes par minute et par adresse client). Une adresse inconnue et une adresse révoquée reçoivent la même réponse."
-
+msgid "Your reverse proxy may log the address too: turn off its access log for `/calendar/feed/` (see [Reverse proxy](../administration/reverse-proxy.md))."
+msgstr "Votre proxy inverse peut aussi journaliser l'adresse : coupez son journal d'accès pour `/calendar/feed/` (voir [Reverse proxy](../administration/reverse-proxy.md))."
