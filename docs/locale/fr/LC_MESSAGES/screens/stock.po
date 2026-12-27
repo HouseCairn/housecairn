@@ -52,4 +52,4 @@ msgid "The search field looks in the name, the manufacturer reference and the su
 msgstr "Le champ de recherche cherche dans le nom, la référence fabricant et les fournisseurs."
 
 msgid "The tabs **All** and **Running low** filter the list. A stock item with no threshold is never low."
-msgstr "Les onglets **Toutes** et **Bientôt épuisé** filtrent la liste. Un article sans seuil n'est jamais bas."
+msgstr "Les onglets **Tous** et **Bientôt épuisé** filtrent la liste. Un article sans seuil n'est jamais bas."

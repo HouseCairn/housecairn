@@ -4,7 +4,7 @@ Adds a task or changes one. Managers and Members only. Only the **title** is req
 or an item, **Add a task** fills them in.
 
 - **Room** and **Item**: pick them in the lists. The last choice of each, **Add a room…** and
-  **Add an item…**, adds one in place when you save. A name already in the home is refused.
+  **Add an item…**, adds one in place when you save. A room name already in the home, or an item name already in that room, is refused.
 - **Repeat this task**: the task comes back **every** N days, weeks, months or years, counted
   **from the due date** (it keeps its day) or **from the day it is done**. **In short** says it in
   plain words. See [Tasks and repeating](../guides/tasks-and-recurrence.md).

@@ -4,7 +4,7 @@ One piece of equipment or one surface (a wall, a floor). Managers and Members ch
 members see everything and no button that changes it. The link at the top leads back to the screen it
 was opened from, or to the room. A block with nothing in it is not shown.
 
-- The top card shows what you noted: brand and model, serial number, purchase, installation date,
+- The top card shows what you noted: brand and model, serial number, purchase date, price and place (with the total of the price and the real cost of the tasks), installation date,
   the manufacturer's warranty (with a label saying whether it still runs), the maintenance contract
   (its contractor links to the [contractor](contractor.md)) and notes. A replaced item shows the day it
   was retired and a link to the one that replaced it; the new one shows **Replaces**.

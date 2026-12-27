@@ -36,20 +36,21 @@ msgstr "**Photos** de la pièce, avec la catégorie de chacune (**Général**, *
 msgid "**To buy for this room** lists what the stock needs to buy for it, with **Bought** on each row, as on [Stock](stock.md)."
 msgstr "**À racheter pour cette pièce** liste ce que le stock doit racheter pour elle, avec **Acheté** sur chaque ligne, comme sur le [stock](stock.md)."
 
-msgid "**Paint and coverings** shows what you noted (colour, brand, batch, the tin left over, floor and wall coverings); **Edit paint and coverings** opens the [form](room-memory.md)."
-msgstr "**Peintures et revêtements** montre ce que vous avez noté (couleur, marque, lot, le fond de pot, revêtements de sol et de mur) ; **Modifier peintures et revêtements** ouvre le [formulaire](room-memory.md)."
+msgid "**Paint and coverings** shows what you noted (colour, brand, batch, the tin left over, floor and wall coverings) (hidden while empty)."
+msgstr "**Peintures et revêtements** montre ce que vous avez noté (couleur, marque, lot, le fond de pot, revêtements de sol et de mur) (caché tant qu'il est vide)."
 
-msgid "Under **More actions**: **Add common tasks** ([library](task-templates.md), with this room chosen), **Add an item**, **Add a photo**, **Edit the room** ([room form](room-form.md)), **See the costs**, the [QR label](qr-label.md), **Report a problem** and **Prepare a claim file** ([logbook](logbook.md#claim-file))."
-msgstr "Sous **Autres actions** : **Ajouter des tâches courantes** ([bibliothèque](task-templates.md), avec cette pièce choisie), **Ajouter un équipement**, **Ajouter une photo**, **Modifier la pièce** ([formulaire de la pièce](room-form.md)), **Voir les coûts**, l'[étiquette QR](qr-label.md), **Signaler un problème** et **Préparer un dossier sinistre** ([journal](logbook.md#claim-file))."
+msgid "Under **More actions**: **Add common tasks** ([library](task-templates.md), with this room chosen), **Add an item**, **Add a photo**, **Edit paint and coverings** ([form](room-memory.md)), **Edit the room** ([room form](room-form.md)), **See the costs**, the [QR label](qr-label.md), **Report a problem** and **Prepare a claim file** ([logbook](logbook.md#claim-file))."
+msgstr "Sous **Autres actions** : **Ajouter des tâches courantes** ([bibliothèque](task-templates.md), avec cette pièce choisie), **Ajouter un équipement**, **Ajouter une photo**, **Modifier peintures et revêtements** ([formulaire](room-memory.md)), **Modifier la pièce** ([formulaire de la pièce](room-form.md)), **Voir les coûts**, l'[étiquette QR](qr-label.md), **Signaler un problème** et **Préparer un dossier sinistre** ([journal](logbook.md#claim-file))."
 
 msgid "Delete a room"
 msgstr "Supprimer une pièce"
 
-msgid "**Delete the room**, in the edit form, asks for confirmation. It also deletes the items of the room and their photos for good."
-msgstr "**Supprimer la pièce**, dans le formulaire de modification, demande confirmation. Elle supprime aussi les équipements de la pièce et leurs photos, pour de bon."
+msgid "**Delete the room**, in the edit form, asks for confirmation. It also deletes the items of the room, their photos and their papers for good."
+msgstr "**Supprimer la pièce**, dans le formulaire de modification, demande confirmation. Elle supprime aussi les équipements de la pièce, leurs photos et leurs papiers, pour de bon."
 
 msgid "Costs of the room"
 msgstr "Coûts de la pièce"
 
 msgid "**Costs of the room** shows this year's plan and what is used. **See the costs** opens the [costs of the room](budget-rooms.md#budget-of-one-room)."
 msgstr "**Coûts de la pièce** montre le prévu de l'année et ce qui est utilisé. **Voir les coûts** ouvre les [coûts de la pièce](budget-rooms.md#budget-of-one-room)."
+

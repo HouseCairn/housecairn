@@ -27,17 +27,17 @@ msgstr "Un article du [stock](stock.md). Les Gestionnaires et les Membres le mod
 msgid "Quantity and To buy"
 msgstr "Quantité et À racheter"
 
-msgid "The quantity at the top is the sum of the movements below. A **To buy** label shows when it is at or below the threshold or was added by hand; **Add to To buy** puts it there, and the next entry takes it off. The **Unit price** is shown with the threshold when there is one."
-msgstr "La quantité en haut est la somme des mouvements plus bas. Une étiquette **À racheter** s'affiche quand elle est au seuil ou en dessous, ou quand l'article a été ajouté à la main ; **Ajouter à la liste À racheter** l'y met, et la prochaine entrée l'en retire. Le **Prix unitaire** s'affiche avec le seuil quand il y en a un."
+msgid "The quantity at the top is the sum of the movements below. A **To buy** label shows when it is at or below the threshold or was added by hand; **Add to To buy**, under **More actions**, puts it there, and the next entry takes it off. The **Unit price** is shown with the threshold when there is one."
+msgstr "La quantité en haut est la somme des mouvements plus bas. Une étiquette **À racheter** s'affiche quand elle est au seuil ou en dessous, ou quand l'article a été ajouté à la main ; **Ajouter à la liste À racheter**, sous **Autres actions**, l'y met, et la prochaine entrée l'en retire. Le **Prix unitaire** s'affiche avec le seuil quand il y en a un."
 
 msgid "Record a movement"
 msgstr "Enregistrer un mouvement"
 
-msgid "**Record a movement** takes a quantity, a date (today by default) and a note, then one button: **Add to stock** (an entry), **Take from stock** (an exit) or **Set the count** (an inventory: you state what you counted and the stock is corrected to it). Taking more than what is in stock is refused, except for a task marked done (the stock stops at zero). A movement is never changed or deleted: correct a mistake with a new movement. **Movements** lists what came in and went out, newest first."
-msgstr "**Enregistrer un mouvement** prend une quantité, une date (aujourd'hui par défaut) et une note, puis un bouton : **Ajouter au stock** (une entrée), **Sortir du stock** (une sortie) ou **Fixer le compte** (un inventaire : vous dites ce que vous avez compté et le stock est corrigé en conséquence). Sortir plus que ce qu'il y a en stock est refusé, sauf pour une tâche marquée faite (le stock s'arrête à zéro). Un mouvement n'est jamais modifié ni supprimé : corrigez une erreur par un nouveau mouvement. **Mouvements** liste ce qui est entré et sorti, du plus récent au plus ancien."
+msgid "**Record a movement** takes a quantity, a date (today by default) and a note, then one button: **Add to stock** (an entry), **Take from stock** (an exit) or **Count what's left** (an inventory: you state what you counted and the stock is corrected to it). Taking more than what is in stock is refused, except for a task marked done (the stock stops at zero). A movement is never changed or deleted: correct a mistake with a new movement. **Movements** lists what came in and went out, newest first."
+msgstr "**Enregistrer un mouvement** prend une quantité, une date (aujourd'hui par défaut) et une note, puis un bouton : **Ajouter au stock** (une entrée), **Sortir du stock** (une sortie) ou **Faire l'inventaire** (vous dites ce que vous avez compté et le stock est corrigé en conséquence). Sortir plus que ce qu'il y a en stock est refusé, sauf pour une tâche marquée faite (le stock s'arrête à zéro). Un mouvement n'est jamais modifié ni supprimé : corrigez une erreur par un nouveau mouvement. **Mouvements** liste ce qui est entré et sorti, du plus récent au plus ancien."
 
-msgid "**Rooms** lists where it is used, and **Needed by tasks** the tasks that list it in **What you need**."
-msgstr "**Pièces** liste où il sert, et **Demandé par des tâches** les tâches qui le listent dans **Il faut**."
+msgid "**Rooms** lists where it is used, and **Needed for these tasks** the tasks that list it in **What you need**."
+msgstr "**Pièces** liste où il sert, et **Il faut pour ces tâches** les tâches qui le listent dans **Il faut**."
 
 msgid "**Compatible items** lists the equipment of the home it fits; each opens its [item](item.md)."
 msgstr "**Équipements compatibles** liste les équipements du logement auxquels il convient ; chacun ouvre son [équipement](item.md)."
@@ -48,5 +48,5 @@ msgstr "**Fournisseurs** liste où l'acheter : nom, référence, lien d'achat et
 msgid "**Edit the stock item**, under **More actions**, opens the [form](stock-item-form.md), where **Delete the stock item** asks for confirmation and removes the item, its suppliers and its movements."
 msgstr "**Modifier l'article**, sous **Autres actions**, ouvre le [formulaire](stock-item-form.md), où **Supprimer l'article** demande confirmation et supprime l'article, ses fournisseurs et ses mouvements."
 
-msgid "**QR label** opens the [label](qr-label.md); **Report a problem** opens the [report form](report-form.md) with this stock item as the place."
-msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) ; **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec cet article comme lieu."
+msgid "Under **More actions**: **QR label** opens the [label](qr-label.md); **Report a problem**, for every member, opens the [report form](report-form.md) with this stock item as the place."
+msgstr "Sous **Autres actions** : **Étiquette QR** ouvre l'[étiquette](qr-label.md) ; **Signaler un problème**, pour tout membre, ouvre le [formulaire de signalement](report-form.md) avec cet article comme lieu."

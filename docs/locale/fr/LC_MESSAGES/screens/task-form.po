@@ -24,8 +24,8 @@ msgstr "Formulaire de tâche"
 msgid "Adds a task or changes one. Managers and Members only. Only the **title** is required. From a room or an item, **Add a task** fills them in."
 msgstr "Ajoute une tâche ou en modifie une. Gestionnaires et Membres seulement. Seul le **titre** est obligatoire. Depuis une pièce ou un équipement, **Ajouter une tâche** les remplit pour vous."
 
-msgid "**Room** and **Item**: pick them in the lists. The last choice of each, **Add a room…** and **Add an item…**, adds one in place when you save. A name already in the home is refused."
-msgstr "**Pièce** et **Équipement** : choisissez-les dans les listes. Le dernier choix de chacune, **Ajouter une pièce…** et **Ajouter un équipement…**, en ajoute une à l'enregistrement. Un nom déjà présent dans le logement est refusé."
+msgid "**Room** and **Item**: pick them in the lists. The last choice of each, **Add a room…** and **Add an item…**, adds one in place when you save. A room name already in the home, or an item name already in that room, is refused."
+msgstr "**Pièce** et **Équipement** : choisissez-les dans les listes. Le dernier choix de chacune, **Ajouter une pièce…** et **Ajouter un équipement…**, en ajoute une à l'enregistrement. Un nom de pièce déjà présent dans le logement, ou un nom d'équipement déjà présent dans cette pièce, est refusé."
 
 msgid "**Repeat this task**: the task comes back **every** N days, weeks, months or years, counted **from the due date** (it keeps its day) or **from the day it is done**. **In short** says it in plain words. See [Tasks and repeating](../guides/tasks-and-recurrence.md)."
 msgstr "**Répéter cette tâche** : la tâche revient **tous les** N jours, semaines, mois ou ans, comptés **depuis la date prévue** (elle garde son jour) ou **depuis le jour où elle est faite**. **En bref** le dit en toutes lettres. Voir [Tâches et répétition](../guides/tasks-and-recurrence.md)."

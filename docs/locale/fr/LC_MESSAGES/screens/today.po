@@ -35,8 +35,8 @@ msgstr "**En retard** : les retards, du plus ancien au plus récent, en rouge."
 msgid "What falls between today and your horizon, grouped by the **Group by** of your [display preferences](display-preferences.md): urgency (**This week**, then **Later**), room, person or calendar. Until you choose, the horizon is two months."
 msgstr "Ce qui tombe entre aujourd'hui et votre horizon, regroupé selon le **Regrouper par** de vos [préférences d'affichage](display-preferences.md) : urgence (**Cette semaine**, puis **Plus tard**), pièce, personne ou calendrier. Tant que vous n'avez pas choisi, l'horizon est de deux mois."
 
-msgid "**In season**: tasks of the current season due beyond the horizon or with no date. Other tasks with no date are in **All**; **Plan them** opens the list."
-msgstr "**De saison** : les tâches de la saison en cours dues après l'horizon ou sans date. Les autres tâches sans date sont dans **Toutes** ; **Les planifier** ouvre la liste."
+msgid "**In season**: tasks of the current season due beyond the horizon or with no date. Other tasks with no date are in **All**; when nothing else is to do, **Plan them** opens the list."
+msgstr "**De saison** : les tâches de la saison en cours dues après l'horizon ou sans date. Les autres tâches sans date sont dans **Toutes** ; quand rien d'autre n'est à faire, **Les planifier** ouvre la liste."
 
 msgid "Around the list"
 msgstr "Autour de la liste"
@@ -47,8 +47,8 @@ msgstr "**Fait**, le bouton rond à droite d'une ligne, clôt la tâche d'un ges
 msgid "The tabs **To do**, **All** ([task list](tasks.md)) and **Calendar** ([calendar](calendar.md))."
 msgstr "Les onglets **À faire**, **Toutes** ([liste des tâches](tasks.md)) et **Calendrier** ([calendrier](calendar.md))."
 
-msgid "**Report a problem** opens the [report form](report-form.md); with open reports, **See the reports** shows how many (not to View only members). See [Reports](reports.md)."
-msgstr "**Signaler un problème** ouvre le [formulaire de signalement](report-form.md) ; s'il y a des signalements ouverts, **Voir les signalements** en donne le nombre (pas en Consultation). Voir [Signalements](reports.md)."
+msgid "**Report a problem**, for every member, opens the [report form](report-form.md); with open reports, **See the problems** shows how many (not to View only members). See [Reports](reports.md)."
+msgstr "**Signaler un problème**, pour tout membre, ouvre le [formulaire de signalement](report-form.md) ; s'il y a des signalements ouverts, **Voir les problèmes** en donne le nombre (pas en Consultation). Voir [Signalements](reports.md)."
 
 msgid "A banner offers **Receive the reminders on this device?**: **Turn on**, **Later** (seven days) or **Do not ask again** ([notifications](../guides/notifications.md#on-this-device))."
 msgstr "Un bandeau propose **Recevoir les rappels sur cet appareil ?** : **Activer**, **Plus tard** (sept jours) ou **Ne plus demander** ([notifications](../guides/notifications.md#on-this-device))."

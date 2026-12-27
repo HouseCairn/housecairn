@@ -22,7 +22,7 @@ msgid "Costs"
 msgstr "Coûts"
 
 msgid "The costs of a home, under the rooms in **Home**. The page is figures only: nothing on it changes your data, so everyone who opens the home reads it, View only members included. How the figures are worked out is in the [budget guide](../guides/budget.md)."
-msgstr "Les coûts d'un logement, sous les pièces dans **Logement**. La page n'est que des chiffres : rien dessus ne modifie vos données, donc tous ceux qui ouvrent le logement la lisent, la Consultation comprise. Le calcul des chiffres est expliqué dans le [guide du budget](../guides/budget.md)."
+msgstr "Les coûts d'un logement, sous les pièces dans **Maison**. La page n'est que des chiffres : rien dessus ne modifie vos données, donc tous ceux qui ouvrent le logement la lisent, la Consultation comprise. Le calcul des chiffres est expliqué dans le [guide du budget](../guides/budget.md)."
 
 msgid "**Year** picks the year; the page follows the choice (**Show** appears without JavaScript). **Download as CSV** gives the figures of the year, with every nature, as a file."
 msgstr "**Année** choisit l'année ; la page suit le choix (**Afficher** apparaît sans JavaScript). **Télécharger en CSV** donne les chiffres de l'année, toutes natures comprises, dans un fichier."

@@ -27,4 +27,4 @@ fill it in instead.
   address and an optional title. **Delete** removes the link.
 - **Photos** are pictures of the project, kept without their location. **Delete** asks for confirmation.
 
-Deleting the project (in its form) removes it, its budget lines, quotes and photos; its tasks stay.
+Deleting the project (in its form) removes it, its budget lines, quotes, inspiration links, photos and reception attestation; its tasks stay.

@@ -22,7 +22,7 @@ msgid "Equipment"
 msgstr "Équipements"
 
 msgid "Every item of a home, all rooms together: the **Equipment** view of **Home**, next to **Rooms**. Items are listed by room, then by name. A row shows the name, room, brand, next task and manufacturer's warranty; it opens the [item](item.md). View only members see the same list, without the buttons."
-msgstr "Tous les équipements d'un logement, toutes pièces confondues : la vue **Équipements** de **Logement**, à côté de **Pièces**. Ils sont listés par pièce, puis par nom. Une ligne montre le nom, la pièce, la marque, la prochaine tâche et la garantie du fabricant ; elle ouvre l'[équipement](item.md). En Consultation, on voit la même liste, sans les boutons."
+msgstr "Tous les équipements d'un logement, toutes pièces confondues : la vue **Équipements** de **Maison**, à côté de **Pièces**. Ils sont listés par pièce, puis par nom. Une ligne montre le nom, la pièce, la marque, la prochaine tâche et la garantie du fabricant ; elle ouvre l'[équipement](item.md). En Consultation, on voit la même liste, sans les boutons."
 
 msgid "**Next** is the soonest open task of the item, a late one first; *No task to come* when it has none."
 msgstr "**Suivant** est la plus proche tâche ouverte de l'équipement, une tâche en retard d'abord ; *Aucune tâche à venir* quand il n'en a pas."

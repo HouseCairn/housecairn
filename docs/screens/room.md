@@ -13,16 +13,15 @@ was opened from, or to the list of rooms.
 - **To buy for this room** lists what the stock needs to buy for it, with **Bought** on each row, as
   on [Stock](stock.md).
 - **Paint and coverings** shows what you noted (colour, brand, batch, the tin left over, floor and
-  wall coverings); **Edit paint and coverings** opens the [form](room-memory.md).
+  wall coverings) (hidden while empty).
 - Under **More actions**: **Add common tasks** ([library](task-templates.md), with this room chosen),
-  **Add an item**, **Add a photo**, **Edit the room** ([room form](room-form.md)), **See the costs**,
+  **Add an item**, **Add a photo**, **Edit paint and coverings** ([form](room-memory.md)), **Edit the room** ([room form](room-form.md)), **See the costs**,
   the [QR label](qr-label.md), **Report a problem** and **Prepare a claim file**
   ([logbook](logbook.md#claim-file)).
 
 ## Delete a room
 
-**Delete the room**, in the edit form, asks for confirmation. It also deletes the items of the room
-and their photos for good.
+**Delete the room**, in the edit form, asks for confirmation. It also deletes the items of the room, their photos and their papers for good.
 
 ## Costs of the room
 

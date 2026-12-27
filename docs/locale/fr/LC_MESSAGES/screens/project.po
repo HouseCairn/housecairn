@@ -45,5 +45,5 @@ msgstr "**Inspiration** liste des liens avec le titre et l'image de la page. **A
 msgid "**Photos** are pictures of the project, kept without their location. **Delete** asks for confirmation."
 msgstr "Les **Photos** sont des images du projet, gardées sans leur position. **Supprimer** demande confirmation."
 
-msgid "Deleting the project (in its form) removes it, its budget lines, quotes and photos; its tasks stay."
-msgstr "Supprimer le projet (dans son formulaire) le supprime avec ses postes, ses devis et ses photos ; ses tâches restent."
+msgid "Deleting the project (in its form) removes it, its budget lines, quotes, inspiration links, photos and reception attestation; its tasks stay."
+msgstr "Supprimer le projet (dans son formulaire) le supprime avec ses postes, ses devis, ses liens d'inspiration, ses photos et l'attestation de réception ; ses tâches restent."
