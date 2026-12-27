@@ -16,59 +16,132 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Install with Docker Compose"
 msgstr "Installer avec Docker Compose"
 
-msgid "HouseCairn ships as a single container image, `ghcr.io/housecairn/housecairn`, for `linux/amd64` and `linux/arm64`. It holds the web server, the background task worker and the static files. Everything it writes goes to one volume, `/data`. The design decisions behind the image are in [ADR 0015](../adr/0015-container-image-and-publication.md)."
-msgstr "HouseCairn est livré sous la forme d'une seule image de conteneur, `ghcr.io/housecairn/housecairn`, pour `linux/amd64` et `linux/arm64`. Elle contient le serveur web, le worker de tâches de fond et les fichiers statiques. Tout ce qu'elle écrit va dans un seul volume, `/data`. Les décisions de conception de l'image sont dans l'[ADR 0015](../adr/0015-container-image-and-publication.md)."
+msgid "HouseCairn ships as a single container image, `ghcr.io/housecairn/housecairn`, for `linux/amd64` and `linux/arm64`. It holds the web server, the background worker and the static files. Everything it writes goes to one volume, `/data`."
+msgstr "HouseCairn est livré sous la forme d'une seule image de conteneur, `ghcr.io/housecairn/housecairn`, pour `linux/amd64` et `linux/arm64`. Elle contient le serveur web, le travailleur d'arrière-plan et les fichiers statiques. Tout ce qu'elle écrit va dans un seul volume, `/data`."
 
 msgid "On Coolify, use its own Compose file instead: see [Deploy with Coolify](../administration/coolify.md)."
 msgstr "Sur Coolify, utilisez plutôt son propre fichier Compose : voyez [Déployer avec Coolify](../administration/coolify.md)."
 
+msgid "The steps, in order: check the requirements, fetch the two files, edit the settings, start the container, point your reverse proxy at it, then check that it answers."
+msgstr "Les étapes, dans l'ordre : vérifier les prérequis, récupérer les deux fichiers, modifier les réglages, démarrer le conteneur, y pointer votre proxy inverse, puis vérifier qu'il répond."
+
 msgid "Requirements"
 msgstr "Prérequis"
 
-msgid "Docker Engine 25.0 or later, with the Compose plugin (`docker compose`) 2.24.0 or later."
-msgstr "Docker Engine 25.0 ou plus récent, avec le plugin Compose (`docker compose`) 2.24.0 ou plus récent."
+msgid "A machine with Docker Engine 25.0 or later and the Compose plugin (`docker compose`) 2.24.0 or later. Check with `docker version --format '{{.Server.Version}}'` and `docker compose version`."
+msgstr "Une machine avec Docker Engine 25.0 ou plus récent et le plugin Compose (`docker compose`) 2.24.0 ou plus récent. Vérifiez avec `docker version --format '{{.Server.Version}}'` et `docker compose version`."
 
-msgid "Engine 25.0: the image's health check checks every 2 seconds while the container starts (`--start-interval`), an option that [requires Docker Engine 25.0 or later](https://docs.docker.com/reference/dockerfile/#healthcheck) ([release notes](https://docs.docker.com/engine/release-notes/25.0/))."
-msgstr "Engine 25.0 : le contrôle de santé de l'image vérifie toutes les 2 secondes pendant le démarrage du conteneur (`--start-interval`), une option qui [demande Docker Engine 25.0 ou plus récent](https://docs.docker.com/reference/dockerfile/#healthcheck) ([notes de version](https://docs.docker.com/engine/release-notes/25.0/))."
+msgid "Engine 25.0 is needed for the health check of the image, which runs every 2 seconds while the container starts ([`--start-interval`](https://docs.docker.com/reference/dockerfile/#healthcheck))."
+msgstr "Engine 25.0 est nécessaire pour le contrôle de santé de l'image, qui s'exécute toutes les 2 secondes pendant le démarrage du conteneur ([`--start-interval`](https://docs.docker.com/reference/dockerfile/#healthcheck))."
 
-msgid "Compose 2.24.0: the example `compose.yaml` marks `deploy/postgres.env` as optional (`required: false`), which [Compose supports since 2.24.0](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#use-the-env_file-attribute)."
-msgstr "Compose 2.24.0 : l'exemple `compose.yaml` déclare `deploy/postgres.env` facultatif (`required: false`), ce que [Compose accepte depuis la version 2.24.0](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#use-the-env_file-attribute)."
+msgid "Compose 2.24.0 is needed because the example `compose.yaml` marks `deploy/postgres.env` as optional ([`required: false`](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#use-the-env_file-attribute))."
+msgstr "Compose 2.24.0 est nécessaire parce que le `compose.yaml` d'exemple marque `deploy/postgres.env` comme facultatif ([`required: false`](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#use-the-env_file-attribute))."
 
-msgid "Check with `docker version --format '{{.Server.Version}}'` and `docker compose version`."
-msgstr "Vérifiez avec `docker version --format '{{.Server.Version}}'` et `docker compose version`."
+msgid "A host name for HouseCairn, such as `housecairn.example.com`, that points to your machine."
+msgstr "Un nom d'hôte pour HouseCairn, comme `housecairn.example.com`, qui pointe vers votre machine."
 
-msgid "A reverse proxy that terminates HTTPS in front of HouseCairn (Caddy, Traefik, nginx...). HouseCairn listens on plain HTTP, port 8000, and redirects every request to HTTPS; it expects the proxy to set `X-Forwarded-Proto`. See [Reverse proxy](../administration/reverse-proxy.md)."
-msgstr "Un reverse proxy qui termine le HTTPS devant HouseCairn (Caddy, Traefik, nginx...). HouseCairn écoute en HTTP simple, port 8000, et redirige chaque requête vers HTTPS ; il attend du proxy qu'il pose `X-Forwarded-Proto`. Voir [Reverse proxy](../administration/reverse-proxy.md)."
+msgid "A reverse proxy that serves that name over HTTPS (Caddy, Traefik, nginx...). HouseCairn listens on plain HTTP, port 8000, and redirects every request to HTTPS. It expects the proxy to set `X-Forwarded-Proto`. See [Reverse proxy](../administration/reverse-proxy.md)."
+msgstr "Un proxy inverse qui sert ce nom en HTTPS (Caddy, Traefik, nginx...). HouseCairn écoute en HTTP simple, sur le port 8000, et redirige toute requête vers HTTPS. Il attend du proxy qu'il positionne `X-Forwarded-Proto`. Voir [Proxy inverse](../administration/reverse-proxy.md)."
 
-msgid "Install"
-msgstr "Installation"
+msgid "Get the files"
+msgstr "Récupérer les fichiers"
 
-msgid "Get `compose.yaml` and `deploy/production.env.example` from the repository, in the same layout:"
+msgid "Fetch `compose.yaml` and `deploy/production.env.example` from the repository, in the same layout:"
 msgstr "Récupérez `compose.yaml` et `deploy/production.env.example` depuis le dépôt, avec la même arborescence :"
 
-msgid "Edit `deploy/production.env`: replace `housecairn.example.com` with your address in `ALLOWED_HOSTS` (the name alone), `CSRF_TRUSTED_ORIGINS` and `HOUSECAIRN_SITE_URL` (both with `https://`; it builds the links of QR labels and emails; see [Environment variables](../administration/variables.md)). Set `SECRET_KEY` to a key of your own, `python -c \"import secrets; print(secrets.token_urlsafe(50))\"`, and keep a copy of it apart from your backups: it encrypts the secrets stored in the database, and [backups](../administration/backup.md#the-secret-key) leave it out. Left empty, a key is generated in `/data/secret_key` on first start; keep a copy of that file apart the same way. `HOUSECAIRN_FORWARDED_ALLOW_IPS` names the reverse proxy whose headers HouseCairn trusts: keep `192.0.2.1` for a proxy on this host, the gateway of the network fixed in `compose.yaml`."
-msgstr "Modifiez `deploy/production.env` : remplacez `housecairn.example.com` par votre adresse dans `ALLOWED_HOSTS` (le nom seul), `CSRF_TRUSTED_ORIGINS` et `HOUSECAIRN_SITE_URL` (les deux avec `https://` ; elle sert aux liens des étiquettes QR et des e-mails ; voir [Variables d'environnement](../administration/variables.md)). Mettez dans `SECRET_KEY` une clé à vous, `python -c \"import secrets; print(secrets.token_urlsafe(50))\"`, et gardez-en une copie à part de vos sauvegardes : elle chiffre les secrets enregistrés dans la base de données, et les [sauvegardes](../administration/backup.md#the-secret-key) la laissent de côté. Laissée vide, une clé est générée dans `/data/secret_key` au premier démarrage ; gardez alors une copie de ce fichier à part de la même façon. `HOUSECAIRN_FORWARDED_ALLOW_IPS` désigne le reverse proxy dont HouseCairn accepte les en-têtes : gardez `192.0.2.1` pour un proxy sur cet hôte, la passerelle du réseau fixé dans `compose.yaml`."
+msgid "Set your address and key"
+msgstr "Indiquer votre adresse et votre clé"
 
-msgid "`compose.yaml` names a released version pinned by its digest (`ghcr.io/housecairn/housecairn:X.Y.Z@sha256:...`); to install a later one, change both. [Verify the image](../security/verify-image.md) before the first start."
-msgstr "`compose.yaml` désigne une version publiée, épinglée par son condensat (`ghcr.io/housecairn/housecairn:X.Y.Z@sha256:...`) ; pour installer une version suivante, changez les deux. [Vérifiez l'image](../security/verify-image.md) avant le premier démarrage."
+msgid "Edit `deploy/production.env`. Replace `housecairn.example.com` with your own host name in three places. The form is not the same in each:"
+msgstr "Modifiez `deploy/production.env`. Remplacez `housecairn.example.com` par votre propre nom d'hôte à trois endroits. La forme n'est pas la même partout :"
 
-msgid "Start it, then check its state:"
-msgstr "Démarrez-le, puis vérifiez son état :"
+msgid "Variable"
+msgstr "Variable"
 
-msgid "Point your reverse proxy at `http://127.0.0.1:8000`. To run the proxy itself in Compose (Caddy or Traefik), see the example in [Reverse proxy](../administration/reverse-proxy.md#caddy-or-traefik-in-docker-compose), which also gives the value of `HOUSECAIRN_FORWARDED_ALLOW_IPS` for each case."
-msgstr "Pointez votre reverse proxy vers `http://127.0.0.1:8000`. Pour faire tourner le proxy lui-même dans Compose (Caddy ou Traefik), voyez l'exemple de [Reverse proxy](../administration/reverse-proxy.md#caddy-or-traefik-in-docker-compose), qui donne aussi la valeur de `HOUSECAIRN_FORWARDED_ALLOW_IPS` pour chaque cas."
+msgid "Value"
+msgstr "Valeur"
 
-msgid "On every start, the container creates the secret key if it is missing, applies the database migrations, then starts the web server (gunicorn, two processes by default) and the task worker (django-q2). If either stops, the container stops, and Compose restarts it."
-msgstr "À chaque démarrage, le conteneur crée la clé secrète si elle manque, applique les migrations de la base, puis lance le serveur web (gunicorn, deux processus par défaut) et le worker de tâches (django-q2). Si l'un des deux s'arrête, le conteneur s'arrête, et Compose le redémarre."
+msgid "Why"
+msgstr "Rôle"
 
-msgid "HouseCairn also writes a one-time code in this log while it has no administrator: next, [create the first administrator](first-start.md)."
-msgstr "HouseCairn écrit aussi un code à usage unique dans ce journal tant qu'il n'a pas d'administrateur : ensuite, [créez le premier administrateur](first-start.md)."
+msgid "`ALLOWED_HOSTS`"
+msgstr "`ALLOWED_HOSTS`"
 
-#~ msgid "Next: [create the first administrator](first-start.md)."
-#~ msgstr "Ensuite : [créer le premier administrateur](first-start.md)."
+msgid "`housecairn.example.com`, the name alone"
+msgstr "`housecairn.example.com`, le nom seul"
+
+msgid "The names the server answers to."
+msgstr "Les noms auxquels le serveur répond."
+
+msgid "`CSRF_TRUSTED_ORIGINS`"
+msgstr "`CSRF_TRUSTED_ORIGINS`"
+
+msgid "`https://housecairn.example.com`, with `https://`"
+msgstr "`https://housecairn.example.com`, avec `https://`"
+
+msgid "The addresses that may send forms. A value without `https://` is refused."
+msgstr "Les adresses autorisées à envoyer des formulaires. Une valeur sans `https://` est refusée."
+
+msgid "`HOUSECAIRN_SITE_URL`"
+msgstr "`HOUSECAIRN_SITE_URL`"
+
+msgid "The links of emails and of printed QR labels. It is also the address the first-account message shows."
+msgstr "Les liens des courriels et des étiquettes QR imprimées. C'est aussi l'adresse que montre le message du premier compte."
+
+msgid "A wrong value in the first two makes the server unreachable. The full list is in [Environment variables](../administration/variables.md)."
+msgstr "Une valeur fausse dans les deux premières rend le serveur inaccessible. La liste complète est dans [Variables d'environnement](../administration/variables.md)."
+
+msgid "Then set the key and the proxy:"
+msgstr "Réglez ensuite la clé et le proxy :"
+
+msgid "**`SECRET_KEY`**: a key of your own, made with `python -c \"import secrets; print(secrets.token_urlsafe(50))\"`. It encrypts the secrets stored in the database. [Backups](../administration/backup.md#the-secret-key) leave it out, so keep a copy of it apart from them. Left empty, a key is made in `/data/secret_key` at the first start: keep a copy of that file apart in the same way."
+msgstr "**`SECRET_KEY`** : une clé à vous, créée avec `python -c \"import secrets; print(secrets.token_urlsafe(50))\"`. Elle chiffre les secrets stockés dans la base. Les [sauvegardes](../administration/backup.md#the-secret-key) ne l'incluent pas : gardez-en une copie à part. Laissée vide, une clé est créée dans `/data/secret_key` au premier démarrage : gardez de la même façon une copie de ce fichier à part."
+
+msgid "**`HOUSECAIRN_FORWARDED_ALLOW_IPS`**: the address of your reverse proxy. Keep `192.0.2.1` when the proxy runs on this machine: it is the gateway of the network fixed in `compose.yaml`. If the value is wrong, the browser reports too many redirects."
+msgstr "**`HOUSECAIRN_FORWARDED_ALLOW_IPS`** : l'adresse de votre proxy inverse. Gardez `192.0.2.1` quand le proxy tourne sur cette machine : c'est la passerelle du réseau fixé dans `compose.yaml`. Si la valeur est fausse, le navigateur signale trop de redirections."
+
+msgid "Pick the version"
+msgstr "Choisir la version"
+
+msgid "`compose.yaml` names a released version, pinned by its digest (`ghcr.io/housecairn/housecairn:X.Y.Z@sha256:...`). To install a later one, change both the version and the digest. [Verify the image](../security/verify-image.md) before the first start."
+msgstr "`compose.yaml` nomme une version publiée, fixée par son empreinte (`ghcr.io/housecairn/housecairn:X.Y.Z@sha256:...`). Pour en installer une plus récente, changez à la fois la version et l'empreinte. [Vérifiez l'image](../security/verify-image.md) avant le premier démarrage."
+
+msgid "Start it"
+msgstr "Démarrer"
+
+msgid "On every start, the container makes the secret key if it is missing, applies the database migrations, then starts the web server (two processes by default) and the task worker. If either stops, the container stops and Compose restarts it."
+msgstr "À chaque démarrage, le conteneur crée la clé secrète si elle manque, applique les migrations de la base, puis lance le serveur web (deux processus par défaut) et le travailleur de tâches. Si l'un des deux s'arrête, le conteneur s'arrête et Compose le relance."
+
+msgid "Point your reverse proxy at it"
+msgstr "Pointer votre proxy inverse dessus"
+
+msgid "Send your host name to `http://127.0.0.1:8000`. To run the proxy itself in Compose (Caddy or Traefik), use the example in [Reverse proxy](../administration/reverse-proxy.md#caddy-or-traefik-in-docker-compose). It also gives the value of `HOUSECAIRN_FORWARDED_ALLOW_IPS` for each case."
+msgstr "Envoyez votre nom d'hôte vers `http://127.0.0.1:8000`. Pour faire tourner le proxy lui-même dans Compose (Caddy ou Traefik), utilisez l'exemple de [Proxy inverse](../administration/reverse-proxy.md#caddy-or-traefik-in-docker-compose). Il donne aussi la valeur de `HOUSECAIRN_FORWARDED_ALLOW_IPS` pour chaque cas."
+
+msgid "Check that it works"
+msgstr "Vérifier que cela fonctionne"
+
+msgid "`docker compose ps` shows **healthy**."
+msgstr "`docker compose ps` affiche **healthy**."
+
+#, python-brace-format
+msgid "Open `https://housecairn.example.com/healthz` in a browser, with your own name. The page answers `{\"status\": \"ok\"}`."
+msgstr "Ouvrez `https://housecairn.example.com/healthz` dans un navigateur, avec votre propre nom. La page répond `{\"status\": \"ok\"}`."
+
+msgid "Open `https://housecairn.example.com/` with your own name. You see the sign-in page, without a certificate warning."
+msgstr "Ouvrez `https://housecairn.example.com/` avec votre propre nom. Vous voyez la page de connexion, sans avertissement de certificat."
+
+msgid "If the browser reports too many redirects, check `HOUSECAIRN_FORWARDED_ALLOW_IPS`. If a form refuses you, check `CSRF_TRUSTED_ORIGINS`."
+msgstr "Si le navigateur signale trop de redirections, vérifiez `HOUSECAIRN_FORWARDED_ALLOW_IPS`. Si un formulaire vous refuse, vérifiez `CSRF_TRUSTED_ORIGINS`."
+
+msgid "What comes next"
+msgstr "Et ensuite"
+
+msgid "While HouseCairn has no administrator, it writes a one-time code in its log. Go on with [First start](first-start.md): create the administrator, then your home."
+msgstr "Tant que HouseCairn n'a pas d'administrateur, il écrit un code à usage unique dans son journal. Poursuivez avec [Premier démarrage](first-start.md) : créez l'administrateur, puis votre logement."
 

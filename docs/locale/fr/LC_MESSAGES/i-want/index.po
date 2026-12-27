@@ -99,8 +99,8 @@ msgstr "[Savoir ce que coûte l'entretien](../guides/budget.md#planned-committed
 msgid "[Plan works with quotes](../guides/projects.md)"
 msgstr "[Préparer des travaux avec devis](../guides/projects.md)"
 
-msgid "[Set a yearly budget](../guides/budget.md#the-yearly-budget-years-and-the-last-12-months)"
-msgstr "[Fixer un budget de l'année](../guides/budget.md#the-yearly-budget-years-and-the-last-12-months)"
+msgid "[Set a yearly budget](../guides/budget.md#the-yearly-budget-and-the-last-12-months)"
+msgstr "[Fixer un budget de l'année](../guides/budget.md#the-yearly-budget-and-the-last-12-months)"
 
 msgid "On my phone"
 msgstr "Sur mon téléphone"

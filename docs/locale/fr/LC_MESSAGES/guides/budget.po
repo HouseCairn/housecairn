@@ -16,89 +16,182 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Budget"
 msgstr "Budget"
 
-msgid "The budget answers \"how much, where, and are we within it\" for the year, from what you already enter: the budget lines and quotes of [projects](projects.md), and the estimate and real cost of [tasks](tasks-and-recurrence.md). Nothing new is typed for it, and nothing is stored: the figures are worked out each time you open a page. Open **Home**, then **Costs**. Typing an amount is explained in [Entering an amount](amounts.md)."
-msgstr "Le budget répond à « combien, où, et sommes-nous dans les clous » pour l'année, à partir de ce que vous saisissez déjà : les postes et les devis des [projets](projects.md), et l'estimation et le coût réel des [tâches](tasks-and-recurrence.md). Rien de nouveau à saisir, et rien n'est stocké : les chiffres sont calculés à chaque ouverture d'une page. Ouvrez **Maison**, puis **Coûts**. La saisie d'un montant est expliquée dans [Saisir un montant](amounts.md)."
+msgid "The budget tells you how much you plan to spend this year, where, and whether you are within it. It uses what you already enter: the budget lines and quotes of [projects](projects.md), and the estimate and real cost of [tasks](tasks-and-recurrence.md). You type nothing new for it. The figures are worked out each time you open the page. Open **Home**, then **Costs**. How to type an amount is in [Entering an amount](amounts.md)."
+msgstr "Le budget vous dit combien vous prévoyez de dépenser cette année, où, et si vous restez dans les clous. Il s'appuie sur ce que vous saisissez déjà : les postes et les devis des [projets](projects.md), et l'estimation et le coût réel des [tâches](tasks-and-recurrence.md). Vous ne saisissez rien de plus. Les chiffres sont recalculés chaque fois que vous ouvrez la page. Ouvrez **Logement**, puis **Coûts**. La façon de saisir un montant est dans [Saisir un montant](amounts.md)."
 
 msgid "What you enter"
 msgstr "Ce que vous saisissez"
 
-msgid "On a **task**, a labour budget and a material budget: what it costs each time. They are in the form of the task, under **Time and budget**."
-msgstr "Sur une **tâche**, un budget de main-d'œuvre et un budget de matériel : ce qu'elle coûte à chaque fois. Ils sont dans le formulaire de la tâche, sous **Durée et budget**."
+msgid "On a **task**, a labour budget and a materials budget: what it costs each time. They are in the form of the task, under **Time and budget**."
+msgstr "Sur une **tâche**, un budget de main-d'œuvre et un budget de fournitures : ce qu'elle coûte à chaque fois. Ils se trouvent dans le formulaire de la tâche, sous **Durée et budget**."
 
 msgid "When the task is **done**, its real cost, in **Details** of what was done. The page of the task shows its **Cost**: the estimate, what it comes to in a year and what was paid so far."
 msgstr "Quand la tâche est **faite**, son coût réel, dans **Détails** de ce qui a été fait. La page de la tâche montre son **Coût** : l'estimation, ce que cela fait par an et ce qui a été payé jusqu'ici."
 
 msgid "On a **project**, budget lines with a planned and a paid amount, and quotes accepted on them."
-msgstr "Sur un **projet**, des lignes de budget avec un montant prévu et un montant payé, et les devis acceptés dessus."
+msgstr "Sur un **projet**, des postes avec un montant prévu et un montant payé, et les devis acceptés dessus."
 
 msgid "The stock in the cost of a task"
-msgstr "Le matériel dans le coût d'une tâche"
+msgstr "Le stock dans le coût d'une tâche"
 
-msgid "When a task lists stock items with a [unit price](stock.md#give-an-item-a-unit-price), its materials are **calculated**: for each item, its quantity times its unit price, each time the task is done, and over the year as often as it repeats. There is then no material budget to type: the form shows the amount calculated in its place, and a material budget typed before is kept but not counted. Without a priced stock item, the material budget you type counts. For example, descaling the espresso machine every 3 months with one filter at 7.90 plans 7.90 each time and 31.60 a year."
-msgstr "Quand une tâche liste des articles du stock avec un [prix unitaire](stock.md#give-an-item-a-unit-price), son matériel est **calculé** : pour chaque article, sa quantité fois son prix unitaire, à chaque fois que la tâche est faite, et sur l'année autant de fois qu'elle se répète. Il n'y a alors pas de budget matériel à saisir : le formulaire affiche le montant calculé à sa place, et un budget matériel saisi avant est gardé mais pas compté. Sans article chiffré, le budget matériel que vous saisissez compte. Par exemple, détartrer la machine expresso tous les 3 mois avec un filtre à 7,90 prévoit 7,90 à chaque fois et 31,60 par an."
+msgid "Some tasks list stock items that have a [unit price](stock.md#give-an-item-a-unit-price). Their materials are then **calculated**: for each item, its quantity times its unit price. The form shows that amount in place of the materials budget. A materials budget typed before is kept, but not counted. Without a priced stock item, the materials budget you type counts."
+msgstr "Certaines tâches listent des articles de stock qui ont un [prix unitaire](stock.md#give-an-item-a-unit-price). Leurs fournitures sont alors **calculées** : pour chaque article, sa quantité multipliée par son prix unitaire. Le formulaire affiche ce montant à la place du budget de fournitures. Un budget de fournitures saisi auparavant est conservé, mais pas compté. Sans article chiffré, le budget de fournitures que vous saisissez compte."
 
-msgid "On the page of the task, **Cost** puts what is **Planned** (the estimate each time, the materials from the stock, the cost a year) apart from what is **Real** (paid so far); the budget of the upkeep says *materials from the stock* under the estimate. An item with no unit price counts for nothing, and the screen says how many: \"2 stock items without a price are not counted\". It is a plan, like the rest of the estimate. What was really spent is the **real cost** of each time the task is done: the stock it took, each item at its unit price on the day it was taken, plus what you type for the rest (labour, purchases outside the stock). With two stock items worth 151.00 in all, the task costs 151.00 done without typing anything, and 191.00 with 40.00 of labour typed. A unit price changed later does not change what was spent ([ADR 0090](../adr/0090-real-cost-counts-the-stock-used.md)). With nothing typed, the task has paid what it planned when it was marked done: with 80.00 of labour planned on top of that stock, it costs 231.00. A material budget typed counts the same way, unless stock items with a unit price work the materials out: then the stock is the materials, counted once. Type the amount really paid in **Details** when it differs, 0 included; a budget changed later does not change a time already done ([ADR 0091](../adr/0091-a-task-done-with-nothing-typed-pays-its-plan.md))."
-msgstr "Sur la page de la tâche, **Coût** sépare ce qui est **Prévu** (l'estimation à chaque fois, le matériel depuis le stock, le coût par an) de ce qui est **Réel** (payé jusqu'ici) ; le budget de l'entretien indique *matériel depuis le stock* sous l'estimation. Un article sans prix unitaire ne compte pour rien, et l'écran dit combien : « 2 articles sans prix ne sont pas comptés ». C'est un prévu, comme le reste de l'estimation. Ce qui a vraiment été dépensé est le **coût réel** de chaque fois que la tâche est faite : le stock qu'elle a pris, chaque article à son prix unitaire du jour où il a été pris, plus ce que vous saisissez pour le reste (main-d'œuvre, achats hors stock). Avec deux articles en stock de 151,00 au total, la tâche coûte 151,00 faite sans rien saisir, et 191,00 avec 40,00 de main-d'œuvre saisis. Un prix unitaire changé plus tard ne change pas ce qui a été dépensé ([ADR 0090](../adr/0090-real-cost-counts-the-stock-used.md)). Sans rien de saisi, la tâche a payé ce qu'elle prévoyait quand elle a été marquée faite : avec 80,00 de main-d'œuvre prévus en plus de ce stock, elle coûte 231,00. Un budget matériel saisi compte de la même façon, sauf si des articles à prix unitaire calculent le matériel : le stock est alors le matériel, compté une fois. Saisissez le montant réellement payé dans **Détails** quand il diffère, 0 compris ; un budget changé plus tard ne change pas une fois déjà faite ([ADR 0091](../adr/0091-a-task-done-with-nothing-typed-pays-its-plan.md))."
+msgid "For example, you descale the espresso machine every 3 months with one filter at 7.90. That plans 7.90 each time and 31.60 a year."
+msgstr "Par exemple, vous détartrez la machine à expresso tous les 3 mois avec un filtre à 7,90. Cela prévoit 7,90 à chaque fois et 31,60 par an."
+
+msgid "On the page of the task, **Cost** keeps what is **Planned** apart from what is **Real** (paid so far). An item with no unit price counts for nothing. The screen says how many: \"2 stock items without a price are not counted\"."
+msgstr "Sur la page de la tâche, **Coût** distingue ce qui est **Prévu** de ce qui est **Réel** (payé jusqu'ici). Un article sans prix unitaire ne compte pour rien. L'écran dit combien : « 2 articles de stock sans prix ne sont pas comptés »."
+
+msgid "The real cost of a task is what each time it was done really cost:"
+msgstr "Le coût réel d'une tâche est ce que chaque fois qu'elle a été faite a réellement coûté :"
+
+msgid "the stock it took, each item at its unit price on the day it was taken;"
+msgstr "le stock qu'elle a pris, chaque article à son prix unitaire du jour où il a été pris ;"
+
+msgid "plus what you type for the rest, such as labour or a purchase outside the stock."
+msgstr "plus ce que vous saisissez pour le reste, comme la main-d'œuvre ou un achat hors stock."
+
+msgid "With two stock items worth 151.00, the task costs 151.00 done without typing anything. It costs 191.00 with 40.00 of labour typed. A unit price changed later does not change what was spent."
+msgstr "Avec deux articles de stock valant 151,00, la tâche coûte 151,00 une fois faite sans rien saisir. Elle coûte 191,00 avec 40,00 de main-d'œuvre saisis. Un prix unitaire modifié plus tard ne change pas ce qui a été dépensé."
+
+msgid "If you type nothing, the task has paid what it planned. With 80.00 of labour planned on top of that stock, it costs 231.00. If the real amount differs, type it in **Details**, 0 included. A budget changed later does not change a time already done."
+msgstr "Si vous ne saisissez rien, la tâche a payé ce qu'elle prévoyait. Avec 80,00 de main-d'œuvre prévus en plus de ce stock, elle coûte 231,00. Si le montant réel est différent, saisissez-le dans **Détails**, 0 compris. Un budget modifié plus tard ne change rien à une fois déjà faite."
 
 msgid "A task in a project"
 msgstr "Une tâche dans un projet"
 
-msgid "A task that is in a project counts in the project, never in the upkeep, so that it is in one place only. The project plans its budget lines, and what its tasks plan beyond them, nature by nature: the material budget and the stock items of its tasks are materials, their labour budget is labour. Each time a task is done or open counts once, whatever its date. A line of a nature covers the tasks of that nature: what they plan above it is added, what it already holds is not added again. A rental or other line covers no task."
-msgstr "Une tâche qui est dans un projet compte dans le projet, jamais dans l'entretien, pour n'être qu'à un seul endroit. Le projet prévoit ses lignes de budget, et ce que ses tâches prévoient au-delà, nature par nature : le budget matériel et les articles du matériel de ses tâches sont du matériel, leur budget de main-d'œuvre est de la main-d'œuvre. Chaque fois qu'une tâche est faite ou ouverte compte une fois, quelle que soit sa date. Une ligne d'une nature couvre les tâches de cette nature : ce qu'elles prévoient au-dessus est ajouté, ce qu'elle porte déjà n'est pas ajouté une seconde fois. Une ligne de location ou autre ne couvre aucune tâche."
+msgid "A task in a project counts in the project, never in the upkeep. It is counted in one place only. The project plans its budget lines, plus what its tasks plan beyond them, kind of cost by kind of cost. The materials budget and the stock items of its tasks are materials. Their labour budget is labour. Each time a task is done or open counts once, whatever its date."
+msgstr "Une tâche d'un projet compte dans le projet, jamais dans l'entretien. Elle n'est comptée qu'à un seul endroit. Le projet prévoit ses postes, plus ce que ses tâches prévoient en plus, nature de coût par nature de coût. Le budget de fournitures et les articles de stock de ses tâches sont des fournitures. Leur budget de main-d'œuvre est de la main-d'œuvre. Chaque fois qu'une tâche est faite ou ouverte compte une fois, quelle que soit sa date."
 
-msgid "For example, a project \"Redo the bathroom\" with no line and two tasks estimated at 200 and 66 plans 266. Add a labour line of 500 for a 300 task: the project plans 500, not 800. With a labour line of 100 and a labour task of 250, it plans 250, the 100 of the line and 150 more from the task. A quote accepted on the line stays committed on it. **Budget by project** shows, for each project, **Planned by its tasks**: what its tasks plan in all. An abandoned project plans nothing, from its lines or its tasks. What a project paid is what its budget lines say: a task of a project done with nothing typed does not count its plan as paid, which would count it a second time."
-msgstr "Par exemple, un projet « Refaire la salle de bain » sans ligne et avec deux tâches estimées à 200 et 66 prévoit 266. Ajoutez une ligne de main-d'œuvre de 500 pour une tâche de 300 : le projet prévoit 500, et non 800. Avec une ligne de main-d'œuvre de 100 et une tâche de main-d'œuvre de 250, il prévoit 250, les 100 de la ligne et 150 de plus venus de la tâche. Un devis accepté sur la ligne reste engagé sur elle. **Budget par projet** montre, pour chaque projet, **Prévu par ses tâches** : ce que ses tâches prévoient en tout. Un projet abandonné ne prévoit rien, ni par ses lignes ni par ses tâches. Ce qu'un projet a payé est ce que disent ses lignes de budget : une tâche de projet faite sans rien de saisi ne compte pas son prévu comme payé, ce qui le compterait une seconde fois."
+msgid "A line covers the tasks of its own kind of cost. What they plan above the line is added. What the line already holds is not added again. A rental line or an other line covers no task."
+msgstr "Un poste couvre les tâches de sa propre nature de coût. Ce qu'elles prévoient au-dessus du poste s'ajoute. Ce que le poste contient déjà n'est pas ajouté une seconde fois. Un poste de location ou d'autre nature ne couvre aucune tâche."
+
+msgid "For example, the project \"Redo the bathroom\" has no line and two tasks estimated at 200 and 66. It plans 266."
+msgstr "Par exemple, le projet « Refaire la salle de bain » n'a aucun poste et deux tâches estimées à 200 et 66. Il prévoit 266."
+
+msgid "Add a labour line of 500 for a task of 300: the project plans 500, not 800."
+msgstr "Ajoutez un poste de main-d'œuvre de 500 pour une tâche de 300 : le projet prévoit 500, pas 800."
+
+msgid "With a labour line of 100 and a labour task of 250, it plans 250: the 100 of the line and 150 more from the task."
+msgstr "Avec un poste de main-d'œuvre de 100 et une tâche de main-d'œuvre de 250, il prévoit 250 : les 100 du poste et 150 de plus venant de la tâche."
+
+msgid "A quote accepted on the line stays committed on it."
+msgstr "Un devis accepté sur le poste y reste engagé."
+
+msgid "**Costs by project** shows **Planned by its tasks** for each project: what its tasks plan in all. An abandoned project plans nothing, from its lines or its tasks. What a project paid is what its budget lines say. A task of the project done with nothing typed does not count its plan as paid. That would count it twice."
+msgstr "**Coûts par projet** affiche **Prévu par ses tâches** pour chaque projet : ce que ses tâches prévoient au total. Un projet abandonné ne prévoit rien, ni par ses postes ni par ses tâches. Ce qu'un projet a payé, ce sont ses postes qui le disent. Une tâche du projet faite sans rien saisir ne compte pas son prévu comme payé : ce serait le compter deux fois."
 
 msgid "Planned, committed, paid, left"
 msgstr "Prévu, engagé, payé, reste"
 
-msgid "*Planned* is what you plan to spend. *Committed* is what accepted quotes promise. *Paid* is what was paid. *Left* is planned less the higher of committed and paid, line by line: **... left**, **On budget** or **Over budget by ...**. In the projects, a gauge with its percentage sits next to *Left*; colour is never the only signal. The budget of the upkeep shows no *Committed*: a task has no quote, so nothing is committed on it; its gauge is next to *Paid* and says **% paid**."
-msgstr "Le *prévu* est ce que vous comptez dépenser. L'*engagé* est ce que promettent les devis acceptés. Le *payé* est ce qui a été payé. Le *reste* est le prévu moins le plus élevé de l'engagé et du payé, ligne par ligne : **... restants**, **Budget respecté** ou **Budget dépassé de ...**. Dans les projets, une jauge avec son pourcentage est à côté du *reste* ; la couleur n'est jamais le seul signal. Le budget de l'entretien n'a pas d'*engagé* : une tâche n'a pas de devis, rien n'est donc engagé dessus ; sa jauge est à côté du *payé* et indique **% payé**."
+msgid "**Planned** is what you plan to spend."
+msgstr "**Prévu** est ce que vous comptez dépenser."
+
+msgid "**Committed** is what accepted quotes promise."
+msgstr "**Engagé** est ce que les devis acceptés promettent."
+
+msgid "**Paid** is what was paid."
+msgstr "**Payé** est ce qui a été payé."
+
+msgid "**Left** is planned less the higher of committed and paid, line by line."
+msgstr "**Reste** est le prévu moins le plus élevé de l'engagé et du payé, poste par poste."
+
+msgid "The page says it in words: **... left**, **On budget** or **Over budget by ...**. In the projects, a gauge with its percentage sits next to **Left**. Colour is never the only signal."
+msgstr "La page le dit en mots : **... restants**, **Budget respecté** ou **Budget dépassé de ...**. Dans les projets, une jauge avec son pourcentage se trouve à côté de **Reste**. La couleur n'est jamais le seul signal."
+
+msgid "The upkeep shows no **Committed**: a task has no quote. Its gauge is next to **Paid** and says **% paid**."
+msgstr "L'entretien n'affiche pas **Engagé** : une tâche n'a pas de devis. Sa jauge est à côté de **Payé** et indique **% payé**."
 
 msgid "Example: painting the living room"
 msgstr "Exemple : peindre le salon"
 
-msgid "A project \"Paint the living room\" has two lines, paint 300 and labour 500, so 800 planned. You ask two painters; you accept the one at 620 on the labour line, and you pay 350 for the paint. The higher of committed and paid is 350 + 620 = 970 and what is left is 800 - 970 = -170: **Over budget by €170.00**, on the budget of the room, on the project and in the totals of the year. A task of upkeep in the same room, \"Wash the walls\", estimated at 50 and done for 80, leaves -30 in the room and shows in the upkeep, so the room reads 850 planned and 1050 committed or paid, -200 left."
-msgstr "Un projet « Peinture du salon » a deux lignes, peinture 300 et main-d'œuvre 500, soit 800 prévus. Vous consultez deux peintres ; vous acceptez celui à 620 sur la ligne de main-d'œuvre, et vous payez 350 de peinture. Le plus élevé de l'engagé et du payé est 350 + 620 = 970 et le reste est 800 - 970 = -170 : **Budget dépassé de 170,00 €**, sur le budget de la pièce, sur le projet et dans les totaux de l'année. Une tâche d'entretien dans la même pièce, « Laver les murs », estimée à 50 et faite pour 80, laisse -30 à la pièce et apparaît dans l'entretien : la pièce lit donc 850 prévus et 1050 engagés ou payés, soit -200 de reste."
+msgid "The project \"Paint the living room\" has two lines: paint 300 and labour 500. That is 800 planned. You ask two painters and accept the one at 620 on the labour line. You pay 350 for the paint."
+msgstr "Le projet « Peindre le salon » a deux postes : peinture 300 et main-d'œuvre 500. Cela fait 800 prévus. Vous demandez à deux peintres et acceptez celui à 620 sur le poste de main-d'œuvre. Vous payez 350 pour la peinture."
+
+msgid "The higher of committed and paid is 350 + 620 = 970."
+msgstr "Le plus élevé de l'engagé et du payé est 350 + 620 = 970."
+
+msgid "What is left is 800 - 970 = -170: **Over budget by €170.00**."
+msgstr "Ce qui reste est 800 - 970 = -170 : **Budget dépassé de 170,00 €**."
+
+msgid "The same shows for the room, for the project and in the totals of the year."
+msgstr "La même chose s'affiche pour la pièce, pour le projet et dans les totaux de l'année."
+
+msgid "A task of upkeep in the same room, \"Wash the walls\", is estimated at 50 and done for 80. It leaves -30 in the room and shows in the upkeep. The room then reads 850 planned and 1050 committed or paid, so -200 left."
+msgstr "Une tâche d'entretien dans la même pièce, « Laver les murs », est estimée à 50 et faite pour 80. Elle laisse -30 dans la pièce et apparaît dans l'entretien. La pièce affiche alors 850 prévus et 1050 engagés ou payés, soit -200 de reste."
 
 msgid "By room, by project, by task"
 msgstr "Par pièce, par projet, par tâche"
 
-msgid "**By room**: projects (shared evenly between the rooms they name, in whole cents) and the upkeep of the room's tasks."
-msgstr "**Par pièce** : les projets (répartis également entre les pièces qu'ils nomment, en centimes entiers) et l'entretien des tâches de la pièce."
+msgid "**By room**: the projects, shared evenly between the rooms they name, and the upkeep of the room's tasks."
+msgstr "**Par pièce** : les projets, répartis à parts égales entre les pièces qu'ils nomment, et l'entretien des tâches de la pièce."
 
-msgid "**By project**: each project once, in **the year it starts**, whole, even if the work runs into the next year, with its budget lines and what its tasks plan beyond them. A year is chosen by the earliest date of its tasks and accepted quotes; with none, the year it was created. An abandoned project plans nothing any more; what was paid on it shows as spent without a plan."
-msgstr "**Par projet** : chaque projet une fois, **dans l'année où il commence**, en entier, même si le chantier se poursuit l'année suivante, avec ses lignes de budget et ce que ses tâches prévoient au-delà. L'année est celle de la première date de ses tâches et de ses devis acceptés ; sans date, l'année de sa création. Un projet abandonné ne prévoit plus rien ; ce qui a été payé dessus apparaît comme dépensé sans prévu."
+msgid "**By project**: each project once, whole, in the year it starts, even if the work runs into the next year. Its year is that of the earliest date of its tasks and accepted quotes. With none, it is the year it was created. An abandoned project plans nothing. What was paid on it shows as spent without a plan."
+msgstr "**Par projet** : chaque projet une seule fois, en entier, dans l'année où il commence, même si le chantier se poursuit l'année suivante. Son année est celle de la date la plus ancienne de ses tâches et de ses devis acceptés. Sans date, c'est l'année de sa création. Un projet abandonné ne prévoit rien. Ce qui a été payé dessus s'affiche comme dépensé sans prévu."
 
-msgid "**By task**: the tasks that are in no project. The **cost a year** follows the repetition: a task every 3 years costs a third of its estimate a year, every 6 months twice, a weekly task 52 times, rounded once to the cent. A task that does not repeat on the calendar, or that repeats by use, has none."
-msgstr "**Par tâche** : les tâches qui ne sont dans aucun projet. Le **coût par an** suit la répétition : une tâche tous les 3 ans coûte un tiers de son estimation par an, tous les 6 mois deux fois, une tâche hebdomadaire 52 fois, arrondi une seule fois au centime. Une tâche qui ne se répète pas selon le calendrier, ou qui se répète selon l'usage, n'en a pas."
+msgid "**By task**: the tasks that are in no project. The **Cost a year** follows the repetition. A task every 3 years costs a third of its estimate a year. Every 6 months it costs twice. A weekly task costs 52 times. A task that does not repeat on the calendar, or that repeats by use, has no cost a year."
+msgstr "**Par tâche** : les tâches qui ne sont dans aucun projet. Le **Coût par an** suit la répétition. Une tâche tous les 3 ans coûte un tiers de son estimation par an. Tous les 6 mois, elle en coûte le double. Une tâche hebdomadaire compte 52 fois. Une tâche qui ne se répète pas selon le calendrier, ou qui se répète à l'usage, n'a pas de coût par an."
 
-msgid "For a year, **Planned** counts what the task did that year (each time done, at its estimate), the occurrence that is open, and the times its repetition will still bring before 31 December. A task every month at 25, read in February after a first time in January, plans 12 times 25 for the year, not only the two rows that exist. A year that is over counts only what happened: an occurrence still open that fell due in it counts in the current year, as the calendar shows it late. An open task with no date is still to do: it counts in the current year, once, and in no other year. A year to come counts the whole repetition, however far it is, and a task that counts from the last time is followed from its open date, as the calendar does. The plan of a year can differ by one time from the cost a year, since a weekly task falls 52 or 53 times in a year and a daily one 365 or 366. Nothing is written: these times are worked out when you read the page."
-msgstr "Pour une année, le **prévu** compte ce que la tâche a fait cette année-là (chaque fois faite, à son estimation), l'occurrence ouverte, et les fois que sa répétition amènera encore avant le 31 décembre. Une tâche tous les mois à 25, lue en février après une première fois en janvier, prévoit 12 fois 25 pour l'année, et non les deux seules lignes qui existent. Une année révolue ne compte que ce qui s'est passé : une occurrence encore ouverte qui y était due compte dans l'année en cours, comme le calendrier la montre en retard. Une tâche ouverte sans date reste à faire : elle compte dans l'année en cours, une fois, et dans aucune autre année. Une année à venir compte toute la répétition, si lointaine soit-elle, et une tâche qui compte à partir de la dernière fois est suivie depuis sa date ouverte, comme le fait le calendrier. Le prévu d'une année peut différer d'une fois du coût par an, car une tâche hebdomadaire tombe 52 ou 53 fois dans l'année et une tâche quotidienne 365 ou 366. Rien n'est écrit : ces fois sont calculées quand vous lisez la page."
+msgid "For a year, **Planned** adds three things:"
+msgstr "Pour une année, **Prévu** additionne trois choses :"
 
-msgid "A task done with no cost typed counts at its estimate in the plan and as nothing paid, and is flagged, so that what is left does not look better than it is."
-msgstr "Une tâche faite sans coût saisi compte à son estimation dans le prévu et pour rien dans le payé, et elle est signalée, pour que le reste ne paraisse pas meilleur qu'il n'est."
+msgid "what the task did that year, each time done at its estimate;"
+msgstr "ce que la tâche a fait cette année-là, chaque fois faite à son estimation ;"
 
-msgid "The yearly budget, years and the last 12 months"
-msgstr "Le budget de l'année, les années et les 12 derniers mois"
+msgid "the time that is still open;"
+msgstr "la fois encore ouverte ;"
 
-msgid "The top of the costs page is a sentence for the year, then two figures and a gauge: what is set aside for the year (the yearly budget, or the plans when none is set) and what is **left** (planned less the higher of committed and paid, line by line, projects and upkeep together), with the share committed or paid in words next to the gauge. When it passes what is set aside, the figure says **Over by** and the gauge says *over budget*. The other figures (the plans against the yearly budget, what is paid, projects and upkeep apart) are under **Details of the year**. The page also splits the year by nature (materials, labour, rental, other; the real cost of a task is shared between materials and labour as its estimate is, or counts under Other if it has no estimate). Natures with no figure are left out. **By year** appears once a second year has a figure. **Last 12 months** is the upkeep done since the same day last year; payments on projects have no date and are not in it. The yearly budget is set from **Projects**, which shows the same **Left**."
-msgstr "Le haut de la page Coûts est une phrase pour l'année, puis deux chiffres et une jauge : ce qui est mis de côté pour l'année (le budget de l'année, ou le prévu quand il n'est pas fixé) et ce qui **reste** (le prévu moins le plus élevé de l'engagé et du payé, ligne par ligne, projets et entretien ensemble), avec la part engagée ou payée dite en toutes lettres à côté de la jauge. Quand elle dépasse ce qui est mis de côté, le chiffre dit **Dépassement de** et la jauge dit *budget dépassé*. Les autres chiffres (le prévu face au budget de l'année, le payé, projets et entretien séparés) sont sous **Détail de l'année**. La page découpe aussi l'année par nature (fournitures, main-d'œuvre, location, autre ; le coût réel d'une tâche est réparti entre fournitures et main-d'œuvre comme son estimation, ou compte dans Autre s'il n'a pas d'estimation). Les natures sans chiffre sont laissées de côté. **Par année** apparaît dès qu'une deuxième année a un chiffre. **12 derniers mois** est l'entretien fait depuis le même jour l'an dernier ; les paiements des projets n'ont pas de date et n'y sont pas. Le budget de l'année se fixe depuis **Projets**, qui montre le même **Reste**."
+msgid "the times its repetition will still bring before 31 December."
+msgstr "les fois que sa répétition apportera encore avant le 31 décembre."
+
+msgid "A task every month at 25, read in February after a first time in January, plans 12 times 25 for the year. It does not plan only the two times that exist."
+msgstr "Une tâche tous les mois à 25, lue en février après une première fois en janvier, prévoit 12 fois 25 pour l'année. Elle ne prévoit pas seulement les deux fois qui existent."
+
+msgid "A year that is over counts only what happened. A time still open that fell due in it counts in the current year, as the calendar shows it late. An open task with no date counts once, in the current year only. A year to come counts the whole repetition, however far it is."
+msgstr "Une année passée ne compte que ce qui s'est produit. Une fois encore ouverte, tombée à échéance cette année-là, compte dans l'année en cours, puisque le calendrier l'affiche en retard. Une tâche ouverte sans date compte une fois, dans l'année en cours seulement. Une année à venir compte toute la répétition, aussi loin soit-elle."
+
+msgid "The plan of a year can differ by one time from the cost a year. A weekly task falls 52 or 53 times in a year, and a daily one 365 or 366."
+msgstr "Le prévu d'une année peut différer d'une fois du coût par an. Une tâche hebdomadaire tombe 52 ou 53 fois dans l'année, et une tâche quotidienne 365 ou 366."
+
+msgid "A task done with no cost typed counts at its estimate in the plan and as nothing paid. It is flagged, so that what is left does not look better than it is."
+msgstr "Une tâche faite sans coût saisi compte à son estimation dans le prévu et pour rien dans le payé. Elle est signalée, pour que le reste ne paraisse pas meilleur qu'il n'est."
+
+msgid "The yearly budget and the last 12 months"
+msgstr "Le budget de l'année et les 12 derniers mois"
+
+msgid "The top of the costs page gives a sentence for the year, then two figures and a gauge."
+msgstr "Le haut de la page des coûts donne une phrase pour l'année, puis deux chiffres et une jauge."
+
+msgid "What is set aside for the year: the yearly budget, or the plans when none is set."
+msgstr "Ce qui est mis de côté pour l'année : le budget de l'année, ou le prévu quand aucun n'est fixé."
+
+msgid "What is **left**: planned less the higher of committed and paid, line by line, projects and upkeep together."
+msgstr "Ce qui **reste** : le prévu moins le plus élevé de l'engagé et du payé, poste par poste, projets et entretien ensemble."
+
+msgid "Next to the gauge, the share committed or paid is written in words. When it passes what is set aside, the figure says **Over by** and the gauge says *over budget*. The other figures are under **Details of the year**: the plans against the yearly budget, and what is paid, projects and upkeep apart."
+msgstr "À côté de la jauge, la part engagée ou payée est écrite en mots. Quand elle dépasse ce qui est mis de côté, le chiffre dit **Dépassement de** et la jauge dit *budget dépassé*. Les autres chiffres sont sous **Détail de l'année** : le prévu par rapport au budget de l'année, et ce qui est payé, projets et entretien séparés."
+
+msgid "The page also splits the year by kind of cost: materials, labour, rental and other. The real cost of a task is shared between materials and labour as its estimate is. With no estimate, it counts under Other. Kinds with no figure are left out."
+msgstr "La page répartit aussi l'année par nature de coût : fournitures, main-d'œuvre, location et autre. Le coût réel d'une tâche est réparti entre fournitures et main-d'œuvre comme son estimation. Sans estimation, il compte dans Autre. Les natures sans chiffre sont omises."
+
+msgid "**By year** appears once a second year has a figure. **Last 12 months** is the upkeep done since the same day last year. Payments on projects have no date, so they are not in it. You set the yearly budget from **Projects**, which shows the same **Left**."
+msgstr "**Par année** apparaît dès qu'une deuxième année a un chiffre. **12 derniers mois** est l'entretien fait depuis le même jour l'an dernier. Les paiements sur les projets n'ont pas de date : ils n'y sont pas. Vous fixez le budget de l'année depuis **Projets**, qui affiche le même **Reste**."
 
 msgid "Several homes and currencies"
 msgstr "Plusieurs logements et devises"
 
-msgid "**Costs**, in **Home**, opens the costs of the current home. The API adds your homes up by currency; amounts in different currencies are never converted."
-msgstr "**Coûts**, dans **Maison**, ouvre les coûts du logement courant. L'API additionne vos logements par devise ; les montants de devises différentes ne sont jamais convertis."
+msgid "**Costs**, in **Home**, opens the costs of the current home. Amounts in different currencies are never converted."
+msgstr "**Coûts**, dans **Logement**, ouvre les coûts du logement courant. Les montants en devises différentes ne sont jamais convertis."
 
-msgid "Files and scripts"
-msgstr "Fichiers et scripts"
+msgid "Take the figures into a spreadsheet"
+msgstr "Reprendre les chiffres dans un tableur"
 
-msgid "Every page has **Download as CSV**: UTF-8, a comma, amounts with a dot. A text that would start a formula in a spreadsheet (`=`, `+`, `-`, `@`) is written with a leading quote so that it stays text. The same figures are in the [API](../api/index.md). View-only members read everything; nothing here changes data."
-msgstr "Chaque page a **Télécharger en CSV** : UTF-8, une virgule, des montants avec un point. Un texte qui commencerait une formule dans un tableur (`=`, `+`, `-`, `@`) est écrit avec une apostrophe devant pour qu'il reste du texte. Les mêmes chiffres sont dans l'[API](../api/index.md). Les membres en consultation lisent tout ; rien ici ne modifie de données."
+msgid "Every page has **Download as CSV**: UTF-8, a comma between columns, and a dot in amounts. A text that would start a formula in a spreadsheet (`=`, `+`, `-`, `@`) gets a leading quote, so that it stays text. Members with View only read everything. Nothing on these pages changes your data."
+msgstr "Chaque page a **Télécharger en CSV** : UTF-8, une virgule entre les colonnes et un point dans les montants. Un texte qui commencerait une formule dans un tableur (`=`, `+`, `-`, `@`) reçoit une apostrophe en tête, pour rester du texte. Les membres en Consultation lisent tout. Rien sur ces pages ne modifie vos données."
 

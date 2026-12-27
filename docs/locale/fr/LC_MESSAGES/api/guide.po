@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Using the API"
 msgstr "Utiliser l'API"
@@ -138,4 +138,46 @@ msgstr "Essayer dans le navigateur"
 
 msgid "A running instance serves its OpenAPI schema at `/api/schema/` and an interactive explorer at `/api/docs/`, under its path prefix, to a person signed in: every operation, its parameters and its answers, which you can try with your session. The [reference](reference.md) gives the same operations, generated from the code of this version."
 msgstr "Une instance en marche sert son schéma OpenAPI à `/api/schema/` et un explorateur interactif à `/api/docs/`, sous son préfixe d'adresse, à une personne connectée : chaque opération, ses paramètres et ses réponses, que vous pouvez essayer avec votre session. La [référence](reference.md) donne les mêmes opérations, générées à partir du code de cette version."
+
+msgid "Where the data of each guide is"
+msgstr "Où sont les données de chaque guide"
+
+msgid "Each guide of the user documentation describes screens. The same data is available to a script, with a token (`read` to read, `write` to change), under `/api/v1/`. Resources are under `homes/<home id>/` unless the line says otherwise. The operations, their fields and their answers are in the [reference](reference.md)."
+msgstr "Chaque guide de la documentation d'utilisation décrit des écrans. Les mêmes données sont disponibles pour un script, avec un jeton (`read` pour lire, `write` pour modifier), sous `/api/v1/`. Les ressources sont sous `homes/<home id>/` sauf indication contraire. Les opérations, leurs champs et leurs réponses sont dans la [référence](reference.md)."
+
+msgid "**[Budget](../guides/budget.md)**: `budget/` (your homes added up by currency, never converted), `homes/<home id>/budget/`, and its `rooms/`, `projects/` and `tasks/` tables. Each takes `year` and `export=csv` for the file of the page; the file is UTF-8, with a comma and amounts with a dot. A token reads everything and changes nothing."
+msgstr "**[Budget](../guides/budget.md)** : `budget/` (vos logements additionnés par devise, sans conversion), `homes/<home id>/budget/`, et ses tableaux `rooms/`, `projects/` et `tasks/`. Chacun accepte `year` et `export=csv` pour le fichier de la page ; le fichier est en UTF-8, avec une virgule et les montants avec un point. Un jeton lit tout et ne modifie rien."
+
+msgid "**[Projects and quotes](../guides/projects.md)**: `projects`, `budget-lines`, `quotes`, `project-files`, `project-links`, `project-tasks`, and `envelope` (the yearly budget). The preview of a link answers `429` once the limit of the home is reached."
+msgstr "**[Projets et devis](../guides/projects.md)** : `projects`, `budget-lines`, `quotes`, `project-files`, `project-links`, `project-tasks`, et `envelope` (le budget de l'année). L'aperçu d'un lien répond `429` quand la limite du logement est atteinte."
+
+msgid "**[Entering an amount](../guides/amounts.md)**: amounts and quantities are strings with a dot and no space, such as `\"1250.50\"`, whatever the language."
+msgstr "**[Saisir un montant](../guides/amounts.md)** : les montants et les quantités sont des chaînes avec un point et sans espace, comme `\"1250.50\"`, quelle que soit la langue."
+
+msgid "**[How dates are shown](../guides/dates.md)**: dates are written `2027-02-08` (ISO 8601)."
+msgstr "**[Comment les dates s'affichent](../guides/dates.md)** : les dates s'écrivent `2027-02-08` (ISO 8601)."
+
+msgid "**[Language](../guides/language.md)**: the choice of the person wins over the `Accept-Language` header of a call, with a token as with a session."
+msgstr "**[Langue](../guides/language.md)** : le choix de la personne l'emporte sur l'en-tête `Accept-Language` d'un appel, avec un jeton comme avec une session."
+
+msgid "**[To do and history](../guides/today-and-history.md)**: `me/home/`, `homes/<home id>/today/`, the times of tasks in `occurrences` with `ordering=recent`, and `logbook`. `me/display-preferences/` is read with `GET`; only a person signed in changes it with `PATCH`."
+msgstr "**[À faire et historique](../guides/today-and-history.md)** : `me/home/`, `homes/<home id>/today/`, les fois des tâches dans `occurrences` avec `ordering=recent`, et `logbook`. `me/display-preferences/` se lit avec `GET` ; seule une personne connectée le modifie avec `PATCH`."
+
+msgid "**[Tasks and repeating](../guides/tasks-and-recurrence.md)**: `tasks`, `occurrences` (with the actions `complete`, `undo`, `skip` and `postpone`), `contractors`, `attachments` and `task-materials`. The answer to `complete` lists in `short` the stock items the stock could not give in full. A `PATCH` of an occurrence takes `used`, the quantities really used. Readings of a task by use go to `readings`, where the `events` scope is enough."
+msgstr "**[Tâches et répétition](../guides/tasks-and-recurrence.md)** : `tasks`, `occurrences` (avec les actions `complete`, `undo`, `skip` et `postpone`), `contractors`, `attachments` et `task-materials`. La réponse à `complete` liste dans `short` les articles que le stock n'a pas pu donner en entier. Un `PATCH` d'une fois faite accepte `used`, les quantités réellement utilisées. Les relevés d'une tâche selon l'usage vont à `readings`, où le périmètre `events` suffit."
+
+msgid "**[Notifications](../guides/notifications.md)**: `me/notification-channels` (with `test`), `me/push-devices`, `me/notification-preferences` and `me/notifications-export`. A token reads them with the `write` scope and changes none: they are for a person signed in."
+msgstr "**[Notifications](../guides/notifications.md)** : `me/notification-channels` (avec `test`), `me/push-devices`, `me/notification-preferences` et `me/notifications-export`. Un jeton les lit avec le périmètre `write` et n'en modifie aucune : elles sont réservées à une personne connectée."
+
+msgid "**[Calendar](../guides/calendar.md)**: `calendar/` for the events, and `me/calendar-feeds/` for the secret feeds, with `regenerate`. A feed of an archived home is refused here too."
+msgstr "**[Calendrier](../guides/calendar.md)** : `calendar/` pour les événements, et `me/calendar-feeds/` pour les flux secrets, avec `regenerate`. Le flux d'un logement archivé est refusé ici aussi."
+
+msgid "**[Rooms and items](../guides/rooms-and-items.md)**: `rooms`, `items` and `photos`."
+msgstr "**[Pièces et équipements](../guides/rooms-and-items.md)** : `rooms`, `items` et `photos`."
+
+msgid "**[Stock](../guides/stock.md)**: `articles`, `suppliers` and `movements`; the materials of the tasks are in `task-materials`."
+msgstr "**[Stock](../guides/stock.md)** : `articles`, `suppliers` et `movements` ; les fournitures des tâches sont dans `task-materials`."
+
+msgid "**[QR labels and reports](../guides/qr-labels.md)**: `labels` and `reports`, and `labels/resolve/<code>/` to find what a printed code opens. The rules are those of the screens."
+msgstr "**[Étiquettes QR et signalements](../guides/qr-labels.md)** : `labels` et `reports`, et `labels/resolve/<code>/` pour trouver ce qu'ouvre un code imprimé. Les règles sont celles des écrans."
 

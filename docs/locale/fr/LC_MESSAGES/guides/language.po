@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Language"
 msgstr "Langue"
 
-msgid "HouseCairn speaks English and French. Each person chooses their own language; the other members of a home keep theirs."
-msgstr "HouseCairn parle anglais et français. Chaque personne choisit sa langue ; les autres membres d'un logement gardent la leur."
+msgid "HouseCairn speaks English and French. Each person chooses their own language. The other members of a home keep theirs."
+msgstr "HouseCairn parle anglais et français. Chaque personne choisit sa langue. Les autres membres d'un logement gardent la leur."
 
 msgid "Choose your language"
 msgstr "Choisir sa langue"
@@ -36,8 +36,8 @@ msgstr "**Automatique** : la langue de votre navigateur, sinon celle du serveur.
 msgid "**English** or **Français**: that language, whatever your browser says, on every device you sign in from."
 msgstr "**English** ou **Français** : cette langue, quoi que dise votre navigateur, sur tous les appareils où vous vous connectez."
 
-msgid "**Save** applies it at once: the message that confirms it, and every page after, are in the new language."
-msgstr "**Enregistrer** l'applique tout de suite : le message qui le confirme, et chaque page ensuite, sont dans la nouvelle langue."
+msgid "**Save** applies it at once. The message that confirms it, and every page after, are in the new language."
+msgstr "**Enregistrer** l'applique tout de suite. Le message qui le confirme, et chaque page ensuite, sont dans la nouvelle langue."
 
 msgid "Where it applies"
 msgstr "Où elle s'applique"
@@ -51,18 +51,18 @@ msgstr "chaque écran, le site d'administration, les liens d'aide (ils ouvrent l
 msgid "the pages kept for reading offline: after a change, the pages kept in the former language are dropped, and the offline page is in your language;"
 msgstr "les pages gardées pour la lecture hors ligne : après un changement, les pages gardées dans l'ancienne langue sont supprimées, et la page hors ligne est dans votre langue ;"
 
-msgid "what HouseCairn sends you: reminders, the daily summary, notifications on your devices, the test message of a channel and your calendar feeds;"
-msgstr "ce que HouseCairn vous envoie : rappels, résumé quotidien, notifications sur vos appareils, message de test d'un canal et vos flux d'agenda ;"
+msgid "what HouseCairn sends you: reminders, the daily summary, notifications on your devices, the test message of a channel and your calendar feeds."
+msgstr "ce que HouseCairn vous envoie : rappels, résumé quotidien, notifications sur vos appareils, message de test d'un canal et vos flux d'agenda."
 
-msgid "the API, with a token as with the session: your choice wins over the `Accept-Language` of the call."
-msgstr "l'API, avec un jeton comme avec la session : votre choix l'emporte sur l'`Accept-Language` de l'appel."
-
-msgid "With **Automatic**, what is sent to you has no browser to ask: it is in the default language of the instance."
-msgstr "En **Automatique**, ce qui vous est envoyé n'a pas de navigateur à interroger : il est dans la langue par défaut de l'instance."
+msgid "With **Automatic**, what is sent to you has no browser to ask. It is in the default language of the server."
+msgstr "En **Automatique**, ce qui vous est envoyé n'a pas de navigateur à interroger. C'est la langue par défaut du serveur."
 
 msgid "Before signing in"
 msgstr "Avant la connexion"
 
-msgid "The sign-in and sign-up pages end with **Language** and one button per language, the current one in bold: tapping a language applies it at once, with no list to open and no button to confirm. The choice is kept in a cookie of your browser until you sign in, then your own choice applies. A language chosen in your display preferences is also written to that cookie, so the sign-in page speaks it after you sign out."
-msgstr "Les pages de connexion et d'inscription se terminent par **Langue** et un bouton par langue, la langue courante en gras : toucher une langue l'applique tout de suite, sans liste à ouvrir ni bouton de confirmation. Le choix est gardé dans un cookie de votre navigateur jusqu'à la connexion, puis votre propre choix s'applique. Une langue choisie dans vos préférences d'affichage est aussi écrite dans ce cookie : la page de connexion la parle après la déconnexion."
+msgid "The sign-in and sign-up pages end with **Language** and one button per language, the current one in bold. Tap a language and it applies at once. There is no list to open and no button to confirm."
+msgstr "Les pages de connexion et d'inscription se terminent par **Langue** et un bouton par langue, la langue actuelle en gras. Touchez une langue et elle s'applique tout de suite. Il n'y a ni liste à ouvrir ni bouton à confirmer."
+
+msgid "Your browser remembers the choice until you sign in. Then your own choice applies. A language chosen in your display preferences is remembered the same way, so the sign-in page speaks it after you sign out."
+msgstr "Votre navigateur retient ce choix jusqu'à votre connexion. Ensuite, votre propre choix s'applique. Une langue choisie dans vos préférences d'affichage est retenue de la même façon : la page de connexion la parle après votre déconnexion."
 

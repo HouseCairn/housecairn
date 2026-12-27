@@ -16,37 +16,55 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Projects and quotes"
 msgstr "Projets et devis"
 
-msgid "A project is a piece of work with an end: redo the bathroom, paint the living room. It holds the steps as tasks, the quotes you collect and a budget you can follow. Only the title is required, so you can start with an idea and fill in the rest as it firms up."
-msgstr "Un projet est un chantier qui a une fin : refaire la salle de bain, peindre le salon. Il réunit les étapes en tâches, les devis que vous collectez et un budget que vous pouvez suivre. Seul le titre est requis : vous pouvez partir d'une idée et compléter à mesure qu'elle prend forme."
+msgid "A project is a piece of work with an end: redo the bathroom, paint the living room. It holds the steps as tasks, the quotes you collect and a budget you can follow. Only the title is required. You can start with an idea and fill in the rest as it firms up."
+msgstr "Un projet est un chantier qui a une fin : refaire la salle de bain, peindre le salon. Il contient les étapes sous forme de tâches, les devis que vous collectez et un budget que vous pouvez suivre. Seul le titre est requis. Vous pouvez commencer par une idée et compléter au fur et à mesure."
 
 msgid "Start a project"
 msgstr "Démarrer un projet"
 
-msgid "Open **Home** in the navigation, then **Projects**, then **Add a project** (or tap **+** and choose **A project**). Say what it is, its status (idea, planned, in progress, finished, abandoned) and, if you already know it, the **budget**: for \"redo the bathroom, 5000 euros\", type 5000. The amount is in the currency of the home and becomes the first budget line."
-msgstr "Ouvrez **Maison** dans la navigation, puis **Projets**, puis **Ajouter un projet** (ou touchez **+** et choisissez **Un projet**). Dites ce que c'est, son statut (idée, planifié, en cours, terminé, abandonné) et, si vous le connaissez déjà, le **budget** : pour « refaire la salle de bain, 5000 euros », saisissez 5000. Le montant est dans la devise du logement et devient la première ligne de budget."
+msgid "Open **Home** in the navigation, then **Projects**, then **Add a project**. You can also tap **+** and choose **A project**."
+msgstr "Ouvrez **Logement** dans la navigation, puis **Projets**, puis **Ajouter un projet**. Vous pouvez aussi toucher **+** et choisir **Un projet**."
 
-msgid "The rooms concerned, the estimated duration and the preferred season are optional and help to compare projects later. The season follows the hemisphere of the home."
-msgstr "Les pièces concernées, la durée estimée et la saison souhaitée sont facultatives et aident à comparer les projets plus tard. La saison suit l'hémisphère du logement."
+msgid "Say what it is."
+msgstr "Dites ce que c'est."
+
+msgid "Pick its status: idea, planned, in progress, finished or abandoned."
+msgstr "Choisissez son statut : idée, prévu, en cours, terminé ou abandonné."
+
+msgid "If you already know it, type the **budget**. For \"redo the bathroom, 5000 euros\", type 5000."
+msgstr "Si vous le connaissez déjà, saisissez le **budget**. Pour « refaire la salle de bain, 5000 euros », saisissez 5000."
+
+msgid "The amount is in the currency of the home. It becomes the first budget line."
+msgstr "Le montant est dans la devise du logement. Il devient le premier poste du budget."
+
+msgid "The rooms concerned, the estimated duration and the preferred season are optional. They help you compare projects later. The season follows the hemisphere of the home."
+msgstr "Les pièces concernées, la durée estimée et la saison préférée sont facultatives. Elles vous aident à comparer les projets plus tard. La saison suit l'hémisphère du logement."
 
 msgid "List the steps as tasks"
 msgstr "Lister les étapes en tâches"
 
-msgid "On the page of the project, **Add a task to the project** makes a task with a title, an optional date and an optional room. It is a normal task: it shows in the task list and on To do, you tick it done like any other, and its page names the project. A task you already have can be put into a project with **Put an existing task in the project**; a task is in one project at most, and taking it out keeps it."
-msgstr "Sur la page du projet, **Ajouter une tâche au projet** crée une tâche avec un titre, une date facultative et une pièce facultative. C'est une tâche ordinaire : elle apparaît dans la liste des tâches et sur À faire, vous la cochez comme les autres, et sa page nomme le projet. Une tâche que vous avez déjà peut être mise dans un projet avec **Mettre une tâche existante dans le projet** ; une tâche est dans un projet au plus, et la retirer du projet la conserve."
+msgid "On the page of the project, **Add a task to the project** makes a task. Give it a title, and if you wish a date and a room. It is a normal task. It shows in the task list and on To do, you tick it done like any other, and its page names the project."
+msgstr "Sur la page du projet, **Ajouter une tâche au projet** crée une tâche. Donnez-lui un titre, et si vous le souhaitez une date et une pièce. C'est une tâche ordinaire : elle apparaît dans la liste des tâches et dans À faire, vous la cochez comme les autres, et sa page nomme le projet."
+
+msgid "A task you already have can join a project with **Put an existing task in the project**. A task is in one project at most. Taking it out keeps it."
+msgstr "Une tâche que vous avez déjà peut rejoindre un projet avec **Mettre une tâche existante dans le projet**. Une tâche est dans un seul projet au plus. La sortir du projet la conserve."
 
 msgid "Collect quotes and commit one"
 msgstr "Collecter les devis et en engager un"
 
-msgid "**Add a quote** with the contractor (pick one or type a new name), the amount, the date and how long it is valid, and attach the PDF or the photo of the quote. A quote starts as *requested*, becomes *received* when it arrives, and *accepted* or *rejected* when you decide."
-msgstr "**Ajoutez un devis** avec l'intervenant (choisissez-en un ou saisissez un nouveau nom), le montant, la date et sa durée de validité, et joignez le PDF ou la photo du devis. Un devis commence *demandé*, devient *reçu* quand il arrive, puis *accepté* ou *refusé* quand vous décidez."
+msgid "**Add a quote** with the contractor (pick one or type a new name), the amount, the date and how long it is valid. Attach the PDF or the photo of the quote."
+msgstr "**Ajouter un devis** avec l'intervenant (choisissez-en un ou saisissez un nouveau nom), le montant, la date et sa durée de validité. Joignez le PDF ou la photo du devis."
 
-msgid "**Accept the quote** next to the budget line it pays for. Its amount is then *committed* on that line. Rejecting it, or deleting the line, releases the commitment. Nothing stops you from accepting several quotes on one line, or none: the commitment is the sum of the accepted ones."
-msgstr "**Acceptez le devis** à côté de la ligne de budget qu'il finance. Son montant est alors *engagé* sur cette ligne. Le refuser, ou supprimer la ligne, libère l'engagement. Rien n'empêche d'accepter plusieurs devis sur une ligne, ou aucun : l'engagé est la somme des devis acceptés."
+msgid "A quote starts as *requested*. It becomes *received* when it arrives. It becomes *accepted* or *rejected* when you decide."
+msgstr "Un devis commence *demandé*. Il devient *reçu* quand il arrive. Il devient *accepté* ou *refusé* quand vous décidez."
+
+msgid "**Accept the quote** next to the budget line it pays for. Its amount is then *committed* on that line. Rejecting it, or deleting the line, releases the commitment. You may accept several quotes on one line, or none. The commitment is the sum of the accepted ones."
+msgstr "**Accepter le devis** à côté du poste qu'il règle. Son montant est alors *engagé* sur ce poste. Refuser le devis, ou supprimer le poste, libère l'engagement. Vous pouvez accepter plusieurs devis sur un même poste, ou aucun. L'engagement est la somme des devis acceptés."
 
 msgid "Follow the budget"
 msgstr "Suivre le budget"
@@ -78,30 +96,51 @@ msgstr "Payé"
 msgid "What has been paid so far; you type it."
 msgstr "Ce qui a été payé jusqu'ici ; vous le saisissez."
 
-msgid "Each line says what is left: the planned amount less the higher of committed and paid. The project adds up what is left on its lines, so that an overrun on one line is never hidden by room left on another. The page says it in words, never by colour alone: **... left**, **On budget** or **Over budget by ...**. For the living room painted with a plan of 800, a quote of 620 accepted and 120 paid, what is left is 180 and the page says \"€180.00 left\". Amounts have two decimals; how to type one is in [Entering an amount](amounts.md)."
-msgstr "Chaque poste dit ce qui reste : le montant prévu moins le plus grand de l'engagé et du payé. Le projet additionne ce qui reste sur ses postes, pour qu'un dépassement sur un poste ne soit jamais masqué par la marge d'un autre. La page le dit en toutes lettres, jamais par la seule couleur : **... restants**, **Budget respecté** ou **Budget dépassé de ...**. Pour le salon peint avec un prévu de 800, un devis de 620 accepté et 120 payés, il reste 180 et la page dit « 180,00 € restants ». Les montants ont deux décimales ; la façon de les saisir est dans [Saisir un montant](amounts.md)."
+msgid "Each line says what is left: the planned amount less the higher of committed and paid. The project adds up what is left on its lines. An overrun on one line is never hidden by room left on another."
+msgstr "Chaque poste dit ce qui reste : le prévu moins le plus élevé de l'engagé et du payé. Le projet additionne ce qui reste sur ses postes. Un dépassement sur un poste n'est jamais masqué par la marge d'un autre."
+
+msgid "The page says it in words, never by colour alone: **... left**, **On budget** or **Over budget by ...**. Take the living room painted with a plan of 800, a quote of 620 accepted and 120 paid. What is left is 180, and the page says \"€180.00 left\"."
+msgstr "La page le dit en mots, jamais par la seule couleur : **... restants**, **Budget respecté** ou **Budget dépassé de ...**. Prenons le salon peint avec un prévu de 800, un devis de 620 accepté et 120 payés. Il reste 180, et la page affiche « 180,00 € restants »."
+
+msgid "Amounts have two decimals. How to type one is in [Entering an amount](amounts.md)."
+msgstr "Les montants ont deux décimales. La façon de les saisir est dans [Saisir un montant](amounts.md)."
 
 msgid "Keep links of inspiration"
 msgstr "Garder des liens d'inspiration"
 
-msgid "**Add the link** of a page that gave you an idea (a bathroom, a paint colour) on the page of the project. Say a title if you wish. If the administrator of the instance turned on the preview (*Preview of inspiration links* in the [settings](../administration/settings.md); off by default), HouseCairn reads the page once, in the background, just after you add the link, to find its title and its picture, and keeps the picture on its own server: the page of the project never loads anything from the other site. The link appears at once with its address and \"Reading the page…\"; the title (unless you gave one) and the picture show up a few seconds later, by themselves or when you reload the page. If the page cannot be read, for any reason, the link stays as you typed it and says so: this is not an error. Only the address of a public web page is read; the server never calls a private network. A link is never read again: delete it and add it again to refresh the preview. At most 30 links per project. While the preview is on, each addition reads a page, so it is limited ([Rate limits](../administration/rate-limits.md)): 10 a minute per person and 30 a minute per home by default. Beyond that, the page says to try again in a minute and the API answers 429; nothing is added and no page is read."
-msgstr "**Ajouter le lien** d'une page qui vous a donné une idée (une salle de bain, une couleur de peinture) sur la page du projet. Donnez un titre si vous le souhaitez. Si l'administrateur de l'instance a activé l'aperçu (*Aperçu des liens d'inspiration* dans les [réglages](../administration/settings.md) ; désactivé par défaut), HouseCairn lit la page une seule fois, en arrière-plan, juste après que vous avez ajouté le lien, pour trouver son titre et son image, et garde l'image sur son propre serveur : la page du projet ne charge jamais rien de l'autre site. Le lien apparaît tout de suite avec son adresse et « Lecture de la page… » ; le titre (sauf si vous en avez donné un) et l'image arrivent quelques secondes plus tard, d'eux-mêmes ou quand vous rechargez la page. Si la page ne peut pas être lue, pour quelque raison que ce soit, le lien reste tel que vous l'avez saisi et le dit : ce n'est pas une erreur. Seule l'adresse d'une page web publique est lue ; le serveur n'appelle jamais un réseau privé. Un lien n'est jamais relu : supprimez-le et ajoutez-le de nouveau pour rafraîchir l'aperçu. Au plus 30 liens par projet. Tant que l'aperçu est activé, chaque ajout lit une page : il est donc limité ([Limites de débit](../administration/rate-limits.md)), à 10 par minute par personne et 30 par minute par logement par défaut. Au-delà, la page dit de réessayer dans une minute et l'API répond 429 ; rien n'est ajouté et aucune page n'est lue."
+msgid "**Add the link** of a page that gave you an idea, such as a bathroom or a paint colour. Say a title if you wish. At most 30 links fit in a project."
+msgstr "**Ajouter le lien** d'une page qui vous a donné une idée, comme une salle de bain ou une couleur de peinture. Donnez un titre si vous le souhaitez. Un projet accepte 30 liens au plus."
+
+msgid "If the person who runs the server turned on the preview (off by default), HouseCairn reads the page once, just after you add the link. It looks for the title and the picture. It keeps the picture on its own server, so the page of the project never loads anything from the other site."
+msgstr "Si la personne qui gère le serveur a activé l'aperçu (désactivé par défaut), HouseCairn lit la page une fois, juste après l'ajout du lien. Il cherche le titre et l'image. Il garde l'image sur son propre serveur : la page du projet ne charge donc jamais rien depuis l'autre site."
+
+msgid "The link appears at once with its address and \"Reading the page…\"."
+msgstr "Le lien apparaît tout de suite avec son adresse et « Lecture de la page… »."
+
+msgid "The title (unless you gave one) and the picture show up a few seconds later. Reload the page if they do not."
+msgstr "Le titre (sauf si vous en avez donné un) et l'image apparaissent quelques secondes plus tard. Rechargez la page s'ils n'apparaissent pas."
+
+msgid "If the page cannot be read, the link stays as you typed it and says so. This is not an error."
+msgstr "Si la page ne peut pas être lue, le lien reste tel que vous l'avez saisi et le dit. Ce n'est pas une erreur."
+
+msgid "Only public web pages are read. To refresh a preview, delete the link and add it again."
+msgstr "Seules les pages web publiques sont lues. Pour rafraîchir un aperçu, supprimez le lien et ajoutez-le de nouveau."
+
+msgid "Adding links is limited to a few a minute. Past the limit, the page asks you to try again in a minute and nothing is added."
+msgstr "L'ajout de liens est limité à quelques-uns par minute. Au-delà, la page vous demande de réessayer dans une minute et rien n'est ajouté."
 
 msgid "Compare and plan the year"
 msgstr "Comparer et planifier l'année"
 
-msgid "Tick projects in the list and **Compare the ticked projects** to see their cost, duration, priority and season side by side. **Set the yearly budget** on the list gives the amount you want to spend on work this year; the list sets it against the planned budget of the projects that are not finished nor abandoned. The [budget](budget.md) sets the yearly budget against the projects and the upkeep of the year together, room by room and project by project."
-msgstr "Cochez des projets dans la liste et **Comparer les projets cochés** pour voir leur coût, leur durée, leur priorité et leur saison côte à côte. **Fixer le budget de l'année**, dans la liste, donne le montant que vous voulez dépenser en travaux cette année ; la liste le compare au budget prévu des projets qui ne sont ni terminés ni abandonnés. Le [budget](budget.md) compare le budget de l'année aux projets et à l'entretien de l'année ensemble, pièce par pièce et projet par projet."
+msgid "Tick projects in the list, then **Compare the ticked projects**. You see their cost, duration, priority and season side by side."
+msgstr "Cochez des projets dans la liste, puis **Comparer les projets cochés**. Vous voyez côte à côte leur coût, leur durée, leur priorité et leur saison."
+
+msgid "**Set the yearly budget** on the list gives the amount you want to spend on work this year. The list sets it against the planned budget of the projects that are not finished or abandoned. The [budget](budget.md) sets it against the projects and the upkeep of the year together, room by room and project by project."
+msgstr "**Fixer le budget de l'année**, dans la liste, donne le montant que vous voulez consacrer aux travaux cette année. La liste le compare au budget prévu des projets qui ne sont ni terminés ni abandonnés. Le [budget](budget.md) le compare aux projets et à l'entretien de l'année réunis, pièce par pièce et projet par projet."
 
 msgid "Share"
 msgstr "Partager"
 
-msgid "Everyone in the home sees the same projects; members and managers change them, view-only members change nothing. The same data is available to scripts through the [API](../api/index.md) (`projects`, `budget-lines`, `quotes`, `project-files`, `project-links`, `project-tasks` and `envelope`), with the `read` and `write` scopes of an API token. The projects are part of the [export of the home](../administration/data.md), photos, pictures of links and files of quotes included, and are erased with it."
-msgstr "Tout le monde dans le logement voit les mêmes projets ; les membres et les gestionnaires les modifient, les membres en consultation ne modifient rien. Les mêmes données sont disponibles pour les scripts par l'[API](../api/index.md) (`projects`, `budget-lines`, `quotes`, `project-files`, `project-links`, `project-tasks` et `envelope`), avec les portées `read` et `write` d'un jeton d'API. Les projets font partie de l'[export du logement](../administration/data.md), photos, images de liens et fichiers de devis compris, et sont effacés avec lui."
-
-#~ msgid "The gap of a line is the planned amount less the more of committed and paid, and the gap of the project is the sum of the gaps of its lines, so that an overrun on one line is not hidden by room left on another. The page says it in words, never by colour alone: **... left**, **On budget** or **Over budget by ...**. For the living room painted with a plan of 800, a quote of 620 accepted and 120 paid, the gap is 180 and the page says \"180.00 EUR left\". Amounts have two decimals and go up to 9,999,999,999.99."
-#~ msgstr "L'écart d'une ligne est le montant prévu moins le plus élevé de l'engagé et du payé, et l'écart du projet est la somme des écarts de ses lignes : un dépassement sur une ligne n'est pas masqué par la marge d'une autre. La page le dit en toutes lettres, jamais par la seule couleur : **... restants**, **Budget respecté** ou **Budget dépassé de ...**. Pour le salon peint avec un prévu de 800, un devis de 620 accepté et 120 payés, l'écart est de 180 et la page dit « 180,00 EUR restants ». Les montants ont deux décimales et vont jusqu'à 9 999 999 999,99."
-
-#~ msgid "Tick projects in the list and **Compare the ticked projects** to see their cost, duration, priority and season side by side. **Set the envelope** on the list gives the amount you want to spend on work this year; the list sets it against the planned budget of the projects that are not finished nor abandoned."
-#~ msgstr "Cochez des projets dans la liste et **Comparer les projets cochés** pour voir côte à côte leur coût, leur durée, leur priorité et leur saison. **Fixer l'enveloppe**, dans la liste, donne le montant que vous voulez consacrer aux travaux cette année ; la liste le compare au budget prévu des projets qui ne sont ni terminés ni abandonnés."
+msgid "Everyone in the home sees the same projects. Managers and members change them. View only members change nothing. The projects are part of the [export of the home](../administration/data.md), with photos, pictures of links and files of quotes. They are erased with the home."
+msgstr "Tout le logement voit les mêmes projets. Les gestionnaires et les membres les modifient. Les membres en consultation ne modifient rien. Les projets font partie de l'[export du logement](../administration/data.md), avec les photos, les images des liens et les fichiers des devis. Ils sont effacés avec le logement."
 

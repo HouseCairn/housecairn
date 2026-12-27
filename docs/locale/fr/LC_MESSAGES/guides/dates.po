@@ -16,13 +16,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "How dates are shown"
 msgstr "Comment les dates sont affichées"
 
-msgid "Every date on a screen is written the same way, in letters for the month, so that nobody has to guess which number is the day and which is the month:"
-msgstr "Toute date sur un écran est écrite de la même façon, avec le mois en lettres, pour que personne n'ait à deviner quel nombre est le jour et lequel est le mois :"
+msgid "Every date on a screen is written the same way, with the month in letters. Nobody has to guess which number is the day and which is the month."
+msgstr "Toute date sur un écran est écrite de la même façon, avec le mois en lettres. Personne n'a à deviner quel nombre est le jour et lequel est le mois."
 
 msgid "English"
 msgstr "Anglais"
@@ -66,9 +66,9 @@ msgstr "Sun, Nov 8"
 msgid "dim. 8 nov."
 msgstr "dim. 8 nov."
 
-msgid "The numeric form `02/08/2027` is never shown: it reads as 2 August or as 8 February depending on where you live. The language of your account decides the format, and a time is shown in the time zone of the instance."
-msgstr "La forme numérique `02/08/2027` n'est jamais affichée : elle se lit 2 août ou 8 février selon l'endroit où l'on vit. La langue de votre compte décide du format, et une heure est affichée dans le fuseau horaire de l'instance."
+msgid "The numeric form `02/08/2027` is never shown. It reads as 2 August or as 8 February, depending on where you live. The language of your account decides the format. A time is shown in the time zone of the server."
+msgstr "La forme numérique `02/08/2027` n'est jamais affichée. Elle se lit 2 août ou 8 février, selon l'endroit où l'on vit. La langue de votre compte décide du format. Une heure est affichée dans le fuseau horaire du serveur."
 
-msgid "Boxes where you pick a date (the date of a task, a quote, a stock movement) are those of your browser, which shows them in the habits of your system. The files and the API always use `2027-02-08` (ISO 8601), as the other guides say."
-msgstr "Les champs où vous choisissez une date (celle d'une tâche, d'un devis, d'un mouvement de stock) sont ceux de votre navigateur, qui les montre selon les habitudes de votre système. Les fichiers et l'API utilisent toujours `2027-02-08` (ISO 8601), comme le disent les autres guides."
+msgid "Boxes where you pick a date (the date of a task, a quote, a stock movement) are those of your browser. They follow the habits of your system. Downloaded files always write a date as `2027-02-08`."
+msgstr "Les champs où vous choisissez une date (celle d'une tâche, d'un devis, d'un mouvement de stock) sont ceux de votre navigateur. Ils suivent les habitudes de votre système. Les fichiers téléchargés écrivent toujours une date ainsi : `2027-02-08`."
 

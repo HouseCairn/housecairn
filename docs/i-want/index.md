@@ -41,7 +41,7 @@ guide.
 
 - [Know what upkeep costs](../guides/budget.md#planned-committed-paid-left)
 - [Plan works with quotes](../guides/projects.md)
-- [Set a yearly budget](../guides/budget.md#the-yearly-budget-years-and-the-last-12-months)
+- [Set a yearly budget](../guides/budget.md#the-yearly-budget-and-the-last-12-months)
 
 ## On my phone
 

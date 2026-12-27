@@ -21,66 +21,66 @@ msgstr ""
 msgid "First start"
 msgstr "Premier démarrage"
 
-msgid "The image creates no account and has no default password. At each start, while the instance has no administrator, HouseCairn writes a one-time code in its log. The first administrator comes from one of these, right after the first start."
-msgstr "L'image ne crée aucun compte et n'a aucun mot de passe par défaut. À chaque démarrage, tant que l'instance n'a pas d'administrateur, HouseCairn écrit un code à usage unique dans son journal. Le premier administrateur vient de l'une de ces voies, juste après le premier démarrage."
+msgid "HouseCairn creates no account and has no default password. Until it has an administrator, it writes a one-time code in its log at each start. You use that code to create the first account. The steps below follow this order: read the code, create the administrator, then create your home."
+msgstr "HouseCairn ne crée aucun compte et n'a aucun mot de passe par défaut. Tant qu'il n'a pas d'administrateur, il écrit un code à usage unique dans son journal à chaque démarrage. Ce code sert à créer le premier compte. Les étapes ci-dessous suivent cet ordre : lire le code, créer l'administrateur, puis créer votre logement."
 
-msgid "The first-account screen"
-msgstr "L'écran du premier compte"
+msgid "This page assumes you [installed HouseCairn](install.md) and that the container is **healthy**."
+msgstr "Cette page suppose que vous avez [installé HouseCairn](install.md) et que le conteneur est **healthy**."
 
-msgid "Read the code in the log of the container:"
-msgstr "Lisez le code dans le journal du conteneur :"
+msgid "1. Read the code in the log"
+msgstr "1. Lire le code dans le journal"
 
 msgid "It looks like this:"
 msgstr "Il ressemble à ceci :"
 
-msgid "Open the address, give the code, your name, your email address and a password. HouseCairn creates the administrator account and signs you in. See [First account](../screens/first-account.md)."
-msgstr "Ouvrez l'adresse, donnez le code, votre nom, votre adresse e-mail et un mot de passe. HouseCairn crée le compte administrateur et vous connecte. Voir [Premier compte](../screens/first-account.md)."
+msgid "The address comes from `HOUSECAIRN_SITE_URL`. If you did not set it, the log says \"on the address of your instance\": add `/setup/` to the address of your server."
+msgstr "L'adresse vient de `HOUSECAIRN_SITE_URL`. Si vous ne l'avez pas réglée, le journal dit « on the address of your instance » : ajoutez `/setup/` à l'adresse de votre serveur."
 
-msgid "**In Home Assistant**, when HouseCairn runs as an add-on, the log is the **Log** tab of the add-on, which has no command line: this screen is the way to create the first account."
-msgstr "**Dans Home Assistant**, quand HouseCairn tourne comme module complémentaire, le journal est l'onglet **Journal** du module, qui n'a pas de ligne de commande : cet écran est le moyen de créer le premier compte."
+msgid "**The code expired?** A new one is written at each start. Without restarting, run `docker compose exec housecairn python -m housecairn.entrypoint manage setup_code`."
+msgstr "**Le code a expiré ?** Un nouveau est écrit à chaque démarrage. Sans redémarrer, lancez `docker compose exec housecairn python -m housecairn.entrypoint manage setup_code`."
 
-msgid "**A new code** is written at each start. Without restarting, run `docker compose exec housecairn python -m housecairn.entrypoint manage setup_code`."
-msgstr "**Un nouveau code** est écrit à chaque démarrage. Sans redémarrer, lancez `docker compose exec housecairn python -m housecairn.entrypoint manage setup_code`."
+msgid "**Running as a Home Assistant add-on?** The log is the **Log** tab of the add-on. It has no command line, so this screen is the way to create the first account."
+msgstr "**HouseCairn tourne comme module complémentaire de Home Assistant ?** Le journal est l'onglet **Journal** du module. Il n'a pas de ligne de commande : cet écran est donc la façon de créer le premier compte."
 
-msgid "**Switch the screen off** with `HOUSECAIRN_SETUP_SCREEN=false` if you create the administrator another way (below). It is never available once an administrator exists."
-msgstr "**Désactivez l'écran** avec `HOUSECAIRN_SETUP_SCREEN=false` si vous créez l'administrateur autrement (ci-dessous). Il n'est jamais disponible dès qu'un administrateur existe."
+msgid "2. Create the administrator"
+msgstr "2. Créer l'administrateur"
+
+msgid "Open the address, then give the code, your name, your email address and a password. HouseCairn creates the administrator account and signs you in. See [First account](../screens/first-account.md)."
+msgstr "Ouvrez l'adresse, puis donnez le code, votre nom, votre adresse e-mail et un mot de passe. HouseCairn crée le compte administrateur et vous connecte. Voir [Premier compte](../screens/first-account.md)."
+
+msgid "The code works once. If it is refused because of the address or the password, it stays usable until it expires."
+msgstr "Le code ne sert qu'une fois. S'il est refusé à cause de l'adresse ou du mot de passe, il reste utilisable jusqu'à son expiration."
+
+msgid "3. Create your home"
+msgstr "3. Créer votre logement"
+
+msgid "The administrator account goes straight to [Add a home](../screens/new-home.md). It asks three short questions: the name of the home, its rooms, and its common equipment. Each can be skipped and opened again later. The home then opens on **To do**, with its upkeep tasks already dated. [Set up my home in 10 minutes](../i-want/set-up-home.md) goes through it."
+msgstr "Le compte administrateur arrive directement sur [Ajouter un logement](../screens/new-home.md). Trois courtes questions : le nom du logement, ses pièces et ses équipements courants. Chacune peut être passée et rouverte plus tard. Le logement s'ouvre ensuite sur **À faire**, avec ses tâches d'entretien déjà datées. [Installer mon logement en 10 minutes](../i-want/set-up-home.md) les parcourt."
+
+msgid "Then invite the people of your household from the [household](../screens/household.md#invite-someone) screen. Sign-up from the web page stays closed unless you set `HOUSECAIRN_SIGNUP_OPEN=true`, so people join by invitation. An account with no home sees a welcome page with **Add a home**."
+msgstr "Invitez ensuite les personnes de votre foyer depuis l'écran du [foyer](../screens/household.md#invite-someone). L'inscription depuis la page web reste fermée tant que vous ne réglez pas `HOUSECAIRN_SIGNUP_OPEN=true` : les gens rejoignent donc par invitation. Un compte sans logement voit une page d'accueil avec **Ajouter un logement**."
+
+msgid "Other ways to make the first administrator"
+msgstr "Autres façons de créer le premier administrateur"
 
 msgid "Single sign-on (OpenID Connect)"
 msgstr "Authentification unique (OpenID Connect)"
 
-msgid "Set `OIDC_SERVER_URL`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET`, and preferably `HOUSECAIRN_BOOTSTRAP_ADMIN_EMAIL`. The first person to sign in through the provider becomes the instance administrator; if the address is set, only an identity with that verified address can. See [Single sign-on](../administration/oidc.md)."
-msgstr "Définissez `OIDC_SERVER_URL`, `OIDC_CLIENT_ID` et `OIDC_CLIENT_SECRET`, et de préférence `HOUSECAIRN_BOOTSTRAP_ADMIN_EMAIL`. La première personne qui se connecte par le fournisseur devient l'administratrice de l'instance ; si l'adresse est définie, seule une identité ayant cette adresse vérifiée le peut. Voir [Authentification unique](../administration/oidc.md)."
+msgid "Set `OIDC_SERVER_URL`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET`, and preferably `HOUSECAIRN_BOOTSTRAP_ADMIN_EMAIL`. The first person to sign in through the provider becomes the administrator. If the address is set, only an identity with that verified address can. See [Single sign-on](../administration/oidc.md)."
+msgstr "Réglez `OIDC_SERVER_URL`, `OIDC_CLIENT_ID` et `OIDC_CLIENT_SECRET`, et de préférence `HOUSECAIRN_BOOTSTRAP_ADMIN_EMAIL`. La première personne qui se connecte par le fournisseur devient l'administrateur. Si l'adresse est réglée, seule une identité avec cette adresse vérifiée le peut. Voir [Authentification unique](../administration/oidc.md)."
 
-msgid "The first-account screen and single sign-on both create the first administrator: the first to do it closes the other. If you rely on single sign-on, set `HOUSECAIRN_SETUP_SCREEN=false`, so that nobody who can read the log can create an administrator before you sign in."
-msgstr "L'écran du premier compte et l'authentification unique créent tous deux le premier administrateur : le premier des deux qui le fait ferme l'autre. Si vous comptez sur l'authentification unique, définissez `HOUSECAIRN_SETUP_SCREEN=false`, pour que personne ne pouvant lire le journal ne puisse créer un administrateur avant votre connexion."
+msgid "The first-account screen and single sign-on both create the first administrator, and the first to do it closes the other. If you rely on single sign-on, set `HOUSECAIRN_SETUP_SCREEN=false`. Then nobody who can read the log can create an administrator before you sign in."
+msgstr "L'écran du premier compte et l'authentification unique créent tous deux le premier administrateur, et le premier à le faire ferme l'autre. Si vous comptez sur l'authentification unique, réglez `HOUSECAIRN_SETUP_SCREEN=false`. Ainsi, personne qui peut lire le journal ne peut créer un administrateur avant que vous ne vous connectiez."
 
 msgid "A local account from the command line"
 msgstr "Un compte local en ligne de commande"
 
-msgid "This also closes the first-account screen."
-msgstr "Cela ferme aussi l'écran du premier compte."
+msgid "This also closes the first-account screen. To switch the screen off without creating an account, set `HOUSECAIRN_SETUP_SCREEN=false`. It is never available once an administrator exists."
+msgstr "Cela ferme aussi l'écran du premier compte. Pour désactiver l'écran sans créer de compte, réglez `HOUSECAIRN_SETUP_SCREEN=false`. Il n'est jamais disponible une fois qu'un administrateur existe."
 
-msgid "Local sign-up from the web page stays closed unless `HOUSECAIRN_SIGNUP_OPEN=true`."
-msgstr "L'inscription locale depuis la page web reste fermée tant que `HOUSECAIRN_SIGNUP_OPEN=true` n'est pas défini."
+msgid "Later sign-ins"
+msgstr "Connexions suivantes"
 
-msgid "Sign in"
-msgstr "Se connecter"
-
-msgid "Open the address of your instance and sign in with the account you created."
-msgstr "Ouvrez l'adresse de votre instance et connectez-vous avec le compte que vous avez créé."
-
-msgid "The first account made on the first-account screen goes straight to [Add a home](../screens/new-home.md): its name, its rooms and its equipment, in three steps that can be skipped. The home then opens on To do, with its upkeep tasks already dated. An account without a home sees the welcome page, with **Add a home**."
-msgstr "Le premier compte créé sur l'écran du premier compte va directement à [Ajouter un logement](../screens/new-home.md) : son nom, ses pièces et ses équipements, en trois étapes que l'on peut passer. Le logement s'ouvre ensuite sur À faire, avec ses tâches d'entretien déjà datées. Un compte sans logement voit la page d'accueil, avec **Ajouter un logement**."
-
-#~ msgid "The sign-in page, on a computer."
-#~ msgstr "La page de connexion, sur ordinateur."
-
-#~ msgid "The list of homes, on a phone."
-#~ msgstr "La liste des logements, sur téléphone."
-
-#~ msgid "A local account"
-#~ msgstr "Un compte local"
-
-#~ msgid "After signing in, HouseCairn shows the list of your homes. A new instance has none, and there is no screen to create one yet."
-#~ msgstr "Après la connexion, HouseCairn affiche la liste de vos logements. Une nouvelle instance n'en a aucun, et il n'existe pas encore d'écran pour en créer un."
+msgid "Open the address of your server and sign in with your account."
+msgstr "Ouvrez l'adresse de votre serveur et connectez-vous avec votre compte."
 

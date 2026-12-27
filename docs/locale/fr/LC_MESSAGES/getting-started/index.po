@@ -16,11 +16,11 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Getting started"
 msgstr "Démarrer"
 
-msgid "Install HouseCairn with Docker Compose, then create the first administrator, install the application on your phone and follow the guide."
-msgstr "Installez HouseCairn avec Docker Compose, puis créez le premier administrateur, installez l'application sur votre téléphone et suivez le guide."
+msgid "Install HouseCairn with Docker Compose, then create the first administrator and your home. After that, use it on your phone and follow the guide."
+msgstr "Installez HouseCairn avec Docker Compose, puis créez le premier administrateur et votre logement. Ensuite, utilisez-le sur votre téléphone et suivez le guide."
 

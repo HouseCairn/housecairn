@@ -50,7 +50,7 @@ Start from what you want to do: try it, set up your home, know what to buy.
 :::::{container} hc-card hc-card-guides
 [Guides](guides/index.md)
 
-Tasks and recurrence, rooms and items, projects, budget, stock, step by step.
+Tasks and repeating, rooms and items, projects, budget, stock, step by step.
 :::::
 
 :::::{container} hc-card hc-card-screens

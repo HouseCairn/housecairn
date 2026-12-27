@@ -151,3 +151,42 @@ at `/api/docs/`, under its path prefix, to a person signed in: every operation, 
 parameters and its answers, which you can try with your session. The
 [reference](reference.md) gives the same operations, generated from the code of this
 version.
+
+## Where the data of each guide is
+
+Each guide of the user documentation describes screens. The same data is available to a
+script, with a token (`read` to read, `write` to change), under `/api/v1/`. Resources are
+under `homes/<home id>/` unless the line says otherwise. The operations, their fields and
+their answers are in the [reference](reference.md).
+
+- **[Budget](../guides/budget.md)**: `budget/` (your homes added up by currency, never
+  converted), `homes/<home id>/budget/`, and its `rooms/`, `projects/` and `tasks/` tables. Each
+  takes `year` and `export=csv` for the file of the page; the file is UTF-8, with a comma and
+  amounts with a dot. A token reads everything and changes nothing.
+- **[Projects and quotes](../guides/projects.md)**: `projects`, `budget-lines`, `quotes`,
+  `project-files`, `project-links`, `project-tasks`, and `envelope` (the yearly budget). The
+  preview of a link answers `429` once the limit of the home is reached.
+- **[Entering an amount](../guides/amounts.md)**: amounts and quantities are strings with a
+  dot and no space, such as `"1250.50"`, whatever the language.
+- **[How dates are shown](../guides/dates.md)**: dates are written `2027-02-08` (ISO 8601).
+- **[Language](../guides/language.md)**: the choice of the person wins over the
+  `Accept-Language` header of a call, with a token as with a session.
+- **[To do and history](../guides/today-and-history.md)**: `me/home/`, `homes/<home id>/today/`,
+  the times of tasks in `occurrences` with `ordering=recent`, and `logbook`. `me/display-preferences/`
+  is read with `GET`; only a person signed in changes it with `PATCH`.
+- **[Tasks and repeating](../guides/tasks-and-recurrence.md)**: `tasks`, `occurrences` (with the
+  actions `complete`, `undo`, `skip` and `postpone`), `contractors`, `attachments` and
+  `task-materials`. The answer to `complete` lists in `short` the stock items the stock could not
+  give in full. A `PATCH` of an occurrence takes `used`, the quantities really used. Readings of
+  a task by use go to `readings`, where the `events` scope is enough.
+- **[Notifications](../guides/notifications.md)**: `me/notification-channels` (with `test`),
+  `me/push-devices`, `me/notification-preferences` and `me/notifications-export`. A token reads
+  them with the `write` scope and changes none: they are for a person signed in.
+- **[Calendar](../guides/calendar.md)**: `calendar/` for the events, and `me/calendar-feeds/`
+  for the secret feeds, with `regenerate`. A feed of an archived home is refused here too.
+- **[Rooms and items](../guides/rooms-and-items.md)**: `rooms`, `items` and `photos`.
+- **[Stock](../guides/stock.md)**: `articles`, `suppliers` and `movements`; the materials of
+  the tasks are in `task-materials`.
+- **[QR labels and reports](../guides/qr-labels.md)**: `labels` and `reports`, and
+  `labels/resolve/<code>/` to find what a printed code opens. The rules are those of the
+  screens.

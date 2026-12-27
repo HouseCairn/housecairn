@@ -16,41 +16,31 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "To do and history"
 msgstr "À faire et historique"
 
-msgid "Three screens to look at your tasks without setting anything up, and one setting to make them yours."
-msgstr "Trois écrans pour regarder vos tâches sans rien configurer, et un réglage pour les rendre vôtres."
+msgid "Three screens show your tasks with nothing to set up, and one setting makes them yours."
+msgstr "Trois écrans montrent vos tâches sans rien configurer, et un réglage les rend vôtres."
 
 msgid "Start the day on To do"
 msgstr "Commencer la journée sur À faire"
 
-msgid "The application opens on [To do](../screens/today.md), whichever way you come in: the logo, **To do** in the navigation, the installed application and signing in lead to it. With several homes, [one page](../screens/my-home.md) shows what is assigned to you, what is late in each home, what nobody has taken yet and the warranties that end soon; pick a home there to open its To do."
-msgstr "L'application s'ouvre sur [À faire](../screens/today.md), quelle que soit l'entrée : le logo, **À faire** dans la navigation, l'application installée et la connexion y mènent. Avec plusieurs logements, [une page](../screens/my-home.md) montre ce qui vous est confié, ce qui est en retard dans chaque logement, ce que personne n'a encore pris et les garanties qui se terminent bientôt ; choisissez-y un logement pour ouvrir son À faire."
+msgid "The application opens on [To do](../screens/today.md): the logo, **To do** in the navigation, the installed application and signing in all lead there. With several homes, [one page](../screens/my-home.md) shows what is assigned to you, what is late in each home, what nobody has taken yet and the warranties that end soon. Pick a home to open its To do."
+msgstr "L'application s'ouvre sur [À faire](../screens/today.md) : le logo, **À faire** dans la navigation, l'application installée et la connexion y mènent tous. Avec plusieurs logements, [une page](../screens/my-home.md) montre ce qui vous est confié, ce qui est en retard dans chaque logement, ce que personne n'a encore pris et les garanties qui se terminent bientôt. Choisissez un logement pour ouvrir son À faire."
 
 msgid "Do the day on To do"
 msgstr "Faire la journée sur À faire"
 
-msgid "The arrears are on top; then what comes up in the next days; then what is in season. **Done** is on every row: one tap, and a banner offers **Undo** if it was a mistake."
-msgstr "L'arriéré est en tête ; puis ce qui arrive dans les prochains jours ; puis ce qui est de saison. **Fait** est sur chaque ligne : un geste, et un bandeau propose **Annuler** en cas d'erreur."
+msgid "Late tasks are on top, then what comes in the next days, then what is in season. **Done** is on every row: one tap, and a banner offers **Undo** if it was a mistake."
+msgstr "Les tâches en retard sont en tête, puis ce qui arrive dans les prochains jours, puis ce qui est de saison. **Fait** est sur chaque ligne : un geste, et un bandeau propose **Annuler** en cas d'erreur."
 
-msgid "By default the screen is ordered by urgency, looking two months ahead (This week, then Later). If you think by room (the bathroom first), by person (what is mine, what is hers) or by day, change it in the [display preferences](../screens/display-preferences.md): **Group by**, how far to look ahead, and which sections to show. Your choice is yours alone, in every home."
-msgstr "Par défaut, l'écran est ordonné par urgence, sur deux mois (Cette semaine, puis Plus tard). Si vous pensez par pièce (la salle de bain d'abord), par personne (ce qui est à moi, ce qui est à elle) ou par jour, changez-le dans les [préférences d'affichage](../screens/display-preferences.md) : **Regrouper par**, jusqu'où regarder, et quelles sections montrer. Votre choix n'est qu'à vous, dans tous les logements."
+msgid "By default the screen is ordered by urgency and looks two months ahead. To think by room, by person or by day, change the [display preferences](../screens/display-preferences.md): **Group by**, how far to look ahead, and which sections to show. Your choice is yours alone, in every home."
+msgstr "Par défaut, l'écran est classé par urgence et regarde deux mois devant. Pour penser par pièce, par personne ou par jour, changez les [préférences d'affichage](../screens/display-preferences.md) : **Regrouper par**, jusqu'où regarder, et quelles sections montrer. Votre choix n'est qu'à vous, dans tous les logements."
 
 msgid "Remember what was done"
 msgstr "Se souvenir de ce qui a été fait"
 
-msgid "The [history](../screens/history.md), **Done** in the **All** tab, lists what was done or skipped, the most recent first. Search a word of the title or of the note, or narrow by room, item, contractor or person, by outcome and by dates: this is how you find who changed the filter, or when the plumber came last. The total is that of the real costs you entered when closing the tasks; an entry without a cost is not counted."
-msgstr "L'[historique](../screens/history.md), **Fait** dans l'onglet **Toutes**, liste ce qui a été fait ou ignoré, le plus récent d'abord. Cherchez un mot du titre ou de la note, ou affinez par pièce, élément, intervenant ou personne, par issue et par dates : c'est ainsi que vous retrouvez qui a changé le filtre, ou quand le plombier est passé pour la dernière fois. Le total est celui des coûts réels saisis à la clôture des tâches ; une entrée sans coût n'est pas comptée."
-
-msgid "For scripts"
-msgstr "Pour les scripts"
-
-msgid "Scripts read the same three views through the [API](../api/index.md): `GET /api/v1/me/home/`, `GET /api/v1/homes/<home id>/today/` and the occurrences with `ordering=recent`. `GET`/`PATCH /api/v1/me/display-preferences/` reads and changes the layout."
-msgstr "Les scripts lisent les mêmes trois vues par l'[API](../api/index.md) : `GET /api/v1/me/home/`, `GET /api/v1/homes/<home id>/today/` et les occurrences avec `ordering=recent`. `GET`/`PATCH /api/v1/me/display-preferences/` lit et change la disposition."
-
-#~ msgid "Start the day on My home"
-#~ msgstr "Commencer la journée sur Mon accueil"
-
+msgid "The [history](../screens/history.md) (**Done** in the **All** tab) lists what was done or skipped, most recent first. Search a word of the title or of the note, or narrow by room, item, contractor, person, outcome and dates. This is how you find who changed the filter, or when the plumber came last. The total adds up the real costs you entered when closing the tasks; an entry without a cost is not counted."
+msgstr "L'[historique](../screens/history.md) (**Fait** dans l'onglet **Toutes**) liste ce qui a été fait ou passé, le plus récent d'abord. Cherchez un mot du titre ou de la note, ou affinez par pièce, équipement, intervenant, personne, issue et dates. C'est ainsi que vous retrouvez qui a changé le filtre, ou quand le plombier est passé pour la dernière fois. Le total additionne les coûts réels saisis à la clôture des tâches ; une entrée sans coût n'est pas comptée."

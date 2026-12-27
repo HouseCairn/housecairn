@@ -15,41 +15,116 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-msgid "Install on a phone"
-msgstr "Installer sur un téléphone"
+msgid "Use HouseCairn on a phone"
+msgstr "Utiliser HouseCairn sur un téléphone"
 
-msgid "HouseCairn installs on a phone's home screen like an app: it opens in its own window, without the address bar, and To do and the task list of your home stay readable without a connection. Your server must use HTTPS."
-msgstr "HouseCairn s'installe sur l'écran d'accueil d'un téléphone comme une application : il s'ouvre dans sa propre fenêtre, sans barre d'adresse, et À faire et la liste des tâches de votre logement restent lisibles sans connexion. Votre serveur doit utiliser HTTPS."
+msgid "There are three ways to use HouseCairn on a phone. Pick the one that fits."
+msgstr "Il y a trois façons d'utiliser HouseCairn sur un téléphone. Choisissez celle qui vous convient."
+
+msgid "Way"
+msgstr "Façon"
+
+msgid "What you need"
+msgstr "Ce qu'il faut"
+
+msgid "Good for"
+msgstr "Pour qui"
+
+msgid "The web page, installed on the home screen"
+msgstr "La page web, installée sur l'écran d'accueil"
+
+msgid "A server with HTTPS"
+msgstr "Un serveur en HTTPS"
+
+msgid "Android and iPhone, nothing to download"
+msgstr "Android et iPhone, rien à télécharger"
+
+msgid "The app alone"
+msgstr "L'appli seule"
+
+msgid "The iOS app (beta)"
+msgstr "L'appli iOS (bêta)"
+
+msgid "Using HouseCairn on one phone, without a server"
+msgstr "Utiliser HouseCairn sur un seul téléphone, sans serveur"
+
+msgid "The app linked to your server"
+msgstr "L'appli reliée à votre serveur"
+
+msgid "The iOS app (beta), and a server that allows it"
+msgstr "L'appli iOS (bêta), et un serveur qui l'autorise"
+
+msgid "A household that shares one server"
+msgstr "Un foyer qui partage un même serveur"
+
+msgid "Install the web page on the home screen"
+msgstr "Installer la page web sur l'écran d'accueil"
+
+msgid "HouseCairn installs on a phone's home screen like an app. It opens in its own window, without the address bar. To do and the task list of your home stay readable without a connection. Your server must use HTTPS."
+msgstr "HouseCairn s'installe sur l'écran d'accueil d'un téléphone comme une application. Il s'ouvre dans sa propre fenêtre, sans barre d'adresse. À faire et la liste des tâches de votre logement restent lisibles sans connexion. Votre serveur doit utiliser HTTPS."
 
 msgid "Android"
 msgstr "Android"
 
-msgid "In Chrome, Edge or Firefox, open the address of your instance and sign in. The browser offers **Install app** (Chrome and Edge, at the bottom of the screen or in the ⋮ menu) or **Install** (Firefox, in the ⋮ menu). HouseCairn then appears with the other apps."
-msgstr "Dans Chrome, Edge ou Firefox, ouvrez l'adresse de votre instance et connectez-vous. Le navigateur propose **Installer l'application** (Chrome et Edge, en bas de l'écran ou dans le menu ⋮) ou **Installer** (Firefox, dans le menu ⋮). HouseCairn apparaît alors avec les autres applications."
+msgid "In Chrome, Edge or Firefox, open the address of your server and sign in."
+msgstr "Dans Chrome, Edge ou Firefox, ouvrez l'adresse de votre serveur et connectez-vous."
+
+msgid "Choose **Install app** (Chrome and Edge, at the bottom of the screen or in the ⋮ menu) or **Install** (Firefox, in the ⋮ menu)."
+msgstr "Choisissez **Installer l'application** (Chrome et Edge, en bas de l'écran ou dans le menu ⋮) ou **Installer** (Firefox, dans le menu ⋮)."
+
+msgid "HouseCairn then appears with the other apps."
+msgstr "HouseCairn apparaît alors avec les autres applications."
 
 msgid "iPhone and iPad"
 msgstr "iPhone et iPad"
 
-msgid "In Safari, open the address of your instance and sign in. Tap **Share**, then **Add to Home Screen**, then **Add**. The name under the icon is the name of the instance."
-msgstr "Dans Safari, ouvrez l'adresse de votre instance et connectez-vous. Touchez **Partager**, puis **Sur l'écran d'accueil**, puis **Ajouter**. Le nom sous l'icône est celui de l'instance."
+msgid "In Safari, open the address of your server and sign in."
+msgstr "Dans Safari, ouvrez l'adresse de votre serveur et connectez-vous."
 
-msgid "iOS app (TestFlight beta)"
-msgstr "Application iOS (bêta TestFlight)"
+msgid "Tap **Share**, then **Add to Home Screen**, then **Add**."
+msgstr "Touchez **Partager**, puis **Sur l'écran d'accueil**, puis **Ajouter**."
 
-msgid "[Join the iOS beta via TestFlight](https://testflight.apple.com/join/eygTuxTT) (iPhone, TestFlight required). The installation above works without it."
-msgstr "[Rejoindre la bêta iOS via TestFlight](https://testflight.apple.com/join/eygTuxTT) (iPhone, TestFlight requis). L'installation ci-dessus fonctionne sans elle."
+msgid "The name under the icon is the name of the server."
+msgstr "Le nom sous l'icône est celui du serveur."
 
-msgid "The app works on its own on the phone, with nothing to install on a server. To use it with your server, choose **My HouseCairn server** on the first screen, type the **Address of the server**, then sign in on the page of your server. The server must allow the mobile app ([Mobile app](../administration/settings.md#mobile-app)); if it does not, the app says so."
-msgstr "L'appli fonctionne seule sur le téléphone, sans rien installer sur un serveur. Pour l'utiliser avec votre serveur, choisissez **Mon serveur HouseCairn** sur le premier écran, saisissez l'**Adresse du serveur**, puis connectez-vous sur la page de votre serveur. Le serveur doit autoriser l'appli mobile ([Appli mobile](../administration/settings.md#mobile-app)) ; sinon, l'appli le dit."
+msgid "Use the iOS app"
+msgstr "Utiliser l'appli iOS"
+
+msgid "[Join the iOS beta via TestFlight](https://testflight.apple.com/join/eygTuxTT). You need an iPhone with TestFlight. The installation above works without it."
+msgstr "[Rejoindre la bêta iOS via TestFlight](https://testflight.apple.com/join/eygTuxTT). Il faut un iPhone avec TestFlight. L'installation ci-dessus fonctionne sans elle."
+
+msgid "The app works on its own on the phone, with nothing to install on a server. Choose this way when you want HouseCairn for yourself on one phone."
+msgstr "L'appli fonctionne seule sur le téléphone, sans rien installer sur un serveur. Choisissez cette façon pour avoir HouseCairn pour vous seul sur un téléphone."
+
+msgid "On the first screen, choose **My HouseCairn server**."
+msgstr "Sur le premier écran, choisissez **Mon serveur HouseCairn**."
+
+msgid "Type the **Address of the server**."
+msgstr "Saisissez l'**Adresse du serveur**."
+
+msgid "Sign in on the page of your server."
+msgstr "Connectez-vous sur la page de votre serveur."
+
+msgid "The server must allow the mobile app. If it does not, the app says so. The person who runs the server turns it on in [Mobile app](../administration/settings.md#mobile-app). A phone you connected is listed under [Connected apps](../screens/api-tokens.md#connected-apps), where you can **Revoke** it."
+msgstr "Le serveur doit autoriser l'appli mobile. Sinon, l'appli le dit. La personne qui gère le serveur l'active dans [Appli mobile](../administration/settings.md#mobile-app). Un téléphone connecté figure dans [Applications connectées](../screens/api-tokens.md#connected-apps), où vous pouvez le **Révoquer**."
 
 msgid "Without a connection"
 msgstr "Sans connexion"
 
-msgid "To do and the task list of your home are kept on the phone each time you open them with a connection. Without one, they show as they were then, under the banner **Offline: data from** followed by the date and time; the buttons that change something, **Done** and the forms, are off until the connection is back. Nothing is saved for later. Any other page shows that it was not saved. If the connection drops just after a tap on **Done**, the page says **Could not reach the server. Reload the page to see whether it was saved.**: the server may have done the work before the answer was lost, so reload the page and tap again only if the task is still there."
-msgstr "À faire et la liste des tâches de votre logement sont gardées sur le téléphone chaque fois que vous les ouvrez avec une connexion. Sans connexion, elles s'affichent telles qu'elles étaient alors, sous le bandeau **Hors ligne : données du** suivi de la date et de l'heure ; les boutons qui modifient quelque chose, **Fait** et les formulaires, sont désactivés jusqu'au retour de la connexion. Rien n'est mis de côté pour plus tard. Toute autre page indique qu'elle n'a pas été enregistrée. Si la connexion tombe juste après un appui sur **Fait**, la page affiche **Serveur injoignable. Rechargez la page pour voir si c'est enregistré.** : le serveur a pu faire le travail avant que la réponse ne se perde ; rechargez la page et n'appuyez de nouveau que si la tâche est toujours là."
+msgid "To do and the task list of your home are kept on the phone each time you open them with a connection. Without one, they show as they were then, under the banner **Offline: data from** followed by the date and time."
+msgstr "À faire et la liste des tâches de votre logement sont gardées sur le téléphone chaque fois que vous les ouvrez avec une connexion. Sans connexion, elles s'affichent telles qu'elles étaient alors, sous le bandeau **Hors ligne : données du** suivi de la date et de l'heure."
 
-msgid "What is kept belongs to you alone: signing out deletes it, and so does another person signing in on the same phone. The other homes are never kept, only the one you opened last."
-msgstr "Ce qui est gardé n'appartient qu'à vous : la déconnexion le supprime, tout comme la connexion d'une autre personne sur le même téléphone. Les autres logements ne sont jamais gardés, seulement le dernier que vous avez ouvert."
+msgid "The buttons that change something, such as **Done** and the forms, are off until the connection is back."
+msgstr "Les boutons qui modifient quelque chose, comme **Fait** et les formulaires, sont désactivés jusqu'au retour de la connexion."
+
+msgid "Nothing is saved for later. Any other page shows that it was not saved."
+msgstr "Rien n'est mis de côté pour plus tard. Toute autre page indique qu'elle n'a pas été enregistrée."
+
+msgid "If the connection drops just after a tap on **Done**, the page says **Could not reach the server. Reload the page to see whether it was saved.** The server may have done the work before the answer was lost. Reload the page, and tap again only if the task is still there."
+msgstr "Si la connexion tombe juste après un appui sur **Fait**, la page affiche **Serveur injoignable. Rechargez la page pour voir si c'est enregistré.** Le serveur a pu faire le travail avant que la réponse ne se perde. Rechargez la page, et n'appuyez de nouveau que si la tâche est toujours là."
+
+msgid "What is kept belongs to you alone. Signing out deletes it, and so does another person signing in on the same phone. The other homes are never kept, only the one you opened last."
+msgstr "Ce qui est gardé n'appartient qu'à vous. La déconnexion le supprime, tout comme la connexion d'une autre personne sur le même téléphone. Les autres logements ne sont jamais gardés, seulement le dernier que vous avez ouvert."
 

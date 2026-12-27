@@ -30,8 +30,11 @@ msgstr "Deux façons de les utiliser ensemble"
 msgid "**The Home Assistant app** runs HouseCairn inside Home Assistant and opens it in the sidebar. See the [Home Assistant app](https://github.com/HouseCairn/home-assistant-addons)."
 msgstr "**L'application Home Assistant** fait tourner HouseCairn dans Home Assistant et l'ouvre dans le menu latéral. Voir l'[application Home Assistant](https://github.com/HouseCairn/home-assistant-addons)."
 
-msgid "**The integration**, installed with HACS, shows the tasks of a home as sensors and a to-do list in Home Assistant, and can mark a task done. See the [integration](https://github.com/HouseCairn/home-assistant-housecairn)."
-msgstr "**L'intégration**, installée avec HACS, montre les tâches d'un logement comme des capteurs et une liste de choses à faire dans Home Assistant, et peut marquer une tâche faite. Voir l'[intégration](https://github.com/HouseCairn/home-assistant-housecairn)."
+msgid "**The integration**, installed with HACS, shows the tasks of a home as sensors and a to-do list in Home Assistant. It can mark a task done. See the [integration](https://github.com/HouseCairn/home-assistant-housecairn)."
+msgstr "**L'intégration**, installée avec HACS, montre les tâches d'un logement comme des capteurs et une liste de tâches dans Home Assistant. Elle peut marquer une tâche faite. Voir l'[intégration](https://github.com/HouseCairn/home-assistant-housecairn)."
+
+msgid "The steps on the Home Assistant side are in the documentation of the integration. This page covers what you do in HouseCairn."
+msgstr "Les étapes côté Home Assistant sont dans la documentation de l'intégration. Cette page couvre ce que vous faites dans HouseCairn."
 
 msgid "Give it a token"
 msgstr "Lui donner un jeton"
@@ -48,14 +51,17 @@ msgstr "Donnez-lui un nom, par exemple *Home Assistant*, et choisissez le logeme
 msgid "Tick **Read** to show the tasks. Add **Write** to mark them done from Home Assistant."
 msgstr "Cochez **Lecture** pour afficher les tâches. Ajoutez **Écriture** pour les marquer faites depuis Home Assistant."
 
+msgid "Copy the token when it is shown. It is not shown again."
+msgstr "Copiez le jeton quand il s'affiche. Il ne s'affiche pas une seconde fois."
+
 msgid "The token never does more than you. Revoke it on the same page if you stop using it."
 msgstr "Le jeton ne fait jamais plus que vous. Révoquez-le sur la même page si vous ne l'utilisez plus."
 
-msgid "Count by use"
-msgstr "Compter à l'usage"
+msgid "Tasks that come back by use"
+msgstr "Les tâches qui reviennent selon l'usage"
 
-msgid "A task can come back by use: every 500 hours of a heat pump, for example. An automation of Home Assistant can send the counter of the device to the task, with a token that has **Post events** only. Send a counter that only goes up: a lower value is read as a reset."
-msgstr "Une tâche peut revenir selon l'usage : toutes les 500 heures d'une pompe à chaleur, par exemple. Une automatisation de Home Assistant peut envoyer le compteur de l'appareil à la tâche, avec un jeton qui a **Envoi d'événements** seulement. Envoyez un compteur qui ne fait que monter : une valeur plus basse est lue comme une remise à zéro."
+msgid "A task can come back by use: every 500 hours of a heat pump, for example. Home Assistant can send the counter of the device to the task. For that, create a second token with **Post events** only, and give it to Home Assistant. The counter should only go up: a lower value is read as a reset. See [Tasks and repeating](../guides/tasks-and-recurrence.md)."
+msgstr "Une tâche peut revenir selon l'usage : toutes les 500 heures d'une pompe à chaleur, par exemple. Home Assistant peut envoyer le compteur de l'appareil à la tâche. Pour cela, créez un second jeton avec **Envoi d'événements** seulement, et donnez-le à Home Assistant. Le compteur ne doit faire que monter : une valeur plus basse est lue comme une remise à zéro. Voir [Tâches et répétition](../guides/tasks-and-recurrence.md)."
 
 msgid "Reminders"
 msgstr "Rappels"
