@@ -5,7 +5,7 @@ a cost, for a year, with **Download as CSV** for a file.
 
 - **Planned** counts the times done in the year, the open one and the times the repetition still
   brings before 31 December. The estimate is labour plus materials, stock items at their unit
-  price included; **of which stock** gives the part from the stock.
+  price included; **Of which stock** gives the part from the stock.
 - **Cost a year** is the estimate times how often the task comes back.
 - **Paid** is the real cost of the times done: the stock taken, at the prices of that day, plus the
   cost typed, or the plan when nothing was typed. A task done with no cost and no plan is flagged

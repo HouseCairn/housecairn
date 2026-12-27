@@ -12,4 +12,4 @@ field offers the camera and the gallery. The form once sent leads back to the ro
 HouseCairn checks the content of the file, not its name. It then writes the image again: the location
 and every other piece of information stored in the file are removed, a photo taken in portrait is turned
 upright and an image over 2,560 pixels is reduced. A room or an item holds 30 photos at most. Only
-members of the home open a photo. **Delete**, under a thumbnail, erases the photo.
+members of the home open a photo. **Delete**, under a thumbnail, takes the photo off the screens; its file is erased when deleted records are purged.

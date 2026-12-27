@@ -25,7 +25,7 @@ msgid "Adds a budget line to a [project](project.md) or changes one. Managers an
 msgstr "Ajoute un poste de budget à un [projet](project.md) ou en modifie un. Gestionnaires et Membres seulement."
 
 msgid "**Label** is what it pays for (\"Paint\", \"Plumber\")."
-msgstr "**Libellé** est ce qu'elle finance (« Peinture », « Plombier »)."
+msgstr "**Libellé** est ce qu'il finance (« Peinture », « Plombier »)."
 
 msgid "**Nature** is **Materials**, **Labour**, **Rental** or **Other**."
 msgstr "**Nature** est **Fournitures**, **Main-d'œuvre**, **Location** ou **Autre**."
@@ -34,7 +34,7 @@ msgid "**Planned** is what you plan to spend; **Paid** is what has been paid so 
 msgstr "**Prévu** est ce que vous comptez dépenser ; **Payé** est ce qui a été payé jusqu'ici. Ce sont deux montants dans la devise du logement, de 0 à 9999999999.99, avec au plus deux décimales ([comment en saisir un](../guides/amounts.md)). Le montant engagé ne se saisit pas : c'est la somme des devis acceptés sur la ligne."
 
 msgid "**Delete the budget line** asks for confirmation. The quotes accepted on it go back to *received*: they commit nothing any more."
-msgstr "**Supprimer le poste** demande confirmation. Les devis acceptés sur elle repassent à *reçu* : ils n'engagent plus rien."
+msgstr "**Supprimer le poste** demande confirmation. Les devis acceptés sur lui repassent à *reçu* : ils n'engagent plus rien."
 
 msgid "A step of the [guide](guide-scenario.md) can open this form filled in with an example."
 msgstr "Une étape du [guide](guide-scenario.md) peut ouvrir ce formulaire rempli avec un exemple."

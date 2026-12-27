@@ -1,12 +1,12 @@
 # Task
 
-One task. Managers and Members change it; View only members see it all and no button.
+One task. Managers and Members change it; View only members see it all and no button; in **Reported problem** they see only their own reports.
 
 ## Done, postpone, skip
 
 - **Done**: done today; a repeating task comes back; **What you need** leaves the stock.
 - **Postpone** asks for a new date, not in the past. **Skip this time** closes this time without
-  doing it. **Undo**, in the banner that follows, reverses either, and puts the stock back.
+  doing it. **Undo**, in the banner that follows **Done**, **Postpone** or **Skip this time**, reverses it; undoing **Done** puts the stock back.
 - Under **More actions**: **I take care of it** / **Let go**, **Appointment** (the day a contractor
   comes) and **Edit the task** ([task form](task-form.md)).
 

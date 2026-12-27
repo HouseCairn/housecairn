@@ -16,7 +16,6 @@ Adds a project or changes one. Managers and Members only. Only the **title** is 
 **Moving in** and **Preparing the sale**. Choosing one fills the title and the goal and adds its
 tasks, each dated from today; they are ordinary tasks of the project, to move or delete one by one.
 
-**Delete the project** asks for confirmation. It removes the project, its budget lines, quotes and
-photos; its tasks stay, taken out of the project.
+**Delete the project** asks for confirmation. It removes the project, its budget lines, quotes, photos, inspiration links and reception attestation; its tasks stay, taken out of the project.
 
 A step of the [guide](guide-scenario.md) can open this form filled in with an example.

@@ -24,8 +24,8 @@ msgstr "Coûts de l'entretien"
 msgid "The tasks that are in no project (a task of a project counts in its project) and have an estimate or a cost, for a year, with **Download as CSV** for a file."
 msgstr "Les tâches qui ne sont dans aucun projet (une tâche d'un projet compte dans son projet) et qui ont une estimation ou un coût, pour une année, avec **Télécharger en CSV** pour un fichier."
 
-msgid "**Planned** counts the times done in the year, the open one and the times the repetition still brings before 31 December. The estimate is labour plus materials, stock items at their unit price included; **of which stock** gives the part from the stock."
-msgstr "**Prévu** compte les fois faites dans l'année, celle qui est ouverte et les fois que la répétition amènera encore avant le 31 décembre. L'estimation est la main-d'œuvre plus les fournitures, articles en stock au prix unitaire compris ; **dont stock** donne la part qui vient du stock."
+msgid "**Planned** counts the times done in the year, the open one and the times the repetition still brings before 31 December. The estimate is labour plus materials, stock items at their unit price included; **Of which stock** gives the part from the stock."
+msgstr "**Prévu** compte les fois faites dans l'année, celle qui est ouverte et les fois que la répétition amènera encore avant le 31 décembre. L'estimation est la main-d'œuvre plus les fournitures, articles en stock au prix unitaire compris ; **Dont articles en stock** donne la part qui vient du stock."
 
 msgid "**Cost a year** is the estimate times how often the task comes back."
 msgstr "**Coût par an** est l'estimation multipliée par la fréquence de retour de la tâche."

@@ -51,8 +51,8 @@ msgstr "Flux"
 msgid "**Calendar in another application**, in **More**, gives the address of a calendar that Google Calendar, Apple Calendar, Thunderbird or Home Assistant can subscribe to (see the [guide](../guides/calendar.md)); one per home and one for all your homes."
 msgstr "**Calendrier dans une autre application**, dans **Plus**, donne l'adresse d'un calendrier auquel Google Agenda, Apple Calendrier, Thunderbird ou Home Assistant peuvent s'abonner (voir le [guide](../guides/calendar.md)) ; un par logement et un pour tous vos logements."
 
-msgid "**Create** shows the address once, so copy it then."
-msgstr "**Créer** montre l'adresse une seule fois : copiez-la à ce moment."
+msgid "**Create** shows the address once, so copy it then. Only a digest is kept: nobody, you included, can read the address again."
+msgstr "**Créer** montre l'adresse une seule fois : copiez-la à ce moment. Seul un condensé est gardé : personne, vous compris, ne peut relire l'adresse."
 
 msgid "**New address** replaces the secret; the old address stops working at once."
 msgstr "**Nouvelle adresse** remplace le secret ; l'ancienne adresse cesse de fonctionner aussitôt."

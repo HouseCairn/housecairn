@@ -6,8 +6,7 @@ none of the buttons that change them. A row opens the [stock item](stock-item.md
 
 ## To buy
 
-- The list says why each stock item is there: it is **running low** (at or below its threshold), a task
-  due within 30 days **needs** more than there is, or it was **added by hand**. Each row shows the
+- The list says why each stock item is there: it is **running low** (at or below its threshold), a task due within 30 days needs more than there is, or it was **added by hand**. Each row shows the
   quantity in stock, how many to get (*get 2*) and a field with a quantity to start from.
 - **Bought** adds that quantity to the stock and takes the stock item off the list; a banner offers
   **Undo**. Past the banner, correct a mistake with a movement on the stock item.

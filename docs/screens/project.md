@@ -25,6 +25,6 @@ fill it in instead.
   attestation and when each warranty ends.
 - **Inspiration** lists links with the title and picture of the page. **Add the link** takes an
   address and an optional title. **Delete** removes the link.
-- **Photos** are pictures of the project, kept without their location. **Delete** asks for confirmation.
+- **Photos** are pictures of the project, kept without their location; only members of the home open them. **Delete** asks for confirmation.
 
 Deleting the project (in its form) removes it, its budget lines, quotes, inspiration links, photos and reception attestation; its tasks stay.

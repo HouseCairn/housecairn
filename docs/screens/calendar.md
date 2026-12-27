@@ -22,7 +22,7 @@ The range is limited to 400 days and 5,000 entries; the farthest dates are left 
 Calendar, Apple Calendar, Thunderbird or Home Assistant can subscribe to (see the
 [guide](../guides/calendar.md)); one per home and one for all your homes.
 
-- **Create** shows the address once, so copy it then.
+- **Create** shows the address once, so copy it then. Only a digest is kept: nobody, you included, can read the address again.
 - **New address** replaces the secret; the old address stops working at once.
 - **Revoke** deletes the feed. Leaving a home revokes your feed of that home.
 

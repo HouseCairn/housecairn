@@ -5,8 +5,7 @@ or an item, **Add a task** fills them in.
 
 - **Room** and **Item**: pick them in the lists. The last choice of each, **Add a room…** and
   **Add an item…**, adds one in place when you save. A room name already in the home, or an item name already in that room, is refused.
-- **Repeat this task**: the task comes back **every** N days, weeks, months or years, counted
-  **from the due date** (it keeps its day) or **from the day it is done**. **In short** says it in
+- **Repeat this task**: the task comes back **every** N days, weeks, months or years, counted from **the due date** (it keeps its day) or from **the day it is done**. **In short** says it in
   plain words. See [Tasks and repeating](../guides/tasks-and-recurrence.md).
 - **By use**: the task comes back once a counter reaches a threshold (hours, cycles, uses, litres,
   cubic metres). With **Repeat this task**, the first of the two wins.
@@ -22,8 +21,7 @@ or an item, **Add a task** fills them in.
   quantities from the stock.
 - **How to do it**: the procedure in Markdown, notes and, when adding, photos and files (see
   [Papers](task-files.md)). A HEIC photo is refused: choose the JPEG version.
-- **Delete the task**, at the bottom of the edit form, asks for confirmation. It erases the task, its
-  history and its files.
+- **Delete the task**, at the bottom of the edit form, asks for confirmation. It deletes the task and its history; the files of the task are erased.
 
 When adding, leaving a filled form asks **You have unsaved changes. Leave this page and lose them?**
 When editing, each field is saved as you change it; what is added in place and the files wait for

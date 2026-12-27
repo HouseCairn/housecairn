@@ -8,7 +8,7 @@ from.
 
 The quantity at the top is the sum of the movements below. A **To buy** label shows when it is at or
 below the threshold or was added by hand; **Add to To buy**, under **More actions**, puts it there, and the next entry takes it
-off. The **Unit price** is shown with the threshold when there is one.
+off. The **Unit price** is shown with the threshold when there is one. The photo of the label, when there is one, opens for the members of the home only.
 
 ## Record a movement
 

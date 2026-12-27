@@ -40,7 +40,7 @@ msgid "**Something to restock** opens the [stock item form](stock-item-form.md).
 msgstr "**Un article à racheter** ouvre le [formulaire d'article de stock](stock-item-form.md)."
 
 msgid "The home is the one of the page you were on, else the [current home](my-home.md#the-current-home). Opened from the root of a section (To do, Home, Stock), the form comes back to that page once sent; opened from any other page, the new record opens instead."
-msgstr "Le logement est celui de la page où vous étiez, sinon le [logement courant](my-home.md#the-current-home). Ouvert depuis la racine d'une section (À faire, Logement, Stock), le formulaire revient à cette page une fois envoyé ; ouvert depuis toute autre page, la nouvelle fiche s'ouvre à la place."
+msgstr "Le logement est celui de la page où vous étiez, sinon le [logement courant](my-home.md#the-current-home). Ouvert depuis la racine d'une section (À faire, Maison, Stock), le formulaire revient à cette page une fois envoyé ; ouvert depuis toute autre page, la nouvelle fiche s'ouvre à la place."
 
 msgid "The sheet lists what your [role](household.md) allows: a **Manager** or a **Member** sees the five entries; **View only** sees **A problem to report** alone. Without a home to open, or in an [archived home](home.md), there is no **+**."
 msgstr "La feuille liste ce que votre [rôle](household.md) permet : un **Gestionnaire** ou un **Membre** voit les cinq entrées ; la **Consultation** voit seulement **Un problème à signaler**. Sans logement à ouvrir, ou dans un [logement archivé](home.md), il n'y a pas de **+**."

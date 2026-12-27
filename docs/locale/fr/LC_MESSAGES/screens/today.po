@@ -41,8 +41,8 @@ msgstr "**De saison** : les tâches de la saison en cours dues après l'horizon 
 msgid "Around the list"
 msgstr "Autour de la liste"
 
-msgid "**Done**, the round button at the right of a row, closes the task in one tap without reloading. A banner offers **Undo**. If the action did not go through, the banner says so. A row opens the [task](task.md)."
-msgstr "**Fait**, le bouton rond à droite d'une ligne, clôt la tâche d'un geste, sans recharger. Un bandeau propose **Annuler**. Si l'action n'a pas abouti, le bandeau le dit. Une ligne ouvre la [tâche](task.md)."
+msgid "**Done**, the round button at the right of a row, closes the task in one tap without reloading. A banner offers **Undo**. If the action did not go through, the banner says so; after a lost connection, reload the page to see whether it was saved before trying again. A row opens the [task](task.md)."
+msgstr "**Fait**, le bouton rond à droite d'une ligne, clôt la tâche d'un geste, sans recharger. Un bandeau propose **Annuler**. Si l'action n'a pas abouti, le bandeau le dit ; après une coupure, rechargez la page pour voir si elle a été enregistrée avant de recommencer. Une ligne ouvre la [tâche](task.md)."
 
 msgid "The tabs **To do**, **All** ([task list](tasks.md)) and **Calendar** ([calendar](calendar.md))."
 msgstr "Les onglets **À faire**, **Toutes** ([liste des tâches](tasks.md)) et **Calendrier** ([calendrier](calendar.md))."

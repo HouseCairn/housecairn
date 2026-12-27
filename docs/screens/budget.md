@@ -6,7 +6,7 @@ out is in the [budget guide](../guides/budget.md).
 
 - **Year** picks the year; the page follows the choice (**Show** appears without JavaScript).
   **Download as CSV** gives the figures of the year, with every nature, as a file.
-- **The yearly budget**: two figures and a gauge, what is set aside (the **yearly budget**, or
+- **Yearly budget**: two figures and a gauge, what is set aside (the yearly budget, or
   **Planned** when none is set) and what is **Left** once committed and paid amounts are taken off,
   projects and upkeep together. It is the same **Left** as on [projects](projects.md); past the limit
   the page says **Over by ...**. **Details of the year** holds the rest. **Set the yearly budget**

@@ -69,14 +69,14 @@ msgstr "Durée (1 à 99 mois ou ans), qui la donne, départ (vide : la date d'ac
 msgid "Maintenance contract"
 msgstr "Contrat d'entretien"
 
-msgid "A contractor of the home, or **Add a contractor…** to add one in place; the number to quote; the link."
-msgstr "Un intervenant du logement, ou **Ajouter un intervenant…** pour en ajouter un sur place ; le numéro à citer ; le lien."
+msgid "A contractor of the home, or **Add a contractor…** to add one in place; the number to quote; the link (`http` or `https` only)."
+msgstr "Un intervenant du logement, ou **Ajouter un intervenant…** pour en ajouter un sur place ; le numéro à citer ; le lien (en `http` ou `https` seulement)."
 
 msgid "Links"
 msgstr "Liens"
 
-msgid "One address per line, then an optional label; ten at most."
-msgstr "Une adresse par ligne, puis un libellé facultatif ; dix au plus."
+msgid "One address per line, then an optional label; ten at most, `http` or `https` only."
+msgstr "Une adresse par ligne, puis un libellé facultatif ; dix au plus, en `http` ou `https` seulement."
 
 msgid "Notes"
 msgstr "Notes"

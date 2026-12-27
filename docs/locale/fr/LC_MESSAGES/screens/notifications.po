@@ -27,8 +27,8 @@ msgstr "Où et quand vont vos rappels (**Plus**, puis **Notifications**). Tout i
 msgid "Channels"
 msgstr "Canaux"
 
-msgid "**Add a channel** takes a name and an Apprise address, such as `ntfys://ntfy.sh/my-topic` (see the [guide](../guides/notifications.md)). The address is kept encrypted and never shown again."
-msgstr "**Ajouter un canal** demande un nom et une adresse Apprise, comme `ntfys://ntfy.sh/mon-sujet` (voir le [guide](../guides/notifications.md)). L'adresse est gardée chiffrée et jamais ré-affichée."
+msgid "**Add a channel** takes a name and an Apprise address, such as `ntfys://ntfy.sh/my-topic` (see the [guide](../guides/notifications.md)). The address is kept encrypted and never shown again. A message to an address on a private network is not sent unless an administrator allows it."
+msgstr "**Ajouter un canal** demande un nom et une adresse Apprise, comme `ntfys://ntfy.sh/mon-sujet` (voir le [guide](../guides/notifications.md)). L'adresse est gardée chiffrée et jamais ré-affichée. Un message vers une adresse d'un réseau privé n'est pas envoyé, sauf autorisation d'un administrateur."
 
 msgid "**Send a test message** sends a real message in the background (five a minute); the screen then says \"sent\" or \"could not be sent\"."
 msgstr "**Envoyer un message de test** envoie un vrai message en arrière-plan (cinq par minute) ; l'écran dit ensuite « envoyé » ou « n'a pas pu être envoyé »."
@@ -39,8 +39,8 @@ msgstr "**Activé** coupe un canal sans le supprimer. **Supprimer le canal** : p
 msgid "On this device"
 msgstr "Sur cet appareil"
 
-msgid "Shown when the server has [notifications on the device](../guides/notifications.md#on-this-device). **Receive on this device** adds this browser and asks its permission only then. A device can be tested (**Send a test notification**) or stopped (**Stop notifications on this device**)."
-msgstr "Affiché quand le serveur a les [notifications sur l'appareil](../guides/notifications.md#on-this-device). **Recevoir sur cet appareil** ajoute ce navigateur et ne demande son autorisation qu'à ce moment. Un appareil peut être testé (**Envoyer une notification de test**) ou arrêté (**Arrêter les notifications sur cet appareil**)."
+msgid "Shown when the server has [notifications on the device](../guides/notifications.md#on-this-device). **Receive on this device** adds this browser and asks its permission only then. A device can be tested (**Send a test notification**) or stopped (**Stop notifications on this device**). The address of the device and its keys are kept encrypted."
+msgstr "Affiché quand le serveur a les [notifications sur l'appareil](../guides/notifications.md#on-this-device). **Recevoir sur cet appareil** ajoute ce navigateur et ne demande son autorisation qu'à ce moment. Un appareil peut être testé (**Envoyer une notification de test**) ou arrêté (**Arrêter les notifications sur cet appareil**). L'adresse de l'appareil et ses clés sont gardées chiffrées."
 
 msgid "Reminders"
 msgstr "Rappels"
@@ -51,8 +51,8 @@ msgstr "**Premier rappel (jours avant)** : de 0 (le jour même) à 30 ; un par d
 msgid "**Time of reminders**: from this time; 08:00 by default."
 msgstr "**Heure des rappels** : à partir de cette heure ; 08:00 par défaut."
 
-msgid "**Quiet hours from** and **until**: nothing is sent in between. **Daily summary**: one message a day. **Weekly recap of what is late**: on Monday, your tasks more than 14 days late."
-msgstr "**Heures calmes de** et **jusqu'à** : rien n'est envoyé entre les deux. **Résumé quotidien** : un message par jour. **Récapitulatif hebdomadaire des retards** : le lundi, vos tâches en retard de plus de 14 jours."
+msgid "**Quiet hours from** and **until**: nothing is sent in between; give both or neither. **Daily summary**: one message a day. **Weekly recap of what is late**: on Monday, your tasks more than 14 days late."
+msgstr "**Heures calmes de** et **jusqu'à** : rien n'est envoyé entre les deux ; donnez les deux bornes ou aucune. **Résumé quotidien** : un message par jour. **Récapitulatif hebdomadaire des retards** : le lundi, vos tâches en retard de plus de 14 jours."
 
 msgid "**Time zone** of these times; empty, the time zone of the server."
 msgstr "**Fuseau horaire** de ces heures ; vide, celui du serveur."

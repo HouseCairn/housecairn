@@ -45,8 +45,8 @@ msgstr "Sous **Autres actions** : **Ajouter des tâches courantes** ([bibliothè
 msgid "Delete a room"
 msgstr "Supprimer une pièce"
 
-msgid "**Delete the room**, in the edit form, asks for confirmation. It also deletes the items of the room, their photos and their papers for good."
-msgstr "**Supprimer la pièce**, dans le formulaire de modification, demande confirmation. Elle supprime aussi les équipements de la pièce, leurs photos et leurs papiers, pour de bon."
+msgid "**Delete the room**, in the edit form, asks for confirmation. It also deletes the items of the room and the photos of the room and of its items; the files of the papers of its items are erased."
+msgstr "**Supprimer la pièce**, dans le formulaire de modification, demande confirmation. Elle supprime aussi les équipements de la pièce et les photos de la pièce et de ses équipements ; les fichiers des papiers de ses équipements sont effacés."
 
 msgid "Costs of the room"
 msgstr "Coûts de la pièce"

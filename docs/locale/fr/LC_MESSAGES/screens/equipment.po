@@ -25,7 +25,7 @@ msgid "Every item of a home, all rooms together: the **Equipment** view of **Hom
 msgstr "Tous les équipements d'un logement, toutes pièces confondues : la vue **Équipements** de **Maison**, à côté de **Pièces**. Ils sont listés par pièce, puis par nom. Une ligne montre le nom, la pièce, la marque, la prochaine tâche et la garantie du fabricant ; elle ouvre l'[équipement](item.md). En Consultation, on voit la même liste, sans les boutons."
 
 msgid "**Next** is the soonest open task of the item, a late one first; *No task to come* when it has none."
-msgstr "**Suivant** est la plus proche tâche ouverte de l'équipement, une tâche en retard d'abord ; *Aucune tâche à venir* quand il n'en a pas."
+msgstr "**Prochaine** est la plus proche tâche ouverte de l'équipement, une tâche en retard d'abord ; *Aucune tâche à venir* quand il n'en a pas."
 
 msgid "The warranty label gives its end: *warranty until* while it runs, *warranty ended* once it is over."
 msgstr "L'étiquette de la garantie donne sa fin : *garantie jusqu'au* tant qu'elle court, *garantie terminée* une fois finie."

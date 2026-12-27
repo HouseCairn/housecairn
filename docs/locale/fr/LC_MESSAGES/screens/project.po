@@ -42,8 +42,8 @@ msgstr "**Réception des travaux** apparaît dès qu'un devis est accepté. **En
 msgid "**Inspiration** lists links with the title and picture of the page. **Add the link** takes an address and an optional title. **Delete** removes the link."
 msgstr "**Inspiration** liste des liens avec le titre et l'image de la page. **Ajouter le lien** prend une adresse et un titre facultatif. **Supprimer** retire le lien."
 
-msgid "**Photos** are pictures of the project, kept without their location. **Delete** asks for confirmation."
-msgstr "Les **Photos** sont des images du projet, gardées sans leur position. **Supprimer** demande confirmation."
+msgid "**Photos** are pictures of the project, kept without their location; only members of the home open them. **Delete** asks for confirmation."
+msgstr "Les **Photos** sont des images du projet, gardées sans leur position ; seuls les membres du logement les ouvrent. **Supprimer** demande confirmation."
 
 msgid "Deleting the project (in its form) removes it, its budget lines, quotes, inspiration links, photos and reception attestation; its tasks stay."
 msgstr "Supprimer le projet (dans son formulaire) le supprime avec ses postes, ses devis, ses liens d'inspiration, ses photos et l'attestation de réception ; ses tâches restent."

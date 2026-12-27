@@ -18,7 +18,7 @@ task, a problem, a piece of equipment, a project or something to restock.
 ## Around the list
 
 - **Done**, the round button at the right of a row, closes the task in one tap without reloading. A
-  banner offers **Undo**. If the action did not go through, the banner says so. A row opens the
+  banner offers **Undo**. If the action did not go through, the banner says so; after a lost connection, reload the page to see whether it was saved before trying again. A row opens the
   [task](task.md).
 - The tabs **To do**, **All** ([task list](tasks.md)) and **Calendar** ([calendar](calendar.md)).
 - **Report a problem**, for every member, opens the [report form](report-form.md); with open reports, **See the problems** shows how many (not to View only members). See [Reports](reports.md).

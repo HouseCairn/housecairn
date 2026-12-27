@@ -16,7 +16,7 @@ the tasks done out of all, the planned budget and where the budget stands in wor
 
 ## The yearly budget
 
-Once set, **The yearly budget** shows two figures: what the household wants to spend this year and
+Once set, **Yearly budget** shows two figures: what the household wants to spend this year and
 what is **Left** of it, the same figure as on the [costs](budget.md) (**Over by ...** when passed).
 **See the costs** opens that page. **Set the yearly budget** (Managers and Members) asks for a year
 and an amount in the currency of the home.

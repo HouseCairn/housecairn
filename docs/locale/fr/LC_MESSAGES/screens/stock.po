@@ -27,8 +27,8 @@ msgstr "Le stock d'un logement : les articles que vous gardez et ce qu'il y a à
 msgid "To buy"
 msgstr "À racheter"
 
-msgid "The list says why each stock item is there: it is **running low** (at or below its threshold), a task due within 30 days **needs** more than there is, or it was **added by hand**. Each row shows the quantity in stock, how many to get (*get 2*) and a field with a quantity to start from."
-msgstr "La liste dit pourquoi chaque article y est : il est **bientôt épuisé** (au seuil ou en dessous), une tâche due dans les 30 jours en **demande** plus qu'il n'y en a, ou il a été **ajouté à la main**. Chaque ligne montre la quantité en stock, combien en prendre (*à prendre : 2*) et un champ avec une quantité de départ."
+msgid "The list says why each stock item is there: it is **running low** (at or below its threshold), a task due within 30 days needs more than there is, or it was **added by hand**. Each row shows the quantity in stock, how many to get (*get 2*) and a field with a quantity to start from."
+msgstr "La liste dit pourquoi chaque article y est : il est **bientôt épuisé** (au seuil ou en dessous), une tâche due dans les 30 jours en demande plus qu'il n'y en a, ou il a été **ajouté à la main**. Chaque ligne montre la quantité en stock, combien en prendre (*à prendre : 2*) et un champ avec une quantité de départ."
 
 msgid "**Bought** adds that quantity to the stock and takes the stock item off the list; a banner offers **Undo**. Past the banner, correct a mistake with a movement on the stock item."
 msgstr "**Acheté** ajoute cette quantité au stock et retire l'article de la liste ; un bandeau propose **Annuler**. Passé le bandeau, corrigez une erreur par un mouvement sur l'article."

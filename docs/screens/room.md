@@ -21,7 +21,7 @@ was opened from, or to the list of rooms.
 
 ## Delete a room
 
-**Delete the room**, in the edit form, asks for confirmation. It also deletes the items of the room, their photos and their papers for good.
+**Delete the room**, in the edit form, asks for confirmation. It also deletes the items of the room and the photos of the room and of its items; the files of the papers of its items are erased.
 
 ## Costs of the room
 

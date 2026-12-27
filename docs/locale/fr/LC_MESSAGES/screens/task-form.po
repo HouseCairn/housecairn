@@ -27,8 +27,8 @@ msgstr "Ajoute une tâche ou en modifie une. Gestionnaires et Membres seulement.
 msgid "**Room** and **Item**: pick them in the lists. The last choice of each, **Add a room…** and **Add an item…**, adds one in place when you save. A room name already in the home, or an item name already in that room, is refused."
 msgstr "**Pièce** et **Équipement** : choisissez-les dans les listes. Le dernier choix de chacune, **Ajouter une pièce…** et **Ajouter un équipement…**, en ajoute une à l'enregistrement. Un nom de pièce déjà présent dans le logement, ou un nom d'équipement déjà présent dans cette pièce, est refusé."
 
-msgid "**Repeat this task**: the task comes back **every** N days, weeks, months or years, counted **from the due date** (it keeps its day) or **from the day it is done**. **In short** says it in plain words. See [Tasks and repeating](../guides/tasks-and-recurrence.md)."
-msgstr "**Répéter cette tâche** : la tâche revient **tous les** N jours, semaines, mois ou ans, comptés **depuis la date prévue** (elle garde son jour) ou **depuis le jour où elle est faite**. **En bref** le dit en toutes lettres. Voir [Tâches et répétition](../guides/tasks-and-recurrence.md)."
+msgid "**Repeat this task**: the task comes back **every** N days, weeks, months or years, counted from **the due date** (it keeps its day) or from **the day it is done**. **In short** says it in plain words. See [Tasks and repeating](../guides/tasks-and-recurrence.md)."
+msgstr "**Répéter cette tâche** : la tâche revient **tous les** N jours, semaines, mois ou ans, comptés depuis **la date prévue** (elle garde son jour) ou depuis **le jour où c'est fait**. **En bref** le dit en toutes lettres. Voir [Tâches et répétition](../guides/tasks-and-recurrence.md)."
 
 msgid "**By use**: the task comes back once a counter reaches a threshold (hours, cycles, uses, litres, cubic metres). With **Repeat this task**, the first of the two wins."
 msgstr "**Selon l'usage** : la tâche revient quand un compteur atteint un seuil (heures, cycles, utilisations, litres, mètres cubes). Avec **Répéter cette tâche**, la première des deux conditions l'emporte."
@@ -48,8 +48,8 @@ msgstr "**Il faut** : une ligne par article et quantité, jusqu'à 50 lignes (**
 msgid "**How to do it**: the procedure in Markdown, notes and, when adding, photos and files (see [Papers](task-files.md)). A HEIC photo is refused: choose the JPEG version."
 msgstr "**Comment faire** : la marche à suivre en Markdown, des notes et, à l'ajout, des photos et des fichiers (voir [Papiers](task-files.md)). Une photo HEIC est refusée : choisissez la version JPEG."
 
-msgid "**Delete the task**, at the bottom of the edit form, asks for confirmation. It erases the task, its history and its files."
-msgstr "**Supprimer la tâche**, en bas du formulaire de modification, demande confirmation. Elle efface la tâche, son historique et ses fichiers."
+msgid "**Delete the task**, at the bottom of the edit form, asks for confirmation. It deletes the task and its history; the files of the task are erased."
+msgstr "**Supprimer la tâche**, en bas du formulaire de modification, demande confirmation. Elle supprime la tâche et son historique ; les fichiers de la tâche sont effacés."
 
 msgid "When adding, leaving a filled form asks **You have unsaved changes. Leave this page and lose them?** When editing, each field is saved as you change it; what is added in place and the files wait for **Save**. You come back to the screen the form was opened from."
 msgstr "À l'ajout, quitter un formulaire rempli demande **Vous avez des modifications non enregistrées. Quitter cette page et les perdre ?** À la modification, chaque champ est enregistré dès que vous le changez ; ce qui est ajouté sur place et les fichiers attendent **Enregistrer**. Vous revenez à l'écran d'où le formulaire a été ouvert."

@@ -27,8 +27,8 @@ msgstr "Un article du [stock](stock.md). Les Gestionnaires et les Membres le mod
 msgid "Quantity and To buy"
 msgstr "Quantité et À racheter"
 
-msgid "The quantity at the top is the sum of the movements below. A **To buy** label shows when it is at or below the threshold or was added by hand; **Add to To buy**, under **More actions**, puts it there, and the next entry takes it off. The **Unit price** is shown with the threshold when there is one."
-msgstr "La quantité en haut est la somme des mouvements plus bas. Une étiquette **À racheter** s'affiche quand elle est au seuil ou en dessous, ou quand l'article a été ajouté à la main ; **Ajouter à la liste À racheter**, sous **Autres actions**, l'y met, et la prochaine entrée l'en retire. Le **Prix unitaire** s'affiche avec le seuil quand il y en a un."
+msgid "The quantity at the top is the sum of the movements below. A **To buy** label shows when it is at or below the threshold or was added by hand; **Add to To buy**, under **More actions**, puts it there, and the next entry takes it off. The **Unit price** is shown with the threshold when there is one. The photo of the label, when there is one, opens for the members of the home only."
+msgstr "La quantité en haut est la somme des mouvements plus bas. Une étiquette **À racheter** s'affiche quand elle est au seuil ou en dessous, ou quand l'article a été ajouté à la main ; **Ajouter à la liste À racheter**, sous **Autres actions**, l'y met, et la prochaine entrée l'en retire. Le **Prix unitaire** s'affiche avec le seuil quand il y en a un. La photo de l'étiquette, quand il y en a une, s'ouvre pour les seuls membres du logement."
 
 msgid "Record a movement"
 msgstr "Enregistrer un mouvement"

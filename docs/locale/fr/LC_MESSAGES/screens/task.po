@@ -21,8 +21,8 @@ msgstr ""
 msgid "Task"
 msgstr "Tâche"
 
-msgid "One task. Managers and Members change it; View only members see it all and no button."
-msgstr "Une tâche. Les Gestionnaires et les Membres la modifient ; en Consultation, on voit tout et aucun bouton."
+msgid "One task. Managers and Members change it; View only members see it all and no button; in **Reported problem** they see only their own reports."
+msgstr "Une tâche. Les Gestionnaires et les Membres la modifient ; en Consultation, on voit tout et aucun bouton ; dans **Problème signalé**, on ne voit que ses propres signalements."
 
 msgid "Done, postpone, skip"
 msgstr "Fait, reporter, passer cette fois"
@@ -30,8 +30,8 @@ msgstr "Fait, reporter, passer cette fois"
 msgid "**Done**: done today; a repeating task comes back; **What you need** leaves the stock."
 msgstr "**Fait** : fait aujourd'hui ; une tâche qui se répète revient ; **Il faut** sort du stock."
 
-msgid "**Postpone** asks for a new date, not in the past. **Skip this time** closes this time without doing it. **Undo**, in the banner that follows, reverses either, and puts the stock back."
-msgstr "**Reporter** demande une nouvelle date, pas dans le passé. **Passer cette fois** clôt cette fois sans la faire. **Annuler**, dans le bandeau qui suit, défait l'un ou l'autre et remet le stock."
+msgid "**Postpone** asks for a new date, not in the past. **Skip this time** closes this time without doing it. **Undo**, in the banner that follows **Done**, **Postpone** or **Skip this time**, reverses it; undoing **Done** puts the stock back."
+msgstr "**Reporter** demande une nouvelle date, pas dans le passé. **Passer cette fois** clôt cette fois sans la faire. **Annuler**, dans le bandeau qui suit **Fait**, **Reporter** ou **Passer cette fois**, défait l'action ; annuler **Fait** remet le stock."
 
 msgid "Under **More actions**: **I take care of it** / **Let go**, **Appointment** (the day a contractor comes) and **Edit the task** ([task form](task-form.md))."
 msgstr "Sous **Autres actions** : **Je m'en occupe** / **Je ne m'en occupe plus**, **Rendez-vous** (le jour où un intervenant vient) et **Modifier la tâche** ([formulaire de la tâche](task-form.md))."

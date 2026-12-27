@@ -12,8 +12,8 @@ open by themselves when a field has a value or an error.
 | Purchase | Date, price (in the currency of the home, added to the real cost of its tasks) and shop. |
 | Installed on | A date. |
 | Manufacturer's warranty | Duration (1 to 99 months or years), who gives it, start (empty: the purchase date) and end (worked out when empty). |
-| Maintenance contract | A contractor of the home, or **Add a contractor…** to add one in place; the number to quote; the link. |
-| Links | One address per line, then an optional label; ten at most. |
+| Maintenance contract | A contractor of the home, or **Add a contractor…** to add one in place; the number to quote; the link (`http` or `https` only). |
+| Links | One address per line, then an optional label; ten at most, `http` or `https` only. |
 | Notes | Free text, 4,000 characters at most. |
 | Retired on | Under **End of life**: the item leaves the lists, its sheet and history stay. Take the date off to bring it back. To replace it by another item, use **Replace** on its [sheet](item.md). |
 
