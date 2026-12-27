@@ -21,150 +21,35 @@ msgstr ""
 msgid "Task form"
 msgstr "Formulaire de tâche"
 
-msgid "The form to add a task, at `/h/<home id>/tasks/new/`, and to edit it, at `/h/<home id>/tasks/<task id>/edit/`. Only the **title** is required. From a room or an item, **Add a task** fills the room and the item in."
-msgstr "Le formulaire pour ajouter une tâche, sur `/h/<home id>/tasks/new/`, et pour la modifier, sur `/h/<home id>/tasks/<task id>/edit/`. Seul le **titre** est requis. Depuis une pièce ou un élément, **Ajouter une tâche** renseigne déjà la pièce et l'élément."
+msgid "Adds a task or changes one. Managers and Members only. Only the **title** is required. From a room or an item, **Add a task** fills them in."
+msgstr "Ajoute une tâche ou en modifie une. Gestionnaires et Membres seulement. Seul le **titre** est obligatoire. Depuis une pièce ou un équipement, **Ajouter une tâche** les remplit pour vous."
 
-msgid "A form you filled in and did not send asks before a link or a reload takes it away: **You have unsaved changes. Leave this page and lose them?** Nothing is kept on the device; staying leaves what you typed as it is, and leaving drops it. The edit sheet saves itself field by field and never asks; **Cancel** leaves without asking. Closing the application or the browser's back gesture on an iPhone cannot be intercepted: finish or send the form first."
-msgstr "Un formulaire que vous avez rempli sans l'envoyer demande avant qu'un lien ou un rechargement ne l'emporte : **Vous avez des modifications non enregistrées. Quitter cette page et les perdre ?** Rien n'est gardé sur l'appareil ; rester laisse votre saisie telle quelle, quitter l'abandonne. La fiche de modification s'enregistre champ par champ et ne demande jamais ; **Annuler** quitte sans demander. La fermeture de l'application ou le geste de retour du navigateur sur iPhone ne peuvent pas être interceptés : terminez ou envoyez d'abord le formulaire."
+msgid "**Room** and **Item**: pick them in the lists. The last choice of each, **Add a room…** and **Add an item…**, adds one in place when you save. A name already in the home is refused."
+msgstr "**Pièce** et **Équipement** : choisissez-les dans les listes. Le dernier choix de chacune, **Ajouter une pièce…** et **Ajouter un équipement…**, en ajoute une à l'enregistrement. Un nom déjà présent dans le logement est refusé."
 
-msgid "The first block holds the title, the room, the item (listed with its room), the due date and, below, five sections that open when you need them. The last choice of the room list, **Add a room…**, and of the item list, **Add an item…**, adds one without leaving the form (see [Adding a room or an item](#adding-a-room-or-an-item)):"
-msgstr "Le premier bloc contient le titre, la pièce, l'élément (listé avec sa pièce), la date d'échéance et, en dessous, cinq sections qui s'ouvrent quand on en a besoin. Le dernier choix de la liste des pièces, **Ajouter une pièce…**, et de celle des éléments, **Ajouter un élément…**, en ajoute un sans quitter le formulaire (voir [Ajouter une pièce ou un élément](#adding-a-room-or-an-item)) :"
+msgid "**Repeat this task**: the task comes back **every** N days, weeks, months or years, counted **from the due date** (it keeps its day) or **from the day it is done**. **In short** says it in plain words. See [Tasks and repeating](../guides/tasks-and-recurrence.md)."
+msgstr "**Répéter cette tâche** : la tâche revient **tous les** N jours, semaines, mois ou ans, comptés **depuis la date prévue** (elle garde son jour) ou **depuis le jour où elle est faite**. **En bref** le dit en toutes lettres. Voir [Tâches et répétition](../guides/tasks-and-recurrence.md)."
 
-msgid "Section"
-msgstr "Section"
+msgid "**By use**: the task comes back once a counter reaches a threshold (hours, cycles, uses, litres, cubic metres). With **Repeat this task**, the first of the two wins."
+msgstr "**Selon l'usage** : la tâche revient quand un compteur atteint un seuil (heures, cycles, utilisations, litres, mètres cubes). Avec **Répéter cette tâche**, la première des deux conditions l'emporte."
 
-msgid "Content"
-msgstr "Contenu"
+msgid "**Season**: **Spring**, **Summer**, **Autumn**, **Winter** or **Custom months**. The seasons follow the hemisphere of the [home](home.md)."
+msgstr "**Saison** : **Printemps**, **Été**, **Automne**, **Hiver** ou **Mois personnalisés**. Les saisons suivent l'hémisphère du [logement](home.md)."
 
-msgid "Repeat (open when the task is added from an item, or when it repeats)"
-msgstr "Répéter (ouvert quand la tâche est ajoutée depuis un élément, ou quand elle se répète)"
+msgid "**Priority**, **Assigned to** and **Contractor**: **Add a contractor…** adds one in place. From an [item](item.md) whose maintenance contract names a provider, that contractor is already chosen."
+msgstr "**Priorité**, **Confiée à** et **Intervenant** : **Ajouter un intervenant…** en ajoute un sur place. Depuis un [équipement](item.md) dont le contrat d'entretien nomme un intervenant, celui-ci est déjà choisi."
 
-msgid "One sentence: **Repeat this task**, **Repeat every** N days, weeks, months or years, **Count from** the due date or the day it is done (see below). **By use**: a threshold of a counter. A **season** outside of which nothing falls (see below), the number of days before the date from which the task shows, and the repetition said in plain words."
-msgstr "Une phrase : **Répéter cette tâche**, **Répéter tous les** N jours, semaines, mois ou ans, **Compter depuis** la date prévue ou le jour où c'est fait (voir plus bas). **Selon l'usage** : un seuil d'un compteur. Une **saison** hors de laquelle rien ne tombe (voir plus bas), le nombre de jours avant la date à partir duquel la tâche s'affiche, et la répétition dite en clair."
+msgid "**Estimated duration**: a number and a unit, from 1 minute to 1 year (a month counts 30 days). **Labour budget** and **Materials budget** are in the currency of the home. With a priced stock item in **What you need**, the materials budget is worked out from the stock."
+msgstr "**Durée estimée** : un nombre et une unité, de 1 minute à 1 an (un mois compte 30 jours). **Budget main d'œuvre** et **Budget fournitures** sont dans la devise du logement. Avec un article chiffré dans **Il faut**, le budget fournitures est calculé à partir du stock."
 
-msgid "Who"
-msgstr "Qui"
+msgid "**What you need**: one line per stock item and quantity, up to 50 lines (**+** adds one, **−** removes one). **Add a stock item…** adds a new one in place. Marking the task done takes these quantities from the stock."
+msgstr "**Il faut** : une ligne par article et quantité, jusqu'à 50 lignes (**+** en ajoute une, **−** en retire une). **Ajouter un article…** en ajoute un nouveau sur place. Marquer la tâche faite retire ces quantités du stock."
 
-msgid "Priority, the person in charge (a member of the home, shown by name) and the contractor, chosen in the list of the contractors of the home; its last choice, **Add a contractor…**, adds one without leaving the form (see below). The dash removes the contractor."
-msgstr "Priorité, la personne responsable (un membre du logement, affiché par son nom) et l'intervenant, choisi dans la liste des intervenants du logement ; son dernier choix, **Ajouter un intervenant…**, en ajoute un sans quitter le formulaire (voir plus bas). Le tiret retire l'intervenant."
+msgid "**How to do it**: the procedure in Markdown, notes and, when adding, photos and files (see [Papers](task-files.md)). A HEIC photo is refused: choose the JPEG version."
+msgstr "**Comment faire** : la marche à suivre en Markdown, des notes et, à l'ajout, des photos et des fichiers (voir [Papiers](task-files.md)). Une photo HEIC est refusée : choisissez la version JPEG."
 
-msgid "Time and budget"
-msgstr "Durée et budget"
+msgid "**Delete the task**, at the bottom of the edit form, asks for confirmation. It erases the task, its history and its files."
+msgstr "**Supprimer la tâche**, en bas du formulaire de modification, demande confirmation. Elle efface la tâche, son historique et ses fichiers."
 
-msgid "Estimated duration (a number and a unit: minutes, hours, days, weeks, months or years), labour and materials budgets, in the currency of the home. With a priced stock item in **What you need**, the materials budget is calculated from the stock and shown in place of its field."
-msgstr "Durée estimée (un nombre et une unité : minutes, heures, jours, semaines, mois ou années), budgets main-d'œuvre et fournitures, dans la devise du logement. Avec un article chiffré dans **Il faut**, le budget fournitures est calculé à partir du stock et affiché à la place de son champ."
-
-msgid "What you need"
-msgstr "Il faut"
-
-msgid "The stock items the task needs, one line each: the stock item and the quantity; the last choice of the list, **Add a stock item…**, adds one. One empty line is offered; **+** adds a line and **−** removes one, up to 50 (see [What you need](#what-you-need)). Marking the task done takes these quantities from the stock."
-msgstr "Les articles dont la tâche a besoin, une ligne chacun : l'article et la quantité ; le dernier choix de la liste, **Ajouter un article…**, en ajoute un. Une ligne vide est proposée ; **+** ajoute une ligne et **−** en retire une, jusqu'à 50 (voir [Il faut](#what-you-need)). Marquer la tâche faite prend ces quantités dans le stock."
-
-msgid "How to do it"
-msgstr "Comment faire"
-
-msgid "The procedure in Markdown, notes and, when adding, photos and files."
-msgstr "Le mode opératoire en Markdown, des notes et, à l'ajout, des photos et des fichiers."
-
-msgid "Repeat"
-msgstr "Répéter"
-
-msgid "Leave **Repeat this task** unticked for a task done once. Ticked, the task comes back **every** N days, weeks, months or years, counted from:"
-msgstr "Laissez **Répéter cette tâche** décoché pour une tâche faite une fois. Coché, la tâche revient **tous les** N jours, semaines, mois ou ans, comptés depuis :"
-
-msgid "**the due date**: the task keeps its day, whenever it is done. A date field, **Starting on**, opens with the calendar of the device; it is the due date of the first block, and typing in one fills in the other. A task due on 15 January 2027, every 3 months, stays on the 15th even when it is done on the 20th."
-msgstr "**la date prévue** : la tâche garde son jour, quel que soit le jour où elle est faite. Un champ de date, **À partir du**, s'ouvre avec le calendrier de l'appareil ; c'est la date prévue du premier bloc, et saisir l'une remplit l'autre. Une tâche prévue le 15 janvier 2027, tous les 3 mois, reste le 15 même quand elle est faite le 20."
-
-msgid "**the day it is done**: the period is the number of days, weeks, months or years chosen, counted from the day the task is marked done. A filter changed on 3 March, every 3 months, is due on 3 June. The date field is hidden, as it is not used."
-msgstr "**le jour où c'est fait** : la période est le nombre de jours, de semaines, de mois ou d'années choisi, compté depuis le jour où la tâche est marquée faite. Un filtre changé le 3 mars, tous les 3 mois, est prévu le 3 juin. Le champ de date est masqué, puisqu'il ne sert pas."
-
-msgid "Under the fields, **In short** says the repetition in plain words and follows what you type: \"Next time: 3 months after the last time\", \"Day 15 of every quarter, from 01/15/2027\", with the months of the season if there is one. A task set on the 31st falls on the last day of shorter months, one set on 29 February on 28 February in other years: the sentence says so."
-msgstr "Sous les champs, **En bref** dit la répétition en clair et suit ce que vous saisissez : « Prochaine fois : 3 mois après la dernière fois », « Le 15 de chaque trimestre à partir du 15/01/2027 », avec les mois de la saison s'il y en a une. Une tâche fixée au 31 tombe le dernier jour des mois plus courts, une tâche fixée au 29 février le 28 février les autres années : la phrase le dit."
-
-msgid "**By use**, folded under the repetition, brings the task back once a counter has gone a given way: **Comes back after** a number, in hours, cycles, uses, litres or cubic metres. Alone, the task has no date until its use reaches the threshold; with **Repeat this task**, the first of the two wins, and **In short** says so: \"Or after 500 hours, whichever comes first.\" Unticked, the threshold is not kept ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md))."
-msgstr "**Selon l'usage**, replié sous la répétition, ramène la tâche quand un compteur a avancé d'une valeur donnée : **Revient après** un nombre, en heures, cycles, utilisations, litres ou mètres cubes. Seule, la tâche n'a pas de date tant que son usage n'atteint pas le seuil ; avec **Répéter cette tâche**, le premier des deux l'emporte, et **En bref** le dit : « Ou après 500 heures, au premier atteint. » Décoché, le seuil n'est pas gardé ([ADR 0113](../adr/0113-tasks-that-come-back-by-use.md))."
-
-msgid "Without script, every field stays visible and nothing is lost: the server ignores what the choices do not use (the interval of a task done once, the date field when counting from the day it is done). If both date fields were changed to two different dates, the form asks for one."
-msgstr "Sans script, tous les champs restent visibles et rien n'est perdu : le serveur ignore ce que les choix n'utilisent pas (l'intervalle d'une tâche faite une fois, le champ de date quand on compte depuis le jour où c'est fait). Si les deux champs de date ont été changés pour deux dates différentes, le formulaire en demande une seule."
-
-msgid "Season"
-msgstr "Saison"
-
-msgid "A task can be limited to a season: **Spring**, **Summer**, **Autumn**, **Winter** or **Custom months** (a first and a last month; November to March is fine). The two month fields show only with **Custom months**; without script they stay visible and are ignored for another season. The predefined seasons follow the **hemisphere** of the home, shown under the field. The **Change** link next to it opens the settings of the [home](home.md), where the hemisphere is set, in a new tab, so what you typed in the form stays. In the northern hemisphere spring is March to May, summer June to August, autumn September to November and winter December to February; in the southern one they are shifted by six months. Changing the hemisphere of the home moves the tasks on a predefined season; a custom season keeps its months."
-msgstr "Une tâche peut être limitée à une saison : **Printemps**, **Été**, **Automne**, **Hiver** ou **Mois personnalisés** (un premier et un dernier mois ; de novembre à mars est possible). Les deux champs de mois n'apparaissent qu'avec **Mois personnalisés** ; sans script, ils restent visibles et sont ignorés pour une autre saison. Les saisons prédéfinies suivent l'**hémisphère** du logement, affiché sous le champ. Le lien **Modifier** à côté ouvre les réglages du [logement](home.md), où se règle l'hémisphère, dans un nouvel onglet : ce que vous avez saisi dans le formulaire reste. Dans l'hémisphère nord, le printemps va de mars à mai, l'été de juin à août, l'automne de septembre à novembre et l'hiver de décembre à février ; dans l'hémisphère sud, elles sont décalées de six mois. Changer l'hémisphère du logement déplace les tâches qui ont une saison prédéfinie ; une saison personnalisée garde ses mois."
-
-msgid "For the heating, choose **Custom months**, October to April in the north."
-msgstr "Pour le chauffage, choisissez **Mois personnalisés**, d'octobre à avril dans le nord."
-
-msgid "Estimated duration"
-msgstr "Durée estimée"
-
-msgid "A whole number and a unit, on one line from 360 px: the number takes the room, the unit its own width. From 1 minute to 1 year. The units are fixed lengths, as the estimate is of elapsed time: a week is 7 days, a month 30 days, a year 365 days. It is stored in minutes and shown as people say it, biggest unit first: **45 min**, **1 h 30**, **2 days**, **2 weeks**, **1 month 1 week**, **1 year**. Beyond a year, the form says so under the field."
-msgstr "Un nombre entier et une unité, sur une ligne à partir de 360 px : le nombre prend la place, l'unité sa propre largeur. De 1 minute à 1 an. Les unités ont une longueur fixe, car l'estimation porte sur le temps écoulé : une semaine fait 7 jours, un mois 30 jours, un an 365 jours. Elle est stockée en minutes et affichée comme on la dit, la plus grande unité d'abord : **45 min**, **1 h 30**, **2 jours**, **2 semaines**, **1 mois 1 semaine**, **1 an**. Au-delà d'un an, le formulaire le dit sous le champ."
-
-msgid "Adding a room or an item"
-msgstr "Ajouter une pièce ou un élément"
-
-msgid "The last choice of the **Room** list, **Add a room…**, opens the fields of a new room right under the list: its name (required) and its type, from the generic list of types of room (Kitchen, Bedroom, … Other). The last choice of the **Item** list, **Add an item…**, opens the name of a new item. The new item goes in the room chosen above, or in the room added in the same send; with neither, the form asks you to **choose the room of the new item**. A known item cannot go with a room that is added: choose the room it is in."
-msgstr "Le dernier choix de la liste **Pièce**, **Ajouter une pièce…**, ouvre les champs d'une nouvelle pièce juste sous la liste : son nom (obligatoire) et son type, pris dans la liste générale des types de pièce (Cuisine, Chambre, … Autre). Le dernier choix de la liste **Élément**, **Ajouter un élément…**, ouvre le nom d'un nouvel élément. Le nouvel élément va dans la pièce choisie plus haut, ou dans la pièce ajoutée au même envoi ; sans l'une ni l'autre, le formulaire demande de **choisir la pièce du nouvel élément**. Un élément connu ne peut pas aller avec une pièce ajoutée : choisissez la pièce où il se trouve."
-
-msgid "The new room and item are added when you save the task; a form that is refused adds nothing. An empty name, or a name already in the home (for an item, already in that room), whatever the case, is refused with a message under the field: choose the existing one in the list. Complete them later on their [room](room.md) and [item](item.md) pages. Without script the fields of the new records are always shown and are read only with their choice. A member who may only read adds nothing: the form is closed to them."
-msgstr "La nouvelle pièce et le nouvel équipement sont ajoutés quand vous enregistrez la tâche ; un formulaire refusé n'ajoute rien. Un nom vide, ou un nom déjà présent dans le logement (pour un équipement, déjà présent dans cette pièce), quelle que soit la casse, est refusé avec un message sous le champ : choisissez celui qui existe dans la liste. Complétez-les ensuite sur leurs pages de [pièce](room.md) et d'[équipement](item.md). Sans script, les champs des nouveaux enregistrements sont toujours affichés et ne sont lus qu'avec leur choix. Un membre en consultation n'ajoute rien : le formulaire lui est fermé."
-
-msgid "One line per stock item: the stock item, in the list of the stock of the home, and the quantity. The last choice of the list, **Add a stock item…**, opens its name (required) and its unit, from the list of units (**Which unit** for Other) right under the list; the stock item joins the stock of the home when the task is saved, linked to the equipment chosen for the task (the one added by the same form included), and a form refused creates nothing. A name already in the stock, or added by another line, is refused with a message."
-msgstr "Une ligne par article : l'article, pris dans la liste du matériel du logement, et la quantité. Le dernier choix de la liste, **Ajouter un article…**, ouvre juste sous la liste son nom (obligatoire) et son unité, prise dans la liste des unités (**Quelle unité** pour Autre) ; l'article rejoint le matériel du logement à l'enregistrement de la tâche, lié à l'équipement choisi pour la tâche (celui ajouté par le même formulaire compris), et un formulaire refusé ne crée rien. Un nom déjà présent dans le matériel, ou ajouté par une autre ligne, est refusé avec un message."
-
-msgid "One empty line is offered. With script, **+** adds a line and **−** removes the line it is on, up to 50 lines (the number of stock items a task may list); when the limit is reached **+** is disabled and a notice says so, which a screen reader announces. Without script, **Add a line** sends the form back with what was typed and one more line, without checking or saving anything (the files chosen have to be chosen again); to remove a line, set its stock item to the dash. Pressing Enter in a field saves the task, never **Add a line**."
-msgstr "Une ligne vide est proposée. Avec le script, **+** ajoute une ligne et **−** retire celle où il se trouve, jusqu'à 50 lignes (le nombre d'articles qu'une tâche peut lister) ; une fois la limite atteinte, **+** est désactivé et un avis le dit, qu'un lecteur d'écran annonce. Sans script, **Ajouter une ligne** renvoie le formulaire avec ce qui a été saisi et une ligne de plus, sans rien vérifier ni enregistrer (les fichiers choisis sont à choisir de nouveau) ; pour retirer une ligne, remettez son article sur le tiret. Entrée dans un champ enregistre la tâche, jamais **Ajouter une ligne**."
-
-msgid "Contractor"
-msgstr "Intervenant"
-
-msgid "The list holds the contractors of the home, by name. Its last choice, **Add a contractor…**, opens the fields of a new one right under the list: its name (required) and its trade, from the list of trades, with **Which trade** for Other. The contractor is created when the task is saved, and the task is linked to it; complete it later on its [sheet](contractor.md). A form refused for another reason creates no contractor. A name that is already a contractor of the home, whatever its case, is refused with a message: choose it in the list. Without script the fields of a new contractor are always shown, and are read only when **Add a contractor…** is chosen."
-msgstr "La liste contient les intervenants du logement, par leur nom. Son dernier choix, **Ajouter un intervenant…**, ouvre juste sous la liste les champs d'un nouvel intervenant : son nom (obligatoire) et son métier, choisi dans la liste des métiers, avec **Quel métier** pour Autre. L'intervenant est créé à l'enregistrement de la tâche, qui lui est rattachée ; complétez-le ensuite sur sa [fiche](contractor.md). Un formulaire refusé pour une autre raison ne crée aucun intervenant. Un nom qui est déjà celui d'un intervenant du logement, quelle que soit la casse, est refusé avec un message : choisissez-le dans la liste. Sans script, les champs d'un nouvel intervenant sont toujours affichés et ne sont lus que si **Ajouter un intervenant…** est choisi."
-
-msgid "When the task is added from an [item](item.md) whose maintenance contract has a provider (a contractor of the home), that contractor is already chosen in the list, and the **Who** section is open so that you see it. Choose the dash to remove it. An item without a provider chooses nobody."
-msgstr "Quand la tâche est ajoutée depuis un [élément](item.md) dont le contrat d'entretien a un prestataire (un intervenant du logement), cet intervenant est déjà choisi dans la liste, et la section **Qui** est ouverte pour que vous le voyiez. Choisissez le tiret pour le retirer. Un élément sans prestataire ne choisit personne."
-
-msgid "Photos and files"
-msgstr "Photos et fichiers"
-
-msgid "Photos chosen from the device are checked by their content, not their name: JPEG (including the multi-picture JPEG an iPhone writes), PNG and WebP are accepted and written again without their metadata. A HEIC photo is refused with a message that names the file and says to choose the JPEG version of the photo or to set the camera to Most Compatible; the file chooser only offers the accepted types, so a phone usually hands over a JPEG."
-msgstr "Les photos choisies sur l'appareil sont vérifiées d'après leur contenu, pas leur nom : JPEG (y compris le JPEG multi-images qu'écrit un iPhone), PNG et WebP sont acceptés et réécrits sans leurs métadonnées. Une photo HEIC est refusée avec un message qui nomme le fichier et dit de choisir la version JPEG de la photo ou de régler l'appareil photo sur « Le plus compatible » ; le sélecteur de fichiers ne propose que les types acceptés, si bien qu'un téléphone remet en général un JPEG."
-
-msgid "Editing the date moves the occurrence that is open. Deleting the task, at the bottom of the edit form, asks for confirmation and removes the task, its history and its files from the screens."
-msgstr "Modifier la date déplace l'occurrence qui est ouverte. Supprimer la tâche, en bas du formulaire de modification, demande une confirmation et retire la tâche, son historique et ses fichiers des écrans."
-
-msgid "When you add files together with the task and one of them is refused, the task is created anyway and a message names the file and the reason."
-msgstr "Quand vous ajoutez des fichiers en même temps que la tâche et que l'un d'eux est refusé, la tâche est créée quand même et un message nomme le fichier et la raison."
-
-msgid "Going back"
-msgstr "Revenir"
-
-msgid "The link at the top and the form once sent lead back to the screen the form was opened from: a task added from an item goes back to the item, with the message **Task added · Open**, whose link opens the new task. Opened from the task list, the form opens the new task instead. A form sent with an error stays open and still goes back to the same screen. After **Delete the task**, the page of the deleted task no longer exists: you land on the task list, or on the screen you came from if it was another one."
-msgstr "Le lien du haut et le formulaire une fois envoyé ramènent à l'écran d'où le formulaire a été ouvert : une tâche ajoutée depuis un élément revient à l'élément, avec le message **Tâche ajoutée · Ouvrir**, dont le lien ouvre la nouvelle tâche. Ouvert depuis la liste des tâches, le formulaire ouvre plutôt la nouvelle tâche. Un formulaire envoyé avec une erreur reste ouvert et ramène toujours au même écran. Après **Supprimer la tâche**, la page de la tâche supprimée n'existe plus : vous arrivez sur la liste des tâches, ou sur l'écran d'où vous veniez s'il s'agit d'un autre."
-
-msgid "Saved as you go"
-msgstr "Enregistré au fil de la saisie"
-
-msgid "When you edit a record that exists, each field is saved as soon as you change it, or after a short pause in typing, and **Saved** shows under the button (a screen reader announces it). An error shows under its field, and what you typed stays. A contractor, room, item or stock item added in place, and a file, wait for **Save**; so does every change without script."
-msgstr "Quand vous modifiez une fiche qui existe, chaque champ est enregistré dès que vous le changez, ou après une courte pause de saisie, et **Enregistré** s'affiche sous le bouton (un lecteur d'écran l'annonce). Une erreur s'affiche sous son champ, et ce que vous avez saisi reste. Un intervenant, une pièce, un élément ou un article ajouté sur place, et un fichier, attendent **Enregistrer** ; de même que toute modification sans script."
-
-msgid "Opened from the guide"
-msgstr "Ouvert depuis le guide"
-
-msgid "A step of the [guide](guide-scenario.md) opens this form in the example home, filled in from its address by **Fill in for me** with the values of the example (the title, the room and the item of the descaling, then its repetition every 3 months after the last time). The form shows them and saves nothing until you press its button; each value is checked by its field first, and one the field refuses (a choice that does not exist, a text too long) is left out, as if you had not typed it. Saved, the form comes back to the guide."
-msgstr "Une étape du [guide](guide-scenario.md) ouvre ce formulaire dans le logement d'exemple, rempli depuis son adresse par **Remplir pour moi** avec les valeurs de l'exemple (le titre, la pièce et l'élément du détartrage, puis sa répétition tous les 3 mois après la dernière fois). Le formulaire les affiche et n'enregistre rien tant que vous n'appuyez pas sur son bouton ; chaque valeur est d'abord vérifiée par son champ, et une valeur que le champ refuse (un choix qui n'existe pas, un texte trop long) est laissée de côté, comme si vous ne l'aviez pas saisie. Une fois enregistré, le formulaire revient au guide."
-
-#~ msgid "A whole number and a unit, from 1 minute to 30 days; it is stored in minutes and shown as people say it: **45 min**, **1 h 30**, **2 days**."
-#~ msgstr "Un nombre entier et une unité, de 1 minute à 30 jours ; elle est stockée en minutes et affichée comme on la dit : **45 min**, **1 h 30**, **2 jours**."
-
-#~ msgid "The field has no list to scroll through: start typing and the contractors of the home are suggested (with their trade); without script, type the name. A name that is already in the home, whatever its case, picks that contractor; a new name creates one, which you complete on its [sheet](contractor.md)."
-#~ msgstr "Le champ n'a pas de liste à faire défiler : commencez à saisir et les intervenants du logement sont suggérés (avec leur métier) ; sans script, saisissez le nom. Un nom que le logement connaît déjà, quelle que soit la casse, choisit cet intervenant ; un nouveau nom en crée un, que vous complétez sur sa [fiche](contractor.md)."
-
-#~ msgid "Materials"
-#~ msgstr "Fournitures"
-
-#~ msgid "The heating season is no longer offered: for the heating, take **Custom months**, October to April in the north. A task or a project that had it was given those months when the application was updated, and an archive, a CSV file or an API client of before that sends it gets them too, so nothing changes for it."
-#~ msgstr "La saison de chauffe n'est plus proposée : pour le chauffage, prenez **Mois personnalisés**, d'octobre à avril au nord. Une tâche ou un projet qui l'avait a reçu ces mois à la mise à jour de l'application, et une archive, un fichier CSV ou un client de l'API d'avant qui l'envoie les reçoit aussi : rien ne change pour eux."
-
+msgid "When adding, leaving a filled form asks **You have unsaved changes. Leave this page and lose them?** When editing, each field is saved as you change it; what is added in place and the files wait for **Save**. You come back to the screen the form was opened from."
+msgstr "À l'ajout, quitter un formulaire rempli demande **Vous avez des modifications non enregistrées. Quitter cette page et les perdre ?** À la modification, chaque champ est enregistré dès que vous le changez ; ce qui est ajouté sur place et les fichiers attendent **Enregistrer**. Vous revenez à l'écran d'où le formulaire a été ouvert."

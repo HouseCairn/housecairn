@@ -19,10 +19,10 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 msgid "Add or edit an item"
-msgstr "Ajouter ou modifier un élément"
+msgstr "Ajouter ou modifier un équipement"
 
-msgid "The form to add an item to a room, at `/h/<home id>/rooms/<room id>/items/new/` (from the page of a room) or `/h/<home id>/items/new/` (from the [Equipment](equipment.md) list, with `?room=<room id>` to preselect the room), and to edit one, at `/h/<home id>/items/<item id>/edit/`."
-msgstr "Le formulaire pour ajouter un élément à une pièce, sur `/h/<home id>/rooms/<room id>/items/new/` (depuis la page d'une pièce) ou `/h/<home id>/items/new/` (depuis la liste [Équipements](equipment.md), avec `?room=<room id>` pour présélectionner la pièce), et pour en modifier un, sur `/h/<home id>/items/<item id>/edit/`."
+msgid "The form to add an item to a room or to edit one. Managers and Members only. Only the **Name** is required. The optional parts (purchase, warranty, contract, end of life, links, notes) are folded and open by themselves when a field has a value or an error."
+msgstr "Le formulaire pour ajouter un équipement à une pièce ou en modifier un. Gestionnaires et Membres seulement. Seul le **Nom** est obligatoire. Les parties facultatives (achat, garantie, contrat, fin de vie, liens, notes) sont repliées et s'ouvrent d'elles-mêmes quand un champ a une valeur ou une erreur."
 
 msgid "Field"
 msgstr "Champ"
@@ -34,37 +34,25 @@ msgid "Room"
 msgstr "Pièce"
 
 msgid "The room the item is in. Choose another one to move the item; its photos go with it."
-msgstr "La pièce où se trouve l'élément. Choisissez-en une autre pour le déplacer ; ses photos le suivent."
+msgstr "La pièce où se trouve l'équipement. Choisissez-en une autre pour le déplacer ; ses photos le suivent."
 
-msgid "Name"
-msgstr "Nom"
+msgid "Name, Type"
+msgstr "Nom, Type"
 
-msgid "Required, 120 characters at most."
-msgstr "Obligatoire, 120 caractères au plus."
+msgid "Name: 120 characters at most. Type: equipment or surface."
+msgstr "Nom : 120 caractères au plus. Type : appareil ou revêtement."
 
-msgid "Type"
-msgstr "Type"
+msgid "Brand, Model, serial number"
+msgstr "Marque, Modèle, numéro de série"
 
-msgid "Equipment or surface."
-msgstr "Équipement ou surface."
+msgid "Free text, 120 characters at most each; brands already entered are suggested."
+msgstr "Texte libre, 120 caractères au plus chacun ; les marques déjà saisies sont suggérées."
 
-msgid "Brand"
-msgstr "Marque"
+msgid "Purchase"
+msgstr "Achat"
 
-msgid "Free text, 120 characters at most. The brands already entered for the items of the home are suggested as you type; any other text is kept."
-msgstr "Texte libre, 120 caractères au plus. Les marques déjà saisies pour les éléments du logement sont proposées pendant la frappe ; tout autre texte est conservé."
-
-msgid "Model, serial number"
-msgstr "Modèle, numéro de série"
-
-msgid "Free text, 120 characters at most each."
-msgstr "Texte libre, 120 caractères au plus chacun."
-
-msgid "Purchased on, price, purchased at"
-msgstr "Acheté le, prix, acheté à"
-
-msgid "Folded under **Purchase**. The date; the price, in the currency of the home, not negative, two decimals at most; the shop or the place, 120 characters at most. The sheet adds the price to the real cost of the tasks."
-msgstr "Replié sous **Achat**. La date ; le prix, dans la devise du logement, positif ou nul, deux décimales au plus ; le magasin ou le lieu, 120 caractères au plus. La page de l'équipement ajoute le prix au coût réel des tâches."
+msgid "Date, price (in the currency of the home, added to the real cost of its tasks) and shop."
+msgstr "La date, le prix (dans la devise du logement, ajouté au coût réel de ses tâches) et le magasin."
 
 msgid "Installed on"
 msgstr "Posé le"
@@ -75,32 +63,20 @@ msgstr "Une date."
 msgid "Manufacturer's warranty"
 msgstr "Garantie constructeur"
 
-msgid "Apart from the maintenance contract. **Duration**: a number from 1 to 99, in months or years (years when nothing is chosen). **Given by**: the manufacturer or the shop, and its name. **Starts on**: empty, from the purchase date. **Ends on** is worked out from the start and the duration when both are known, and shown under the fields; type it only when you do not know them."
-msgstr "Distincte du contrat d'entretien. **Durée** : un nombre de 1 à 99, en mois ou en années (en années si rien n'est choisi). **Donnée par** : le fabricant ou le magasin, et son nom. **Départ le** : vide, à partir de la date d'achat. **Fin** se calcule à partir du départ et de la durée quand les deux sont connus, et s'affiche sous les champs ; ne la saisissez que si vous ne les connaissez pas."
+msgid "Duration (1 to 99 months or years), who gives it, start (empty: the purchase date) and end (worked out when empty)."
+msgstr "Durée (1 à 99 mois ou ans), qui la donne, départ (vide : la date d'achat) et fin (calculée si vide)."
 
-msgid "Maintenance contract: provider"
-msgstr "Contrat d'entretien : prestataire"
+msgid "Maintenance contract"
+msgstr "Contrat d'entretien"
 
-msgid "Who services it: one of the contractors of the home, or the last choice, **Add a contractor…**, which shows the fields of a new one right under the list: its name (required) and its trade. The contractor is created when the item is saved; complete it later on its [sheet](contractor.md). A form refused for another reason creates no contractor, and a name that is already a contractor of the home, whatever its case, is refused: choose it in the list. Without script the fields of a new contractor are always shown, and read only when **Add a contractor…** is chosen. Optional."
-msgstr "Qui l'entretient : un des intervenants du logement, ou le dernier choix, **Ajouter un intervenant…**, qui affiche les champs d'un nouvel intervenant juste sous la liste : son nom (obligatoire) et son métier. L'intervenant est créé à l'enregistrement de l'élément ; complétez-le ensuite sur sa [fiche](contractor.md). Un formulaire refusé pour une autre raison ne crée aucun intervenant, et un nom qui est déjà celui d'un intervenant du logement, quelle que soit la casse, est refusé : choisissez-le dans la liste. Sans script, les champs d'un nouvel intervenant sont toujours affichés, et lus seulement quand **Ajouter un intervenant…** est choisi. Facultatif."
-
-msgid "Maintenance contract: number"
-msgstr "Contrat d'entretien : numéro"
-
-msgid "The number to quote when you call them, 120 characters at most."
-msgstr "Le numéro à donner quand vous les appelez, 120 caractères au plus."
-
-msgid "Contract link"
-msgstr "Lien du contrat"
-
-msgid "An `http` or `https` address."
-msgstr "Une adresse `http` ou `https`."
+msgid "A contractor of the home, or **Add a contractor…** to add one in place; the number to quote; the link."
+msgstr "Un intervenant du logement, ou **Ajouter un intervenant…** pour en ajouter un sur place ; le numéro à citer ; le lien."
 
 msgid "Links"
 msgstr "Liens"
 
-msgid "One address per line, then an optional label; ten at most, `http` or `https` only."
-msgstr "Une adresse par ligne, puis une étiquette facultative ; dix au plus, `http` ou `https` uniquement."
+msgid "One address per line, then an optional label; ten at most."
+msgstr "Une adresse par ligne, puis un libellé facultatif ; dix au plus."
 
 msgid "Notes"
 msgstr "Notes"
@@ -111,36 +87,8 @@ msgstr "Texte libre, 4 000 caractères au plus."
 msgid "Retired on"
 msgstr "Retiré le"
 
-msgid "Folded under **End of life**. The day the item stopped being used; it then leaves the lists, and its sheet and history stay. Take the date off to bring it back. To replace it by another item in one go, use **Replace** on its [sheet](item.md)."
-msgstr "Replié sous **Fin de vie**. Le jour où l'équipement a cessé d'être utilisé ; il quitte alors les listes, sa page et son historique restent. Retirez la date pour le remettre. Pour le remplacer par un autre équipement en une fois, utilisez **Remplacer** sur sa [page](item.md)."
+msgid "Under **End of life**: the item leaves the lists, its sheet and history stay. Take the date off to bring it back. To replace it by another item, use **Replace** on its [sheet](item.md)."
+msgstr "Sous **Fin de vie** : l'équipement quitte les listes, sa fiche et son historique restent. Retirez la date pour le remettre. Pour le remplacer par un autre, utilisez **Remplacer** sur sa [fiche](item.md)."
 
-msgid "Only the name is required. The purchase, the manufacturer's warranty, the maintenance contract, the end of life, and the links and notes are folded under their title, as the optional parts of the [task form](task-form.md) are; a part opens by itself when one of its fields has a value or an error."
-msgstr "Seul le nom est obligatoire. L'achat, la garantie constructeur, le contrat d'entretien, la fin de vie, et les liens et notes sont repliés sous leur titre, comme les parties facultatives du [formulaire de tâche](task-form.md) ; une partie s'ouvre d'elle-même quand l'un de ses champs a une valeur ou une erreur."
-
-msgid "The link at the top and the form once sent lead back to the screen the form was opened from: an item added from its room goes back to the room, with the message **Item added · Open**. Saved changes go back to where the form was opened."
-msgstr "Le lien du haut et le formulaire une fois envoyé ramènent à l'écran d'où le formulaire a été ouvert : un élément ajouté depuis sa pièce revient à la pièce, avec le message **Élément ajouté · Ouvrir**. Les modifications enregistrées ramènent là où le formulaire a été ouvert."
-
-msgid "Saved as you go"
-msgstr "Enregistré au fil de la saisie"
-
-msgid "When you edit a record that exists, each field is saved as soon as you change it, or after a short pause in typing, and **Saved** shows under the button (a screen reader announces it). An error shows under its field, and what you typed stays. A contractor, room, item or stock item added in place, and a file, wait for **Save**; so does every change without script."
-msgstr "Quand vous modifiez une fiche qui existe, chaque champ est enregistré dès que vous le changez, ou après une courte pause de saisie, et **Enregistré** s'affiche sous le bouton (un lecteur d'écran l'annonce). Une erreur s'affiche sous son champ, et ce que vous avez saisi reste. Un intervenant, une pièce, un élément ou un article ajouté sur place, et un fichier, attendent **Enregistrer** ; de même que toute modification sans script."
-
-msgid "Opened from the guide"
-msgstr "Ouvert depuis le guide"
-
-msgid "A step of the [guide](guide-scenario.md) opens this form in the example home, filled in from its address by **Fill in for me** with the values of the example (the room, the name and the type of the coffee machine, then its brand and model). The form shows them and saves nothing until you press its button; each value is checked by its field first, and one the field refuses (a choice that does not exist, a room of another home, a text too long) is left out, as if you had not typed it. Saved, the form comes back to the guide."
-msgstr "Une étape du [guide](guide-scenario.md) ouvre ce formulaire dans le logement d'exemple, rempli depuis son adresse par **Remplir pour moi** avec les valeurs de l'exemple (la pièce, le nom et le type de la machine à café, puis sa marque et son modèle). Le formulaire les affiche et n'enregistre rien tant que vous n'appuyez pas sur son bouton ; chaque valeur est d'abord vérifiée par son champ, et une valeur que le champ refuse (un choix qui n'existe pas, une pièce d'un autre logement, un texte trop long) est laissée de côté, comme si vous ne l'aviez pas saisie. Une fois enregistré, le formulaire revient au guide."
-
-#~ msgid "Who services it, and the contract number if any."
-#~ msgstr "Qui l'entretient, et le numéro de contrat s'il y en a un."
-
-#~ msgid "Who services it, 200 characters at most."
-#~ msgstr "Qui l'assure, 200 caractères au plus."
-
-#~ msgid "Installed on, warranty ends on"
-#~ msgstr "Posé le, fin de garantie"
-
-#~ msgid "Only the name is required."
-#~ msgstr "Seul le nom est obligatoire."
-
+msgid "An item added from its room comes back to the room with **Item added · Open**. When editing, each field is saved as you change it and **Saved** shows under the button; what is added in place waits for **Save**."
+msgstr "Un équipement ajouté depuis sa pièce revient à la pièce avec **Équipement ajouté · Ouvrir**. À la modification, chaque champ est enregistré dès que vous le changez et **Enregistré** s'affiche sous le bouton ; ce qui est ajouté sur place attend **Enregistrer**."

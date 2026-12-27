@@ -21,6 +21,20 @@ msgstr ""
 msgid "Search"
 msgstr "Recherche"
 
-msgid "The results of the search field of the [rooms](rooms.md) without JavaScript (with it, the results replace the list of rooms in place), at `/h/<home id>/search/?q=<text>`: the rooms and the items of the home whose name contains the text, up to 50 of each. Without text, no result is shown."
-msgstr "Les résultats du champ de recherche des [pièces](rooms.md) sans JavaScript (avec lui, les résultats remplacent la liste des pièces sur place), sur `/h/<home id>/search/?q=<texte>` : les pièces et les éléments du logement dont le nom contient le texte, 50 de chaque au plus. Sans texte, aucun résultat n'est affiché."
+msgid "The results page of the search field of the [rooms](rooms.md) when JavaScript is off. With JavaScript, the results replace the list of rooms in place and this page is not needed."
+msgstr "La page de résultats du champ de recherche des [pièces](rooms.md) quand JavaScript est désactivé. Avec JavaScript, les résultats remplacent la liste des pièces sur place et cette page n'est pas nécessaire."
 
+msgid "It lists the rooms and the items of the home whose name contains the text."
+msgstr "Elle liste les pièces et les équipements du logement dont le nom contient le texte."
+
+msgid "Case does not matter, and the text can be anywhere in the name."
+msgstr "La casse n'a pas d'importance, et le texte peut être n'importe où dans le nom."
+
+msgid "Up to 50 rooms and 50 items are shown. Without text, no result is shown."
+msgstr "Jusqu'à 50 pièces et 50 équipements sont affichés. Sans texte, aucun résultat n'est affiché."
+
+msgid "Everyone who can open the home can search; nothing here changes your data."
+msgstr "Tous ceux qui peuvent ouvrir le logement peuvent chercher ; rien ici ne modifie vos données."
+
+msgid "A room or an item opens its page: [room](room.md), [item](item.md)."
+msgstr "Une pièce ou un équipement ouvre sa page : [pièce](room.md), [équipement](item.md)."
