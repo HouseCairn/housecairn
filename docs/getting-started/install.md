@@ -48,7 +48,7 @@ places. The form is not the same in each:
 | `CSRF_TRUSTED_ORIGINS` | `https://housecairn.example.com`, with `https://` | The addresses that may send forms. A value without `https://` is refused. |
 | `HOUSECAIRN_SITE_URL` | `https://housecairn.example.com`, with `https://` | The links of emails and of printed QR labels. It is also the address the first-account message shows. |
 
-A wrong value in the first two makes the server unreachable. The full list is in
+A wrong `ALLOWED_HOSTS` gets a "refused host name" page; a wrong `CSRF_TRUSTED_ORIGINS` makes every form refused. The full list is in
 [Environment variables](../administration/variables.md).
 
 Then set the key and the proxy:

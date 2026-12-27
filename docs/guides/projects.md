@@ -75,8 +75,7 @@ picture on its own server, so the page of the project never loads anything from 
   error.
 - Only public web pages are read. To refresh a preview, delete the link and add it again.
 
-Adding links is limited to a few a minute. Past the limit, the page asks you to try again in a
-minute and nothing is added.
+While the preview is on, adding links is limited (10 a minute per person, 30 per home by default); past that, the page asks you to try again in a minute and nothing is added.
 
 ## Compare and plan the year
 

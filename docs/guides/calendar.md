@@ -8,7 +8,7 @@ feed (iCalendar), so the calendar you already use can show them.
 Open **More**, then **Calendar in another application**, and press **Create** for a home or for all
 your homes. Copy the address that appears: it is shown once. It looks like
 `https://housecairn.example.com/calendar/feed/<secret>.ics`. It uses the public address of the
-server when the administrator has set one (see [Settings](../administration/settings.md)).
+server when the administrator has set one (see [Settings](../administration/settings.md)). Without it, the address is the one of the page you are on, which your calendar application may not reach.
 
 The feed is **read only** and **updates by itself** as tasks change. Each application checks at its
 own pace: HouseCairn suggests every six hours, and applications may ignore it. Google Calendar can
@@ -53,6 +53,7 @@ These steps come from the documentation of each application. They have not been 
 ## Keep it secret
 
 - The address is the only credential: do not post it, and prefer one feed per person.
+- Your reverse proxy may log the address too: turn off its access log for `/calendar/feed/` (see [Reverse proxy](../administration/reverse-proxy.md)).
 - **New address** on **Calendar feeds** stops the old one. **Revoke** deletes the feed.
 - A feed stops working when the person leaves the home, when their account is deactivated or
   deleted, or when the home is deleted.

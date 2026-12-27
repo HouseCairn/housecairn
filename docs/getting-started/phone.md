@@ -45,15 +45,13 @@ when you want HouseCairn for yourself on one phone.
 2. Type the **Address of the server**.
 3. Sign in on the page of your server.
 
-The server must allow the mobile app. If it does not, the app says so. The person who runs the
-server turns it on in [Mobile app](../administration/settings.md#mobile-app). A phone you
+A server allows the mobile app by default. If it does not, the app says so, and the person who runs the server turns **Mobile app** back on in [Settings](../administration/settings.md#mobile-app). A phone you
 connected is listed under [Connected apps](../screens/api-tokens.md#connected-apps), where you
 can **Revoke** it.
 
 ## Without a connection
 
-To do and the task list of your home are kept on the phone each time you open them with a
-connection. Without one, they show as they were then, under the banner **Offline: data from**
+With the installed web page, To do and the task list of your home are kept on the phone each time you open them with a connection. Without one, they show as they were then, under the banner **Offline: data from**
 followed by the date and time.
 
 - The buttons that change something, such as **Done** and the forms, are off until the

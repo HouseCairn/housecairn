@@ -27,8 +27,8 @@ msgstr "HouseCairn affiche vos tâches dans un [calendrier](../screens/calendar.
 msgid "Create a feed"
 msgstr "Créer un flux"
 
-msgid "Open **More**, then **Calendar in another application**, and press **Create** for a home or for all your homes. Copy the address that appears: it is shown once. It looks like `https://housecairn.example.com/calendar/feed/<secret>.ics`. It uses the public address of the server when the administrator has set one (see [Settings](../administration/settings.md))."
-msgstr "Ouvrez **Plus**, puis **Calendrier dans une autre application**, et appuyez sur **Créer** pour un logement ou pour tous vos logements. Copiez l'adresse qui apparaît : elle n'est affichée qu'une fois. Elle ressemble à `https://housecairn.example.com/calendar/feed/<secret>.ics`. Elle reprend l'adresse publique du serveur quand l'administrateur en a défini une (voir [Réglages](../administration/settings.md))."
+msgid "Open **More**, then **Calendar in another application**, and press **Create** for a home or for all your homes. Copy the address that appears: it is shown once. It looks like `https://housecairn.example.com/calendar/feed/<secret>.ics`. It uses the public address of the server when the administrator has set one (see [Settings](../administration/settings.md)). Without it, the address is the one of the page you are on, which your calendar application may not reach."
+msgstr "Ouvrez **Plus**, puis **Calendrier dans une autre application**, et appuyez sur **Créer** pour un logement ou pour tous vos logements. Copiez l'adresse qui apparaît : elle n'est affichée qu'une fois. Elle ressemble à `https://housecairn.example.com/calendar/feed/<secret>.ics`. Elle reprend l'adresse publique du serveur quand l'administrateur en a défini une (voir [Réglages](../administration/settings.md)). Sans elle, l'adresse est celle de la page ouverte, que votre agenda ne peut pas forcément joindre."
 
 msgid "The feed is **read only** and **updates by itself** as tasks change. Each application checks at its own pace: HouseCairn suggests every six hours, and applications may ignore it. Google Calendar can take many hours to show a change. On the HouseCairn side a change shows at once, within five minutes at most."
 msgstr "Le flux est en **lecture seule** et **se met à jour tout seul** quand les tâches changent. Chaque application l'interroge à son rythme : HouseCairn suggère toutes les six heures, et les applications peuvent l'ignorer. Google Agenda peut mettre de nombreuses heures à montrer un changement. Côté HouseCairn, un changement apparaît aussitôt, au plus tard dans les cinq minutes."
@@ -83,3 +83,6 @@ msgstr "Un logement qui exige un fournisseur de connexion ou un second facteur n
 
 msgid "If a log held the address, treat it as leaked and make a new one."
 msgstr "Si un journal a gardé l'adresse, considérez-la comme divulguée et créez-en une nouvelle."
+
+msgid "Your reverse proxy may log the address too: turn off its access log for `/calendar/feed/` (see [Reverse proxy](../administration/reverse-proxy.md))."
+msgstr "Votre proxy inverse peut aussi journaliser l'adresse : coupez son journal d'accès pour `/calendar/feed/` (voir [Reverse proxy](../administration/reverse-proxy.md))."

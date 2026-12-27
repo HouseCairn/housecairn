@@ -155,13 +155,11 @@ version.
 ## Where the data of each guide is
 
 Each guide of the user documentation describes screens. The same data is available to a
-script, with a token (`read` to read, `write` to change), under `/api/v1/`. Resources are
-under `homes/<home id>/` unless the line says otherwise. The operations, their fields and
+script, with a token (`read` to read, `write` to change), under `/api/v1/`. Resources are under `homes/<home id>/` unless the line says otherwise; `budget/`, `calendar/`, `labels/resolve/<code>/` and `me/…` are directly under `/api/v1/`. The operations, their fields and
 their answers are in the [reference](reference.md).
 
 - **[Budget](../guides/budget.md)**: `budget/` (your homes added up by currency, never
-  converted), `homes/<home id>/budget/`, and its `rooms/`, `projects/` and `tasks/` tables. Each
-  takes `year` and `export=csv` for the file of the page; the file is UTF-8, with a comma and
+  converted), `homes/<home id>/budget/`, and its `rooms/`, `projects/` and `tasks/` tables. `budget/` takes `year` only; the tables of a home also take `export=csv` for the file of the page; the file is UTF-8, with a comma and
   amounts with a dot. A token reads everything and changes nothing.
 - **[Projects and quotes](../guides/projects.md)**: `projects`, `budget-lines`, `quotes`,
   `project-files`, `project-links`, `project-tasks`, and `envelope` (the yearly budget). The
@@ -180,8 +178,7 @@ their answers are in the [reference](reference.md).
   give in full. A `PATCH` of an occurrence takes `used`, the quantities really used. Readings of
   a task by use go to `readings`, where the `events` scope is enough.
 - **[Notifications](../guides/notifications.md)**: `me/notification-channels` (with `test`),
-  `me/push-devices`, `me/notification-preferences` and `me/notifications-export`. A token reads
-  them with the `write` scope and changes none: they are for a person signed in.
+  `me/push-devices`, `me/notification-preferences` and `me/notifications-export`. A token reads them only with both `read` and `write`, and changes none: they are for a person signed in.
 - **[Calendar](../guides/calendar.md)**: `calendar/` for the events, and `me/calendar-feeds/`
   for the secret feeds, with `regenerate`. A feed of an archived home is refused here too.
 - **[Rooms and items](../guides/rooms-and-items.md)**: `rooms`, `items` and `photos`.

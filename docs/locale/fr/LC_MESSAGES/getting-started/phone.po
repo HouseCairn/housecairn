@@ -107,14 +107,14 @@ msgstr "Saisissez l'**Adresse du serveur**."
 msgid "Sign in on the page of your server."
 msgstr "Connectez-vous sur la page de votre serveur."
 
-msgid "The server must allow the mobile app. If it does not, the app says so. The person who runs the server turns it on in [Mobile app](../administration/settings.md#mobile-app). A phone you connected is listed under [Connected apps](../screens/api-tokens.md#connected-apps), where you can **Revoke** it."
-msgstr "Le serveur doit autoriser l'appli mobile. Sinon, l'appli le dit. La personne qui gère le serveur l'active dans [Appli mobile](../administration/settings.md#mobile-app). Un téléphone connecté figure dans [Applications connectées](../screens/api-tokens.md#connected-apps), où vous pouvez le **Révoquer**."
+msgid "A server allows the mobile app by default. If it does not, the app says so, and the person who runs the server turns **Mobile app** back on in [Settings](../administration/settings.md#mobile-app). A phone you connected is listed under [Connected apps](../screens/api-tokens.md#connected-apps), where you can **Revoke** it."
+msgstr "Un serveur autorise l'appli mobile par défaut. Sinon, l'appli le dit, et la personne qui gère le serveur réactive **Application mobile** dans [Réglages](../administration/settings.md#mobile-app). Un téléphone connecté figure dans [Applications connectées](../screens/api-tokens.md#connected-apps), où vous pouvez le **Révoquer**."
 
 msgid "Without a connection"
 msgstr "Sans connexion"
 
-msgid "To do and the task list of your home are kept on the phone each time you open them with a connection. Without one, they show as they were then, under the banner **Offline: data from** followed by the date and time."
-msgstr "À faire et la liste des tâches de votre logement sont gardées sur le téléphone chaque fois que vous les ouvrez avec une connexion. Sans connexion, elles s'affichent telles qu'elles étaient alors, sous le bandeau **Hors ligne : données du** suivi de la date et de l'heure."
+msgid "With the installed web page, To do and the task list of your home are kept on the phone each time you open them with a connection. Without one, they show as they were then, under the banner **Offline: data from** followed by the date and time."
+msgstr "Avec la page web installée, À faire et la liste des tâches de votre logement sont gardées sur le téléphone chaque fois que vous les ouvrez avec une connexion. Sans connexion, elles s'affichent telles qu'elles étaient alors, sous le bandeau **Hors ligne : données du** suivi de la date et de l'heure."
 
 msgid "The buttons that change something, such as **Done** and the forms, are off until the connection is back."
 msgstr "Les boutons qui modifient quelque chose, comme **Fait** et les formulaires, sont désactivés jusqu'au retour de la connexion."

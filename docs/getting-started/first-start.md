@@ -42,8 +42,7 @@ until it expires.
 ## 3. Create your home
 
 The administrator account goes straight to [Add a home](../screens/new-home.md). It asks three
-short questions: the name of the home, its rooms, and its common equipment. Each can be
-skipped and opened again later. The home then opens on **To do**, with its upkeep tasks
+short questions: the name of the home, its rooms, and its common equipment. The rooms and the equipment can be skipped and opened again later; the name is needed to make the home. The home then opens on **To do**, with its upkeep tasks
 already dated. [Set up my home in 10 minutes](../i-want/set-up-home.md) goes through it.
 
 Then invite the people of your household from the [household](../screens/household.md#invite-someone)

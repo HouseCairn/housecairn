@@ -93,8 +93,8 @@ msgstr "`HOUSECAIRN_SITE_URL`"
 msgid "The links of emails and of printed QR labels. It is also the address the first-account message shows."
 msgstr "Les liens des courriels et des étiquettes QR imprimées. C'est aussi l'adresse que montre le message du premier compte."
 
-msgid "A wrong value in the first two makes the server unreachable. The full list is in [Environment variables](../administration/variables.md)."
-msgstr "Une valeur fausse dans les deux premières rend le serveur inaccessible. La liste complète est dans [Variables d'environnement](../administration/variables.md)."
+msgid "A wrong `ALLOWED_HOSTS` gets a \"refused host name\" page; a wrong `CSRF_TRUSTED_ORIGINS` makes every form refused. The full list is in [Environment variables](../administration/variables.md)."
+msgstr "Un `ALLOWED_HOSTS` faux affiche une page de nom d'hôte refusé ; un `CSRF_TRUSTED_ORIGINS` faux fait refuser tous les formulaires. La liste complète est dans [Variables d'environnement](../administration/variables.md)."
 
 msgid "Then set the key and the proxy:"
 msgstr "Réglez ensuite la clé et le proxy :"

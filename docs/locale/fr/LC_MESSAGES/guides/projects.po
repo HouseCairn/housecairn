@@ -88,7 +88,7 @@ msgid "Committed"
 msgstr "Engagé"
 
 msgid "The sum of the quotes accepted on the line."
-msgstr "La somme des devis acceptés sur la ligne."
+msgstr "La somme des devis acceptés sur le poste."
 
 msgid "Paid"
 msgstr "Payé"
@@ -126,8 +126,8 @@ msgstr "Si la page ne peut pas être lue, le lien reste tel que vous l'avez sais
 msgid "Only public web pages are read. To refresh a preview, delete the link and add it again."
 msgstr "Seules les pages web publiques sont lues. Pour rafraîchir un aperçu, supprimez le lien et ajoutez-le de nouveau."
 
-msgid "Adding links is limited to a few a minute. Past the limit, the page asks you to try again in a minute and nothing is added."
-msgstr "L'ajout de liens est limité à quelques-uns par minute. Au-delà, la page vous demande de réessayer dans une minute et rien n'est ajouté."
+msgid "While the preview is on, adding links is limited (10 a minute per person, 30 per home by default); past that, the page asks you to try again in a minute and nothing is added."
+msgstr "Tant que l'aperçu est activé, l'ajout de liens est limité (10 par minute et par personne, 30 par logement par défaut) ; au-delà, la page vous demande de réessayer dans une minute et rien n'est ajouté."
 
 msgid "Compare and plan the year"
 msgstr "Comparer et planifier l'année"
