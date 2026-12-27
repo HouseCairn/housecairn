@@ -227,7 +227,7 @@ default.
 
 ## Project status
 
-**Beta: [v1.0.0-beta.1](https://github.com/HouseCairn/housecairn/releases/tag/v1.0.0-beta.1);
+**Beta: [v1.0.0-beta.2](https://github.com/HouseCairn/housecairn/releases/tag/v1.0.0-beta.2);
 latest release: [v0.7.0](https://github.com/HouseCairn/housecairn/releases/tag/v0.7.0).**
 It has not been used in a real home for any length of time yet, and what it
 stores can still change shape between versions: try it, and keep a backup
