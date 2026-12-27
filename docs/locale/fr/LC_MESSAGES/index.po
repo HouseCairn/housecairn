@@ -66,8 +66,8 @@ msgstr "Partez de ce que vous voulez faire : essayer, préparer votre logement, 
 msgid "[Guides](guides/index.md)"
 msgstr "[Guides](guides/index.md)"
 
-msgid "Tasks and recurrence, rooms and items, projects, budget, stock, step by step."
-msgstr "Tâches et récurrence, pièces et équipements, projets, budget, stock, pas à pas."
+msgid "Tasks and repeating, rooms and items, projects, budget, stock, step by step."
+msgstr "Tâches et répétition, pièces et équipements, projets, budget, stock, pas à pas."
 
 msgid "[Screen reference](screens/index.md)"
 msgstr "[Référence des écrans](screens/index.md)"
@@ -95,28 +95,4 @@ msgstr "Aucune télémétrie, des images signées, et comment signaler une vuln�
 
 msgid "The website, <https://housecairn.app>, presents the project; the source code is on [GitHub](https://github.com/HouseCairn/housecairn), with the [Home Assistant app](https://github.com/HouseCairn/home-assistant-addons) and the [Home Assistant integration](https://github.com/HouseCairn/home-assistant-housecairn)."
 msgstr "Le site, <https://housecairn.app/fr/>, présente le projet ; le code source est sur [GitHub](https://github.com/HouseCairn/housecairn), avec l'[application Home Assistant](https://github.com/HouseCairn/home-assistant-addons) et l'[intégration Home Assistant](https://github.com/HouseCairn/home-assistant-housecairn)."
-
-#~ msgid "The start page of HouseCairn on a computer: the navigation on the left, the HouseCairn logo and a button to go to the homes."
-#~ msgstr "La page d'accueil de HouseCairn sur un ordinateur : la navigation à gauche, le logo HouseCairn et un bouton pour aller aux logements."
-
-#~ msgid "The start page of the application, on a demonstration instance."
-#~ msgstr "La page d'accueil de l'application, sur une instance de démonstration."
-
-#~ msgid "**Early development**"
-#~ msgstr "**Développement précoce**"
-
-#~ msgid "HouseCairn is not usable for everyday life yet. Accounts and sign-in, homes, the REST API and the container image exist; the screens to plan maintenance and projects do not. These pages describe only what exists today."
-#~ msgstr "HouseCairn n'est pas encore utilisable au quotidien. Les comptes et la connexion, les logements, l'API REST et l'image de conteneur existent ; les écrans pour planifier l'entretien et les travaux n'existent pas encore. Ces pages décrivent seulement ce qui existe aujourd'hui."
-
-#~ msgid "Step-by-step pages, written as the planning screens arrive."
-#~ msgstr "Des pages pas à pas, écrites à mesure qu'arrivent les écrans de planification."
-
-#~ msgid "HouseCairn plans your home's maintenance and renovation work, room by room: what to do, where, when, with what and for how much. Free, self-hosted, works with Home Assistant."
-#~ msgstr "HouseCairn planifie l'entretien et les travaux de votre maison, pièce par pièce : quoi faire, où, quand, avec quoi et pour combien. Libre, auto-hébergé, compatible avec Home Assistant."
-
-#~ msgid "**Plan your home's maintenance and renovation work, room by room.**"
-#~ msgstr "**Planifiez l'entretien et les travaux de votre maison, pièce par pièce.**"
-
-#~ msgid "**Alpha**"
-#~ msgstr "**Alpha**"
 

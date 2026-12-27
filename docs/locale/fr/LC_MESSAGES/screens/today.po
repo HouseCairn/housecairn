@@ -20,81 +20,38 @@ msgstr ""
 msgid "To do"
 msgstr "À faire"
 
-msgid "What to do in your home, today and in the coming days. It is the screen to open every day, and the one the application opens on: the [start page](start-page.md) leads to it, with several homes on the [current home](my-home.md#the-current-home) or on all your homes together. **To do** is also linked from the [task list](tasks.md)."
-msgstr "Ce qu'il y a à faire chez vous, aujourd'hui et dans les jours qui viennent. C'est l'écran à ouvrir chaque jour, et celui sur lequel l'application s'ouvre : la [page de départ](start-page.md) y mène, avec plusieurs logements sur le [logement courant](my-home.md#the-current-home) ou sur tous vos logements ensemble. **À faire** est aussi relié depuis la [liste des tâches](tasks.md)."
+msgid "What to do in your home, today and in the coming days: the screen the application opens on. View only members see the same page and none of the **Done** buttons."
+msgstr "Ce qu'il y a à faire chez vous, aujourd'hui et les jours qui viennent : l'écran sur lequel l'application s'ouvre. En Consultation, on voit la même page et aucun bouton **Fait**."
 
-msgid "A banner under the title says the state of the home in one sentence: *1 thing overdue* (or *Everything is up to date*) and how many tasks fall within the next seven days, with a ring that fills with the share of open tasks that are not late. When something is to buy, a line under it counts it (*4 items to buy, one of them for “Change the filter”*); when a task due within 7 days lists a [stock item](stock.md) that is not in stock enough, it names the first one. The line opens the [stock](stock.md) on its **To buy** section. There is no **Add a task** button on the page: the **+** of the bar adds a task, a problem, a piece of equipment, a project or something to restock."
-msgstr "Un bandeau sous le titre dit l'état du logement en une phrase : *1 chose en retard* (ou *Tout est à jour*) et combien de tâches tombent dans les sept prochains jours, avec un anneau qui se remplit selon la part des tâches ouvertes qui ne sont pas en retard. Quand il y a des articles à racheter, une ligne en dessous les compte (*4 articles à racheter, dont un pour « Changer le filtre »*) ; quand une tâche due dans les 7 jours liste un [article du stock](stock.md) dont il n'y a pas assez, elle nomme la première. La ligne ouvre le [stock](stock.md) sur sa section **À racheter**. La page n'a pas de bouton **Ajouter une tâche** : le **+** de la barre ajoute une tâche, un problème, un équipement, un projet ou un article à racheter."
-
-msgid "On a computer, a second column stands beside the tasks: the projects going on (three at most, each with its room, how many of its tasks are done and a bar, and its planned amount) and the first six rooms of the [home](rooms.md), as tiles. A phone shows the tasks only."
-msgstr "Sur ordinateur, une seconde colonne se tient à côté des tâches : les projets en cours (trois au plus, chacun avec sa pièce, le nombre de ses tâches faites, une barre, et son montant prévu) et les six premières pièces du [logement](rooms.md), en tuiles. Un téléphone montre les tâches seulement."
+msgid "A banner under the title says the state of the home and how many tasks fall within seven days; when something is to buy, its line opens the [stock](stock.md) on **To buy**. The **+** of the bar adds a task, a problem, a piece of equipment, a project or something to restock."
+msgstr "Un bandeau sous le titre dit l'état du logement et combien de tâches tombent dans les sept jours ; quand il y a quelque chose à racheter, sa ligne ouvre le [stock](stock.md) sur **À racheter**. Le **+** de la barre ajoute une tâche, un problème, un équipement, un projet ou un article à racheter."
 
 msgid "Sections"
 msgstr "Sections"
 
-msgid "The page is made of sections, in this order:"
-msgstr "La page est faite de sections, dans cet ordre :"
+msgid "**Overdue**: the arrears, oldest first, in red."
+msgstr "**En retard** : les retards, du plus ancien au plus récent, en rouge."
 
-msgid "**Overdue**: the arrears, oldest first, whatever the layout you chose. They are shown in red."
-msgstr "**En retard** : l'arriéré, le plus ancien d'abord, quelle que soit la disposition choisie. Il s'affiche en rouge."
+msgid "What falls between today and your horizon, grouped by the **Group by** of your [display preferences](display-preferences.md): urgency (**This week**, then **Later**), room, person or calendar. Until you choose, the horizon is two months."
+msgstr "Ce qui tombe entre aujourd'hui et votre horizon, regroupé selon le **Regrouper par** de vos [préférences d'affichage](display-preferences.md) : urgence (**Cette semaine**, puis **Plus tard**), pièce, personne ou calendrier. Tant que vous n'avez pas choisi, l'horizon est de deux mois."
 
-msgid "What falls between today and your horizon, laid out by the **Group by** you chose in the [display preferences](display-preferences.md): by **urgency** (**This week**, up to a week from today, then **Later**), by **room**, by **person** (who is in charge, with *Nobody yet* last) or by **calendar** (one section per day). Until you choose, the horizon is two months, so that a task due in a month shows under **Later**."
-msgstr "Ce qui tombe entre aujourd'hui et votre horizon, disposé selon le **Regrouper par** choisi dans les [préférences d'affichage](display-preferences.md) : par **urgence** (**Cette semaine**, jusqu'à une semaine à partir d'aujourd'hui, puis **Plus tard**), par **pièce**, par **personne** (qui en est chargé, avec *Personne pour l'instant* en dernier) ou par **calendrier** (une section par jour). Tant que vous n'avez pas choisi, l'horizon est de deux mois : une tâche due dans un mois s'affiche sous **Plus tard**."
+msgid "**In season**: tasks of the current season due beyond the horizon or with no date. Other tasks with no date are in **All**; when nothing else is to do, **Plan them** opens the list."
+msgstr "**De saison** : les tâches de la saison en cours dues après l'horizon ou sans date. Les autres tâches sans date sont dans **Toutes** ; quand rien d'autre n'est à faire, **Les planifier** ouvre la liste."
 
-msgid "**In season**: the tasks of the current season that are due beyond the horizon or have no date. Any other task with no date is not on this page: find it in **All**, or give it a date. When nothing else is to do, the page says how many tasks have no date and offers **Plan them**."
-msgstr "**De saison** : les tâches de la saison en cours qui tombent au-delà de l'horizon ou n'ont pas de date. Toute autre tâche sans date n'est pas sur cette page : retrouvez-la dans **Toutes**, ou donnez-lui une date. Quand il n'y a rien d'autre à faire, la page dit combien de tâches n'ont pas de date et propose **Les planifier**."
+msgid "Around the list"
+msgstr "Autour de la liste"
 
-msgid "Mark a task done"
-msgstr "Marquer une tâche faite"
+msgid "**Done**, the round button at the right of a row, closes the task in one tap without reloading. A banner offers **Undo**. If the action did not go through, the banner says so; after a lost connection, reload the page to see whether it was saved before trying again. A row opens the [task](task.md)."
+msgstr "**Fait**, le bouton rond à droite d'une ligne, clôt la tâche d'un geste, sans recharger. Un bandeau propose **Annuler**. Si l'action n'a pas abouti, le bandeau le dit ; après une coupure, rechargez la page pour voir si elle a été enregistrée avant de recommencer. Une ligne ouvre la [tâche](task.md)."
 
-msgid "Each row shows the task, its room and item, and its state; a repeated task also says how often it comes back (*every 6 months*). A task made from a report that has a photo also carries a **Photo** label, and one a member took in charge says *\"<person> is on it\"*. **Done**, a round button with a tick on the right of the row, closes it in one tap, for every task; its ring is darker when the task is due or late. The page does not reload nor move: the row shows the task as done, and a banner at the bottom of the screen, above the bar, offers **Undo**, which puts the row back as it was. The banner stays until the next action or page, and a screen reader announces it. If the action did not go through (connection lost, server error, session ended), the same place says so, and **Done** is usable again. It says **Not saved** only when the server refused before doing anything (a refusal such as the security check, or a session that ended); after a server error, a lost connection or a delay with no answer, the server may have done the work, so it says to reload the page to see whether it was saved. A row opens the [task](task.md)."
-msgstr "Chaque ligne montre la tâche, sa pièce et son élément, et son état ; une tâche répétée dit aussi à quelle fréquence elle revient (*tous les 6 mois*). Une tâche faite à partir d'un signalement qui a une photo porte aussi une étiquette **Photo**, et celle qu'un membre a prise en charge dit *« <personne> s'en occupe »*. **Fait**, un bouton rond avec une coche à droite de la ligne, la ferme d'un geste, pour toutes les tâches ; son anneau est plus foncé quand la tâche est due ou en retard. La page ne se recharge pas et ne bouge pas : la ligne montre la tâche faite, et un bandeau en bas de l'écran, au-dessus de la barre, propose **Annuler**, qui remet la ligne comme avant. Le bandeau reste jusqu'à l'action ou la page suivante, et un lecteur d'écran l'annonce. Si l'action n'a pas abouti (connexion perdue, erreur du serveur, session terminée), le même endroit le dit, et **Fait** est de nouveau utilisable. Il dit **Pas enregistré** seulement quand le serveur a refusé avant d'agir (un refus comme le contrôle de sécurité, ou une session terminée) ; après une erreur du serveur, une connexion perdue ou un délai sans réponse, le serveur a pu faire le travail, et il dit de recharger la page pour voir si c'est enregistré. Une ligne ouvre la [tâche](task.md)."
+msgid "The tabs **To do**, **All** ([task list](tasks.md)) and **Calendar** ([calendar](calendar.md))."
+msgstr "Les onglets **À faire**, **Toutes** ([liste des tâches](tasks.md)) et **Calendrier** ([calendrier](calendar.md))."
 
-msgid "Tabs and shortcuts"
-msgstr "Onglets et raccourcis"
+msgid "**Report a problem**, for every member, opens the [report form](report-form.md); with open reports, **See the problems** shows how many (not to View only members). See [Reports](reports.md)."
+msgstr "**Signaler un problème**, pour tout membre, ouvre le [formulaire de signalement](report-form.md) ; s'il y a des signalements ouverts, **Voir les problèmes** en donne le nombre (pas en Consultation). Voir [Signalements](reports.md)."
 
-msgid "The **tabs** after the lists switch between the three views of the To do section: **To do**, **All** (the [task list](tasks.md)) and **Calendar** (the [calendar](calendar.md) of the home). The current tab is marked; all three stay visible on a phone. To do is the root of its section: it has no back link."
-msgstr "Les **onglets** après les listes passent d'une des trois vues de la section À faire à l'autre : **À faire**, **Toutes** (la [liste des tâches](tasks.md)) et **Calendrier** (le [calendrier](calendar.md) du logement). L'onglet courant est marqué ; les trois restent visibles sur un téléphone. À faire est la racine de sa section : elle n'a pas de lien retour."
+msgid "A banner offers **Receive the reminders on this device?**: **Turn on**, **Later** (seven days) or **Do not ask again** ([notifications](../guides/notifications.md#on-this-device))."
+msgstr "Un bandeau propose **Recevoir les rappels sur cet appareil ?** : **Activer**, **Plus tard** (sept jours) ou **Ne plus demander** ([notifications](../guides/notifications.md#on-this-device))."
 
-msgid "**Report a problem**, under the tabs, opens the [form](report-form.md) for this home. Every member has it, a view-only one included: it is often the only thing they do here. When reports are open, a line next to it says how many, with **See the reports**; the line is shown to the members who may write, never to view-only members (see [Reports](reports.md))."
-msgstr "**Signaler un problème**, sous les onglets, ouvre le [formulaire](report-form.md) de ce logement. Tout membre l'a, un membre en consultation compris : c'est souvent la seule chose qu'il fait ici. Quand des signalements sont ouverts, une ligne à côté dit combien, avec **Voir les signalements** ; elle est montrée aux membres qui peuvent écrire, jamais aux membres en consultation (voir [Signalements](reports.md))."
-
-msgid "When the instance sends [notifications to devices](../guides/notifications.md#on-this-device) and this browser is not one of yours yet, a banner under the title asks **Receive the reminders on this device?**. **Turn on** asks the browser for its permission and adds the device with a name of its own, in one tap; **Later** hides the banner for seven days; **Do not ask again** hides it in this browser. Nothing is asked until you tap. In Safari on an iPhone or an iPad the banner says to install the application first. It is not shown where the browser blocks notifications, on a demonstration instance, or where nothing can be received."
-msgstr "Quand l'instance envoie des [notifications vers les appareils](../guides/notifications.md#on-this-device) et que ce navigateur n'est pas encore l'un des vôtres, une bannière sous le titre demande **Recevoir les rappels sur cet appareil ?**. **Activer** demande l'autorisation au navigateur et ajoute l'appareil sous un nom qui lui est propre, en un seul toucher ; **Plus tard** masque la bannière pendant sept jours ; **Ne plus demander** la masque dans ce navigateur. Rien n'est demandé tant que vous ne touchez pas. Dans Safari sur un iPhone ou un iPad, la bannière dit d'installer d'abord l'application. Elle n'est pas affichée là où le navigateur bloque les notifications, sur une instance de démonstration, ou là où rien ne peut être reçu."
-
-msgid "A task hidden until a few days before its date does not appear until then."
-msgstr "Une tâche masquée jusqu'à quelques jours avant sa date n'apparaît pas avant."
-
-msgid "Each section shows at most 200 rows; the task list holds the rest."
-msgstr "Chaque section montre 200 lignes au plus ; la liste des tâches contient le reste."
-
-msgid "View-only members see the same page and none of the **Done** buttons. The column and the bar count what is overdue on **To do** and what is to buy on **Stock**, and nothing at zero."
-msgstr "Les membres en consultation voient la même page et aucun des boutons **Fait**. La colonne et la barre comptent ce qui est en retard sur **À faire** et ce qu'il faut racheter sur **Stock**, et rien à zéro."
-
-msgid "Nothing to do yet"
-msgstr "Rien à faire pour le moment"
-
-msgid "When To do has nothing to show, it says **Nothing to do for now.**, or, when open tasks have no date, how many: \"Nothing planned soon: 5 tasks have no date.\", with **Plan them**, which opens the list of the tasks. A home that has neither a room nor a task also offers **Set up the home**, the second step of [Add a home](new-home.md), to those who may change it. Below, a card **Guide** offers **Open the guide**: the [guide](guide.md) walks through the application on an example home. The card goes as soon as To do shows a task."
-msgstr "Quand À faire n'a rien à montrer, la page dit **Rien à faire pour l'instant.** ou, quand des tâches ouvertes n'ont pas de date, combien : « Rien de prévu bientôt : 5 tâches sans date. », avec **Les planifier**, qui ouvre la liste des tâches. Un logement qui n'a ni pièce ni tâche propose aussi **Préparer le logement**, la deuxième étape d'[Ajouter un logement](new-home.md), à ceux qui peuvent le modifier. Dessous, une carte **Guide** propose **Ouvrir le guide** : le [guide](guide.md) fait parcourir l'application sur un logement d'exemple. La carte disparaît dès que À faire montre une tâche."
-
-msgid "To do is also where a person lands after the last step of [Add a home](new-home.md), and after joining a home from an invitation (\"Welcome to Main house. Here is what needs doing.\")."
-msgstr "À faire est aussi la page où l'on arrive après la dernière étape d'[Ajouter un logement](new-home.md), et après avoir rejoint un logement par une invitation (« Bienvenue dans Main house. Voici ce qui est à faire. »)."
-
-#~ msgid "**Display** opens the display preferences and comes back here."
-#~ msgstr "**Affichage** ouvre les préférences d'affichage et revient ici."
-
-#~ msgid "**All tasks** and **History** open the [task list](tasks.md) and the [history](history.md)."
-#~ msgstr "**Toutes les tâches** et **Historique** ouvrent la [liste des tâches](tasks.md) et l'[historique](history.md)."
-
-#~ msgid "The **tabs** above the list, shared by the [task list](tasks.md), the [history](history.md) and the [display preferences](display-preferences.md), switch between **Today**, **All tasks**, **History** and **Display preferences**. The current tab is marked; on a phone the tabs scroll sideways when they do not all fit."
-#~ msgstr "Les **onglets** au-dessus de la liste, communs à la [liste des tâches](tasks.md), à l'[historique](history.md) et aux [préférences d'affichage](display-preferences.md), passent d'**Aujourd'hui** à **Toutes les tâches**, **Historique** et **Préférences d'affichage**. L'onglet courant est marqué ; sur téléphone, les onglets défilent latéralement quand ils ne tiennent pas tous."
-
-#~ msgid "When a task due within 7 days lists a [stock item](stock.md) that is not in stock enough, a line above the tasks says it (*2 stock items to buy before “Change the filter”*) and **To buy** opens the [stock](stock.md) on that section."
-#~ msgstr "Quand une tâche due dans les 7 jours liste un [article du stock](stock.md) dont il n'y a pas assez, une ligne au-dessus des tâches le dit (*2 articles à racheter avant « Changer le filtre »*) et **À racheter** ouvre le [stock](stock.md) sur cette section."
-
-#~ msgid "View-only members see the same page and none of the **Done** buttons."
-#~ msgstr "Les membres en consultation voient la même page et aucun des boutons **Fait**."
-
-#~ msgid "**In season**: the tasks of the current season that are due beyond the horizon or have no date."
-#~ msgstr "**De saison** : les tâches de la saison en cours dont la date est au-delà de l'horizon ou qui n'ont pas de date."
-
+msgid "Each section shows 200 rows at most. With nothing to do, **Open the guide** walks through an example home ([guide](guide.md))."
+msgstr "Chaque section affiche 200 lignes au plus. Quand il n'y a rien à faire, **Ouvrir le guide** parcourt un logement d'exemple ([guide](guide.md))."

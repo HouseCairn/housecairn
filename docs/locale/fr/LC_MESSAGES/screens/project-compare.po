@@ -21,6 +21,17 @@ msgstr ""
 msgid "Compare projects"
 msgstr "Comparer les projets"
 
-msgid "Side by side, at `/h/<home id>/projects/compare/?p=<project id>&p=<project id>`, for the projects ticked in the [list](projects.md) after **Compare projects** (at most six). A table gives for each project its status, its **planned cost** (the total of its planned budget lines), what is **committed** by accepted quotes, its estimated duration, its priority and its preferred season, in the currency of the home. The title of a project opens it. Projects of another home are never shown, whatever the address says. With fewer than two projects, the page asks you to tick more."
-msgstr "Côte à côte, sur `/h/<home id>/projects/compare/?p=<project id>&p=<project id>`, pour les projets cochés dans la [liste](projects.md) après **Comparer les projets** (six au plus). Un tableau donne pour chaque projet son statut, son **coût prévu** (le total de ses lignes de budget prévues), ce qui est **engagé** par les devis acceptés, sa durée estimée, sa priorité et sa saison souhaitée, dans la devise du logement. Le titre d'un projet l'ouvre. Les projets d'un autre logement ne sont jamais montrés, quelle que soit l'adresse. Avec moins de deux projets, la page demande d'en cocher davantage."
+msgid "The projects ticked in the [list](projects.md) after **Compare projects**, side by side (at most six). Everyone who can open the home sees it."
+msgstr "Les projets cochés dans la [liste](projects.md) après **Comparer les projets**, côte à côte (six au plus). Tous ceux qui peuvent ouvrir le logement la voient."
 
+msgid "A table gives each project's status, **planned cost** (the total of its planned budget lines), what is **committed** by accepted quotes, its estimated duration, priority and preferred season."
+msgstr "Un tableau donne pour chaque projet son statut, son **coût prévu** (le total de ses postes prévus), ce qui est **engagé** par les devis acceptés, sa durée estimée, sa priorité et sa saison préférée."
+
+msgid "Amounts are in the currency of the home."
+msgstr "Les montants sont dans la devise du logement."
+
+msgid "The title of a project opens it."
+msgstr "Le titre d'un projet l'ouvre."
+
+msgid "With fewer than two projects, the page asks you to tick more."
+msgstr "Avec moins de deux projets, la page demande d'en cocher davantage."

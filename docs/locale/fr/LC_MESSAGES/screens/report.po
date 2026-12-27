@@ -21,8 +21,8 @@ msgstr ""
 msgid "Report"
 msgstr "Signalement"
 
-msgid "One report: its state (**Open**, **Made into a task**, **Resolved** or **Closed without action**), what is wrong, where (a link to the room, item or stock item when it still exists), who reported it and when, the task made from it (a link, kept even after the task is done) and the photo, which opens full size."
-msgstr "Un signalement : son état (**Ouvert**, **Transformé en tâche**, **Résolu** ou **Classé sans suite**), ce qui ne va pas, où (un lien vers la pièce, l'équipement ou l'article tant qu'il existe), qui l'a signalé et quand, la tâche créée à partir de lui (un lien, gardé même une fois la tâche faite) et la photo, qui s'ouvre en grand."
+msgid "One report: its state (**Open**, **Made into a task**, **Resolved** or **Closed without action**), what is wrong, where (a link to the room, item or stock item when it still exists), who reported it and when, the task made from it (a link, kept even after the task is done) and the photo, which opens full size for the members of the home only."
+msgstr "Un signalement : son état (**Ouvert**, **Transformé en tâche**, **Résolu** ou **Classé sans suite**), ce qui ne va pas, où (un lien vers la pièce, l'équipement ou l'article tant qu'il existe), qui l'a signalé et quand, la tâche créée à partir de lui (un lien, gardé même une fois la tâche faite) et la photo, qui s'ouvre en grand pour les seuls membres du logement."
 
 msgid "The person who reported sees their own report and no other. Members who may write see every report and have the buttons:"
 msgstr "La personne qui a signalé voit son propre signalement et aucun autre. Les membres qui peuvent écrire voient tous les signalements et ont les boutons :"

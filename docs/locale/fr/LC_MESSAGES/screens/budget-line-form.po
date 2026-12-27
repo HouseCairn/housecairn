@@ -19,28 +19,22 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 msgid "Budget line form"
-msgstr "Formulaire de ligne de budget"
+msgstr "Formulaire du poste"
 
-msgid "Adds a budget line to a [project](project.md) (`/h/<home id>/projects/<project id>/lines/new/`) or changes one (`/h/<home id>/projects/lines/<line id>/edit/`)."
-msgstr "Ajoute une ligne de budget à un [projet](project.md) (`/h/<id du logement>/projects/<id du projet>/lines/new/`) ou en modifie une (`/h/<id du logement>/projects/lines/<id de la ligne>/edit/`)."
+msgid "Adds a budget line to a [project](project.md) or changes one. Managers and Members only."
+msgstr "Ajoute un poste de budget à un [projet](project.md) ou en modifie un. Gestionnaires et Membres seulement."
 
 msgid "**Label** is what it pays for (\"Paint\", \"Plumber\")."
-msgstr "**Libellé** est ce qu'elle finance (« Peinture », « Plombier »)."
+msgstr "**Libellé** est ce qu'il finance (« Peinture », « Plombier »)."
 
-msgid "**Nature** is materials, labour, rental or other."
-msgstr "**Nature** est matériel, main-d'œuvre, location ou autre."
+msgid "**Nature** is **Materials**, **Labour**, **Rental** or **Other**."
+msgstr "**Nature** est **Fournitures**, **Main-d'œuvre**, **Location** ou **Autre**."
 
 msgid "**Planned** is what you plan to spend; **Paid** is what has been paid so far. Both are amounts in the currency of the home, from 0 to 9999999999.99, with at most two decimals ([how to type one](../guides/amounts.md)). The committed amount is not typed: it is the sum of the quotes accepted on the line."
 msgstr "**Prévu** est ce que vous comptez dépenser ; **Payé** est ce qui a été payé jusqu'ici. Ce sont deux montants dans la devise du logement, de 0 à 9999999999.99, avec au plus deux décimales ([comment en saisir un](../guides/amounts.md)). Le montant engagé ne se saisit pas : c'est la somme des devis acceptés sur la ligne."
 
 msgid "**Delete the budget line** asks for confirmation. The quotes accepted on it go back to *received*: they commit nothing any more."
-msgstr "**Supprimer la ligne de budget** demande confirmation. Les devis acceptés sur elle repassent à *reçu* : ils n'engagent plus rien."
+msgstr "**Supprimer le poste** demande confirmation. Les devis acceptés sur lui repassent à *reçu* : ils n'engagent plus rien."
 
-msgid "Opened from the guide"
-msgstr "Ouvert depuis le guide"
-
-msgid "A step of the [guide](guide-scenario.md) opens this form in the example home, filled in from its address by **Fill in for me** with the values of the example (the label, the nature and the planned and paid amounts of a line). The form shows them and saves nothing until you press its button; each value is checked by its field first, and one the field refuses (a choice that does not exist, a text too long) is left out, as if you had not typed it. Saved, the form comes back to the guide."
-msgstr "Une étape du [guide](guide-scenario.md) ouvre ce formulaire dans le logement d'exemple, rempli depuis son adresse par **Remplir pour moi** avec les valeurs de l'exemple (le libellé, la nature et les montants prévu et payé d'une ligne). Le formulaire les affiche et n'enregistre rien tant que vous n'appuyez pas sur son bouton ; chaque valeur est d'abord vérifiée par son champ, et une valeur que le champ refuse (un choix qui n'existe pas, un texte trop long) est laissée de côté, comme si vous ne l'aviez pas saisie. Une fois enregistré, le formulaire revient au guide."
-
-#~ msgid "**Planned** is what you plan to spend; **Paid** is what has been paid so far. Both are amounts in the currency of the home, from 0 to 9,999,999,999.99, with at most two decimals. The committed amount is not typed: it is the sum of the quotes accepted on the line."
-#~ msgstr "**Prévu** est ce que vous prévoyez de dépenser ; **Payé** est ce qui a été payé jusqu'ici. Ce sont deux montants dans la devise du logement, de 0 à 9 999 999 999,99, avec deux décimales au plus. Le montant engagé ne se saisit pas : c'est la somme des devis acceptés sur la ligne."
+msgid "A step of the [guide](guide-scenario.md) can open this form filled in with an example."
+msgstr "Une étape du [guide](guide-scenario.md) peut ouvrir ce formulaire rempli avec un exemple."

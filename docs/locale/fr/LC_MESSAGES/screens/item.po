@@ -19,65 +19,31 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Item"
-msgstr "Élément"
+msgstr "Équipement"
 
-msgid "One piece of equipment or one surface (a wall, a floor), at `/h/<home id>/items/<item id>/`."
-msgstr "Un équipement ou une surface (un mur, un sol), sur `/h/<home id>/items/<item id>/`."
+msgid "One piece of equipment or one surface (a wall, a floor). Managers and Members change it; View only members see everything and no button that changes it. The link at the top leads back to the screen it was opened from, or to the room. A block with nothing in it is not shown."
+msgstr "Un appareil ou un revêtement (un mur, un sol). Les Gestionnaires et les Membres le modifient ; en Consultation, on voit tout et aucun bouton qui le modifie. Le lien en haut ramène à l'écran d'où il a été ouvert, ou à la pièce. Un bloc vide n'est pas affiché."
 
-msgid "The page shows what is to do first, then what describes the item, then its photos, then what was done. A block with nothing in it is not shown; members and managers still see the actions that fill it."
-msgstr "La page montre d'abord ce qui est à faire, puis ce qui décrit l'équipement, puis ses photos, puis ce qui a été fait. Un bloc vide ne s'affiche pas ; les membres et les gestionnaires voient quand même les actions qui le remplissent."
+msgid "The top card shows what you noted: brand and model, serial number, purchase date, price and place (with the total of the price and the real cost of the tasks), installation date, the manufacturer's warranty (with a label saying whether it still runs), the maintenance contract (its contractor links to the [contractor](contractor.md)) and notes. A replaced item shows the day it was retired and a link to the one that replaced it; the new one shows **Replaces**."
+msgstr "La carte du haut montre ce que vous avez noté : marque et modèle, numéro de série, date, prix et lieu d'achat (avec le total du prix et du coût réel des tâches), date de pose, garantie du fabricant (avec une étiquette qui dit si elle court encore), contrat d'entretien (son intervenant renvoie à la [fiche de l'intervenant](contractor.md)) et notes. Un équipement remplacé montre le jour où il a été retiré et un lien vers celui qui l'a remplacé ; le nouveau montre **Remplace**."
 
-msgid "The card at the top shows what you noted: brand and model, serial number, purchase date, price and place (with the sum of the price and of the real cost of everything done on the item, once there is both), installation date, the manufacturer's warranty (a label with its end tells whether it is still running, then its duration, its start and who gives it), the maintenance contract (its provider is a link to the [sheet](contractor.md) of the contractor, then the number and the link of the contract) and notes. Only what is filled in is shown. An item that was replaced shows the day it was retired and a link to the item that replaced it; the item that replaced it shows **Replaces** and a link back. The title has an icon, and under it the room, the kind, the end of the warranty and the retirement are labels. The actions are one row of buttons, each as wide as its text, going on to a second line when it must, in the **More actions** fold at the end of the left column: **Edit the item**, which opens the [item form](item-form.md), the QR label, **Replace**, which opens the [replace form](item-replace.md) (members and managers, not for an item already retired), **Report a problem** and **Prepare a claim file**."
-msgstr "La carte du haut montre ce que vous avez noté : marque et modèle, numéro de série, date, prix et lieu d'achat (avec la somme du prix et du coût réel de tout ce qui a été fait sur l'équipement, dès qu'il y a les deux), date de pose, la garantie constructeur (une étiquette avec sa fin indique si elle court encore, puis sa durée, son départ et qui la donne), le contrat d'entretien (son prestataire est un lien vers la [fiche](contractor.md) de l'intervenant, puis le numéro et le lien du contrat) et les notes. Seul ce qui est renseigné s'affiche. Un équipement remplacé montre le jour où il a été retiré et un lien vers celui qui l'a remplacé ; celui-ci montre **Remplace** et un lien en retour. Le titre a une icône, et dessous la pièce, le genre, la fin de la garantie et le retrait sont des étiquettes. Les actions forment une rangée de boutons, chacun de la largeur de son texte, qui passe à une deuxième ligne quand il le faut, dans le repli **Autres actions** en bas de la colonne de gauche : **Modifier l'équipement**, qui ouvre le [formulaire de l'équipement](item-form.md), l'étiquette QR, **Remplacer**, qui ouvre le [formulaire de remplacement](item-replace.md) (membres et gestionnaires, pas pour un équipement déjà retiré), **Signaler un problème** et **Préparer un dossier sinistre**."
+msgid "**To do here** lists the open tasks of the item with their **Done** button, and **Add a task**."
+msgstr "**À faire ici** liste les tâches ouvertes de l'équipement avec leur bouton **Fait**, et **Ajouter une tâche**."
 
-msgid "Below the card, in this order (on a computer the first two sections are the left column, the rest the right one):"
-msgstr "Sous la carte, dans cet ordre (sur ordinateur, les deux premières sections forment la colonne de gauche, le reste celle de droite) :"
+msgid "**Stock items** lists the stock items that fit it, with quantity and unit price; each opens the [stock item](stock-item.md). **Link a stock item** picks existing ones, **New stock item** opens the [form](stock-item-form.md) with this item already chosen, and **Remove** takes a link away (the stock item and its movements stay)."
+msgstr "**Articles** liste les articles qui lui conviennent, avec quantité et prix unitaire ; chacun ouvre l'[article](stock-item.md). **Lier un article** en choisit des existants, **Nouvel article** ouvre le [formulaire](stock-item-form.md) avec cet équipement déjà choisi, et **Retirer** défait un lien (l'article et ses mouvements restent)."
 
-msgid "**To do here**: the open tasks of the item, oldest date first, as the rows of To do with their round **Done** button, and **Add a task**;"
-msgstr "**À faire ici** : les tâches ouvertes de l'équipement, la date la plus ancienne d'abord, comme les lignes d'À faire avec leur bouton rond **Fait**, et **Ajouter une tâche** ;"
+msgid "**Photos**, with **Add a photo** ([Add a photo](photo-form.md))."
+msgstr "**Photos**, avec **Ajouter une photo** ([Ajouter une photo](photo-form.md))."
 
-msgid "**Stock items**, described below;"
-msgstr "**Articles**, décrits plus bas ;"
+msgid "**Papers**: invoice, manual, warranty and other files; **Add a paper** opens the form (see [Papers](task-files.md))."
+msgstr "**Papiers** : facture, notice, garantie et autres fichiers ; **Ajouter un papier** ouvre le formulaire (voir [Papiers](task-files.md))."
 
-msgid "the **links** of the item;"
-msgstr "les **liens** de l'équipement ;"
+msgid "**History** lists what was done on the item, most recent first (up to twenty entries), with the number of entries and the real cost they add up to, as in the [history](history.md). It includes what was done on the item it replaced."
+msgstr "**Historique** liste ce qui a été fait sur l'équipement, du plus récent au plus ancien (vingt entrées au plus), avec le nombre d'entrées et le coût réel qu'elles totalisent, comme dans l'[historique](history.md). Il inclut ce qui a été fait sur l'équipement qu'il remplace."
 
-msgid "**Photos**; an item with no photo shows only **Add a photo** (members and managers);"
-msgstr "**Photos** ; un équipement sans photo montre seulement **Ajouter une photo** (membres et gestionnaires) ;"
+msgid "Under **More actions**: **Edit the item** ([item form](item-form.md)), the [QR label](qr-label.md), **Replace** ([form](item-replace.md), not for a retired item), **Report a problem** ([report form](report-form.md)) and **Prepare a claim file** ([logbook](logbook.md#claim-file))."
+msgstr "Sous **Autres actions** : **Modifier l'équipement** ([formulaire](item-form.md)), l'[étiquette QR](qr-label.md), **Remplacer** ([formulaire](item-replace.md), pas pour un équipement retiré), **Signaler un problème** ([formulaire de signalement](report-form.md)) et **Préparer un dossier sinistre** ([journal](logbook.md#claim-file))."
 
-msgid "**Papers**: the invoice, the manual, the warranty and any other file kept with the item, each with its type, its date and its size, oldest first (see [Papers](task-files.md)); **Add a paper** opens the form, and a member who may only read sees the block only when it holds something;"
-msgstr "**Papiers** : la facture, la notice, la garantie et tout autre fichier gardé avec l'équipement, chacun avec son type, sa date et sa taille, le plus ancien d'abord (voir [Papiers](task-files.md)) ; **Ajouter un papier** ouvre le formulaire, et un membre qui ne peut que lire ne voit le bloc que s'il contient quelque chose ;"
-
-msgid "**History**: what was done on the item, the most recent first (up to twenty entries), each with its date, its outcome and its real cost, under one line: the number of entries and the real cost they add up to. Once the oldest entry is a year old or more, the line adds the yearly average. It is the same real cost as in the [history of the tasks](history.md). An item that replaced another also lists what was done on the one it replaced, and an item that was replaced lists what was done up to the day it was retired."
-msgstr "**Historique** : ce qui a été fait sur l'équipement, le plus récent d'abord (vingt entrées au plus), chacune avec sa date, son issue et son coût réel, sous une ligne : le nombre d'entrées et le coût réel qu'elles totalisent. Dès que l'entrée la plus ancienne a un an ou plus, la ligne ajoute la moyenne par an. C'est le même coût réel que dans l'[historique des tâches](history.md). Un équipement qui en a remplacé un autre liste aussi ce qui a été fait sur celui qu'il remplace, et un équipement remplacé liste ce qui a été fait jusqu'au jour où il a été retiré."
-
-msgid "**Stock items** lists the stock items that fit the item: the name, the quantity in stock with its unit and the unit price when there is one; each opens the [stock item](stock-item.md). It is the same link as the **Compatible items** of the stock item, seen from the equipment. Members and managers have three actions there:"
-msgstr "**Articles** liste les articles du stock qui conviennent à l'équipement : le nom, la quantité en stock avec son unité et le prix unitaire quand il y en a un ; chacun ouvre l'[article](stock-item.md). C'est le même lien que les **Équipements compatibles** de l'article, vu depuis l'équipement. Les membres et les gestionnaires y ont trois actions :"
-
-msgid "**Link a stock item** opens a page with the search field of the home's stock items that are not linked yet (without JavaScript, the list itself); pick one or several, then **Link**."
-msgstr "**Lier un article** ouvre une page avec le champ de recherche des articles du logement pas encore liés (sans JavaScript, la liste elle-même) ; choisissez-en un ou plusieurs, puis **Lier**."
-
-msgid "**New stock item** opens the [form of a stock item](stock-item-form.md) with this item already chosen as compatible; once saved, you come back to the item."
-msgstr "**Nouvel article** ouvre le [formulaire d'un article](stock-item-form.md) avec cet élément déjà choisi comme compatible ; une fois enregistré, vous revenez à l'élément."
-
-msgid "**Remove**, under a stock item, takes the link away. The stock item, its quantity and its movements stay in the stock."
-msgstr "**Retirer**, sous un article, enlève le lien. L'article, sa quantité et ses mouvements restent dans le stock."
-
-msgid "View-only members see the section and none of the buttons."
-msgstr "Les membres en consultation voient la section et aucun des boutons."
-
-msgid "**QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it when there is none, for members who may write. View-only members see the label and print it. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this item; every member sees it, view-only members included. **Prepare a claim file** opens the [logbook](logbook.md#claim-file) on a claim file for this item alone; every member sees it too, and the example home has none."
-msgstr "**Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet élément ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. Les membres en consultation voient l'étiquette et l'impriment. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cet élément ; chaque membre le voit, membres en consultation compris. **Préparer un dossier sinistre** ouvre le [carnet](logbook.md#claim-file) sur un dossier sinistre de ce seul équipement ; chaque membre le voit aussi, et le logement d'exemple n'en a pas."
-
-msgid "**Delete the item** (in the edit form) asks for confirmation, then leads to the room of the item. The link at the top leads back to the screen the item was opened from, and to its room otherwise. Members and managers change the item; view-only members see it all and change nothing."
-msgstr "**Supprimer l'élément** (dans le formulaire de modification) demande confirmation, puis mène à la pièce de l'élément. Le lien du haut ramène à l'écran d'où l'élément a été ouvert, et à sa pièce sinon. Les membres et les gestionnaires modifient l'élément ; les membres en consultation voient tout et ne modifient rien."
-
-#~ msgid "**QR label** and **Report a problem** sit under the facts. **QR label** opens the [label](qr-label.md) of this item; **Make a QR label** makes it when there is none, for members who may write. **Report a problem** opens the [report form](report-form.md) with the **Where?** list already filled in with this item; every member sees it, read-only members included."
-#~ msgstr "**Étiquette QR** et **Signaler un problème** se trouvent sous les informations. **Étiquette QR** ouvre l'[étiquette](qr-label.md) de cet élément ; **Créer une étiquette QR** la crée quand il n'y en a pas, pour les membres qui peuvent écrire. **Signaler un problème** ouvre le [formulaire de signalement](report-form.md) avec la liste **Où ?** déjà remplie avec cet élément ; tous les membres le voient, lecteurs compris."
-
-#~ msgid "The maintenance log and the cost of ownership of an item arrive with the tasks: there is no tab for them yet."
-#~ msgstr "Le journal d'entretien et le coût de possession d'un élément arrivent avec les tâches : il n'y a pas encore d'onglet pour eux."
-
-#~ msgid "Below the card, in this order:"
-#~ msgstr "Sous la carte, dans cet ordre :"
-
+msgid "**Delete the item**, in the edit form, asks for confirmation, then leads to the room of the item."
+msgstr "**Supprimer l'équipement**, dans le formulaire de modification, demande confirmation, puis mène à la pièce de l'équipement."

@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Guides written for the people who live in the home.** The guides on tasks, notifications, the calendar, rooms, stock, QR labels, projects and the budget give short steps, without addresses or API details; the API facts are in the [API guide](../../../api/guide.md#where-the-data-of-each-guide-is). First start and Install follow what an administrator does, in order, and the phone page covers the three ways to use HouseCairn on a phone."
+msgstr "**Des guides écrits pour les personnes qui vivent dans le logement.** Les guides des tâches, des notifications, du calendrier, des pièces, du stock, des étiquettes QR, des projets et du budget donnent des étapes courtes, sans adresses ni détails d'API ; les faits d'API sont dans le [guide de l'API](../../../api/guide.md#where-the-data-of-each-guide-is). Premier démarrage et Installation suivent ce que fait un administrateur, dans l'ordre, et la page du téléphone couvre les trois façons d'utiliser HouseCairn sur un téléphone."

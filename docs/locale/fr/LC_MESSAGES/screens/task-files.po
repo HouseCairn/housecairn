@@ -21,20 +21,23 @@ msgstr ""
 msgid "Papers: photos and files of a task, of an item, of a time done"
 msgstr "Papiers : photos et fichiers d'une tâche, d'un équipement, d'une fois faite"
 
-msgid "A paper is a photo or a file kept with something: a task, a piece of equipment, or one time a task was done, as its proof. The papers of a task are shown on its [page](task.md). **Add photos or files** opens `/h/<home id>/tasks/<task id>/attachments/new/`, where several files can be chosen at once; from a phone, the chooser offers the camera. Files can also be joined when the task is added."
-msgstr "Un papier est une photo ou un fichier gardé avec quelque chose : une tâche, un équipement, ou une fois où une tâche a été faite, comme preuve. Les papiers d'une tâche s'affichent sur sa [page](task.md). **Ajouter des photos ou des fichiers** ouvre `/h/<home id>/tasks/<task id>/attachments/new/`, où l'on peut choisir plusieurs fichiers à la fois ; depuis un téléphone, le sélecteur propose l'appareil photo. Les fichiers peuvent aussi être joints à l'ajout de la tâche."
+msgid "A paper is a photo or a file kept with a task, a piece of equipment, a time a task was done (as its proof) or the home itself. Managers and Members add and delete; View only members see the list."
+msgstr "Un papier est une photo ou un fichier gardé avec une tâche, un équipement, une fois où une tâche a été faite (comme preuve) ou le logement lui-même. Les Gestionnaires et les Membres ajoutent et suppriment ; en Consultation, on voit la liste."
 
-msgid "**Type.** Each paper may say what it is: **Invoice**, **Manual**, **Warranty**, **Proof** or **Other**; the form does not require it, and a file of which nobody said has no label. The type changes nothing about what the file may be."
-msgstr "**Type.** Chaque papier peut dire ce qu'il est : **Facture**, **Notice**, **Garantie**, **Preuve** ou **Autre** ; le formulaire ne l'exige pas, et un fichier dont personne n'a rien dit n'a pas d'étiquette. Le type ne change rien à ce que le fichier peut être."
+msgid "**Add photos or files**, on a [task](task.md), takes several files at once; from a phone, the chooser offers the camera. Files can also be joined when the task is added."
+msgstr "**Ajouter des photos ou des fichiers**, sur une [tâche](task.md), prend plusieurs fichiers d'un coup ; depuis un téléphone, le sélecteur propose l'appareil photo. Des fichiers peuvent aussi être joints à l'ajout de la tâche."
 
-msgid "**Equipment.** On the [item](item.md) sheet, **Add a paper** opens `/h/<home id>/items/<item id>/papers/new/`, the same form. The papers are listed under **Papers**, each with its type, its date and its size. Deleting the item, or the room that holds it, erases its papers and their files."
-msgstr "**Équipement.** Sur la fiche de l'[équipement](item.md), **Ajouter un papier** ouvre `/h/<home id>/items/<item id>/papers/new/`, le même formulaire. Les papiers sont listés sous **Papiers**, chacun avec son type, sa date et sa taille. Supprimer l'équipement, ou la pièce qui le contient, efface ses papiers et leurs fichiers."
+msgid "**Add a paper**, on an [item](item.md) or on the [home](home.md), opens the same form. Papers of the home are a diagnostic report, a deed, an insurance policy."
+msgstr "**Ajouter un papier**, sur un [équipement](item.md) ou sur le [logement](home.md), ouvre le même formulaire. Les papiers du logement sont par exemple un rapport de diagnostic, un acte, un contrat d'assurance."
 
-msgid "**Proof of a time done.** The details of a time that is done (**Details** under a task [in its history](task.md)) end with **Attach a proof**, folded: it opens at `/h/<home id>/tasks/<task id>/occurrences/<occurrence id>/proof/new/`, with the type set to Proof. The proof is shown under that time in the history of the task, as **Proof: <name>**. Nothing makes a proof compulsory."
-msgstr "**Preuve d'une fois faite.** Le détail d'une fois faite (**Détails** sous une tâche, [dans son historique](task.md)) se termine par **Joindre une preuve**, replié : il ouvre `/h/<home id>/tasks/<task id>/occurrences/<occurrence id>/proof/new/`, avec le type réglé sur Preuve. La preuve s'affiche sous cette fois dans l'historique de la tâche, sous la forme **Preuve : <nom>**. Rien ne rend une preuve obligatoire."
+msgid "**Attach a proof**, in the **Details** of a time done, adds a file with the type Proof, shown under that time in the history as **Proof: <name>**. No proof is compulsory."
+msgstr "**Joindre une preuve**, dans les **Détails** d'une fois faite, ajoute un fichier de type Preuve, montré sous cette fois dans l'historique comme **Preuve : <nom>**. Aucune preuve n'est obligatoire."
 
-msgid "**The home.** A paper of the home itself (neither a task nor an item): a diagnostic report, a deed, an insurance policy. The [page of the home](home.md) lists them under **Papers**, and **Add a paper** there opens `/h/<home id>/papers/new/`, the same form. A person who may only read sees the list, and nothing when there is none."
-msgstr "**Le logement.** Un papier du logement lui-même (ni une tâche ni un équipement) : un rapport de diagnostic, un acte, un contrat d'assurance. La [page du logement](home.md#papers-of-the-home) les liste sous **Papiers**, et **Ajouter un papier** y ouvre `/h/<home id>/papers/new/`, le même formulaire. Une personne qui peut seulement lire voit la liste, et rien quand il n'y en a pas."
+msgid "**Type**: **Invoice**, **Manual**, **Warranty**, **Proof** or **Other**; optional, and it changes nothing about what the file may be."
+msgstr "**Type** : **Facture**, **Notice**, **Garantie**, **Preuve** ou **Autre** ; facultatif, et cela ne change rien à ce que le fichier peut être."
+
+msgid "**Delete**, next to a file, erases it from the disk. Deleting the task, the item or the room that holds it erases its papers too."
+msgstr "**Supprimer**, à côté d'un fichier, l'efface du disque. Supprimer la tâche, l'équipement ou la pièce qui le contient efface aussi ses papiers."
 
 msgid "Kind"
 msgstr "Type"
@@ -45,27 +48,14 @@ msgstr "Accepté"
 msgid "Images"
 msgstr "Images"
 
-msgid "JPEG, PNG and WebP, treated like the [photos of a room](photo-form.md): the location and the other information stored in the file are removed, a large image is reduced, a thumbnail is made."
-msgstr "JPEG, PNG et WebP, traités comme les [photos d'une pièce](photo-form.md) : la position et les autres informations stockées dans le fichier sont supprimées, une grande image est réduite, une miniature est créée."
+msgid "JPEG, PNG and WebP: location and other information in the file are removed, a large image is reduced."
+msgstr "JPEG, PNG et WebP : la position et les autres informations du fichier sont retirées, une grande image est réduite."
 
 msgid "Documents"
 msgstr "Documents"
 
-msgid "PDF, plain text (UTF-8), Word (`.docx`), Excel (`.xlsx`) and OpenDocument text and spreadsheet (`.odt`, `.ods`)."
-msgstr "PDF, texte brut (UTF-8), Word (`.docx`), Excel (`.xlsx`) et texte ou tableur OpenDocument (`.odt`, `.ods`)."
+msgid "PDF, plain text (UTF-8), Word (`.docx`), Excel (`.xlsx`), OpenDocument (`.odt`, `.ods`)."
+msgstr "PDF, texte brut (UTF-8), Word (`.docx`), Excel (`.xlsx`), OpenDocument (`.odt`, `.ods`)."
 
-msgid "HouseCairn checks the content of each file, not its name or the type your browser announces: anything else is refused with the file named. Documents are stored as they are and only ever sent back as a download, so a document cannot run in your browser. The default limit is 10 MB per file, the one of `HOUSECAIRN_PHOTO_MAX_BYTES` (see [Rooms and items](../guides/rooms-and-items.md)), and a task, a piece of equipment and the home each hold 30 papers at most. The name you see is the name of the file, cleaned of any folder and special character."
-msgstr "HouseCairn vérifie le contenu de chaque fichier, pas son nom ni le type annoncé par votre navigateur : tout le reste est refusé, avec le fichier nommé. Les documents sont conservés tels quels et ne sont renvoyés qu'en téléchargement, si bien qu'un document ne peut pas s'exécuter dans votre navigateur. La limite par défaut est de 10 Mo par fichier, celle de `HOUSECAIRN_PHOTO_MAX_BYTES` (voir [Pièces et éléments](../guides/rooms-and-items.md)), et une tâche, un équipement et le logement contiennent chacun 30 papiers au plus. Le nom affiché est celui du fichier, débarrassé de tout dossier et de tout caractère spécial."
-
-msgid "A file opens at `/h/<home id>/task-files/<file id>/` for the members of the home only. **Delete** next to a file removes it from the screens and the API and erases the file from the disk; deleting the task does the same for all its files. The files are part of the [export of the home](../administration/data.md) and go with the home when it is deleted."
-msgstr "Un fichier s'ouvre sur `/h/<home id>/task-files/<file id>/`, pour les seuls membres du logement. **Supprimer** à côté d'un fichier le retire des écrans et de l'API et efface le fichier du disque ; supprimer la tâche fait de même pour tous ses fichiers. Les fichiers font partie de l'[export du logement](../administration/data.md) et partent avec le logement quand il est supprimé."
-
-#~ msgid "Photos and files of a task"
-#~ msgstr "Photos et fichiers d'une tâche"
-
-#~ msgid "A paper of the home itself (neither a task nor an item) exists in the API and the export; the sheet of the home will show it."
-#~ msgstr "Un papier du logement lui-même (ni une tâche ni un équipement) existe dans l'API et l'export ; la fiche du logement l'affichera."
-
-#~ msgid "**The home.** A paper of the home itself (neither a task nor an item): a diagnostic report, a deed, an insurance policy. The [page of the home](home.md#papers-of-the-home) lists them under **Papers**, and **Add a paper** there opens `/h/<home id>/papers/new/`, the same form. A person who may only read sees the list, and nothing when there is none."
-#~ msgstr ""
-
+msgid "Each file is checked by its content, not its name; anything else is refused with the file named. A document is only sent back as a download. The limit is 10 MB per file by default (see [Rooms and items](../guides/rooms-and-items.md)), and a task, a piece of equipment and the home each hold 30 papers at most. Only members of the home open a file. The papers are part of the [export of the home](../administration/data.md)."
+msgstr "Chaque fichier est vérifié sur son contenu, pas sur son nom ; tout autre fichier est refusé, avec son nom. Un document n'est renvoyé qu'en téléchargement. La limite est de 10 Mo par fichier par défaut (voir [Pièces et équipements](../guides/rooms-and-items.md)), et une tâche, un équipement et le logement contiennent chacun 30 papiers au plus. Seuls les membres du logement ouvrent un fichier. Les papiers font partie de l'[export du logement](../administration/data.md)."

@@ -1,6 +1,7 @@
 # Getting started
 
-Install HouseCairn with Docker Compose, then create the first administrator, install the application on your phone and follow the guide.
+Install HouseCairn with Docker Compose, then create the first administrator and your home.
+After that, use it on your phone and follow the guide.
 
 ```{toctree}
 :maxdepth: 1

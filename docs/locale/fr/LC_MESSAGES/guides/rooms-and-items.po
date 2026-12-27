@@ -16,62 +16,55 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Rooms and items"
-msgstr "Pièces et éléments"
+msgstr "Pièces et équipements"
 
-msgid "A home has rooms; a room has its equipment (boiler, smoke detector, oven) and surfaces (the north wall, the floor) to look after. This guide shows how to describe them. Every field is optional except the name, so you can start with a name and complete the rest when you have the document in hand."
-msgstr "Un logement a des pièces ; une pièce a ses équipements (chaudière, détecteur de fumée, four) et ses revêtements (le mur nord, le sol) à entretenir. Ce guide montre comment les décrire. Tous les champs sont facultatifs sauf le nom : on peut commencer par un nom et compléter le reste quand on a le document sous la main."
+msgid "A home has rooms. A room has its equipment (boiler, smoke detector, oven) and surfaces (the north wall, the floor) to look after. Every field is optional except the name: start with a name and complete the rest when you have the document in hand."
+msgstr "Un logement a des pièces. Une pièce a ses équipements (chaudière, détecteur de fumée, four) et ses revêtements (le mur nord, le sol) à entretenir. Tous les champs sont facultatifs sauf le nom : commencez par un nom et complétez le reste quand vous avez le document sous la main."
 
 msgid "Add the rooms"
 msgstr "Ajouter les pièces"
 
-msgid "Open **Rooms** in the navigation, then **Add a room**. Give it a name and, if you like, a type. Use **Change the order** on the list to put the rooms in the order you want, for example the way you walk through the house. An area such as the garden or the cellar is a room like any other."
-msgstr "Ouvrez **Pièces** dans la navigation, puis **Ajouter une pièce**. Donnez-lui un nom et, si vous le souhaitez, un type. **Changer l'ordre** sur la liste place les pièces dans l'ordre voulu, par exemple celui du parcours dans la maison. Un espace comme le jardin ou la cave est une pièce comme une autre."
+msgid "Open **Rooms** in the navigation, then **Add a room**. Give it a name and, if you like, a type. Use **Change the order** to put the rooms in the order you want, for example the way you walk through the house. A garden or a cellar is a room like any other."
+msgstr "Ouvrez **Pièces** dans la navigation, puis **Ajouter une pièce**. Donnez-lui un nom et, si vous le souhaitez, un type. **Changer l'ordre** place les pièces dans l'ordre voulu, par exemple celui du parcours dans la maison. Un jardin ou une cave est une pièce comme une autre."
 
 msgid "Write down the room memory"
 msgstr "Noter la mémoire de la pièce"
 
-msgid "On the page of a room, **Edit paint and coverings** keeps what you would otherwise search for later: the paint (colour, brand, reference, batch and the tin left over, chosen from the [stock](stock.md), whose quantity and place are then shown), the floor and wall coverings, and free notes. Take photos before closing a wall or a duct and add them with the category **Behind the walls**: in ten years, they tell where the cables run and where not to drill. The photos of a room are one list, and the chips above it keep one category."
-msgstr "Sur la page d'une pièce, **Modifier peintures et revêtements** garde ce que vous chercheriez sinon plus tard : la peinture (couleur, marque, référence, lot et le pot restant, choisi dans le [matériel](stock.md), dont la quantité et l'emplacement sont alors affichés), les revêtements de sol et de mur, et des notes libres. Prenez des photos avant de fermer un mur ou une gaine et ajoutez-les avec la catégorie **Derrière les murs** : dans dix ans, elles diront où passent les câbles et où ne pas percer. Les photos d'une pièce forment une seule liste, et les pastilles au-dessus gardent une catégorie."
+msgid "On the page of a room, **Edit paint and coverings** keeps what you would otherwise search for later: the paint (colour, brand, reference, batch and the tin left over, chosen from the [stock](stock.md), whose quantity and place are then shown), the floor and wall coverings, and free notes. Take photos before closing a wall or a duct and add them with the category **Behind the walls**: in ten years, they tell where the cables run and where not to drill."
+msgstr "Sur la page d'une pièce, **Modifier peintures et revêtements** garde ce que vous chercheriez sinon plus tard : la peinture (couleur, marque, référence, lot et le pot restant, choisi dans le [stock](stock.md), dont la quantité et l'emplacement sont alors affichés), les revêtements de sol et de mur, et des notes libres. Prenez des photos avant de fermer un mur ou une gaine et ajoutez-les avec la catégorie **Derrière les murs** : dans dix ans, elles diront où passent les câbles et où ne pas percer."
 
 msgid "Add the items"
-msgstr "Ajouter les éléments"
+msgstr "Ajouter les équipements"
 
-msgid "**Add an item** on the page of a room. Note the brand, the model, the serial number, the purchase and installation dates, the warranty, the maintenance contract (who services it, chosen among the contractors of the home or added on the spot, and its number) and a link to it, and any link worth keeping, such as the manual online. The item page shows a label that tells whether the warranty is still running."
-msgstr "**Ajouter un élément** sur la page d'une pièce. Notez la marque, le modèle, le numéro de série, les dates d'achat et de pose, la garantie, le contrat d'entretien (qui l'assure, choisi parmi les intervenants du logement ou ajouté sur place, et son numéro) et un lien vers celui-ci, et tout lien qui mérite d'être gardé, comme la notice en ligne. La page de l'élément affiche une étiquette qui indique si la garantie court encore."
+msgid "**Add an item** on the page of a room. Note the brand, the model, the serial number, the purchase and installation dates, the warranty, the maintenance contract (who services it, chosen among the contractors of the home or added on the spot, and its number), and any link worth keeping, such as the manual online. The page of the item shows a label that tells whether the warranty is still running."
+msgstr "**Ajouter un équipement** sur la page d'une pièce. Notez la marque, le modèle, le numéro de série, les dates d'achat et de pose, la garantie, le contrat d'entretien (qui l'assure, choisi parmi les intervenants du logement ou ajouté sur place, et son numéro), et tout lien qui mérite d'être gardé, comme la notice en ligne. La page de l'équipement affiche une étiquette qui indique si la garantie court encore."
 
-msgid "The **manufacturer's warranty** is apart from the maintenance contract: its duration, in months or years, who gives it (the manufacturer or the shop, with its name) and the day it starts, the purchase date when you leave it empty. Housecairn works out the day it ends and shows it; an item noted before with only an end date keeps that date. **Warranties ending soon**, on [My home](../screens/my-home.md), lists the items whose warranty ends within 60 days."
-msgstr "La **garantie constructeur** est distincte du contrat d'entretien : sa durée, en mois ou en années, qui la donne (le fabricant ou le magasin, avec son nom) et le jour où elle commence, la date d'achat si vous le laissez vide. Housecairn calcule le jour où elle se termine et l'affiche ; un élément noté avant avec seulement une date de fin garde cette date. **Garanties qui finissent**, sur [Ma maison](../screens/my-home.md), liste les éléments dont la garantie se termine dans les 60 jours."
+msgid "The **manufacturer's warranty** is apart from the maintenance contract. Give its duration, in months or years, who gives it (the manufacturer or the shop) and the day it starts (the purchase date if empty). HouseCairn works out the day it ends. **Warranties ending soon**, on [My home](../screens/my-home.md), lists the items whose warranty ends within 60 days."
+msgstr "La **garantie constructeur** est distincte du contrat d'entretien. Indiquez sa durée, en mois ou en années, qui la donne (le fabricant ou le magasin) et le jour où elle commence (la date d'achat si vous laissez vide). HouseCairn calcule le jour où elle se termine. **Garanties qui finissent**, sur [Ma maison](../screens/my-home.md), liste les équipements dont la garantie se termine dans les 60 jours."
 
 msgid "If you put an item in the wrong room, edit it and choose another room: the item moves with its photos."
-msgstr "Si un élément est dans la mauvaise pièce, modifiez-le et choisissez une autre pièce : l'élément se déplace avec ses photos."
+msgstr "Si un équipement est dans la mauvaise pièce, modifiez-le et choisissez une autre pièce : l'équipement se déplace avec ses photos."
 
 msgid "Scan a barcode"
 msgstr "Scanner un code-barres"
 
-msgid "The **barcode (EAN)** field takes the 8 to 14 digits printed under the bars. Type them, or press **Scan** next to the field to read them with the camera of the phone or the computer. The code is checked (its last digit is a check digit): a code read wrong is refused. The search of the list of items finds a record by its code too, with or without its spaces."
-msgstr "Le champ **code-barres (EAN)** prend les 8 à 14 chiffres imprimés sous les barres. Saisissez-les, ou touchez **Scanner** à côté du champ pour les lire avec la caméra du téléphone ou de l'ordinateur. Le code est vérifié (son dernier chiffre est une clé de contrôle) : un code mal lu est refusé. La recherche de la liste des éléments trouve aussi une fiche par son code, avec ou sans ses espaces."
+msgid "The **barcode (EAN)** field takes the 8 to 14 digits printed under the bars. Type them, or press **Scan** to read them with the camera. The last digit is a check digit: a code read wrong is refused. The search of the list also finds an item by its code."
+msgstr "Le champ **code-barres (EAN)** prend les 8 à 14 chiffres imprimés sous les barres. Saisissez-les, ou touchez **Scanner** pour les lire avec la caméra. Le dernier chiffre est une clé de contrôle : un code mal lu est refusé. La recherche de la liste trouve aussi un équipement par son code."
 
-msgid "If the administrator of the server turned on the [barcode lookup](../administration/barcodes.md), a scanned code shows what the open databases know of the product: name, brand, category, and sometimes a photo. **Use these values** fills only the fields that are still empty; nothing is saved until you save the form. Tick **Keep this photo** to add the photo of the product to an item that has no photo yet: it is shown with its source, its author and its licence (CC BY-SA 3.0), as that licence asks."
-msgstr "Si l'administrateur du serveur a activé la [recherche par code-barres](../administration/barcodes.md), un code scanné montre ce que les bases ouvertes savent du produit : nom, marque, catégorie, et parfois une photo. **Utiliser ces valeurs** remplit seulement les champs encore vides ; rien n'est enregistré avant que vous enregistriez le formulaire. Cochez **Garder cette photo** pour ajouter la photo du produit à un élément qui n'a pas encore de photo : elle est affichée avec sa source, son auteur et sa licence (CC BY-SA 3.0), comme cette licence le demande."
+msgid "If the administrator turned on the [barcode lookup](../administration/barcodes.md), a scanned code shows what open databases know of the product: name, brand, category, sometimes a photo. **Use these values** fills only the empty fields; nothing is saved until you save the form. Tick **Keep this photo** to add it to an item that has no photo. It is shown with its source, author and licence (CC BY-SA 3.0)."
+msgstr "Si l'administrateur a activé la [recherche par code-barres](../administration/barcodes.md), un code scanné montre ce que les bases ouvertes savent du produit : nom, marque, catégorie, parfois une photo. **Utiliser ces valeurs** remplit seulement les champs encore vides ; rien n'est enregistré avant que vous enregistriez le formulaire. Cochez **Garder cette photo** pour l'ajouter à un équipement qui n'a pas de photo. Elle est affichée avec sa source, son auteur et sa licence (CC BY-SA 3.0)."
 
 msgid "Add photos"
 msgstr "Ajouter des photos"
 
-msgid "Photos can be added to a room or to an item, from a phone or a computer. HouseCairn keeps the picture and nothing else: the location, the date and every other piece of information hidden in the file are removed, and a large picture is reduced to 2,560 pixels on its longest side. Only JPEG, PNG and WebP are accepted. HEIC pictures, which some phones save by default, are not accepted: set the camera to its most compatible format (JPEG) or convert them first."
-msgstr "On peut ajouter des photos à une pièce ou à un élément, depuis un téléphone ou un ordinateur. HouseCairn garde l'image et rien d'autre : la position, la date et toute autre information cachée dans le fichier sont supprimées, et une grande image est réduite à 2 560 pixels sur son plus grand côté. Seuls JPEG, PNG et WebP sont acceptés. Les images HEIC, que certains téléphones enregistrent par défaut, ne le sont pas : réglez l'appareil photo sur son format le plus compatible (JPEG) ou convertissez-les d'abord."
-
-msgid "The default limit is 10 MB per photo. The administrator changes it with the `HOUSECAIRN_PHOTO_MAX_BYTES` environment variable, in bytes, between 10,240 (10 KB) and 104,857,600 (100 MB). A reverse proxy in front of HouseCairn may have its own, lower limit on the size of a request: raise it as well. Photos are stored in the data volume, in `media/photos/`, and are included in the backup of that volume (see [Data and backups](../administration/backup.md))."
-msgstr "La limite par défaut est de 10 Mo par photo. L'administrateur la modifie avec la variable d'environnement `HOUSECAIRN_PHOTO_MAX_BYTES`, en octets, entre 10 240 (10 Ko) et 104 857 600 (100 Mo). Un reverse proxy placé devant HouseCairn peut avoir sa propre limite, plus basse, sur la taille d'une requête : relevez-la aussi. Les photos sont stockées dans le volume de données, dans `media/photos/`, et sont comprises dans la sauvegarde de ce volume (voir [Données et sauvegardes](../administration/backup.md))."
+msgid "Add photos to a room or an item, from a phone or a computer. Only JPEG, PNG and WebP are accepted. HEIC pictures, which some phones save by default, are not: set the camera to its most compatible format (JPEG) or convert them first. A large picture is reduced to 2,560 pixels on its longest side. HouseCairn keeps the picture and nothing else: the location, the date and other hidden information are removed. The default limit is 10 MB per photo."
+msgstr "Ajoutez des photos à une pièce ou à un équipement, depuis un téléphone ou un ordinateur. Seuls les formats JPEG, PNG et WebP sont acceptés. Les images HEIC, que certains téléphones enregistrent par défaut, ne le sont pas : réglez l'appareil photo sur son format le plus compatible (JPEG) ou convertissez-les d'abord. Une grande image est réduite à 2 560 pixels sur son plus grand côté. HouseCairn garde l'image et rien d'autre : la position, la date et les autres informations cachées sont supprimées. La limite par défaut est de 10 Mo par photo."
 
 msgid "Search and share"
 msgstr "Rechercher et partager"
 
-msgid "The search field of the room list finds a room or an item by its name. Everyone in the home sees the same rooms; view-only members see everything and change nothing. The address of a room or of an item never changes, whatever you rename or move, and opens only for signed-in members of the home."
-msgstr "Le champ de recherche de la liste des pièces trouve une pièce ou un élément par son nom. Tout le monde dans le logement voit les mêmes pièces ; les membres en consultation voient tout et ne modifient rien. L'adresse d'une pièce ou d'un élément ne change jamais, quoi qu'on renomme ou déplace, et ne s'ouvre que pour les membres connectés du logement."
-
-msgid "The same data is available to scripts and integrations through the [API](../api/index.md): rooms, items and photos, with the `read` and `write` scopes of an API token."
-msgstr "Les mêmes données sont accessibles aux scripts et aux intégrations par l'[API](../api/index.md) : pièces, éléments et photos, avec les portées `read` et `write` d'un jeton d'API."
-
+msgid "The search field of the room list finds a room or an item by its name. Everyone in the home sees the same rooms. View only members see everything and change nothing."
+msgstr "Le champ de recherche de la liste des pièces trouve une pièce ou un équipement par son nom. Tout le monde dans le logement voit les mêmes pièces. Les membres en consultation voient tout et ne modifient rien."

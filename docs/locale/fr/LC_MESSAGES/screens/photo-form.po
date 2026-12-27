@@ -21,11 +21,8 @@ msgstr ""
 msgid "Add a photo"
 msgstr "Ajouter une photo"
 
-msgid "The form to add a photo of a room, at `/h/<home id>/rooms/<room id>/photos/new/`, or of an item, at `/h/<home id>/items/<item id>/photos/new/`. From a phone, the file field offers the camera and the gallery."
-msgstr "Le formulaire pour ajouter une photo d'une pièce, sur `/h/<home id>/rooms/<room id>/photos/new/`, ou d'un élément, sur `/h/<home id>/items/<item id>/photos/new/`. Depuis un téléphone, le champ de fichier propose l'appareil photo et la galerie."
-
-msgid "The link at the top names the room or the item, or the screen the form was opened from, and the form once sent leads back there."
-msgstr "Le lien du haut nomme la pièce ou l'élément, ou l'écran d'où le formulaire a été ouvert, et le formulaire une fois envoyé y ramène."
+msgid "The form to add a photo of a room or of an item. Managers and Members only. From a phone, the file field offers the camera and the gallery. The form once sent leads back to the room or the item."
+msgstr "Le formulaire pour ajouter une photo d'une pièce ou d'un équipement. Gestionnaires et Membres seulement. Depuis un téléphone, le champ de fichier propose l'appareil photo et la galerie. Une fois envoyé, le formulaire ramène à la pièce ou à l'équipement."
 
 msgid "Field"
 msgstr "Champ"
@@ -37,7 +34,7 @@ msgid "Photo"
 msgstr "Photo"
 
 msgid "A JPEG, PNG or WebP image, 10 MB at most by default (see [Rooms and items](../guides/rooms-and-items.md))."
-msgstr "Une image JPEG, PNG ou WebP, 10 Mo au plus par défaut (voir [Pièces et éléments](../guides/rooms-and-items.md))."
+msgstr "Une image JPEG, PNG ou WebP, 10 Mo au plus par défaut (voir [Pièces et équipements](../guides/rooms-and-items.md))."
 
 msgid "Caption"
 msgstr "Légende"
@@ -48,15 +45,8 @@ msgstr "Facultative, 200 caractères au plus."
 msgid "Category"
 msgstr "Catégorie"
 
-msgid "**General** (the default), **Behind the walls** (pipes and cables photographed before the wall is closed, to know where not to drill), **Before the work**, **After the work** or **Other** (say what it is in the caption)."
-msgstr "**Général** (par défaut), **Derrière les murs** (tuyaux et câbles photographiés avant la fermeture du mur, pour savoir où ne pas percer), **Avant les travaux**, **Après les travaux** ou **Autre** (précisez de quoi il s'agit dans la légende)."
+msgid "**General** (the default), **Behind the walls**, **Before the work**, **After the work** or **Other**."
+msgstr "**Général** (par défaut), **Derrière les murs**, **Avant les travaux**, **Après les travaux** ou **Autre**."
 
-msgid "HouseCairn checks the content of the file, not its name or the type your browser announces. It then writes the image again: the location and every other information stored in the file (camera, date, comments) are removed, a photo taken in portrait is turned upright and an image over 2,560 pixels is reduced. A room or an item holds 30 photos at most."
-msgstr "HouseCairn vérifie le contenu du fichier, pas son nom ni le type annoncé par votre navigateur. Il écrit ensuite l'image à nouveau : la position et toutes les autres informations stockées dans le fichier (appareil, date, commentaires) sont supprimées, une photo prise en portrait est redressée et une image de plus de 2 560 pixels est réduite. Une pièce ou un élément contient 30 photos au plus."
-
-msgid "A photo opens at `/h/<home id>/photos/<photo id>/` and its thumbnail at `/h/<home id>/photos/<photo id>/thumbnail/`, for the members of the home only. **Delete** under a thumbnail removes the photo from the screens and the API."
-msgstr "Une photo s'ouvre sur `/h/<home id>/photos/<photo id>/` et sa miniature sur `/h/<home id>/photos/<photo id>/thumbnail/`, pour les membres du logement seulement. **Supprimer** sous une miniature retire la photo des écrans et de l'API."
-
-#~ msgid "\"Photo\", or \"Open walls\" for a photo taken before closing a wall."
-#~ msgstr "« Photo », ou « Murs ouverts » pour une photo prise avant de fermer un mur."
-
+msgid "HouseCairn checks the content of the file, not its name. It then writes the image again: the location and every other piece of information stored in the file are removed, a photo taken in portrait is turned upright and an image over 2,560 pixels is reduced. A room or an item holds 30 photos at most. Only members of the home open a photo. **Delete**, under a thumbnail, takes the photo off the screens; its file is erased when deleted records are purged."
+msgstr "HouseCairn vérifie le contenu du fichier, pas son nom. Il réécrit ensuite l'image : la position et toute autre information stockée dans le fichier sont retirées, une photo prise en portrait est remise droite et une image de plus de 2 560 pixels est réduite. Une pièce ou un équipement contient 30 photos au plus. Seuls les membres du logement ouvrent une photo. **Supprimer**, sous une vignette, retire la photo des écrans ; son fichier est effacé à la purge des enregistrements supprimés."

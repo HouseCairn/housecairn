@@ -21,8 +21,8 @@ msgstr ""
 msgid "Replace an item"
 msgstr "Remplacer un équipement"
 
-msgid "The form that replaces an item by a new one, at `/h/<home id>/items/<item id>/replace/`, opened by **Replace** on the [sheet of the item](item.md). Members and managers only; an item already retired cannot be replaced again."
-msgstr "Le formulaire qui remplace un équipement par un nouveau, sur `/h/<home id>/items/<item id>/replace/`, ouvert par **Remplacer** sur la [page de l'équipement](item.md). Membres et gestionnaires seulement ; un équipement déjà retiré ne peut pas être remplacé de nouveau."
+msgid "Replaces an item by a new one: **Replace** on the [sheet of the item](item.md). Managers and Members only; an item already retired cannot be replaced again."
+msgstr "Remplace un équipement par un nouveau : **Remplacer** sur la [fiche de l'équipement](item.md). Gestionnaires et Membres seulement ; un équipement déjà retiré ne peut pas être remplacé de nouveau."
 
 msgid "Field"
 msgstr "Champ"
@@ -39,8 +39,8 @@ msgstr "Obligatoire, 120 caractères au plus."
 msgid "Brand, model"
 msgstr "Marque, modèle"
 
-msgid "Free text, 120 characters at most each. The brands already entered are suggested."
-msgstr "Texte libre, 120 caractères au plus chacun. Les marques déjà saisies sont suggérées."
+msgid "Free text, 120 characters at most each."
+msgstr "Texte libre, 120 caractères au plus chacun."
 
 msgid "Purchased on"
 msgstr "Acheté le"
@@ -54,9 +54,5 @@ msgstr "Ancien équipement retiré le"
 msgid "The day the old item stops being used; today when empty."
 msgstr "Le jour où l'ancien équipement cesse d'être utilisé ; aujourd'hui si vide."
 
-msgid "**Replace** makes the new item in the same room and of the same type, moves to it the tasks of the old item that still have something to do, retires the old item and links the two, then opens the sheet of the new item. What was done on the old item stays on its sheet and shows in the history of the new one. Its photos, its stock items and its QR label stay with the old item."
-msgstr "**Remplacer** crée le nouvel équipement dans la même pièce et du même type, lui passe les tâches de l'ancien qui ont encore quelque chose à faire, retire l'ancien et relie les deux, puis ouvre la page du nouvel équipement. Ce qui a été fait sur l'ancien reste sur sa page et apparaît dans l'historique du nouveau. Ses photos, ses articles de stock et son étiquette QR restent avec l'ancien."
-
-msgid "Price, place of purchase and warranty of the new item are filled in on its [form](item-form.md)."
-msgstr "Le prix, le lieu d'achat et la garantie du nouvel équipement se renseignent dans son [formulaire](item-form.md)."
-
+msgid "**Replace** makes the new item in the same room and of the same type, moves to it the tasks of the old item that still have something to do, retires the old item and links the two. What was done on the old item stays on its sheet and shows in the history of the new one. Its photos, stock items and QR label stay with the old item. Price, place of purchase and warranty of the new item are filled in on its [form](item-form.md)."
+msgstr "**Remplacer** crée le nouvel équipement dans la même pièce et du même genre, lui transfère les tâches de l'ancien qui ont encore quelque chose à faire, retire l'ancien et relie les deux. Ce qui a été fait sur l'ancien reste sur sa fiche et apparaît dans l'historique du nouveau. Ses photos, ses articles et son étiquette QR restent avec l'ancien. Prix, lieu d'achat et garantie du nouveau se remplissent sur son [formulaire](item-form.md)."

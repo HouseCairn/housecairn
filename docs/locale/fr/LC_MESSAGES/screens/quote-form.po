@@ -21,11 +21,11 @@ msgstr ""
 msgid "Quote form"
 msgstr "Formulaire de devis"
 
-msgid "Adds a quote to a [project](project.md) (`/h/<home id>/projects/<project id>/quotes/new/`) or changes one (`/h/<home id>/projects/quotes/<quote id>/edit/`)."
-msgstr "Ajoute un devis à un [projet](project.md) (`/h/<id du logement>/projects/<id du projet>/quotes/new/`) ou en modifie un (`/h/<id du logement>/projects/quotes/<id du devis>/edit/`)."
+msgid "Adds a quote to a [project](project.md) or changes one. Managers and Members only."
+msgstr "Ajoute un devis à un [projet](project.md) ou en modifie un. Gestionnaires et Membres seulement."
 
-msgid "**Contractor** is one field: pick a contractor of the home from the suggestions, or type a new name, which joins the [contractors](contractors.md) when you save. Case does not matter; empty means nobody."
-msgstr "**Intervenant** est un seul champ : choisissez un intervenant du logement dans les suggestions, ou saisissez un nouveau nom, qui rejoint les [intervenants](contractors.md) à l'enregistrement. La casse n'a pas d'importance ; vide, cela veut dire personne."
+msgid "**Contractor**: pick a contractor of the home from the suggestions, or type a new name, which joins the [contractors](contractors.md) when you save. Empty means nobody."
+msgstr "**Intervenant** : choisissez un intervenant du logement parmi les suggestions, ou tapez un nouveau nom, qui rejoint les [intervenants](contractors.md) à l'enregistrement. Vide, cela veut dire personne."
 
 msgid "**Amount** is in the currency of the home, from 0 to 9999999999.99 ([how to type one](../guides/amounts.md))."
 msgstr "**Montant** est dans la devise du logement, de 0 à 9999999999.99 ([comment en saisir un](../guides/amounts.md))."
@@ -33,30 +33,17 @@ msgstr "**Montant** est dans la devise du logement, de 0 à 9999999999.99 ([comm
 msgid "**Date** and **Valid until** are optional; the validity cannot end before the date."
 msgstr "**Date** et **Valable jusqu'au** sont facultatives ; la validité ne peut pas finir avant la date."
 
-msgid "**Status** is requested, received, accepted or rejected. An accepted quote is **committed on** a budget line of the project, which you choose; with any other status the line is left empty."
-msgstr "**Statut** est demandé, reçu, accepté ou refusé. Un devis accepté est **engagé sur** une ligne de budget du projet, que vous choisissez ; avec tout autre statut, la ligne reste vide."
+msgid "**Status** is requested, received, accepted or rejected. An accepted quote is **committed on** a budget line of the project, which you choose; with any other status the line stays empty."
+msgstr "**Statut** est demandé, reçu, accepté ou refusé. Un devis accepté est **engagé sur** un poste du projet, que vous choisissez ; avec tout autre statut, le poste reste vide."
 
-msgid "**File of the quote** takes an image, or a PDF, text, Word, Excel or OpenDocument file, checked by its content (up to 5 files for a quote). **Delete** removes one."
-msgstr "**Fichier du devis** prend une image, ou un fichier PDF, texte, Word, Excel ou OpenDocument, vérifié d'après son contenu (5 fichiers au plus par devis). **Supprimer** en retire un."
+msgid "**File of the quote** takes an image, or a PDF, text, Word, Excel or OpenDocument file, up to 5 files for a quote. **Delete** removes one."
+msgstr "**Fichier du devis** prend une image, ou un fichier PDF, texte, Word, Excel ou OpenDocument, jusqu'à 5 fichiers par devis. **Supprimer** en retire un."
 
 msgid "**Document in Paperless-ngx** notes the number of the document and its link; the project shows the link with the quote."
 msgstr "**Document dans Paperless-ngx** note le numéro du document et son lien ; le projet affiche le lien avec le devis."
 
-msgid "**Delete the quote** asks for confirmation and releases what it committed."
-msgstr "**Supprimer le devis** demande confirmation et libère ce qu'il engageait."
+msgid "**Delete the quote** asks for confirmation and releases what it committed. **Cancel** and the form once sent lead back to the screen it was opened from, usually the project."
+msgstr "**Supprimer le devis** demande confirmation et libère ce qu'il avait engagé. **Annuler** et le formulaire une fois envoyé ramènent à l'écran d'où il a été ouvert, le plus souvent le projet."
 
-msgid "The link at the top and **Cancel** lead back to the screen the form was opened from, usually the project, and so does the form once sent."
-msgstr "Le lien du haut et **Annuler** ramènent à l'écran d'où le formulaire a été ouvert, en général le projet, tout comme le formulaire une fois envoyé."
-
-msgid "Opened from the guide"
-msgstr "Ouvert depuis le guide"
-
-msgid "A step of the [guide](guide-scenario.md) opens this form in the example home, filled in from its address by **Fill in for me** with the values of the example (the contractor, the amount, the dates, the status and the budget line of a quote). The form shows them and saves nothing until you press its button; each value is checked by its field first, and one the field refuses (a choice that does not exist, a line of another project, a text too long) is left out, as if you had not typed it. Saved, the form comes back to the guide."
-msgstr "Une étape du [guide](guide-scenario.md) ouvre ce formulaire dans le logement d'exemple, rempli depuis son adresse par **Remplir pour moi** avec les valeurs de l'exemple (l'artisan, le montant, les dates, le statut et la ligne de budget d'un devis). Le formulaire les affiche et n'enregistre rien tant que vous n'appuyez pas sur son bouton ; chaque valeur est d'abord vérifiée par son champ, et une valeur que le champ refuse (un choix qui n'existe pas, une ligne d'un autre projet, un texte trop long) est laissée de côté, comme si vous ne l'aviez pas saisie. Une fois enregistré, le formulaire revient au guide."
-
-#~ msgid "**Amount** is in the currency of the home, from 0 to 9,999,999,999.99."
-#~ msgstr "**Montant** est dans la devise du logement, de 0 à 9 999 999 999,99."
-
-#~ msgid "**Document in Paperless-ngx** keeps a document number and a link for a later connection: nothing reads them yet."
-#~ msgstr "**Document dans Paperless-ngx** garde un numéro de document et un lien pour une connexion ultérieure : rien ne les lit encore."
-
+msgid "A step of the [guide](guide-scenario.md) can open this form filled in with an example."
+msgstr "Une étape du [guide](guide-scenario.md) peut ouvrir ce formulaire rempli avec un exemple."

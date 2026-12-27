@@ -21,8 +21,8 @@ msgstr ""
 msgid "Paint and coverings"
 msgstr "Peintures et revêtements"
 
-msgid "What you can no longer see once the work is finished, at `/h/<home id>/rooms/<room id>/memory/`: the paint, the floor and wall coverings, and what runs behind the walls. It is there to find it again when a wall needs touching up or a floor replacing. Every field is optional; the colour, the coverings and the notes show an example in the field."
-msgstr "Ce qu'on ne voit plus une fois les travaux finis, sur `/h/<home id>/rooms/<room id>/memory/` : la peinture, les revêtements de sol et de murs, et ce qui passe derrière les murs. Elle sert à le retrouver quand un mur a besoin de retouches ou un sol d'être remplacé. Tous les champs sont facultatifs ; la couleur, les revêtements et les notes montrent un exemple dans le champ."
+msgid "What you can no longer see once the work is finished: the paint, the floor and wall coverings, and what runs behind the walls, to find it again when a wall needs touching up or a floor replacing. Managers and Members only. Every field is optional."
+msgstr "Ce qu'on ne voit plus une fois les travaux finis : la peinture, les revêtements de sol et de mur, et ce qui passe derrière les murs, pour le retrouver quand un mur demande une retouche ou un sol un remplacement. Gestionnaires et Membres seulement. Chaque champ est facultatif."
 
 msgid "Field"
 msgstr "Champ"
@@ -33,14 +33,14 @@ msgstr "Contenu"
 msgid "Paint colour, brand, reference, batch"
 msgstr "Couleur, marque, référence et lot de la peinture"
 
-msgid "As written on the tin; the batch matters because shades differ from one batch to another."
-msgstr "Comme écrit sur le pot ; le lot compte parce que les teintes diffèrent d'un lot à l'autre."
+msgid "As written on the tin; shades differ from one batch to another."
+msgstr "Comme écrit sur le pot ; les teintes diffèrent d'un lot à l'autre."
 
 msgid "Paint left in stock"
 msgstr "Peinture restant en stock"
 
-msgid "The tin left over, chosen among the items of the [stock](stock.md) of the home; the room page then shows its quantity and where it is kept. When it is not in the stock yet, **Add a stock item**, next to the field, opens the [form of a stock item](stock-item-form.md) and comes back here."
-msgstr "Le pot restant, choisi parmi les articles du [matériel](stock.md) du logement ; la page de la pièce affiche alors sa quantité et l'endroit où il est rangé. S'il n'est pas encore dans le matériel, **Ajouter un article**, à côté du champ, ouvre le [formulaire d'un article](stock-item-form.md) et revient ici."
+msgid "The tin left over, chosen among the items of the [stock](stock.md). When it is not in the stock yet, **Add a stock item** opens the [form](stock-item-form.md) and comes back here."
+msgstr "Le fond de pot, choisi parmi les articles du [stock](stock.md). S'il n'est pas encore dans le stock, **Ajouter un article** ouvre le [formulaire](stock-item-form.md) et revient ici."
 
 msgid "Floor covering, wall covering"
 msgstr "Revêtement de sol, revêtement de mur"
@@ -51,24 +51,8 @@ msgstr "Le produit, avec sa marque et sa référence si vous les connaissez."
 msgid "Memory notes"
 msgstr "Notes de mémoire"
 
-msgid "What the walls and the floor hide, or anything else to remember. Free text, 4,000 characters at most."
-msgstr "Ce que cachent les murs et le sol, ou tout autre souvenir à garder. Texte libre, 4 000 caractères au plus."
+msgid "What the walls and the floor hide, or anything else to remember. 4,000 characters at most."
+msgstr "Ce que les murs et le sol cachent, ou tout ce dont il faut se souvenir. 4 000 caractères au plus."
 
 msgid "Photos of what is behind the walls are added from the [room page](room.md), with the category **Behind the walls**."
 msgstr "Les photos de ce qui est derrière les murs s'ajoutent depuis la [page de la pièce](room.md), avec la catégorie **Derrière les murs**."
-
-#~ msgid "As written on the tin."
-#~ msgstr "Tels qu'écrits sur le pot."
-
-#~ msgid "The product, and where it was bought."
-#~ msgstr "Le produit, et où il a été acheté."
-
-#~ msgid "Free text, 4,000 characters at most."
-#~ msgstr "Texte libre, 4 000 caractères au plus."
-
-#~ msgid "Room memory"
-#~ msgstr "Mémoire de la pièce"
-
-#~ msgid "Before the stock was linked, this field was free text; it was kept, word for word, as a line `Paint left in stock: ...` of the memory notes."
-#~ msgstr "Avant le lien avec le matériel, ce champ était un texte libre ; il a été conservé, mot pour mot, comme une ligne `Paint left in stock: ...` des notes de mémoire."
-
