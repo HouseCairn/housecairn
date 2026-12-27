@@ -21,27 +21,21 @@ msgstr ""
 msgid "Account pages"
 msgstr "Pages du compte"
 
-msgid "The other pages under `/accounts/` manage your account: sign-up when it is open, sign-out, password change and reset, email addresses (when the instance sends email), two-factor authentication (authenticator app, recovery codes, passkeys) and the identities linked through single sign-on. They come from django-allauth and use the layout of the application. They are listed on the [Security and sign-in](security-and-sign-in.md) page, in the **Me** group of [More](more.md). How passkeys are used to sign in is on the [Sign-in](sign-in.md) page."
-msgstr "Les autres pages sous `/accounts/` gèrent votre compte : inscription lorsqu'elle est ouverte, déconnexion, changement et réinitialisation du mot de passe, adresses e-mail (quand l'instance envoie des e-mails), authentification à deux facteurs (application d'authentification, codes de récupération, clés d'accès) et identités liées par l'authentification unique. Elles viennent de django-allauth et reprennent la mise en page de l'application. Elles sont listées sur la page [Sécurité et connexion](security-and-sign-in.md), dans le groupe **Moi** de [Plus](more.md). L'usage des clés d'accès pour se connecter est décrit sur la page [Connexion](sign-in.md)."
+msgid "The other pages that manage your account: sign-up when it is open, sign-out, password change and reset, email addresses, two-factor authentication (authenticator app, recovery codes, passkeys) and the identities linked through single sign-on. They are listed on [Security and sign-in](security-and-sign-in.md), in the **Me** group of [More](more.md). Using a passkey to sign in is on the [Sign-in](sign-in.md) page."
+msgstr "Les autres pages qui gèrent votre compte : inscription quand elle est ouverte, déconnexion, changement et réinitialisation du mot de passe, adresses e-mail, authentification à deux facteurs (application d'authentification, codes de secours, clés d'accès) et identités liées par l'authentification unique. Elles sont listées sur [Sécurité et connexion](security-and-sign-in.md), dans le groupe **Moi** de [Plus](more.md). L'usage d'une clé d'accès pour se connecter est sur la page [Connexion](sign-in.md)."
 
-msgid "Security emails"
-msgstr "E-mails de sécurité"
-
-msgid "When the instance sends email, you receive a message when your password is changed or set, when an address is added, changed or removed, when a passkey or the authenticator app is added or removed, and when you sign in from a browser the account had not seen (with its address and browser). If you do not recognise the change, change your password and review your passkeys."
-msgstr "Quand l'instance envoie des e-mails, vous recevez un message quand votre mot de passe est changé ou défini, quand une adresse est ajoutée, modifiée ou supprimée, quand une clé d'accès ou l'application d'authentification est ajoutée ou retirée, et quand vous vous connectez depuis un navigateur que le compte n'avait pas encore vu (avec son adresse et son navigateur). Si vous ne reconnaissez pas le changement, changez votre mot de passe et passez en revue vos clés d'accès."
+msgid "When the server sends email, you receive a message when your password changes, when an address, a passkey or the authenticator app is added, changed or removed, when you sign in from a browser the account had not seen, and when a phone is connected. If you do not recognise the change, change your password and review your passkeys."
+msgstr "Quand le serveur envoie des e-mails, vous recevez un message quand votre mot de passe change, quand une adresse, une clé d'accès ou l'application d'authentification est ajoutée, modifiée ou retirée, quand vous vous connectez depuis un navigateur que le compte n'avait pas vu, et quand un téléphone est connecté. Si vous ne reconnaissez pas le changement, changez votre mot de passe et vérifiez vos clés d'accès."
 
 msgid "Delete my account"
 msgstr "Supprimer mon compte"
 
-msgid "**Delete my account**, at the bottom of the [Security and sign-in](security-and-sign-in.md) page, erases your account for good: your sign-in methods, your API tokens, the homes where you are the only member, and the invitations to your address. Homes you share with others stay with them. Type your address, and your password if you have one."
-msgstr "**Supprimer mon compte**, en bas de la page [Sécurité et connexion](security-and-sign-in.md), efface définitivement votre compte : vos méthodes de connexion, vos jetons d'API, les logements dont vous êtes le seul membre, et les invitations envoyées à votre adresse. Les logements que vous partagez avec d'autres restent avec eux. Saisissez votre adresse, et votre mot de passe si vous en avez un."
+msgid "**Delete my account**, at the bottom of [Security and sign-in](security-and-sign-in.md), erases your account for good: your sign-in methods, your API tokens, the homes where you are the only member, and the invitations to your address. Homes you share stay with the others. You type your address, and your password if you have one."
+msgstr "**Supprimer mon compte**, en bas de [Sécurité et connexion](security-and-sign-in.md), efface votre compte pour de bon : vos moyens de connexion, vos jetons d'API, les logements dont vous êtes le seul membre et les invitations à votre adresse. Les logements que vous partagez restent aux autres. Vous saisissez votre adresse, et votre mot de passe si vous en avez un."
 
 msgid "If you are the only manager of a home with other members, the page lists it: make another member manager, or delete the home, first."
-msgstr "Si vous êtes l'unique gestionnaire d'un logement qui a d'autres membres, la page le liste : nommez d'abord un autre gestionnaire, ou supprimez le logement."
+msgstr "Si vous êtes le seul gestionnaire d'un logement qui a d'autres membres, la page le liste : nommez d'abord un autre gestionnaire, ou supprimez le logement."
 
-msgid "The only administrator of the instance cannot delete the account."
-msgstr "L'unique administrateur de l'instance ne peut pas supprimer son compte."
-
-msgid "The link at the top of the page leads back to **Security and sign-in**."
-msgstr "Le lien du haut de la page ramène à **Sécurité et connexion**."
+msgid "The only administrator of the server cannot delete the account."
+msgstr "Le seul administrateur du serveur ne peut pas supprimer son compte."
 

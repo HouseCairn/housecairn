@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**Shorter screen pages for the home, the household and the account.** The pages of the screen reference for the home, the household, invitations, your account, sign-in, notifications of the server, reports, contractors, labels, the logbook and the server administration are now 10 to 30 lines each. Web addresses, API details and internal mechanics are gone from them, and they use the words of the screens (household, Manager, View only, contractor)."
+msgstr "**Pages d'écran plus courtes pour le logement, le foyer et le compte.** Les pages de la référence des écrans pour le logement, le foyer, les invitations, votre compte, la connexion, les signalements, les intervenants, les étiquettes, le carnet et l'administration du serveur tiennent maintenant en 10 à 30 lignes. Les adresses web, les détails de l'API et la mécanique interne n'y sont plus, et les pages emploient les mots des écrans (foyer, Gestionnaire, Consultation, intervenant)."

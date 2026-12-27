@@ -21,24 +21,21 @@ msgstr ""
 msgid "QR label"
 msgstr "Étiquette QR"
 
-msgid "One label, at `/h/<home id>/labels/<label id>/`, opened from the list of [QR labels](qr-labels.md) or from the page of a room, an item or a stock item."
-msgstr "Une étiquette, sur `/h/<id du logement>/labels/<id de l'étiquette>/`, ouverte depuis la liste des [étiquettes QR](qr-labels.md) ou depuis la page d'une pièce, d'un élément ou d'un article."
-
-msgid "The **QR code** is drawn on the page. Under it, the **address it holds**: `<public address of the instance>/l/<code>/` and nothing else. The code is 22 characters of random, with no name and no identifier in it."
-msgstr "Le **code QR** est dessiné sur la page. Dessous, l'**adresse qu'il contient** : `<adresse publique de l'instance>/l/<code>/` et rien d'autre. Le code fait 22 caractères aléatoires, sans nom ni identifiant."
+msgid "One label, opened from the list of [QR labels](qr-labels.md) or from the page of a room, an item or a stock item. The **QR code** is drawn on the page, with the address it holds, which contains only a random code: no name and no identifier."
+msgstr "Une étiquette, ouverte depuis la liste des [étiquettes QR](qr-labels.md) ou depuis la page d'une pièce, d'un équipement ou d'un article. Le **code QR** est dessiné sur la page, avec l'adresse qu'il contient, qui ne porte qu'un code aléatoire : ni nom ni identifiant."
 
 msgid "**Open the page** goes to the room, item or stock item the label stands for."
-msgstr "**Ouvrir la page** mène à la pièce, à l'élément ou à l'article que désigne l'étiquette."
+msgstr "**Ouvrir la page** mène à la pièce, à l'équipement ou à l'article que l'étiquette désigne."
 
-msgid "**Print this label** downloads a PDF of this label alone, in the layout you choose (A4 sheet or 62 mm roll)."
-msgstr "**Imprimer cette étiquette** télécharge un PDF de cette étiquette seule, dans la mise en page choisie (planche A4 ou rouleau de 62 mm)."
+msgid "**Print this label** downloads a PDF of this label alone, as an A4 sheet or a 62 mm roll."
+msgstr "**Imprimer cette étiquette** télécharge un PDF de cette seule étiquette, en feuille A4 ou en rouleau de 62 mm."
 
-msgid "**Make a new label** and **Revoke the label**, for members who may write: a new label has a new code and the old sticker stops opening anything; revoking stops it without replacing it. Both are recorded in the [audit log](audit.md), with the name of the object and never the code. Use them when a sticker is lost, photographed or shared."
-msgstr "**Créer une nouvelle étiquette** et **Révoquer l'étiquette**, pour les membres qui peuvent écrire : une nouvelle étiquette a un nouveau code et l'ancien autocollant n'ouvre plus rien ; révoquer l'arrête sans la remplacer. Les deux sont consignés dans le [journal d'audit](audit.md), avec le nom de l'objet et jamais le code. Servez-vous-en quand un autocollant est perdu, photographié ou partagé."
+msgid "**Make a new label** (members who may write): the new code replaces the old one, and the old sticker stops opening anything."
+msgstr "**Créer une nouvelle étiquette** (membres qui peuvent écrire) : le nouveau code remplace l'ancien, et l'ancien autocollant n'ouvre plus rien."
 
-msgid "View-only members see the code and print it; they do not see the buttons that change it."
-msgstr "Les membres en consultation voient le code et l'impriment ; ils ne voient pas les boutons qui le modifient."
+msgid "**Revoke the label** (members who may write): stops it without replacing it. Use both when a sticker is lost, photographed or shared. They are in the [activity log](audit.md)."
+msgstr "**Révoquer l'étiquette** (membres qui peuvent écrire) : l'arrête sans la remplacer. Utilisez les deux quand un autocollant est perdu, photographié ou partagé. Elles sont dans le [journal d'activité](audit.md)."
 
-msgid "Made from a room, an item or a stock item, the label opens with a link at the top back to that page. Revoking the label leads back to the screen it was opened from, or to the list of labels."
-msgstr "Créée depuis une pièce, un élément ou un article, l'étiquette s'ouvre avec un lien du haut qui ramène à cette page. Révoquer l'étiquette ramène à l'écran d'où elle a été ouverte, ou à la liste des étiquettes."
+msgid "People who only read see the code and print it, but not the buttons that change it."
+msgstr "Les personnes en consultation voient le code et l'impriment, mais pas les boutons qui le changent."
 

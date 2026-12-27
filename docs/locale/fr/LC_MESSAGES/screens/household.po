@@ -16,98 +16,32 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Household and roles"
 msgstr "Foyer et rôles"
 
-msgid "The people of a home and what each may do, at `/h/<home id>/household/`. Open it from the page of the home. People are listed by their [display name](profile.md); their address is on their own page. Every member sees the list; only managers invite people, change roles and set the sign-in rule."
-msgstr "Les personnes d'un logement et ce que chacune peut faire, sur `/h/<home id>/household/`. Ouvrez-le depuis la page du logement. Les personnes sont listées par leur [nom d'affichage](profile.md) ; leur adresse est sur leur propre page. Tous les membres voient la liste ; seuls les gestionnaires invitent des personnes, changent les rôles et fixent la règle de connexion."
+msgid "The people of a home and what each may do, opened from the [home](home.md), by [display name](profile.md). Every member sees the list; only managers invite, change roles and set the sign-in rules."
+msgstr "Les personnes d'un logement et ce que chacune peut faire, ouverte depuis le [logement](home.md), par [nom d'affichage](profile.md). Chaque membre voit la liste ; seuls les gestionnaires invitent, changent les rôles et fixent les règles de connexion."
 
-msgid "Roles"
-msgstr "Rôles"
-
-msgid "Role"
-msgstr "Rôle"
-
-msgid "What it allows"
-msgstr "Ce qu'il permet"
-
-msgid "Manager"
-msgstr "Gestionnaire"
-
-msgid "Everything, including inviting and removing members."
-msgstr "Tout, y compris inviter et retirer des membres."
-
-msgid "Member"
-msgstr "Membre"
-
-msgid "Tasks, projects, marking work done."
-msgstr "Tâches, projets, réalisation."
-
-msgid "View only"
-msgstr "Consultation"
-
-msgid "Sees everything, changes nothing, can report a problem."
-msgstr "Voit tout, ne modifie rien, peut signaler un problème."
-
-msgid "A home always keeps at least one manager: the last manager can neither change their own role nor leave. Make someone else manager first."
-msgstr "Un logement garde toujours au moins un gestionnaire : le dernier gestionnaire ne peut ni changer son propre rôle ni partir. Nommez d'abord quelqu'un d'autre gestionnaire."
+msgid "**Manager** does everything, members included. **Member** works on tasks and projects and marks work done. **View only** sees everything, changes nothing and can report a problem. The last manager can neither change their role nor leave."
+msgstr "**Gestionnaire** peut tout faire, membres compris. **Membre** travaille sur les tâches et les projets et marque le travail fait. **Consultation** voit tout, ne change rien et peut signaler un problème. Le dernier gestionnaire ne peut ni changer son rôle ni partir."
 
 msgid "Invite someone"
 msgstr "Inviter quelqu'un"
 
-msgid "Enter the person's email address and the role they get, then **Invite**."
-msgstr "Saisissez l'adresse e-mail de la personne et le rôle qu'elle reçoit, puis **Inviter**."
-
-msgid "When the instance sends email, the invitation goes to that address, with a link that works once. The link is not shown to you. If the mail server does not answer, the invitation is kept and the page says the email could not be sent: use **Send again** later."
-msgstr "Quand l'instance envoie des e-mails, l'invitation part à cette adresse, avec un lien qui ne sert qu'une fois. Le lien ne vous est pas montré. Si le serveur de messagerie ne répond pas, l'invitation est conservée et la page indique que l'e-mail n'a pas pu être envoyé : utilisez **Renvoyer** plus tard."
-
-msgid "When it does not, the page shows the link once: pass it on yourself, by a channel you trust. That link cannot create an account (see below)."
-msgstr "Sinon, la page affiche le lien une fois : transmettez-le vous-même, par un canal de confiance. Ce lien ne peut pas créer de compte (voir ci-dessous)."
-
-msgid "The link expires after seven days by default. Under **Pending invitations**, **Send again** makes a new link and a new expiry (the previous link stops working) and **Revoke** cancels the invitation. An invitation does not say whether the address already has an account on the instance."
-msgstr "Le lien expire au bout de sept jours par défaut. Sous **Invitations en attente**, **Renvoyer** crée un nouveau lien et une nouvelle échéance (l'ancien lien cesse de fonctionner) et **Révoquer** annule l'invitation. Une invitation ne dit pas si l'adresse a déjà un compte sur l'instance."
-
-msgid "The invited person opens the link, then joins with their account, or creates one if they have none: an invitation is the way in when the instance does not let anyone sign up. Only an account with the invited address can accept it. A link that went by email creates the account and verifies the address. A link you handed over yourself, because the instance sends no email, creates nothing: the person signs in with the invited address, or an administrator creates the account first. One invitation at a time per address."
-msgstr "La personne invitée ouvre le lien, puis rejoint le logement avec son compte, ou en crée un si elle n'en a pas : l'invitation est le chemin d'entrée quand l'instance ne permet pas l'inscription libre. Seul un compte à l'adresse invitée peut l'accepter. Un lien parti par e-mail crée le compte et vérifie l'adresse. Un lien que vous avez transmis vous-même, parce que l'instance n'envoie pas d'e-mails, ne crée rien : la personne se connecte avec l'adresse invitée, ou un administrateur crée d'abord le compte. Une seule invitation à la fois par adresse."
-
-msgid "Activity log"
-msgstr "Journal d'activité"
-
-msgid "The **Activity log** tab, for managers, lists who did what in this home. See [Activity log of a home](audit.md)."
-msgstr "L'onglet **Journal d'activité**, pour les gestionnaires, liste qui a fait quoi dans ce logement. Voir [Journal d'activité d'un logement](audit.md)."
+msgid "Enter the email address and the role, then **Invite**. The invitation goes by email with a link that works once; when the server sends no email, the page shows the link once and you pass it on yourself. If the email cannot be sent, the invitation is kept: use **Send again** later. Under **Pending invitations**, **Send again** makes a new link (the old one stops working) and **Revoke** cancels it. The link expires after seven days by default."
+msgstr "Saisissez l'adresse e-mail et le rôle, puis **Inviter**. L'invitation part par e-mail avec un lien qui ne sert qu'une fois ; quand le serveur n'envoie pas d'e-mails, la page montre le lien une seule fois et vous le transmettez vous-même. Si l'e-mail ne part pas, l'invitation est gardée : utilisez **Renvoyer** plus tard. Sous **Invitations en attente**, **Renvoyer** crée un nouveau lien (l'ancien cesse de fonctionner) et **Révoquer** l'annule. Le lien expire après sept jours par défaut."
 
 msgid "Sign-in rule"
 msgstr "Exigence de connexion"
 
-msgid "When the instance offers single sign-on, a manager can require that members open this home only after signing in through one of its providers, such as Company SSO. A password, a passkey or an API token alone then no longer opens the home, except a token created from a session signed in through that provider ([API tokens](api-tokens.md)). Set the rule from a session signed in through that provider; the homes list marks the homes it locks. If the instance stops offering that provider, the page that asks for it offers managers **Remove the sign-in requirement**."
-msgstr "Quand l'instance propose l'authentification unique, un gestionnaire peut exiger que les membres n'ouvrent ce logement qu'après s'être connectés par l'un de ses fournisseurs, par exemple Company SSO. Un mot de passe, une clé d'accès ou un jeton d'API seuls n'ouvrent alors plus le logement, sauf un jeton créé depuis une session connectée par ce fournisseur ([jetons d'API](api-tokens.md)). Réglez cette exigence depuis une session connectée par ce fournisseur ; la liste des logements signale ceux qu'elle verrouille. Si l'instance cesse de proposer ce fournisseur, la page qui le demande propose aux gestionnaires **Retirer l'exigence de connexion**."
+msgid "When the server offers single sign-on, a manager can require that members open the home only after signing in through one of its providers. A password or a passkey alone then no longer opens it; the rule is set from a session signed in through that provider. If the server stops offering the provider, managers get **Remove the sign-in requirement**."
+msgstr "Quand le serveur propose l'authentification unique, un gestionnaire peut exiger que les membres n'ouvrent le logement qu'après une connexion par l'un de ses fournisseurs. Un mot de passe ou une clé d'accès seuls ne l'ouvrent alors plus ; l'exigence se fixe depuis une session connectée par ce fournisseur. Si le serveur cesse de proposer le fournisseur, les gestionnaires ont **Retirer l'exigence de connexion**."
 
 msgid "Second factor"
 msgstr "Second facteur"
 
-msgid "A manager can require that members open this home only if their account has a second factor: an authenticator app or a passkey. Recovery codes alone do not count. The rule holds for every role, view-only members included, and for every way in: the screens, the API and its tokens, the connected phones and the export. A home that requires a second factor is left out of the [calendar feed](../guides/calendar.md), whose address proves no second factor."
-msgstr "Un gestionnaire peut exiger que les membres n'ouvrent ce logement que si leur compte a un second facteur : une application d'authentification ou une clé d'accès. Les codes de récupération seuls ne comptent pas. La règle vaut pour tous les rôles, membres en consultation compris, et par toutes les voies : les écrans, l'API et ses jetons, les téléphones connectés et l'export. Un logement qui exige un second facteur est exclu du [flux de calendrier](../guides/calendar.md), dont l'adresse ne prouve aucun second facteur."
-
-msgid "A member without one who opens the home is sent to **Account security** to add one, with the reason; their other homes and their account stay open, and they can still leave the home. The homes list marks the home **Second factor required**."
-msgstr "Un membre qui n'en a pas et ouvre le logement est envoyé vers **Sécurité du compte** pour en ajouter un, avec la raison ; ses autres logements et son compte restent ouverts, et il peut toujours quitter le logement. La liste des logements marque le logement **Second facteur exigé**."
-
-msgid "A manager sets the rule only once their own account has a second factor, so that they cannot lock themselves out; on this tab, or by the API from a session signed in (`requires_second_factor`), never with an API token."
-msgstr "Un gestionnaire ne pose la règle qu'une fois que son propre compte a un second facteur, pour ne pas s'enfermer dehors ; dans cet onglet, ou par l'API depuis une session connectée (`requires_second_factor`), jamais avec un jeton d'API."
-
-msgid "While a home requires one, the last authenticator app or passkey of a member cannot be removed: the member adds another one first, or a manager lifts the requirement on this tab, which lets the member remove it."
-msgstr "Tant qu'un logement en exige un, la dernière application d'authentification ou clé d'accès d'un membre ne peut pas être retirée : le membre en ajoute d'abord une autre, ou un gestionnaire lève l'exigence dans cet onglet, ce qui permet au membre de la retirer."
-
-msgid "Setting and lifting the rule are written in the [audit log](audit.md). A sign-in through a provider is no second factor of its own ([ADR 0098](../adr/0098-second-factor-required-per-home.md))."
-msgstr "La pose et le retrait de la règle sont inscrits dans le [journal d'audit](audit.md). Une connexion par un fournisseur n'est pas un second facteur en soi ([ADR 0098](../adr/0098-second-factor-required-per-home.md))."
-
-#~ msgid "The household of a home, with its members and a pending invitation, on a computer."
-#~ msgstr "Le foyer d'un logement, avec ses membres et une invitation en attente, sur ordinateur."
-
-#~ msgid "Owner"
-#~ msgstr "Propriétaire"
-
-#~ msgid "Sees the home and changes nothing: for a tenant or a contractor."
-#~ msgstr "Voit le logement et ne modifie rien : pour un locataire ou un intervenant."
+msgid "A manager can require that members open the home only if their account has a second factor: an authenticator app or a passkey (recovery codes alone do not count). A member without one is sent to **Account security** to add one, and can still leave the home. A manager sets the rule once their own account has one. While it is on, a member cannot remove their last app or passkey, and the home is left out of the [calendar feed](../guides/calendar.md)."
+msgstr "Un gestionnaire peut exiger que les membres n'ouvrent le logement que si leur compte a un second facteur : une application d'authentification ou une clé d'accès (les codes de secours seuls ne comptent pas). Un membre qui n'en a pas est envoyé vers **Sécurité du compte** pour en ajouter un, et peut toujours quitter le logement. Un gestionnaire fixe la règle une fois que son propre compte en a un. Tant qu'elle est active, un membre ne peut pas retirer sa dernière application ou clé d'accès, et le logement est absent du [flux de calendrier](../guides/calendar.md)."
 

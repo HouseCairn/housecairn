@@ -16,32 +16,26 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Sign-in providers"
 msgstr "Fournisseurs de connexion"
 
-msgid "The OpenID Connect providers of the instance, at `/instance/providers/`, reached from **Instance administration**. Administrators only; anyone else gets a 404."
-msgstr "Les fournisseurs OpenID Connect de l'instance, à `/instance/providers/`, depuis **Administration de l'instance**. Réservé aux administrateurs ; toute autre personne obtient une 404."
-
-msgid "**Linking an account**, folded under the first line, says that an identity never joins an existing account by its address: each person links it once signed in (see [Single sign-on](../administration/oidc.md))."
-msgstr "**Lier un compte**, replié sous la première ligne, dit qu'une identité ne rejoint jamais un compte existant par son adresse : chacun la lie une fois connecté (voir [Authentification unique](../administration/oidc.md))."
+msgid "The OpenID Connect providers of the instance, reached from **Instance administration**. Administrators only; anyone else gets a 404. See [Single sign-on](../administration/oidc.md)."
+msgstr "Les fournisseurs OpenID Connect de l'instance, atteints depuis **Administration de l'instance**. Réservé aux administrateurs ; toute autre personne obtient un 404. Voir [Authentification unique](../administration/oidc.md)."
 
 msgid "**Set by variables**: the provider of the `OIDC_*` variables, read only, with its issuer, client identifier, whether a client secret is set, and the number of linked accounts."
-msgstr "**Défini par les variables** : le fournisseur des variables `OIDC_*`, en lecture seule, avec son émetteur, son identifiant client, la présence d'un secret client et le nombre de comptes liés."
+msgstr "**Défini par des variables** : le fournisseur des variables `OIDC_*`, en lecture seule, avec son émetteur, son identifiant client, la présence d'un secret client et le nombre de comptes liés."
 
-msgid "**Declared here**: one row per provider, enabled or disabled, with its identifier and the number of linked accounts. A row opens the provider."
-msgstr "**Déclarés ici** : une ligne par fournisseur, activé ou désactivé, avec son identifiant et le nombre de comptes liés. Une ligne ouvre le fournisseur."
+msgid "**Declared here**: one row per provider, enabled or disabled; a row opens the provider."
+msgstr "**Déclarés ici** : une ligne par fournisseur, activé ou désactivé ; une ligne ouvre le fournisseur."
 
 msgid "**Add a provider**: identifier, name, issuer, client identifier, client secret, PKCE and Enabled. The redirect URI to register at the provider is shown below the fields."
-msgstr "**Ajouter un fournisseur** : identifiant, nom, émetteur, identifiant client, secret client, PKCE et Activé. L'URI de redirection à déclarer chez le fournisseur est affichée sous les champs."
+msgstr "**Ajouter un fournisseur** : identifiant, nom, émetteur, identifiant client, secret client, PKCE et Activé. L'URI de redirection à enregistrer chez le fournisseur est affichée sous les champs."
 
-msgid "The page of a provider shows its redirect URI, whether a client secret is stored, the accounts linked to it and the homes that require it, then the same fields without the identifier, which never changes. Leave the client secret empty to keep the stored one; a new issuer clears it unless you enter it again in the same change. **Test the issuer** checks the issuer typed in the field and saves nothing. **Delete** is refused while a home requires the provider; disable it instead."
-msgstr "La page d'un fournisseur montre son URI de redirection, la présence d'un secret client, les comptes qui lui sont liés et les logements qui l'exigent, puis les mêmes champs sans l'identifiant, qui ne change jamais. Laissez le secret client vide pour garder celui qui est enregistré ; un nouvel émetteur l'efface, sauf si vous le saisissez de nouveau dans la même modification. **Tester l'émetteur** vérifie l'émetteur saisi dans le champ et n'enregistre rien. **Supprimer** est refusé tant qu'un logement exige le fournisseur ; désactivez-le plutôt."
+msgid "The page of a provider shows its redirect URI, the accounts linked to it and the homes that require it. Leave the client secret empty to keep the stored one, unless you change the issuer: enter it again then. **Test the issuer** checks the issuer typed and saves nothing. **Delete** is refused while a home requires the provider: disable it instead."
+msgstr "La page d'un fournisseur montre son URI de redirection, les comptes liés et les logements qui l'exigent. Laissez le secret client vide pour garder celui qui est stocké, sauf si vous changez l'émetteur : saisissez-le alors de nouveau. **Tester l'émetteur** vérifie l'émetteur saisi et n'enregistre rien. **Supprimer** est refusé tant qu'un logement exige le fournisseur : désactivez-le plutôt."
 
-msgid "The link at the top of the page of a provider leads back to **Sign-in providers**."
-msgstr "Le lien du haut de la page d'un fournisseur ramène à **Fournisseurs de connexion**."
-
-msgid "Saving or deleting asks you to have signed in within the last five minutes. You cannot disable or delete your own last way to sign in, nor change its issuer, client identifier or secret. See [Single sign-on](../administration/oidc.md)."
-msgstr "Enregistrer ou supprimer demande une connexion de moins de cinq minutes. Vous ne pouvez pas désactiver ni supprimer votre propre dernier moyen de connexion, ni changer son émetteur, son identifiant client ou son secret. Voir [Authentification unique](../administration/oidc.md)."
+msgid "Saving or deleting asks you to have signed in within the last five minutes. You cannot disable or delete your own last way to sign in. An identity never joins an existing account by its address: each person links it once signed in."
+msgstr "Enregistrer ou supprimer demande une connexion datant de moins de cinq minutes. Vous ne pouvez pas désactiver ni supprimer votre propre dernier moyen de connexion. Une identité ne rejoint jamais un compte existant par son adresse : chaque personne la lie une fois connectée."
 

@@ -21,33 +21,27 @@ msgstr ""
 msgid "Activity log of a home"
 msgstr "Journal d'activité d'un logement"
 
-msgid "Who did what in a home, at `/h/<home id>/audit/`. Only managers see it, from the **Activity log** tab of the home. Each line gives the operation, who did it and when:"
-msgstr "Qui a fait quoi dans un logement, sur `/h/<home id>/audit/`. Seuls les gestionnaires le voient, depuis l'onglet **Journal d'activité** du logement. Chaque ligne donne l'opération, qui l'a faite et quand :"
+msgid "Who did what in a home. Only managers see it, from the **Activity log** tab of the home. Each line gives the operation, who did it and when:"
+msgstr "Qui a fait quoi dans un logement. Seuls les gestionnaires le voient, depuis l'onglet **Journal d'activité** du logement. Chaque ligne donne l'opération, qui l'a faite et quand :"
 
-msgid "rooms, items and tasks added, changed or deleted;"
-msgstr "pièces, éléments et tâches ajoutés, modifiés ou supprimés ;"
+msgid "rooms, items, tasks, contractors, diagnostics and projects (budget lines, quotes, files and links included) added, changed or deleted;"
+msgstr "pièces, équipements, tâches, intervenants, diagnostics et projets (postes, devis, fichiers et liens compris) ajoutés, modifiés ou supprimés ;"
 
-msgid "stock articles and suppliers added, changed or deleted (movements and the stock taken when a task is done are in the ledger of the article, not here);"
-msgstr "articles de stock et fournisseurs ajoutés, modifiés ou supprimés (les mouvements et le stock prélevé quand une tâche est faite sont dans le registre de l'article, pas ici) ;"
+msgid "stock articles and suppliers added, changed or deleted (stock movements are in the ledger of the article);"
+msgstr "articles de stock et fournisseurs ajoutés, modifiés ou supprimés (les mouvements de stock sont dans le registre de l'article) ;"
 
-msgid "photos of a room or an item, and files of a task, added or deleted;"
-msgstr "photos d'une pièce ou d'un élément, et fichiers d'une tâche, ajoutés ou supprimés ;"
+msgid "photos and files added or deleted;"
+msgstr "photos et fichiers ajoutés ou supprimés ;"
 
 msgid "roles changed, members removed or leaving, manager role handed over;"
-msgstr "rôles modifiés, membres retirés ou partis, rôle de gestionnaire transmis ;"
+msgstr "rôles changés, membres retirés ou partis, rôle de gestionnaire transmis ;"
 
 msgid "invitations sent, sent again, revoked or accepted, with the role, never the address;"
 msgstr "invitations envoyées, renvoyées, révoquées ou acceptées, avec le rôle, jamais l'adresse ;"
 
-msgid "the sign-in rule set or removed, with the provider;"
-msgstr "règle de connexion définie ou retirée, avec le fournisseur ;"
+msgid "the sign-in rule and the second factor rule set or removed, the home exported, archived or brought back, tables imported, a logbook made, QR labels revoked or replaced, a problem reported or closed."
+msgstr "l'exigence de connexion et celle du second facteur fixées ou retirées, le logement exporté, archivé ou remis en service, des tableaux importés, un carnet PDF fait, des étiquettes QR révoquées ou remplacées, un problème signalé ou clos."
 
-msgid "the home exported."
-msgstr "logement exporté."
-
-msgid "What an entry concerns is named by its title only: the name of the room or of the item, the title of the task, the room or item a photo belongs to, the task a file is attached to. An entry that changes something lists the names of the fields that changed, never their values. The log holds no note, cost, procedure or file, nor the name of a file. Until something is done in the home, the page says what will appear. It is deleted with the home. The administrator of the instance does not see it: the log of the instance is another one, about accounts and invitations to the instance. The sign-ins of each person and the changes to how they sign in are in their own [Account activity](account-activity.md)."
-msgstr "Ce qu'une entrée concerne est désigné par son titre seulement : le nom de la pièce ou de l'élément, le titre de la tâche, la pièce ou l'élément d'une photo, la tâche d'un fichier. Une entrée qui modifie quelque chose liste les noms des champs modifiés, jamais leurs valeurs. Le journal ne contient ni note, ni coût, ni mode opératoire, ni fichier, ni nom de fichier. Tant que rien n'a été fait dans le logement, la page dit ce qui y apparaîtra. Il est supprimé avec le logement. L'administrateur de l'instance ne le voit pas : le journal de l'instance en est un autre, sur les comptes et les invitations à l'instance. Les connexions de chacun et les changements de sa façon de se connecter sont dans sa propre [Activité du compte](account-activity.md)."
-
-#~ msgid "The log holds no task, project, document or note. It is deleted with the home. The administrator of the instance does not see it: the log of the instance is another one, about accounts and invitations to the instance."
-#~ msgstr "Le journal ne contient aucune tâche, aucun projet, document ou note. Il est supprimé avec le logement. L'administrateur de l'instance ne le voit pas : le journal de l'instance est un autre journal, qui concerne les comptes et les invitations à l'instance."
+msgid "An entry names what it concerns by its title only, and lists the names of the fields that changed, never their values. The log holds no note, cost, procedure or file. It is deleted with the home. The administrator of the server does not see it. Your own sign-ins are in [Account activity](account-activity.md)."
+msgstr "Une entrée nomme ce qu'elle concerne par son titre seulement, et liste les noms des champs modifiés, jamais leurs valeurs. Le journal ne contient ni note, ni coût, ni procédure, ni fichier. Il est supprimé avec le logement. L'administrateur du serveur ne le voit pas. Vos propres connexions sont dans [Activité du compte](account-activity.md)."
 

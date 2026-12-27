@@ -21,30 +21,18 @@ msgstr ""
 msgid "Start page"
 msgstr "Page d'accueil"
 
-msgid "The root address of the instance, `/`. What it shows depends on who opens it:"
-msgstr "L'adresse racine de l'instance, `/`. Ce qu'elle montre dépend de qui l'ouvre :"
+msgid "The first page of HouseCairn. What it shows depends on who opens it:"
+msgstr "La première page de HouseCairn. Ce qu'elle montre dépend de qui l'ouvre :"
 
 msgid "**Signed out**: the name of the application and **Sign in**."
 msgstr "**Déconnecté** : le nom de l'application et **Se connecter**."
 
-msgid "**Signed in with one home**: it opens the [To do](today.md) of that home. The logo, **To do** in the navigation, the address an installed application starts on and the page you reach after signing in all lead here, so the day always starts on To do."
-msgstr "**Connecté avec un logement** : elle ouvre l'écran [À faire](today.md) de ce logement. Le logo, **À faire** dans la navigation, l'adresse sur laquelle démarre une application installée et la page où l'on arrive après la connexion mènent toutes ici : la journée commence toujours sur À faire."
+msgid "**Signed in with one home**: the [To do](today.md) of that home, so the day always starts on To do."
+msgstr "**Connecté avec un logement** : l'[À faire](today.md) de ce logement, pour que la journée commence toujours par À faire."
 
-msgid "**Signed in with several homes**: the [To do](today.md) of the [current home](my-home.md#the-current-home), or [To do in several homes](my-home.md) when you chose **All homes** (and before you chose a home)."
-msgstr "**Connecté avec plusieurs logements** : l'écran [À faire](today.md) du [logement courant](my-home.md#the-current-home), ou [À faire avec plusieurs logements](my-home.md) quand vous avez choisi **Tous les logements** (et avant que vous ayez choisi un logement)."
+msgid "**Signed in with several homes**: the To do of the [current home](my-home.md#the-current-home), or [To do in several homes](my-home.md) when you chose **All homes**."
+msgstr "**Connecté avec plusieurs logements** : l'À faire du [logement courant](my-home.md#the-current-home), ou [À faire dans plusieurs logements](my-home.md) quand vous avez choisi **Tous les logements**."
 
-msgid "**Signed in with no home to open**: the welcome page, which takes the whole screen (no bar and no column), with the promise of the application, three lines about what it does, **Add a home** and **See an example home**, which leads to the [guide](guide.md), to try the application on an example home, and the links **My homes** and **More** (the account, the language, the help). The example home does not count as a home to open here: with it alone, the welcome page stays."
-msgstr "**Connecté sans logement à ouvrir** : la page d'accueil, qui occupe tout l'écran (ni barre ni colonne), avec la promesse de l'application, trois lignes sur ce qu'elle fait, **Ajouter un logement** et **Voir une maison d'exemple**, qui mène au [guide](guide.md), pour essayer l'application sur un logement d'exemple, et les liens **Mes logements** et **Plus** (le compte, la langue, l'aide). Le logement d'exemple ne compte pas comme un logement à ouvrir ici : avec lui seul, la page d'accueil reste."
-
-#~ msgid "The start page, on a computer."
-#~ msgstr "La page d'accueil, sur ordinateur."
-
-#~ msgid "The first page of the instance, at its root address. It names the application and offers to sign in or, once signed in, to go to your homes. Once signed in, **Today** in the navigation opens [My home](my-home.md)."
-#~ msgstr "La première page de l'instance, à sa racine. Elle nomme l'application et propose de se connecter ou, une fois connecté, d'aller à vos logements. Une fois connecté, **Aujourd'hui** dans la navigation ouvre [Mon accueil](my-home.md)."
-
-#~ msgid "**Signed in with several homes**: [Today in several homes](my-home.md)."
-#~ msgstr "**Connecté avec plusieurs logements** : [Aujourd'hui avec plusieurs logements](my-home.md)."
-
-#~ msgid "**Signed in with no home to open**: the welcome page, with **Add a home** and **My homes**."
-#~ msgstr "**Connecté sans logement à ouvrir** : la page de bienvenue, avec **Ajouter un logement** et **Mes logements**."
+msgid "**Signed in with no home to open**: the welcome page, with three lines on what the application does, **Add a home**, **See an example home** (the [guide](guide.md)) and the links **My homes** and **More**. The example home does not count as a home to open."
+msgstr "**Connecté sans logement à ouvrir** : la page d'accueil, avec trois lignes sur ce que fait l'application, **Ajouter un logement**, **Voir une maison d'exemple** (le [guide](guide.md)) et les liens **Mes logements** et **Plus**. Le logement d'exemple ne compte pas comme un logement à ouvrir."
 
