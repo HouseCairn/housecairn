@@ -21,39 +21,26 @@ msgstr ""
 msgid "Tasks"
 msgstr "Tâches"
 
-msgid "The tasks of a home, at `/h/<home id>/tasks/`: the **All** tab of **To do** in the navigation. `/tasks/` opens it directly, on the [current home](my-home.md#the-current-home) when you belong to several."
-msgstr "Les tâches d'un logement, sur `/h/<home id>/tasks/` : l'onglet **Toutes** d'**À faire** dans la navigation. `/tasks/` l'ouvre directement, sur le [logement courant](my-home.md#the-current-home) quand vous appartenez à plusieurs."
+msgid "The tasks of a home: the **All** tab of **To do**. Each row shows the title, the room, the equipment and when. The oldest dates come first, so arrears stay on top in red (**2 days late**); a task with no date comes last. A row opens the [task](task.md); **Done** marks it done in one tap, and a banner offers **Undo**, as on [To do](today.md). A task made from a report with a photo carries a **Photo** label."
+msgstr "Les tâches d'un logement : l'onglet **Toutes** de **À faire**. Chaque ligne montre le titre, la pièce, l'équipement et la date. Les dates les plus anciennes viennent d'abord, donc les retards restent en haut, en rouge (**2 jours de retard**) ; une tâche sans date vient en dernier. Une ligne ouvre la [tâche](task.md) ; **Fait** la marque faite d'un geste, et un bandeau propose **Annuler**, comme sur [À faire](today.md). Une tâche issue d'un signalement avec photo porte une étiquette **Photo**."
 
-msgid "Each row is a task to do: its title, its room, its equipment and when. The oldest dates come first, so the arrears stay on top and are shown in red (**2 days late**); a task with no date comes last. A task made from a report that has a photo carries a **Photo** label next to its date (a view-only member sees it for their own reports only). A row opens the [task](task.md); **Done** on the right of the row marks it done in one tap, for every task, without reloading the page, and a banner at the bottom offers **Undo** right after, as on [To do](today.md)."
-msgstr "Chaque ligne est une tâche à faire : son titre, sa pièce, son équipement et quand. Les dates les plus anciennes viennent d'abord, si bien que l'arriéré reste en tête et s'affiche en rouge (**2 jours de retard**) ; une tâche sans date vient en dernier. Une tâche faite à partir d'un signalement qui a une photo porte une étiquette **Photo** près de sa date (un membre en consultation la voit pour ses propres signalements seulement). Une ligne ouvre la [tâche](task.md) ; **Fait** à droite de la ligne la marque faite d'un geste, pour toutes les tâches, sans recharger la page, et un bandeau en bas propose **Annuler** juste après, comme sur [À faire](today.md)."
+msgid "**Not done** and **Done**: the two tabs switch between what is to do and the [history](history.md)."
+msgstr "**Pas faites** et **Faites** : les deux onglets passent de ce qu'il y a à faire à l'[historique](history.md)."
 
-msgid "Tabs and filters"
-msgstr "Onglets et filtres"
+msgid "**Filters** keeps the tasks of one room; it says how many apply, as in **Filters (1)**."
+msgstr "**Filtres** garde les tâches d'une pièce ; il dit combien s'appliquent, comme dans **Filtres (1)**."
 
-msgid "Two tabs, **Not done** and **Done**, switch between what is to do and the [history](history.md): what was done or skipped, the most recent first, with its filters and its real cost. With **Not done**, **Filters** keeps the tasks of one room; it says how many filters apply, as in **Filters (1)**, and the list follows the choice without a button. Without JavaScript, a **Filter** button appears in the sheet."
-msgstr "Deux onglets, **Pas faites** et **Faites**, passent de ce qui est à faire à l'[historique](history.md) : ce qui a été fait ou ignoré, le plus récent d'abord, avec ses filtres et son coût réel. Avec **Pas faites**, **Filtres** garde les tâches d'une pièce ; il dit combien de filtres s'appliquent, comme dans **Filtres (1)**, et la liste suit le choix sans bouton. Sans JavaScript, un bouton **Filtrer** apparaît dans la feuille."
+msgid "A task can be hidden until a few days before its date (see [Tasks and repeating](../guides/tasks-and-recurrence.md)). The page says how many are hidden; **Show them** lists them anyway."
+msgstr "Une tâche peut être masquée jusqu'à quelques jours avant sa date (voir [Tâches et répétition](../guides/tasks-and-recurrence.md)). La page dit combien sont masquées ; **Les afficher** les liste quand même."
 
-msgid "A task can be hidden until a few days before its date (see [Tasks and recurrence](../guides/tasks-and-recurrence.md)). The page tells how many are hidden and **Show them** lists them anyway."
-msgstr "Une tâche peut être masquée jusqu'à quelques jours avant sa date (voir [Tâches et récurrence](../guides/tasks-and-recurrence.md)). La page indique combien sont masquées et **Les afficher** les liste malgré tout."
+msgid "**Add a task** opens the [task form](task-form.md); **Add common tasks** opens the [library of common tasks](task-templates.md)."
+msgstr "**Ajouter une tâche** ouvre le [formulaire de la tâche](task-form.md) ; **Ajouter des tâches courantes** ouvre la [bibliothèque de tâches courantes](task-templates.md)."
+
+msgid "The tabs above the filters are those of [To do](today.md): **To do**, **All** and **Calendar**. The [contractors](contractors.md) and the [display preferences](display-preferences.md) are in [More](more.md)."
+msgstr "Les onglets au-dessus des filtres sont ceux de [À faire](today.md) : **À faire**, **Toutes** et **Calendrier**. Les [intervenants](contractors.md) et les [préférences d'affichage](display-preferences.md) sont dans [Plus](more.md)."
 
 msgid "The list shows 30 rows at a time."
 msgstr "La liste affiche 30 lignes à la fois."
 
-msgid "The first **tabs**, above the filters, are those of [To do](today.md): **To do**, **All** and **Calendar**. The [contractors](contractors.md) and the [display preferences](display-preferences.md) are in [More](more.md)."
-msgstr "Les premiers **onglets**, au-dessus des filtres, sont ceux d'[À faire](today.md) : **À faire**, **Toutes** et **Calendrier**. Les [intervenants](contractors.md) et les [préférences d'affichage](display-preferences.md) sont dans [Plus](more.md)."
-
-msgid "**Add a task** opens the [task form](task-form.md)."
-msgstr "**Ajouter une tâche** ouvre le [formulaire de tâche](task-form.md)."
-
-msgid "**Add common tasks** opens the [library of task templates](task-templates.md)."
-msgstr "**Ajouter des tâches courantes** ouvre la [bibliothèque de tâches courantes](task-templates.md)."
-
-msgid "View-only members see the same list and none of the buttons that change it."
-msgstr "Les membres en consultation voient la même liste et aucun des boutons qui la modifient."
-
-#~ msgid "**Today** and **History** above the selectors open the [Today](today.md) screen and the [history](history.md)."
-#~ msgstr "**Aujourd'hui** et **Historique** au-dessus des sélecteurs ouvrent l'écran [Aujourd'hui](today.md) et l'[historique](history.md)."
-
-#~ msgid "The first selector switches between **To do** and **Done**. **Done** is the [history](history.md): what was done or skipped, the most recent first, with its filters and its real cost. With **To do**, the second selector keeps the tasks of one room."
-#~ msgstr "Le premier sélecteur passe de **À faire** à **Fait**. **Fait** est l'[historique](history.md) : ce qui a été fait ou ignoré, le plus récent d'abord, avec ses filtres et son coût réel. Avec **À faire**, le second sélecteur garde les tâches d'une pièce."
-
+msgid "View only members see the same list and none of the buttons that change it."
+msgstr "En Consultation, on voit la même liste et aucun des boutons qui la modifient."

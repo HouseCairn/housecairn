@@ -21,66 +21,41 @@ msgstr ""
 msgid "Notifications"
 msgstr "Notifications"
 
-msgid "Where and when your reminders go, at `/me/notifications/` (**More**, then **Notifications**). Everything on this screen is yours alone: nobody else sees your channels, not even an administrator of the instance."
-msgstr "Où et quand partent vos rappels, sur `/me/notifications/` (**Plus**, puis **Notifications**). Tout ce qui est sur cet écran n'appartient qu'à vous : personne d'autre ne voit vos canaux, pas même un administrateur de l'instance."
-
-msgid "When the instance has notifications off, the screen says so and you cannot add or test a channel; its administrator turns them on in the [settings](instance-settings.md)."
-msgstr "Quand les notifications sont désactivées sur l'instance, l'écran le dit et vous ne pouvez ni ajouter ni tester un canal ; son administrateur les active dans les [réglages](instance-settings.md)."
+msgid "Where and when your reminders go (**More**, then **Notifications**). Everything here is yours alone, even an administrator does not see it. When the server has notifications off, the screen says so."
+msgstr "Où et quand vont vos rappels (**Plus**, puis **Notifications**). Tout ici est à vous seul, même un administrateur ne le voit pas. Quand le serveur a coupé les notifications, l'écran le dit."
 
 msgid "Channels"
 msgstr "Canaux"
 
-msgid "The list shows the name of each channel and the kind of service (`ntfy`, `tgram`, `mailto`...). **Add a channel** takes a name and an Apprise address, such as `ntfys://ntfy.sh/my-topic` or `tgram://123456789:bot-token/111222333`: see the [guide](../guides/notifications.md) for the address of each service. The address is kept encrypted and never shown again, on this screen or anywhere else."
-msgstr "La liste montre le nom de chaque canal et le type de service (`ntfy`, `tgram`, `mailto`...). **Ajouter un canal** prend un nom et une adresse Apprise, comme `ntfys://ntfy.sh/mon-sujet` ou `tgram://123456789:jeton-du-bot/111222333` : voir le [guide](../guides/notifications.md) pour l'adresse de chaque service. L'adresse est conservée chiffrée et n'est plus jamais affichée, ni sur cet écran ni ailleurs."
+msgid "**Add a channel** takes a name and an Apprise address, such as `ntfys://ntfy.sh/my-topic` (see the [guide](../guides/notifications.md)). The address is kept encrypted and never shown again. A message to an address on a private network is not sent unless an administrator allows it."
+msgstr "**Ajouter un canal** demande un nom et une adresse Apprise, comme `ntfys://ntfy.sh/mon-sujet` (voir le [guide](../guides/notifications.md)). L'adresse est gardée chiffrée et jamais ré-affichée. Un message vers une adresse d'un réseau privé n'est pas envoyé, sauf autorisation d'un administrateur."
 
-msgid "Under the form, **Services** lists every service accepted, by family (messaging, push notifications, text messages, email, self-hosted, on-call and alerting). Each one has an example address, where its messages go (your server, the provider in the EU, the provider in the region you choose, or the provider outside the EU or without saying), and a link to its page in the Apprise documentation."
-msgstr "Sous le formulaire, **Services** liste chaque service accepté, par famille (messageries, notifications push, SMS, e-mail, auto-hébergés, astreinte et alertes). Chacun a un exemple d'adresse, l'endroit où vont ses messages (votre serveur, le fournisseur dans l'UE, le fournisseur dans la région que vous choisissez, ou le fournisseur hors de l'UE ou sans le dire), et un lien vers sa page dans la documentation d'Apprise."
+msgid "**Send a test message** sends a real message in the background (five a minute); the screen then says \"sent\" or \"could not be sent\"."
+msgstr "**Envoyer un message de test** envoie un vrai message en arrière-plan (cinq par minute) ; l'écran dit ensuite « envoyé » ou « n'a pas pu être envoyé »."
 
-msgid "Opening a channel lets you:"
-msgstr "Ouvrir un canal permet de :"
-
-msgid "rename it, or turn it off without deleting it (**Enabled**);"
-msgstr "le renommer, ou le désactiver sans le supprimer (**Activé**) ;"
-
-msgid "**Send a test message**: a real message to the service, sent in the background so that the screen never waits for it ([ADR 0070](../adr/0070-slow-network-calls-in-the-background.md)). Under the button the screen says \"The test message is being sent.\" and, in a few seconds, the answer: \"sent\" or \"could not be sent\", without the service's own message, with the time. The service is given eight seconds; a test that has not ended after 30 seconds counts as not sent. Without JavaScript, or when the answer takes longer than about 25 seconds, reload the page to see it. Five tests a minute; asking again while a test is running does not send a second message. When the address leads to a private network that the instance does not send to, nothing is sent and the screen says so: an administrator of the instance can allow it in the [settings](instance-settings.md);"
-msgstr "**Envoyer un message de test** : un vrai message au service, envoyé en arrière-plan pour que l'écran ne l'attende jamais ([ADR 0070](../adr/0070-slow-network-calls-in-the-background.md)). Sous le bouton, l'écran dit « Le message de test est en cours d'envoi. » puis, quelques secondes plus tard, la réponse : « envoyé » ou « n'a pas pu être envoyé », sans le message du service, avec l'heure. Le service dispose de huit secondes ; un test qui n'est pas terminé au bout de 30 secondes compte comme non envoyé. Sans JavaScript, ou si la réponse tarde plus d'environ 25 secondes, rechargez la page pour la voir. Cinq tests par minute ; en redemander un pendant qu'un test est en cours n'envoie pas un second message. Quand l'adresse mène à un réseau privé auquel l'instance n'envoie pas, rien n'est envoyé et l'écran le dit : un administrateur de l'instance peut l'autoriser dans les [réglages](instance-settings.md) ;"
-
-msgid "**Delete the channel**. To change an address, delete the channel and add another."
-msgstr "**Supprimer le canal**. Pour changer une adresse, supprimez le canal et ajoutez-en un autre."
-
-msgid "The link at the top of a channel leads back to **Notifications**."
-msgstr "Le lien du haut d'un canal ramène à **Notifications**."
+msgid "**Enabled** turns a channel off without deleting it. **Delete the channel**: to change an address, delete it and add another."
+msgstr "**Activé** coupe un canal sans le supprimer. **Supprimer le canal** : pour changer une adresse, supprimez-le et ajoutez-en un autre."
 
 msgid "On this device"
 msgstr "Sur cet appareil"
 
-msgid "Shown when the instance has [notifications on the device](../guides/notifications.md#on-this-device) on. The list shows the name of each device and the push service that carries its messages (Google, Mozilla, Apple or Microsoft). [To do](today.md) offers to add the browser you are using, with a name of its own; **Receive on this device** does the same with a name you give, and asks the browser for its permission, and only then. When the browser blocks the notifications of the site, a line says how to allow them again in the settings of the browser. Opening a device lets you rename it, **Send a test notification** (five a minute at most), or **Stop notifications on this device**. The address of the device and its keys are kept encrypted and never shown."
-msgstr "Affiché quand l'instance a activé les [notifications sur l'appareil](../guides/notifications.md#on-this-device). La liste montre le nom de chaque appareil et le service push qui transporte ses messages (Google, Mozilla, Apple ou Microsoft). [À faire](today.md) propose d'ajouter le navigateur que vous utilisez, sous un nom qui lui est propre ; **Recevoir sur cet appareil** fait de même avec le nom que vous donnez, et demande l'autorisation du navigateur, et seulement à ce moment. Quand le navigateur bloque les notifications du site, une ligne dit comment les autoriser de nouveau dans ses réglages. Ouvrir un appareil permet de le renommer, d'**Envoyer une notification de test** (cinq par minute au plus) ou d'**Arrêter les notifications sur cet appareil**. L'adresse de l'appareil et ses clés sont gardées chiffrées et jamais affichées."
+msgid "Shown when the server has [notifications on the device](../guides/notifications.md#on-this-device). **Receive on this device** adds this browser and asks its permission only then. A device can be tested (**Send a test notification**) or stopped (**Stop notifications on this device**). The address of the device and its keys are kept encrypted."
+msgstr "Affiché quand le serveur a les [notifications sur l'appareil](../guides/notifications.md#on-this-device). **Recevoir sur cet appareil** ajoute ce navigateur et ne demande son autorisation qu'à ce moment. Un appareil peut être testé (**Envoyer une notification de test**) ou arrêté (**Arrêter les notifications sur cet appareil**). L'adresse de l'appareil et ses clés sont gardées chiffrées."
 
 msgid "Reminders"
 msgstr "Rappels"
 
-msgid "**First reminder (days before)**: how many days before the due date the first reminder comes, from 0 (the day itself) to 30. One by default."
-msgstr "**Premier rappel (jours avant)** : combien de jours avant l'échéance vient le premier rappel, de 0 (le jour même) à 30. Un par défaut."
+msgid "**First reminder (days before)**: from 0 (the day itself) to 30; one by default."
+msgstr "**Premier rappel (jours avant)** : de 0 (le jour même) à 30 ; un par défaut."
 
-msgid "**Time of reminders**: reminders and the daily summary go out from this time of day. 08:00 by default."
-msgstr "**Heure des rappels** : les rappels et le résumé quotidien partent à partir de cette heure. 08:00 par défaut."
+msgid "**Time of reminders**: from this time; 08:00 by default."
+msgstr "**Heure des rappels** : à partir de cette heure ; 08:00 par défaut."
 
-msgid "**Quiet hours from** and **until**: nothing is sent in between; what was due goes out at their end. They may run past midnight (22:00 to 07:00). Give both or neither."
-msgstr "**Heures calmes de** et **jusqu'à** : rien n'est envoyé entre les deux ; ce qui était dû part à leur fin. Elles peuvent passer minuit (22:00 à 07:00). Indiquez les deux ou aucune."
+msgid "**Quiet hours from** and **until**: nothing is sent in between; give both or neither. **Daily summary**: one message a day. **Weekly recap of what is late**: on Monday, your tasks more than 14 days late."
+msgstr "**Heures calmes de** et **jusqu'à** : rien n'est envoyé entre les deux ; donnez les deux bornes ou aucune. **Résumé quotidien** : un message par jour. **Récapitulatif hebdomadaire des retards** : le lundi, vos tâches en retard de plus de 14 jours."
 
-msgid "**Daily summary**: one message a day for every task to remind, instead of one per task."
-msgstr "**Résumé quotidien** : un seul message par jour pour toutes les tâches à rappeler, au lieu d'un par tâche."
+msgid "**Time zone** of these times; empty, the time zone of the server."
+msgstr "**Fuseau horaire** de ces heures ; vide, celui du serveur."
 
-msgid "**Weekly recap of what is late**: on Monday, from the time of reminders, one message for the tasks that are yours and more than 14 days late, until they are done or skipped. On by default."
-msgstr "**Récapitulatif hebdomadaire des retards** : le lundi, à partir de l'heure des rappels, un message pour les tâches qui sont les vôtres et en retard de plus de 14 jours, jusqu'à ce qu'elles soient faites ou ignorées. Activé par défaut."
-
-msgid "**Time zone** of the times above (empty: the time zone of the instance)."
-msgstr "**Fuseau horaire** des heures ci-dessus (vide : le fuseau horaire de l'instance)."
-
-msgid "The messages are in the language of your [display preferences](display-preferences.md)."
-msgstr "Les messages sont dans la langue de vos [préférences d'affichage](display-preferences.md)."
-
-msgid "**Download my notification settings** gives your channels (name, kind of service, never the address) and these preferences as a JSON file. The same is in the [API](../api/index.md)."
-msgstr "**Télécharger mes réglages de notification** donne vos canaux (nom, type de service, jamais l'adresse) et ces préférences dans un fichier JSON. Le même contenu est dans l'[API](../api/index.md)."
-
+msgid "**Download my notification settings** gives your channels (never the address) and preferences as a file. Messages follow your [display preferences](display-preferences.md)."
+msgstr "**Télécharger mes réglages de notification** donne vos canaux (jamais l'adresse) et vos préférences dans un fichier. Les messages suivent vos [préférences d'affichage](display-preferences.md)."
