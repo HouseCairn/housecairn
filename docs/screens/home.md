@@ -21,7 +21,7 @@ also get [Import tables](home-import.md).
 
 - **Archive this home** (managers, in **More actions**): not deleted. It is listed under
   **Archived** on [My homes](homes.md), leaves [To do](today.md) and sends no reminder. Every page
-  stays readable but nothing can be changed until **Bring this home back**.
+  stays readable but nothing can be changed until **Bring this home back**, except exporting or deleting the home, leaving it, removing a member and revoking an invitation.
 - **Export all data** (managers): one archive of the whole home, in an open format.
 - **Delete this home** (managers, in **More actions**): removes the home and all it holds, for good, for every member. You type
   its exact name. There is no way back.

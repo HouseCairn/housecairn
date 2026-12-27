@@ -19,8 +19,7 @@ deletion](../administration/data.md)).
 - **Cancel** leaves without adding anything. The preview can be confirmed for 30 minutes; after
   that, give the files again.
 
-A row is always new: a row whose `id` already exists in this home is refused, so importing the
-same file twice adds nothing the second time. A room, item or contractor named in a row is the
+A row whose `id` already exists in this home is refused; a row with no `id` is added at each import, so importing the same file twice adds those rows twice. A room, item or contractor named in a row is the
 `id` or the exact name of a row of this home or of the same import. The person assigned to a task
 is the display name of a member; if no single member has it, the task is left unassigned. Dates
 are written `YYYY-MM-DD`. Photos and files are not in the tables.

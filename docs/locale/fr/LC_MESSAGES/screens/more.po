@@ -31,7 +31,7 @@ msgid "**Household and roles**: [who belongs to the home](household.md) and thei
 msgstr "**Foyer et rôles** : [qui appartient au logement](household.md) et leurs droits."
 
 msgid "**Problems**: the [problems](reports.md) reported in the home, with the number that wait."
-msgstr "**Problèmes** : les [problèmes signalés](reports.md) dans le logement, avec le nombre qui attendent."
+msgstr "**Problèmes signalés** : les [problèmes signalés](reports.md) dans le logement, avec le nombre qui attendent."
 
 msgid "**Contractors**: the [trades and companies](contractors.md) you call."
 msgstr "**Intervenants** : les [métiers et entreprises](contractors.md) que vous appelez."

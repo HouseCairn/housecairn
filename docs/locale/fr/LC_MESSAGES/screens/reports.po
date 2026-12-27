@@ -22,7 +22,7 @@ msgid "Problems"
 msgstr "Problèmes signalés"
 
 msgid "The problems reported in a home, opened from the **Problems** row of the [home](home.md) page and from the line on [To do](today.md)."
-msgstr "Les problèmes signalés dans un logement, ouverts depuis la ligne **Problèmes** de la page du [logement](home.md) et depuis la ligne d'[À faire](today.md)."
+msgstr "Les problèmes signalés dans un logement, ouverts depuis la ligne **Problèmes signalés** de la page du [logement](home.md) et depuis la ligne d'[À faire](today.md)."
 
 msgid "Members who may write see every report, newest first, in four tabs: **Open** (the default), **Closed** (resolved or closed without action), **All** and **Mine**. A report made into a task is in **All**, not **Open**."
 msgstr "Les membres qui peuvent écrire voient tous les signalements, les plus récents d'abord, en quatre onglets : **Ouverts** (par défaut), **Classés** (résolus ou classés sans suite), **Tous** et **Les miens**. Un signalement transformé en tâche est dans **Tous**, pas dans **Ouverts**."

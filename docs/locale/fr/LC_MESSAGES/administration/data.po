@@ -98,7 +98,7 @@ msgid "`homes`"
 msgstr "`homes`"
 
 msgid "`home` (id, name, currency, hemisphere, the [sheet](../screens/home.md) of the home, sign-in requirement, second factor requirement, `archived_at`, dates), `diagnostics` (type, name, date, result), `people`, `members` (person and role) and `pending_invitations` (address, role, dates; never the link)."
-msgstr "`home` (identifiant, nom, devise, hémisphère, la [fiche](../screens/home.md#the-sheet-of-the-home) du logement, exigence de connexion, exigence de second facteur, `archived_at`, dates), `diagnostics` (type, nom, date, résultat), `people`, `members` (personne et rôle) et `pending_invitations` (adresse, rôle, dates ; jamais le lien)."
+msgstr "`home` (identifiant, nom, devise, hémisphère, la [fiche](../screens/home.md) du logement, exigence de connexion, exigence de second facteur, `archived_at`, dates), `diagnostics` (type, nom, date, résultat), `people`, `members` (personne et rôle) et `pending_invitations` (adresse, rôle, dates ; jamais le lien)."
 
 msgid "`events`"
 msgstr "`events`"

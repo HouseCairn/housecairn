@@ -24,11 +24,11 @@ msgstr "Administration de l'instance"
 msgid "The page of the administrator of the instance, reached from **More** when your account is an administrator. Anyone else gets a 404. You run the instance here and read no home: the page shows counts and invitations, never a home, a task or a document (see [Instance administrator](../administration/instance.md))."
 msgstr "La page de l'administrateur de l'instance, atteinte depuis **Plus** quand votre compte est administrateur. Toute autre personne obtient un 404. Vous gérez ici l'instance sans lire aucun logement : la page montre des totaux et des invitations, jamais un logement, une tâche ni un document (voir [Administrateur de l'instance](../administration/instance.md))."
 
-msgid "Tabs switch between the **Overview**, the **Settings**, the **Sign-in providers** and the **Instance audit log**. **Files of the homes** is a page of the overview, reached by its link."
-msgstr "Les onglets passent de la **Vue d'ensemble** aux **Réglages**, à l'onglet **Accès** (les fournisseurs de connexion) et au **Journal d'audit de l'instance**. Les **Fichiers des logements** sont une page de la vue d'ensemble, atteinte par son lien."
+msgid "Tabs switch between the **Overview**, the **Settings**, the **Sign-in providers** and the **Instance activity log**. **Files of the homes** is a page of the overview, reached by its link."
+msgstr "Les onglets passent de l'**Aperçu** aux **Réglages**, à l'onglet **Accès** (les fournisseurs de connexion) et au **Journal d'activité de l'instance**. Les **Fichiers des logements** sont une page de l'aperçu, atteinte par son lien."
 
 msgid "**Overview**: the number of accounts, whether open sign-up is on, whether outgoing email is configured and the sign-in providers offered."
-msgstr "**Vue d'ensemble** : le nombre de comptes, si l'inscription ouverte est active, si l'e-mail sortant est configuré et les fournisseurs de connexion proposés."
+msgstr "**Aperçu** : le nombre de comptes, si l'inscription ouverte est active, si l'e-mail sortant est configuré et les fournisseurs de connexion proposés."
 
 msgid "**Invite someone to the instance**: an email address; the person receives a link that works once, creates their account and then their own home. The form is hidden when the instance cannot send email. **Send again** makes a new link and **Revoke** cancels it."
 msgstr "**Inviter quelqu'un sur l'instance** : une adresse e-mail ; la personne reçoit un lien qui ne sert qu'une fois, crée son compte puis son propre logement. Le formulaire est caché quand l'instance ne peut pas envoyer d'e-mails. **Renvoyer** crée un nouveau lien et **Révoquer** l'annule."
@@ -39,6 +39,6 @@ msgstr "**Logements verrouillés par un fournisseur retiré** : quand l'instance
 msgid "**Accounts** opens the administration site, where accounts are deactivated, deleted and made administrators. The only administrator, and the only manager of a home with other members, cannot be deleted."
 msgstr "**Comptes** ouvre le site d'administration, où l'on désactive, supprime et nomme administrateurs les comptes. Le seul administrateur, et le seul gestionnaire d'un logement qui a d'autres membres, ne peuvent pas être supprimés."
 
-msgid "**Instance audit log**: administration actions, invitations, accounts created or erased, homes unlocked or deleted (without the name), and the sign-ins refused each hour for addresses without an account (never the addresses). Nothing about the inside of a home, nor the sign-ins of an account ([Account activity](account-activity.md))."
-msgstr "**Journal d'audit de l'instance** : actions d'administration, invitations, comptes créés ou effacés, logements déverrouillés ou supprimés (sans le nom), et les connexions refusées chaque heure pour des adresses sans compte (jamais les adresses). Rien sur l'intérieur d'un logement, ni sur les connexions d'un compte ([Activité du compte](account-activity.md))."
+msgid "**Instance activity log**: administration actions, invitations, accounts created or erased, homes unlocked or deleted (without the name), and the sign-ins refused each hour for addresses without an account (never the addresses). Nothing about the inside of a home, nor the sign-ins of an account ([Account activity](account-activity.md))."
+msgstr "**Journal d'activité de l'instance** : actions d'administration, invitations, comptes créés ou effacés, logements déverrouillés ou supprimés (sans le nom), et les connexions refusées chaque heure pour des adresses sans compte (jamais les adresses). Rien sur l'intérieur d'un logement, ni sur les connexions d'un compte ([Activité du compte](account-activity.md))."
 

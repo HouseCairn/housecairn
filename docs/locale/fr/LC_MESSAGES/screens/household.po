@@ -30,14 +30,14 @@ msgstr "**Gestionnaire** peut tout faire, membres compris. **Membre** travaille 
 msgid "Invite someone"
 msgstr "Inviter quelqu'un"
 
-msgid "Enter the email address and the role, then **Invite**. The invitation goes by email with a link that works once; when the server sends no email, the page shows the link once and you pass it on yourself. Under **Pending invitations**, **Send again** makes a new link (the old one stops working) and **Revoke** cancels it. The link expires after seven days by default."
-msgstr "Saisissez l'adresse e-mail et le rôle, puis **Inviter**. L'invitation part par e-mail avec un lien qui ne sert qu'une fois ; quand le serveur n'envoie pas d'e-mails, la page montre le lien une seule fois et vous le transmettez vous-même. Sous **Invitations en attente**, **Renvoyer** crée un nouveau lien (l'ancien cesse de fonctionner) et **Révoquer** l'annule. Le lien expire après sept jours par défaut."
+msgid "Enter the email address and the role, then **Invite**. The invitation goes by email with a link that works once; when the server sends no email, the page shows the link once and you pass it on yourself. If the email cannot be sent, the invitation is kept: use **Send again** later. Under **Pending invitations**, **Send again** makes a new link (the old one stops working) and **Revoke** cancels it. The link expires after seven days by default."
+msgstr "Saisissez l'adresse e-mail et le rôle, puis **Inviter**. L'invitation part par e-mail avec un lien qui ne sert qu'une fois ; quand le serveur n'envoie pas d'e-mails, la page montre le lien une seule fois et vous le transmettez vous-même. Si l'e-mail ne part pas, l'invitation est gardée : utilisez **Renvoyer** plus tard. Sous **Invitations en attente**, **Renvoyer** crée un nouveau lien (l'ancien cesse de fonctionner) et **Révoquer** l'annule. Le lien expire après sept jours par défaut."
 
 msgid "Sign-in rule"
 msgstr "Exigence de connexion"
 
-msgid "When the server offers single sign-on, a manager can require that members open the home only after signing in through one of its providers. A password or a passkey alone then no longer opens it. If the server stops offering the provider, managers get **Remove the sign-in requirement**."
-msgstr "Quand le serveur propose l'authentification unique, un gestionnaire peut exiger que les membres n'ouvrent le logement qu'après une connexion par l'un de ses fournisseurs. Un mot de passe ou une clé d'accès seuls ne l'ouvrent alors plus. Si le serveur cesse de proposer le fournisseur, les gestionnaires ont **Retirer l'exigence de connexion**."
+msgid "When the server offers single sign-on, a manager can require that members open the home only after signing in through one of its providers. A password or a passkey alone then no longer opens it; the rule is set from a session signed in through that provider. If the server stops offering the provider, managers get **Remove the sign-in requirement**."
+msgstr "Quand le serveur propose l'authentification unique, un gestionnaire peut exiger que les membres n'ouvrent le logement qu'après une connexion par l'un de ses fournisseurs. Un mot de passe ou une clé d'accès seuls ne l'ouvrent alors plus ; l'exigence se fixe depuis une session connectée par ce fournisseur. Si le serveur cesse de proposer le fournisseur, les gestionnaires ont **Retirer l'exigence de connexion**."
 
 msgid "Second factor"
 msgstr "Second facteur"

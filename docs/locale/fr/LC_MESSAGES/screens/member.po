@@ -24,8 +24,8 @@ msgstr "Membre"
 msgid "One person of the household: their address, their role and since when they belong to the home."
 msgstr "Une personne du foyer : son adresse, son rôle et depuis quand elle appartient au logement."
 
-msgid "A manager can change the role, remove the person from the home, or **make them manager**: they become manager and you become a member, in one step. Removing takes effect at once."
-msgstr "Un gestionnaire peut changer le rôle, retirer la personne du logement ou la **nommer gestionnaire** : elle devient gestionnaire et vous devenez membre, en une seule étape. Le retrait prend effet immédiatement."
+msgid "A manager can change the role, remove the person from the home, or **Make manager, and become a member myself**: they become manager and you become a member, in one step. Removing takes effect at once, and the home is taken off their API tokens too."
+msgstr "Un gestionnaire peut changer le rôle, retirer la personne du logement ou **Le nommer gestionnaire et devenir moi-même membre** : la personne devient gestionnaire et vous devenez membre, en une seule étape. Le retrait prend effet immédiatement, et le logement est aussi retiré de ses jetons d'API."
 
 msgid "On your own page, **Leave this home** removes you from it; the last manager cannot leave. You can leave a home that requires a sign-in provider without signing in through it."
 msgstr "Sur votre propre page, **Quitter ce logement** vous en retire ; le dernier gestionnaire ne peut pas partir. Vous pouvez quitter un logement qui exige un fournisseur de connexion sans passer par lui."

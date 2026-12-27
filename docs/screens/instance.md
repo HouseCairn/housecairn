@@ -6,7 +6,7 @@ counts and invitations, never a home, a task or a document (see [Instance
 administrator](../administration/instance.md)).
 
 Tabs switch between the **Overview**, the **Settings**, the **Sign-in providers** and the
-**Instance audit log**. **Files of the homes** is a page of the overview, reached by its link.
+**Instance activity log**. **Files of the homes** is a page of the overview, reached by its link.
 
 - **Overview**: the number of accounts, whether open sign-up is on, whether outgoing email is
   configured and the sign-in providers offered.
@@ -19,7 +19,7 @@ Tabs switch between the **Overview**, the **Settings**, the **Sign-in providers*
 - **Accounts** opens the administration site, where accounts are deactivated, deleted and made
   administrators. The only administrator, and the only manager of a home with other members,
   cannot be deleted.
-- **Instance audit log**: administration actions, invitations, accounts created or erased, homes
+- **Instance activity log**: administration actions, invitations, accounts created or erased, homes
   unlocked or deleted (without the name), and the sign-ins refused each hour for addresses without
   an account (never the addresses). Nothing about the inside of a home, nor the sign-ins of an
   account ([Account activity](account-activity.md)).

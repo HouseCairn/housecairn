@@ -30,8 +30,8 @@ msgstr "**Se déconnecter** sur une ligne termine cette session : le navigateur 
 msgid "**Sign out all other sessions** ends every session but the one you are using."
 msgstr "**Déconnecter toutes les autres sessions** termine toutes les sessions sauf celle que vous utilisez."
 
-msgid "A session ends by itself after 7 days without use, and 30 days after its sign-in in any case, whether or not you ticked **Remember me** ([Sessions](../administration/settings.md#sessions)). Changing or resetting your password, and adding or removing a passkey, an authenticator app or recovery codes, end all your other sessions."
-msgstr "Une session se termine d'elle-même après 7 jours sans utilisation, et 30 jours après sa connexion dans tous les cas, que vous ayez coché **Se souvenir de moi** ou non ([Sessions](../administration/settings.md#sessions)). Changer ou réinitialiser votre mot de passe, et ajouter ou retirer une clé d'accès, une application d'authentification ou des codes de secours, termine toutes vos autres sessions."
+msgid "A session ends by itself after 7 days without use, and 30 days after its sign-in in any case, whether or not you ticked **Remember me**; the administrator may set other limits ([Sessions](../administration/settings.md#sessions)). Changing or resetting your password, and adding or removing a passkey, an authenticator app or recovery codes, end all your other sessions."
+msgstr "Une session se termine d'elle-même après 7 jours sans utilisation, et 30 jours après sa connexion dans tous les cas, que vous ayez coché **Se souvenir de moi** ou non ; l'administrateur peut fixer d'autres limites ([Sessions](../administration/settings.md#sessions)). Changer ou réinitialiser votre mot de passe, et ajouter ou retirer une clé d'accès, une application d'authentification ou des codes de secours, termine toutes vos autres sessions."
 
 msgid "The phones of the mobile app and the API tokens are not sessions: revoke them under [API tokens](api-tokens.md)."
 msgstr "Les téléphones de l'application mobile et les jetons d'API ne sont pas des sessions : révoquez-les dans les [jetons d'API](api-tokens.md)."

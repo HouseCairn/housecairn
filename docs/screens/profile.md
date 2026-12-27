@@ -9,7 +9,7 @@ field:
   brackets.
 
 **From your sign-in provider.** If your account is linked to a provider (single sign-on), it gives
-your display name at each sign-in, and the field says **Taken from** and the provider's name. A
+your display name at each sign-in, and the field says **From** followed by the provider's name. A
 name the provider gives that would be refused here is ignored: you keep the name you had. Once you
 change the name yourself, no provider changes it any more; **Use the provider's name** gives it
 back to the provider.

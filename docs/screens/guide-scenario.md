@@ -19,9 +19,9 @@ Four steps leave no trace in the data (look at the settings, find your way aroun
 open the report): each has **Mark as done**. The first step of the first scenario opens [Add a
 home](new-home.md) filled in with the example home.
 
-## Add what the earlier scenarios make
+## Do the earlier scenarios for me
 
-A scenario after the first shows **Add what the earlier scenarios make** while an earlier step
+A scenario after the first shows **Do the earlier scenarios for me** while an earlier step
 that ticks by itself is not ticked, or while there is no example home. It makes the example home
 if needed and adds what the earlier scenarios make and it lacks (for the third: the kitchen, the
 bathroom and the coffee machine), so that you can start where you want. It never adds anything of

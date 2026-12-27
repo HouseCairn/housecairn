@@ -42,8 +42,8 @@ msgstr "Sous **Réglages** : **Nom, devise et hémisphère** (l'hémisphère, **
 msgid "Archive a home"
 msgstr "Archiver un logement"
 
-msgid "**Archive this home** (managers, in **More actions**): not deleted. It is listed under **Archived** on [My homes](homes.md), leaves [To do](today.md) and sends no reminder. Every page stays readable but nothing can be changed until **Bring this home back**."
-msgstr "**Archiver ce logement** (gestionnaires, sous **Autres actions**) : il n'est pas supprimé. Il est listé sous **Archivé** dans [Mes logements](homes.md), disparaît d'[À faire](today.md) et n'envoie aucun rappel. Chaque page reste lisible mais rien ne peut être modifié jusqu'à **Remettre ce logement en service**."
+msgid "**Archive this home** (managers, in **More actions**): not deleted. It is listed under **Archived** on [My homes](homes.md), leaves [To do](today.md) and sends no reminder. Every page stays readable but nothing can be changed until **Bring this home back**, except exporting or deleting the home, leaving it, removing a member and revoking an invitation."
+msgstr "**Archiver ce logement** (gestionnaires, sous **Autres actions**) : il n'est pas supprimé. Il est listé sous **Archivé** dans [Mes logements](homes.md), disparaît d'[À faire](today.md) et n'envoie aucun rappel. Chaque page reste lisible mais rien ne peut être modifié jusqu'à **Remettre ce logement en service**, sauf exporter ou supprimer le logement, le quitter, retirer un membre et révoquer une invitation."
 
 msgid "**Export all data** (managers): one archive of the whole home, in an open format."
 msgstr "**Exporter toutes les données** (gestionnaires) : une archive de tout le logement, dans un format ouvert."

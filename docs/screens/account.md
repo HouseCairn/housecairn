@@ -7,8 +7,7 @@ sign-in](security-and-sign-in.md), in the **Me** group of [More](more.md). Using
 in is on the [Sign-in](sign-in.md) page.
 
 When the server sends email, you receive a message when your password changes, when an address, a
-passkey or the authenticator app is added, changed or removed, and when you sign in from a browser
-the account had not seen. If you do not recognise the change, change your password and review your
+passkey or the authenticator app is added, changed or removed, when you sign in from a browser the account had not seen, and when a phone is connected. If you do not recognise the change, change your password and review your
 passkeys.
 
 ## Delete my account

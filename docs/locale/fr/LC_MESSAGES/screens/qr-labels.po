@@ -24,8 +24,8 @@ msgstr "Étiquettes QR"
 msgid "The stickers of a home, opened from the **QR labels** row of the [home](home.md) page. It lists every room, item and stock item, each with a check box and the state of its label: a link to the label, or *No label yet*."
 msgstr "Les autocollants d'un logement, ouverts depuis la ligne **Étiquettes QR** de la page du [logement](home.md). La page liste chaque pièce, équipement et article, chacun avec une case à cocher et l'état de son étiquette : un lien vers l'étiquette, ou *Pas encore d'étiquette*."
 
-msgid "**Layout** is the format of the PDF: an **A4 sheet, 3 by 8 labels** or a **62 mm roll, one label per page** for a label printer."
-msgstr "**Mise en page** est le format du PDF : une **feuille A4, 3 par 8 étiquettes** ou un **rouleau de 62 mm, une étiquette par page** pour une imprimante d'étiquettes."
+msgid "**Layout** is the format of the PDF: an **A4 sheet, 3 by 8 labels (63.5 by 33.9 mm)** or a **62 mm roll, one label per page (label printer)**."
+msgstr "**Mise en page** est le format du PDF : une **Planche A4, 3 par 8 étiquettes (63,5 par 33,9 mm)** ou un **Rouleau de 62 mm, une étiquette par page (imprimante d'étiquettes)**."
 
 msgid "**Print the labels** downloads the PDF of what is ticked, up to 200 labels at a time, each with the QR code, the name of the object and where it is. Members who may write get a label made for every ticked object that has none; people who only read print the labels that exist."
 msgstr "**Imprimer les étiquettes** télécharge le PDF de ce qui est coché, jusqu'à 200 étiquettes à la fois, chacune avec le code QR, le nom de l'objet et où il se trouve. Les membres qui peuvent écrire obtiennent une étiquette pour chaque objet coché qui n'en a pas ; les personnes en consultation impriment les étiquettes qui existent."

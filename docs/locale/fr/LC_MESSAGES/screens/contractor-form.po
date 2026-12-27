@@ -31,7 +31,7 @@ msgid "**Phone** (digits, spaces and `+ ( ) - . /` only), **Email address**, **A
 msgstr "**Téléphone** (chiffres, espaces et `+ ( ) - . /` seulement), **Adresse e-mail**, **Adresse** (plusieurs lignes possibles) et **Note** (texte libre)."
 
 msgid "**Verdict**: empty, **Call again** or **Avoid**. It is what the household thinks of them, for itself."
-msgstr "**Verdict** : vide, **À rappeler** ou **À éviter**. C'est ce que le foyer pense d'eux, pour lui-même."
+msgstr "**Avis** : vide, **À rappeler** ou **À éviter**. C'est ce que le foyer pense d'eux, pour lui-même."
 
 msgid "A contractor can also be created from the [task form](task-form.md), by typing a new name in its contractor field; the rest is added here afterwards."
 msgstr "Un intervenant peut aussi être créé depuis le [formulaire de tâche](task-form.md), en saisissant un nouveau nom dans son champ intervenant ; le reste s'ajoute ici ensuite."

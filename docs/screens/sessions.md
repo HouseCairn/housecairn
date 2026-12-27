@@ -9,7 +9,7 @@ your own sessions.
 - **Sign out all other sessions** ends every session but the one you are using.
 
 A session ends by itself after 7 days without use, and 30 days after its sign-in in any case,
-whether or not you ticked **Remember me** ([Sessions](../administration/settings.md#sessions)).
+whether or not you ticked **Remember me**; the administrator may set other limits ([Sessions](../administration/settings.md#sessions)).
 Changing or resetting your password, and adding or removing a passkey, an authenticator app or
 recovery codes, end all your other sessions.
 

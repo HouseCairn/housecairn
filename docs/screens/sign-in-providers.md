@@ -10,7 +10,7 @@ Administrators only; anyone else gets a 404. See [Single sign-on](../administrat
   Enabled. The redirect URI to register at the provider is shown below the fields.
 
 The page of a provider shows its redirect URI, the accounts linked to it and the homes that
-require it. Leave the client secret empty to keep the stored one. **Test the issuer** checks the
+require it. Leave the client secret empty to keep the stored one, unless you change the issuer: enter it again then. **Test the issuer** checks the
 issuer typed and saves nothing. **Delete** is refused while a home requires the provider: disable
 it instead.
 
