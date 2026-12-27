@@ -21,21 +21,21 @@ msgstr ""
 msgid "Report"
 msgstr "Signalement"
 
-msgid "One report, at `/h/<home id>/reports/<report id>/`: its state (**Open**, **Made into a task**, **Resolved** or **Closed without action**), what is wrong, where (a link to the room, item or stock item when it still exists), who reported it and when, the task made from it (a link, kept even after the task is done, whose page shows this report and its photo in turn) and the photo, which opens full size."
-msgstr "Un signalement, sur `/h/<id du logement>/reports/<id du signalement>/` : son état (**Ouvert**, **Transformé en tâche**, **Résolu** ou **Classé sans suite**), ce qui ne va pas, où (un lien vers la pièce, l'élément ou l'article quand il existe encore), qui l'a signalé et quand, la tâche qui en a été faite (un lien, conservé même une fois la tâche terminée, dont la page montre à son tour ce signalement et sa photo) et la photo, qui s'ouvre en grand."
+msgid "One report: its state (**Open**, **Made into a task**, **Resolved** or **Closed without action**), what is wrong, where (a link to the room, item or stock item when it still exists), who reported it and when, the task made from it (a link, kept even after the task is done) and the photo, which opens full size."
+msgstr "Un signalement : son état (**Ouvert**, **Transformé en tâche**, **Résolu** ou **Classé sans suite**), ce qui ne va pas, où (un lien vers la pièce, l'équipement ou l'article tant qu'il existe), qui l'a signalé et quand, la tâche créée à partir de lui (un lien, gardé même une fois la tâche faite) et la photo, qui s'ouvre en grand."
 
 msgid "The person who reported sees their own report and no other. Members who may write see every report and have the buttons:"
 msgstr "La personne qui a signalé voit son propre signalement et aucun autre. Les membres qui peuvent écrire voient tous les signalements et ont les boutons :"
 
-msgid "**Make it a task**, the one button of the page, creates a task with the same title, in the same room or item, with no date, and keeps the link. Only an open report can be made into a task."
-msgstr "**En faire une tâche**, le seul bouton de la page, crée une tâche avec le même titre, dans la même pièce ou le même élément, sans date, et garde le lien. Seul un signalement ouvert peut devenir une tâche."
+msgid "**Make it a task**: creates a task with the same title, in the same room or item, with no date, and keeps the link. Only an open report can be made into a task."
+msgstr "**En faire une tâche** : crée une tâche avec le même titre, dans la même pièce ou le même équipement, sans date, et garde le lien. Seul un signalement ouvert peut devenir une tâche."
 
-msgid "**Mark as resolved** and **Close without action**, in the **More actions** fold, close the report, from open or from task. The date and the person are kept."
-msgstr "**Marquer comme résolu** et **Classer sans suite**, dans le repli **Autres actions**, classent le signalement, qu'il soit ouvert ou transformé en tâche. La date et la personne sont conservées."
+msgid "**Mark as resolved** and **Close without action**, in the **More actions** fold: close the report. The date and the person are kept."
+msgstr "**Marquer comme résolu** et **Classer sans suite**, dans le repli **Autres actions** : ferment le signalement. La date et la personne sont gardées."
 
-msgid "**Reopen** brings a closed report back: to *Made into a task* when it has a task that still exists, else to *Open*."
-msgstr "**Rouvrir** ramène un signalement classé : à *Transformé en tâche* quand il a une tâche qui existe encore, sinon à *Ouvert*."
+msgid "**Reopen**: brings a closed report back, to *Made into a task* if its task still exists, else to *Open*."
+msgstr "**Rouvrir** : remet un signalement fermé, à *Transformé en tâche* si sa tâche existe encore, sinon à *Ouvert*."
 
-msgid "Creation, conversion into a task and closing are recorded in the [audit log](audit.md) with the title and nothing else. An address that belongs to another home, or to a report you may not see, answers \"Page not found\"."
-msgstr "La création, la transformation en tâche et le classement sont consignés dans le [journal d'audit](audit.md) avec le titre et rien d'autre. Une adresse qui appartient à un autre logement, ou à un signalement que vous ne pouvez pas voir, répond « Page introuvable »."
+msgid "Creating, converting and closing a report are in the [activity log](audit.md), with the title and nothing else."
+msgstr "Créer, transformer et fermer un signalement sont dans le [journal d'activité](audit.md), avec le titre et rien d'autre."
 

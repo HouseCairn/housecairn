@@ -21,18 +21,15 @@ msgstr ""
 msgid "Member"
 msgstr "Membre"
 
-msgid "One person of the household, at `/h/<home id>/household/members/<id>/`: their address, their role and since when they belong to the home."
-msgstr "Une personne du foyer, sur `/h/<home id>/household/members/<id>/` : son adresse, son rôle et depuis quand elle fait partie du logement."
+msgid "One person of the household: their address, their role and since when they belong to the home."
+msgstr "Une personne du foyer : son adresse, son rôle et depuis quand elle appartient au logement."
 
-msgid "A manager can change the role, remove the person from the home, or **make them manager**: they become manager and you become a member, in one step. On your own page, **Leave this home** removes you from it; the last manager cannot leave. Removing someone and leaving both ask you to confirm on a page of their own first. You can leave a home that requires a sign-in provider without signing in through it."
-msgstr "Un gestionnaire peut changer le rôle, retirer la personne du logement, ou la **nommer gestionnaire** : elle devient gestionnaire et vous devenez membre, en une seule étape. Sur votre propre page, **Quitter ce logement** vous en retire ; le dernier gestionnaire ne peut pas partir. Retirer quelqu'un et partir demandent chacun de confirmer d'abord sur une page dédiée. Vous pouvez quitter un logement qui exige un fournisseur de connexion sans vous connecter par lui."
+msgid "A manager can change the role, remove the person from the home, or **make them manager**: they become manager and you become a member, in one step. Removing takes effect at once."
+msgstr "Un gestionnaire peut changer le rôle, retirer la personne du logement ou la **nommer gestionnaire** : elle devient gestionnaire et vous devenez membre, en une seule étape. Le retrait prend effet immédiatement."
 
-msgid "The link at the top of the confirmation page and its **Cancel** button lead back to the screen it was opened from: the member, or the household for **Leave this home**."
-msgstr "Le lien du haut de la page de confirmation et son bouton **Annuler** ramènent à l'écran d'où elle a été ouverte : le membre, ou le foyer pour **Quitter ce logement**."
+msgid "On your own page, **Leave this home** removes you from it; the last manager cannot leave. You can leave a home that requires a sign-in provider without signing in through it."
+msgstr "Sur votre propre page, **Quitter ce logement** vous en retire ; le dernier gestionnaire ne peut pas partir. Vous pouvez quitter un logement qui exige un fournisseur de connexion sans passer par lui."
 
-msgid "Removing someone takes effect at once: their next request no longer sees the home, and their API tokens lose it too."
-msgstr "Le retrait prend effet immédiatement : sa requête suivante ne voit plus le logement, et ses jetons d'API le perdent aussi."
-
-#~ msgid "The page of a member, with the role to change, on a phone."
-#~ msgstr "La page d'un membre, avec le rôle à changer, sur téléphone."
+msgid "Removing and leaving both ask you to confirm first. **Cancel** goes back to the screen you came from."
+msgstr "Retirer et quitter demandent d'abord une confirmation. **Annuler** revient à l'écran d'où vous veniez."
 

@@ -1,43 +1,25 @@
 # Add a home
 
-A new home is set up in three steps, at `/h/start/`, opened by **Add a home** (on the welcome
-page and under the list of homes) and right after the [first account](first-account.md) of a
-new instance. Each step can be skipped, and opened again later: what it already made is kept,
-never made twice. The steps are plain forms and work without JavaScript.
+A new home is set up in three steps, opened by **Add a home** (on the welcome page and in [My
+homes](homes.md)) and right after the [first account](first-account.md). You can skip a step and
+come back: what it already made is kept, never made twice.
 
-1. **What do you call your home?** The name of the home. **Currency and seasons**, folded,
-   holds the currency of the home's budget (an ISO 4217 code such as EUR) and its hemisphere
-   (**Northern** or **Southern**, for the seasons of the tasks). Both come from the region your
-   browser asks for (`en-AU` gives AUD and the southern hemisphere); without a region, EUR and
-   the northern hemisphere. **Continue** creates the home, with you as its manager.
-2. **Which rooms does it have?** Rooms to tick in one go (kitchen, living room, bathroom,
-   hallway, utility room, office, garage, cellar, attic, outdoor) and a number of
-   **Bedrooms**. **Continue** adds the rooms the home does not have yet; it removes none. Two
-   bedrooms or more are named **Bedroom 1**, **Bedroom 2** and so on.
-3. **What do you have at home?** The common equipment of the
-   [templates](task-templates.md): smoke alarms, a boiler, a fireplace, mechanical
-   ventilation, a hot water tank, gutters and so on, each with its number of tasks. The rest
-   of the library (a pool, a pellet stove, a well, a robot mower...) is in
-   [Add from a template](task-templates.md), once the home exists. Each one
-   ticked becomes an item in the room it belongs in (smoke alarms in the hallway, the boiler in
-   the utility room), or in the first room of the home, with the usual upkeep tasks of its
-   templates, in your language. Equipment the home already has shows **Added**.
+- **What do you call your home?**: the name. **Currency and seasons**, folded, holds the currency
+  and the hemisphere (**Northern** or **Southern**), taken from your browser's region.
+  **Continue** creates the home, with you as its manager.
+- **Which rooms does it have?**: rooms to tick (kitchen, bathroom, garage...) and a number of
+  **Bedrooms**. **Continue** adds the rooms the home lacks and removes none.
+- **What do you have at home?**: common equipment (smoke alarms, boiler, fireplace, gutters...),
+  each with its number of tasks. Each one ticked becomes an item in the room it belongs in, with
+  its usual upkeep tasks. Equipment the home already has shows **Added**. The rest of the library
+  is in [Add common tasks](task-templates.md).
 
-The tasks get their first date: spread from two days to eight weeks from today, the most
-frequent first, so that the plan starts with nothing overdue and not all on the same day. A
-seasonal task starts in its season. A task that comes back less often than once a year (the
-replacement of the smoke alarms, ten years after they were made) has no date: you give it one
-when you know it. Without any room, the tasks are made without an item.
+The tasks get a first date, spread from two days to eight weeks from today, so that nothing is
+overdue and not everything falls on one day. A task that comes back less often than once a year
+has no date until you give one. You change or delete these tasks like any other, and add more
+later with **Add common tasks**.
 
-The last step opens [To do](today.md) of the home, with a sentence on the plan: "Your
-plan is ready: 9 tasks. First, on Sat, Jan 2: Test the smoke alarms." You change
-or delete these tasks like any other, and add more later with **Add common tasks**. A home
-that has neither a room nor a task offers **Set up the home** on To do, which opens the second
-step again.
-
-The old address `/h/new/` leads to the first step. Opened from the first step of the
-[guide](guide-scenario.md), it is still the one-page form that makes the example home: already
-filled in (**Example house**, EUR, northern hemisphere, in French **Maison d'exemple**), with
-**What the home has** unticked, as always. **Create the home** then makes the example home, not
-a real one, and comes back to the guide. A second example home is refused while the first
-exists ("You already have an example home. Delete it to make another.").
+The last step opens [To do](today.md) with a sentence on the plan. A home with neither a room nor
+a task offers **Set up the home** on To do, which opens the second step again. Opened from the
+[guide](guide-scenario.md), the form is already filled in and **Create the home** makes the
+example home.

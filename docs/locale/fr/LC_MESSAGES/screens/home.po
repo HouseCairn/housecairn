@@ -21,78 +21,36 @@ msgstr ""
 msgid "Home"
 msgstr "Logement"
 
-msgid "The page of one home, at `/h/<home id>/`: its name, your role in it, its currency and its hemisphere. Its address stays the same as long as the home exists. The tabs above the page switch between **Home settings**, **Household and roles** (its members) and, for managers, the **Activity log**; they are the same on those three pages."
-msgstr "La page d'un logement, sur `/h/<home id>/` : son nom, votre rôle, sa devise et son hémisphère. Son adresse ne change pas tant que le logement existe. Les onglets au-dessus de la page passent des **Réglages du logement** à **Foyer et rôles** (ses membres) et, pour les gestionnaires, au **Journal d'activité du logement** ; ils sont les mêmes sur ces trois pages."
+msgid "The page of one home: its name, your role, its currency and its hemisphere. Tabs lead to **Home settings**, **Household and roles** and, for managers, the **Activity log**. It lists what you said about the home ([Details of the home](home-details.md)), then these blocks, hidden when empty for people who only read:"
+msgstr "La page d'un logement : son nom, votre rôle, sa devise et son hémisphère. Des onglets mènent aux **Réglages du logement**, à **Foyer et rôles** et, pour les gestionnaires, au **Journal d'activité**. Elle liste ce que vous avez dit du logement ([Détails du logement](home-details.md)), puis ces blocs, cachés quand ils sont vides pour les personnes qui ne font que lire :"
 
-msgid "When the home requires signing in through a provider and your session did not, the page asks you to continue with that provider instead."
-msgstr "Quand le logement exige une connexion par un fournisseur que votre session n'a pas utilisé, la page vous propose de continuer avec ce fournisseur."
+msgid "**Suggested tasks**: what your answers imply; **Add** makes the equipment and its tasks."
+msgstr "**Tâches suggérées** : ce que vos réponses impliquent ; **Ajouter** crée l'équipement et ses tâches."
 
-msgid "An example home, the one that the guide makes ([ADR 0084](../adr/0084-interactive-guide-and-example-home.md)), opens like another home but never leaves the instance: it has no **Export all data**, no QR labels, no invitations and no calendar feed, it is not in the list of your homes of the connected apps, and nobody but you sees it ([Export and deletion](../administration/data.md#the-example-home)). Its name carries the mark **Example**, and every page of the example home starts with a banner **Example home**, with **Back to the guide** and **Delete the example home**: one press shows the question in place of the button, with **Delete** and **Cancel**, on the same page, with no name to type and no export ([Delete the example home](guide.md#delete-the-example-home)). The bottom of its page has no **Archive this home** nor **Delete this home**."
-msgstr "Un logement d'exemple, celui que fabrique le guide ([ADR 0084](../adr/0084-interactive-guide-and-example-home.md)), s'ouvre comme un autre logement mais ne quitte jamais l'instance : il n'a ni **Exporter toutes les données**, ni étiquettes QR, ni invitations, ni flux de calendrier, il ne figure pas dans la liste de vos logements des applications connectées, et personne d'autre que vous ne le voit ([Export et suppression](../administration/data.md#le-logement-d-exemple)). Son nom porte la marque **Exemple**, et chaque page du logement d'exemple commence par un bandeau **Logement d'exemple**, avec **Retour au guide** et **Supprimer le logement d'exemple** : un appui affiche la question à la place du bouton, avec **Supprimer** et **Annuler**, sur la même page, sans nom à saisir ni export ([Supprimer le logement d'exemple](guide.md#supprimer-le-logement-d-exemple)). Le bas de sa page n'a ni **Archiver ce logement** ni **Supprimer ce logement**."
+msgid "**In an emergency**: where to cut the water, the gas and the power, and your notes."
+msgstr "**En cas d'urgence** : où couper l'eau, le gaz et le courant, et vos consignes."
 
-msgid "The sheet of the home"
-msgstr "La fiche du logement"
+msgid "**Diagnostics**: the property [diagnostics](home-diagnostics.md) and the day each runs out."
+msgstr "**Diagnostics** : les [diagnostics](home-diagnostics.md) du logement et le jour où chacun expire."
 
-msgid "The page of the home is its sheet. After its currency and hemisphere it lists what you said about it, and nothing it does not know: the type of home, the year built, the floor area, the heating, the hot water, the sewage, a swimming pool. **Details of the home** under **Settings** ([page](home-details.md)) opens the form, for managers and members."
-msgstr "La page du logement est sa fiche. Après sa devise et son hémisphère, elle liste ce que vous en avez dit, et rien de ce qu'elle ignore : le type de logement, l'année de construction, la surface, le chauffage, l'eau chaude, l'assainissement, une piscine. **Détails du logement**, sous **Réglages** ([page](home-details.md)), ouvre le formulaire, pour les gestionnaires et les membres."
+msgid "**Papers**: files kept with the home, such as a deed; **Add a paper** as for an [item](task-files.md)."
+msgstr "**Papiers** : les fichiers gardés avec le logement, un acte par exemple ; **Ajouter un papier** comme pour un [équipement](task-files.md)."
 
-msgid "Blocks come in a fixed order, and a block with nothing in it is not shown to a person who may only read:"
-msgstr "Les blocs se suivent dans un ordre fixe, et un bloc vide n'est pas affiché à une personne qui peut seulement lire :"
-
-msgid "**Suggested tasks**, for managers and members: what the answers imply. *You heat with pellets: 3 tasks*, with **Add**, which makes the item in its room and its dated tasks, as the [first use](new-home.md) does. A suggestion leaves the list once the home has that equipment. A heating by electricity, a flat or no answer suggests nothing."
-msgstr "**Tâches suggérées**, pour les gestionnaires et les membres : ce que les réponses impliquent. *Vous chauffez aux granulés : 3 tâches*, avec **Ajouter**, qui crée l'équipement dans sa pièce et ses tâches datées, comme la [première utilisation](new-home.md). Une suggestion quitte la liste dès que le logement a cet équipement. Un chauffage électrique, un appartement ou aucune réponse ne suggèrent rien."
-
-msgid "**In an emergency**: where the water, the gas and the power are cut off, and the notes, when they were filled in."
-msgstr "**En cas d'urgence** : où couper l'eau, le gaz et le courant, et les consignes, quand elles ont été remplies."
-
-msgid "**Diagnostics**: the property diagnostics with the day each runs out ([page](home-diagnostics.md))."
-msgstr "**Diagnostics** : les diagnostics du logement avec le jour où chacun expire ([page](home-diagnostics.md))."
-
-msgid "**Papers**, in the section below."
-msgstr "**Papiers**, dans la section ci-dessous."
-
-msgid "Papers of the home"
-msgstr "Papiers du logement"
-
-msgid "**Papers** lists the files kept with the home itself, not with a task or a piece of equipment: a diagnostic report, a deed. **Add a paper** is for managers and members, and works as for a [piece of equipment](task-files.md). A view-only member sees the list, and the block is absent when it is empty."
-msgstr "**Papiers** liste les fichiers gardés avec le logement lui-même, et non avec une tâche ou un équipement : un rapport de diagnostic, un acte. **Ajouter un papier** est pour les gestionnaires et les membres, et fonctionne comme pour un [équipement](task-files.md). Un membre en consultation voit la liste, et le bloc est absent quand elle est vide."
-
-msgid "Name, currency and hemisphere"
-msgstr "Nom, devise et hémisphère"
-
-msgid "Managers and members open **Name, currency and hemisphere** (`/h/<home id>/edit/`) to change them. The hemisphere, **Northern** by default, decides what spring, summer, autumn and winter mean for the [tasks](task-form.md): it is never guessed from a place. Changing it moves the window of the tasks that use a predefined season. View-only members do not see the row."
-msgstr "Les gestionnaires et les membres ouvrent **Nom, devise et hémisphère** (`/h/<home id>/edit/`) pour les changer. L'hémisphère, **Nord** par défaut, décide de ce que veulent dire le printemps, l'été, l'automne et l'hiver pour les [tâches](task-form.md) : il n'est jamais deviné à partir d'un lieu. Le changer déplace la fenêtre des tâches qui utilisent une saison prédéfinie. Les membres en consultation ne voient pas la ligne."
-
-msgid "Under **Settings**, three rows lead to the [QR labels](qr-labels.md), to the [reports](reports.md) of the home and to its [logbook as a PDF](logbook.md); the second shows how many reports wait when you may write. Every member sees the third, view-only members included; the example home has none."
-msgstr "Sous **Réglages**, trois lignes mènent aux [étiquettes QR](qr-labels.md), aux [signalements](reports.md) du logement et à son [carnet PDF](logbook.md) ; la deuxième indique combien de signalements attendent quand vous pouvez écrire. Chaque membre voit la troisième, membres en consultation compris ; le logement d'exemple n'en a pas."
+msgid "Under **Settings**: **Name, currency and hemisphere** (the hemisphere, **Northern** by default, sets what the seasons mean for [tasks](task-form.md)), [QR labels](qr-labels.md), [Problems](reports.md) and the [Logbook (PDF)](logbook.md). **Tables for a spreadsheet** gives every member CSV files ([Export and deletion](../administration/data.md)); managers and members also get [Import tables](home-import.md)."
+msgstr "Sous **Réglages** : **Nom, devise et hémisphère** (l'hémisphère, **Nord** par défaut, fixe ce que veulent dire les saisons pour les [tâches](task-form.md)), les [étiquettes QR](qr-labels.md), les [problèmes signalés](reports.md) et le [carnet PDF](logbook.md). **Tableaux pour un tableur** donne à chaque membre des fichiers CSV ([Export et suppression](../administration/data.md)) ; les gestionnaires et les membres ont aussi [Importer des tableaux](home-import.md)."
 
 msgid "Archive a home"
 msgstr "Archiver un logement"
 
-msgid "Managers see **Archive this home** above **Delete this home**, in the **More actions** fold at the end of the page. A page asks for a confirmation first. An archived home is not deleted: it is **listed apart** on [My homes](homes.md), under **Archived**; it leaves [To do](today.md), the [calendar](../guides/calendar.md) and the home selector; it **sends no reminder** and no alert of a new report; and its [calendar feeds](../guides/calendar.md) keep their address but hold no event, and it gets no new feed. Opening it from the list shows its page, marked **Archived**, and every page of the home still opens, **read only**: each starts with the banner **Archived home: read only**, and the buttons that change something are gone, for every member, managers included. Nobody adds, edits, completes or reports anything in it, from the screens, the API, Home Assistant or the mobile app, until a manager brings it back. What stays possible: **Export all data**, **Delete this home**, leaving the home, and, on [Household and roles](household.md), removing a member and revoking an invitation (inviting and changing roles wait until the home is back)."
-msgstr "Les gestionnaires voient **Archiver ce logement** au-dessus de **Supprimer ce logement**, dans le repli **Autres actions** en bas de la page. Une page demande d'abord une confirmation. Un logement archivé n'est pas supprimé : il est **listé à part** dans [Mes logements](homes.md), sous **Archivé** ; il disparaît d'[À faire](today.md), du [calendrier](../guides/calendar.md) et du sélecteur de logement ; il **n'envoie aucun rappel** ni alerte de nouveau signalement ; et ses [flux de calendrier](../guides/calendar.md) gardent leur adresse mais ne contiennent aucun événement, et il n'a pas de nouveau flux. Son ouverture depuis la liste montre sa page, marquée **Archivé**, et toutes les pages du logement s'ouvrent, **en lecture seule** : chacune commence par le bandeau **Logement archivé : lecture seule**, et les boutons qui modifient quelque chose disparaissent, pour tous les membres, gestionnaires compris. Personne n'y ajoute, ne modifie, ne réalise ni ne signale rien, depuis les écrans, l'API, Home Assistant ou l'application mobile, tant qu'un gestionnaire ne l'a pas remis en service. Ce qui reste possible : **Exporter toutes les données**, **Supprimer ce logement**, quitter le logement et, dans [Foyer et rôles](household.md), retirer un membre et révoquer une invitation (inviter et changer les rôles attendent la remise en service)."
+msgid "**Archive this home** (managers, in **More actions**): not deleted. It is listed under **Archived** on [My homes](homes.md), leaves [To do](today.md) and sends no reminder. Every page stays readable but nothing can be changed until **Bring this home back**."
+msgstr "**Archiver ce logement** (gestionnaires, sous **Autres actions**) : il n'est pas supprimé. Il est listé sous **Archivé** dans [Mes logements](homes.md), disparaît d'[À faire](today.md) et n'envoie aucun rappel. Chaque page reste lisible mais rien ne peut être modifié jusqu'à **Remettre ce logement en service**."
 
-msgid "On an archived home, managers see **Bring this home back** instead, on its page and in the banner of each of its pages: after a confirmation the home is listed again and its reminders resume. Only managers archive or bring back a home, as only they delete it. Both actions are recorded in the [audit log](audit.md). After either, you go back to where you came from."
-msgstr "Sur un logement archivé, les gestionnaires voient à la place **Remettre ce logement en service**, sur sa page et dans le bandeau de chacune de ses pages : après confirmation, le logement est de nouveau listé et ses rappels reprennent. Seuls les gestionnaires archivent ou remettent en service un logement, comme eux seuls le suppriment. Les deux actions sont inscrites dans le [journal d'activité](audit.md). Après l'une ou l'autre, vous revenez d'où vous veniez."
+msgid "**Export all data**: one archive of the whole home, in an open format."
+msgstr "**Exporter toutes les données** : une archive de tout le logement, dans un format ouvert."
 
-msgid "Tables for a spreadsheet"
-msgstr "Tableaux pour un tableur"
+msgid "**Delete this home**: removes the home and all it holds, for good, for every member. You type its exact name. There is no way back."
+msgstr "**Supprimer ce logement** : supprime le logement et tout ce qu'il contient, pour de bon, pour tous les membres. Vous saisissez son nom exact. Il n'y a pas de retour en arrière."
 
-msgid "Every member sees the fold **Tables for a spreadsheet**, closed until opened, with: the rooms, items, tasks, history of the tasks, stock, contractors and reports, each as a CSV file to open in a spreadsheet (see [Export and deletion](../administration/data.md)). Managers and members also find **Import tables** at the end of the list, which adds rooms, items, tasks, stock and contractors from CSV files ([Import tables](home-import.md))."
-msgstr "Chaque membre voit le repli **Tableaux pour un tableur**, fermé tant qu'on ne l'ouvre pas, avec : les pièces, les éléments, les tâches, l'historique des tâches, le matériel, les intervenants et les signalements, chacun en fichier CSV à ouvrir dans un tableur (voir [Export et suppression](../administration/data.md)). Les gestionnaires et les membres trouvent aussi **Importer des tableaux** à la fin de la liste, qui ajoute des pièces, des éléments, des tâches, du matériel et des intervenants depuis des fichiers CSV ([Importer des tableaux](home-import.md))."
-
-msgid "Your data"
-msgstr "Vos données"
-
-msgid "Managers see two more actions at the bottom of the page."
-msgstr "Les gestionnaires voient deux actions de plus en bas de la page."
-
-msgid "**Export all data** downloads one archive with everything of the home, in an open format (see [Export and deletion](../administration/data.md)). The export is recorded in the [audit log](audit.md). For a home with many files, the archive is made in the background: a page says when it is ready and offers **Download the archive**, at most three times within a day."
-msgstr "**Exporter toutes les données** télécharge une archive unique avec tout le contenu du logement, dans un format ouvert (voir [Export et suppression](../administration/data.md)). L'export est enregistré dans le [journal d'audit](audit.md). Pour un logement qui a beaucoup de fichiers, l'archive est préparée en tâche de fond : une page indique quand elle est prête et propose **Télécharger l'archive**, trois fois au plus dans la journée."
-
-msgid "**Delete this home** removes the home and everything in it, for good, for every member. The page asks you to type the exact name of the home, and offers the export first. There is no way back."
-msgstr "**Supprimer ce logement** supprime le logement et tout ce qu'il contient, définitivement, pour chaque membre. La page vous demande de saisir le nom exact du logement, et propose d'abord l'export. Il n'y a pas de retour en arrière."
-
-#~ msgid "The page of a home, on a phone."
-#~ msgstr "La page d'un logement, sur téléphone."
+msgid "The example home of the [guide](guide.md) is marked **Example**: remove it with **Delete the example home** ([how](guide.md#delete-the-example-home))."
+msgstr "Le logement d'exemple du [guide](guide.md) porte la marque **Exemple** : retirez-le avec **Supprimer le logement d'exemple** ([comment](guide.md#supprimer-le-logement-d-exemple))."
 

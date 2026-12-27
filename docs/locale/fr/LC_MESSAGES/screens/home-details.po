@@ -21,78 +21,18 @@ msgstr ""
 msgid "Details of the home"
 msgstr "Détails du logement"
 
-msgid "The form of the sheet of the home, at `/h/<home id>/details/`, opened by **Details of the home** under Settings on the [page of the home](home.md). Managers and members only; a view-only member reads the sheet and has no form. Everything is optional: a field left empty says nothing, and nothing is asked of you on a first use."
-msgstr "Le formulaire de la fiche du logement, sur `/h/<home id>/details/`, ouvert par **Détails du logement** sous Réglages sur la [page du logement](home.md). Gestionnaires et membres seulement ; un membre en consultation lit la fiche et n'a pas de formulaire. Tout est facultatif : un champ laissé vide ne dit rien, et rien ne vous est demandé à la première utilisation."
+msgid "The form that fills the sheet of the [home](home.md), opened by **Details of the home** under **Settings**. Managers and members only; people who only read see the sheet. Everything is optional: a field left empty says nothing."
+msgstr "Le formulaire qui remplit la fiche du [logement](home.md), ouvert par **Détails du logement** sous **Réglages**. Réservé aux gestionnaires et aux membres ; les personnes qui ne font que lire voient la fiche. Tout est facultatif : un champ vide ne dit rien."
 
-msgid "Field"
-msgstr "Champ"
+msgid "**Type of home** (House or Flat; a house suggests its gutters), **Year built** (from 1000) and **Floor area (m²)** (a whole number from 1)."
+msgstr "**Type de logement** (Maison ou Appartement ; une maison suggère ses gouttières), **Année de construction** (à partir de 1000) et **Surface (m²)** (un nombre entier à partir de 1)."
 
-msgid "Content"
-msgstr "Contenu"
+msgid "**Heating, water and pool**, folded: **Heating** (Gas, Oil, Electric, Heat pump, Wood, Pellets, District heating or Other), **Hot water**, **Sewage** and **Swimming pool**."
+msgstr "**Chauffage, eau et piscine**, replié : **Chauffage** (Gaz, Fioul, Électrique, Pompe à chaleur, Bois, Granulés, Chauffage urbain ou Autre), **Eau chaude**, **Assainissement** et **Piscine**."
 
-msgid "Type of home"
-msgstr "Type de logement"
+msgid "**In an emergency**, folded: **Water shut-off**, **Gas shut-off** and **Electricity panel** (where it is, 120 characters) and **Emergency notes** (what a neighbour or a sitter should read first, 500 characters)."
+msgstr "**En cas d'urgence**, replié : **Arrêt de l'eau**, **Arrêt du gaz** et **Tableau électrique** (où il se trouve, 120 caractères) et **Consignes d'urgence** (ce qu'un voisin ou une personne qui garde le logement doit lire en premier, 500 caractères)."
 
-msgid "House or Flat. A house suggests its gutters."
-msgstr "Maison ou Appartement. Une maison suggère ses gouttières."
-
-msgid "Year built"
-msgstr "Année de construction"
-
-msgid "A year from 1000."
-msgstr "Une année à partir de 1000."
-
-msgid "Floor area (m²)"
-msgstr "Surface (m²)"
-
-msgid "A whole number from 1."
-msgstr "Un nombre entier à partir de 1."
-
-msgid "**Heating, water and pool**, folded, opens when one of its fields has a value."
-msgstr "**Chauffage, eau et piscine**, replié, s'ouvre quand l'un de ses champs a une valeur."
-
-msgid "Heating"
-msgstr "Chauffage"
-
-msgid "Gas, Oil, Electric, Heat pump, Wood, Pellets, District heating or Other."
-msgstr "Gaz, Fioul, Électrique, Pompe à chaleur, Bois, Granulés, Chauffage urbain ou Autre."
-
-msgid "Hot water"
-msgstr "Eau chaude"
-
-msgid "Electric tank, Gas, Heat pump, Solar, With the heating or Other."
-msgstr "Ballon électrique, Gaz, Pompe à chaleur, Solaire, Avec le chauffage ou Autre."
-
-msgid "Sewage"
-msgstr "Assainissement"
-
-msgid "Mains, Septic tank, Micro-station or Other."
-msgstr "Tout-à-l'égout, Fosse septique, Micro-station ou Autre."
-
-msgid "Swimming pool"
-msgstr "Piscine"
-
-msgid "Ticked when the home has one."
-msgstr "Cochée quand le logement en a une."
-
-msgid "Each answer that names a piece of equipment of the library becomes a suggestion on the page of the home: gas or oil heating, a boiler; wood, a fireplace; pellets, a pellet stove; a heat pump, its upkeep; an electric or gas hot water supply, a water heater; a heat pump for hot water, its upkeep; a septic tank or a micro-station, its inspection; a pool, its season. Electric heating, solar water, district heating and Other suggest nothing."
-msgstr "Chaque réponse qui désigne un équipement de la bibliothèque devient une suggestion sur la page du logement : chauffage au gaz ou au fioul, une chaudière ; bois, une cheminée ; granulés, un poêle à granulés ; une pompe à chaleur, son entretien ; une eau chaude électrique ou au gaz, un chauffe-eau ; une pompe à chaleur pour l'eau chaude, son entretien ; une fosse septique ou une micro-station, son contrôle ; une piscine, sa saison. Le chauffage électrique, l'eau solaire, le chauffage urbain et Autre ne suggèrent rien."
-
-msgid "**In an emergency**, folded:"
-msgstr "**En cas d'urgence**, replié :"
-
-msgid "Water shut-off, Gas shut-off, Electricity panel"
-msgstr "Arrêt de l'eau, Arrêt du gaz, Tableau électrique"
-
-msgid "Where it is, in a few words (120 characters)."
-msgstr "Où il se trouve, en quelques mots (120 caractères)."
-
-msgid "Emergency notes"
-msgstr "Consignes d'urgence"
-
-msgid "What a neighbour or a sitter should read first (500 characters)."
-msgstr "Ce qu'un voisin ou une baby-sitter doit lire en premier (500 caractères)."
-
-msgid "**Save** goes back to the page of the home. The same fields are in the [API](../api/index.md), the [archive](../administration/data.md) and the restore of the home."
-msgstr "**Enregistrer** revient à la page du logement. Les mêmes champs sont dans l'[API](../api/index.md), l'[archive](../administration/data.md) et la restauration du logement."
+msgid "Each answer that names a piece of equipment of the library becomes a suggestion on the page of the home (a boiler for gas or oil heating, a pellet stove for pellets, the upkeep of a heat pump, the inspection of a septic tank, the season of a pool). Electric heating, solar water, district heating and Other suggest nothing. **Save** goes back to the page of the home."
+msgstr "Chaque réponse qui désigne un équipement de la bibliothèque devient une suggestion sur la page du logement (une chaudière pour le chauffage au gaz ou au fioul, un poêle à granulés, l'entretien d'une pompe à chaleur, le contrôle d'une fosse septique, la saison d'une piscine). Le chauffage électrique, l'eau solaire, le chauffage urbain et Autre ne suggèrent rien. **Enregistrer** revient à la page du logement."
 

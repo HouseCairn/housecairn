@@ -16,50 +16,38 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Instance settings"
 msgstr "Réglages de l'instance"
 
-msgid "The settings of the instance, reached from **Instance administration**. Administrators only; anyone else gets a 404."
-msgstr "Les réglages de l'instance, accessibles depuis **Administration de l'instance**. Réservés aux administrateurs ; toute autre personne obtient une 404."
+msgid "The settings of the instance, reached from **Instance administration**. Administrators only; anyone else gets a 404. The index has one line per section, then **Server**. Each section has its own page and one button that saves only its own settings, such as **Save the rate limits**. Each setting is paired with an environment variable (see [Settings](../administration/settings.md)):"
+msgstr "Les réglages de l'instance, atteints depuis **Administration de l'instance**. Réservé aux administrateurs ; toute autre personne obtient un 404. L'index a une ligne par section, puis **Serveur**. Chaque section a sa propre page et un bouton qui n'enregistre que ses réglages, comme **Enregistrer les limites de débit**. Chaque réglage est associé à une variable d'environnement (voir [Réglages](../administration/settings.md)) :"
 
-msgid "`/instance/settings/` is an **index**: one line per section, with the number of settings and how many a variable sets, then **Server**. Each section has its own page, `/instance/settings/<section>/` (for example `/instance/settings/rate-limits/`), with a single button that names what it saves, such as **Save the rate limits**. A page saves only its own settings; another section's fields sent with it are ignored. The old addresses still work: `/instance/settings/?section=<section>` opens the page of the section."
-msgstr "`/instance/settings/` est un **index** : une ligne par section, avec le nombre de réglages et combien sont définis par une variable, puis **Serveur**. Chaque section a sa propre page, `/instance/settings/<section>/` (par exemple `/instance/settings/rate-limits/`), avec un seul bouton qui nomme ce qu'il enregistre, comme **Enregistrer les limites de débit**. Une page n'enregistre que ses propres réglages ; les champs d'une autre section envoyés avec elle sont ignorés. Les anciennes adresses fonctionnent toujours : `/instance/settings/?section=<section>` ouvre la page de la section."
+msgid "**Editable**: no variable sets it; **Restore the default** appears once changed."
+msgstr "**Modifiable** : aucune variable ne le fixe ; **Rétablir le défaut** apparaît une fois changé."
 
-msgid "The link at the top of a section leads back to **Instance settings**."
-msgstr "Le lien du haut d'une section ramène à **Réglages de l'instance**."
+msgid "**Locked**: a variable sets it. The field is read-only and shows the value in force and the variable's name."
+msgstr "**Verrouillé** : une variable le fixe. Le champ est en lecture seule et montre la valeur en vigueur et le nom de la variable."
 
-msgid "Each setting is paired with an environment variable (see [Settings](../administration/settings.md)):"
-msgstr "Chaque réglage est associé à une variable d'environnement (voir [Réglages](../administration/settings.md)) :"
+msgid "**Secret** (the SMTP password): write only. Leave the field empty to keep the stored one."
+msgstr "**Secret** (le mot de passe SMTP) : en écriture seule. Laissez le champ vide pour garder celui qui est stocké."
 
-msgid "**Editable**: no variable sets it. Change the value and press the button at the bottom of the page of its section. A short help and the default are shown below the field; **Restore the default** appears when you have changed it."
-msgstr "**Modifiable** : aucune variable ne le pose. Changez la valeur et appuyez sur le bouton en bas de la page de sa section. Une courte aide et le défaut sont affichés sous le champ ; **Rétablir le défaut** apparaît quand vous l'avez modifié."
+msgid "Sections: **Public address**, **Name, language and time zone**, **Sign-up** (open sign-up, allowed and blocked domains, anti-robot work), **Invitations** (lifetime), **Outgoing email** (**Test the connection** sends nothing), **Rate limits** ([Rate limits](../administration/rate-limits.md)) and **Files of a home** (largest file, space and number of files). **Server** lists the variables that stay in the environment."
+msgstr "Sections : **Adresse publique**, **Nom, langue et fuseau horaire**, **Inscription** (inscription ouverte, domaines autorisés et bloqués, travail anti-robot), **Invitations** (durée de validité), **E-mail sortant** (**Tester la connexion** n'envoie rien), **Limites de débit** ([Limites de débit](../administration/rate-limits.md)) et **Fichiers d'un logement** (fichier le plus gros, espace et nombre de fichiers). **Serveur** liste les variables qui restent dans l'environnement."
 
-msgid "**Locked**: a variable sets it. The field is read-only and shows the value in force, the name of the variable and a link to the documentation."
-msgstr "**Verrouillé** : une variable le pose. Le champ est en lecture seule et affiche la valeur en vigueur, le nom de la variable et un lien vers la documentation."
+msgid "**Notifications**: reminders on or off for the instance (off by default), checked every 1 to 60 minutes ([Notifications](../guides/notifications.md))."
+msgstr "**Notifications** : rappels activés ou non pour l'instance (désactivés par défaut), cherchés toutes les 1 à 60 minutes ([Notifications](../guides/notifications.md))."
 
-msgid "**Secret** (the SMTP password): write only. The screen says whether one is stored; leave the field empty to keep it."
-msgstr "**Secret** (le mot de passe SMTP) : écriture seule. L'écran dit si un mot de passe est enregistré ; laissez le champ vide pour le conserver."
+msgid "**Channels on the local network** (off by default): channels may send to private addresses, for a ntfy or a Gotify next to the instance; any account can then make the server call such an address ([Hardening](../administration/hardening.md))."
+msgstr "**Canaux sur le réseau local** (désactivé par défaut) : les canaux peuvent envoyer à des adresses privées, pour un ntfy ou un Gotify voisin de l'instance ; tout compte peut alors faire appeler une telle adresse par le serveur ([Durcissement](../administration/hardening.md))."
 
-msgid "Sections (the index lists them): **Public address**, **Name, language and time zone** (name of the instance, default language, time zone), **Sign-up** (open sign-up, sign-up through single sign-on, allowed and blocked domains, anti-robot work), **Invitations** (lifetime), **Outgoing email** (server, port, STARTTLS or TLS, user name, password, timeout, sender), **Rate limits** (see [Rate limits](../administration/rate-limits.md)) and **Files of a home** (largest file, space and number of files of each home). **Test the connection** checks the mail server with the settings in force and sends nothing. **Server**, the last line of the index, lists the variables that stay in the environment, read-only; **Why only variables**, folded, says why they are not in the interface."
-msgstr "Sections (l'index les liste) : **Adresse publique**, **Nom, langue et fuseau horaire** (nom de l'instance, langue par défaut, fuseau horaire), **Inscription** (inscription ouverte, inscription par authentification unique, domaines autorisés et bloqués, travail anti-robot), **Invitations** (durée de validité), **E-mail sortant** (serveur, port, STARTTLS ou TLS, nom d'utilisateur, mot de passe, délai, expéditeur), **Limites de débit** (voir [Limites de débit](../administration/rate-limits.md)) et **Fichiers d'un logement** (fichier le plus gros, espace et nombre de fichiers de chaque logement). **Tester la connexion** vérifie le serveur de messagerie avec les réglages en vigueur et n'envoie rien. **Serveur**, dernière ligne de l'index, liste en lecture seule les variables qui restent dans l'environnement ; **Pourquoi seulement des variables**, replié, dit pourquoi elles ne sont pas dans l'interface."
+msgid "**Preview of inspiration links** (off by default): the server reads a link's page once to find its title and picture ([Projects and quotes](../guides/projects.md)), on public addresses only."
+msgstr "**Aperçu des liens d'inspiration** (désactivé par défaut) : le serveur lit une fois la page d'un lien pour trouver son titre et son image ([Projets et devis](../guides/projects.md)), sur des adresses publiques seulement."
 
-msgid "A setting whose help leaves something out says it under **Details**, folded below the field: the anti-robot work, the channels on the local network, the notifications on the device and the preview of inspiration links. What has a consequence for security stays in the help itself: any account can make the server call the local network, the push service sees when a notification is sent, the server reads the linked pages."
-msgstr "Un réglage dont l'aide omet quelque chose le dit sous **Détails**, replié sous le champ : le travail anti-robot, les canaux sur le réseau local, les notifications sur l'appareil et l'aperçu des liens d'inspiration. Ce qui a une conséquence pour la sécurité reste dans l'aide elle-même : tout compte peut faire appeler le réseau local par le serveur, le service push voit quand une notification part, le serveur lit les pages liées."
+msgid "**Mobile app** (on by default): off, no phone can connect or sync ([Connected apps](api-tokens.md#connected-apps))."
+msgstr "**Application mobile** (activée par défaut) : désactivée, aucun téléphone ne peut se connecter ni se synchroniser ([Applications connectées](api-tokens.md#applications-connectees))."
 
-msgid "**Notifications** turns reminders on or off for the whole instance (off by default) and sets how often the background worker looks for them, from 1 to 60 minutes (see [Notifications](../guides/notifications.md)). **Channels on the local network** (off by default) lets channels send to private network addresses, for a ntfy or a Gotify next to the instance; any person with an account can then make the server call such an address (see [Hardening](../administration/hardening.md)). Loopback, link-local and cloud metadata addresses stay refused either way. The section shows no channel of anyone."
-msgstr "**Notifications** active ou désactive les rappels pour toute l'instance (désactivés par défaut) et règle la fréquence à laquelle la tâche de fond les cherche, de 1 à 60 minutes (voir [Notifications](../guides/notifications.md)). **Canaux sur le réseau local** (désactivé par défaut) permet aux canaux d'envoyer à des adresses de réseau privé, pour un ntfy ou un Gotify voisin de l'instance ; toute personne qui a un compte peut alors faire appeler une telle adresse par le serveur (voir [Durcissement](../administration/hardening.md)). Les adresses de bouclage, de lien local et de métadonnées du cloud restent refusées dans tous les cas. La section ne montre aucun canal de personne."
-
-msgid "**Projects** has one switch, **Preview of inspiration links** (off by default). On, the server reads the page of a link once, in the background just after someone adds it to a project, to find its title and its picture (see [Projects and quotes](../guides/projects.md)). It only calls public addresses: never a private network nor a cloud metadata service."
-msgstr "**Projets** a un seul interrupteur, **Aperçu des liens d'inspiration** (désactivé par défaut). Activé, le serveur lit la page d'un lien une seule fois, en arrière-plan juste après que quelqu'un l'ajoute à un projet, pour trouver son titre et son image (voir [Projets et devis](../guides/projects.md)). Il n'appelle que des adresses publiques : jamais un réseau privé ni un service de métadonnées de cloud."
-
-msgid "**Mobile app** has one switch, **Mobile app** (on by default): people may connect the HouseCairn mobile app to their account ([Connected apps](api-tokens.md#connected-apps)). Off, no phone can connect or sync; the connected phones stay listed and work again when it is turned back on (see [Settings](../administration/settings.md#mobile-app))."
-msgstr "**Application mobile** a un seul interrupteur, **Application mobile** (activé par défaut) : chacun peut connecter l'application mobile HouseCairn à son compte ([Applications connectées](api-tokens.md#connected-apps)). Désactivé, aucun téléphone ne peut se connecter ni se synchroniser ; les téléphones connectés restent dans la liste et fonctionnent de nouveau quand il est réactivé (voir [Réglages](../administration/settings.md#mobile-app))."
-
-msgid "Saving asks you to have signed in within the last five minutes; if you have not, you are sent to confirm your sign-in and then back to the same page, and you make the change again. Every change is in the [audit log](instance.md)."
-msgstr "Enregistrer exige de s'être connecté dans les cinq dernières minutes ; sinon, vous êtes envoyé confirmer votre connexion puis ramené à la même page, et vous refaites la modification. Chaque modification figure au [journal d'audit](instance.md)."
-
-#~ msgid "**Notifications** turns reminders on or off for the whole instance (off by default) and sets how often the background worker looks for them, from 1 to 60 minutes (see [Notifications](../guides/notifications.md)). It shows no channel of anyone."
-#~ msgstr "**Notifications** active ou désactive les rappels pour toute l'instance (désactivés par défaut) et fixe la fréquence à laquelle la tâche de fond les cherche, de 1 à 60 minutes (voir [Notifications](../guides/notifications.md)). Elle ne montre le canal de personne."
+msgid "Saving asks you to have signed in within the last five minutes. Every change is in the [audit log](instance.md)."
+msgstr "Enregistrer demande une connexion datant de moins de cinq minutes. Chaque changement est dans le [journal d'audit](instance.md)."
 

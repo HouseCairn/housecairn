@@ -21,9 +21,9 @@ msgstr ""
 msgid "Contractors"
 msgstr "Intervenants"
 
-msgid "The people and companies who work in a home, at `/h/<home id>/contractors/` (in the **Home** group of [More](more.md)). Each row shows an icon, the name, the trade and the phone number, and a label when there is a verdict; a row opens the [sheet](contractor.md) of the contractor. **Add a contractor** opens the [form](contractor-form.md)."
-msgstr "Les personnes et les entreprises qui travaillent dans un logement, sur `/h/<id du logement>/contractors/` (dans le groupe **Logement** de [Plus](more.md)). Chaque ligne montre une icône, le nom, le métier et le numéro de téléphone, et une étiquette quand il y a un verdict ; une ligne ouvre la [fiche](contractor.md) de l'intervenant. **Ajouter un intervenant** ouvre le [formulaire](contractor-form.md)."
+msgid "The people and companies who work in a home (under **The home** in [More](more.md)). Each row shows an icon, the name, the trade and the phone number, and a label when there is a verdict; a row opens the [sheet](contractor.md). **Add a contractor** opens the [form](contractor-form.md)."
+msgstr "Les personnes et entreprises qui interviennent dans un logement (sous **Le logement** dans [Plus](more.md)). Chaque ligne montre une icône, le nom, le métier et le numéro de téléphone, et une étiquette quand il y a un verdict ; une ligne ouvre la [fiche](contractor.md). **Ajouter un intervenant** ouvre le [formulaire](contractor-form.md)."
 
-msgid "Every member of the home reads the list; view-only members do not see the buttons that change it. A contractor belongs to one home: another home cannot see it, even with its address."
-msgstr "Tous les membres du logement lisent la liste ; les membres en consultation ne voient pas les boutons qui la modifient. Un intervenant appartient à un seul logement : un autre logement ne le voit pas, même avec son adresse."
+msgid "Every member reads the list; people who only read do not see the buttons that change it. A contractor belongs to one home: another home cannot see it, even with its address. Deleting a contractor keeps the tasks that named them ([sheet](contractor.md)). You can also add one from the [task form](task-form.md)."
+msgstr "Chaque membre lit la liste ; les personnes en consultation ne voient pas les boutons qui la modifient. Un intervenant appartient à un logement : un autre logement ne peut pas le voir, même avec son adresse. Supprimer un intervenant garde les tâches qui le nommaient ([fiche](contractor.md)). Vous pouvez aussi en ajouter un depuis le [formulaire de tâche](task-form.md)."
 

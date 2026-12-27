@@ -21,48 +21,24 @@ msgstr ""
 msgid "Sign-in"
 msgstr "Connexion"
 
-msgid "The page is the form, with your email address and password, and under it one button for the single sign-on provider, if the instance has one. Nothing else: no list of options."
-msgstr "La page est le formulaire, avec votre adresse e-mail et votre mot de passe, et dessous un bouton pour le fournisseur d'authentification unique, si l'instance en a un. Rien d'autre : pas de liste d'options."
+msgid "The form, with your email address and password, and under it one button per single sign-on provider, if the server has one. After signing in you arrive on [To do](today.md) (see the [start page](start-page.md)), or back on the page that asked you to sign in. The welcome message names you by your display name, never your address."
+msgstr "Le formulaire, avec votre adresse e-mail et votre mot de passe, et dessous un bouton par fournisseur d'authentification unique, si le serveur en a un. Une fois connecté, vous arrivez sur [À faire](today.md) (voir la [page d'accueil](start-page.md)), ou sur la page qui vous avait demandé de vous connecter. Le message de bienvenue vous nomme par votre nom d'affichage, jamais par votre adresse."
 
 msgid "With a passkey"
 msgstr "Avec une clé d'accès"
 
-msgid "There is no passkey button. Tap or click the email field: if you registered a passkey for this instance, your browser lists it among the suggestions, and choosing it signs you in. Safari, Chrome, Edge and Firefox do this on the devices whose password manager or system keeps passkeys."
-msgstr "Il n'y a pas de bouton pour la clé d'accès. Touchez ou cliquez le champ de l'adresse e-mail : si vous avez enregistré une clé d'accès pour cette instance, votre navigateur la propose parmi les suggestions, et la choisir vous connecte. Safari, Chrome, Edge et Firefox le font sur les appareils dont le gestionnaire de mots de passe ou le système conserve des clés d'accès."
-
-msgid "A browser without that feature shows a **Use a passkey** button under the field as soon as something is typed in it. It shows for any address, so the page never reveals which addresses have an account or a passkey."
-msgstr "Un navigateur sans cette fonction affiche un bouton **Utiliser une clé d'accès** sous le champ dès qu'on y saisit quelque chose. Il s'affiche pour n'importe quelle adresse : la page ne révèle jamais quelles adresses ont un compte ou une clé d'accès."
-
-msgid "Register a passkey from **More**, **Account security**, **Security keys**. Tick *Passwordless* if the passkey should be enough to sign in on its own."
-msgstr "Enregistrez une clé d'accès depuis **Plus**, **Sécurité du compte**, **Clés de sécurité**. Cochez *Sans mot de passe* si la clé d'accès doit suffire pour se connecter."
+msgid "There is no passkey button. Tap or click the email field: if you registered a passkey for this server, your browser lists it among the suggestions, and choosing it signs you in. A browser without that feature shows **Use a passkey** under the field as soon as you type. Register a passkey from **More**, **Account security**, **Security keys**; tick *Passwordless* if it should be enough on its own."
+msgstr "Il n'y a pas de bouton de clé d'accès. Touchez ou cliquez le champ e-mail : si vous avez enregistré une clé d'accès pour ce serveur, votre navigateur la propose parmi les suggestions, et la choisir vous connecte. Un navigateur sans cette fonction affiche **Utiliser une clé d'accès** sous le champ dès que vous tapez. Enregistrez une clé d'accès depuis **Plus**, **Sécurité du compte**, **Clés de sécurité** ; cochez *Sans mot de passe* si elle doit suffire seule."
 
 msgid "With single sign-on"
 msgstr "Avec l'authentification unique"
 
-msgid "When the administrator has set up an OpenID Connect provider ([Single sign-on](../administration/oidc.md)), a button below the form reads *Continue with* and the name of that provider, for example *Continue with Company SSO*. There is one per provider."
-msgstr "Lorsque l'administrateur a configuré un fournisseur OpenID Connect ([Authentification unique](../administration/oidc.md)), un bouton sous le formulaire affiche *Continuer avec* suivi du nom de ce fournisseur, par exemple *Continuer avec Company SSO*. Il y en a un par fournisseur."
+msgid "When the administrator has set up an OpenID Connect provider ([Single sign-on](../administration/oidc.md)), a button reads *Continue with* and the provider's name, for example *Continue with Company SSO*."
+msgstr "Quand l'administrateur a configuré un fournisseur OpenID Connect ([Authentification unique](../administration/oidc.md)), un bouton indique *Continuer avec* et le nom du fournisseur, par exemple *Continuer avec Company SSO*."
 
 msgid "Forgotten password"
 msgstr "Mot de passe oublié"
 
-msgid "The link *Forgot your password?* under the password field appears only when the administrator has set up outgoing email ([Email](../administration/variables.md)). Without it, the instance could not send the reset message: the link and the reset page are not there, and the administrator has to set a new password. The same goes for the link under *Current password* on the password change page and on the page that asks you to confirm your password."
-msgstr "Le lien *Mot de passe oublié ?* sous le champ du mot de passe n'apparaît que si l'administrateur a configuré l'envoi de courriels ([Courriel](../administration/variables.md)). Sans cela, l'instance ne pourrait pas envoyer le message de réinitialisation : le lien et la page de réinitialisation sont absents, et l'administrateur doit définir un nouveau mot de passe. Il en va de même pour le lien sous *Mot de passe actuel* sur la page de changement de mot de passe et sur la page qui demande de confirmer le mot de passe."
-
-msgid "After signing in"
-msgstr "Après la connexion"
-
-msgid "You arrive on [To do](today.md) (see the [start page](start-page.md)), unless you came from a page that asked you to sign in first: then you go back to that page. The welcome message names you by your display name, never by your email address."
-msgstr "Vous arrivez sur [À faire](today.md) (voir la [page de départ](start-page.md)), sauf si vous veniez d'une page qui demandait de se connecter : vous revenez alors à cette page. Le message d'accueil vous nomme par votre nom affiché, jamais par votre adresse e-mail."
-
-msgid "Creating an account"
-msgstr "Créer un compte"
-
-msgid "A link to sign up appears only when local sign-up is open (`HOUSECAIRN_SIGNUP_OPEN=true`); otherwise the page does not mention it."
-msgstr "Un lien d'inscription n'apparaît que lorsque l'inscription locale est ouverte (`HOUSECAIRN_SIGNUP_OPEN=true`) ; sinon la page n'en parle pas."
-
-#~ msgid "Sign in with the email address and password of a local account, with a passkey, or through single sign-on when the instance has an OpenID Connect provider ([Single sign-on](../administration/oidc.md)). A link to sign up appears only when local sign-up is open (`HOUSECAIRN_SIGNUP_OPEN=true`)."
-#~ msgstr "Connectez-vous avec l'adresse e-mail et le mot de passe d'un compte local, avec une passkey, ou par authentification unique quand l'instance a un fournisseur OpenID Connect ([Authentification unique](../administration/oidc.md)). Un lien d'inscription n'apparaît que lorsque l'inscription locale est ouverte (`HOUSECAIRN_SIGNUP_OPEN=true`)."
-
-#~ msgid "The sign-in page, on a phone."
-#~ msgstr "La page de connexion, sur téléphone."
+msgid "*Forgot your password?* appears under the password field only when the server can send email. Without it, the administrator has to set a new password. A link to sign up appears only when sign-up is open."
+msgstr "*Mot de passe oublié ?* n'apparaît sous le champ du mot de passe que si le serveur peut envoyer des e-mails. Sans cela, l'administrateur doit définir un nouveau mot de passe. Un lien d'inscription n'apparaît que si l'inscription est ouverte."
 

@@ -21,27 +21,24 @@ msgstr ""
 msgid "Security and sign-in"
 msgstr "Sécurité et connexion"
 
-msgid "How you sign in and how your account is protected, at `/more/security/`, from the **Me** group of [More](more.md):"
-msgstr "Comment vous vous connectez et comment votre compte est protégé, sur `/more/security/`, depuis le groupe **Moi** de [Plus](more.md) :"
+msgid "How you sign in and how your account is protected, from the **Me** group of [More](more.md):"
+msgstr "Comment vous vous connectez et comment votre compte est protégé, depuis le groupe **Moi** de [Plus](more.md) :"
 
-msgid "**Account security**: passkeys, the authenticator app and recovery codes. A code of the authenticator app opens one sign-in only: typed again, even within its 30 seconds, it is refused. While one of your homes requires a second factor ([Household](household.md#second-factor)), your last app or passkey cannot be removed: add another one first, or ask a manager of the home to lift the requirement. The secret of the app and the recovery codes are kept encrypted. If the instance lost the key they were made with, the page counts no recovery code and offers to generate new ones; the page of the codes leads there too, with the reason."
-msgstr "**Sécurité du compte** : clés d'accès, application d'authentification et codes de récupération. Un code de l'application d'authentification n'ouvre qu'une seule connexion : saisi de nouveau, même dans ses 30 secondes, il est refusé. Tant qu'un de vos logements exige un second facteur ([Foyer](household.md#second-factor)), votre dernière application ou clé d'accès ne peut pas être retirée : ajoutez-en d'abord une autre, ou demandez à un gestionnaire du logement de lever l'exigence. Le secret de l'application et les codes de récupération sont gardés chiffrés. Si l'instance a perdu la clé avec laquelle ils ont été faits, la page ne compte aucun code de récupération et propose d'en générer de nouveaux ; la page des codes y mène aussi, avec la raison."
+msgid "**Account security**: passkeys, the authenticator app and recovery codes. A code of the app opens one sign-in only. While one of your homes requires a second factor ([Household](household.md#second-factor)), your last app or passkey cannot be removed: add another one first."
+msgstr "**Sécurité du compte** : clés d'accès, application d'authentification et codes de secours. Un code de l'application n'ouvre qu'une seule connexion. Tant qu'un de vos logements exige un second facteur ([Foyer](household.md#second-facteur)), votre dernière application ou clé d'accès ne peut pas être retirée : ajoutez-en d'abord une autre."
 
 msgid "**Password**: change it, or set one if you sign in another way."
 msgstr "**Mot de passe** : le changer, ou en définir un si vous vous connectez autrement."
 
-msgid "**Sessions**: the browsers where you are signed in; sign out one of them, or all the others ([Sessions](sessions.md))."
-msgstr "**Sessions** : les navigateurs où vous êtes connecté ; déconnectez l'un d'eux, ou tous les autres ([Sessions](sessions.md))."
+msgid "**Sessions**: the browsers where you are signed in ([Sessions](sessions.md))."
+msgstr "**Sessions** : les navigateurs où vous êtes connecté ([Sessions](sessions.md))."
 
-msgid "**Account activity**: your sign-ins, refused sign-ins, and the changes to your password, second factor and passkeys (see [Account activity](account-activity.md))."
-msgstr "**Activité du compte** : vos connexions, les connexions refusées, et les changements de votre mot de passe, de votre second facteur et de vos clés d'accès (voir [Activité du compte](account-activity.md))."
+msgid "**Account activity**: your sign-ins and the changes to your password, second factor and passkeys ([Account activity](account-activity.md))."
+msgstr "**Activité du compte** : vos connexions et les changements de votre mot de passe, de votre second facteur et de vos clés d'accès ([Activité du compte](account-activity.md))."
 
-msgid "**Email addresses**, when the instance sends email: add or verify the addresses of your account."
-msgstr "**Adresses e-mail**, quand l'instance envoie des e-mails : ajouter ou vérifier les adresses de votre compte."
+msgid "**Email addresses**, when the server sends email: add or verify the addresses of your account."
+msgstr "**Adresses e-mail**, quand le serveur envoie des e-mails : ajouter ou vérifier les adresses de votre compte."
 
-msgid "The phones you connected with the HouseCairn mobile app are listed, and revoked, under [Connected apps](api-tokens.md#connected-apps); each new connection sends you an email."
-msgstr "Les téléphones que vous avez connectés avec l'application mobile HouseCairn sont listés, et révoqués, sous [Applications connectées](api-tokens.md#connected-apps) ; chaque nouvelle connexion vous envoie un courriel."
-
-msgid "**Delete my account** is at the bottom of the page. It opens a confirmation page, described under [Delete my account](account.md#delete-my-account)."
-msgstr "**Supprimer mon compte** est en bas de la page. Il ouvre une page de confirmation, décrite sous [Supprimer mon compte](account.md#delete-my-account)."
+msgid "The phones you connected with the mobile app are under [Connected apps](api-tokens.md#connected-apps). **Delete my account**, at the bottom, opens a confirmation page ([Delete my account](account.md#delete-my-account))."
+msgstr "Les téléphones connectés avec l'application mobile sont sous [Applications connectées](api-tokens.md#applications-connectees). **Supprimer mon compte**, en bas, ouvre une page de confirmation ([Supprimer mon compte](account.md#supprimer-mon-compte))."
 

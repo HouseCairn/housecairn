@@ -21,21 +21,21 @@ msgstr ""
 msgid "Paperless-ngx"
 msgstr "Paperless-ngx"
 
-msgid "Whether a home receives its documents from [Paperless-ngx](https://docs.paperless-ngx.com/), at `/h/<home id>/paperless/`, from the **Paperless-ngx** row of the Home group of [Advanced settings](more-advanced.md). It is off until a manager turns it on."
-msgstr "Si un logement reçoit ses documents de [Paperless-ngx](https://docs.paperless-ngx.com/), à `/h/<home id>/paperless/`, depuis la ligne **Paperless-ngx** du groupe Logement des [réglages avancés](more-advanced.md). Désactivé tant qu'un gestionnaire ne l'active pas."
+msgid "Whether a home receives its documents from [Paperless-ngx](https://docs.paperless-ngx.com/), from the **Paperless-ngx** row of the Home group of [Advanced settings](more-advanced.md). It is off until a manager turns it on; a member or a person who only reads sees whether it is on and changes nothing."
+msgstr "Si un logement reçoit ses documents de [Paperless-ngx](https://docs.paperless-ngx.com/), depuis la ligne **Paperless-ngx** du groupe Logement des [Réglages avancés](more-advanced.md). C'est désactivé tant qu'un gestionnaire ne l'active pas ; un membre ou une personne qui ne fait que lire voit si c'est activé et ne change rien."
 
 msgid "**Receive documents from Paperless-ngx** turns the connection on or off."
 msgstr "**Recevoir les documents de Paperless-ngx** active ou désactive la connexion."
 
-msgid "**Address of Paperless-ngx** is where Paperless is, for example `https://paperless.example.com`; it is needed to turn on, since each paper links to its document there."
-msgstr "**Adresse de Paperless-ngx** dit où se trouve Paperless, par exemple `https://paperless.example.com` ; elle est nécessaire pour activer, puisque chaque papier renvoie à son document là-bas."
+msgid "**Address of Paperless-ngx** is where Paperless is, for example `https://paperless.example.com`; it is needed to turn on."
+msgstr "**Adresse de Paperless-ngx** est l'adresse de Paperless, par exemple `https://paperless.example.com` ; elle est nécessaire pour activer."
 
-msgid "**Save** keeps both. A member or a view-only member sees whether it is on, and changes nothing."
-msgstr "**Enregistrer** garde les deux. Un membre ou un membre en consultation voit si c'est activé, et ne change rien."
+msgid "**Save** keeps both."
+msgstr "**Enregistrer** garde les deux."
 
-msgid "Once it is on, **In Paperless-ngx** gives a manager what to set there: the address the webhook sends to, its parameters and its header. The steps are in the [Integrations](../integrations/index.md) page, under *Paperless-ngx*."
-msgstr "Une fois activé, **Dans Paperless-ngx** donne au gestionnaire ce qu'il faut y régler : l'adresse où envoie le webhook, ses paramètres et son en-tête. Les étapes sont sur la page [Intégrations](../integrations/index.md), sous *Paperless-ngx*."
+msgid "Once on, **In Paperless-ngx** gives a manager what to set in Paperless; the steps are in [Integrations](../integrations/index.md). A document received shows in the **Papers** block of the [equipment](item.md) it was sent for, or of the [home](home.md), and opens in Paperless; HouseCairn keeps its number, never the file."
+msgstr "Une fois activé, **Dans Paperless-ngx** donne à un gestionnaire ce qu'il faut régler dans Paperless ; les étapes sont dans [Intégrations](../integrations/index.md). Un document reçu apparaît dans le bloc **Papiers** de l'[équipement](item.md) pour lequel il a été envoyé, ou du [logement](home.md), et s'ouvre dans Paperless ; HouseCairn garde son numéro, jamais le fichier."
 
-msgid "A document received shows in the **Papers** block of the [equipment](item.md) it was sent for, or of the [home](home.md), with its title, its type when one was sent, *Paperless-ngx* and the day it came. It opens in Paperless, in a new tab; HouseCairn keeps its number, never the file. **Take away** removes the paper; the document stays in Paperless, and the paper comes back the next time Paperless sends the document, at its next change; to keep it out, empty the `HouseCairn` field of the document in Paperless. While the connection is off, the papers already received stay, and nothing new comes in."
-msgstr "Un document reçu s'affiche dans le bloc **Papiers** de l'[équipement](item.md) pour lequel il a été envoyé, ou du [logement](home.md), avec son titre, son type quand il a été envoyé, *Paperless-ngx* et le jour de son arrivée. Il s'ouvre dans Paperless, dans un nouvel onglet ; HouseCairn garde son numéro, jamais le fichier. **Retirer** enlève le papier ; le document reste dans Paperless, et le papier revient la prochaine fois que Paperless envoie le document, à sa prochaine modification ; pour l'écarter, videz le champ `HouseCairn` du document dans Paperless. Tant que la connexion est désactivée, les papiers déjà reçus restent, et rien de nouveau n'arrive."
+msgid "**Take away** removes the paper; the document stays in Paperless and comes back the next time Paperless sends it. To keep it out, empty the `HouseCairn` field of the document in Paperless. While the connection is off, papers already received stay and nothing new comes in."
+msgstr "**Retirer** enlève le papier ; le document reste dans Paperless et revient la prochaine fois que Paperless l'envoie. Pour l'éviter, videz le champ `HouseCairn` du document dans Paperless. Tant que la connexion est désactivée, les papiers déjà reçus restent et rien de nouveau n'arrive."
 

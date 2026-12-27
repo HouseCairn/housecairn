@@ -21,21 +21,21 @@ msgstr ""
 msgid "Advanced settings"
 msgstr "Réglages avancés"
 
-msgid "The settings that are not a daily gesture, at `/more/advanced/`, from the last row of [More](more.md). Each entry has its icon, a title and a line that says what it opens. The entries come in four groups, and the page leads back to More:"
-msgstr "Les réglages qui ne sont pas un geste quotidien, sur `/more/advanced/`, depuis la dernière ligne de [Plus](more.md). Chaque entrée a son icône, un titre et une ligne qui dit ce qu'elle ouvre. Les entrées forment quatre groupes, et la page ramène à Plus :"
+msgid "The settings that are not a daily gesture, from the last row of [More](more.md), in four groups:"
+msgstr "Les réglages qui ne sont pas un geste quotidien, depuis la dernière ligne de [Plus](more.md), en quatre groupes :"
 
-msgid "**Home**, about the home you are viewing: [QR labels](qr-labels.md), [Paperless-ngx](paperless.md) (documents kept in Paperless, off by default), and **My homes**, which lists your [homes](homes.md), to add one or open another."
-msgstr "**Logement**, à propos du logement que vous consultez : les [étiquettes QR](qr-labels.md), [Paperless-ngx](paperless.md) (les documents rangés dans Paperless, désactivé par défaut), et **Mes logements**, qui liste vos [logements](homes.md), pour en ajouter un ou en ouvrir un autre."
+msgid "**Home**, about the home you are viewing: [QR labels](qr-labels.md), [Paperless-ngx](paperless.md) (off by default), and **My homes**, which lists your [homes](homes.md), to add one or open another."
+msgstr "**Logement**, sur le logement que vous consultez : les [étiquettes QR](qr-labels.md), [Paperless-ngx](paperless.md) (désactivé par défaut), et **Mes logements**, qui liste vos [logements](homes.md), pour en ajouter un ou en ouvrir un autre."
 
-msgid "**Me**: your [display preferences](display-preferences.md), the [calendar in another application](calendar.md) (secret feeds), [API tokens](api-tokens.md) (for Home Assistant or another tool) and [Security and sign-in](security-and-sign-in.md)."
-msgstr "**Moi** : vos [préférences d'affichage](display-preferences.md), le [calendrier dans une autre application](calendar.md) (flux secrets), les [jetons d'API](api-tokens.md) (pour Home Assistant ou un autre outil) et [Sécurité et connexion](security-and-sign-in.md)."
+msgid "**Me**: your [display preferences](display-preferences.md), the [calendar in another application](calendar.md), [API tokens](api-tokens.md) and [Security and sign-in](security-and-sign-in.md)."
+msgstr "**Moi** : vos [préférences d'affichage](display-preferences.md), le [calendrier dans une autre application](calendar.md), les [jetons d'API](api-tokens.md) et [Sécurité et connexion](security-and-sign-in.md)."
 
-msgid "**Instance**, for an administrator only: [instance administration](instance.md)."
-msgstr "**Instance**, pour un administrateur seulement : l'[administration de l'instance](instance.md)."
+msgid "For an administrator only, a group that leads to [server administration](instance.md)."
+msgstr "Pour un administrateur seulement, un groupe qui mène à l'[administration du serveur](instance.md)."
 
-msgid "**Help**: the interactive [Guide](guide.md) (five scenarios on an example home), the documentation of the API, **iOS app (TestFlight beta)** (opens the page to join the beta in a new tab; see [Install on a phone](../getting-started/phone.md)) and the [About](about.md) page."
-msgstr "**Aide** : le [Guide](guide.md) interactif (cinq scénarios sur un logement d'exemple), la documentation de l'API, **Application iOS (bêta TestFlight)** (ouvre la page pour rejoindre la bêta dans un nouvel onglet ; voir [Installer sur un téléphone](../getting-started/phone.md)) et la page [À propos](about.md)."
+msgid "**Help**: the interactive [Guide](guide.md), the documentation of the API, **iOS app (TestFlight beta)** (see [Install on a phone](../getting-started/phone.md)) and the [About](about.md) page."
+msgstr "**Aide** : le [Guide](guide.md) interactif, la documentation de l'API, **Application iOS (bêta TestFlight)** (voir [Installer sur un téléphone](../getting-started/phone.md)) et la page [À propos](about.md)."
 
-msgid "The actions that cannot be taken back, deleting your account or a home, are not here: they are at the bottom of their own page."
-msgstr "Les actions irréversibles, supprimer votre compte ou un logement, ne sont pas ici : elles sont en bas de leur propre page."
+msgid "The actions that cannot be taken back, deleting your account or a home, are at the bottom of their own page."
+msgstr "Les actions irréversibles, supprimer votre compte ou un logement, sont en bas de leur propre page."
 
