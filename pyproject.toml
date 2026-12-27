@@ -1,6 +1,6 @@
 [project]
 name = "housecairn"
-version = "1.0.0b1"
+version = "1.0.0b2"
 description = "Self-hosted upkeep logbook for your home: tasks, reminders, what to buy, projects and budget."
 readme = "README.md"
 license = "AGPL-3.0-only"
