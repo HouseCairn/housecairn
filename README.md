@@ -51,7 +51,7 @@ Assistant if you use it.
     </td>
     <td width="25%" valign="top">
       <a href="docs/assets/readme-item-phone.png"><img src="docs/assets/readme-item-phone.png" width="180"
-         alt="The sheet of a piece of equipment on a phone, the espresso machine of the kitchen: its task, its stock items and its photos. Demo data."></a>
+         alt="The sheet of a piece of equipment on a phone, the espresso machine of the kitchen: its task and its stock items. Demo data."></a>
       <br>
       <sub><b>Equipment</b>: its tasks, its stock items, its photos and its papers.</sub>
     </td>
