@@ -1,5 +1,5 @@
 name: Something does not work
-description: Tell us what went wrong with Housecairn.
+description: Tell us what went wrong with HouseCairn.
 labels:
   - bug
 assignees:
@@ -29,8 +29,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: "Housecairn version"
-      description: "The version number of Housecairn you use. Write \"not sure\" if you do not know."
+      label: "HouseCairn version"
+      description: "The version number of HouseCairn you use. Write \"not sure\" if you do not know."
     validations:
       required: true
   - type: input
@@ -49,5 +49,5 @@ body:
     id: log
     attributes:
       label: "Log excerpt (optional)"
-      description: "If you run Housecairn yourself, copy the last lines of its log around the problem. Remove addresses and names before you paste."
+      description: "If you run HouseCairn yourself, copy the last lines of its log around the problem. Remove addresses and names before you paste."
       render: text
