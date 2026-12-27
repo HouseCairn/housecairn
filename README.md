@@ -4,8 +4,10 @@
 
 **Your home's upkeep, remembered for you.**
 
-HouseCairn is the upkeep logbook for your home: tasks by room and appliance,
-reminders, and what to buy. Projects and budget come second.
+HouseCairn is the upkeep logbook for your home. It tracks what each room and
+appliance needs, reminds the household when it's due, and tells you what to buy.
+Projects, quotes and budget too. Free software you host yourself, with Home
+Assistant if you use it.
 
 [![CI](https://github.com/HouseCairn/housecairn/actions/workflows/ci.yml/badge.svg?event=merge_group)](https://github.com/HouseCairn/housecairn/actions/workflows/ci.yml?query=event%3Amerge_group)
 [![Image](https://github.com/HouseCairn/housecairn/actions/workflows/image.yml/badge.svg?branch=main)](https://github.com/HouseCairn/housecairn/actions/workflows/image.yml?query=branch%3Amain)
@@ -32,19 +34,38 @@ reminders, and what to buy. Projects and budget come second.
   (English, French subtitles: <a href="https://housecairn.app/fr/video/">version française</a>)
 </p>
 
+<p align="center">
+  <a href="docs/assets/readme-today-desktop.png"><img src="docs/assets/readme-today-desktop.png" width="720"
+     alt="The To do screen on a computer: one thing overdue (test the smoke detector, 3 days late), three tasks this week, a line saying one item is to buy, the projects in progress and a tile per room, each task with a Done button. Demo data."></a>
+  <br>
+  <sub><b>To do</b>: what is late, what is due and what is coming, each with a Done button. Demo data.</sub>
+</p>
+
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <a href="docs/assets/readme-today-desktop.png"><img src="docs/assets/readme-today-desktop.png" width="600"
-         alt="The Today screen on a computer: two overdue tasks (change the smoke detector battery, 3 days late; clean the cooker hood filter, 1 day late), two tasks due today and the boiler service coming up, each with its room, its item and a Done button."></a>
+    <td width="25%" valign="top">
+      <a href="docs/assets/readme-home-phone.png"><img src="docs/assets/readme-home-phone.png" width="180"
+         alt="The Home screen on a phone: a tile per room with its state (up to date, soon, 1 overdue) and its next task. Demo data."></a>
       <br>
-      <sub><b>Today</b>: what is late, what is due and what is coming, each with a Done button.</sub>
+      <sub><b>Home</b>: a tile per room, with its state and its next task.</sub>
     </td>
-    <td width="50%" valign="top">
-      <a href="docs/assets/readme-item-phone.png"><img src="docs/assets/readme-item-phone.png" width="190"
-         alt="An item on a phone: the gas boiler of the utility room, with its brand and model, installation date, warranty end date, a Photos section and the boiler service task."></a>
+    <td width="25%" valign="top">
+      <a href="docs/assets/readme-item-phone.png"><img src="docs/assets/readme-item-phone.png" width="180"
+         alt="The sheet of a piece of equipment on a phone, the espresso machine of the kitchen: its task, its stock items and its photos. Demo data."></a>
       <br>
-      <sub><b>Every item has its page</b>: brand, model, warranty end date, photos and its tasks.</sub>
+      <sub><b>Equipment</b>: its tasks, its stock items, its photos and its papers.</sub>
+    </td>
+    <td width="25%" valign="top">
+      <a href="docs/assets/readme-to-buy-phone.png"><img src="docs/assets/readme-to-buy-phone.png" width="180"
+         alt="The Stock screen on a phone, opened on To buy: dishwasher salt, with a Bought button. Demo data."></a>
+      <br>
+      <sub><b>To buy</b>: what is running out, with Bought.</sub>
+    </td>
+    <td width="25%" valign="top">
+      <a href="docs/assets/readme-projects-phone.png"><img src="docs/assets/readme-projects-phone.png" width="180"
+         alt="The Projects screen on a phone: the yearly budget of 6,000 with 2,670 left, and two projects in progress, repaint the living room and redo the bathroom, with what is left of each. Demo data."></a>
+      <br>
+      <sub><b>Projects</b>: with their budget next to them.</sub>
     </td>
   </tr>
 </table>
@@ -63,55 +84,82 @@ everyone in the household can use it.
 
 - **Tasks that come back**: every few days, weeks, months or years, on a fixed
   date or counted from the last time it was done (a filter changed on 3 March,
-  every 6 months, is due again on 3 September).
+  every 6 months, is due again on 3 September), or **by use**: every 200 cycles
+  of the coffee machine, from the readings of its counter.
 - **Seasons**: the lawn from April to October, the heating from October to April.
-- **Today**: what is late, what is due and what is coming, on one screen.
+- **To do**: what is late, what is due and what is coming, on one screen.
 - **Done in one tap**, with Undo, Skip this time and Postpone.
-- **Reminders** on your phone, by email, Telegram or another messaging app, and
-  calendar feeds for the calendar you already use.
+- **Common tasks to start from**: a library of 37 pieces of equipment (smoke
+  alarms, boiler, ventilation, gutters, dishwasher, swimming pool and more),
+  with the legal obligations of a country and their official source.
+- **Reminders** on your phone, by email, Telegram or another messaging app, a
+  weekly recap of what is late, and calendar feeds for the calendar you already
+  use.
 
-### Know what it costs
+### Know what to buy and what it costs
 
-- **Supplies on the task**: three filters, two litres of paint. Tap **Done** and
-  the stock goes down; a **To buy** mark appears before you run out.
+- **What a task needs**: three filters, two litres of paint. Tap **Done** and
+  the stock goes down.
+- **To buy**: the Stock screen opens on what is running out. Tick **Bought**
+  when you have it, add something by its name, share the list as text.
 - **Equipment**: the boiler, the smoke detectors, the espresso machine, with
-  brand, model, warranty end date and photos.
+  brand, model, warranty end date, photos and papers; replace one by another and
+  keep its history.
 - **The cost of each task**: planned in advance, real once it is done, in the
   currency of your home.
-- **A budget for the year, by room**, and what is left of it.
+- **Costs on one page, and a yearly budget**: planned, committed, paid and
+  left, by room, by project and by nature.
 
 ### Plan your renovation work
 
 - **Projects**: repaint the living room, redo the bathroom. Each has its steps,
-  which are ordinary tasks.
+  which are ordinary tasks, and projects to start from.
 - **Quotes and contractors**: collect quotes, keep contacts, accept one.
+- **Reception of the works**: record the day, the insurer and the attestation,
+  and get a reminder before each warranty ends (one, two and ten years; the
+  rules of France).
 - **Budget**: what you planned, what you committed to, what you paid, and
-  whether you are over.
+  what is left.
 
 ### All of it, room by room
 
 Everything is filed under the rooms of your home. Open the kitchen: its tasks,
 its equipment, what to buy for it, and its paint and coverings (colour, brand,
-reference, floor and wall).
+reference, floor and wall). The home has its own sheet: its details, its
+diagnostics with the day they run out, and tasks suggested for it.
+
+### Hand over the logbook
+
+- **A logbook in one PDF**: for a sale, an insurer, a tenant, a year in review,
+  an emergency or a claim. It holds only what you can already read, and leaves
+  out names, contacts and prices unless you tick the box.
+- **Papers kept with the equipment**: a warranty, an invoice, a proof. With
+  Paperless-ngx, documents are pushed to the right sheet by a workflow, and stay
+  in Paperless-ngx.
 
 ### And also
 
-- **A household**: invite the others, as manager, member or view only.
+- **A household**: invite the others, as manager, member or view only. Put
+  someone on a task, and record the day a contractor comes.
+- **Contractors**: a sheet per contractor, with their trade, their last price
+  and a verdict (call again, avoid); download the contact.
 - **Problems**: anyone can report what is broken, and turn it into a task.
 - **QR labels**: stick a printed label on the boiler; scanning it opens its page.
 - **Your data, out and in**: CSV import and export, and a full export of a home.
-- **Phone app**: in development, with an iOS beta open (see the repositories below).
-- **Home Assistant**: optional and experimental (see Integrations).
+- **Phone app**: in beta on iOS and in development on Android, offline first
+  (see the repositories below).
+- **Home Assistant**: optional (see Integrations).
 
 ## How it compares
 
 | | HouseCairn | A spreadsheet | A reminder or calendar app | Professional maintenance software (CMMS) |
 | --- | --- | --- | --- | --- |
-| Repeats a task counted from the last time it was done | Yes | Manual | Partly | Yes |
-| Ties a task to a room and to an item | Yes | Manual | No | Yes |
-| Supplies attached to tasks, stock lowered on Done | Yes | Manual | No | Yes |
+| Repeats a task counted from the last time it was done, or by use | Yes | Manual | Partly | Yes |
+| Ties a task to a room and to a piece of equipment | Yes | Manual | No | Yes |
+| What a task needs, stock lowered on Done, a To buy list | Yes | Manual | No | Yes |
 | Planned cost per task, and a budget for renovation projects | Yes | Manual | No | Partly |
 | Shared by a household, with roles | Yes | Partly | Partly | Yes |
+| A logbook to hand over, in one PDF | Yes | Manual | No | Partly |
 | Runs on your own server, with no tracking | Yes | Depends on the tool | Depends on the tool | Depends on the tool |
 | Made for a home, and simple to use | Yes (beta) | Partly | Yes | No |
 
@@ -121,11 +169,11 @@ beta software and has not been used in a real home for long.
 ## One example: descaling the espresso machine
 
 <img src="docs/assets/readme-example-descaling.png" width="300" align="right"
-     alt="The Descaling task of the demo home after it was done once: due again in three months, in the kitchen, on the espresso machine, 7.90 each time from the stock, 31.60 a year, and one water filter left in stock.">
+     alt="The Descaling task of the demo home on a phone: in the kitchen, on the espresso machine, due today, three months after the last time, with Done, Postpone and Skip this time, and under What you need, one water filter, 2 units in stock at 7.90 each.">
 
 1. A task, *Descaling*, every three months.
 2. It belongs to the *Espresso machine* of the kitchen.
-3. It uses one water filter at 7.90, taken from the stock each time you tap **Done**.
+3. It needs one water filter at 7.90, taken from the stock each time you tap **Done**.
 4. The budget plans it at 31.60 a year.
 5. The stock goes down, and the filter is marked **To buy** before you run out.
 
@@ -194,7 +242,7 @@ then [First start](https://docs.housecairn.app/getting-started/first-start/).
 HouseCairn works fully on its own; every integration is optional and off by
 default.
 
-- **Home Assistant**, experimental, in two repositories of its own:
+- **Home Assistant**, in two repositories of its own:
   - [home-assistant-addons](https://github.com/HouseCairn/home-assistant-addons):
     HouseCairn as a Home Assistant app (add-on), opened in Home Assistant's
     sidebar through ingress.
@@ -207,9 +255,10 @@ default.
   and **calendar feeds** (iCalendar) for any calendar application.
 - **REST API** (`/api/v1/`), with tokens limited to chosen homes and rights:
   see [API](https://docs.housecairn.app/api/).
-- **Paperless-ngx** (documents): partial, a quote keeps the number and the link
-  of its document; nothing is read from Paperless-ngx yet. **Sure** (actual
-  spending): planned.
+- **Paperless-ngx** (documents): a Paperless-ngx workflow pushes a document to
+  the sheet of a piece of equipment or of the home, where it is kept as a paper.
+  HouseCairn keeps its number and its link, never the file, and holds no
+  Paperless-ngx token. **Sure** (actual spending): planned.
 
 ## The HouseCairn repositories
 
