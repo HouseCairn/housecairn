@@ -31,7 +31,7 @@ msgid "**Signed in with one home**: the [To do](today.md) of that home, so the d
 msgstr "**Connecté avec un logement** : l'[À faire](today.md) de ce logement, pour que la journée commence toujours par À faire."
 
 msgid "**Signed in with several homes**: the To do of the [current home](my-home.md#the-current-home), or [To do in several homes](my-home.md) when you chose **All homes**."
-msgstr "**Connecté avec plusieurs logements** : l'À faire du [logement courant](my-home.md#le-logement-courant), ou [À faire dans plusieurs logements](my-home.md) quand vous avez choisi **Tous les logements**."
+msgstr "**Connecté avec plusieurs logements** : l'À faire du [logement courant](my-home.md#the-current-home), ou [À faire dans plusieurs logements](my-home.md) quand vous avez choisi **Tous les logements**."
 
 msgid "**Signed in with no home to open**: the welcome page, with three lines on what the application does, **Add a home**, **See an example home** (the [guide](guide.md)) and the links **My homes** and **More**. The example home does not count as a home to open."
 msgstr "**Connecté sans logement à ouvrir** : la page d'accueil, avec trois lignes sur ce que fait l'application, **Ajouter un logement**, **Voir une maison d'exemple** (le [guide](guide.md)) et les liens **Mes logements** et **Plus**. Le logement d'exemple ne compte pas comme un logement à ouvrir."

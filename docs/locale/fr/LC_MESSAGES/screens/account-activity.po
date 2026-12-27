@@ -37,7 +37,7 @@ msgid "the password changed, set or reset from the email link;"
 msgstr "le mot de passe changé, défini ou réinitialisé depuis le lien reçu par e-mail ;"
 
 msgid "a phone of the mobile app signed out because its sign-in expired, once per phone ([Connected apps](api-tokens.md#connected-apps))."
-msgstr "un téléphone de l'application mobile déconnecté parce que sa connexion a expiré, une fois par téléphone ([Applications connectées](api-tokens.md#applications-connectees))."
+msgstr "un téléphone de l'application mobile déconnecté parce que sa connexion a expiré, une fois par téléphone ([Applications connectées](api-tokens.md#connected-apps))."
 
 msgid "A line never holds what was typed (no password, code or address), nor the network address or the browser. A sign-in refused for an address with no account is in no account's log. The log is deleted with your account; while it is empty, the page says what will appear."
 msgstr "Une ligne ne contient jamais ce qui a été saisi (ni mot de passe, ni code, ni adresse), ni l'adresse réseau ni le navigateur. Une connexion refusée pour une adresse sans compte n'est dans le journal d'aucun compte. Le journal est supprimé avec votre compte ; tant qu'il est vide, la page dit ce qui apparaîtra."

@@ -45,12 +45,12 @@ msgstr "Archiver un logement"
 msgid "**Archive this home** (managers, in **More actions**): not deleted. It is listed under **Archived** on [My homes](homes.md), leaves [To do](today.md) and sends no reminder. Every page stays readable but nothing can be changed until **Bring this home back**."
 msgstr "**Archiver ce logement** (gestionnaires, sous **Autres actions**) : il n'est pas supprimé. Il est listé sous **Archivé** dans [Mes logements](homes.md), disparaît d'[À faire](today.md) et n'envoie aucun rappel. Chaque page reste lisible mais rien ne peut être modifié jusqu'à **Remettre ce logement en service**."
 
-msgid "**Export all data**: one archive of the whole home, in an open format."
-msgstr "**Exporter toutes les données** : une archive de tout le logement, dans un format ouvert."
+msgid "**Export all data** (managers): one archive of the whole home, in an open format."
+msgstr "**Exporter toutes les données** (gestionnaires) : une archive de tout le logement, dans un format ouvert."
 
-msgid "**Delete this home**: removes the home and all it holds, for good, for every member. You type its exact name. There is no way back."
-msgstr "**Supprimer ce logement** : supprime le logement et tout ce qu'il contient, pour de bon, pour tous les membres. Vous saisissez son nom exact. Il n'y a pas de retour en arrière."
+msgid "**Delete this home** (managers, in **More actions**): removes the home and all it holds, for good, for every member. You type its exact name. There is no way back."
+msgstr "**Supprimer ce logement** (gestionnaires, sous **Autres actions**) : supprime le logement et tout ce qu'il contient, pour de bon, pour tous les membres. Vous saisissez son nom exact. Il n'y a pas de retour en arrière."
 
 msgid "The example home of the [guide](guide.md) is marked **Example**: remove it with **Delete the example home** ([how](guide.md#delete-the-example-home))."
-msgstr "Le logement d'exemple du [guide](guide.md) porte la marque **Exemple** : retirez-le avec **Supprimer le logement d'exemple** ([comment](guide.md#supprimer-le-logement-d-exemple))."
+msgstr "Le logement d'exemple du [guide](guide.md) porte la marque **Exemple** : retirez-le avec **Supprimer le logement d'exemple** ([comment](guide.md#delete-the-example-home))."
 

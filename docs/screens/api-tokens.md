@@ -24,7 +24,7 @@ and expiry. To connect one, type the server's address in the app; the phone's br
 **Connect the HouseCairn mobile app**, where you tick the homes it may see and change, then
 **Connect** (or **Cancel**).
 
-- **Edit** changes the name and the homes. **Revoke** disconnects the phone at its next request;
+- **Edit** changes the name, the homes and **May create homes** (shown when the app asked for it). **Revoke** disconnects the phone at its next request;
   connect it again if needed.
 - A phone signs in again 90 days after it was connected: the list says **Expired on** that day,
   and the phone shows **Sign in again** and keeps what it has not sent yet.

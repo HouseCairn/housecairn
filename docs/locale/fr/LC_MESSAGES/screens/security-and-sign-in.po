@@ -25,7 +25,7 @@ msgid "How you sign in and how your account is protected, from the **Me** group 
 msgstr "Comment vous vous connectez et comment votre compte est protégé, depuis le groupe **Moi** de [Plus](more.md) :"
 
 msgid "**Account security**: passkeys, the authenticator app and recovery codes. A code of the app opens one sign-in only. While one of your homes requires a second factor ([Household](household.md#second-factor)), your last app or passkey cannot be removed: add another one first."
-msgstr "**Sécurité du compte** : clés d'accès, application d'authentification et codes de secours. Un code de l'application n'ouvre qu'une seule connexion. Tant qu'un de vos logements exige un second facteur ([Foyer](household.md#second-facteur)), votre dernière application ou clé d'accès ne peut pas être retirée : ajoutez-en d'abord une autre."
+msgstr "**Sécurité du compte** : clés d'accès, application d'authentification et codes de secours. Un code de l'application n'ouvre qu'une seule connexion. Tant qu'un de vos logements exige un second facteur ([Foyer](household.md#second-factor)), votre dernière application ou clé d'accès ne peut pas être retirée : ajoutez-en d'abord une autre."
 
 msgid "**Password**: change it, or set one if you sign in another way."
 msgstr "**Mot de passe** : le changer, ou en définir un si vous vous connectez autrement."
@@ -40,5 +40,5 @@ msgid "**Email addresses**, when the server sends email: add or verify the addre
 msgstr "**Adresses e-mail**, quand le serveur envoie des e-mails : ajouter ou vérifier les adresses de votre compte."
 
 msgid "The phones you connected with the mobile app are under [Connected apps](api-tokens.md#connected-apps). **Delete my account**, at the bottom, opens a confirmation page ([Delete my account](account.md#delete-my-account))."
-msgstr "Les téléphones connectés avec l'application mobile sont sous [Applications connectées](api-tokens.md#applications-connectees). **Supprimer mon compte**, en bas, ouvre une page de confirmation ([Supprimer mon compte](account.md#supprimer-mon-compte))."
+msgstr "Les téléphones connectés avec l'application mobile sont sous [Applications connectées](api-tokens.md#connected-apps). **Supprimer mon compte**, en bas, ouvre une page de confirmation ([Supprimer mon compte](account.md#delete-my-account))."
 

@@ -25,7 +25,7 @@ msgid "The settings you look for most, reached from the last entry of the naviga
 msgstr "Les réglages que l'on cherche le plus, atteints par la dernière entrée de la barre de navigation sur téléphone et de la colonne sur ordinateur. Ils se rangent en trois groupes, **Le logement**, **Moi** et **Aide** :"
 
 msgid "**Home settings**: the [settings](home.md) of the home you are viewing; its [current home](my-home.md#the-current-home) is chosen on this page."
-msgstr "**Réglages du logement** : les [réglages](home.md) du logement que vous consultez ; son [logement courant](my-home.md#le-logement-courant) se choisit sur cette page."
+msgstr "**Réglages du logement** : les [réglages](home.md) du logement que vous consultez ; son [logement courant](my-home.md#the-current-home) se choisit sur cette page."
 
 msgid "**Household and roles**: [who belongs to the home](household.md) and their rights."
 msgstr "**Foyer et rôles** : [qui appartient au logement](household.md) et leurs droits."

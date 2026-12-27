@@ -45,8 +45,8 @@ msgstr "Applications connectées"
 msgid "The same page lists each phone you connected with the HouseCairn mobile app: name, homes, dates and expiry. To connect one, type the server's address in the app; the phone's browser opens **Connect the HouseCairn mobile app**, where you tick the homes it may see and change, then **Connect** (or **Cancel**)."
 msgstr "La même page liste chaque téléphone connecté avec l'application mobile HouseCairn : nom, logements, dates et expiration. Pour en connecter un, saisissez l'adresse du serveur dans l'application ; le navigateur du téléphone ouvre **Connecter l'application mobile HouseCairn**, où vous cochez les logements qu'il peut voir et modifier, puis **Connecter** (ou **Annuler**)."
 
-msgid "**Edit** changes the name and the homes. **Revoke** disconnects the phone at its next request; connect it again if needed."
-msgstr "**Modifier** change le nom et les logements. **Révoquer** déconnecte le téléphone à sa prochaine requête ; reconnectez-le au besoin."
+msgid "**Edit** changes the name, the homes and **May create homes** (shown when the app asked for it). **Revoke** disconnects the phone at its next request; connect it again if needed."
+msgstr "**Modifier** change le nom, les logements et **Peut créer des logements** (affiché quand l'application l'a demandé). **Révoquer** déconnecte le téléphone à sa prochaine requête ; reconnectez-le au besoin."
 
 msgid "A phone signs in again 90 days after it was connected: the list says **Expired on** that day, and the phone shows **Sign in again** and keeps what it has not sent yet."
 msgstr "Un téléphone se reconnecte 90 jours après sa connexion : la liste indique **Expiré le** ce jour-là, et le téléphone affiche **Se reconnecter** et garde ce qu'il n'a pas encore envoyé."

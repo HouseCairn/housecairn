@@ -13,18 +13,16 @@ setting is paired with an environment variable (see [Settings](../administration
 Sections: **Public address**, **Name, language and time zone**, **Sign-up** (open sign-up, allowed
 and blocked domains, anti-robot work), **Invitations** (lifetime), **Outgoing email** (**Test the
 connection** sends nothing), **Rate limits** ([Rate limits](../administration/rate-limits.md)) and
-**Files of a home** (largest file, space and number of files). **Server** lists the variables that
-stay in the environment.
+**Files of a home** (largest file, space and number of files). Then come the sections below, and last **Server**, which lists the variables that stay in the environment.
 
-- **Notifications**: reminders on or off for the instance (off by default), checked every 1 to 60
-  minutes ([Notifications](../guides/notifications.md)).
+- **Notifications**: reminders on or off for the instance (off by default), checked every 1 to 60 minutes, and notifications on the device (off by default) ([Notifications](../guides/notifications.md)).
 - **Channels on the local network** (off by default): channels may send to private addresses, for
   a ntfy or a Gotify next to the instance; any account can then make the server call such an
   address ([Hardening](../administration/hardening.md)).
 - **Preview of inspiration links** (off by default): the server reads a link's page once to find
   its title and picture ([Projects and quotes](../guides/projects.md)), on public addresses only.
+- **Barcodes** (**Online lookup of barcodes**, off by default): a scanned code is sent to Open Products Facts, then Open Food Facts ([Barcodes](../administration/barcodes.md)).
 - **Mobile app** (on by default): off, no phone can connect or sync ([Connected
   apps](api-tokens.md#connected-apps)).
 
-Saving asks you to have signed in within the last five minutes. Every change is in the [audit
-log](instance.md).
+Saving asks you to have signed in within the last five minutes.

@@ -31,7 +31,7 @@ msgid "**Preview** checks every row and writes nothing. For each table it shows 
 msgstr "**Aperçu** vérifie chaque ligne et n'écrit rien. Pour chaque tableau, il montre les lignes acceptées et refusées, chaque ligne refusée avec son numéro et la raison."
 
 msgid "**Import** adds every row at once. While one row is refused, the button is not offered: correct the file and choose it again. A warning (a name already used, a person left unassigned) does not stop the import. It is all or nothing, and it is recorded in the [activity log](audit.md)."
-msgstr "**Importer** ajoute toutes les lignes d'un coup. Tant qu'une ligne est refusée, le bouton n'est pas proposé : corrigez le fichier et choisissez-le de nouveau. Un avertissement (un nom déjà utilisé, une personne laissée sans tâche confiée) n'arrête pas l'import. C'est tout ou rien, et il est inscrit dans le [journal d'activité](audit.md)."
+msgstr "**Importer** ajoute toutes les lignes d'un coup. Tant qu'une ligne est refusée, le bouton n'est pas proposé : corrigez le fichier et choisissez-le de nouveau. Un avertissement (un nom déjà utilisé, une tâche laissée sans personne) n'arrête pas l'import. C'est tout ou rien, et il est inscrit dans le [journal d'activité](audit.md)."
 
 msgid "**Cancel** leaves without adding anything. The preview can be confirmed for 30 minutes; after that, give the files again."
 msgstr "**Annuler** quitte sans rien ajouter. L'aperçu peut être confirmé pendant 30 minutes ; ensuite, redonnez les fichiers."
