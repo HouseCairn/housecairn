@@ -34,13 +34,13 @@ msgid "**Postpone** asks for a new date, not in the past. **Skip this time** clo
 msgstr "**Reporter** demande une nouvelle date, pas dans le passé. **Passer cette fois** clôt cette fois sans la faire. **Annuler**, dans le bandeau qui suit **Fait**, **Reporter** ou **Passer cette fois**, défait l'action ; annuler **Fait** remet le stock."
 
 msgid "Under **More actions**: **I take care of it** / **Let go**, **Appointment** (the day a contractor comes) and **Edit the task** ([task form](task-form.md))."
-msgstr "Sous **Autres actions** : **Je m'en occupe** / **Je ne m'en occupe plus**, **Rendez-vous** (le jour où un intervenant vient) et **Modifier la tâche** ([formulaire de la tâche](task-form.md))."
+msgstr "Sous **Autres actions** : **Je m'en occupe** / **Je ne m'en occupe plus**, **Rendez-vous** (le jour où un artisan vient) et **Modifier la tâche** ([formulaire de la tâche](task-form.md))."
 
 msgid "When and how to do it"
 msgstr "Quand et comment le faire"
 
 msgid "**When** gives the repetition, the date and the next three dates; for a task by use, the counter, with **Save the reading**. **How to do it** shows the procedure as written. **Details** lists the duration, budgets, contractor and notes; photos and files are in [Papers](task-files.md). **Reported problem** shows the report the task was made from ([Make it a task](report.md))."
-msgstr "**Quand** donne la répétition, la date et les trois prochaines dates ; pour une tâche selon l'usage, le compteur, avec **Enregistrer le relevé**. **Comment faire** montre la marche à suivre telle qu'écrite. **Détails** liste la durée, les budgets, l'intervenant et les notes ; photos et fichiers sont dans [Papiers](task-files.md). **Problème signalé** montre le signalement dont la tâche est issue ([En faire une tâche](report.md))."
+msgstr "**Quand** donne la répétition, la date et les trois prochaines dates ; pour une tâche selon l'usage, le compteur, avec **Enregistrer le relevé**. **Comment faire** montre la marche à suivre telle qu'écrite. **Détails** liste la durée, les budgets, l'artisan et les notes ; photos et fichiers sont dans [Papiers](task-files.md). **Problème signalé** montre le signalement dont la tâche est issue ([En faire une tâche](report.md))."
 
 msgid "What you need"
 msgstr "Il faut"

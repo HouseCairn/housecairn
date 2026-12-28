@@ -121,15 +121,15 @@ msgstr "Diagnostic supprimé : %(title)s"
 
 #, python-format
 msgid "Contractor added: %(title)s"
-msgstr "Intervenant ajouté : %(title)s"
+msgstr "Artisan ajouté : %(title)s"
 
 #, python-format
 msgid "Contractor changed: %(title)s"
-msgstr "Intervenant modifié : %(title)s"
+msgstr "Artisan modifié : %(title)s"
 
 #, python-format
 msgid "Contractor deleted: %(title)s"
-msgstr "Intervenant supprimé : %(title)s"
+msgstr "Artisan supprimé : %(title)s"
 
 #, python-format
 msgid "Task added: %(title)s"

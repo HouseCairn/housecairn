@@ -473,7 +473,7 @@ def duration_and_contractor(browser: Browser, base: str) -> None:
 
     At each width, with and without script, in French: the number of the duration is wider
     than its unit and, from 360 px, on the same line; the units go up to years. With script,
-    "Ajouter un intervenant…" shows the fields of a new one, hidden before; without script
+    "Ajouter un artisan…" shows the fields of a new one, hidden before; without script
     they are always there. Prints the measures.
     """
     for width in TASK_FORM_WIDTHS:
@@ -501,7 +501,7 @@ def duration_and_contractor(browser: Browser, base: str) -> None:
             check(units[-3:] == ["semaines", "mois", "ans"], f"{label}: the units: {units}")
             _open_section(page, "#id_contractor")
             options = page.locator("#id_contractor option").all_text_contents()
-            check(options[-1] == "Ajouter un intervenant…", f"{label}: the last choice: {options}")
+            check(options[-1] == "Ajouter un artisan…", f"{label}: the last choice: {options}")
             check(
                 _shown(page, "#id_new_contractor_name") is not script,
                 f"{label}: the fields of a new contractor {'hidden' if script else 'shown'}",
@@ -683,7 +683,7 @@ def new_records_and_materials(browser: Browser, base: str) -> None:
 ITEM_CONTRACT_WIDTHS = (375, 1280)
 ITEM_CONTRACT_LANGUAGES = (
     ("en-GB", "Add a contractor…", "Maintenance contract"),
-    ("fr-FR", "Ajouter un intervenant…", "Contrat d'entretien"),
+    ("fr-FR", "Ajouter un artisan…", "Contrat d'entretien"),
 )
 
 

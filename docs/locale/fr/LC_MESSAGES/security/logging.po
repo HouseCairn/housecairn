@@ -440,19 +440,19 @@ msgid "`contractor.created`"
 msgstr "`contractor.created`"
 
 msgid "A contractor was added: its title."
-msgstr "Un intervenant a été ajouté : son titre."
+msgstr "Un artisan a été ajouté : son titre."
 
 msgid "`contractor.updated`"
 msgstr "`contractor.updated`"
 
 msgid "A contractor changed: its title and the names of the changed fields."
-msgstr "Un intervenant a changé : son titre et les noms des champs modifiés."
+msgstr "Un artisan a changé : son titre et les noms des champs modifiés."
 
 msgid "`contractor.deleted`"
 msgstr "`contractor.deleted`"
 
 msgid "A contractor was deleted: its title."
-msgstr "Un intervenant a été supprimé : son titre."
+msgstr "Un artisan a été supprimé : son titre."
 
 msgid "`task.created`"
 msgstr "`task.created`"

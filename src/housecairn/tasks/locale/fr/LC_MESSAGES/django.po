@@ -40,16 +40,16 @@ msgid "Tasks"
 msgstr "Tâches"
 
 msgid "Contractor added"
-msgstr "Intervenant ajouté"
+msgstr "Artisan ajouté"
 
 msgid "Contractor added."
-msgstr "Intervenant ajouté."
+msgstr "Artisan ajouté."
 
 msgid "Contractor saved."
-msgstr "Intervenant enregistré."
+msgstr "Artisan enregistré."
 
 msgid "Contractor deleted."
-msgstr "Intervenant supprimé."
+msgstr "Artisan supprimé."
 
 msgid "minutes"
 msgstr "minutes"
@@ -110,7 +110,7 @@ msgid "HEIC photos are not accepted. Choose the JPEG version of the photo, or se
 msgstr "Les photos HEIC ne sont pas acceptées. Choisissez la version JPEG de la photo, ou réglez l'appareil photo sur « Le plus compatible »."
 
 msgid "Name of the new contractor"
-msgstr "Nom du nouvel intervenant"
+msgstr "Nom du nouvel artisan"
 
 msgid "Trade"
 msgstr "Métier"
@@ -119,11 +119,11 @@ msgid "Which trade"
 msgstr "Quel métier"
 
 msgid "Give the name of the new contractor."
-msgstr "Indiquez le nom du nouvel intervenant."
+msgstr "Indiquez le nom du nouvel artisan."
 
 #, python-format
 msgid "%(name)s is already a contractor of this home: choose it in the list."
-msgstr "%(name)s est déjà un intervenant de ce logement : choisissez-le dans la liste."
+msgstr "%(name)s est déjà un artisan de ce logement : choisissez-le dans la liste."
 
 msgid "Say which trade."
 msgstr "Dites de quel métier il s'agit."
@@ -322,10 +322,10 @@ msgid "Estimated duration"
 msgstr "Durée estimée"
 
 msgid "Contractor"
-msgstr "Intervenant"
+msgstr "Artisan"
 
 msgid "Add a contractor…"
-msgstr "Ajouter un intervenant…"
+msgstr "Ajouter un artisan…"
 
 msgid "Labour budget"
 msgstr "Budget main d'œuvre"
@@ -539,10 +539,10 @@ msgid "verdict"
 msgstr "avis"
 
 msgid "contractor"
-msgstr "intervenant"
+msgstr "artisan"
 
 msgid "contractors"
-msgstr "intervenants"
+msgstr "artisans"
 
 msgid "title"
 msgstr "titre"
@@ -611,7 +611,7 @@ msgid "This item is not in this home."
 msgstr "Cet équipement n'est pas dans ce logement."
 
 msgid "This contractor is not in this home."
-msgstr "Cet intervenant n'est pas dans ce logement."
+msgstr "Cet artisan n'est pas dans ce logement."
 
 msgid "This interval is out of range."
 msgstr "Cet intervalle est hors limites."
@@ -905,7 +905,7 @@ msgid "Someone else already takes care of this task."
 msgstr "Quelqu'un d'autre s'occupe déjà de cette tâche."
 
 msgid "Choose a contractor for the task to book an appointment."
-msgstr "Choisissez un intervenant pour la tâche avant de prendre rendez-vous."
+msgstr "Choisissez un artisan pour la tâche avant de prendre rendez-vous."
 
 msgid "The details can be filled in once the task is done."
 msgstr "Les détails se renseignent une fois la tâche faite."
@@ -1450,7 +1450,7 @@ msgid "Cancel"
 msgstr "Annuler"
 
 msgid "The contractor is deleted. The tasks that named them stay, without a contractor."
-msgstr "L'intervenant est supprimé. Les tâches qui le nommaient restent, sans intervenant."
+msgstr "L'artisan est supprimé. Les tâches qui le nommaient restent, sans artisan."
 
 msgid "Phone"
 msgstr "Téléphone"
@@ -1474,19 +1474,19 @@ msgid "Download the contact (.vcf)"
 msgstr "Télécharger la fiche contact (.vcf)"
 
 msgid "Edit the contractor"
-msgstr "Modifier l'intervenant"
+msgstr "Modifier l'artisan"
 
 msgid "Add a contractor"
-msgstr "Ajouter un intervenant"
+msgstr "Ajouter un artisan"
 
 msgid "More details"
 msgstr "Plus de détails"
 
 msgid "Contractors"
-msgstr "Intervenants"
+msgstr "Artisans"
 
 msgid "No contractor yet."
-msgstr "Pas encore d'intervenant."
+msgstr "Pas encore d'artisan."
 
 msgctxt "section"
 msgid "To do"
@@ -1717,7 +1717,7 @@ msgid "Who"
 msgstr "Qui"
 
 msgid "New contractor"
-msgstr "Nouvel intervenant"
+msgstr "Nouvel artisan"
 
 msgid "Added to the home with the task. Fill in its details later."
 msgstr "Ajouté au logement avec la tâche. Complétez sa fiche ensuite."

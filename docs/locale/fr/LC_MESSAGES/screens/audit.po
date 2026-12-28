@@ -25,7 +25,7 @@ msgid "Who did what in a home. Only managers see it, from the **Activity log** t
 msgstr "Qui a fait quoi dans un logement. Seuls les gestionnaires le voient, depuis l'onglet **Journal d'activité** du logement. Chaque ligne donne l'opération, qui l'a faite et quand :"
 
 msgid "rooms, items, tasks, contractors, diagnostics and projects (budget lines, quotes, files and links included) added, changed or deleted;"
-msgstr "pièces, équipements, tâches, intervenants, diagnostics et projets (postes, devis, fichiers et liens compris) ajoutés, modifiés ou supprimés ;"
+msgstr "pièces, équipements, tâches, artisans, diagnostics et projets (postes, devis, fichiers et liens compris) ajoutés, modifiés ou supprimés ;"
 
 msgid "stock articles and suppliers added, changed or deleted (stock movements are in the ledger of the article);"
 msgstr "articles de stock et fournisseurs ajoutés, modifiés ou supprimés (les mouvements de stock sont dans le registre de l'article) ;"

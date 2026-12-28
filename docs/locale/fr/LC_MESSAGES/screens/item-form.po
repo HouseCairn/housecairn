@@ -70,7 +70,7 @@ msgid "Maintenance contract"
 msgstr "Contrat d'entretien"
 
 msgid "A contractor of the home, or **Add a contractor…** to add one in place; the number to quote; the link (`http` or `https` only)."
-msgstr "Un intervenant du logement, ou **Ajouter un intervenant…** pour en ajouter un sur place ; le numéro à citer ; le lien (en `http` ou `https` seulement)."
+msgstr "Un artisan du logement, ou **Ajouter un artisan…** pour en ajouter un sur place ; le numéro à citer ; le lien (en `http` ou `https` seulement)."
 
 msgid "Links"
 msgstr "Liens"

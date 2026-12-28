@@ -109,7 +109,7 @@ msgid "Problems reported in this home"
 msgstr "Problèmes signalés dans ce logement"
 
 msgid "Contractors"
-msgstr "Intervenants"
+msgstr "Artisans"
 
 msgid "Trades and companies"
 msgstr "Métiers et entreprises"
@@ -327,10 +327,10 @@ msgid "Yearly budget"
 msgstr "Budget de l'année"
 
 msgid "Add a contractor"
-msgstr "Ajouter un intervenant"
+msgstr "Ajouter un artisan"
 
 msgid "Edit the contractor"
-msgstr "Modifier l'intervenant"
+msgstr "Modifier l'artisan"
 
 msgid "New API token"
 msgstr "Nouveau jeton d'API"

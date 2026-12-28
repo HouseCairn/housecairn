@@ -259,7 +259,7 @@ state of one report (*Ouvert*).
 | `home-settings` | Home settings | Réglages du logement | Entry of Home: name, currency, export |
 | `household` | Household and roles | Foyer et rôles | The members of a home and their roles; never a group of More |
 | `my-homes` | My homes | Mes logements | The list of the person's homes |
-| `contractors` | Contractors | Intervenants | People and companies who work on the home |
+| `contractors` | Contractors | Artisans | People and companies who work on the home |
 | `notifications` | Notifications | Notifications | Entry of Me: where and when reminders go |
 | `display-preferences` | Display preferences | Préférences d'affichage | Entry of Me |
 | `language` | Language | Langue | Language of the person |

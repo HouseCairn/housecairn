@@ -92,7 +92,7 @@ msgid "Ten-year warranty until"
 msgstr "Décennale jusqu'au"
 
 msgid "Insurer of the contractor"
-msgstr "Assureur de l'intervenant"
+msgstr "Assureur de l'artisan"
 
 msgid "Brand, model"
 msgstr "Marque, modèle"
@@ -188,7 +188,7 @@ msgid "In an emergency"
 msgstr "En cas d'urgence"
 
 msgid "Contractors"
-msgstr "Intervenants"
+msgstr "Artisans"
 
 msgid "Diagnostics"
 msgstr "Diagnostics"

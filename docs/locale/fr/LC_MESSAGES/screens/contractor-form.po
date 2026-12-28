@@ -19,10 +19,10 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Contractor form"
-msgstr "Formulaire d'intervenant"
+msgstr "Formulaire d'artisan"
 
 msgid "The form to add a contractor, or to edit one. Only the **name** is required."
-msgstr "Le formulaire pour ajouter un intervenant, ou pour en modifier un. Seul le **nom** est obligatoire."
+msgstr "Le formulaire pour ajouter un artisan, ou pour en modifier un. Seul le **nom** est obligatoire."
 
 msgid "**Trade**: one of the list (plumber, electrician, roofer, gardener...) or **Other**; with **Other**, **Which trade** is required, in your own words."
 msgstr "**Métier** : un de la liste (plombier, électricien, couvreur, jardinier...) ou **Autre** ; avec **Autre**, **Quel métier** est obligatoire, dans vos propres mots."
@@ -34,5 +34,5 @@ msgid "**Verdict**: empty, **Call again** or **Avoid**. It is what the household
 msgstr "**Avis** : vide, **À rappeler** ou **À éviter**. C'est ce que le foyer pense d'eux, pour lui-même."
 
 msgid "A contractor can also be created from the [task form](task-form.md), by typing a new name in its contractor field; the rest is added here afterwards."
-msgstr "Un intervenant peut aussi être créé depuis le [formulaire de tâche](task-form.md), en saisissant un nouveau nom dans son champ intervenant ; le reste s'ajoute ici ensuite."
+msgstr "Un artisan peut aussi être créé depuis le [formulaire de tâche](task-form.md), en saisissant un nouveau nom dans son champ artisan ; le reste s'ajoute ici ensuite."
 

@@ -71,7 +71,7 @@ msgid "What has been paid so far."
 msgstr "Ce qui a été payé jusqu'ici."
 
 msgid "Contractor"
-msgstr "Intervenant"
+msgstr "Artisan"
 
 msgid "Pick or type a name."
 msgstr "Choisissez ou saisissez un nom."
@@ -119,7 +119,7 @@ msgid "Received on"
 msgstr "Reçu le"
 
 msgid "Insurer of the contractor"
-msgstr "Assureur de l'intervenant"
+msgstr "Assureur de l'artisan"
 
 msgid "Written on the attestation, for the ten-year warranty."
 msgstr "Inscrit sur l'attestation, pour la garantie décennale."
@@ -244,7 +244,7 @@ msgid "works received on"
 msgstr "travaux reçus le"
 
 msgid "insurer of the contractor"
-msgstr "assureur de l'intervenant"
+msgstr "assureur de l'artisan"
 
 msgid "project"
 msgstr "projet"
@@ -277,7 +277,7 @@ msgid "budget lines"
 msgstr "postes"
 
 msgid "contractor"
-msgstr "intervenant"
+msgstr "artisan"
 
 msgid "amount"
 msgstr "montant"
@@ -307,7 +307,7 @@ msgid "The validity cannot end before the date of the quote."
 msgstr "La validité ne peut pas finir avant la date du devis."
 
 msgid "This contractor is not in this home."
-msgstr "Cet intervenant n'est pas dans ce logement."
+msgstr "Cet artisan n'est pas dans ce logement."
 
 msgid "This budget line is not in this project."
 msgstr "Ce poste n'est pas dans ce projet."
@@ -370,7 +370,7 @@ msgid "The reception cannot be in the future."
 msgstr "La réception ne peut pas être à une date future."
 
 msgid "Attestation of the contractor's insurance"
-msgstr "Attestation d'assurance de l'intervenant"
+msgstr "Attestation d'assurance de l'artisan"
 
 msgid "This task is not in this home."
 msgstr "Cette tâche n'est pas dans ce logement."
@@ -533,17 +533,17 @@ msgid "%(warranty)s ends on %(day)s: %(project)s"
 msgstr "%(warranty)s, fin le %(day)s : %(project)s"
 
 msgid "Every defect that appeared during the first year is repaired by the contractor."
-msgstr "L'intervenant répare tous les défauts apparus pendant la première année."
+msgstr "L'artisan répare tous les défauts apparus pendant la première année."
 
 msgid "The contractor repairs or replaces the removable equipment that fails in two years."
-msgstr "L'intervenant répare ou remplace les équipements dissociables qui tombent en panne en deux ans."
+msgstr "L'artisan répare ou remplace les équipements dissociables qui tombent en panne en deux ans."
 
 msgid "The contractor repairs the damage to the structure that appears in ten years."
-msgstr "L'intervenant répare les dommages à la structure qui apparaissent en dix ans."
+msgstr "L'artisan répare les dommages à la structure qui apparaissent en dix ans."
 
 #, python-format
 msgid "The warranty ends on %(day)s. %(what)s To claim it, write to the contractor by registered letter."
-msgstr "La garantie prend fin le %(day)s. %(what)s Pour la faire jouer, écrivez à l'intervenant par courrier recommandé."
+msgstr "La garantie prend fin le %(day)s. %(what)s Pour la faire jouer, écrivez à l'artisan par courrier recommandé."
 
 #, python-format
 msgid "Rule of France, from Service-Public.fr (F2958, F2034), read on %(read)s. Elsewhere the terms differ."
@@ -677,7 +677,7 @@ msgid "Quotes"
 msgstr "Devis"
 
 msgid "No contractor"
-msgstr "Aucun intervenant"
+msgstr "Aucun artisan"
 
 msgid "Date"
 msgstr "Date"

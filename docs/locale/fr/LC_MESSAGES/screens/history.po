@@ -22,7 +22,7 @@ msgid "History"
 msgstr "Historique"
 
 msgid "What was done or skipped in a home, most recent first: the **Done** tab of the [task list](tasks.md) (**All**, then **Done**). Each row shows the task, where it is, the contractor and who closed it, the outcome with its date, and the real cost when there is one: the stock the closing took, at that day's unit prices, plus the cost typed, or with nothing typed what the task planned. A row opens the [task](task.md). People are named by their [display name](profile.md), never by their address."
-msgstr "Ce qui a été fait ou passé dans un logement, du plus récent au plus ancien : l'onglet **Faites** de la [liste des tâches](tasks.md) (**Toutes**, puis **Faites**). Chaque ligne montre la tâche, où elle est, l'intervenant et qui l'a clôturée, le résultat avec sa date, et le coût réel quand il y en a un : le stock sorti à la clôture, aux prix unitaires du jour, plus le coût saisi, ou, quand rien n'est saisi, ce que la tâche avait prévu. Une ligne ouvre la [tâche](task.md). Les personnes sont nommées par leur [nom affiché](profile.md), jamais par leur adresse."
+msgstr "Ce qui a été fait ou passé dans un logement, du plus récent au plus ancien : l'onglet **Faites** de la [liste des tâches](tasks.md) (**Toutes**, puis **Faites**). Chaque ligne montre la tâche, où elle est, l'artisan et qui l'a clôturée, le résultat avec sa date, et le coût réel quand il y en a un : le stock sorti à la clôture, aux prix unitaires du jour, plus le coût saisi, ou, quand rien n'est saisi, ce que la tâche avait prévu. Une ligne ouvre la [tâche](task.md). Les personnes sont nommées par leur [nom affiché](profile.md), jamais par leur adresse."
 
 msgid "The search field narrows the list as you type. **Filters** holds the rest and says how many apply, as in **Filters (2)**. All fields are optional:"
 msgstr "Le champ de recherche resserre la liste à mesure que vous tapez. **Filtres** contient le reste et dit combien s'appliquent, comme dans **Filtres (2)**. Tous les champs sont facultatifs :"
@@ -31,7 +31,7 @@ msgid "**Search** looks in the task title and in the note written when it was cl
 msgstr "**Rechercher** cherche dans le titre de la tâche et dans la note écrite à sa clôture."
 
 msgid "**Room**, **Item**, **Contractor** and **Done by**."
-msgstr "**Pièce**, **Équipement**, **Intervenant** et **Fait par**."
+msgstr "**Pièce**, **Équipement**, **Artisan** et **Fait par**."
 
 msgid "**Outcome**: done or skipped."
 msgstr "**Résultat** : fait ou passé."
