@@ -18,8 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-msgid "Your home's upkeep, remembered for you: tasks by room and appliance, reminders, what to buy. Self-hosted, works with Home Assistant."
-msgstr "L'entretien de votre maison, sans rien avoir à retenir : tâches par pièce et par appareil, rappels, ce qu'il faut racheter. Auto-hébergé, compatible Home Assistant."
+msgid "Your home's upkeep, remembered for you: recurring tasks, repairs and projects with their quotes, and the yearly budget. Self-hosted, works with Home Assistant."
+msgstr "L'entretien de votre maison, sans rien avoir à retenir : tâches récurrentes, travaux avec devis, budget annuel. Auto-hébergé, compatible Home Assistant."
 
 msgid "HouseCairn"
 msgstr "HouseCairn"
@@ -27,8 +27,8 @@ msgstr "HouseCairn"
 msgid "**Your home's upkeep, remembered for you.**"
 msgstr "**L'entretien de votre maison, sans rien avoir à retenir.**"
 
-msgid "HouseCairn is the upkeep logbook for your home: tasks by room and appliance, reminders, and what to buy. For each job it knows the room, the date and the supplies, and anyone in the household marks it done in one tap. Projects, quotes and budget come second. It is free software that you host yourself, works on its own, and connects to Home Assistant if you use it."
-msgstr "HouseCairn est le carnet d'entretien de votre maison : des tâches par pièce et par appareil, des rappels, ce qu'il faut racheter. Pour chaque tâche, il connaît la pièce, la date et ce qu'il faut, et chaque membre du foyer la coche en un geste. Les projets, les devis et le budget viennent ensuite. C'est un logiciel libre que vous hébergez vous-même, qui fonctionne seul et se relie à Home Assistant si vous l'utilisez."
+msgid "HouseCairn is the upkeep logbook for your home. It remembers the recurring upkeep of each room and appliance, so that nothing rests on memory: for each task it knows the room, the date and the supplies, and anyone in the household marks it done in one tap. It keeps your repairs and projects with their quotes and contractors. And it shows what your home costs you in a year: the yearly budget, and what the upkeep costs. The stock, with what to buy, stays in the background, next to the tasks that use it. It is free software that you host yourself, works on its own, and connects to Home Assistant if you use it."
+msgstr "HouseCairn est le carnet d'entretien de votre maison. Il retient l'entretien récurrent de chaque pièce et de chaque appareil, pour que rien ne repose sur la mémoire : pour chaque tâche, il connaît la pièce, la date et ce qu'il faut, et chaque membre du foyer la coche en un geste. Il garde vos réparations et vos projets avec leurs devis et leurs artisans. Et il montre ce que votre maison vous coûte sur l'année : le budget de l'année, et ce que coûte l'entretien. Le stock, avec ce qu'il faut racheter, reste en arrière-plan, à côté des tâches qui s'en servent. C'est un logiciel libre que vous hébergez vous-même, qui fonctionne seul et se relie à Home Assistant si vous l'utilisez."
 
 msgid "For example:"
 msgstr "Par exemple :"
