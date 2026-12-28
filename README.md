@@ -4,10 +4,21 @@
 
 **Your home's upkeep, remembered for you.**
 
-HouseCairn is the upkeep logbook for your home. It tracks what each room and
-appliance needs, reminds the household when it's due, and tells you what to buy.
-Projects, quotes and budget too. Free software you host yourself, with Home
-Assistant if you use it.
+HouseCairn remembers the recurring upkeep of each room and appliance, keeps your
+repairs and projects with their quotes and contractors, and shows what your home
+costs you in a year. Free software you host yourself: no telemetry, no outside
+account.
+
+**[Try the demo](https://demo.housecairn.app)** (public accounts, [below](#demo))
+&nbsp;·&nbsp;
+**[Install it yourself](https://docs.housecairn.app/getting-started/install/)** (one container)
+
+<p align="center">
+  <a href="docs/assets/readme-today-desktop.png"><img src="docs/assets/readme-today-desktop.png" width="720"
+     alt="The To do screen on a computer: one thing overdue (test the smoke detector, 3 days late), three tasks this week, a line saying one item is to buy, the projects in progress and a tile per room, each task with a Done button. Demo data."></a>
+  <br>
+  <sub><b>To do</b>: what is late, what is due and what is coming, each with a Done button. Demo data.</sub>
+</p>
 
 [![CI](https://github.com/HouseCairn/housecairn/actions/workflows/ci.yml/badge.svg?event=merge_group)](https://github.com/HouseCairn/housecairn/actions/workflows/ci.yml?query=event%3Amerge_group)
 [![Image](https://github.com/HouseCairn/housecairn/actions/workflows/image.yml/badge.svg?branch=main)](https://github.com/HouseCairn/housecairn/actions/workflows/image.yml?query=branch%3Amain)
@@ -26,20 +37,14 @@ Assistant if you use it.
 > HouseCairn is beta software. Expect bugs and breaking changes between versions.
 > Back up your data before every upgrade.
 
-<p align="center">
-  <a href="https://housecairn.app/video/"><img src="docs/assets/readme-tour-video.png" width="720"
-     alt="Watch the two-minute tour of HouseCairn: the Today screen on a phone, with overdue, today and coming-up tasks."></a>
-  <br>
-  <a href="https://housecairn.app/video/"><b>▶ Watch the two-minute tour</b></a>
-  (English, French subtitles: <a href="https://housecairn.app/fr/video/">version française</a>)
-</p>
+## The problem
 
-<p align="center">
-  <a href="docs/assets/readme-today-desktop.png"><img src="docs/assets/readme-today-desktop.png" width="720"
-     alt="The To do screen on a computer: one thing overdue (test the smoke detector, 3 days late), three tasks this week, a line saying one item is to buy, the projects in progress and a tile per room, each task with a Done button. Demo data."></a>
-  <br>
-  <sub><b>To do</b>: what is late, what is due and what is coming, each with a Done button. Demo data.</sub>
-</p>
+The dates are in your head. The warranty paper is somewhere. Nobody remembers
+when the ventilation filter was last changed. The bathroom costs more than the
+quotes said, and the spreadsheet meant to track it has not been opened since
+March. HouseCairn is one place for all of it, shared by the household.
+
+## What it does
 
 <table>
   <tr>
@@ -56,31 +61,21 @@ Assistant if you use it.
       <sub><b>Equipment</b>: its tasks, its stock items, its photos and its papers.</sub>
     </td>
     <td width="25%" valign="top">
+      <a href="docs/assets/readme-projects-phone.png"><img src="docs/assets/readme-projects-phone.png" width="180"
+         alt="The Projects screen on a phone: the yearly budget of 6,000 with 2,670 left, and two projects in progress, repaint the living room and redo the bathroom, with what is left of each. Demo data."></a>
+      <br>
+      <sub><b>Projects</b>: with the yearly budget next to them.</sub>
+    </td>
+    <td width="25%" valign="top">
       <a href="docs/assets/readme-to-buy-phone.png"><img src="docs/assets/readme-to-buy-phone.png" width="180"
          alt="The Stock screen on a phone, opened on To buy: dishwasher salt, with a Bought button. Demo data."></a>
       <br>
       <sub><b>To buy</b>: what is running out, with Bought.</sub>
     </td>
-    <td width="25%" valign="top">
-      <a href="docs/assets/readme-projects-phone.png"><img src="docs/assets/readme-projects-phone.png" width="180"
-         alt="The Projects screen on a phone: the yearly budget of 6,000 with 2,670 left, and two projects in progress, repaint the living room and redo the bathroom, with what is left of each. Demo data."></a>
-      <br>
-      <sub><b>Projects</b>: with their budget next to them.</sub>
-    </td>
   </tr>
 </table>
 
-## The problem
-
-The dates are in your head. The warranty paper is somewhere. Nobody remembers
-when the ventilation filter was last changed, or which size it takes. The
-renovation costs more than the quotes said, and the spreadsheet meant to track
-it has not been opened since March. HouseCairn is one place for all of it, and
-everyone in the household can use it.
-
-## What it does
-
-### Never forget the upkeep
+### Upkeep, with nothing to remember
 
 - **Tasks that come back**: every few days, weeks, months or years, on a fixed
   date or counted from the last time it was done (a filter changed on 3 March,
@@ -88,67 +83,64 @@ everyone in the household can use it.
   of the coffee machine, from the readings of its counter.
 - **Seasons**: the lawn from April to October, the heating from October to April.
 - **To do**: what is late, what is due and what is coming, on one screen.
-- **Done in one tap**, with Undo, Skip this time and Postpone.
-- **Common tasks to start from**: a library of 37 pieces of equipment (smoke
-  alarms, boiler, ventilation, gutters, dishwasher, swimming pool and more),
-  with the legal obligations of a country and their official source.
+  **Done in one tap**, with Undo, Skip this time and Postpone.
 - **Reminders** on your phone, by email, Telegram or another messaging app, a
   weekly recap of what is late, and calendar feeds for the calendar you already
   use.
-
-### Know what to buy and what it costs
-
-- **What a task needs**: three filters, two litres of paint. Tap **Done** and
-  the stock goes down.
-- **To buy**: the Stock screen opens on what is running out. Tick **Bought**
-  when you have it, add something by its name, share the list as text.
 - **Equipment**: the boiler, the smoke detectors, the espresso machine, with
   brand, model, warranty end date, photos and papers; replace one by another and
   keep its history.
-- **The cost of each task**: planned in advance, real once it is done, in the
-  currency of your home.
-- **Costs on one page, and a yearly budget**: planned, committed, paid and
-  left, by room, by project and by nature.
+- **Common tasks to start from**: a library of 37 pieces of equipment (smoke
+  alarms, boiler, ventilation, gutters, dishwasher, swimming pool and more),
+  with the legal obligations of a country and their official source.
 
-### Plan your renovation work
+### Repairs and projects
 
+- **Problems**: anyone in the household reports what is broken, and turns it
+  into a task.
 - **Projects**: repaint the living room, redo the bathroom. Each has its steps,
-  which are ordinary tasks, and projects to start from.
-- **Quotes and contractors**: collect quotes, keep contacts, accept one.
+  which are ordinary tasks, and projects to start from. Compare projects side by
+  side to decide what comes first.
+- **Quotes**: collect them, keep the PDF or the photo, accept one on the budget
+  line it pays for.
+- **Contractors**: a sheet per contractor, with their trade, their last price
+  and a verdict (call again, avoid); download the contact, and record the day
+  they come.
 - **Reception of the works**: record the day, the insurer and the attestation,
   and get a reminder before each warranty ends (one, two and ten years; the
   rules of France).
-- **Budget**: what you planned, what you committed to, what you paid, and
-  what is left.
 
-### All of it, room by room
+### The budget of the year
 
-Everything is filed under the rooms of your home. Open the kitchen: its tasks,
-its equipment, what to buy for it, and its paint and coverings (colour, brand,
-reference, floor and wall). The home has its own sheet: its details, its
-diagnostics with the day they run out, and tasks suggested for it.
+- **A yearly budget** for the projects and the upkeep together: planned,
+  committed, paid and left.
+- **What the upkeep costs**: each task has its planned cost, its real cost once
+  it is done, and what it comes to in a year, in the currency of your home.
+- **Costs on one page**: by room, by project and by nature, from what you
+  already entered. Nothing to type twice.
 
-### Hand over the logbook
+### And also
 
+- **Stock and To buy**: what a task needs (three filters, two litres of paint)
+  leaves the stock when you tap **Done**. Stock opens on what is running out;
+  tick **Bought**, add something by its name, or share the list as text.
+- **Room by room**: open the kitchen for its tasks, its equipment, what to buy
+  for it, and its paint and coverings (colour, brand, reference, floor and
+  wall). The home has its own sheet: its details, its diagnostics with the day
+  they run out, and tasks suggested for it.
+- **A household**: invite the others, as manager, member or view only, and put
+  someone on a task.
 - **A logbook in one PDF**: for a sale, an insurer, a tenant, a year in review,
   an emergency or a claim. It holds only what you can already read, and leaves
   out names, contacts and prices unless you tick the box.
 - **Papers kept with the equipment**: a warranty, an invoice, a proof. With
   Paperless-ngx, documents are pushed to the right sheet by a workflow, and stay
   in Paperless-ngx.
-
-### And also
-
-- **A household**: invite the others, as manager, member or view only. Put
-  someone on a task, and record the day a contractor comes.
-- **Contractors**: a sheet per contractor, with their trade, their last price
-  and a verdict (call again, avoid); download the contact.
-- **Problems**: anyone can report what is broken, and turn it into a task.
 - **QR labels**: stick a printed label on the boiler; scanning it opens its page.
 - **Your data, out and in**: CSV import and export, and a full export of a home.
-- **Phone app**: in beta on iOS and in development on Android, offline first
-  (see the repositories below).
-- **Home Assistant**: optional (see Integrations).
+- **Phone app**: in beta on iPhone, offline first
+  ([housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile)).
+- **Home Assistant**: optional (see [Integrations](#integrations)).
 
 ## How it compares
 
@@ -189,10 +181,22 @@ More jobs of the same kind:
 - repaint the living room, with its quotes and its budget, planned, committed
   and paid.
 
-It is for the people who live in a house or a flat, owners or tenants, alone or
-as a household. It is free software that you host yourself, and it works on its
-own. It is not business maintenance software (CMMS), nor a home automation app:
-it works alongside Home Assistant if you use it.
+<p align="center">
+  <a href="https://housecairn.app/video/"><img src="docs/assets/readme-tour-video.png" width="480"
+     alt="Watch the two-minute tour of HouseCairn: the Today screen on a phone, with overdue, today and coming-up tasks."></a>
+  <br>
+  <a href="https://housecairn.app/video/"><b>Watch the two-minute tour</b></a>
+  (English, French subtitles: <a href="https://housecairn.app/fr/video/">version française</a>).
+  <br>
+  <sub>Filmed before the new look of the application; the screenshots above are the current screens.</sub>
+</p>
+
+## Who it is for
+
+The people who live in a house or a flat, owners or tenants, alone or as a
+household. HouseCairn works on its own. It is not business maintenance software
+(CMMS), nor a home automation app: it works alongside Home Assistant if you use
+it.
 
 Website: <https://housecairn.app>. Documentation, in English and French:
 <https://docs.housecairn.app>.
@@ -269,8 +273,11 @@ default.
 - [home-assistant-housecairn](https://github.com/HouseCairn/home-assistant-housecairn):
   the Home Assistant integration (HACS).
 - [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the
-  phone app for iOS and Android, in development, not on the stores yet.
-  [Join the iOS beta via TestFlight](https://testflight.apple.com/join/eygTuxTT) (iPhone, TestFlight required).
+  phone app for iOS and Android. The iPhone beta is open on
+  [TestFlight](https://testflight.apple.com/join/eygTuxTT) (iPhone, TestFlight
+  required); the app is not on the App Store or Google Play yet.
+- [housecairn-relay](https://github.com/HouseCairn/housecairn-relay): the relay
+  for the end-to-end encrypted household sync of the phone app, in development.
 - [website](https://github.com/HouseCairn/website): the site
   <https://housecairn.app>.
 
