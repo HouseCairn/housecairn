@@ -19,7 +19,7 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Your home's upkeep, remembered for you: recurring tasks, repairs and projects with their quotes, and the yearly budget. Self-hosted, works with Home Assistant."
-msgstr "L'entretien de votre maison, sans rien avoir à retenir : tâches récurrentes, réparations et projets avec leurs devis, budget de l'année. Auto-hébergé, compatible Home Assistant."
+msgstr "L'entretien de votre maison, sans rien avoir à retenir : tâches récurrentes, réparations, projets avec devis, budget de l'année. Auto-hébergé."
 
 msgid "HouseCairn"
 msgstr "HouseCairn"
