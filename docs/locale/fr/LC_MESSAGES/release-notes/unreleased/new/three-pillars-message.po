@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Robvred
+# This file is distributed under the same license as the HouseCairn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: HouseCairn \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "**One message, three equal pillars.** The home page of the documentation, the description of the package and the Coolify template now say what HouseCairn does in the same words: it remembers the recurring upkeep, keeps the repairs and projects with their quotes and contractors, and shows what the home costs in a year. The stock stays in the background. No feature is added or removed."
+msgstr "**Un seul message, trois piliers à égalité.** La page d'accueil de la documentation, la description du paquet et le modèle Coolify disent maintenant ce que fait HouseCairn avec les mêmes mots : il retient l'entretien récurrent, garde les réparations et les projets avec leurs devis et leurs artisans, et montre ce que la maison coûte sur l'année. Le stock reste en arrière-plan. Aucune fonction n'est ajoutée ni retirée."
