@@ -984,7 +984,7 @@ class TestScreens:
         assert 'data-shown-when="contractor=new"' in page
         # The choices are translated at each request, in the language of the reader.
         page = signed_in.get(url("create", alice_home), HTTP_ACCEPT_LANGUAGE="fr").text
-        assert "Ajouter un intervenant…" in page
+        assert "Ajouter un artisan…" in page
         assert "semaines</option>" in page
 
     def test_editing_keeps_the_contractor_and_the_dash_clears_it(

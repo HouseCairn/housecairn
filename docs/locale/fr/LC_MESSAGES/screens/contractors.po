@@ -19,11 +19,11 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Contractors"
-msgstr "Intervenants"
+msgstr "Artisans"
 
 msgid "The people and companies who work in a home (under **The home** in [More](more.md)). Each row shows an icon, the name, the trade and the phone number, and a label when there is a verdict; a row opens the [sheet](contractor.md). **Add a contractor** opens the [form](contractor-form.md)."
-msgstr "Les personnes et entreprises qui interviennent dans un logement (sous **Le logement** dans [Plus](more.md)). Chaque ligne montre une icône, le nom, le métier et le numéro de téléphone, et une étiquette quand il y a un verdict ; une ligne ouvre la [fiche](contractor.md). **Ajouter un intervenant** ouvre le [formulaire](contractor-form.md)."
+msgstr "Les personnes et entreprises qui interviennent dans un logement (sous **Le logement** dans [Plus](more.md)). Chaque ligne montre une icône, le nom, le métier et le numéro de téléphone, et une étiquette quand il y a un verdict ; une ligne ouvre la [fiche](contractor.md). **Ajouter un artisan** ouvre le [formulaire](contractor-form.md)."
 
 msgid "Every member reads the list; people who only read do not see the buttons that change it. A contractor belongs to one home: another home cannot see it, even with its address. Deleting a contractor keeps the tasks that named them ([sheet](contractor.md)). You can also add one from the [task form](task-form.md)."
-msgstr "Chaque membre lit la liste ; les personnes en consultation ne voient pas les boutons qui la modifient. Un intervenant appartient à un logement : un autre logement ne peut pas le voir, même avec son adresse. Supprimer un intervenant garde les tâches qui le nommaient ([fiche](contractor.md)). Vous pouvez aussi en ajouter un depuis le [formulaire de tâche](task-form.md)."
+msgstr "Chaque membre lit la liste ; les personnes en consultation ne voient pas les boutons qui la modifient. Un artisan appartient à un logement : un autre logement ne peut pas le voir, même avec son adresse. Supprimer un artisan garde les tâches qui le nommaient ([fiche](contractor.md)). Vous pouvez aussi en ajouter un depuis le [formulaire de tâche](task-form.md)."
 

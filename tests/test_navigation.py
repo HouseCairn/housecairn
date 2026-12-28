@@ -73,7 +73,7 @@ class TestMore:
             "Réglages du logement",
             "Foyer et rôles",
             "Problèmes signalés",
-            "Intervenants",
+            "Artisans",
             "Mon compte",
             "Notifications",
             "Aide",

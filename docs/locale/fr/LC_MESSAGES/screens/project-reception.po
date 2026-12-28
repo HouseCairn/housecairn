@@ -28,7 +28,7 @@ msgid "**Received on** is the day of the report of reception. It cannot be in th
 msgstr "**Reçu le** est le jour du procès-verbal de réception. Il ne peut pas être dans le futur."
 
 msgid "**Insurer of the contractor** is optional: the one written on the attestation."
-msgstr "**Assureur de l'intervenant** est facultatif : celui qui figure sur l'attestation."
+msgstr "**Assureur de l'artisan** est facultatif : celui qui figure sur l'attestation."
 
 msgid "**Attestation of insurance** is optional: an image or a document, kept as a warranty paper of the home like any [paper](task-files.md). A new file replaces the old one, which is erased."
 msgstr "**Attestation d'assurance** est facultative : une image ou un document, gardé comme papier de garantie du logement comme tout [papier](task-files.md). Un nouveau fichier remplace l'ancien, qui est effacé."

@@ -43,7 +43,7 @@ msgid "Add a maintenance contract"
 msgstr "Ajouter un contrat d'entretien"
 
 msgid "In **Maintenance contract**, choose who services the equipment among your contractors, or add one on the spot. Note the contract number to quote when you call, and a link to the contract if it is online."
-msgstr "Dans **Contrat d'entretien**, choisissez qui entretient l'équipement parmi vos intervenants, ou ajoutez-en un sur place. Notez le numéro de contrat à donner quand vous appelez, et un lien vers le contrat s'il est en ligne."
+msgstr "Dans **Contrat d'entretien**, choisissez qui entretient l'équipement parmi vos artisans, ou ajoutez-en un sur place. Notez le numéro de contrat à donner quand vous appelez, et un lien vers le contrat s'il est en ligne."
 
 msgid "See what ends soon"
 msgstr "Voir ce qui se termine bientôt"
@@ -61,5 +61,5 @@ msgid "[Equipment form](../screens/item-form.md)"
 msgstr "[Formulaire d'équipement](../screens/item-form.md)"
 
 msgid "[A contractor](../screens/contractor.md)"
-msgstr "[Un intervenant](../screens/contractor.md)"
+msgstr "[Un artisan](../screens/contractor.md)"
 

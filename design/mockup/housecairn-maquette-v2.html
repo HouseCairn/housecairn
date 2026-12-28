@@ -280,7 +280,7 @@ body.annot .badge-b{display:inline-block}
       </div>
       <div class="task" data-task>
         <div class="grow" onclick="go('task')"><div class="t">Entretien annuel de la chaudière</div>
-          <div class="s"><span>ven. 13 nov., 9 h</span><span>Chaufferie</span><span class="pill ghost">intervenant : Chauffage Martin</span></div></div>
+          <div class="s"><span>ven. 13 nov., 9 h</span><span>Chaufferie</span><span class="pill ghost">artisan : Chauffage Martin</span></div></div>
         <button class="done" aria-label="Marquer comme fait" onclick="done(this,'Prochaine le 13 nov. 2027 · détails modifiables dans l\'historique')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
       </div>
     </div>
@@ -389,7 +389,7 @@ body.annot .badge-b{display:inline-block}
       <div class="row"><div class="grow"><div class="t" style="font-size:14px">Responsable</div><div class="s">personne</div></div><span class="chev">›</span></div>
       <div class="row"><div class="grow"><div class="t" style="font-size:14px">Budget estimé</div><div class="s">matériel et main d'œuvre séparés</div></div><span class="chev">›</span></div>
       <div class="row"><div class="grow"><div class="t" style="font-size:14px">Matériel nécessaire</div><div class="s">depuis le stock ou un nouvel article</div></div><span class="chev">›</span></div>
-      <div class="row"><div class="grow"><div class="t" style="font-size:14px">Mode opératoire, intervenant, priorité, durée</div><div class="s">facultatif</div></div><span class="chev">›</span></div>
+      <div class="row"><div class="grow"><div class="t" style="font-size:14px">Mode opératoire, artisan, priorité, durée</div><div class="s">facultatif</div></div><span class="chev">›</span></div>
     </div>
     <button class="btn block" onclick="go('today',true)">Créer</button>
   </section>
@@ -675,7 +675,7 @@ body.annot .badge-b{display:inline-block}
 
   <!-- ========== HISTORIQUE ========== -->
   <section class="screen" data-screen="history" data-title="Historique">
-    <div class="chips"><button class="chip on" onclick="chip(this)">Tout</button><button class="chip" onclick="chip(this)">Par pièce</button><button class="chip" onclick="chip(this)">Par élément</button><button class="chip" onclick="chip(this)">Par intervenant</button><button class="chip" onclick="chip(this)">Par personne</button></div>
+    <div class="chips"><button class="chip on" onclick="chip(this)">Tout</button><button class="chip" onclick="chip(this)">Par pièce</button><button class="chip" onclick="chip(this)">Par élément</button><button class="chip" onclick="chip(this)">Par artisan</button><button class="chip" onclick="chip(this)">Par personne</button></div>
     <input class="input" placeholder="Rechercher : joint, filtre, Durand…" style="margin-bottom:10px">
     <div class="list">
       <div class="row"><div class="grow"><div class="t" style="font-size:14px">6 nov. · Bouches VMC nettoyées</div><div class="s">Cuisine, SdB · Sam · 0 €</div></div></div>
@@ -687,8 +687,8 @@ body.annot .badge-b{display:inline-block}
     <p class="small" style="margin-top:8px">Le dossier PDF rassemble par pièce ce qui a été fait, quand, par qui et pour combien : utile pour une vente, l'assurance ou un bilan annuel.<span class="badge-b">B21</span></p>
   </section>
 
-  <!-- ========== INTERVENANTS ========== -->
-  <section class="screen" data-screen="pros" data-title="Intervenants">
+  <!-- ========== ARTISANS ========== -->
+  <section class="screen" data-screen="pros" data-title="Artisans">
     <p class="small">Un nom, un métier, une note : pas un carnet d'adresses. Le téléphone reste dans vos contacts.<span class="badge-b">B18</span></p>
     <div class="list">
       <div class="row"><div class="grow"><div class="t">Chauffage Martin</div><div class="s">chauffagiste · contrat annuel · 5 interventions · « ponctuel, explique bien »</div></div><span class="pill ok">à rappeler</span></div>
@@ -730,7 +730,7 @@ body.annot .badge-b{display:inline-block}
     <div class="list">
       <button class="row" onclick="go('supplies')"><div class="grow"><div class="t">Matériel et stock</div></div><span class="pill sable">2</span><span class="chev">›</span></button>
       <button class="row" onclick="go('history')"><div class="grow"><div class="t">Historique</div></div><span class="chev">›</span></button>
-      <button class="row" onclick="go('pros')"><div class="grow"><div class="t">Intervenants</div></div><span class="chev">›</span></button>
+      <button class="row" onclick="go('pros')"><div class="grow"><div class="t">Artisans</div></div><span class="chev">›</span></button>
       <button class="row" onclick="go('inbox')"><div class="grow"><div class="t">Documents à rattacher</div></div><span class="pill">2</span><span class="chev">›</span></button>
       <button class="row" onclick="go('templates')"><div class="grow"><div class="t">Modèles de tâches</div></div><span class="chev">›</span></button>
       <button class="row" onclick="go('labels')"><div class="grow"><div class="t">Étiquettes QR</div></div><span class="chev">›</span></button>
@@ -861,7 +861,7 @@ body.annot .badge-b{display:inline-block}
       <div class="row"><div class="grow"><div class="t" style="font-size:14px"><span class="verb p">POST</span> /issues</div><div class="s">signaler un problème</div></div></div>
       <div class="row"><div class="grow"><div class="t" style="font-size:14px"><span class="verb g">GET</span> /projects · /quotes · /budget-lines</div><div class="s">projets, devis, postes prévu / engagé / payé</div></div></div>
       <div class="row"><div class="grow"><div class="t" style="font-size:14px"><span class="verb g">GET</span> /supplies · <span class="verb u">PATCH</span> /stock</div><div class="s">matériel, besoins à 30/60/90 j, stock</div></div></div>
-      <div class="row"><div class="grow"><div class="t" style="font-size:14px"><span class="verb g">GET</span> /history · /contractors</div><div class="s">journal, intervenants</div></div></div>
+      <div class="row"><div class="grow"><div class="t" style="font-size:14px"><span class="verb g">GET</span> /history · /contractors</div><div class="s">journal, artisans</div></div></div>
       <div class="row"><div class="grow"><div class="t" style="font-size:14px"><span class="verb p">POST</span> /events</div><div class="s">événements externes (portée events seulement)</div></div></div>
       <div class="row"><div class="grow"><div class="t" style="font-size:14px"><span class="verb g">GET</span> /export · <span class="verb p">POST</span> /import</div><div class="s">export complet JSON versionné, import CSV</div></div></div>
       <div class="row"><div class="grow"><div class="t" style="font-size:14px"><span class="verb g">GET</span> /ics/{secret}.ics</div><div class="s">flux calendrier</div></div></div>
@@ -1106,7 +1106,7 @@ const notes={
  report:{n:"Signaler un problème",l:[["B23","Ticket en deux champs, pour tout le foyer, locataire compris."],["B23","Un bruit non reproduit peut rester ouvert en note, sans échéance."],["B8","Photo ou note vocale prise sur place."]]},
  rooms:{n:"Pièces",l:[["B16","Chaque pièce porte ses tâches, projets, éléments et sa mémoire."],["B5","Compteur de retards par pièce."]]},
  room:{n:"Fiche pièce",l:[["B16","Mémoire : peinture (marque, référence, lot), sol, photos murs ouverts."],["B10","Coût de l'année, prévu, et total depuis l'achat."],["B21","Export PDF de la pièce."],["B15","Éléments : équipements et surfaces."],["Idée","Étiquette QR qui ouvre la fiche (module HA Home Maintenance Tracker)."]]},
- item:{n:"Fiche élément",l:[["B15","Marque, modèle, série, pose, garantie, contrat."],["B15","Alerte avant la fin de garantie."],["B3","Journal type changelog : entretiens, réparations, pièces, coût total de possession."],["B12","Notice et facture laissées dans Paperless."],["B18","Intervenant lié."]]},
+ item:{n:"Fiche élément",l:[["B15","Marque, modèle, série, pose, garantie, contrat."],["B15","Alerte avant la fin de garantie."],["B3","Journal type changelog : entretiens, réparations, pièces, coût total de possession."],["B12","Notice et facture laissées dans Paperless."],["B18","Artisan lié."]]},
  projects:{n:"Projets",l:[["Retour v1","Le kanban était illisible sur mobile : remplacé par une liste par statut, filtres en tête, actifs d'abord."],["B10","Barre prévu / engagé / payé et prochaine étape sur chaque projet actif."],["B9","Projet terminé gardé avec son écart final."]]},
  project:{n:"Fiche projet",l:[["B9","Objectif, inspiration, devis, durée, priorité."],["B10","Trois colonnes prévu, engagé, payé ; identifiant de poste repris dans les fichiers (méthode registre)."],["B12","Devis dans Paperless, statut retenu ou refusé."],["B11","Dépenses rapprochées de Sure, sans double saisie."],["B16","Les photos murs ouverts vont dans la mémoire de la pièce."]]},
  compare:{n:"Comparer les projets",l:[["B9","Coût, durée, priorité, saison, tri par colonne."],["Q","Le budget disponible annuel : utile ou superflu ?"]]},
@@ -1117,8 +1117,8 @@ const notes={
  labels:{n:"Étiquettes QR",l:[["Décidé","Au MVP."],["P7","Le code ne porte qu'un identifiant opaque ; la fiche demande une connexion."],["iOS","Le code ouvre la fiche dans l'application iOS (lien universel), sinon dans le navigateur."]]},
  scan:{n:"Envoyer vers Paperless",l:[["Retour v1","Paperless sert à rapprocher un document existant, ou à y envoyer un scan ou un fichier depuis l'appli."],["P3","Compte Paperless dédié : ajouter des documents et lire ceux tagués, rien d'autre ; envoi seulement sur action de l'utilisateur."]]},
  homeprefs:{n:"Mon accueil",l:[["Décidé","Par urgence par défaut, réglable par chaque personne : urgence, pièce, personne ou calendrier."]]},
- history:{n:"Historique",l:[["B3","Par pièce, élément, intervenant, personne ; recherche."],["B18","Retrouver qui a fait quoi, des années après."],["B21","Export CSV et dossier PDF pour une vente ou l'assurance."]]},
- pros:{n:"Intervenants",l:[["B18","Nom, métier, note, historique ; pas de carnet d'adresses (CardDAV reste la référence)."],["Q","Faut-il le numéro de téléphone malgré tout ?"]]},
+ history:{n:"Historique",l:[["B3","Par pièce, élément, artisan, personne ; recherche."],["B18","Retrouver qui a fait quoi, des années après."],["B21","Export CSV et dossier PDF pour une vente ou l'assurance."]]},
+ pros:{n:"Artisans",l:[["B18","Nom, métier, note, historique ; pas de carnet d'adresses (CardDAV reste la référence)."],["Q","Faut-il le numéro de téléphone malgré tout ?"]]},
  inbox:{n:"Documents à rattacher",l:[["B12","Paperless pousse les documents tagués par un workflow webhook ; Housecairn ne détient pas de jeton."],["P4","Le document reste dans Paperless, Housecairn garde l'identifiant et le lien."]]},
  templates:{n:"Modèles",l:[["P5","Bibliothèque relue par PR, bilingue, source de chaque intervalle."],["P1","Pas de calcul maison : récurrence par une bibliothèque RFC 5545."]]},
  more:{n:"Plus",l:[["P5","Tout ce qui n'est pas quotidien est rangé ici, hors de la barre."]]},
@@ -1139,7 +1139,7 @@ const besoins=[
  ["B7","Tout le foyer, sur téléphone","household","mvp"],["B8","Saisie sur le terrain","report","mvp"],["B9","Fiche projet, prioriser","project","mvp"],
  ["B10","Prévu, engagé, payé","budget","mvp"],["B11","Pas de double saisie (Sure)","reconcile","j3"],["B12","Documents Paperless liés","inbox","j3"],
  ["B13","Home Assistant et API","api","j3"],["B14","Relances jusqu'à réalisation","notifs","mvp"],["B15","Fiche équipement, garantie","item","mvp"],
- ["B16","Mémoire de la pièce","room","mvp"],["B17","Matériel avant l'échéance","supplies","mvp"],["B18","Intervenants","pros","mvp"],
+ ["B16","Mémoire de la pièce","room","mvp"],["B17","Matériel avant l'échéance","supplies","mvp"],["B18","Artisans","pros","mvp"],
  ["B19","Listes saisonnières","today","mvp"],["B20","Validation en un geste","today","mvp"],["B21","Export, PDF, migration","data","mvp"],
  ["B22","Plusieurs logements","homes","mvp"],["B23","Signaler un problème","report","mvp"],["B24","Local, sans compte en ligne","data","mvp"]
 ];

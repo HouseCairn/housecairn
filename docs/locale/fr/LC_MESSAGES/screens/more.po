@@ -34,7 +34,7 @@ msgid "**Problems**: the [problems](reports.md) reported in the home, with the n
 msgstr "**Problèmes signalés** : les [problèmes signalés](reports.md) dans le logement, avec le nombre qui attendent."
 
 msgid "**Contractors**: the [trades and companies](contractors.md) you call."
-msgstr "**Intervenants** : les [métiers et entreprises](contractors.md) que vous appelez."
+msgstr "**Artisans** : les [métiers et entreprises](contractors.md) que vous appelez."
 
 msgid "**My account**: your [profile](profile.md), the name other people see."
 msgstr "**Mon compte** : votre [profil](profile.md), le nom que les autres voient."

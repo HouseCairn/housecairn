@@ -37,7 +37,7 @@ msgid "**Add a task** opens the [task form](task-form.md); **Add common tasks** 
 msgstr "**Ajouter une tâche** ouvre le [formulaire de la tâche](task-form.md) ; **Ajouter des tâches courantes** ouvre la [bibliothèque de tâches courantes](task-templates.md)."
 
 msgid "The tabs above the filters are those of [To do](today.md): **To do**, **All** and **Calendar**. The [contractors](contractors.md) and the [display preferences](display-preferences.md) are in [More](more.md)."
-msgstr "Les onglets au-dessus des filtres sont ceux de [À faire](today.md) : **À faire**, **Toutes** et **Calendrier**. Les [intervenants](contractors.md) et les [préférences d'affichage](display-preferences.md) sont dans [Plus](more.md)."
+msgstr "Les onglets au-dessus des filtres sont ceux de [À faire](today.md) : **À faire**, **Toutes** et **Calendrier**. Les [artisans](contractors.md) et les [préférences d'affichage](display-preferences.md) sont dans [Plus](more.md)."
 
 msgid "The list shows 30 rows at a time."
 msgstr "La liste affiche 30 lignes à la fois."

@@ -58,7 +58,7 @@ msgid "Collect quotes and commit one"
 msgstr "Collecter les devis et en engager un"
 
 msgid "**Add a quote** with the contractor (pick one or type a new name), the amount, the date and how long it is valid. Attach the PDF or the photo of the quote."
-msgstr "**Ajouter un devis** avec l'intervenant (choisissez-en un ou saisissez un nouveau nom), le montant, la date et sa durée de validité. Joignez le PDF ou la photo du devis."
+msgstr "**Ajouter un devis** avec l'artisan (choisissez-en un ou saisissez un nouveau nom), le montant, la date et sa durée de validité. Joignez le PDF ou la photo du devis."
 
 msgid "A quote starts as *requested*. It becomes *received* when it arrives. It becomes *accepted* or *rejected* when you decide."
 msgstr "Un devis commence *demandé*. Il devient *reçu* quand il arrive. Il devient *accepté* ou *refusé* quand vous décidez."

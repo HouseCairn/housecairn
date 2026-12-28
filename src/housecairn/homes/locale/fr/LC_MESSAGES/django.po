@@ -117,7 +117,7 @@ msgid "Rooms"
 msgstr "Pièces"
 
 msgid "Contractors"
-msgstr "Intervenants"
+msgstr "Artisans"
 
 msgid "Items"
 msgstr "Équipements"
@@ -1064,7 +1064,7 @@ msgid "Import tables"
 msgstr "Importer des tableaux"
 
 msgid "Rooms, items, tasks, stock and contractors, from CSV files"
-msgstr "Pièces, équipements, tâches, stock et intervenants, depuis des fichiers CSV"
+msgstr "Pièces, équipements, tâches, stock et artisans, depuis des fichiers CSV"
 
 msgid "More actions"
 msgstr "Autres actions"

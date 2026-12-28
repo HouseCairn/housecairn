@@ -46,10 +46,10 @@ msgid "Room"
 msgstr "Pièce"
 
 msgid "Maintenance contract: contractor"
-msgstr "Contrat d'entretien : intervenant"
+msgstr "Contrat d'entretien : artisan"
 
 msgid "Add a contractor…"
-msgstr "Ajouter un intervenant…"
+msgstr "Ajouter un artisan…"
 
 msgid "Links"
 msgstr "Liens"
@@ -254,10 +254,10 @@ msgid "warranty ends on"
 msgstr "fin de garantie"
 
 msgid "maintenance contract: provider"
-msgstr "contrat d'entretien : intervenant"
+msgstr "contrat d'entretien : artisan"
 
 msgid "Who services it, from the contractors of the home. Example: Acme Heating."
-msgstr "Qui l'entretient, parmi les intervenants du logement. Exemple : Acme Chauffage."
+msgstr "Qui l'entretient, parmi les artisans du logement. Exemple : Acme Chauffage."
 
 msgid "maintenance contract: number"
 msgstr "contrat d'entretien : numéro"
@@ -287,7 +287,7 @@ msgid "This room is not in this home."
 msgstr "Cette pièce n'est pas dans ce logement."
 
 msgid "This contractor is not in this home."
-msgstr "Cet intervenant n'est pas dans ce logement."
+msgstr "Cet artisan n'est pas dans ce logement."
 
 msgid "A replaced item is retired."
 msgstr "Un équipement remplacé est retiré."
@@ -590,7 +590,7 @@ msgid "Ends on %(date)s."
 msgstr "Se termine le %(date)s."
 
 msgid "New contractor"
-msgstr "Nouvel intervenant"
+msgstr "Nouvel artisan"
 
 msgid "Added to the home with the item. Fill in its details later."
 msgstr "Ajouté au logement avec l'équipement. Complétez sa fiche ensuite."

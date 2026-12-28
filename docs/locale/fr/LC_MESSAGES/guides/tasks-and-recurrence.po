@@ -118,10 +118,10 @@ msgid "If the stock holds less than needed, **Done** still goes through. The sto
 msgstr "Si le stock en contient moins que nécessaire, **Fait** passe quand même. Le stock descend à zéro, jamais en dessous, et un message dit ce qui manquait. Saisissez ensuite la quantité réellement utilisée, dans les **Détails** de ce qui a été fait (un champ par article). Moins remet la différence. Plus la prend, dans la limite du stock."
 
 msgid "Name a contractor, a duration and a person"
-msgstr "Choisir un intervenant, une durée et une personne"
+msgstr "Choisir un artisan, une durée et une personne"
 
 msgid "Choose one of the home's contractors, or **Add a contractor…** to add one on the spot. A task added from an item starts with the provider of its maintenance contract. Each contractor has a [sheet](../screens/contractor.md) that downloads as a contact file (.vcf) for your phone."
-msgstr "Choisissez un des intervenants du logement, ou **Ajouter un intervenant…** pour en ajouter un sur place. Une tâche ajoutée depuis un équipement démarre avec l'intervenant de son contrat d'entretien. Chaque intervenant a une [fiche](../screens/contractor.md) qui se télécharge comme fiche contact (.vcf) à ajouter à votre téléphone."
+msgstr "Choisissez un des artisans du logement, ou **Ajouter un artisan…** pour en ajouter un sur place. Une tâche ajoutée depuis un équipement démarre avec l'artisan de son contrat d'entretien. Chaque artisan a une [fiche](../screens/contractor.md) qui se télécharge comme fiche contact (.vcf) à ajouter à votre téléphone."
 
 msgid "The estimated duration is a number and a unit (minutes to years), up to one year. The person the task is assigned to is shown by their [display name](../screens/profile.md), never by their address."
 msgstr "La durée estimée est un nombre et une unité (des minutes aux années), jusqu'à un an. La personne à qui la tâche est confiée est affichée par son [nom d'affichage](../screens/profile.md), jamais par son adresse e-mail."

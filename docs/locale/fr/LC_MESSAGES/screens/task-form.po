@@ -37,7 +37,7 @@ msgid "**Season**: **Spring**, **Summer**, **Autumn**, **Winter** or **Custom mo
 msgstr "**Saison** : **Printemps**, **Été**, **Automne**, **Hiver** ou **Mois personnalisés**. Les saisons suivent l'hémisphère du [logement](home.md)."
 
 msgid "**Priority**, **Assigned to** and **Contractor**: **Add a contractor…** adds one in place. From an [item](item.md) whose maintenance contract names a provider, that contractor is already chosen."
-msgstr "**Priorité**, **Confiée à** et **Intervenant** : **Ajouter un intervenant…** en ajoute un sur place. Depuis un [équipement](item.md) dont le contrat d'entretien nomme un intervenant, celui-ci est déjà choisi."
+msgstr "**Priorité**, **Confiée à** et **Artisan** : **Ajouter un artisan…** en ajoute un sur place. Depuis un [équipement](item.md) dont le contrat d'entretien nomme un artisan, celui-ci est déjà choisi."
 
 msgid "**Estimated duration**: a number and a unit, from 1 minute to 1 year (a month counts 30 days). **Labour budget** and **Materials budget** are in the currency of the home. With a priced stock item in **What you need**, the materials budget is worked out from the stock."
 msgstr "**Durée estimée** : un nombre et une unité, de 1 minute à 1 an (un mois compte 30 jours). **Budget main d'œuvre** et **Budget fournitures** sont dans la devise du logement. Avec un article chiffré dans **Il faut**, le budget fournitures est calculé à partir du stock."
