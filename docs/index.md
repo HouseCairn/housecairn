@@ -9,7 +9,7 @@ myst:
 :::{container} hc-hero
 **Your home's upkeep, remembered for you.**
 
-HouseCairn is the upkeep logbook for your home, on three equal footings. It
+HouseCairn is the upkeep logbook for your home. It
 remembers the recurring upkeep of each room and appliance, so that nothing rests
 on memory: for each task it knows the room, the date and the supplies, and
 anyone in the household marks it done in one tap. It keeps your repairs and

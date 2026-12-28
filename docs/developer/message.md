@@ -5,13 +5,16 @@ repository, this documentation and the GitHub descriptions reuse these words, so
 that a newcomer reads the same thing everywhere. Change the message here first,
 then everywhere it is quoted, in the same round of pull requests.
 
+Writing rule: the paragraph gives the recurring upkeep, the repairs and projects,
+and the yearly cost the same weight, and keeps the stock in the background.
+
 ## Headline
 
 Your home's upkeep, remembered for you.
 
 ## Paragraph
 
-HouseCairn is the upkeep logbook for your home, on three equal footings. It
+HouseCairn is the upkeep logbook for your home. It
 remembers the recurring upkeep of each room and appliance, so that nothing rests
 on memory: for each task it knows the room, the date and the supplies, and
 anyone in the household marks it done in one tap. It keeps your repairs and
