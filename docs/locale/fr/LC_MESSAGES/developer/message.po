@@ -21,8 +21,11 @@ msgstr ""
 msgid "Message"
 msgstr "Message"
 
-msgid "The one way HouseCairn describes itself. The website, the README of every repository, this documentation and the GitHub descriptions reuse these words, so that a newcomer reads the same thing everywhere. Change the message here first, then everywhere it is quoted, in the same round of pull requests. Writing rule: the paragraph gives the recurring upkeep, the repairs and projects, and the yearly cost the same weight, and keeps the stock in the background."
-msgstr "La façon unique dont HouseCairn se présente. Le site, le README de chaque dépôt, cette documentation et les descriptions GitHub reprennent ces mots, pour qu'un nouveau venu lise la même chose partout. Le message se change d'abord ici, puis partout où il est cité, dans la même série de pull requests. Règle de rédaction : le paragraphe donne le même poids à l'entretien récurrent, aux réparations et aux projets, et au coût de l'année, et garde le stock en arrière-plan."
+msgid "The one way HouseCairn describes itself. The website, the README of every repository, this documentation and the GitHub descriptions reuse these words, so that a newcomer reads the same thing everywhere. Change the message here first, then everywhere it is quoted, in the same round of pull requests."
+msgstr "La façon unique dont HouseCairn se présente. Le site, le README de chaque dépôt, cette documentation et les descriptions GitHub reprennent ces mots, pour qu'un nouveau venu lise la même chose partout. Le message se change d'abord ici, puis partout où il est cité, dans la même série de pull requests."
+
+msgid "Writing rule: the paragraph gives the recurring upkeep, the repairs and projects, and the yearly cost the same weight, and keeps the stock in the background."
+msgstr "Règle de rédaction : le paragraphe donne le même poids à l'entretien récurrent, aux réparations et aux projets, et au coût de l'année, et garde le stock en arrière-plan."
 
 msgid "Headline"
 msgstr "Accroche"
